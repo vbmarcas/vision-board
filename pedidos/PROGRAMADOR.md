@@ -5,7 +5,7 @@ Este arquivo é a verdade do momento.
 - Releia este arquivo antes de começar cada item, antes de cada commit e antes de relatar.
 - Se uma mensagem antiga divergir deste arquivo, vale este arquivo.
 
-Atualizado: 10/12/2026. Novo agora: rodada 1, a base de regras.
+Atualizado: 11/12/2026. Novo agora: respostas às dúvidas da rodada 1 (seção "Respostas do Gerente"). O Avast ganha a segunda exceção, para a pasta do Swift.
 
 ## Contexto
 
@@ -87,8 +87,27 @@ Prova e relato dos itens 1 a 4:
 - Testes automáticos de cada regra e de cada borda acima. O teste do motor do dia prova a ausência de repetição em 7 dias e a proporção de cerca de 50% do foco, numa simulação de 60 dias.
 - Rodar `swift test` no Windows e colar o resumo no relato.
 - O que só o Mac ou o aparelho prova vai para a lista "só no aparelho".
-- Commit em português, com uma linha por item. **Não fazer push:** o GitHub ainda não está conectado.
+- Commit em português, com uma linha por item. **Não fazer push:** o Gerente revisa e sobe.
 - Resposta: "feito" / "travado em X" / "parei em {N}%: falta X".
+
+## Respostas do Gerente (11/12/2026)
+
+1. **Renovação:** vale a leitura "nunca vistos desde a última geração". O aviso dispara quando:
+   - fizer 14 dias desde a última geração; ou
+   - sobrarem menos de 3 murais ativos que ainda não apareceram como mural do dia desde essa geração.
+   - Leitura do Gerente, PROVISÓRIA: o número 3 evita aviso logo no começo.
+2. **Mural do dia estável:**
+   - Depois que o dia começa, o mural de hoje fica **fixo**: guarde a escolha do dia (data → mural).
+   - Apagar, esconder ou reordenar só muda a escolha de amanhã. Se o mural de hoje for apagado ou escondido, escolha outro na hora.
+   - O widget e o app leem a mesma escolha guardada.
+3. **Foco do mês sem meta na área:** ok, a área continua com metade das fotos, vindas do catálogo da área.
+4. **Catálogo com poucas fotos:** ok como está (9 → 6 → 4, e "sem mural" com o motivo abaixo de 4).
+5. **Meta nova:** ok, fica com 1/4 das fotos.
+6. **Mural fixado:** ok, só fica protegido das trocas, sem peso extra.
+7. **Ação recorrente:** acrescente **"vezes por período"**, para casos como "treinar 3x por semana".
+   - O padrão é 1.
+   - Cada marcação conta até completar as vezes do período.
+   - Marcar além do alvo não soma.
 
 ## Teto desta rodada
 
@@ -102,13 +121,12 @@ Itens 1 a 4 e parar. Os próximos já previstos ficam para a rodada 2, que o Ger
 
 - Telas, cores, fontes e textos de interface: esperam os esboços aprovados (etapa 3).
 - IA, servidor e chaves: nada de chave de API no repositório; as chaves ficam no servidor.
-- Push e criação do repositório no GitHub.
+- Push: o repositório privado existe (github.com/vbmarcas/vision-board), mas quem faz push é o Gerente, depois de revisar.
 - `docs/`, `DECISOES.md` e `DIARIO.md`: são do Gerente.
 
 ## Esperando o dono
 
-1. Login no GitHub (`gh auth login`), para criar o repositório privado.
-2. Esboços das telas do 1º envio.
+1. Esboços das telas do 1º envio.
 
 ## Vale sempre
 
