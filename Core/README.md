@@ -5,7 +5,7 @@ Pacote Swift com as **regras do app Lumea**, sem telas. Usa só `Foundation`, en
 O que tem aqui:
 - `AppIdentity`: o nome do app num lugar só (decisão 28).
 - Modelo de dados: áreas da vida, sonho → meta → plano de ação, ações pontuais e recorrentes, foco do mês e mural.
-- `DailyBoardEngine`: escolhe o mural do dia (determinístico por data) e diz quando é hora de gerar murais novos.
+- `DailyBoardEngine`: escolhe o mural do dia (determinístico e sem repetir em 7 dias), guarda a escolha no `DailyBoardLog` para o mural de hoje ficar fixo (app e widget leem o mesmo registro) e diz quando é hora de gerar murais novos.
 - `BoardAssembler`: monta um mural novo a partir das metas, do foco do mês e do catálogo de fotos.
 - `NewGoalBoardsPlanner`: a regra da folha "Gerar murais com esta meta?".
 
