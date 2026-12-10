@@ -8,6 +8,9 @@ O que tem aqui:
 - `DailyBoardEngine`: escolhe o mural do dia (determinístico e sem repetir em 7 dias), guarda a escolha no `DailyBoardLog` para o mural de hoje ficar fixo (app e widget leem o mesmo registro) e diz quando é hora de gerar murais novos.
 - `BoardAssembler`: monta um mural novo a partir das metas, do foco do mês e do catálogo de fotos.
 - `NewGoalBoardsPlanner`: a regra da folha "Gerar murais com esta meta?".
+- `Entitlements` e `Plan`: limites do plano grátis × pago (decisão 29).
+- `VisualizationAssembler`: monta as visualizações juntando blocos de áudio (decisão 17).
+- `NotificationPlanner`: horários e conteúdo das notificações dos próximos 7 dias (só o cálculo; quem agenda é o app).
 
 ## Rodar os testes no Windows
 
@@ -18,3 +21,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File ..\ferramentas\swift.ps1 tes
 ```
 
 Para só compilar, troque `test` por `build`. No Mac, basta `swift test` nesta pasta.
+
+## No GitHub
+
+A cada push na `main`, `.github/workflows/core-tests.yml` roda `swift test` num Mac (limite de 15 min). Também dá para disparar à mão na aba Actions.
