@@ -177,8 +177,9 @@ public struct VisualizationPlan: Sendable, Equatable {
 ///   contraste mental → gratidão → retorno. Entre parênteses: entram conforme o tempo.
 /// - Um bloco por tipo. Para cada tipo valem os blocos do assunto pedido; se não houver, os de
 ///   assunto "qualquer". Momento: os do momento pedido e os sem momento.
-/// - A soma fica a até 10% da duração pedida. Se não der, sai a soma mais próxima, com aviso.
-/// - Variação: entre as combinações que cabem, o sorteio usa a semente do dia (como o mural).
+/// - Duração: sai a soma mais próxima da pedida (Gerente, rodada 2b). Se nem ela fica a até 10%,
+///   sai com aviso.
+/// - Variação: entre as combinações que dão essa soma, o sorteio usa a semente do dia (como o mural).
 /// - Gravação da pessoa: entra no lugar das afirmações prontas.
 /// - Idioma sem blocos: usa o inglês.
 public enum VisualizationAssembler {
@@ -245,16 +246,14 @@ public enum VisualizationAssembler {
         var rng = SeededRandom(seed: StableHash.fnv1a(
             "lumea.visualizacao.\(request.day.dayNumber).\(request.topic).\(request.length.rawValue).\(request.moment.rawValue).\(request.language)"))
 
-        let inRange = finals.filter { $0 >= low && $0 <= high }.sorted()
-        let total: Int
-        if inRange.isEmpty {
-            total = finals.min { a, b in
-                let da = abs(a - target), db = abs(b - target)
-                return da != db ? da < db : a < b
-            }!
+        // A soma mais próxima da duração pedida (empate: a menor). A variação entre os dias vem só
+        // das combinações de blocos que dão essa mesma soma.
+        let total = finals.min { a, b in
+            let da = abs(a - target), db = abs(b - target)
+            return da != db ? da < db : a < b
+        }!
+        if total < low || total > high {
             warnings.append(.durationAdjusted(requestedSeconds: target, actualSeconds: total))
-        } else {
-            total = inRange[Int(rng.next() % UInt64(inRange.count))]
         }
 
         // 4. Volta do último tipo ao primeiro, sorteando entre as opções que levam à soma escolhida.

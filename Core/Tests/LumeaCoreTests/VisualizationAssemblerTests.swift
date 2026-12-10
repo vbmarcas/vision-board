@@ -78,6 +78,43 @@ final class VisualizationAssemblerTests: XCTestCase {
         }
     }
 
+    /// Rodada 2b: a soma é a mais próxima possível da duração pedida. O teste confere contra
+    /// todas as combinações do catálogo, contadas uma a uma.
+    func testSomaMaisProximaDaDuracaoPedida() {
+        for topic in [VisualizationTopic.area(.healthAndBody), .area(.travel), .theme(.sleep)] {
+            for length in VisualizationLength.allCases {
+                for moment in DayMoment.allCases {
+                    let best = closestPossibleSum(topic: topic, moment: moment, target: length.seconds)
+                    var sequences = Set<[String]>()
+                    for offset in 0..<10 {
+                        let plan = VisualizationAssembler.assemble(request(topic, length, moment, on: today.adding(days: offset)),
+                                                                   catalog: catalog)
+                        XCTAssertEqual(abs(plan.totalSeconds - length.seconds), abs(best - length.seconds),
+                                       "\(topic) \(length) \(moment): \(plan.totalSeconds) s, melhor \(best) s")
+                        sequences.insert(plan.blocks.map(\.fileID))
+                    }
+                    if length != .three {
+                        XCTAssertGreaterThan(sequences.count, 1, "Sem variação: \(topic) \(length) \(moment)")
+                    }
+                }
+            }
+        }
+    }
+
+    /// Força bruta: todas as combinações (um bloco por tipo; opcionais podem ficar de fora).
+    private func closestPossibleSum(topic: VisualizationTopic, moment: DayMoment, target: Int) -> Int {
+        let usable = catalog.blocks.filter { $0.language == "pt-BR" && ($0.moment == nil || $0.moment == moment) }
+        var sums = [0]
+        for kind in BlockKind.allCases {
+            let ofKind = usable.filter { $0.kind == kind }
+            let specific = ofKind.filter { $0.topic == .specific(topic) }
+            var durations = (specific.isEmpty ? ofKind.filter { $0.topic == .any } : specific).map(\.durationSeconds)
+            if kind.isOptional { durations.append(0) }
+            sums = sums.flatMap { s in durations.map { s + $0 } }
+        }
+        return sums.min { abs($0 - target) < abs($1 - target) }!
+    }
+
     func testBlocosOpcionaisEntramConformeOTempo() {
         // Em 3 min não cabem relaxamento nem eu do futuro.
         for offset in 0..<10 {
