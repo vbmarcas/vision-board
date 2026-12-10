@@ -1,0 +1,39 @@
+import Foundation
+
+/// As 10 áreas da vida (decisão 29).
+///
+/// O `rawValue` é **identidade**: fica salvo nos dados da pessoa e no catálogo de fotos.
+/// Nunca renomear um `rawValue`; para mudar o que a pessoa lê, mude só `name`.
+public enum LifeArea: String, CaseIterable, Codable, Sendable, Hashable, Comparable {
+    case healthAndBody = "health_body"
+    case finances = "finances"
+    case career = "career"
+    case love = "love"
+    case family = "family"
+    case spirituality = "spirituality"
+    case home = "home"
+    case travel = "travel"
+    case personalGrowth = "personal_growth"
+    case leisure = "leisure"
+
+    /// Nome que a pessoa lê, em PT-BR e EN.
+    public var name: LocalizedText {
+        switch self {
+        case .healthAndBody: LocalizedText(ptBR: "Saúde e corpo", en: "Health and body")
+        case .finances: LocalizedText(ptBR: "Finanças", en: "Finances")
+        case .career: LocalizedText(ptBR: "Carreira", en: "Career")
+        case .love: LocalizedText(ptBR: "Amor", en: "Love")
+        case .family: LocalizedText(ptBR: "Família", en: "Family")
+        case .spirituality: LocalizedText(ptBR: "Espiritualidade", en: "Spirituality")
+        case .home: LocalizedText(ptBR: "Casa", en: "Home")
+        case .travel: LocalizedText(ptBR: "Viagens", en: "Travel")
+        case .personalGrowth: LocalizedText(ptBR: "Desenvolvimento pessoal", en: "Personal growth")
+        case .leisure: LocalizedText(ptBR: "Lazer", en: "Leisure")
+        }
+    }
+
+    /// Ordem fixa da lista da decisão 29 (usada para desempates estáveis).
+    public var order: Int { LifeArea.allCases.firstIndex(of: self)! }
+
+    public static func < (lhs: LifeArea, rhs: LifeArea) -> Bool { lhs.order < rhs.order }
+}

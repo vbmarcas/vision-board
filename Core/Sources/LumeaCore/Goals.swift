@@ -1,0 +1,240 @@
+import Foundation
+
+/// Nível 1: o sonho (longo prazo, sem número). Ex.: "Ter um corpo saudável e cheio de energia".
+public struct Dream: Codable, Sendable, Equatable, Identifiable {
+    public var id: UUID
+    public var area: LifeArea
+    public var text: String
+
+    public init(id: UUID = UUID(), area: LifeArea, text: String) {
+        self.id = id
+        self.area = area
+        self.text = text
+    }
+}
+
+/// Nível 2: a meta. Tem área, texto, ranking de prioridade e data-alvo opcional.
+///
+/// `priorityRank`: 1 é a mais importante. Empates são permitidos (duas metas com 2).
+public struct Goal: Codable, Sendable, Equatable, Identifiable {
+    public var id: UUID
+    public var dreamID: UUID?
+    public var area: LifeArea
+    public var text: String
+    public var priorityRank: Int
+    public var targetDate: DayKey?
+    public var plan: ActionPlan
+
+    public init(
+        id: UUID = UUID(),
+        dreamID: UUID? = nil,
+        area: LifeArea,
+        text: String,
+        priorityRank: Int,
+        targetDate: DayKey? = nil,
+        plan: ActionPlan = ActionPlan()
+    ) {
+        self.id = id
+        self.dreamID = dreamID
+        self.area = area
+        self.text = text
+        self.priorityRank = priorityRank
+        self.targetDate = targetDate
+        self.plan = plan
+    }
+
+    /// Progresso da meta pelas ações, de 0 a 1.
+    ///
+    /// - Ação pontual conta 0 ou 1.
+    /// - Ação recorrente conta só se tiver total-alvo (aí vale o progresso dela).
+    /// - `nil` quando nada conta (meta sem ação): a tela mostra "sem ações", nunca 0% falso.
+    public var progress: Double? {
+        var parts: [Double] = plan.oneTimeActions.map { $0.isDone ? 1 : 0 }
+        parts += plan.recurringActions.compactMap(\.progress)
+        guard !parts.isEmpty else { return nil }
+        return parts.reduce(0, +) / Double(parts.count)
+    }
+}
+
+/// Nível 3: o plano de ação da meta.
+public struct ActionPlan: Codable, Sendable, Equatable {
+    public var oneTimeActions: [OneTimeAction]
+    public var recurringActions: [RecurringAction]
+
+    public init(oneTimeActions: [OneTimeAction] = [], recurringActions: [RecurringAction] = []) {
+        self.oneTimeActions = oneTimeActions
+        self.recurringActions = recurringActions
+    }
+
+    public var isEmpty: Bool { oneTimeActions.isEmpty && recurringActions.isEmpty }
+}
+
+/// Ação pontual: tarefa feita uma vez. Ex.: "Tirar o passaporte".
+public struct OneTimeAction: Codable, Sendable, Equatable, Identifiable {
+    public var id: UUID
+    public var title: String
+    public var date: DayKey?
+    public var isDone: Bool
+
+    public init(id: UUID = UUID(), title: String, date: DayKey? = nil, isDone: Bool = false) {
+        self.id = id
+        self.title = title
+        self.date = date
+        self.isDone = isDone
+    }
+}
+
+/// Frequência de uma ação recorrente.
+public enum RecurrenceFrequency: String, Codable, Sendable, CaseIterable {
+    case daily
+    case weekly
+    case monthly
+
+    /// Chave do período que contém o dia (dia, semana segunda-domingo, ou mês).
+    public func periodIndex(of day: DayKey) -> Int {
+        switch self {
+        case .daily: day.dayNumber
+        case .weekly: day.weekIndex
+        case .monthly: day.monthKey.index
+        }
+    }
+}
+
+/// Ação recorrente: hábito com frequência. Ex.: "Guardar R$ 500 por mês" até "R$ 3.000",
+/// ou "Treinar 3x por semana".
+public struct RecurringAction: Codable, Sendable, Equatable, Identifiable {
+    public var id: UUID
+    public var title: String
+    public var frequency: RecurrenceFrequency
+    /// Vezes por período (ex.: 3 por semana). Mínimo e padrão: 1.
+    public var timesPerPeriod: Int {
+        didSet { timesPerPeriod = max(1, timesPerPeriod) }
+    }
+    /// Valor por ocorrência (ex.: 500). Opcional: "meditar todo dia" não tem valor.
+    public var amountPerOccurrence: Double?
+    /// Total-alvo (ex.: 3.000). Opcional.
+    public var targetTotal: Double?
+    /// Uma entrada por marcação (o mesmo dia pode aparecer mais de uma vez);
+    /// no máximo `timesPerPeriod` por período.
+    public private(set) var completions: [DayKey]
+
+    public init(
+        id: UUID = UUID(),
+        title: String,
+        frequency: RecurrenceFrequency,
+        timesPerPeriod: Int = 1,
+        amountPerOccurrence: Double? = nil,
+        targetTotal: Double? = nil,
+        completions: [DayKey] = []
+    ) {
+        self.id = id
+        self.title = title
+        self.frequency = frequency
+        self.timesPerPeriod = max(1, timesPerPeriod)
+        self.amountPerOccurrence = amountPerOccurrence
+        self.targetTotal = targetTotal
+        self.completions = []
+        for day in completions { markDone(on: day) }
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case id, title, frequency, timesPerPeriod, amountPerOccurrence, targetTotal, completions
+    }
+
+    /// Lê dados salvos. Campo ausente (dado antigo) usa o padrão; marcações além do limite do
+    /// período são descartadas, como na marcação pela tela.
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        self.init(
+            id: try c.decode(UUID.self, forKey: .id),
+            title: try c.decode(String.self, forKey: .title),
+            frequency: try c.decode(RecurrenceFrequency.self, forKey: .frequency),
+            timesPerPeriod: try c.decodeIfPresent(Int.self, forKey: .timesPerPeriod) ?? 1,
+            amountPerOccurrence: try c.decodeIfPresent(Double.self, forKey: .amountPerOccurrence),
+            targetTotal: try c.decodeIfPresent(Double.self, forKey: .targetTotal),
+            completions: try c.decodeIfPresent([DayKey].self, forKey: .completions) ?? []
+        )
+    }
+
+    /// Marca uma vez no período do dia. Quando o período já tem as vezes do alvo,
+    /// não soma e devolve `false`.
+    @discardableResult
+    public mutating func markDone(on day: DayKey) -> Bool {
+        guard count(inPeriodOf: day) < timesPerPeriod else { return false }
+        completions.append(day)
+        completions.sort()
+        return true
+    }
+
+    /// Desfaz uma marcação do período do dia (a mais recente).
+    public mutating func unmarkDone(inPeriodOf day: DayKey) {
+        let period = frequency.periodIndex(of: day)
+        if let i = completions.lastIndex(where: { frequency.periodIndex(of: $0) == period }) {
+            completions.remove(at: i)
+        }
+    }
+
+    /// Quantas vezes foi marcada no período do dia.
+    public func count(inPeriodOf day: DayKey) -> Int {
+        let period = frequency.periodIndex(of: day)
+        return completions.filter { frequency.periodIndex(of: $0) == period }.count
+    }
+
+    /// `true` quando o período do dia já tem todas as vezes do alvo.
+    public func isDone(inPeriodOf day: DayKey) -> Bool {
+        count(inPeriodOf: day) >= timesPerPeriod
+    }
+
+    /// Valor acumulado (marcações × valor). `nil` se a ação não tem valor.
+    public var accumulated: Double? {
+        guard let amount = amountPerOccurrence else { return nil }
+        return Double(completions.count) * amount
+    }
+
+    /// Progresso até o total-alvo, de 0 a 1 (para em 100%, mesmo passando do alvo).
+    /// `nil` se falta valor por ocorrência ou total-alvo, ou se o total-alvo não é positivo.
+    public var progress: Double? {
+        guard let accumulated, let target = targetTotal, target > 0 else { return nil }
+        return min(1, max(0, accumulated / target))
+    }
+}
+
+/// Ranking de prioridade das metas.
+public enum GoalRanking {
+    /// Metas em ordem de prioridade (1 primeiro). Empates ficam juntos, em ordem estável
+    /// (área e depois texto e id), para a lista não pular de lugar.
+    public static func ordered(_ goals: [Goal]) -> [Goal] {
+        goals.sorted { a, b in
+            if a.priorityRank != b.priorityRank { return a.priorityRank < b.priorityRank }
+            if a.area != b.area { return a.area < b.area }
+            if a.text != b.text { return a.text < b.text }
+            return a.id.uuidString < b.id.uuidString
+        }
+    }
+
+    /// Peso de cada meta para os sorteios: a de maior prioridade pesa mais.
+    ///
+    /// Usa o ranking "denso": com k posições distintas, a 1ª pesa k e a última pesa 1.
+    /// Metas empatadas pesam igual. Ex.: ranks [1, 2, 2, 5] → pesos [3, 2, 2, 1].
+    public static func weights(_ goals: [Goal]) -> [UUID: Double] {
+        let distinctRanks = Array(Set(goals.map(\.priorityRank))).sorted()
+        let k = distinctRanks.count
+        var position: [Int: Int] = [:]
+        for (i, rank) in distinctRanks.enumerated() { position[rank] = i }
+        var result: [UUID: Double] = [:]
+        for goal in goals {
+            result[goal.id] = Double(k - position[goal.priorityRank]!)
+        }
+        return result
+    }
+
+    /// Peso de cada área: o maior peso entre as metas daquela área.
+    public static func areaWeights(_ goals: [Goal]) -> [LifeArea: Double] {
+        let w = weights(goals)
+        var result: [LifeArea: Double] = [:]
+        for goal in goals {
+            result[goal.area] = max(result[goal.area] ?? 0, w[goal.id]!)
+        }
+        return result
+    }
+}
