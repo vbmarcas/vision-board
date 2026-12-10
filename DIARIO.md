@@ -107,3 +107,10 @@ Leitura minha: as afirmações gravadas na voz da pessoa continuam dentro (eram 
 - O Gerente rodou o swift test no Windows por conta própria: 71 testes, 0 falhas.
 - Revisão do motor do dia: escolha fixa no dia, sorteio com semente estável, 7 dias sem repetir, renovação 14 dias ou menos de 3 murais não vistos.
 - Faltava a exceção do Avast para a pasta do Swift. A Vanessa criou.
+
+11/12/2026 · Vanessa: "Pode seguir".
+- Rodada 2 liberada ao Programador: itens 5 a 8.
+- Esboços das telas do 1º envio publicados na página "Lumea · visual e esboços das telas" (https://claude.ai/artifact/6oiDf6dQNYwAqZQTtLxaH8).
+  - 7 quadros e 22 telas: começo 1 a 9, Hoje, Metas, Murais, Ouvir, Você, widgets e tela de bloqueio.
+  - Cópias em docs/esbocos/.
+- Aguardando a aprovação da Vanessa, quadro por quadro (etapa 3).
