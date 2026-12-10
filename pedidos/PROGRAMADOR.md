@@ -32,7 +32,7 @@ Construir:
 - Um `Core/README.md` curto: o que é o pacote e como rodar os testes no Windows (`swift test`).
 
 Pronto quando: `swift build` e `swift test` passam no Windows.
-- **Rode o Swift sempre pelo atalho** `ferramentas\swift.ps1`, com `powershell -NoProfile -ExecutionPolicy Bypass -File ..erramentas\swift.ps1 test` dentro de `Core/`.
+- **Rode o Swift sempre pelo atalho** `ferramentas\swift.ps1`, com `powershell -NoProfile -ExecutionPolicy Bypass -File ..\ferramentas\swift.ps1 test` dentro de `Core/`.
 - O atalho carrega o Visual Studio e o SDKROOT e põe os temporários em `.tmp/`, a pasta que o Avast deixa passar.
 - Se um teste travar sem erro, o Avast está segurando o executável: relate "travado em antivírus" em vez de insistir.
 
