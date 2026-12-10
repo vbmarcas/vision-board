@@ -5,7 +5,7 @@ Este arquivo é a verdade do momento.
 - Releia este arquivo antes de começar cada item, antes de cada commit e antes de relatar.
 - Se uma mensagem antiga divergir deste arquivo, vale este arquivo.
 
-Atualizado: 11/12/2026. Novo agora: respostas às dúvidas da rodada 1 (seção "Respostas do Gerente"). O Avast ganha a segunda exceção, para a pasta do Swift.
+Atualizado: 11/12/2026. Novo agora: **rodada 2 liberada** (itens 5 a 8, no fim). A rodada 1 foi revisada pelo Gerente (71 testes) e está no GitHub.
 
 ## Contexto
 
@@ -109,13 +109,75 @@ Prova e relato dos itens 1 a 4:
    - Cada marcação conta até completar as vezes do período.
    - Marcar além do alvo não soma.
 
+## Rodada 2 (liberada em 11/12/2026)
+
+Dono: "Pode seguir" (11/12/2026), em resposta a: "Libero a rodada 2 para o Programador e começo os esboços das telas?"
+
+### Item 5 · Limites grátis × pago (decisão 29)
+
+Construir uma regra pura que, dado o plano (grátis ou pago) e os dados da pessoa, responde: pode criar mural? pode criar meta? esta visualização está liberada?
+- **Grátis:** 1 mural, 3 metas, widgets, Photo Shuffle e 2 visualizações por área (as 2 primeiras do catálogo de cada área). Murais prontos pela IA e revisões guiadas ficam bloqueados.
+- **Pago:** tudo ilimitado.
+
+Bordas:
+- **Assinatura que acaba (pago → grátis):**
+  - nada é apagado;
+  - todas as metas continuam visíveis e editáveis;
+  - só a criação de metas novas fica bloqueada enquanto houver 3 ou mais;
+  - dos murais, só 1 continua na troca do dia: o fixado ou, se não houver, o mais recente; os outros ficam guardados e voltam ao assinar de novo.
+  - Leitura do Gerente, PROVISÓRIA.
+- **Período grátis de 7 dias:** conta como pago.
+- **Sem informação do plano**, por exemplo sem internet ao abrir: use o último plano conhecido. Se nunca houve um, é grátis.
+
+### Item 6 · Montagem das visualizações por blocos (decisão 17 e `docs/VISUALIZACOES_AUDIO_PLANO.md` §3)
+
+Construir:
+- **Catálogo de blocos:**
+  - tipos: abertura, respiração, relaxamento, cena da área, encontro com o eu do futuro, afirmações, contraste mental (obstáculo + plano), gratidão e retorno;
+  - cada bloco tem área (ou "qualquer"), momento (manhã, noite ou qualquer), idioma, duração em segundos e identificador do arquivo.
+  - Por enquanto, use um catálogo de exemplo em JSON dentro dos testes. Os áudios reais ainda não existem.
+- **Montador:** dado a área (ou um tema geral: ansiedade, poder pessoal, gratidão, sono, confiança, prosperidade), a duração (3, 7 ou 12 minutos), o momento do dia e o idioma, devolve a sequência de blocos.
+  - Ordem fixa: abertura → respiração → (relaxamento) → cena → (eu do futuro) → afirmações → contraste mental → gratidão → retorno.
+  - Os blocos entre parênteses entram conforme o tempo.
+  - A soma fica a até 10% da duração pedida.
+- **Variação:** com a mesma escolha em dias diferentes, os blocos variam quando há alternativas (semente do dia, como no mural).
+- **Afirmações na voz da pessoa:** se ela gravou, a gravação entra no lugar das afirmações prontas. O identificador da gravação vem de fora.
+- **Linguagem:** neutra e espiritualista (decisão 26). As três linguagens de fé caem.
+
+Bordas:
+- falta de bloco para a área: usa a cena "qualquer";
+- duração impossível com o catálogo: devolve a mais próxima e avisa;
+- idioma sem blocos: usa o inglês.
+
+### Item 7 · Horários e conteúdo das notificações (decisões 15 e 29)
+
+Construir só o cálculo, sem agendar nada no sistema (isso é do Mac):
+- **Horários:** de 0 a 3 por dia, com padrão de 1 de manhã. A pessoa escolhe os horários.
+  - Horário de silêncio: nada entre 22h e 7h, salvo escolha dela.
+  - Calcule os próximos 7 dias (o iPhone limita os agendamentos).
+- **Conteúdo de cada uma:** o mural do dia, mais o convite para a visualização da área daquele mural. Use o motor do dia: o mural da notificação é o mesmo do app.
+- **No dia 1 de cada mês:** a da manhã vira "Qual o foco deste mês?".
+- **Textos:** PT-BR e EN, marcados PROVISÓRIO no código. O Redator revisa depois.
+
+### Item 8 · Verificação automática no GitHub
+
+- Crie `.github/workflows/core-tests.yml`, que roda o `swift test` do `Core/` num **Mac** (`macos-latest`).
+- Ele roda a cada push na `main` e pode ser disparado à mão.
+- O tempo de Mac custa 10 vezes mais nos minutos grátis, então:
+  - limite de tempo de 15 minutos;
+  - cancele a execução anterior se vier um push novo.
+- Não use segredo nenhum. O teste não precisa.
+- Você não faz push, então não roda: o Gerente sobe e confere a primeira execução.
+
+### Prova e relato da rodada 2
+- Testes para cada regra e borda acima. No item 6, teste as 3 durações × manhã e noite, com a soma dentro de 10%.
+- Rode `swift test` no Windows e cole o resumo.
+- Um commit por item, sem push.
+- Resposta: "feito" / "travado em X" / "parei em N%: falta X", com a lista "só no aparelho" e as dúvidas.
+
 ## Teto desta rodada
 
-Itens 1 a 4 e parar. Os próximos já previstos ficam para a rodada 2, que o Gerente libera:
-- limites grátis × pago;
-- montagem das visualizações por blocos;
-- horários das notificações;
-- verificação de compilação no GitHub.
+Itens 5 a 8 e parar.
 
 ## Não mexer (espera o dono)
 
