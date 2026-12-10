@@ -179,6 +179,19 @@ Construir só o cálculo, sem agendar nada no sistema (isso é do Mac):
 
 Itens 5 a 8 e parar.
 
+## Rodada 2b · Respostas do Gerente (11/12/2026)
+
+A rodada 2 foi revisada: 104 testes passaram do lado do Gerente, e o código está no GitHub.
+1. **Murais no grátis:** ok. O limite de 1 conta os guardados e os escondidos.
+2. **"2 visualizações por área":** ok. Cada tema geral conta como uma área, e a ordem é a do catálogo.
+3. **Duração:** **mude.** Escolha a soma **mais próxima** da duração pedida. A variação entre os dias vem só da troca de blocos de duração parecida. A tolerância de 10% continua como limite.
+4. **Dia 1:** ok, vale a primeira notificação do dia.
+5. **Assunto do convite:** ok.
+6. **Recalcular a cada abertura:** ok.
+7. **Workflow:** **ponha o filtro.** Ele só roda quando mudar `Core/**` ou `.github/**`. O disparo à mão continua.
+
+Construir: os itens 3 e 7 acima, com teste no item 3. Um commit por item, sem push. Teto: só isso.
+
 ## Não mexer (espera o dono)
 
 - Telas, cores, fontes e textos de interface: esperam os esboços aprovados (etapa 3).
