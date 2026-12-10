@@ -114,3 +114,7 @@ Leitura minha: as afirmações gravadas na voz da pessoa continuam dentro (eram 
   - 7 quadros e 22 telas: começo 1 a 9, Hoje, Metas, Murais, Ouvir, Você, widgets e tela de bloqueio.
   - Cópias em docs/esbocos/.
 - Aguardando a aprovação da Vanessa, quadro por quadro (etapa 3).
+
+11/12/2026 · Rodadas 2 e 2b revisadas: 105 testes no Windows. Commits no GitHub.
+- A verificação no GitHub passou para Linux (imagem oficial swift:6.2), porque o Mac grátis da nuvem não foi alocado em 15 min ("not acquired ... capacity constraints").
+- Primeira execução verde em 56 s. O pacote só usa Foundation, então o Linux prova o mesmo. A prova no Mac fica para o Xcode no Mac do namorado.
