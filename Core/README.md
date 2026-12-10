@@ -24,4 +24,4 @@ Para só compilar, troque `test` por `build`. No Mac, basta `swift test` nesta p
 
 ## No GitHub
 
-A cada push na `main`, `.github/workflows/core-tests.yml` roda `swift test` num Mac (limite de 15 min). Também dá para disparar à mão na aba Actions.
+A cada push na `main` que muda `Core/` ou `.github/`, `.github/workflows/core-tests.yml` roda `swift test` num Mac (limite de 15 min). Também dá para disparar à mão na aba Actions.

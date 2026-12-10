@@ -6,6 +6,10 @@ name: Testes do Core
 on:
   push:
     branches: [main]
+    # Só quando muda o pacote ou a própria verificação (economiza minutos de Mac).
+    paths:
+      - "Core/**"
+      - ".github/**"
   workflow_dispatch:
 
 concurrency:
