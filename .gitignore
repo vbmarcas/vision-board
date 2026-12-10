@@ -30,3 +30,6 @@ desktop.ini
 # Material de concorrentes (grande e de terceiros): só local
 /docs/onboarding/videos/
 /docs/onboarding/img/
+
+# Temporários do Swift no Windows
+/.tmp/
