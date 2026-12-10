@@ -1,0 +1,100 @@
+# Diário do estado — Vision Board
+
+## Quem faz o quê
+- **Dono:** Vanessa. Só fala com o Gerente.
+- **Gerente:** a ser aberto numa conversa nova nesta pasta, com o texto de PASSAGEM_GERENTE.md. Até lá, quem coordena é a conversa antiga, aberta na pasta `carrossel`.
+- **Programador:** ainda não aberto. Decisão 6: escreve no Windows e valida no Mac do namorado.
+- **Skill do método:** `C:\Users\vanes\.claude\skills\app-do-zero` (do namorado; atualizar com `git pull`).
+
+## Onde o app está
+- **Etapa 1 (pesquisa):** quase fechada. Os documentos ficam em `docs/`:
+  - PESQUISA_MERCADO.md;
+  - página de concorrentes https://claude.ai/artifact/YEncTyiapbVLM3TujztVxL (artefato **público**; recomendado tornar privado);
+  - onboarding de 7 concorrentes https://claude.ai/artifact/CP4qJTVSaRwAnRS2YSdmBq (privado);
+  - GUIA_ESTILO_VISUALIZACOES.md;
+  - IMAGENS_LICENCAS.md;
+  - VISUALIZACOES_AUDIO_PLANO.md;
+  - ANALISE_SKILL_APP_DO_ZERO.md;
+  - ESTRUTURA_DO_APP.md (4 abas, ideias da Vanessa sendo compiladas).
+- **Etapa 2 (produto e copy):** aberta.
+- **Nenhum código escrito.** Vanessa: "Aguarde minha aprovação antes de começar a programar."
+
+## Esperando o dono
+1. Responder docs/PERGUNTAS_ETAPA2.md (nome, frase-essência, visual, público, idiomas, fé, áreas, afirmações, preços, grátis × pago, privacidade, voz, música, prazo...).
+2. Preços por país.
+3. Visualizações: voz dos blocos e música (formato decidido: blocos, decisão 17).
+4. Imagens: enviar o e-mail ao Unsplash (rascunho em IMAGENS_LICENCAS.md) e escolher como fazer o pacote inicial.
+5. Tornar privada a página "Concorrentes Vision Board".
+6. Cancelar os testes grátis dos concorrentes:
+   - Vision Board & Goal Tracker, Vision Board++ e Myla até 11/12;
+   - Finch e Stella até 14/12.
+
+## Uso da semana e teto
+Não definido pelo dono.
+
+---
+
+10/12/2026 19:38 · Skill app-do-zero instalada e analisada; decisões 6 a 11.
+
+Dono:
+- "desenvolver aqui pelo Windows e depois validar o que for necessário e indispensável pelo Mac."
+- "Pode criar uma nova pasta do aplicativo. Já vamos criar ali o da tela de início e da tela de bloqueio, a resposta 2. Eu quero já as visualizações em áudio nessa primeira versão [...] E a conta já tem".
+- Sobre imagens: banco de imagens em vez de IA; a IA fica para as visualizações e meditações.
+
+Decidido por ela: 6, 8, 9, 10 e 11 (a 11 condicionada à licença).
+
+Leitura minha (avisada a ela): "nova pasta do aplicativo" = resposta 1A. Gerente em conversa nova nesta pasta, que já existe desde 09/12.
+
+Padrão meu, sem decisão dela: os arquivos DECISOES.md, DIARIO.md e PROXIMAS_VERSOES.md na raiz desta pasta.
+
+Não conferido:
+- licenças da Shutterstock e da Envato (páginas bloquearam);
+- licença estendida do iStock para apps (li só um resumo).
+
+---
+
+10/12/2026 · Estrutura do app ditada pela Vanessa: 4 abas (Perfil, Metas, Vision Board, Visualizações), metas que alimentam os murais, imagens trocando na tela com afirmações, notificação que leva à visualização. Decisões 12 a 16. Vanessa: "conforme eu for tendo aqui as ideias, eu vou te passando".
+
+Padrão meu, sem decisão dela: os 3 níveis do planejamento, a ordem das abas e o roteiro de onboarding de 13 a 15 telas (marcados [proposta] no documento).
+
+Conferido na fonte: o widget da tela de bloqueio é desenhado sem cor (documentação da Apple). Photo Shuffle por álbum: só relatos de terceiros.
+
+---
+
+10/12/2026 · Decisão 17: visualizações só por montagem de blocos na 1.0; personalizada por IA no banco de ideias. Vanessa: "Eu quero seguir inicialmente só com essa opção de montagem por blocos mesmo e sem esse personalizado."
+
+Leitura minha: as afirmações gravadas na voz da pessoa continuam dentro (eram parte da proposta de blocos).
+
+---
+
+10/12/2026 · Vanessa confirmou a pré-seleção de imagens por categoria e os murais prontos montados pela IA com afirmações, além da opção de criar (reforça a decisão 13). O mecanismo foi detalhado em ESTRUTURA_DO_APP.md (coleções curadas no Unsplash + pacote próprio + busca livre). As 20 perguntas da etapa 2, com recomendações, estão em docs/PERGUNTAS_ETAPA2.md.
+
+10/12/2026 · Página de escolha com 3 visuais (A Amanhecer, B Noite estrelada, C Jardim vivo), 8 nomes inventados e 6 frases: https://claude.ai/artifact/6oiDf6dQNYwAqZQTtLxaH8 (privada). Nenhum nome foi pesquisado; a anterioridade fica com a Vanessa. Decisão 19: áudio todo por IA.
+
+10/12/2026 · Vanessa achou os 3 visuais com "carão de vibe code". Pesquisei e redesenhei em 3 direções premium: A Editorial, B Noturno e C Claro, cada uma com a tela de murais e a tela de bloqueio. As regras estão em docs/DESIGN_PRINCIPIOS.md, e a página é a mesma.
+
+10/12/2026 · Vanessa preferiu o nome Lumea. Pesquisa: há app "Lumea: Focus Timer", a Philips Lumea (mesmo público) e registros nas classes 9 e 42 em US, AU, DE, FR, CH e CA (docs/NOME_LUMEA_PESQUISA.md). Ela gostou do layout B e pediu versão clara com verde de base: feita (OpcaoBClaro). Ela vai mandar prints de 2 apps de espiritualidade e astrologia como referência de tipografia.
+
+10/12/2026 · Vanessa mandou 9 prints de 2 apps de referência (espiritualidade e astrologia). Refiz a B clara verde com o topo que se dissolve, o botão largo, cartões com texto na foto e a barra de abas de vidro, mais a troca de 3 pares de fontes. Análise em docs/DESIGN_PRINCIPIOS.md.
+
+10/12/2026 · Transcrevi 2 áudios da Vanessa com o namorado sobre o objetivo do app. Decisões 20-22. Avaliação, abas, mecânica do mural diário e 3 opções de tela inicial em docs/PRODUTO_OBJETIVO_E_MECANICA.md.
+
+10/12/2026 · Visual escolhido: B claro · Verde (decisão 23).
+
+10/12/2026 · Fontes escolhidas: Montserrat + Playfair (decisão 24). Já aplicadas como padrão na tela B claro.
+
+10/12/2026 · Vanessa: "lembre-se de usar as skills [...] e de abrir as novas sessões para ficar tudo separado, para eu conseguir falar, pedir as mudanças aqui e cada sessão fazer o que é necessário".
+- **Leitura minha:** a conversa original (pasta carrossel) passa a ser o Gerente, e isso revê a decisão 7. Os funcionários trabalham na pasta do app.
+- Funcionários abertos:
+  - **Pesquisador (nomes do app)**, no modelo mais capaz com esforço alto. Entrega: docs/pesquisa/NOMES_CANDIDATOS.md.
+  - **Redator (frase-essência e acessos)**, no segundo modelo com esforço médio. Entrega: docs/copy/FRASE_ESSENCIA.md e docs/copy/TEXTOS_ACESSOS.md.
+- Mapa de acessos do iPhone: docs/PERMISSOES_IOS.md.
+- Programador: só depois do "sim" da Vanessa para programar e das etapas 2 e 3 fechadas.
+- A skill app-do-zero não atualiza mais: o repositório no GitHub não foi encontrado em 10/12. A cópia local segue válida.
+
+10/12/2026 · Pesquisador entregou docs/pesquisa/NOMES_CANDIDATOS.md: 1º Miraluz (baixo), 2º Lumivia (médio), 3º Clarea (médio).
+- Conferi o Miraluz no TMView: bate com o relato. Nas classes 9/42 só há a Focuslight (lasers, Suíça e China) e um pedido na Alemanha (35/41/42). O resto do relatório é "segundo ele".
+- Redator entregou docs/copy/FRASE_ESSENCIA.md (opção A + 5 alternativas) e docs/copy/TEXTOS_ACESSOS.md. Ainda não revisei os textos de acesso.
+
+10/12/2026 · Vanessa escolheu Lumea como nome de trabalho (decisão 28) e perguntou o que falta para começar.
+- Conferi o ambiente: a pasta não é um repositório git, o Swift não está instalado no Windows e o GitHub (gh) não está logado.

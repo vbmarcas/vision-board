@@ -1,0 +1,32 @@
+# Segredos: nunca no repositório (decisão 4)
+.env
+.env.*
+*.p12
+*.p8
+*.cer
+*.mobileprovision
+*.pem
+*.key
+**/Secrets.swift
+**/*.xcconfig.local
+GoogleService-Info.plist
+
+# Swift / Xcode
+.build/
+.swiftpm/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+Package.resolved.bak
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Áudios e imagens brutas (grandes; ficam fora até decidir onde guardar)
+/brutos/
+
+# Material de concorrentes (grande e de terceiros): só local
+/docs/onboarding/videos/
+/docs/onboarding/img/

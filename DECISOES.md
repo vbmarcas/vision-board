@@ -1,0 +1,115 @@
+# Registro de decisões
+
+A numeração nunca reinicia. Decisão que muda é riscada e aponta para a nova. Formato: modelo 12 da skill app-do-zero.
+
+1. **Plataforma nativa** (Vanessa, 09/12/2026). O app é Swift/SwiftUI nativo, e não Expo. Motivos: widgets, iCloud sem cadastro, fotos e Mac no roteiro. Base: PESQUISA_MERCADO.md §9.
+2. **Mac do namorado** (Vanessa, 09/12/2026). Vanessa: "Usar o do namorado". Ele é a máquina de build e de teste.
+3. **Só iOS por enquanto** (Vanessa, 09/12/2026). Vanessa: "iOS por enquanto". Android fica para v2, se os números justificarem.
+4. **Repositório** (Vanessa, 09/12/2026). GitHub privado. Nada de senha, chave, certificado ou dado pessoal no repositório.
+5. **Pasta do projeto** (Vanessa, 09/12/2026). `C:\apps\vision-board`, fora do OneDrive. Nunca usar a pasta `carrossel`.
+6. **Onde se desenvolve** (Vanessa, 10/12/2026). Vanessa: "desenvolver aqui pelo Windows e depois validar o que for necessário e indispensável pelo Mac."
+   - As regras do app ficam num pacote Swift que compila e é testado no Windows.
+   - Telas, widgets, assinatura, fotos, build, iPhone e loja exigem o Mac.
+   - Uma checagem curta de compilação roda no GitHub (Mac na nuvem).
+   - As idas ao Mac são agrupadas numa lista por rodada.
+   - Substitui a recomendação "Programador no Mac" da análise da skill.
+7. **Gerente na pasta do app** (Vanessa, 10/12/2026). Vanessa: "Pode criar uma nova pasta do aplicativo." Leitura minha: resposta 1A. A coordenação passa para uma conversa nova aberta em `C:\apps\vision-board`, com o texto de PASSAGEM_GERENTE.md.
+8. **Widgets no 1º envio** (Vanessa, 10/12/2026). Vanessa: "Já vamos criar ali o da tela de início e da tela de bloqueio, a resposta 2." Os dois widgets entram.
+   - Regra da loja (4.4): todo estado do widget tem conteúdo que muda desde o 1º minuto, inclusive antes de existir mural.
+   - [verificar] no aparelho: widget vazio logo após instalar.
+9. **Visualizações em áudio no 1º envio** (Vanessa, 10/12/2026). Vanessa: "Eu quero já as visualizações em áudio nessa primeira versão."
+   - Substitui o item "biblioteca com voz e música → fora" de PESQUISA_MERCADO.md §6.
+   - Estilo em docs/GUIA_ESTILO_VISUALIZACOES.md.
+   - Formato de produção: **o dono decide** (ver DIARIO.md).
+10. **Conta Apple Developer** (Vanessa, 10/12/2026). Vanessa: "a conta já tem, não vai ser necessário abrir." Não se abre conta nova.
+11. **Biblioteca de imagens** (Vanessa, 10/12/2026). Vanessa: "achei essa ideia de ter o banco de dados ali melhor do que [...] gerar com a IA. E aí, para gerar com a IA, seria só as visualizações, as meditações".
+    - As fotos de mural vêm de banco de imagens, e não de IA. A IA fica para os textos das visualizações e meditações.
+    - **Condicionada à licença:** ver docs/IMAGENS_LICENCAS.md (e-mail ao Unsplash e pacote inicial próprio).
+    - Substitui o item "biblioteca própria gerada por IA" de PESQUISA_MERCADO.md §6.
+
+12. **Quatro abas** (Vanessa, 10/12/2026). As abas são Perfil/Ajustes, Metas (planejamento), Vision Board e Visualizações. Detalhe em docs/ESTRUTURA_DO_APP.md. A ordem das abas é **o dono decide**.
+13. **Metas alimentam o mural** (Vanessa, 10/12/2026). Vanessa: "já ter de base essas metas e objetivos. Então já a IA meio que montar ali grupos."
+    - Cada meta gera um grupo de imagens por subtema. A espiritualidade segue a fé da pessoa.
+    - A IA também monta murais prontos a partir do onboarding, e a pessoa pode criar murais novos.
+    - A IA escolhe as imagens; não as desenha (coerente com a 11).
+14. **Imagens e afirmações trocando na tela** (Vanessa, 10/12/2026; é o objetivo original). Na tela de bloqueio, é o Photo Shuffle num álbum do app, com imagens já compostas com a afirmação. Na tela inicial, é o widget com imagens trocando.
+    - Limite da Apple: o app não troca o papel de parede sozinho.
+    - [verificar] no aparelho: se fotos novas do álbum entram no shuffle.
+15. **Notificação leva à visualização** (Vanessa, 10/12/2026). A imagem nova do mural vem com o convite para a visualização daquela área.
+16. **Planejamento faz parte do onboarding, com revisão das metas** (Vanessa, 10/12/2026). A pessoa já define os objetivos no onboarding e depois ajusta e revisa. Os níveis e o ritmo das revisões estão em ESTRUTURA_DO_APP.md; **o dono decide**.
+17. **Visualizações por montagem de blocos** (Vanessa, 10/12/2026). Vanessa: "Eu quero seguir inicialmente só com essa opção de montagem por blocos mesmo e sem esse personalizado. Talvez no futuro, se tiver, aí a gente avalia para incluir no pago."
+    - Na 1.0: blocos gravados uma vez, montados pelo app conforme área, fé, duração e momento do dia; a música toca no iPhone; a pessoa pode gravar as próprias afirmações na própria voz (leitura minha: o item da voz da pessoa estava na proposta e não foi recusado; confirmar com ela).
+    - Sem custo de voz por usuário e sem tela de consentimento de IA para o áudio.
+    - A visualização personalizada por IA vai para o banco de ideias (possível premium futuro).
+    - Fecha o formato da decisão 9.
+18. **Voz e música só por IA ou banco livre** (Vanessa, 10/12/2026). Vanessa: "eu quero tudo de IA ou de banco de dados que a gente possa usar no aplicativo [...] Eu não quero ter que contratar alguém para compor [...] principalmente sem custo."
+    - Sem compositor e sem locutora.
+    - Opções e recomendação em VISUALIZACOES_AUDIO_PLANO.md: música gerada pelo próprio app + texturas por IA aberta; voz Kokoro (grátis) × ElevenLabs Starter, decidida por amostra.
+19. **Áudio todo por IA: voz e fundo** (Vanessa, 10/12/2026). Vanessa: "pode ser o áudio de IA mesmo, para as visualizações em si, o áudio de fundo, se possível", escolhendo o melhor com o menor custo.
+    - **Fundo:** gerado pelo próprio app (custo zero e sem licença de terceiros), mais texturas feitas por IA aberta (Stable Audio, grátis abaixo de US$ 1 mi/ano; conferir o arquivo de licença).
+    - **Voz:** piloto com Kokoro (grátis) × ElevenLabs Starter (US$ 6 a 24 no total). Fica a mais barata que passar no teste de ouvido.
+
+20. **Objetivo e diferencial** (Vanessa e o namorado, áudios de 10/12/2026).
+    - Resultado: "atingir seus objetivos e seus sonhos". Palavra: **Manifestação**.
+    - Três pilares: planejamento, vision board que muda todo dia e visualizações.
+    - O planejamento gera os murais. Várias metas por mural, com ranking de prioridade e **foco do mês** dando peso às imagens.
+21. **Abas** (Vanessa, 10/12/2026; substitui a 12). Proposta Claude: **Hoje · Metas · Murais · Ouvir (Visualizações) · Você**.
+    - A primeira tela é visual: mural do dia.
+    - Visualizações gerais (ansiedade, poder pessoal) e as das metas.
+22. **Meta nova oferece gerar murais novos com ela** (Vanessa, 10/12/2026). Mais o botão "Gerar novos" sempre disponível na aba Murais. Mecânica em docs/PRODUTO_OBJETIVO_E_MECANICA.md.
+
+23. **Visual escolhido: B claro · Verde** (Vanessa e o namorado, 10/12/2026). O que define o visual:
+    - fundo névoa claro, com verde-floresta de base e azul-lago de apoio;
+    - topo com foto que se dissolve no fundo;
+    - botão largo;
+    - cartões com o texto sobre a foto;
+    - barra de abas de vidro flutuante.
+
+    Página: https://claude.ai/artifact/6oiDf6dQNYwAqZQTtLxaH8#artboard-OpcaoBClaro. O par de fontes ainda está em aberto.
+
+24. **Fontes: Montserrat + Playfair Display** (Vanessa, 10/12/2026).
+    - Montserrat na interface (textos, botões, títulos de seção em maiúsculas).
+    - Playfair Display nos títulos dos murais e nas afirmações (itálico).
+    - As duas são do Google Fonts, com licença livre (OFL), e podem ser embutidas no app sem custo.
+
+25. **Este chat é o Gerente** (Vanessa, 10/12/2026; revê a 7, leitura minha). Ela fala e pede mudanças aqui. Cada funcionário é uma sessão separada na pasta C:\apps\vision-board.
+
+26. **Linguagem neutra e espiritualista, sem religião** (Vanessa, 10/12/2026). Vanessa: "quero que seja uma linguagem neutra, nem cristã, nem nada [...] não também 100% científico [...] mais espiritualista, assim, que abrace tudo." Substitui os três níveis de fé.
+    - Leitura minha: vale para todos os textos, afirmações e áudios do app.
+    - Imagens de fé (oração, igreja, Jesus) continuam no banco e aparecem só quando a meta da própria pessoa fala disso. Confirmar com a Vanessa.
+27. **Papel de parede que muda sozinho:** caminho principal é o Photo Shuffle por álbum. Opção avançada: automação do Atalhos com a ação "Mural do dia". Nenhum app pode trocar o papel de parede sozinho (docs/TROCAR_PAPEL_DE_PAREDE.md).
+
+28. **Nome de trabalho: Lumea** (Vanessa, 10/12/2026). Vanessa: "Vamos começar com o Lumea mesmo, porque eu fiz a pesquisa aqui no Brasil e tem uma boa viabilidade aqui [...] depois eu vejo se a gente vai mudar ou se vai manter".
+    - O nome fica num só lugar do código, para trocar fácil.
+    - Na loja, o nome sozinho já está ocupado ("Lumea: Focus Timer"), então ele precisa de um complemento, ex.: "Lumea: Vision Board e Metas".
+    - Alternativas guardadas em docs/pesquisa/NOMES_CANDIDATOS.md.
+
+29. **"ok em tudo"** (Vanessa, 10/12/2026). Aprovadas as recomendações de docs/PERGUNTAS_ETAPA2.md e as da mensagem anterior, com estes ajustes de leitura minha, porque decisões mais novas mandam:
+    - **Público:** adultos de 25 a 45 anos, maioria mulheres, com visual que serve também para homens.
+    - **Idiomas:** português e inglês no lançamento (Brasil e EUA). O espanhol vem logo depois.
+    - **Fé:** a 26 manda: linguagem neutra e espiritualista. Os três níveis de fé caem.
+    - **Áreas da vida:** Saúde e corpo · Finanças · Carreira · Amor · Família · Espiritualidade · Casa · Viagens · Desenvolvimento pessoal · Lazer.
+    - **Afirmações:** na 1ª pessoa e no presente, sem promessa mágica e em linguagem neutra (sem citar Deus, pela 26). A IA escreve a partir da meta, e há uma biblioteca fixa de cerca de 30 por área, aprovada pela Vanessa.
+    - **Notificações:** 1 por dia, de manhã; a pessoa ajusta de 0 a 3.
+    - **Visualizações:** versões de 3, 7 e 12 minutos.
+    - **Preços:** EUA US$ 39,99/ano com 7 dias grátis ou US$ 7,99/mês; Brasil R$ 129,90/ano ou R$ 24,90/mês. Sem plano semanal.
+    - **Grátis:** 1 mural, 3 metas, widgets, Photo Shuffle e 2 visualizações por área.
+    - **Pago:** murais e metas ilimitados, todas as visualizações, murais prontos pela IA e revisões guiadas.
+    - **Privacidade:** "Seus sonhos, metas e fotos ficam no seu iPhone e no seu iCloud. Só o texto das metas vai para a nossa IA, quando você autoriza, para montar seu plano e seu mural."
+    - **Login:** sem login; os dados ficam no iCloud da pessoa.
+    - **Pacote próprio de imagens:** gerado por IA uma vez, sem rostos.
+    - **E-mail ao Unsplash:** enviar já. A Vanessa envia o rascunho de docs/IMAGENS_LICENCAS.md.
+    - **Prazo:** desenvolvimento de janeiro a abril; lançamento em maio/2027.
+    - **Abas:** a 21 manda: Hoje · Metas · Murais · Ouvir · Você. Níveis: Sonho → Meta → Plano de ação.
+    - **Tela inicial:** opção A (mural do dia, foco do mês e ações de hoje), com "Ritual da manhã" como botão.
+    - **Frase central:** opção A do Redator, PROVISÓRIA. "Atinja seus objetivos e seus sonhos: seu plano cria um vision board novo todo dia." / "Reach your goals and dreams: your plan creates a new vision board every day."
+30. **Programar a base: aprovado** (Vanessa, 10/12/2026).
+    - Pergunta: "Posso instalar o Swift agora e, depois do seu login no GitHub, abrir o Programador para começar a base?"
+    - Resposta da Vanessa: "Sim, pode".
+    - A base são as regras do app num pacote Swift testado no Windows (decisão 6). As telas esperam os esboços aprovados (etapa 3).
+
+## Em aberto
+- Esboços de cada tela do 1º envio (etapa 3): onboarding, Hoje, Metas, Murais, Ouvir, Você, assinatura, widgets e "gerar murais".
+- Voz dos blocos: Kokoro × ElevenLabs (por amostra).
+- Imagens de fé só quando a meta pede (leitura da 26; confirmar).
+- Nome definitivo (Lumea é de trabalho; busca no USPTO e em Singapura com a Vanessa).

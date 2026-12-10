@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Onboarding dos concorrentes</title>
+<meta name="claude:search" content="Onboarding dos apps concorrentes Life Reset e Stella, tela por tela, lado a lado em colunas verticais: perguntas do quiz, permissões, telas de carregamento, compromisso, paywall e ofertas de desconto. Inclui o mapa de etapas de cada app e o que aproveitar no onboarding do app de vision board.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a founder studying competitor onboardings to design her own
+   IDEA a storyboard wall: one vertical strip of phone screens per app, side by side
+   PICTURE the screens themselves, with a coloured step map above each strip
+   COLOUR same system as the competitor page: deep green band, lime, coral; step types get distinct hues
+   TYPE Inter Tight 700 + Inter
+   LAYOUT finding + step maps first; then the strips in columns; phone: columns stay side by side, narrower */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1412);--ink:light-dark(#0f1714,#e8efec);--mute:light-dark(#55635e,#9aaba5);--line:light-dark(#dfe6e3,#24322d);--deep:#00463c;--lime:#e6f5c8;--coral:#ff6f59;--card:light-dark(#f5f8f7,#131f1b)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(28px,4.2vw,46px);text-wrap:balance;max-width:24ch}
+h2{font-size:clamp(22px,2.8vw,32px);text-wrap:balance;max-width:36ch}
+h3{font-size:19px}
+.band{padding:clamp(26px,4vw,52px) max(5vw,14px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--deep);color:#fff}
+.top p{color:#d6ebe3;max-width:64ch;margin:14px 0 0}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));margin-top:24px;border-top:1px solid #2f6e62}
+.figs div{padding:14px 16px 4px 0}
+.figs b{display:block;font:700 clamp(24px,3vw,34px)/1 "Inter Tight",sans-serif;color:var(--lime)}
+.figs span{font-size:14px;color:#cfe5dc}
+.lede{color:var(--mute);max-width:70ch;margin:10px 0 20px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin:14px 0 0}
+.legend span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;background:var(--c);margin-right:5px;vertical-align:-1px}
+.map{margin-top:18px}
+.map h3{margin:16px 0 6px}
+.strip{display:flex;gap:2px;flex-wrap:wrap}
+.strip a{display:block;width:clamp(12px,1.9vw,20px);height:30px;border-radius:3px;background:var(--c)}
+.strip a:hover,.strip a:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr));gap:14px;margin-top:6px}
+.cmp div{background:var(--card);border-radius:12px;padding:16px}
+.cmp ul{margin:8px 0 0;padding-left:18px}
+.cmp li{margin:4px 0}
+.take{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:12px;margin-top:14px}
+.take div{border:1px solid var(--line);border-left:4px solid var(--coral);border-radius:10px;padding:12px 14px}
+.take b{display:block;margin-bottom:2px}
+.take p{margin:0;font-size:14px;color:var(--mute)}
+.cols{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(210px,1fr);gap:clamp(10px,2vw,26px);overflow-x:auto;padding-bottom:12px}
+@media(max-width:700px){.cols{grid-auto-columns:170px}}
+.colh{position:static}
+.colh{position:sticky;top:0;z-index:3;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line);margin-bottom:12px}
+.colh small{display:block;color:var(--mute);font-size:13px;font-weight:400;font-family:Inter,sans-serif;letter-spacing:0}
+.scr{margin:0 0 22px;scroll-margin-top:70px}
+.scr .h{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:13px}
+.scr .n{font:700 15px "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+.tag{padding:2px 8px;border-radius:999px;background:var(--c);color:#111;font-weight:600;font-size:12px;white-space:nowrap}
+.scr img{display:block;width:100%;max-width:300px;aspect-ratio:360/783;object-fit:cover;border-radius:18px;border:1px solid var(--line);background:var(--card)}
+.scr p{margin:6px 0 0;font-size:14px;line-height:1.4;max-width:300px}
+.gap{border:1px dashed var(--coral);border-radius:18px;max-width:300px;aspect-ratio:360/420;display:grid;place-items:center;text-align:center;padding:18px;font-size:14px;color:var(--mute)}
+.foot{font-size:13px;color:var(--mute)}
+@media(max-width:560px){.scr p{font-size:13px}.tag{font-size:11px}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+<h1>O paywall vem entre a 6ª e a 47ª tela; quem cobra mais tarde já entregou algo pessoal antes</h1>
+<p>Onboardings gravados no iPhone em 09/12/2026, tela por tela, na ordem em que aparecem. Life Reset usa múltipla escolha rápida, dados do Apple Saúde e um "contrato" antes de cobrar. Stella faz perguntas abertas e cobra antes de mostrar o produto. Aya mistura toque e texto (até por voz), toca a primeira história personalizada e só depois mostra um paywall que dá para fechar. Finch faz você chocar um bichinho, exige conta logo no início e oferece 50% "só nesta tela". Os dois vision boards diretos mostram o paywall logo (um antes de qualquer pergunta, o outro ao gerar o "filme" do quadro). Myla, a mais próxima da sua ideia, faz 12 telas em tom de conversa e cobra US$ 39,99/ano.</p>
+<div class="figs">
+<div><b>46</b><span>telas no Life Reset antes do paywall</span></div>
+<div><b>25</b><span>telas no Stella antes do paywall</span></div>
+<div><b>39</b><span>telas no Aya antes do paywall (que pode ser fechado)</span></div>
+<div><b>25</b><span>telas no Finch antes do paywall</span></div>
+<div><b>5</b><span>telas no Vision Board &amp; Goal Tracker antes do paywall</span></div>
+<div><b>12</b><span>telas na Myla antes do paywall</span></div>
+<div><b>R$ 149,90</b><span>oferta de 50% do Life Reset ao recusar (cheio: R$ 299,90/ano)</span></div>
+<div><b>R$ 49,90</b><span>por semana no Stella, depois de 7 dias grátis</span></div>
+<div><b>R$ 38,99</b><span>por mês no Aya, sem teste grátis</span></div>
+<div><b>R$ 199,90</b><span>por ano no Finch, depois de 7 dias grátis ("de R$ 399,90")</span></div>
+</div>
+</div></header>
+
+<section class="band"><div class="wrap">
+<h2>Mapa das etapas: cada quadradinho é uma tela</h2>
+<p class="lede">Toque num quadradinho para ir à tela. As cores mostram para que serve cada tela.</p>
+<div class="map" id="map"></div>
+<div class="legend" id="leg"></div>
+
+<h3 style="margin-top:34px">Como cada um conduz</h3>
+<div class="cmp">
+<div><h3>Life Reset</h3><ul>
+<li>Abre com a promessa ("Reinicie sua vida") e prova social: 1,5 milhão de resets.</li>
+<li>Cerca de 20 perguntas de toque único ou múltipla escolha, com barra de "classes" mostrando o avanço.</li>
+<li>Pede o Apple Saúde e já devolve os seus passos e o seu horário de sono no plano.</li>
+<li>Telas de "carregando" com porcentagem e 2 milhões de downloads, e "Nós te ouvimos" citando suas respostas.</li>
+<li>Pede avaliação 5 estrelas e notificações <em>antes</em> do paywall.</li>
+<li>Resultado ("O Buscador"), escolha de meta de dias com % de quem escolheu, e um contrato assinado com a digital.</li>
+<li>Paywall: 3 meses R$ 199,90 ou anual R$ 299,90, com garantia "conclua 70% e é grátis". Ao recusar: pacote de cartas, contador de 30 minutos e 50% off.</li>
+</ul></div>
+<div><h3>Stella</h3><ul>
+<li>Abre dizendo que as respostas são confidenciais; login com a Apple é opcional.</li>
+<li>Perguntas abertas digitadas: nome, cidade, idade, sexualidade, filhos, par, trabalho, passado, sonho.</li>
+<li>A IA responde a cada uma pelo nome ("Que lindo. Boas-vindas, Vanessa").</li>
+<li>Poucas escolhas por toque: filhos, situação amorosa, tipo de casa.</li>
+<li>Mostra a tela inicial já montada atrás do paywall.</li>
+<li>Paywall em forma de "mensagem da equipe": 7 dias grátis, depois R$ 49,90 por semana. Não há outro plano.</li>
+<li>Só pede a conta (login com a Apple) depois da compra; aí entrega histórias em áudio com o nome dela e das pessoas citadas.</li>
+</ul></div>
+<div><h3>Aya</h3><ul>
+<li>Abre como uma pessoa: "Oi. Eu sou a Aya. Você está aqui por amor." Ilustração simples em cada tela.</li>
+<li>Pede um <em>código</em> logo no início: é como rastreia as criadoras que indicam o app.</li>
+<li>Foco no relacionamento: nome do par, o que sente, o que quer, o que atrapalha, linguagem do amor.</li>
+<li>Depois de cada resposta, uma frase curta de acolhimento ("Um amor bom sempre cresce").</li>
+<li>"Imagine que você acorda amanhã..." com mínimo de caracteres e opção de falar em vez de digitar (pede microfone e reconhecimento de fala nessa hora).</li>
+<li>Pergunta o melhor horário para ouvir e só então pede notificações.</li>
+<li>Gera e toca o primeiro episódio em áudio ("Cada palavra que você escreveu vai fazer parte disso") <em>antes</em> do paywall.</li>
+<li>Paywall simples: "Vamos fazer [nome do par] ser seu", R$ 38,99/mês, com X para fechar e seguir usando o app.</li>
+</ul></div>
+<div><h3>Finch</h3><ul>
+<li>Começa com uma escolha lúdica: o ovo do seu bichinho. Em seguida <em>exige conta</em> (telefone ou e-mail, código e senha) antes de chocar.</li>
+<li>Você dá nome, pronome e uma qualidade ao bichinho; ele fala com você em balões e ganha pontos com as suas respostas.</li>
+<li>Pede notificações cedo, com uma prévia do lembrete ("Lembre de beber água").</li>
+<li>Cerca de 12 perguntas de toque sobre sono, energia, estresse, apoio, saúde mental (com "prefiro não responder") e procrastinação.</li>
+<li>Monta um "plano inicial" com metas fáceis (levantar da cama, escovar os dentes, beber água).</li>
+<li>Paywall "oferta única": 7 dias grátis, R$ 199,90/ano riscando R$ 399,90, "a oferta expira quando você sair desta tela". Linha do tempo do teste (hoje, dia 5 lembrete, dia 7 cobrança).</li>
+<li>Depois: meta de sequência de dias, convite para o widget ("4× mais chance de manter o hábito"), missões, loja e indicação de amigas.</li>
+</ul></div>
+<div><h3>Vision Board &amp; Goal Tracker</h3><ul>
+<li>Só um carrossel de 5 benefícios e já o paywall: anual R$ 129,90 com 3 dias grátis ou semanal R$ 14,90. O X aparece com atraso.</li>
+<li>Nenhuma pergunta: o editor abre com um modelo "2026" em grade.</li>
+<li>Quadro pronto vira papel de parede, widget ou imagem para compartilhar.</li>
+<li>Metas com emoji, data, horário e lembrete; convite para widget na tela de bloqueio.</li>
+</ul></div>
+<div><h3>Vision Board++</h3><ul>
+<li>Carrossel curto, depois pede notificações e abre o editor direto.</li>
+<li>Duas perguntas (sexo e temas) para sugerir imagens do Unsplash por tema.</li>
+<li>Biblioteca de afirmações por categoria; parte bloqueada ("mais de 1000").</li>
+<li>O momento do paywall é o "filme do quadro": vídeo com as imagens, afirmações e música. R$ 99,90/ano ou 3 dias grátis e depois R$ 14,90/semana, com "Peça um desconto".</li>
+<li>Depois: widget, objetivos com passos, diário de gratidão e perguntas mensais.</li>
+</ul></div>
+<div><h3>Myla</h3><ul>
+<li>Promessa clara: "torne-se a pessoa", 90 segundos de perguntas, uma prática diária.</li>
+<li>Uma pergunta aberta central ("se nada te impedisse...") com exemplos para tocar, depois "eu ouvi" citando a frase.</li>
+<li>Perguntas curtas de prontidão e bloqueios, "sem julgamento".</li>
+<li>Escreve "sua primeira afirmação na sua voz" e monta a rotina manhã, meio-dia e noite.</li>
+<li>Paywall elegante com a frase da pessoa no topo, linha do tempo do teste e lembrete antes da cobrança: US$ 39,99/ano (R$ 199,90 no Brasil).</li>
+<li>No app: quadro de visão por tema, método 369 falado em voz alta, frequências, check-in de humor e gratidão.</li>
+</ul></div>
+</div>
+
+<h3 style="margin-top:34px">O que levar para o seu onboarding</h3>
+<div class="take">
+<div><b>Devolver a resposta na hora</b><p>Os dois usam o que você respondeu: Life Reset cita suas frases, Stella responde pelo nome. É o que faz o quiz parecer personalizado.</p></div>
+<div><b>Misturar toque e texto</b><p>Toque único deixa o quiz rápido (Life Reset). Uma ou duas perguntas abertas sobre o sonho alimentam a IA e o quadro (Stella).</p></div>
+<div><b>Mostrar o quadro antes de cobrar</b><p>Stella mostra a tela pronta atrás do paywall; Aya toca um episódio inteiro antes de cobrar. No seu app, o vision board montado com as respostas pode ser o momento do paywall.</p></div>
+<div><b>Compromisso simples</b><p>A escolha de meta com "% escolheu isto" e o contrato do Life Reset geram compromisso. Dá para adaptar como "minha intenção para 2027".</p></div>
+<div><b>Não copiar a pressão</b><p>Contador regressivo, "Você nunca mais verá isto" e cobrança semanal funcionam no curto prazo, mas são as reclamações nº 1 do nicho. Preferir oferta clara e teste anual.</p></div>
+<div><b>Pedir permissões com motivo</b><p>Life Reset explica o Apple Saúde antes da janela da Apple. Aya pede microfone só quando a pessoa toca para falar, e notificações depois de ela escolher o horário. Faça o mesmo com fotos e lembretes.</p></div>
+</div>
+</div></section>
+
+<section class="band" style="background:var(--card);padding-top:20px"><div class="cols" id="cols"></div>
+<p class="foot" style="max-width:1240px;margin:20px auto 0">Telas repetidas (a mesma pergunta antes e depois de marcar, rolagem) foram removidas; ficou a versão com a resposta marcada. A tela de pagamento da Apple no Stella foi omitida porque mostra o cartão e o e-mail. As telas de conta, compra e galeria de fotos (Finch, vision boards e Myla) também foram omitidas. As telas são dos apps Life Reset, Stella, Aya, Finch, Vision Board &amp; Goal Tracker, Vision Board++ e Myla e servem só como referência interna de estudo; não reproduzir o visual, os textos ou as personagens no app.</p>
+</section>
+
+<script>
+{
+const T={
+ab:['Abertura','#bfe3d6'],q:['Pergunta de toque','#e6f5c8'],tx:['Pergunta aberta','#f7e08a'],ia:['Resposta personalizada','#c9b8f5'],
+pm:['Permissão','#9ed0f5'],ld:['Carregando / prova social','#d9dedc'],rs:['Plano / resultado','#7fd9b9'],cm:['Compromisso','#ffb38a'],
+av:['Pedido de avaliação','#f5c2e0'],pw:['Paywall','#ff6f59'],of:['Oferta / retenção','#ff9f8f'],ct:['Conta','#a8b4f0'],ap:['Dentro do app','#cfd6d3']};
+const LR=[
+['002','ab','Promessa "Reinicie sua vida" + 1,5 milhão de resets. Botão "Aceitar o desafio".'],
+['003','q','Idade (faixas). Seletor de idioma no topo.'],
+['004','q','Onde ouviu falar do app (atribuição de canal).'],
+['005','q','Como descreveria sua vida atualmente.'],
+['009','q','Áreas que precisam de atenção (até 3).'],
+['010','q','Principal objetivo de saúde. Barra de "classes" mostra o progresso do quiz.'],
+['011','q','O que mais te impede.'],
+['019','q','Limitações físicas (várias opções).'],
+['020','tx','"Há mais alguma coisa?" Texto opcional, com "Pular".'],
+['021','q','A que você tem acesso (piscina, academia, bicicleta).'],
+['022','rs','Plano adaptado ao corpo: caminhada e ioga, com o motivo.'],
+['024','q','Onde está na carreira.'],
+['025','q','Última vez que sentiu orgulho de si.'],
+['026','q','Como descreve o seu sono.'],
+['027','q','A que horas gostaria de acordar.'],
+['028','q','Hábitos alimentares.'],
+['029','q','O que mais parece com você (disciplina).'],
+['030','q','O que é mais verdadeiro para você.'],
+['032','q','O que importa mais agora (até 3).'],
+['034','q','Onde costuma passar o tempo livre.'],
+['035','q','Confiança em manter a rotina por 7 dias (escala de 1 a 10).'],
+['037','q','Vícios (fumar, pornografia, álcool, videogame...).'],
+['038','q','Como gosta de ser desafiado.'],
+['039','pm','Explica a conexão com o Apple Saúde antes de pedir: "somente leitura".'],
+['040','pm','Janela da Apple: acesso aos dados de Saúde.'],
+['041','pm','Janela da Apple: período do histórico.'],
+['042','rs','"Seu ponto de partida": mostra os passos reais do celular.'],
+['043','rs','"Ajustamos seu plano" com o horário real de dormir e a caminhada.'],
+['044','ld','"Iniciando seu arquivo" 20%, com 2 milhões de downloads e nota 4,7.'],
+['045','pm','Janela da Apple de rastreamento (ATT) no meio do carregamento.'],
+['046','ia','"Nós te ouvimos": cartões citando as respostas.'],
+['048','rs','Passos do dia 1 (celular fora do quarto, uma atividade física).'],
+['050','rs','Diagnóstico com radar: corpo, mente, propósito, conexão.'],
+['051','rs','Como funciona: faça na vida real, suba de nível.'],
+['052','rs','Missões com ganhos em % (energia, atenção).'],
+['053','av','Pede avaliação de 5 estrelas, com depoimento de usuária.'],
+['054','pm','Notificações: 3 tipos ligados por padrão.'],
+['057','ld','"Forjando sua campanha de 10 semanas" 70%.'],
+['058','cm','"Pronto para o desafio?" com a data do dia 66 (12/02/2027).'],
+['060','rs','Seu tipo: "O Buscador", com o nome da usuária no topo.'],
+['061','rs','Arquivo de desafiante: radar do dia 1 ao dia 66.'],
+['062','cm','Escolher a sequência (7/14/30/50 dias) com % de quem escolheu cada uma.'],
+['063','cm','"Sele o contrato" com o nome e a digital.'],
+['064','rs','Perfil de jogador com nível e personagem.'],
+['065','rs','Programa da semana: tarefas e frequência.'],
+['066','rs','Acesso ao sistema: o que está incluído.'],
+['067','pw','Paywall: 3 meses R$ 199,90 ou anual R$ 299,90. Garantia: conclua 70% e é grátis. "31 pessoas começaram na última hora".'],
+['068','of','Ao fechar: "Winter Arc 2026", pacote de 3 cartas para abrir.'],
+['069','of','Carta 1: perfil do jogador.'],
+['071','of','Oferta com contador de 30 min: 50% off, R$ 149,90/ano.'],
+['072','of','"Tem certeza? Você nunca mais verá isto."'],
+['073','pw','Volta ao paywall, agora com o contador.'],
+];
+const ST=[
+['002','ab','"Antes de começar, tenho algumas perguntas..." Tudo confidencial. Login com a Apple opcional.'],
+['004','tx','Como devo te chamar?'],
+['005','ia','"Que lindo. Boas-vindas, Vanessa."'],
+['006','tx','Onde você mora?'],
+['008','tx','Quantos anos você tem?'],
+['010','tx','Qual é a sua sexualidade?'],
+['011','q','Você tem filhos? (Sim/Não)'],
+['012','tx','A coisa mais importante que está manifestando agora.'],
+['014','tx','Por que isso importa tanto agora?'],
+['015','ia','Resposta empática, pelo nome.'],
+['016','tx','Maior obstáculo no caminho.'],
+['017','ia','Resposta empática ao obstáculo.'],
+['018','q','Situação amorosa (4 opções).'],
+['019','tx','Nome do par.'],
+['021','tx','O que mais admira nessa pessoa.'],
+['023','tx','Pessoas que o Stella deve conhecer (lista, com "Adicionar pessoa").'],
+['025','tx','Com o que você trabalha?'],
+['027','tx','O que eu deveria saber para te entender melhor?'],
+['029','tx','Algo do passado que ainda influencia você?'],
+['030','ia','"Agora sonhe um pouco maior. Não seja realista."'],
+['031','tx','Na vida dos sonhos, onde você mora?'],
+['034','q','Tipo de casa dos sonhos (chips).'],
+['036','tx','O que quer sentir mais no relacionamento?'],
+['037','ia','"É lindo ver como você já reconhece tudo o que deseja."'],
+['038','rs','Tela inicial já montada aparece por trás, antes do paywall.'],
+['039','pw','Paywall "Uma mensagem da equipe": teste grátis de 7 dias, depois R$ 49,90 por semana.'],
+['','pw','Janela de compra da Apple (omitida: mostra cartão e e-mail). Assinatura semanal com 1 semana grátis.'],
+['043','pw','"Processo completo. Sua compra foi realizada."'],
+['045','ct','Só agora: "Salve suas histórias" com login da Apple.'],
+['047','ct','"Tudo pronto. Sua conta agora está salva."'],
+['048','ap','Início: "o que você quer manifestar?" e histórias "Para você".'],
+['051','ap','"Compondo sua história" (IA gerando o áudio).'],
+['052','ap','Player: história narrada com a cidade e o sonho dela.'],
+['058','ap','"Seus desejos": cartões gerados a partir das respostas.'],
+['062','ap','Biblioteca: afirmações, frequências, meditações.'],
+['074','ap','Sequência: dia 1 feito.'],
+];
+const AY=[
+['002','ab','"Oi. Eu sou a Aya. Você está aqui por amor." Aceite dos termos no botão.'],
+['003','ab','"Preciso te fazer algumas perguntas. Nada do que você disser sai daqui."'],
+['004','tx','Qual é o seu nome?'],
+['005','ia','"Vanessa... Lindo nome."'],
+['006','tx','"E você tem um código?" (código de criadora parceira; dá para tocar em Não).'],
+['007','tx','Em que cidade você está? (com Pular)'],
+['009','tx','Qual é o nome dele? (depois de perguntar a vida amorosa)'],
+['011','ia','"Você está pronta?" Cartão com a frase: pronta para manifestar mais amor com ele.'],
+['022','q','Quando pensa em vocês dois agora, você sente...'],
+['021','ia','"Um amor bom sempre cresce."'],
+['023','ia','"Então, vamos fazer durar."'],
+['024','q','O que você quer mais com ele? (até 3)'],
+['016','tx','"Outra coisa": com suas próprias palavras.'],
+['026','q','O que está no seu caminho? (até 3)'],
+['027','ia','"Vamos fazer os dias comuns parecerem novos outra vez."'],
+['028','q','O que você quer manifestar com ele? (até 3)'],
+['029','ia','"Alguém ao seu lado, sempre. Vamos construir isso."'],
+['030','ia','"Aqui está o que ouvi, Vanessa." Resumo das respostas.'],
+['031','ia','"É aqui que você está agora. Agora, vá..."'],
+['032','ia','"Esquece o que é possível. Agora sonha mais."'],
+['034','tx','"Imagine que você acorda amanhã... Descreva seu dia." Pede um mínimo de caracteres.'],
+['035','pm','Janela da Apple: reconhecimento de fala (ao tocar no microfone).'],
+['036','pm','Janela da Apple: microfone.'],
+['039','tx','Respondendo por voz: o texto aparece enquanto fala.'],
+['040','tx','Botão "Usar este futuro".'],
+['042','tx','Seu momento favorito com ele no futuro.'],
+['044','tx','Qual é o próximo grande passo para vocês?'],
+['046','tx','Como é a sua casa na vida que você quer?'],
+['047','ia','"Agora, Vanessa... me conte sobre você."'],
+['049','q','Qual é a sua linguagem do amor? (até 3)'],
+['050','q','Trabalho, estudo ou nenhum dos dois.'],
+['051','tx','Com o que você trabalha? Gosta do que faz?'],
+['053','tx','Como você adoraria que fosse o seu trabalho?'],
+['055','tx','O que tira o seu sono? (a IA sugere um texto a partir das respostas)'],
+['056','ia','"Isso pediu coragem, Vanessa. Você é mais forte..."'],
+['057','ld','"Cada palavra que você escreveu vai fazer parte disso." Gerando o 1º episódio.'],
+['058','q','Quando você quer ouvir todo dia? (antes de dormir, ao acordar, depois do almoço)'],
+['059','pm','Janela da Apple: notificações, logo depois de escolher o horário.'],
+['061','rs','Toca o 1º episódio em áudio, uma história com os dois, antes de cobrar.'],
+['062','pw','Paywall: "Vamos fazer [nome dele] ser seu". R$ 38,99/mês, sem teste. X discreto para fechar.'],
+['063','ap','Fechou o paywall: o episódio continua tocando.'],
+['065','ap','Início: episódio do dia, seu círculo (pessoas), continuar ouvindo.'],
+['066','pm','Janela da Apple de rastreamento (ATT), já dentro do app.'],
+['069','ap','Biblioteca: subliminares, afirmações, manifestações de criadoras, ASMR.'],
+['075','ap','"Seu mural" com o que você quer atrair.'],
+['082','ap','Perfil: o texto que ela escreveu sobre o futuro aparece como "o que você está chamando".'],
+];
+const FI=[
+['001','ab','"Escolha seu ovo": seleção lúdica do bichinho.'],
+['002','ct','Conta obrigatória antes de chocar: telefone ou e-mail.'],
+['','ct','Código enviado por e-mail (telas omitidas: mostram o e-mail e a caixa de entrada).'],
+['014','ct','Criar senha.'],
+['016','q','"Você chocou um passarinho!" Escolha do pronome dele.'],
+['018','tx','Dê um nome ao bichinho (com sugestão "Shuffle").'],
+['019','q','Escolha uma qualidade para ele (curiosidade, resiliência...).'],
+['020','tx','O bichinho pergunta o seu nome.'],
+['021','q','"O que é autocuidado?" Duas respostas em balões coloridos.'],
+['022','ia','"Quando você se cuida, cuida de mim também!" Ganha +5,1 de Lógica.'],
+['023','pm','Prévia do lembrete do bichinho antes de pedir notificações.'],
+['024','pm','Janela da Apple: notificações.'],
+['025','ia','"Vamos conhecer você!" Abre o bloco de perguntas com barra de progresso.'],
+['026','q','Idade (faixas).'],
+['027','q','Quantas horas dorme.'],
+['028','q','Facilidade para levantar da cama.'],
+['029','q','Quão ativa é durante o dia.'],
+['030','q','Com que frequência se sente sobrecarregada.'],
+['031','q','Com quantas pessoas pode contar.'],
+['032','q','Satisfação com a rotina atual.'],
+['034','q','Desafios de saúde mental (inclui "não tenho certeza" e "prefiro não responder").'],
+['038','q','Em quais áreas quer apoio.'],
+['040','q','No que costuma procrastinar.'],
+['043','q','Por que adia as coisas.'],
+['044','rs','"Plano inicial da Vanessa": 7 metas fáceis com o bichinho.'],
+['045','pw','Paywall "oferta única aplicada": 7 dias grátis, R$ 199,90/ano (riscado R$ 399,90). "Expira ao sair desta tela."'],
+['','pw','Janela de compra da Apple (omitida: mostra cartão e e-mail).'],
+['055','pw','"Seu teste de 7 dias começou!" Convites para Discord e Facebook.'],
+['056','ap','Dia 1: "Ajude o bichinho a ganhar energia hoje".'],
+['058','ap','Sequência: 1 dia.'],
+['060','cm','Meta de sequência: 2, 5, 7 ou 14 dias seguidos.'],
+['061','pm','Convite para o widget: "4× mais chance de manter os hábitos", com passo a passo.'],
+['065','ap','Início: metas do dia, energia do bichinho, aventura.'],
+['069','ap','O bichinho cresce ("Evolua para filhote").'],
+['074','ap','"Metas de hoje concluídas!"'],
+['075','ap','Missões diárias e temporada de dezembro.'],
+['080','ap','Loja de roupas e móveis com moedas do app.'],
+['084','ap','Indique amigas e ganhe recompensas.'],
+['090','ap','Nova meta: escolher a área de autocuidado.'],
+];
+const BD=[
+['001','ab','Carrossel de benefícios 1: "Manifeste seus objetivos" com nota 4,7 e 500 mil downloads.'],
+['002','ab','Carrossel 2: transformar sonhos em planos (metas).'],
+['003','ab','Carrossel 3: afirmações diárias com estética personalizada.'],
+['004','ab','Carrossel 4: widgets na tela inicial e de bloqueio.'],
+['005','ab','Carrossel 5: lembretes e quadros compartilhados com amigas.'],
+['007','pw','Paywall logo depois do carrossel: anual com 3 dias grátis (R$ 129,90/ano, "economize 87%") ou semanal R$ 14,90. "Made in USA". X aparece com atraso.'],
+['','pw','Janela de compra da Apple (omitida: mostra cartão e e-mail).'],
+['013','pw','"Processo completo." Assinatura feita.'],
+['015','ap','Editor já abre com um modelo "2026" em grade: "Toque em + para adicionar".'],
+['016','ap','Quadro sendo montado com fotos e frases.'],
+['025','ap','Adicionar: foto do rolo da câmera ou frase.'],
+['031','ap','Quadro pronto: salvar, papel de parede, widget, compartilhar.'],
+['032','ap','Início com o quadro e banner "Desbloquear quadros ilimitados".'],
+['034','ap','Nova meta: ligar a um quadro, data, horário e lembrete.'],
+['036','ap','Definir horário da meta.'],
+['037','pm','Lembrete da meta (permissão de notificação no uso).'],
+['039','ap','Emoji da meta.'],
+['042','ap','Metas do dia com calendário semanal.'],
+['045','pm','Convite para widgets na tela de bloqueio ("Mostre como").'],
+['046','ap','Galeria de widgets (pequeno, médio, grande).'],
+['050','ap','Modelos de quadro (alguns marcados como "novo").'],
+['051','ap','Formato do quadro: tela do iPhone, story, quadrado, widget.'],
+];
+const VB=[
+['001','ab','Carrossel: "Viva a sua melhor vida".'],
+['002','ab','Carrossel: "Realize os seus sonhos".'],
+['003','ab','Carrossel: "Seja mais feliz em 3 minutos" (afirmações).'],
+['005','ab','"Bem-vindo ao Vision Board++". Botão "Novo quadro".'],
+['006','pm','Janela da Apple de notificações logo ao abrir o editor.'],
+['008','ap','Editor vazio em grade com dica: "Toque em + para adicionar imagens ou afirmações".'],
+['009','ap','Adicionar: rolo da câmera, banco Unsplash, Google, afirmações e citações, "inspirações 2027".'],
+['010','q','Sexo ("às vezes damos recomendações por gênero").'],
+['012','q','Temas preferidos (casa, viagens, emprego, riqueza...) para personalizar as imagens.'],
+['020','ap','Banco de imagens por tema, com busca (ex.: ioga).'],
+['022','ap','Imagens do tema "casa".'],
+['024','of','Aviso: "Adicione imagens ou afirmações ilimitadas" (upsell discreto).'],
+['025','ap','Quadro com a primeira imagem.'],
+['027','ap','Biblioteca de afirmações por categoria (mente positiva, riqueza, amor, mudança).'],
+['033','of','Bloqueio: "Desbloqueie mais de 1000 afirmações".'],
+['038','ap','Afirmação escolhida vira bloco do quadro.'],
+['041','ap','Cor de fundo do bloco de texto.'],
+['046','ap','"Escolha seu estilo": blocos "2027" prontos em várias cores.'],
+['059','ap','Busca de imagens de viagem (Japão).'],
+['073','ap','Quadro pronto com fotos próprias, banco de imagens e frases.'],
+['074','pm','Lembrete diário para ver o quadro (horário).'],
+['075','pm','"Seu Vision Board na tela inicial": convite para o widget.'],
+['077','pm','Passo a passo para adicionar o widget.'],
+['087','ap','"O filme do seu quadro": vídeo com as imagens, afirmações e música.'],
+['091','ap','Configurar o filme: uma afirmação para cada imagem.'],
+['097','ap','Escolher a música do filme.'],
+['098','pw','Paywall ao gerar o filme: R$ 99,90/ano ou 3 dias grátis e depois R$ 14,90/semana. "Não cabe no bolso? Peça um desconto."'],
+['','pw','Janela de compra da Apple (omitida: mostra cartão e e-mail). Escolhido o semanal com teste.'],
+['102','pw','"Processo completo."'],
+['105','rs','"Muito bem! Já pode ver o seu filme."'],
+['109','ap','Filme rodando em tela cheia, com a afirmação sobre a imagem.'],
+['114','cm','"Melhor ver o filme de manhã e à noite."'],
+['116','ap','Início: quadro e convite para o widget.'],
+['118','ap','Criar objetivo com passos e repetição.'],
+['119','ap','Objetivo com passos ("Academia 3×").'],
+['122','ap','Diário de gratidão.'],
+['124','ap','Perguntas mensais de reflexão com escala de 1 a 10.'],
+['128','pm','Notificações de afirmações: tema, dias e frequência.'],
+['129','q','"Como você está por dentro agora?" (humor) antes das afirmações.'],
+['130','ap','Afirmação em tela cheia; deslize para a próxima.'],
+['131','ap','Perfil: sequência, tempo de atenção, filmes vistos, voz, cores.'],
+];
+const MY=[
+['001','ab','"Torne-se a pessoa..." Promessa: 90 segundos, poucas respostas reais, uma prática diária.'],
+['004','tx','"Oi, eu sou a Myla. Como devo te chamar?"'],
+['006','q','Como falar de você (pronome), opcional.'],
+['008','tx','"Se nada pudesse te impedir, o que você manifestaria?" Texto livre com exemplos para tocar. "Diga do jeito que sair."'],
+['013','ia','"Certo, Vanessa. Eu ouvi." Mostra a frase dela citada.'],
+['014','q','Onde você está com isso agora? (escala de 1 a 5 em frases)'],
+['019','q','Quais destas soam verdadeiras? (bloqueios, "sem julgamento")'],
+['020','q','Você já manifestou antes?'],
+['021','ia','"A versão de você que já tem isso existe." O que ela faz todo dia.'],
+['022','pm','Prévia das notificações ("Hoje é seu", afirmação à tarde) antes de pedir.'],
+['023','ld','"Escrevendo sua primeira afirmação na sua voz..."'],
+['024','rs','"Aqui está como você chega lá": prática da manhã, do meio-dia e da noite.'],
+['025','pw','Paywall com a frase dela no topo, linha do tempo do teste (hoje, lembrete, cobrança), lembrete ligado e anual US$ 39,99 com 3 dias grátis.'],
+['','pw','Janela de compra da Apple (omitida): no Brasil, R$ 199,90/ano.'],
+['028','pw','"Processo completo."'],
+['031','q','Check-in de humor: como você está?'],
+['032','tx','Gratidão: pelo que e por quê.'],
+['033','cm','"Hoje já está vindo em sua direção." Confirma os horários dos lembretes.'],
+['034','rs','"Aí está você. Até amanhã às 7h."'],
+['035','ap','Início: práticas (quadro de visão, método 369), sequência e progresso.'],
+['036','ap','Criar quadro: nome, ponto de partida (sonho, trabalho, casa) e fotos.'],
+['042','ap','Método 369: o que você quer dizer em voz alta?'],
+['043','ap','369: segure para falar a afirmação 3, 6 e 9 vezes.'],
+['045','ap','Perfil: sequência e "anéis" do dia.'],
+['046','ap','Início à noite: energia do dia e prática em andamento.'],
+['050','ap','Frequências (639 Hz, 174 Hz...) para meditar.'],
+['052','ap','Player de frequência com afirmação.'],
+];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const apps=[['Life Reset','lr',LR,'Desafio de 66 dias com cara de jogo'],['Stella','st',ST,'Manifestação com histórias em áudio por IA'],['Aya','aya',AY,'Manifestação amorosa com episódios em áudio'],['Finch','fi',FI,'Bichinho virtual de autocuidado'],['Vision Board & Goal Tracker','bd',BD,'Quadro + metas + widgets (concorrente direto)'],['Vision Board++','vb',VB,'Quadro + filme do quadro + afirmações (concorrente direto)'],['Myla','my',MY,'Prática diária de manifestação, quadro e 369']];
+const pwIdx=L=>L.findIndex(s=>s[1]==='pw');
+document.getElementById('map').innerHTML=apps.map(([n,k,L])=>`<h3>${n} <small style="font:400 14px Inter,sans-serif;color:var(--mute)">${L.length} telas, paywall na ${pwIdx(L)+1}ª</small></h3><div class="strip">${L.map((s,i)=>`<a href="#${k}${i+1}" style="--c:${T[s[1]][1]}" title="${i+1}. ${esc(T[s[1]][0])}" aria-label="Tela ${i+1}: ${esc(T[s[1]][0])}"></a>`).join('')}</div>`).join('');
+document.getElementById('leg').innerHTML=Object.values(T).map(t=>`<span style="--c:${t[1]}">${esc(t[0])}</span>`).join('');
+document.getElementById('cols').innerHTML=apps.map(([n,k,L,d])=>`<div><h2 class="colh">${n}<small>${esc(d)}</small></h2>${L.map((s,i)=>`<figure class="scr" id="${k}${i+1}" style="margin:0 0 22px"><div class="h"><span class="n">${i+1}</span><span class="tag" style="--c:${T[s[1]][1]}">${esc(T[s[1]][0])}</span></div>${s[0]?`<img src="img/${k}_${s[0]}.jpg" alt="${esc(n)}, tela ${i+1}: ${esc(s[2])}" loading="lazy" width="360" height="783">`:`<div class="gap">${esc(s[2])}</div>`}<p>${s[0]?esc(s[2]):''}</p></figure>`).join('')}</div>`).join('');
+}
+</script>
+</body>
+</html>

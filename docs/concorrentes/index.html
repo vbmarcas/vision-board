@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concorrentes Vision Board</title>
+<meta name="claude:search" content="Mapa visual de concorrentes de apps de vision board, manifestação e metas: quem está crescendo, o que cada um promete, matriz de funcionalidades comparada a uma ideia de app, e galeria dos materiais de aquisição (vídeos e slideshows de TikTok, anúncios da Meta, YouTube, SEO) com links para assistir. Termina com as oportunidades de diferenciação.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a competitor brief for a founder deciding what to build
+   IDEA a newspaper graphics-desk report: finding first, ruled tables, a gallery like a clipping wall
+   PICTURE growth rows (dumbbell-like bars of rating growth) in the first screen
+   COLOUR deep green ground for the opening band, white, lime-white, coral for gaps/opportunities
+   TYPE Inter Tight 700 + Inter
+   LAYOUT finding + figures over the growth chart; below, sections in full-width bands; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1412);--ink:light-dark(#0f1714,#e8efec);--mute:light-dark(#55635e,#9aaba5);--line:light-dark(#dfe6e3,#24322d);--deep:#00463c;--lime:#e6f5c8;--coral:#ff6f59;--card:light-dark(#f5f8f7,#131f1b);--yes:light-dark(#00795f,#5fd4b0);--part:light-dark(#b07a00,#f0c35a);--no:light-dark(#c3ccc8,#3a4a44)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(30px,4.4vw,48px);text-wrap:balance;max-width:22ch}
+h2{font-size:clamp(24px,3vw,34px);text-wrap:balance;max-width:34ch}
+h3{font-size:19px}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--deep);color:#fff}
+.top p{color:#d6ebe3;max-width:62ch;margin:14px 0 0}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:0;margin-top:26px;border-top:1px solid #2f6e62}
+.figs div{padding:14px 16px 4px 0}
+.figs b{display:block;font:700 clamp(26px,3vw,36px)/1 "Inter Tight",sans-serif;color:var(--lime)}
+.figs span{font-size:14px;color:#cfe5dc}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+nav.scroll a{flex:none;text-decoration:none;font-size:14px;font-weight:500;padding:8px 12px;border-radius:999px;background:var(--card)}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--lime);color:#0f1714;outline:none}
+.lede{color:var(--mute);max-width:70ch;margin:10px 0 22px}
+.grow{display:grid;gap:2px}
+.gr{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) minmax(0,12em);gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.app{display:flex;gap:10px;align-items:center;font-weight:600;line-height:1.2}
+.app img,.app i{width:34px;height:34px;border-radius:9px;flex:none;background:var(--card);display:grid;place-items:center;font-style:normal;font-size:13px;color:var(--mute)}
+.app small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.bar{position:relative;height:26px;background:var(--card);border-radius:4px}
+.bar span{position:absolute;inset:0 auto 0 0;border-radius:4px;background:var(--deep)}
+:root[data-theme=dark] .bar span{background:#2f9c84}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .bar span{background:#2f9c84}}
+.bar span.new{background:var(--coral)}
+.bar em{position:absolute;left:8px;top:3px;font-style:normal;font-size:13px;font-weight:600;color:#fff;white-space:nowrap}
+.bar em.out{color:var(--ink)}
+.note{font-size:13px;color:var(--mute);line-height:1.35}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;margin:2px 4px 2px 0;white-space:nowrap;background:var(--card)}
+.c-forte{background:var(--coral);color:#1a0b07}.c-cresc{background:var(--lime);color:#173d16}.c-est{background:var(--card);color:var(--mute)}
+.outs{display:grid;grid-template-columns:repeat(auto-fill,minmax(16em,1fr));gap:12px}
+.oc{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg)}
+.oc q{display:block;font:600 17px/1.3 "Inter Tight",sans-serif;margin:10px 0 8px}
+.oc p{margin:0 0 8px;font-size:14px;color:var(--mute)}
+.oc.me{background:var(--deep);color:#fff;border-color:var(--deep)}.oc.me p{color:#d6ebe3}
+.ok{background:var(--lime);color:#173d16}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center}
+th{font-weight:600;font-size:13px;vertical-align:bottom}
+td:first-child,th:first-child{text-align:left;white-space:nowrap}
+td.d{text-align:left;font-size:13px;color:var(--mute);min-width:13em}
+th.me,td.me{background:color-mix(in srgb,var(--lime) 55%,transparent);color:#173d16;font-weight:700}
+:root[data-theme=dark] th.me,:root[data-theme=dark] td.me{background:#1f3a2c;color:var(--lime)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) th.me,:root:not([data-theme=light]) td.me{background:#1f3a2c;color:var(--lime)}}
+.y{color:var(--yes);font-weight:700}.p{color:var(--part);font-weight:700}.n{color:var(--no)}.q{color:var(--mute)}
+tr.grp td{text-align:left;font-weight:700;font-size:12px;color:var(--mute);padding-top:16px;border-bottom:0}
+.legend{font-size:13px;color:var(--mute);margin:10px 0 0}
+.co{border-top:3px solid var(--ink);padding-top:16px;margin-top:34px}
+.cohead{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.cohead .app img,.cohead .app i{width:44px;height:44px;border-radius:11px}
+.cohead h3{font-size:22px}
+.chans{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 4px}
+.co > p{margin:6px 0 12px;max-width:80ch;color:var(--mute);font-size:15px}
+.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.it{flex:none;width:168px;scroll-snap-align:start;text-decoration:none;color:inherit}
+.th{position:relative;aspect-ratio:9/16;border-radius:10px;overflow:hidden;background:var(--card)}
+.it.wide{width:260px}.it.wide .th{aspect-ratio:16/9}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.th .fmt{position:absolute;top:6px;left:6px;font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(0,0,0,.72);color:#fff}
+.th .play{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;transition:transform .15s}
+.it:hover .play,.it:focus-visible .play{transform:scale(1.12)}
+.th .stat{position:absolute;bottom:6px;left:6px;right:6px;font-size:12px;font-weight:600;color:#fff;text-shadow:0 1px 3px #000}
+.it .cap{font-size:13px;line-height:1.3;margin-top:6px}
+.it .cap small{display:block;color:var(--mute);margin-top:2px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
+.links a{font-size:14px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;text-decoration:none;background:var(--bg)}
+.links a:hover{border-color:var(--ink)}
+.opp{background:var(--deep);color:#fff}
+.opp .lede{color:#cfe5dc}
+.ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr));gap:14px}
+.op{background:#0b5a4d;border-radius:12px;padding:16px}
+.op h3{color:var(--lime);font-size:19px;margin-bottom:6px}
+.op p{margin:0 0 8px;font-size:15px;color:#e5f2ed}
+.op .ev{font-size:13px;color:#a9d3c6}
+.op.warn{background:#5a2620}.op.warn h3{color:#ffb3a6}
+.foot{font-size:13px;color:var(--mute)}
+.dl{display:grid;gap:0;margin-top:8px}
+.dr{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) minmax(0,7em);gap:12px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.dr.me{background:color-mix(in srgb,var(--lime) 50%,transparent);border-radius:8px;padding:6px 8px}
+.trk{position:relative;height:34px}
+.trk::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px dashed var(--line)}
+.trk .tk{position:absolute;top:0;bottom:0;border-left:1px solid var(--line);font-size:11px;color:var(--mute);padding-left:3px}
+.dot{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--c);border:2px solid var(--bg)}
+.dot.us{width:18px;height:18px;margin:-9px 0 0 -9px}
+.idx{font-size:13px;color:var(--mute);line-height:1.3}
+.k{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--c);margin:0 4px 0 10px;vertical-align:-1px}
+.pat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:12px;margin-top:22px}
+.pat div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}
+.pat b{display:block;font:700 17px/1.25 "Inter Tight",sans-serif;margin-bottom:4px}
+.pat p{margin:0;font-size:14px;color:var(--mute)}
+.regs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13.5em),1fr));gap:12px}
+.rg{background:var(--deep);color:#fff;border-radius:12px;padding:16px}
+.rg h4{margin:0 0 8px;font:600 15px "Inter Tight",sans-serif;color:var(--lime)}
+.rg .big{font:700 clamp(26px,3vw,32px)/1 "Inter Tight",sans-serif;white-space:nowrap}
+.rg .per{font-size:14px;color:#cfe5dc}
+.rg ul{margin:10px 0 0;padding:0;list-style:none;font-size:14px;color:#e5f2ed}
+.rg li{padding:3px 0;border-top:1px solid #1d6457}
+.rg li span{float:right;white-space:nowrap}
+.rg small{display:block;margin-top:8px;font-size:12px;color:#a9d3c6;line-height:1.35}
+.offer{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:12px;margin-top:14px}
+.offer div{border:1px solid var(--line);border-left:4px solid var(--coral);border-radius:10px;padding:12px 14px;background:var(--bg)}
+.offer b{display:block;font-weight:600;margin-bottom:2px}
+.offer p{margin:0;font-size:14px;color:var(--mute)}
+@media(max-width:700px){.dr{grid-template-columns:minmax(0,1fr)}.dr .idx{order:3}}
+.btns{display:flex;gap:6px;margin-top:4px}
+.btns button{font:inherit;font-size:14px;min-height:36px;min-width:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;cursor:pointer}
+@media(max-width:700px){.gr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.gr .note{grid-column:1/-1}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.it{width:140px}.it.wide{width:220px}}
+@media(prefers-reduced-motion:reduce){.th .play{transition:none}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+<h1>Ninguém entrega mural → plano → ação diária → revisão. Quem cresce é IA de criador e hábito gamificado.</h1>
+<p>Retrato de 09/12/2026, com as lojas da Apple (EUA e Brasil), a Biblioteca de Anúncios da Meta, TikTok, YouTube e buscas no Google. O crescimento é medido pelas avaliações na App Store, comparadas com cópias arquivadas da página. É um sinal indireto: não há dado público de downloads para esses apps.</p>
+<div class="figs">
+<div><b>0 de 8</b><span>apps analisados têm a cadeia completa de metas</span></div>
+<div><b>0</b><span>apps de vision board nos rankings de Saúde e Fitness dos EUA e do Brasil</span></div>
+<div><b>0</b><span>apps anunciando "vision board" na Meta no Brasil</span></div>
+<div><b>788 mil</b><span>views num slideshow de criadora pequena (Copia)</span></div>
+</div>
+</div></header>
+
+<nav class="scroll" aria-label="Seções">
+<a href="#crescimento">Quem cresce</a><a href="#promessas">O que prometem</a><a href="#features">Features × sua ideia</a><a href="#precos">Preço e oferta</a><a href="#materiais">Materiais de aquisição</a><a href="#oportunidades">Oportunidades</a>
+</nav>
+
+<section class="band" id="crescimento"><div class="wrap">
+<h2>Os que mais crescem nem são apps de vision board</h2>
+<p class="lede">A barra mostra quanto as avaliações nos EUA cresceram no período indicado. Em coral, apps lançados em 2026, que cresceram do zero. Entre os apps de vision board puros, só o Vision Board ++ (Hero21) cresce de forma relevante.</p>
+<div class="grow" id="grow"></div>
+<p class="foot">Fonte: API de busca da App Store (contagem de hoje) comparada com cópias da página no Wayback Machine, e rankings da Apple em Saúde e Fitness. A receita do Stella (US$ 300–360 mil/mês) é estimativa de blogs, sem verificação.</p>
+</div></section>
+
+<section class="band" id="promessas" style="background:var(--card)"><div class="wrap">
+<h2>Eles vendem sentir e visualizar; quase ninguém vende fazer e medir</h2>
+<p class="lede">A promessa principal de cada app, tirada da App Store (subtítulo, legendas das capturas de tela e descrição). As etiquetas mostram que tipo de resultado o app entrega.</p>
+<div class="outs" id="outs"></div>
+</div></section>
+
+<section class="band" id="features"><div class="wrap">
+<h2>Features anunciadas × o que entra no seu app</h2>
+<p class="lede">✔ anunciado · ◐ parcial · ✖ não anunciado · ? sem dado. "Não anunciado" não prova que a feature não existe. A coluna verde é a sua ideia; a última diz em que versão cada feature entra.</p>
+<div class="scroll"><table id="mx"></table></div>
+<p class="legend">Fonte: páginas da App Store dos EUA (descrição, capturas de tela) e a API de busca (aparelhos e idiomas), lidas em 09/12/2026. Suporte a Mac não foi verificado.</p>
+</div></section>
+
+<section class="band" id="precos" style="background:var(--card)"><div class="wrap">
+<h2>Preço: os pequenos deixam a Apple converter; os grandes cobram até 4 vezes menos no Brasil e no México</h2>
+<p class="lede">Preço do plano anual em cada loja, convertido para dólar (câmbio de 09/12/2026: US$ 1 = R$ 5,73 = MX$ 19,88 = € 0,92 = £ 0,77). Os apps de vision board pequenos ficam perto do preço americano em todo lugar, porque é o que a conversão automática da Apple faz. Structured, I am e Aya fixaram à mão preços bem menores no Brasil e no México.</p>
+<div class="dl" id="dots"></div>
+<p class="legend"><span class="k" style="--c:var(--ink)"></span>EUA <span class="k" style="--c:#009c3b"></span>Brasil <span class="k" style="--c:var(--coral)"></span>México <span class="k" style="--c:#2f6fd6"></span>Europa (Espanha/Alemanha) <span class="k" style="--c:#8a8f98"></span>Reino Unido · A loja mostra no máximo 10 compras por app; onde há vários preços anuais, usei o mais frequente.</p>
+
+<h3 style="margin-top:34px">Como cada um monta a oferta (preços da loja dos EUA)</h3>
+<div class="scroll"><table class="stack" id="plans"></table></div>
+<p class="legend">"Vários" quer dizer que o app tem muitos preços diferentes para o mesmo plano, sinal de testes A/B de preço. Duração do teste grátis só aparece quando o próprio nome do produto informa. Fonte: seção "Compras no app" da App Store, 09/12/2026.</p>
+
+<div class="pat" id="pats"></div>
+
+<h3 style="margin-top:38px">Sugestão de preço de lançamento</h3>
+<p class="lede" style="margin-bottom:14px">Um único plano Premium, com anual (7 dias grátis) e mensal. Os EUA são a base; Brasil, México e Europa recebem preço manual; os demais países ficam com a conversão automática da Apple.</p>
+<div class="regs" id="regs"></div>
+<div class="offer" id="offers"></div>
+<p class="legend">Os preços na Europa e no Brasil já incluem impostos; a Apple desconta o imposto local e depois a comissão de 15% (Small Business Program). Exemplo: € 34,99 na Espanha viram ~€ 28,92 sem o IVA de 21%, e ~€ 24,58 depois da comissão. Revisar os preços a cada 3 meses com os dados reais de conversão por país.</p>
+</div></section>
+
+<section class="band" id="materiais"><div class="wrap">
+<h2>Como cada concorrente consegue clientes</h2>
+<p class="lede">As capas abrem o post original (TikTok, Meta ou YouTube) numa aba nova, onde dá para dar o play. Anúncios da Meta abrem na Biblioteca de Anúncios; os que estão ativos hoje podem sair do ar. Números de views são do dia da coleta.</p>
+<div id="cos"></div>
+</div></section>
+
+<section class="band opp" id="oportunidades"><div class="wrap">
+<h2>Onde está o espaço para o seu app</h2>
+<p class="lede">Cada oportunidade vem acompanhada da evidência da pesquisa. O último cartão é um alerta.</p>
+<div class="ops" id="ops"></div>
+</div></section>
+
+<footer class="band"><div class="wrap foot">
+<p>Pesquisa de 09/12/2026 para o app "See it. Plan it. Become it.". As capas são miniaturas públicas dos posts, usadas como referência de análise. Lacunas: Instagram Reels e Pinterest não foram verificados (exigem login); não há dado de downloads de empresas de análise; anúncios de Structured, Hero21, Dreamer e Perfectly Happy não apareceram na Meta.</p>
+</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ic=(k,n)=>k?`<img src="img/icon_${k}.jpg" alt="" loading="lazy">`:`<i>${esc(n.slice(0,2))}</i>`;
+
+// growth: name, icon, kind, from→to, period, pct (null = new), status, note
+const G=[
+['Stella – Manifest Anything','stella','Manifestação com áudio de IA','224 → 5.906','fev → dez/2026',null,'forte','#54 em faturamento e #74 em grátis (Saúde e Fitness, EUA). Fundadora com ~2,8 mi de seguidores no TikTok'],
+['Life Reset: 66 Day Habit','lifereset','Hábitos gamificados','8,5 mil → 13.970','out/2025 → dez/2026',64,'forte','#94 em faturamento nos EUA; #40 no Brasil'],
+['Finch','finch','Autocuidado com bichinho','583 mil → 784 mil','dez/2025 → dez/2026',34,'forte','#13 em faturamento e #26 em grátis nos EUA'],
+['Aya Method','aya','Manifestação com IA','0 → 3.224','abr → dez/2026',null,'cresc','#79 em faturamento no Brasil'],
+['Vision Board ++ (Hero21)','hero21','Vision board','2,5 mil → 3.126','nov/2025 → dez/2026',25,'cresc','O único vision board puro crescendo de verdade; nota 4,97 no Brasil'],
+['Myla: Manifest & Vision Board','','Vision board','651 → 757','jun → dez/2026',16,'cresc','Pequeno'],
+['Vision Board & Goal Tracker','sovereign','Vision board','3,4 mil → 3.761','nov/2025 → dez/2026',10,'cresc','1º resultado de "vision board" na busca da App Store'],
+['Structured','structured','Planner do dia','155 mil → 169,8 mil','mar → dez/2026',10,'cresc','Apareceu no keynote da Apple (WWDC26)'],
+['I am','iam','Afirmações','689 mil → 742 mil','dez/2025 → dez/2026',8,'cresc','#34 em faturamento nos EUA; #25 no Brasil'],
+['Why Vision Board','why','Vision board','1,4 mil → 1.474','out/2025 → dez/2026',5,'est',''],
+['Perfectly Happy','perfectlyhappy','Vision board','4,5 mil → 4.612','nov/2025 → dez/2026',2,'est','Última atualização em mai/2026'],
+['Dreamer','dreamer','Vision board','1.053 (EUA) · 1.880 (BR)','—',1,'est','Mais forte no Brasil que nos EUA'],
+['Horizons','horizons','Vision board + ações','416','parado desde nov/2024',0,'est','O mais próximo da sua ideia, mas abandonado'],
+];
+const st={forte:['c-forte','crescendo forte'],cresc:['c-cresc','crescendo'],est:['c-est','estável']};
+document.getElementById('grow').innerHTML=G.map(g=>{const w=g[5]===null?100:Math.max(2,Math.min(100,g[5]*1.4));const lbl=g[5]===null?'novo em 2026 · '+g[3]:'+'+g[5]+'% · '+g[3];const out=w<55;
+return `<div class="gr"><div class="app">${ic(g[1],g[0])}<div>${esc(g[0])}<small>${esc(g[2])}</small></div></div>
+<div class="bar"><span class="${g[5]===null?'new':''}" style="width:${w}%"></span><em class="${out?'out':''}" style="${out?'left:calc('+w+'% + 8px)':''}">${esc(lbl)}</em></div>
+<div class="note"><span class="chip ${st[g[6]][0]}">${st[g[6]][1]}</span> ${esc(g[4])}${g[7]?'<br>'+esc(g[7]):''}</div></div>`}).join('');
+
+// outcomes
+const O=[
+['Perfectly Happy','perfectlyhappy','turn your dream life into everyday reality','Mente positiva e equilíbrio emocional, com visualização, humor e gratidão.',['Sentir','Visualizar']],
+['Vision Board & Goal Tracker','sovereign','Add Goals, Achieve them','Mural bonito, depois metas com checklist; afirmações na tela inicial.',['Visualizar','Fazer (parcial)']],
+['Vision Board ++','hero21','the daily ritual that keeps your future in focus','Ritual diário de visualização com afirmações gravadas na própria voz.',['Visualizar','Sentir']],
+['Dreamer','dreamer','Discover what you truly want','Autoconhecimento e esoterismo (mapa astral, "alma gêmea") antes do mural.',['Autoconhecimento','Visualizar']],
+['Vizzy','vizzy','Right on your iPhone\'s Home Screen','Visualizar e manifestar a partir da tela inicial.',['Visualizar']],
+['Why Vision Board','why','Achieve your dreams faster!','Sequência de dias e cobrança diária.',['Visualizar','Constância']],
+['Stella','stella','Meet your future self.','Viver a meta "como se já estivesse acontecendo", em áudio de IA.',['Sentir']],
+['Life Reset','lifereset','Turn your life into video game','Metas viram missões diárias, XP e níveis em 66 dias.',['Fazer','Medir']],
+];
+document.getElementById('outs').innerHTML=O.map(o=>`<div class="oc"><div class="app">${ic(o[1],o[0])}<div>${esc(o[0])}</div></div><q>${esc(o[2])}</q><p>${esc(o[3])}</p>${o[4].map(t=>`<span class="chip">${esc(t)}</span>`).join('')}</div>`).join('')+
+`<div class="oc me"><div class="app"><i style="background:var(--lime);color:#173d16">VB</i><div>Sua ideia</div></div><q>See it. Plan it. Become it.</q><p>Ver o objetivo, transformar em plano e fazer a próxima ação hoje, com progresso visível e revisão semanal.</p>${['Visualizar','Planejar','Fazer','Medir','Revisar'].map(t=>`<span class="chip ok">${t}</span>`).join('')}</div>`;
+
+// feature matrix: 2 yes, 1 partial, 0 no, -1 unknown
+const C=['Perfectly Happy','Sovereign','Hero21 ++','Dreamer','Vizzy','Why','Stella','Life Reset'];
+const F=[
+['Mural'],
+['Editor de mural',[2,2,2,2,2,2,0,0],'MVP'],
+['Fotos próprias',[2,2,2,2,2,2,0,0],'MVP (seletor do sistema)'],
+['Biblioteca de imagens',[2,2,2,2,2,2,0,0],'MVP: biblioteca própria e licenciada'],
+['Imagens por IA',[0,0,0,1,0,0,1,0],'MVP premium (créditos, sem rosto)'],
+['Exportar wallpaper',[-1,1,-1,-1,-1,-1,0,1],'MVP'],
+['Guia do Photo Shuffle',[0,0,0,0,0,0,0,0],'MVP (ninguém tem)'],
+['Plano e ação'],
+['Áreas da vida',[2,0,2,2,1,2,2,1],'MVP'],
+['Plano por IA (meta → etapas)',[0,0,0,0,0,0,0,2],'MVP premium'],
+['Etapas e marcos',[0,0,0,0,0,0,0,1],'MVP'],
+['Ações diárias e checklist',[0,1,0,0,0,0,0,2],'MVP (o coração)'],
+['Hábitos e sequência',[0,0,0,0,0,2,0,2],'v1.1'],
+['Progresso visível',[1,1,0,0,0,1,1,2],'MVP: o mural "acende"'],
+['Revisões periódicas',[0,0,0,0,0,0,0,1],'MVP semanal (ninguém tem)'],
+['Engajamento'],
+['Lembretes',[2,-1,2,2,2,2,-1,-1],'MVP: Vision Moments com a próxima ação'],
+['Quiz inicial',[-1,0,0,2,0,0,2,2],'MVP (gera o 1º mural e o 1º plano)'],
+['Afirmações',[2,2,2,2,2,2,2,1],'Básico, não é o foco'],
+['Áudio e voz',[2,0,2,0,0,0,2,1],'v2: avaliar o "futuro eu" narrado'],
+['Diário e gratidão',[2,0,2,0,0,0,0,0],'Dentro da revisão semanal'],
+['Gamificação',[0,0,0,0,0,1,0,2],'Leve na v1.1 (conquistas)'],
+['Comunidade e compartilhar',[0,0,0,0,0,0,1,2],'Só exportar imagem com a marca'],
+['Plataforma'],
+['Widget na tela inicial',[2,2,2,2,2,2,-1,2],'MVP'],
+['Widget na tela de bloqueio',[-1,-1,2,-1,-1,-1,-1,-1],'MVP'],
+['iCloud / sincronização',[-1,-1,2,-1,-1,-1,-1,-1],'MVP (sem cadastro)'],
+['Português e espanhol',[2,0,2,2,0,0,2,2],'MVP'],
+['Apple Watch',[2,0,0,2,0,0,0,0],'Depois'],
+];
+const sym={2:['y','✔'],1:['p','◐'],0:['n','✖'],'-1':['q','?']};
+document.getElementById('mx').innerHTML=`<thead><tr><th>Feature</th>${C.map(c=>`<th>${esc(c)}</th>`).join('')}<th class="me">Sua ideia</th><th style="text-align:left">Quando entra</th></tr></thead><tbody>`+
+F.map(f=>f.length===1?`<tr class="grp"><td colspan="${C.length+3}">${esc(f[0])}</td></tr>`:`<tr><td>${esc(f[0])}</td>${f[1].map(v=>`<td class="${sym[v][0]}">${sym[v][1]}</td>`).join('')}<td class="me">${/^(Depois|v2|v1\.1)/.test(f[2])?'depois':(/Só|Básico|Dentro|Leve/.test(f[2])?'◐':'✔')}</td><td class="d">${esc(f[2])}</td></tr>`).join('')+'</tbody>';
+
+// pricing: annual plan local prices → USD
+const FX={us:1,br:5.729,mx:19.881,eu:0.9207,gb:0.7689};
+const PC={us:['var(--ink)','EUA'],br:['#009c3b','Brasil'],mx:['var(--coral)','México'],eu:['#2f6fd6','Europa'],gb:['#8a8f98','Reino Unido']};
+const A=[
+['Perfectly Happy','perfectlyhappy',{us:58.99,br:399.90,mx:1299,eu:58.99,gb:59.99},'Conversão da Apple'],
+['Aya (manifestação)','aya',{us:149.99,br:194.90,mx:649,eu:59.99,gb:59.99},'Desconto forte fora dos EUA'],
+['I am','iam',{us:59.99,br:82.90,mx:399,eu:35.99,gb:35.99},'Desconto forte fora dos EUA'],
+['Why Vision Board','why',{us:29.99,br:149.90,mx:599,eu:34.99,gb:29.99},'Conversão da Apple'],
+['Vision Board ++ (Hero21)','hero21',{us:29.99,br:149.90,mx:499,eu:29.99,gb:24.99},'Conversão da Apple'],
+['Structured','structured',{us:29.99,br:49.90,mx:139,eu:19.99,gb:17.99},'Desconto forte fora dos EUA'],
+['Vision Board 2027 (Olga)','',{us:24.99,br:129.90,mx:599,eu:29.99,gb:24.99},'Conversão da Apple'],
+['Vision Board & Goal Tracker','sovereign',{us:19.99,br:129.90,mx:399,eu:22.99,gb:19.99},'Conversão da Apple'],
+['Sua sugestão','',{us:39.99,br:129.90,mx:449,eu:34.99,gb:29.99},'Desconto moderado no Brasil e no México',1],
+];
+const MAXU=80,pos=v=>Math.min(100,v/MAXU*100);
+const loc={us:v=>'US$ '+v.toFixed(2),br:v=>'R$ '+v.toFixed(2).replace('.',','),mx:v=>'MX$ '+Math.round(v),eu:v=>'€ '+v.toFixed(2).replace('.',','),gb:v=>'£ '+v.toFixed(2)};
+document.getElementById('dots').innerHTML=`<div class="dr"><div></div><div class="trk" style="height:18px">${[0,20,40,60,80].map(t=>`<span class="tk" style="left:${pos(t)}%">US$ ${t}</span>`).join('')}</div><div class="idx">Brasil e México vs EUA</div></div>`+A.map(a=>{const u=Object.fromEntries(Object.entries(a[2]).map(([c,v])=>[c,v/FX[c]]));const ib=Math.round(u.br/u.us*100),im=Math.round(u.mx/u.us*100);
+return `<div class="dr${a[4]?' me':''}"><div class="app">${a[4]?'<i style="background:var(--lime);color:#173d16">VB</i>':ic(a[1],a[0])}<div>${esc(a[0])}<small>${esc(a[3])}</small></div></div>
+<div class="trk">${['gb','eu','mx','br','us'].map(c=>`<span class="dot ${c}" style="left:${pos(u[c])}%;--c:${PC[c][0]}" title="${PC[c][1]}: ${esc(loc[c](a[2][c]))} ≈ US$ ${u[c].toFixed(2)}"></span>`).join('')}</div>
+<div class="idx">BR ${ib}% · MX ${im}%<br>${esc(loc.us(a[2].us))}/ano</div></div>`}).join('');
+
+const PL=[
+['Aya','—','US$ 9,99 (3 dias grátis)','US$ 19,99–29,95','US$ 149,99','—','25% off no semanal; 50% off no mensal; áudios avulsos US$ 1,99–19,99'],
+['Stella','?','vários US$ 6,99–9,99','?','até US$ 29,99','—','10 preços diferentes para o mesmo "Unlimited": testes de preço'],
+['Life Reset','?','—','?','US$ 28,99–59,99','—','Vários anuais; programa "Rise" vendido à parte'],
+["Finch","App grátis; Plus opcional",'—','US$ 9,99','US$ 39,99–69,99','—','Plano família ("Guardian") US$ 7,99'],
+['I am','?','—','US$ 9,99–14,99','US$ 47,99–69,99','US$ 19,99','Pacote "Self Growth Essentials" no Brasil'],
+["Structured","App grátis; Pro opcional",'—','US$ 2,99–7,99','US$ 9,99–49,99 (vários)','US$ 99,99','6 preços anuais diferentes: testes A/B'],
+['Perfectly Happy','?','—','US$ 10,99','US$ 58,99','—','O mais caro dos vision boards'],
+['Vision Board ++ (Hero21)','sim','US$ 2,99–4,99','US$ 4,99–9,99','US$ 18,99–29,99','—','Dois níveis de preço'],
+['Vision Board & Goal Tracker','?','US$ 6,99','—','US$ 19,99','US$ 49,99','"Unlimited" avulso US$ 2,99–24,99'],
+['Vision Board 2027 (Olga)','?','US$ 2,99','US$ 5,99','US$ 24,99','US$ 34,99','"Anual 40% off" (oferta de retorno); remover anúncios avulso'],
+['Dreamer','?','—','?','?','US$ 19,99','Murais ilimitados avulsos US$ 12,99–24,99'],
+['Sua sugestão','7 dias (anual)','não','US$ 7,99','US$ 39,99','depois (teste)','Créditos de IA avulsos; oferta de lançamento'],
+];
+document.getElementById('plans').innerHTML='<thead><tr><th>App</th><th>Teste grátis</th><th>Semanal</th><th>Mensal</th><th>Anual</th><th>Vitalício</th><th style="text-align:left">Outros recursos de oferta</th></tr></thead><tbody>'+PL.map((p,i)=>`<tr${i===PL.length-1?' class="mine"':''}>${p.map((c,j)=>`<td${j===6?' class="d"':''}${i===PL.length-1?' style="font-weight:700"':''}>${esc(c)}</td>`).join('')}</tr>`).join('')+'</tbody>';
+
+document.getElementById('pats').innerHTML=[
+['Semanal é comum entre os pequenos','Aya, Hero21, Sovereign e Olga vendem semanal (US$ 2,99–9,99). Converte no impulso, mas só 1–2% continuam pagando depois de um ano (RevenueCat).'],
+['Vitalício é muito usado no nicho','Sovereign, Olga, Dreamer, I am e Structured vendem acesso vitalício (US$ 19,99–99,99). É um pedido frequente nas avaliações.'],
+['Quem cresce testa preço o tempo todo','Stella, Finch e Structured têm 6 a 10 preços diferentes para o mesmo plano: testes A/B constantes.'],
+['Descontos para quem desistiu','Olga ("anual 40% off") e Aya (25%–50% off) usam ofertas para recuperar quem cancelou ou fechou o paywall.'],
+].map(p=>`<div><b>${esc(p[0])}</b><p>${esc(p[1])}</p></div>`).join('');
+
+document.getElementById('regs').innerHTML=[
+['EUA (base em dólar)','US$ 39,99','/ano · 7 dias grátis',[['Mensal','US$ 7,99'],['20 créditos de IA','US$ 2,99'],['Você recebe (anual)','~US$ 34,00']],'Na média de Saúde e Fitness (US$ 39,99). Acima dos vision boards (US$ 19,99–29,99), porque inclui o plano com IA.'],
+['Brasil','R$ 129,90','/ano · 7 dias grátis',[['Mensal','R$ 24,90'],['20 créditos de IA','R$ 14,90'],['Em dólar','~US$ 22,70']],'57% do preço americano. A conversão automática da Apple daria entre R$ 200 e R$ 250. Fica entre os vision boards (R$ 129,90–149,90) e Structured/I am (R$ 49,90–82,90).'],
+['México','MX$ 449','/año · 7 días gratis',[['Mensual','MX$ 89'],['20 créditos de IA','MX$ 59'],['Em dólar','~US$ 22,60']],'56% do preço americano, mesma lógica do Brasil. Os vision boards cobram MX$ 399–599.'],
+['Zona do euro','€ 34,99','/ano · 7 dias grátis',[['Mensal','€ 6,99'],['20 créditos de IA','€ 2,99'],['Em dólar','~US$ 38,00']],'Imposto incluído. Os concorrentes vão de € 19,99 a € 58,99. Reino Unido: £ 29,99/ano e £ 5,99/mês.'],
+].map(r=>`<div class="rg"><h4>${esc(r[0])}</h4><div class="big">${esc(r[1])}</div><div class="per">${esc(r[2])}</div><ul>${r[3].map(x=>`<li>${esc(x[0])}<span>${esc(x[1])}</span></li>`).join('')}</ul><small>${esc(r[4])}</small></div>`).join('');
+
+document.getElementById('offers').innerHTML=[
+['Oferta de lançamento','Primeiro ano por US$ 19,99 / R$ 69,90 (oferta introdutória paga adiantado), só nas primeiras semanas e na campanha de janeiro. Depois renova pelo preço cheio.'],
+['Códigos para criadores','Códigos de oferta da Apple (1 mês grátis ou 50% no anual) para cada criadora parceira, para medir quem traz assinante.'],
+['Oferta de retorno','Para quem cancelou: anual com 40% off (oferta de retorno, iOS 18+), no mesmo modelo que a Olga usa.'],
+['Sem semanal no lançamento','Fica fora: queima confiança, que é a reclamação nº 1 do nicho. Vitalício só como teste na v1.1 (US$ 79,99 / R$ 249,90).'],
+].map(o=>`<div><b>${esc(o[0])}</b><p>${esc(o[1])}</p></div>`).join('');
+
+// acquisition: per competitor
+const tt=(h,id,photo)=>`https://www.tiktok.com/@${h}/${photo?'photo':'video'}/${id}`;
+const fb=id=>`https://www.facebook.com/ads/library/?id=${id}`;
+const yt=v=>`https://www.youtube.com/watch?v=${v}`;
+const K=[
+{n:'Finch',k:'finch',ch:['TikTok vídeo','TikTok UGC','Anúncio Meta (vídeo e imagem)','YouTube','Indicação por código de amizade'],
+ t:'O canal mais completo. Cerca de 320 anúncios ativos na Meta com um único gancho ("OF COURSE I needed to take care of a pet to take care of myself 😂"), vídeos de 11 a 52 s em estilo UGC, 482 mil seguidores no TikTok e usuárias que postam o próprio código de amizade com #finchapp. Não tem blog.',
+ it:[['meta_finch_1','Meta · vídeo','0:52 · desde 5/out/2026','Gancho do bichinho, estilo UGC',fb('3253352571525277')],['meta_finch_3','Meta · vídeo','0:31 · desde 7/out/2026','Mesmo gancho, outra criadora',fb('1198076123062850')],['meta_finch_2','Meta · imagem','desde 29/out/2026','Versão estática do mesmo texto',fb('2034880883893050')],['tt_finch_1','TikTok · vídeo','9,4 mil views · 27/nov/2026','Post da marca: aconchego de inverno',tt('finchcare','7712928188963376397')],['tt_finch_ugc_1','TikTok · UGC','35,9 mil views · mar/2026','"500 dias com meu app de autocuidado"',tt('samikayferris','7613398483306876191')],['yt_Har-tUpSmmU','YouTube','filme de marca 2026','"A Self-Care Film" (campanha nacional)',yt('Har-tUpSmmU'),1]]},
+{n:'Copia (manifestação)',k:'',ch:['TikTok slideshow','TikTok vídeo','Rede de criadoras-persona'],
+ t:'O caso de referência para começar barato. O perfil da marca é fraco (155 seguidores); o crescimento veio de ~40 contas pequenas de criadoras-persona postando todo dia. O formato campeão é o slideshow de 2 quadros com texto. A Superwall relata ~100 mil downloads e US$ 25 mil/mês. O app foi depois renomeado (o nome Era é uma suposição).',
+ it:[['tt_copia_ugc_1','TikTok · slideshow','788 mil views · ago/2025','Conta com 3,6 mil seguidores',tt('crashoutchloe444','7535179014349032735',1)],['tt_copia_ugc_2','TikTok · vídeo','169 mil views · abr/2025','Explicando o "método" sentada',tt('crashoutchloe444','7493224781525880094')],['tt_copia_ugc_3','TikTok · vídeo','131 mil views · abr/2025','"está tudo organizado num app"',tt('crashoutchloe444','7489588647906479406')],['tt_copia_ugc_4','TikTok · slideshow','56 mil views · jan/2025','Criadora de manifestação',tt('manifestwith.olivia','7458014216490994975',1)],['tt_copia_1','TikTok · slideshow','2 mil views · mai/2025','Perfil da própria marca',tt('copia.app','7501109832251133230',1)]]},
+{n:'Fabulous',k:'',ch:['TikTok vídeo','Programa de criadores','Códigos de parceiro','Blog/SEO','YouTube'],
+ t:'157 mil seguidores no TikTok. Repete a mesma legenda em mais de 8 vídeos (provavelmente criativos de anúncio postados como orgânico). Tem um programa formal de criadores e páginas de SEO por tema.',
+ it:[['tt_fab_1','TikTok · vídeo','2,8 mi views · mai/2025','"Seu dia pode começar bem"',tt('thefabstory','7508694915694677270')],['tt_fab_2','TikTok · vídeo','29 mil views · out/2025','Humor do dia a dia',tt('thefabstory','7564727338496265494')],['yt_eGVQG35iNpA','YouTube','institucional','"Habit building made easy"',yt('eGVQG35iNpA'),1]],
+ l:[['Programa de criadores','https://www.thefabulous.co/creators'],['Blog','https://blog.thefabulous.co']]},
+{n:'Structured',k:'structured',ch:['TikTok vídeo','TikTok slideshow','Imprensa e Apple','YouTube'],
+ t:'Cresce com destaque da Apple (keynote da WWDC26) e imprensa, e transforma o destaque em conteúdo. Não aparece como anunciante na Meta. O blog só fala do produto.',
+ it:[['tt_structured_1','TikTok · vídeo','552 mil views · jun/2026','"Fomos mostrados no keynote da Apple"',tt('structured.app','7649417658676333857')],['tt_structured_2','TikTok · vídeo','7,3 mil views · jul/2026','"comece sua era produtiva"',tt('structured.app','7658297252435201312')],['tt_structured_3','TikTok · slideshow','4,8 mil views · mai/2026','Finalista de prêmio',tt('structured.app','7641624274142301472',1)],['yt_lyFVKlnugj8','YouTube','institucional','"Your Day. Your Way."',yt('lyFVKlnugj8'),1]]},
+{n:'I am',k:'iam',ch:['Anúncio Meta (vídeo)','SEO (blog por tema)','ASO'],
+ t:'Quase não usa TikTok (perfil parado desde 2021). Cresce com busca na App Store, um blog com um artigo por tema de afirmação e anúncios de vídeo curtos (12 a 23 s) que mostram só o app.',
+ it:[['meta_iam_1','Meta · vídeo','0:23 · desde 1/out/2026','Demonstração do app',fb('3235358833332598')],['meta_iam_2','Meta · vídeo','0:12 · desde 19/nov/2026','Variação curta',fb('1455097756114013')]],
+ l:[['Blog de afirmações','https://blog.theiam.app/blogs/affirmations-for-self-compassion']]},
+{n:'MetaMorph: Manifest Anything',k:'',ch:['Anúncio Meta (vídeo UGC)'],
+ t:'Anuncia com depoimento em vídeo: "o app de manifestação que eu queria ter tido anos atrás". A promessa é a constância: continuar mesmo quando nada acontece.',
+ it:[['meta_metamorph_1','Meta · vídeo','0:35 · desde 20/nov/2026','Depoimento estilo UGC',fb('1924682775393762')]]},
+{n:'Eos: Manifest with Action',k:'',ch:['Anúncio Meta (carrossel)'],
+ t:'O concorrente conceitual mais próximo: "afirmações são o passo um; o Eos dá o próximo passo: escolha uma pequena ação para hoje". Começou a anunciar em 5/dez/2026.',
+ it:[['meta_eos_1','Meta · carrossel','desde 5/dez/2026','"One affirmation. One small step."',fb('1420215444516180')]]},
+{n:'Gratitude (app)',k:'',ch:['Anúncio Meta sazonal (carrossel)'],
+ t:'Campanha de Ano-Novo iniciada em 8/dez/2026: "manifeste seus sonhos para 2027 com um vision board em poucos toques". Mostra que dezembro é a janela de mídia.',
+ it:[['meta_gratitude_1','Meta · carrossel','desde 8/dez/2026','"Make Vision Board effortlessly!"',fb('1419908776630480')]]},
+{n:'Lavender Mind',k:'',ch:['Anúncio Meta (imagem)'],
+ t:'Anúncio estático que vende volume de conteúdo: "1500+ imagens, frases".',
+ it:[['meta_lavender_1','Meta · imagem','desde 7/dez/2026','"Your future starts with a vision."',fb('1027386820438416')]]},
+{n:'Perfectly Happy',k:'perfectlyhappy',ch:['SEO (blog)','YouTube','Medium'],
+ t:'O único app que ataca "how to make a vision board" com artigo próprio, mas não ranqueia na 1ª página (quem ocupa são Peloton, Calm, MasterClass). Sem TikTok oficial; YouTube pequeno.',
+ it:[['yt_kfATjROFr2g','YouTube','canal com 177 inscritos','"How to Make a digital Vision Board That Actually Works"',yt('kfATjROFr2g'),1],['yt_SwknE8bDl_4','YouTube','canal oficial','"Visualize and manifest your dream life"',yt('SwknE8bDl_4'),1]],
+ l:[['Artigo "how to make a vision board"','https://perfectlyhappy.com/blog/how-to-make-a-vision-board/']]},
+{n:'Vision Board ++ (Hero21)',k:'hero21',ch:['SEO (blog)','ASO','Instagram'],
+ t:'Blog com guias (vision board, feng shui) e tradução para 26 idiomas na loja. TikTok inativo (2 seguidores).',
+ it:[],l:[['Guia "how to create a vision board"','https://www.thevisionboard.app/how-to-create-a-vision-board/']]},
+{n:'Dreamer e Sovereign',k:'dreamer',ch:['ASO (palavras-chave no título)'],
+ t:'Nenhum canal ativo além da App Store. O Sovereign é o 1º resultado de "vision board" na busca da loja só pelo título. O Dreamer tem apenas uma página no Facebook.',
+ it:[]},
+{n:'Pathboard (ainda não lançado)',k:'',ch:['TikTok vídeo','TikTok slideshow','Construindo em público','Lista de espera'],
+ t:'Posta todo dia desde 15/nov/2026 com a mesma promessa da sua ideia: "meu vision board de 2027, mas agora vem com um plano". Ainda é pequeno (18 seguidores), mas mostra que outros viram a mesma lacuna.',
+ it:[['tt_pathboard_1','TikTok · vídeo','2,4 mil views · nov/2026','"…this time it comes with a plan"',tt('pathboard.app','7711113324607409438')],['tt_pathboard_2','TikTok · slideshow','465 views · nov/2026','Bastidores do app',tt('pathboard.app','7708528765709733150',1)]]},
+{n:'Editora Garden (Brasil, planner de papel)',k:'',ch:['Anúncio Meta (vídeo)'],
+ t:'No Brasil, a busca "vision board" na Meta traz ~440 anúncios e nenhum é de app. Quem ocupa o termo são planners físicos para 2027 (9 anúncios da Garden: "o planner com cara de Pinterest").',
+ it:[['meta_garden_br_1','Meta · vídeo (BR)','desde 14/nov/2026','"O planner com cara de Pinterest"',fb('1607878233855239')]]},
+];
+const play='<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 3l10 6-10 6z" fill="#0f1714"/></svg>';
+document.getElementById('cos').innerHTML=K.map((c,ci)=>`<article class="co">
+<div class="cohead"><div class="app">${ic(c.k,c.n)}<h3>${esc(c.n)}</h3></div></div>
+<div class="chans">${c.ch.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div>
+<p>${esc(c.t)}</p>
+${c.it.length?`<div class="gal" id="g${ci}">${c.it.map(i=>`<a class="it${i[5]?' wide':''}" href="${esc(i[4])}" target="_blank" rel="noopener"><div class="th"><img src="img/${esc(i[0])}.jpg" alt="${esc(i[3])}" loading="lazy"><span class="fmt">${esc(i[1])}</span><span class="play">${play}</span><span class="stat">${esc(i[2])}</span></div><div class="cap">${esc(i[3])}</div></a>`).join('')}</div>${c.it.length>2?`<div class="btns"><button data-g="g${ci}" data-d="-1" aria-label="Anterior">‹</button><button data-g="g${ci}" data-d="1" aria-label="Próximo">›</button></div>`:''}`:''}
+${c.l?`<div class="links">${c.l.map(l=>`<a href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])} ↗</a>`).join('')}</div>`:''}
+</article>`).join('');
+document.getElementById('cos').addEventListener('click',e=>{const b=e.target.closest('button[data-g]');if(!b)return;const g=document.getElementById(b.dataset.g);g.scrollBy({left:(+b.dataset.d)*g.clientWidth*.8,behavior:'smooth'})});
+
+// opportunities
+const P=[
+['A cadeia completa é só sua','Nenhum dos 8 apps analisados anuncia mural → metas → etapas → ação diária → revisão. O Sovereign tem checklist; o Life Reset tem missões, mas sem mural.','Evidência: matriz de features.'],
+['Guia do Photo Shuffle e wallpaper','Ninguém guia o usuário a transformar o mural em wallpaper que troca sozinho. É uma demo visual perfeita para TikTok ("meu fundo de tela muda para as minhas metas").','Evidência: 0 de 8 na matriz; nenhum anúncio mostra isso.'],
+['Revisão semanal como ritual','Nenhum app de vision board tem revisão periódica. É o que traz o usuário de volta depois de janeiro.','Evidência: matriz; a busca por "vision board" despenca depois de janeiro.'],
+['Brasil está vazio na mídia paga','Zero apps anunciam "vision board" na Meta no Brasil; quem ocupa o termo é planner de papel. Posicionamento possível: "o planner com cara de Pinterest, que te lembra de agir".','Evidência: Biblioteca de Anúncios BR, ~440 resultados, nenhum app.'],
+['TikTok: apps de vision board estão ausentes','Os apps de vision board quase não postam. Seguir o modelo Copia: slideshows de 2 quadros, várias contas-persona pequenas, postagem diária a partir de meados de dezembro.','Evidência: Hero21 com 2 seguidores, Dreamer e Sovereign sem TikTok; Copia com 788 mil views numa conta de 3,6 mil seguidores.'],
+['SEO de "como fazer um vision board"','Nenhum app ranqueia na 1ª página; quem ocupa são Peloton, Calm e MasterClass. Uma ferramenta web gratuita "monte seu vision board" com conteúdo em PT/EN/ES pode captar essa busca e levar para o app.','Evidência: busca no Google; só Perfectly Happy e Hero21 tentam.'],
+['Progresso que se vê (gamificação leve)','Life Reset e Finch mostram que recompensa visível retém. No seu app: o quadro do mural "acende" quando a meta avança, com comemoração ao concluir.','Evidência: os dois crescem forte; nenhum vision board tem progresso visual.'],
+['Alerta: distribuição vence feature','Stella e Aya cresceram porque as fundadoras já tinham público no TikTok. O Eos ("manifest with action") e o Pathboard ("vision board com plano") já miram a mesma lacuna. A janela existe, mas não fica aberta por muito tempo: o conteúdo precisa começar antes do app ficar pronto.','Evidência: Stella com fundadora de ~2,8 mi de seguidores; Eos anunciando desde 5/dez/2026; Pathboard postando desde 15/nov/2026.',1],
+];
+document.getElementById('ops').innerHTML=P.map(p=>`<div class="op${p[3]?' warn':''}"><h3>${esc(p[0])}</h3><p>${esc(p[1])}</p><div class="ev">${esc(p[2])}</div></div>`).join('');
+}
+</script>
+</body>
+</html>
