@@ -1,6 +1,7 @@
-# Roda os testes do pacote LumeaCore (Core/) num Mac do GitHub.
-# Tempo de Mac custa 10x nos minutos grátis: limite de 15 min e cancela a execução anterior
-# quando chega push novo. Não usa segredo nenhum.
+# Roda os testes do pacote LumeaCore (Core/) num Linux do GitHub, com a imagem oficial do Swift.
+# O pacote só usa Foundation, então o Linux prova o mesmo que o Mac, sem a fila dos Macs grátis
+# (em 10/12/2026 o Mac da nuvem não foi alocado em 15 min) e sem gastar 10x os minutos.
+# Limite de 15 min; cancela a execução anterior quando chega push novo. Não usa segredo nenhum.
 name: Testes do Core
 
 on:
@@ -21,8 +22,9 @@ permissions:
 
 jobs:
   swift-test:
-    name: swift test (macOS)
-    runs-on: macos-latest
+    name: swift test (Linux)
+    runs-on: ubuntu-latest
+    container: swift:6.2
     timeout-minutes: 15
     defaults:
       run:
