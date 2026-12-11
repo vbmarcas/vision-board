@@ -1,0 +1,1374 @@
+{
+  "area": "family",
+  "generica": {
+    "id": "family.generica",
+    "palavras": {
+      "pt-BR": [],
+      "en": []
+    },
+    "subtemas": [
+      {
+        "id": "family.gathering",
+        "peso": 2
+      },
+      {
+        "id": "family.children",
+        "peso": 1
+      },
+      {
+        "id": "family.care",
+        "peso": 1
+      }
+    ],
+    "tipoNumero": "nenhum",
+    "apelido": {
+      "pt-BR": "Família",
+      "en": "Family"
+    },
+    "meta": {
+      "pt-BR": "Viver momentos especiais em família até {mes}",
+      "en": "Live special moments with my family by {mes}"
+    },
+    "metaSemNumero": {
+      "pt-BR": "Viver momentos especiais em família até {mes}",
+      "en": "Live special moments with my family by {mes}"
+    },
+    "habitos": [
+      {
+        "titulo": {
+          "pt-BR": "Refeição em família sem celular",
+          "en": "Phone-free family meal"
+        },
+        "frequencia": "semanal",
+        "vezesPorPeriodo": 2
+      },
+      {
+        "titulo": {
+          "pt-BR": "Ligar para alguém da família",
+          "en": "Call a family member"
+        },
+        "frequencia": "semanal",
+        "vezesPorPeriodo": 1
+      },
+      {
+        "titulo": {
+          "pt-BR": "Dizer a alguém da família o quanto é importante",
+          "en": "Tell someone in my family how much they matter"
+        },
+        "frequencia": "semanal",
+        "vezesPorPeriodo": 1
+      }
+    ],
+    "tarefas": [
+      {
+        "titulo": {
+          "pt-BR": "Marcar um passeio em família",
+          "en": "Plan a family outing"
+        },
+        "prazoDias": 14
+      }
+    ],
+    "marcos": [
+      {
+        "titulo": {
+          "pt-BR": "Primeiro mês cumprido",
+          "en": "First month done"
+        },
+        "fracaoDoPrazo": 0.25
+      },
+      {
+        "titulo": {
+          "pt-BR": "Metade do caminho",
+          "en": "Halfway there"
+        },
+        "fracaoDoPrazo": 0.5
+      },
+      {
+        "titulo": {
+          "pt-BR": "Mais união em família",
+          "en": "More closeness in the family"
+        },
+        "fracaoDoPrazo": 1.0
+      }
+    ],
+    "afirmacoes": [
+      {
+        "pt-BR": "Eu estou presente nos momentos com a minha família.",
+        "en": "I am present in my moments with my family."
+      },
+      {
+        "pt-BR": "Minha casa tem espaço para conversa e riso.",
+        "en": "My home has room for talk and laughter."
+      },
+      {
+        "pt-BR": "Eu cuido de quem eu amo e também de mim.",
+        "en": "I care for the people I love, and for myself too."
+      },
+      {
+        "pt-BR": "Eu crio memórias boas com quem importa.",
+        "en": "I create good memories with the people who matter."
+      },
+      {
+        "pt-BR": "Eu escuto com paciência e falo com carinho.",
+        "en": "I listen with patience and speak with kindness."
+      }
+    ]
+  },
+  "receitas": [
+    {
+      "id": "family.filho",
+      "palavras": {
+        "pt-BR": [
+          "ter um filho",
+          "ter filho",
+          "engravidar",
+          "gravidez",
+          "gestacao",
+          "bebe",
+          "adocao",
+          "adotar",
+          "maternidade",
+          "paternidade",
+          "tentando ter",
+          "filho",
+          "filha",
+          "filhos"
+        ],
+        "en": [
+          "have a baby",
+          "baby",
+          "pregnant",
+          "pregnancy",
+          "adopt",
+          "adoption",
+          "parenthood",
+          "start a family",
+          "become a parent",
+          "child",
+          "children",
+          "kids"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "family.children",
+          "peso": 3
+        },
+        {
+          "id": "family.care",
+          "peso": 2
+        },
+        {
+          "id": "family.play",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Família",
+        "en": "Family"
+      },
+      "meta": {
+        "pt-BR": "Me preparar com carinho para receber um filho até {mes}",
+        "en": "Prepare with care to welcome a child by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Me preparar com carinho para receber um filho até {mes}",
+        "en": "Prepare with care to welcome a child by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Cuidar do meu corpo e da minha saúde",
+            "en": "Care for my body and health"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 3
+        },
+        {
+          "titulo": {
+            "pt-BR": "Conversar com meu par sobre o que sonhamos para a família",
+            "en": "Talk with my partner about our dreams for the family"
+          },
+          "frequencia": "mensal",
+          "vezesPorPeriodo": 2
+        },
+        {
+          "titulo": {
+            "pt-BR": "Guardar uma parte do que entrar para esse momento",
+            "en": "Set aside part of what comes in for this stage"
+          },
+          "frequencia": "mensal",
+          "vezesPorPeriodo": 1
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Marcar uma consulta de orientação com um profissional de saúde",
+            "en": "Book a guidance appointment with a health professional"
+          },
+          "prazoDias": 21
+        },
+        {
+          "titulo": {
+            "pt-BR": "Conversar sobre rotina, finanças e apoio que vamos precisar",
+            "en": "Talk about routine, finances and the support we will need"
+          },
+          "prazoDias": 30
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Conversa e consulta feitas",
+            "en": "Conversation and appointment done"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Planejamento financeiro em andamento",
+            "en": "Financial planning underway"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Espaço e rede de apoio preparados",
+            "en": "Space and support network ready"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Coração e casa prontos",
+            "en": "Heart and home ready"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu me preparo com carinho para a minha família crescer.",
+          "en": "I prepare with care for my family to grow."
+        },
+        {
+          "pt-BR": "Eu confio no meu tempo e no meu corpo.",
+          "en": "I trust my timing and my body."
+        },
+        {
+          "pt-BR": "Eu tenho amor para oferecer.",
+          "en": "I have love to give."
+        },
+        {
+          "pt-BR": "Eu cuido de mim para cuidar de quem vem.",
+          "en": "I care for myself so I can care for who is coming."
+        },
+        {
+          "pt-BR": "Eu aceito o processo com paciência.",
+          "en": "I accept the process with patience."
+        }
+      ]
+    },
+    {
+      "id": "family.tempofilhos",
+      "palavras": {
+        "pt-BR": [
+          "tempo com os filhos",
+          "tempo com meu filho",
+          "tempo com minha filha",
+          "estar presente",
+          "presenca",
+          "educar",
+          "educacao dos filhos",
+          "criar meus filhos",
+          "criar filhos",
+          "paciencia com",
+          "rotina das criancas",
+          "dever de casa",
+          "escola",
+          "limites com",
+          "crianca"
+        ],
+        "en": [
+          "time with my kids",
+          "time with my children",
+          "be present",
+          "present",
+          "parenting",
+          "raise my kids",
+          "raise my children",
+          "patience with",
+          "school",
+          "routine for the kids",
+          "child"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "family.children",
+          "peso": 3
+        },
+        {
+          "id": "family.play",
+          "peso": 2
+        },
+        {
+          "id": "family.care",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Filhos",
+        "en": "Kids"
+      },
+      "meta": {
+        "pt-BR": "Estar mais presente com meus filhos até {mes}",
+        "en": "Be more present with my kids by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Estar mais presente com meus filhos até {mes}",
+        "en": "Be more present with my kids by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Passar 15 minutos de atenção total com eles",
+            "en": "Spend 15 minutes of full attention with them"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Fazer uma refeição sem celular",
+            "en": "Share a phone-free meal"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 3
+        },
+        {
+          "titulo": {
+            "pt-BR": "Perguntar como foi o dia deles de verdade",
+            "en": "Ask them how their day really was"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Escolher um dia da semana que seja só nosso",
+            "en": "Pick one day each week that is just ours"
+          },
+          "prazoDias": 7
+        },
+        {
+          "titulo": {
+            "pt-BR": "Combinar a rotina e os limites com carinho e clareza",
+            "en": "Agree on routine and boundaries with warmth and clarity"
+          },
+          "prazoDias": 14
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Rotina de atenção criada",
+            "en": "Attention routine set"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Mais conversa e menos pressa",
+            "en": "More talk, less rush"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Combinados que funcionam",
+            "en": "Agreements that work"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Mais presença e conexão",
+            "en": "More presence and connection"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu estou presente nos momentos com a minha família.",
+          "en": "I am present in my moments with my family."
+        },
+        {
+          "pt-BR": "Eu escuto com paciência e falo com carinho.",
+          "en": "I listen with patience and speak with kindness."
+        },
+        {
+          "pt-BR": "Eu faço o meu melhor, e isso basta.",
+          "en": "I do my best, and that is enough."
+        },
+        {
+          "pt-BR": "Eu valorizo cada pequeno momento com meus filhos.",
+          "en": "I treasure every small moment with my kids."
+        },
+        {
+          "pt-BR": "Eu ensino com amor e aprendo com eles.",
+          "en": "I teach with love and learn from them."
+        }
+      ]
+    },
+    {
+      "id": "family.brincar",
+      "palavras": {
+        "pt-BR": [
+          "brincar",
+          "brincadeira",
+          "passeio com as criancas",
+          "parque",
+          "diversao em familia",
+          "jogos",
+          "jogar com",
+          "noite de jogos",
+          "aventura em familia",
+          "fim de semana em familia",
+          "programa em familia",
+          "cinema em familia",
+          "piquenique",
+          "atividades em familia"
+        ],
+        "en": [
+          "play",
+          "playing",
+          "games",
+          "game night",
+          "playground",
+          "park",
+          "family fun",
+          "family outing",
+          "weekend with the kids",
+          "picnic",
+          "family activity",
+          "outing"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "family.play",
+          "peso": 3
+        },
+        {
+          "id": "family.gathering",
+          "peso": 2
+        },
+        {
+          "id": "family.children",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Momentos felizes",
+        "en": "Fun times"
+      },
+      "meta": {
+        "pt-BR": "Ter mais momentos de alegria em família até {mes}",
+        "en": "Have more joyful family moments by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Ter mais momentos de alegria em família até {mes}",
+        "en": "Have more joyful family moments by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Brincar ou jogar juntos",
+            "en": "Play or play games together"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 2
+        },
+        {
+          "titulo": {
+            "pt-BR": "Sair para um passeio ao ar livre em família",
+            "en": "Go on an outdoor family outing"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Rir de algo juntos",
+            "en": "Share a laugh together"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Fazer uma lista de programas que todos gostam",
+            "en": "Make a list of activities everyone enjoys"
+          },
+          "prazoDias": 7
+        },
+        {
+          "titulo": {
+            "pt-BR": "Escolher um dia fixo para o programa em família",
+            "en": "Choose a fixed day for family time"
+          },
+          "prazoDias": 7
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Lista de programas pronta",
+            "en": "Activity list ready"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Rotina de diversão criada",
+            "en": "Fun routine established"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Mais riso em casa",
+            "en": "More laughter at home"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Memórias felizes acumuladas",
+            "en": "Happy memories gathered"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu me permito brincar e rir.",
+          "en": "I allow myself to play and laugh."
+        },
+        {
+          "pt-BR": "Eu crio memórias boas com quem importa.",
+          "en": "I create good memories with the people who matter."
+        },
+        {
+          "pt-BR": "Minha casa tem espaço para conversa e riso.",
+          "en": "My home has room for talk and laughter."
+        },
+        {
+          "pt-BR": "Eu aproveito a alegria dos momentos simples.",
+          "en": "I enjoy the joy of simple moments."
+        },
+        {
+          "pt-BR": "Brincar me aproxima de quem eu amo.",
+          "en": "Playing brings me closer to the people I love."
+        }
+      ]
+    },
+    {
+      "id": "family.cuidarpais",
+      "palavras": {
+        "pt-BR": [
+          "meus pais",
+          "minha mae",
+          "meu pai",
+          "avos",
+          "avo",
+          "idosos",
+          "idoso",
+          "cuidar da minha mae",
+          "cuidar do meu pai",
+          "cuidar dos meus pais",
+          "visitar",
+          "asilo",
+          "cuidador",
+          "saude dos meus pais",
+          "familiares doentes",
+          "parente"
+        ],
+        "en": [
+          "my parents",
+          "my mom",
+          "my dad",
+          "my mother",
+          "my father",
+          "grandparents",
+          "elderly",
+          "aging parents",
+          "care for my parents",
+          "visit",
+          "caregiver",
+          "relatives",
+          "grandmother",
+          "grandfather"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "family.care",
+          "peso": 3
+        },
+        {
+          "id": "family.gathering",
+          "peso": 2
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Cuidar",
+        "en": "Caring"
+      },
+      "meta": {
+        "pt-BR": "Cuidar de quem me cuidou, com leveza, até {mes}",
+        "en": "Care for the people who cared for me, with lightness, by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Cuidar de quem me cuidou, com leveza, até {mes}",
+        "en": "Care for the people who cared for me, with lightness, by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Ligar ou visitar",
+            "en": "Call or visit"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 2
+        },
+        {
+          "titulo": {
+            "pt-BR": "Perguntar do que eles precisam",
+            "en": "Ask what they need"
+          },
+          "frequencia": "mensal",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Reservar um tempo para mim também",
+            "en": "Set aside time for myself too"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 2
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Conversar com a família para dividir os cuidados",
+            "en": "Talk with the family to share the care"
+          },
+          "prazoDias": 14
+        },
+        {
+          "titulo": {
+            "pt-BR": "Organizar consultas, remédios e documentos em um lugar só",
+            "en": "Organize appointments, medications and documents in one place"
+          },
+          "prazoDias": 21
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Rotina de cuidado combinada",
+            "en": "Care routine agreed"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Responsabilidades divididas",
+            "en": "Responsibilities shared"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Mais tranquilidade para todos",
+            "en": "More peace of mind for everyone"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Cuidado com leveza",
+            "en": "Care with lightness"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu cuido de quem eu amo e também de mim.",
+          "en": "I care for the people I love, and for myself too."
+        },
+        {
+          "pt-BR": "Eu peço ajuda quando preciso.",
+          "en": "I ask for help when I need it."
+        },
+        {
+          "pt-BR": "Eu valorizo cada momento com quem me trouxe até aqui.",
+          "en": "I treasure every moment with the people who brought me here."
+        },
+        {
+          "pt-BR": "Eu ofereço presença e carinho.",
+          "en": "I offer presence and kindness."
+        },
+        {
+          "pt-BR": "Eu faço o que posso, e isso é suficiente.",
+          "en": "I do what I can, and that is enough."
+        }
+      ]
+    },
+    {
+      "id": "family.reunir",
+      "palavras": {
+        "pt-BR": [
+          "reunir",
+          "reunir a familia",
+          "almoco",
+          "almoco de domingo",
+          "jantar em familia",
+          "encontro de familia",
+          "familia unida",
+          "familia reunida",
+          "natal",
+          "festas",
+          "aniversario",
+          "churrasco",
+          "tios",
+          "primos",
+          "tradicao",
+          "ceia"
+        ],
+        "en": [
+          "gather",
+          "get together",
+          "family dinner",
+          "sunday lunch",
+          "reunion",
+          "family reunion",
+          "holiday",
+          "holidays",
+          "birthday",
+          "barbecue",
+          "cousins",
+          "tradition",
+          "big family"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "family.gathering",
+          "peso": 3
+        },
+        {
+          "id": "family.play",
+          "peso": 1
+        },
+        {
+          "id": "family.care",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Família unida",
+        "en": "Together"
+      },
+      "meta": {
+        "pt-BR": "Reunir a família com mais frequência até {mes}",
+        "en": "Gather my family more often by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Reunir a família com mais frequência até {mes}",
+        "en": "Gather my family more often by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Chamar alguém da família para conversar",
+            "en": "Reach out to a family member to talk"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 2
+        },
+        {
+          "titulo": {
+            "pt-BR": "Mandar uma foto ou uma mensagem para o grupo da família",
+            "en": "Send a photo or message to the family group"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 2
+        },
+        {
+          "titulo": {
+            "pt-BR": "Planejar o próximo encontro",
+            "en": "Plan the next get-together"
+          },
+          "frequencia": "mensal",
+          "vezesPorPeriodo": 1
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Combinar uma data para um encontro simples e leve",
+            "en": "Pick a date for a simple, relaxed get-together"
+          },
+          "prazoDias": 14
+        },
+        {
+          "titulo": {
+            "pt-BR": "Perguntar a cada pessoa o que ela pode levar",
+            "en": "Ask each person what they can bring"
+          },
+          "prazoDias": 21
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Data combinada",
+            "en": "Date agreed"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Primeiro encontro feito",
+            "en": "First get-together held"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Encontros virando hábito",
+            "en": "Get-togethers becoming a habit"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Família mais perto",
+            "en": "Family closer together"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu crio memórias boas com quem importa.",
+          "en": "I create good memories with the people who matter."
+        },
+        {
+          "pt-BR": "Minha família tem lugar na minha agenda.",
+          "en": "My family has a place in my calendar."
+        },
+        {
+          "pt-BR": "Eu celebro nossos encontros simples.",
+          "en": "I celebrate our simple get-togethers."
+        },
+        {
+          "pt-BR": "Eu aproximo as pessoas com carinho.",
+          "en": "I bring people closer with warmth."
+        },
+        {
+          "pt-BR": "Estar junto é o melhor presente.",
+          "en": "Being together is the best gift."
+        }
+      ]
+    },
+    {
+      "id": "family.paz",
+      "palavras": {
+        "pt-BR": [
+          "brigas na familia",
+          "briga em familia",
+          "conflito",
+          "magoa",
+          "reconciliar",
+          "reconciliacao",
+          "perdoar",
+          "perdao",
+          "distancia",
+          "afastad",
+          "cortar",
+          "sogra",
+          "irmao",
+          "irma",
+          "convivencia",
+          "relacao com minha familia",
+          "relacao com minha mae",
+          "dificil",
+          "trauma"
+        ],
+        "en": [
+          "family conflict",
+          "argument",
+          "fight with my",
+          "hurt",
+          "reconcile",
+          "forgive",
+          "estranged",
+          "distance",
+          "in-laws",
+          "mother-in-law",
+          "brother",
+          "sister",
+          "difficult relationship",
+          "boundaries with"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "family.care",
+          "peso": 2
+        },
+        {
+          "id": "family.gathering",
+          "peso": 2
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Paz em família",
+        "en": "Family peace"
+      },
+      "meta": {
+        "pt-BR": "Cultivar mais paz nas minhas relações de família até {mes}",
+        "en": "Nurture more peace in my family relationships by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Cultivar mais paz nas minhas relações de família até {mes}",
+        "en": "Nurture more peace in my family relationships by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Respirar fundo antes de responder",
+            "en": "Take a deep breath before responding"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Dar um passo de aproximação, mesmo pequeno",
+            "en": "Take a small step toward reconnecting"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Anotar o que sinto antes de conversar",
+            "en": "Write down what I feel before talking"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Escrever o que gostaria que a outra pessoa soubesse",
+            "en": "Write what I would like the other person to know"
+          },
+          "prazoDias": 7
+        },
+        {
+          "titulo": {
+            "pt-BR": "Escolher o momento e o jeito de iniciar a conversa",
+            "en": "Choose the moment and way to begin the conversation"
+          },
+          "prazoDias": 14
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Sentimentos organizados",
+            "en": "Feelings sorted out"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Primeira conversa calma",
+            "en": "First calm conversation"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Combinados de convivência feitos",
+            "en": "Agreements for getting along made"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Mais paz entre nós",
+            "en": "More peace between us"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu escolho a paz sem abrir mão de mim.",
+          "en": "I choose peace without giving up on myself."
+        },
+        {
+          "pt-BR": "Eu escuto com paciência e falo com carinho.",
+          "en": "I listen with patience and speak with kindness."
+        },
+        {
+          "pt-BR": "Eu coloco limites com gentileza.",
+          "en": "I set boundaries with kindness."
+        },
+        {
+          "pt-BR": "Eu me permito soltar o que pesa.",
+          "en": "I allow myself to let go of what weighs on me."
+        },
+        {
+          "pt-BR": "Eu dou o primeiro passo no meu tempo.",
+          "en": "I take the first step in my own time."
+        }
+      ]
+    },
+    {
+      "id": "family.casa",
+      "palavras": {
+        "pt-BR": [
+          "casa em ordem",
+          "rotina da casa",
+          "rotina familiar",
+          "organizar a familia",
+          "divisao de tarefas",
+          "tarefas de casa",
+          "ritual",
+          "rituais",
+          "tradicoes",
+          "cafe da manha em familia",
+          "hora de dormir",
+          "agenda da familia",
+          "combinados",
+          "equilibrio entre trabalho e familia",
+          "tempo para a familia",
+          "conciliar"
+        ],
+        "en": [
+          "family routine",
+          "household",
+          "chores",
+          "rituals",
+          "traditions",
+          "family schedule",
+          "work and family",
+          "work-life",
+          "bedtime routine",
+          "breakfast together",
+          "balance"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "family.gathering",
+          "peso": 2
+        },
+        {
+          "id": "family.care",
+          "peso": 2
+        },
+        {
+          "id": "family.children",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Rotina",
+        "en": "Family rhythm"
+      },
+      "meta": {
+        "pt-BR": "Ter uma rotina em família mais leve e combinada até {mes}",
+        "en": "Have a lighter, shared family routine by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Ter uma rotina em família mais leve e combinada até {mes}",
+        "en": "Have a lighter, shared family routine by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Fazer uma refeição em família sem celular",
+            "en": "Share a phone-free family meal"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 3
+        },
+        {
+          "titulo": {
+            "pt-BR": "Criar um pequeno ritual do dia (um abraço, uma conversa)",
+            "en": "Keep a small daily ritual (a hug, a chat)"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Olhar a agenda da semana juntos",
+            "en": "Look at the week's schedule together"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Conversar sobre quem faz o quê em casa",
+            "en": "Talk about who does what at home"
+          },
+          "prazoDias": 7
+        },
+        {
+          "titulo": {
+            "pt-BR": "Escolher um ritual da família que queremos manter",
+            "en": "Choose a family ritual we want to keep"
+          },
+          "prazoDias": 7
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Combinados definidos",
+            "en": "Agreements set"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Rotina funcionando",
+            "en": "Routine working"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Mais leveza no dia a dia",
+            "en": "More ease in daily life"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Família em harmonia",
+            "en": "Family in harmony"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Minha casa é um lugar de paz.",
+          "en": "My home is a place of peace."
+        },
+        {
+          "pt-BR": "Eu divido as tarefas com carinho e justiça.",
+          "en": "I share tasks with warmth and fairness."
+        },
+        {
+          "pt-BR": "Pequenos rituais nos mantêm unidos.",
+          "en": "Small rituals keep us close."
+        },
+        {
+          "pt-BR": "Eu equilibro trabalho e família com gentileza.",
+          "en": "I balance work and family with gentleness."
+        },
+        {
+          "pt-BR": "Eu crio uma rotina que cuida de todos.",
+          "en": "I create a routine that looks after everyone."
+        }
+      ]
+    },
+    {
+      "id": "family.memorias",
+      "palavras": {
+        "pt-BR": [
+          "memoria",
+          "memorias",
+          "album",
+          "fotos da familia",
+          "fotografar",
+          "registrar",
+          "diario da familia",
+          "historia da familia",
+          "arvore genealogica",
+          "videos da familia",
+          "lembrancas",
+          "recordacoes",
+          "livro de fotos",
+          "guardar momentos"
+        ],
+        "en": [
+          "memories",
+          "album",
+          "photos",
+          "family photos",
+          "photo book",
+          "record",
+          "journal",
+          "family history",
+          "family tree",
+          "keepsake",
+          "scrapbook",
+          "videos"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "family.gathering",
+          "peso": 2
+        },
+        {
+          "id": "family.children",
+          "peso": 1
+        },
+        {
+          "id": "family.play",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Memórias",
+        "en": "Memories"
+      },
+      "meta": {
+        "pt-BR": "Guardar as memórias da minha família até {mes}",
+        "en": "Keep my family's memories safe by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Guardar as memórias da minha família até {mes}",
+        "en": "Keep my family's memories safe by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Tirar uma foto de um momento simples",
+            "en": "Take a photo of a simple moment"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 2
+        },
+        {
+          "titulo": {
+            "pt-BR": "Anotar uma frase ou uma história do dia",
+            "en": "Jot down a line or story from the day"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Mostrar uma foto antiga e contar a história",
+            "en": "Share an old photo and tell its story"
+          },
+          "frequencia": "mensal",
+          "vezesPorPeriodo": 1
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Reunir as fotos espalhadas em um só lugar",
+            "en": "Gather scattered photos in one place"
+          },
+          "prazoDias": 21
+        },
+        {
+          "titulo": {
+            "pt-BR": "Escolher as 20 fotos favoritas para um álbum",
+            "en": "Choose 20 favorite photos for an album"
+          },
+          "prazoDias": 30
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Fotos reunidas",
+            "en": "Photos gathered"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Favoritas escolhidas",
+            "en": "Favorites chosen"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Álbum em montagem",
+            "en": "Album in progress"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Memórias guardadas com carinho",
+            "en": "Memories kept with love"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu guardo com carinho os momentos que importam.",
+          "en": "I keep the moments that matter close."
+        },
+        {
+          "pt-BR": "Eu valorizo a nossa história.",
+          "en": "I value our story."
+        },
+        {
+          "pt-BR": "Eu percebo a beleza nas pequenas cenas do dia.",
+          "en": "I notice the beauty in the small scenes of the day."
+        },
+        {
+          "pt-BR": "Eu celebro quem somos juntos.",
+          "en": "I celebrate who we are together."
+        },
+        {
+          "pt-BR": "Eu deixo boas lembranças por onde passo.",
+          "en": "I leave good memories wherever I go."
+        }
+      ]
+    }
+  ]
+}

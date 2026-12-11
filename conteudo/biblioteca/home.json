@@ -1,0 +1,1363 @@
+{
+  "area": "home",
+  "generica": {
+    "id": "home.generica",
+    "palavras": {
+      "pt-BR": [],
+      "en": []
+    },
+    "subtemas": [
+      {
+        "id": "home.order",
+        "peso": 2
+      },
+      {
+        "id": "home.decor",
+        "peso": 1
+      },
+      {
+        "id": "home.own_home",
+        "peso": 1
+      }
+    ],
+    "tipoNumero": "nenhum",
+    "apelido": {
+      "pt-BR": "Minha casa",
+      "en": "My home"
+    },
+    "meta": {
+      "pt-BR": "Deixar minha casa mais acolhedora até {mes}",
+      "en": "Make my home more welcoming by {mes}"
+    },
+    "metaSemNumero": {
+      "pt-BR": "Deixar minha casa mais acolhedora até {mes}",
+      "en": "Make my home more welcoming by {mes}"
+    },
+    "habitos": [
+      {
+        "titulo": {
+          "pt-BR": "Organizar um canto da casa",
+          "en": "Tidy one corner of my home"
+        },
+        "frequencia": "semanal",
+        "vezesPorPeriodo": 1
+      },
+      {
+        "titulo": {
+          "pt-BR": "Arrumar a casa por 15 minutos",
+          "en": "Tidy up for 15 minutes"
+        },
+        "frequencia": "diaria",
+        "vezesPorPeriodo": 1
+      },
+      {
+        "titulo": {
+          "pt-BR": "Guardar para a casa",
+          "en": "Save for my home"
+        },
+        "frequencia": "mensal",
+        "vezesPorPeriodo": 1
+      }
+    ],
+    "tarefas": [
+      {
+        "titulo": {
+          "pt-BR": "Listar o que a casa precisa",
+          "en": "List what my home needs"
+        },
+        "prazoDias": 7
+      }
+    ],
+    "marcos": [
+      {
+        "titulo": {
+          "pt-BR": "Primeiro mês cumprido",
+          "en": "First month done"
+        },
+        "fracaoDoPrazo": 0.25
+      },
+      {
+        "titulo": {
+          "pt-BR": "Metade do caminho",
+          "en": "Halfway there"
+        },
+        "fracaoDoPrazo": 0.5
+      },
+      {
+        "titulo": {
+          "pt-BR": "Casa mais acolhedora",
+          "en": "A more welcoming home"
+        },
+        "fracaoDoPrazo": 1.0
+      }
+    ],
+    "afirmacoes": [
+      {
+        "pt-BR": "Minha casa é um lugar de paz.",
+        "en": "My home is a place of peace."
+      },
+      {
+        "pt-BR": "Eu organizo meu espaço com calma.",
+        "en": "I organize my space calmly."
+      },
+      {
+        "pt-BR": "Eu cuido do lugar onde eu vivo.",
+        "en": "I take care of the place where I live."
+      },
+      {
+        "pt-BR": "Cada canto da minha casa tem a minha cara.",
+        "en": "Every corner of my home reflects who I am."
+      },
+      {
+        "pt-BR": "Eu dou passos firmes rumo à casa que eu quero.",
+        "en": "I take steady steps toward the home I want."
+      }
+    ]
+  },
+  "receitas": [
+    {
+      "id": "home.propria",
+      "palavras": {
+        "pt-BR": [
+          "casa propria",
+          "apartamento proprio",
+          "comprar uma casa",
+          "comprar casa",
+          "comprar um apartamento",
+          "comprar apartamento",
+          "financiar casa",
+          "financiamento imobiliario",
+          "imovel",
+          "entrada da casa",
+          "terreno",
+          "sair do aluguel",
+          "minha casa",
+          "casa dos sonhos",
+          "fgts",
+          "minha casinha"
+        ],
+        "en": [
+          "own home",
+          "buy a house",
+          "buy a home",
+          "buy an apartment",
+          "mortgage",
+          "down payment",
+          "property",
+          "real estate",
+          "house of my own",
+          "stop renting",
+          "dream home",
+          "first home"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "home.own_home",
+          "peso": 3
+        },
+        {
+          "id": "home.decor",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "dinheiro",
+      "apelido": {
+        "pt-BR": "Casa própria",
+        "en": "Own home"
+      },
+      "meta": {
+        "pt-BR": "Juntar {valor} para a entrada da minha casa até {mes}",
+        "en": "Save {valor} for my home down payment by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Dar passos firmes rumo à minha casa própria até {mes}",
+        "en": "Take steady steps toward my own home by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Guardar {parcela} para a casa",
+            "en": "Set aside {parcela} for the home"
+          },
+          "frequencia": "mensal",
+          "vezesPorPeriodo": 1,
+          "precisaNumero": true
+        },
+        {
+          "titulo": {
+            "pt-BR": "Pesquisar bairros e imóveis",
+            "en": "Research neighborhoods and properties"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Anotar o que gastei hoje",
+            "en": "Write down what I spent today"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Definir como é a casa que eu quero: tamanho, bairro e valor",
+            "en": "Define the home I want: size, area and budget"
+          },
+          "prazoDias": 14
+        },
+        {
+          "titulo": {
+            "pt-BR": "Entender as regras de financiamento e os custos extras",
+            "en": "Understand financing rules and extra costs"
+          },
+          "prazoDias": 30
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Casa desejada definida",
+            "en": "Desired home defined"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Metade da entrada guardada",
+            "en": "Half of the down payment saved"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Simulações e documentos em andamento",
+            "en": "Simulations and paperwork underway"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Pronto para dar o próximo passo",
+            "en": "Ready for the next step"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu dou passos firmes rumo à casa que eu quero.",
+          "en": "I take steady steps toward the home I want."
+        },
+        {
+          "pt-BR": "Cada valor guardado constrói o meu lar.",
+          "en": "Every amount I save builds my home."
+        },
+        {
+          "pt-BR": "Eu me vejo abrindo a porta da minha casa.",
+          "en": "I see myself opening the door to my own home."
+        },
+        {
+          "pt-BR": "Eu mereço um lugar que é meu.",
+          "en": "I deserve a place of my own."
+        },
+        {
+          "pt-BR": "Eu planejo com calma e conquisto com firmeza.",
+          "en": "I plan with calm and achieve with steadiness."
+        }
+      ]
+    },
+    {
+      "id": "home.mudanca",
+      "palavras": {
+        "pt-BR": [
+          "mudar de casa",
+          "mudanca",
+          "alugar",
+          "aluguel",
+          "me mudar",
+          "novo lar",
+          "nova casa",
+          "morar sozinha",
+          "morar sozinho",
+          "morar em outra cidade",
+          "caixas",
+          "mudar de apartamento",
+          "mudar de bairro",
+          "trocar de casa"
+        ],
+        "en": [
+          "move",
+          "moving",
+          "rent",
+          "renting",
+          "new home",
+          "new place",
+          "move out",
+          "live alone",
+          "my own place",
+          "relocate",
+          "apartment",
+          "lease"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "home.own_home",
+          "peso": 2
+        },
+        {
+          "id": "home.order",
+          "peso": 2
+        },
+        {
+          "id": "home.decor",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Novo lar",
+        "en": "New home"
+      },
+      "meta": {
+        "pt-BR": "Me mudar para um lar que combine comigo até {mes}",
+        "en": "Move into a home that suits me by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Me mudar para um lar que combine comigo até {mes}",
+        "en": "Move into a home that suits me by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Pesquisar opções de moradia",
+            "en": "Look at housing options"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 2
+        },
+        {
+          "titulo": {
+            "pt-BR": "Separar o que vou levar e o que vou doar",
+            "en": "Sort what to take and what to donate"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Guardar uma parte do que entrar para a mudança",
+            "en": "Set aside part of what comes in for the move"
+          },
+          "frequencia": "mensal",
+          "vezesPorPeriodo": 1
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Definir o orçamento mensal de moradia",
+            "en": "Set a monthly housing budget"
+          },
+          "prazoDias": 7
+        },
+        {
+          "titulo": {
+            "pt-BR": "Listar o que é essencial no novo lar",
+            "en": "List what is essential in my new home"
+          },
+          "prazoDias": 14
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Orçamento e critérios definidos",
+            "en": "Budget and criteria set"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Lugar escolhido",
+            "en": "Place chosen"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Mudança organizada",
+            "en": "Move organized"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Novo lar começando",
+            "en": "New home begins"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu escolho um lar que me acolhe.",
+          "en": "I choose a home that welcomes me."
+        },
+        {
+          "pt-BR": "Eu me mudo com leveza e planejamento.",
+          "en": "I move with lightness and planning."
+        },
+        {
+          "pt-BR": "Eu me sinto em casa onde estou indo.",
+          "en": "I feel at home where I am going."
+        },
+        {
+          "pt-BR": "Cada caixa arrumada é um passo para o novo.",
+          "en": "Every box packed is a step toward the new."
+        },
+        {
+          "pt-BR": "Eu crio um espaço com a minha cara.",
+          "en": "I create a space that is truly mine."
+        }
+      ]
+    },
+    {
+      "id": "home.decorar",
+      "palavras": {
+        "pt-BR": [
+          "decorar",
+          "decoracao",
+          "decorar a casa",
+          "mobiliar",
+          "moveis",
+          "sofa",
+          "cortina",
+          "quadros",
+          "pintar",
+          "pintura",
+          "paredes",
+          "iluminacao",
+          "ambiente",
+          "aconchegante",
+          "quarto novo",
+          "cozinha nova"
+        ],
+        "en": [
+          "decorate",
+          "decor",
+          "decoration",
+          "furniture",
+          "sofa",
+          "curtains",
+          "paint",
+          "painting",
+          "walls",
+          "lighting",
+          "cozy",
+          "redecorate",
+          "makeover"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "home.decor",
+          "peso": 3
+        },
+        {
+          "id": "home.order",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "dinheiro",
+      "apelido": {
+        "pt-BR": "Casa linda",
+        "en": "Cozy home"
+      },
+      "meta": {
+        "pt-BR": "Juntar {valor} para deixar a casa do meu jeito até {mes}",
+        "en": "Save {valor} to make my home my own by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Deixar minha casa com a minha cara até {mes}",
+        "en": "Make my home truly mine by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Guardar {parcela} para a decoração",
+            "en": "Set aside {parcela} for decorating"
+          },
+          "frequencia": "mensal",
+          "vezesPorPeriodo": 1,
+          "precisaNumero": true
+        },
+        {
+          "titulo": {
+            "pt-BR": "Juntar inspirações de ambientes que eu gosto",
+            "en": "Collect inspiration for spaces I love"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Arrumar um cantinho de cada vez",
+            "en": "Tidy one little corner at a time"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 2
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Escolher um cômodo para começar",
+            "en": "Pick one room to start with"
+          },
+          "prazoDias": 3
+        },
+        {
+          "titulo": {
+            "pt-BR": "Listar o que eu quero mudar e o que posso reaproveitar",
+            "en": "List what I want to change and what I can reuse"
+          },
+          "prazoDias": 14
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Cômodo escolhido e inspirações reunidas",
+            "en": "Room chosen and inspiration gathered"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Primeira mudança feita",
+            "en": "First change made"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Ambiente mais aconchegante",
+            "en": "A cozier space"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Casa com a minha cara",
+            "en": "A home that feels like me"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Cada canto da minha casa tem a minha cara.",
+          "en": "Every corner of my home reflects who I am."
+        },
+        {
+          "pt-BR": "Eu crio um ambiente que me acolhe.",
+          "en": "I create a space that welcomes me."
+        },
+        {
+          "pt-BR": "Eu aprecio os detalhes que fazem a minha casa especial.",
+          "en": "I appreciate the details that make my home special."
+        },
+        {
+          "pt-BR": "Eu mereço viver em um lugar bonito e confortável.",
+          "en": "I deserve to live in a beautiful, comfortable place."
+        },
+        {
+          "pt-BR": "Eu transformo o meu espaço aos poucos e com prazer.",
+          "en": "I transform my space little by little, with pleasure."
+        }
+      ]
+    },
+    {
+      "id": "home.reforma",
+      "palavras": {
+        "pt-BR": [
+          "reforma",
+          "reformar",
+          "obra",
+          "pedreiro",
+          "construir",
+          "construcao",
+          "ampliar",
+          "telhado",
+          "banheiro",
+          "reparo",
+          "consertar",
+          "conserto",
+          "encanamento",
+          "infiltracao",
+          "pintar a casa toda",
+          "laje"
+        ],
+        "en": [
+          "renovate",
+          "renovation",
+          "remodel",
+          "build",
+          "construction",
+          "repair",
+          "fix",
+          "bathroom",
+          "kitchen",
+          "roof",
+          "extension",
+          "contractor",
+          "plumbing"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "home.decor",
+          "peso": 2
+        },
+        {
+          "id": "home.order",
+          "peso": 2
+        },
+        {
+          "id": "home.own_home",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "dinheiro",
+      "apelido": {
+        "pt-BR": "Reforma",
+        "en": "Renovation"
+      },
+      "meta": {
+        "pt-BR": "Juntar {valor} para a reforma até {mes}",
+        "en": "Save {valor} for the renovation by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Realizar a reforma da minha casa até {mes}",
+        "en": "Complete my home renovation by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Guardar {parcela} para a reforma",
+            "en": "Set aside {parcela} for the renovation"
+          },
+          "frequencia": "mensal",
+          "vezesPorPeriodo": 1,
+          "precisaNumero": true
+        },
+        {
+          "titulo": {
+            "pt-BR": "Pesquisar profissionais e materiais",
+            "en": "Research professionals and materials"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Conferir o andamento do plano",
+            "en": "Check on progress of the plan"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Listar e priorizar o que precisa ser feito",
+            "en": "List and prioritize what needs to be done"
+          },
+          "prazoDias": 14
+        },
+        {
+          "titulo": {
+            "pt-BR": "Pedir três orçamentos antes de decidir",
+            "en": "Get three quotes before deciding"
+          },
+          "prazoDias": 30
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Prioridades definidas",
+            "en": "Priorities defined"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Orçamentos comparados",
+            "en": "Quotes compared"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Obra combinada e valor reservado",
+            "en": "Work agreed and funds set aside"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Reforma em andamento",
+            "en": "Renovation underway"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu cuido do lugar onde eu vivo.",
+          "en": "I take care of the place where I live."
+        },
+        {
+          "pt-BR": "Eu planejo cada etapa com calma.",
+          "en": "I plan each stage with calm."
+        },
+        {
+          "pt-BR": "Eu escolho bem e invisto no que importa.",
+          "en": "I choose well and invest in what matters."
+        },
+        {
+          "pt-BR": "Minha casa se transforma, passo a passo.",
+          "en": "My home transforms, step by step."
+        },
+        {
+          "pt-BR": "Eu me preparo para viver em um espaço melhor.",
+          "en": "I prepare to live in a better space."
+        }
+      ]
+    },
+    {
+      "id": "home.jardim",
+      "palavras": {
+        "pt-BR": [
+          "jardim",
+          "plantas",
+          "planta",
+          "horta",
+          "flores",
+          "vasos",
+          "quintal",
+          "varanda",
+          "terraco",
+          "verde",
+          "cultivar",
+          "plantar",
+          "temperos",
+          "ervas",
+          "samambaia",
+          "orquidea",
+          "suculentas"
+        ],
+        "en": [
+          "garden",
+          "gardening",
+          "plants",
+          "plant",
+          "flowers",
+          "vegetable garden",
+          "backyard",
+          "balcony",
+          "patio",
+          "grow",
+          "herbs",
+          "succulents",
+          "greenery"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "home.garden",
+          "peso": 3
+        },
+        {
+          "id": "home.decor",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Jardim",
+        "en": "Garden"
+      },
+      "meta": {
+        "pt-BR": "Ter um cantinho verde em casa até {mes}",
+        "en": "Have a green corner at home by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Ter um cantinho verde em casa até {mes}",
+        "en": "Have a green corner at home by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Regar e cuidar das plantas",
+            "en": "Water and tend to my plants"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 3
+        },
+        {
+          "titulo": {
+            "pt-BR": "Passar alguns minutos observando o verde",
+            "en": "Spend a few minutes looking at the greenery"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Aprender algo novo sobre plantas",
+            "en": "Learn something new about plants"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Escolher o lugar e as plantas que combinam com a luz da casa",
+            "en": "Choose the spot and plants that suit my home's light"
+          },
+          "prazoDias": 7
+        },
+        {
+          "titulo": {
+            "pt-BR": "Separar vasos, terra e ferramentas",
+            "en": "Gather pots, soil and tools"
+          },
+          "prazoDias": 14
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Primeiras mudas plantadas",
+            "en": "First plants in place"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Plantas se firmando",
+            "en": "Plants taking root"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Cantinho verde florescendo",
+            "en": "Green corner flourishing"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Jardim que me acolhe",
+            "en": "A garden that welcomes me"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu cultivo vida e calma ao meu redor.",
+          "en": "I cultivate life and calm around me."
+        },
+        {
+          "pt-BR": "Eu cuido do que cresce com paciência.",
+          "en": "I tend to what grows with patience."
+        },
+        {
+          "pt-BR": "Meu espaço respira verde.",
+          "en": "My space breathes green."
+        },
+        {
+          "pt-BR": "Eu me conecto com a terra todos os dias.",
+          "en": "I connect with the earth every day."
+        },
+        {
+          "pt-BR": "Eu colho o que planto com carinho.",
+          "en": "I harvest what I plant with care."
+        }
+      ]
+    },
+    {
+      "id": "home.organizar",
+      "palavras": {
+        "pt-BR": [
+          "organizar",
+          "organizacao",
+          "arrumar",
+          "bagunca",
+          "limpeza",
+          "limpar",
+          "faxina",
+          "guarda-roupa",
+          "armario",
+          "gavetas",
+          "closet",
+          "tralhas",
+          "entulho",
+          "caos",
+          "ordem",
+          "casa em ordem",
+          "rotina de limpeza",
+          "tarefas da casa"
+        ],
+        "en": [
+          "organize",
+          "organization",
+          "tidy",
+          "declutter",
+          "clutter",
+          "mess",
+          "clean",
+          "cleaning",
+          "closet",
+          "wardrobe",
+          "drawers",
+          "chaos",
+          "order",
+          "chores",
+          "housework"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "home.order",
+          "peso": 3
+        },
+        {
+          "id": "home.decor",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Casa em ordem",
+        "en": "Tidy home"
+      },
+      "meta": {
+        "pt-BR": "Ter uma casa organizada e leve até {mes}",
+        "en": "Have an organized, light home by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Ter uma casa organizada e leve até {mes}",
+        "en": "Have an organized, light home by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Organizar um canto da casa",
+            "en": "Tidy one corner of my home"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Arrumar a casa por 15 minutos",
+            "en": "Tidy up for 15 minutes"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Deixar cada coisa no seu lugar antes de dormir",
+            "en": "Put things back in their place before bed"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Escolher um cômodo para começar",
+            "en": "Pick one room to start with"
+          },
+          "prazoDias": 3
+        },
+        {
+          "titulo": {
+            "pt-BR": "Separar o que eu uso, o que posso doar e o que posso descartar",
+            "en": "Sort what I use, what I can donate and what I can let go of"
+          },
+          "prazoDias": 14
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Primeiro cômodo organizado",
+            "en": "First room organized"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Rotina de arrumação criada",
+            "en": "Tidying routine set"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Casa mais leve",
+            "en": "A lighter home"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Casa em ordem",
+            "en": "Home in order"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu organizo meu espaço com calma.",
+          "en": "I organize my space calmly."
+        },
+        {
+          "pt-BR": "Minha casa é um lugar de paz.",
+          "en": "My home is a place of peace."
+        },
+        {
+          "pt-BR": "Eu me sinto leve ao ver cada canto em ordem.",
+          "en": "I feel light seeing every corner in order."
+        },
+        {
+          "pt-BR": "Eu cuido do lugar onde eu vivo.",
+          "en": "I take care of the place where I live."
+        },
+        {
+          "pt-BR": "Um canto de cada vez, eu crio espaço para o que importa.",
+          "en": "One corner at a time, I make room for what matters."
+        }
+      ]
+    },
+    {
+      "id": "home.desapego",
+      "palavras": {
+        "pt-BR": [
+          "desapegar",
+          "desapego",
+          "minimalismo",
+          "minimalista",
+          "menos coisas",
+          "doar",
+          "vender o que nao uso",
+          "tirar o excesso",
+          "simplificar",
+          "simplicidade",
+          "casa vazia",
+          "reduzir",
+          "consumo"
+        ],
+        "en": [
+          "declutter",
+          "minimalism",
+          "minimalist",
+          "less stuff",
+          "donate",
+          "sell what i don't use",
+          "simplify",
+          "simple living",
+          "let go of things",
+          "downsize",
+          "purge"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "home.order",
+          "peso": 3
+        },
+        {
+          "id": "home.decor",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Casa leve",
+        "en": "Simple home"
+      },
+      "meta": {
+        "pt-BR": "Simplificar minha casa e ficar só com o que importa até {mes}",
+        "en": "Simplify my home and keep only what matters by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Simplificar minha casa e ficar só com o que importa até {mes}",
+        "en": "Simplify my home and keep only what matters by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Soltar um item por dia",
+            "en": "Let go of one item a day"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Esperar 24 horas antes de comprar algo",
+            "en": "Wait 24 hours before buying something"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Doar ou vender o que não uso",
+            "en": "Donate or sell what I don't use"
+          },
+          "frequencia": "mensal",
+          "vezesPorPeriodo": 2
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Separar uma caixa para doação",
+            "en": "Set up a donation box"
+          },
+          "prazoDias": 3
+        },
+        {
+          "titulo": {
+            "pt-BR": "Escolher um espaço (gaveta, armário) para esvaziar primeiro",
+            "en": "Choose one space (drawer, closet) to empty first"
+          },
+          "prazoDias": 7
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Primeira caixa de doação cheia",
+            "en": "First donation box full"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Um armário simplificado",
+            "en": "One closet simplified"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Mais espaço visível",
+            "en": "More visible space"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Casa com o que importa",
+            "en": "A home with what matters"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu fico só com o que faz sentido para mim.",
+          "en": "I keep only what makes sense for me."
+        },
+        {
+          "pt-BR": "Soltar objetos abre espaço para novas coisas.",
+          "en": "Letting go of things makes room for new ones."
+        },
+        {
+          "pt-BR": "Eu me sinto leve com menos.",
+          "en": "I feel light with less."
+        },
+        {
+          "pt-BR": "Eu escolho a simplicidade.",
+          "en": "I choose simplicity."
+        },
+        {
+          "pt-BR": "Meu espaço reflete o que eu valorizo.",
+          "en": "My space reflects what I value."
+        }
+      ]
+    },
+    {
+      "id": "home.cantinho",
+      "palavras": {
+        "pt-BR": [
+          "cantinho",
+          "espaco so meu",
+          "meu espaco",
+          "home office",
+          "escritorio",
+          "cantinho de leitura",
+          "quarto dos sonhos",
+          "meu quarto",
+          "santuario",
+          "refugio",
+          "cantinho de descanso",
+          "estudio",
+          "ateli",
+          "espaco de trabalho em casa"
+        ],
+        "en": [
+          "my own space",
+          "my space",
+          "home office",
+          "study",
+          "reading nook",
+          "nook",
+          "my room",
+          "bedroom",
+          "sanctuary",
+          "refuge",
+          "studio",
+          "retreat at home"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "home.decor",
+          "peso": 2
+        },
+        {
+          "id": "home.order",
+          "peso": 2
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Meu cantinho",
+        "en": "My nook"
+      },
+      "meta": {
+        "pt-BR": "Criar um cantinho só meu em casa até {mes}",
+        "en": "Create a corner of my own at home by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Criar um cantinho só meu em casa até {mes}",
+        "en": "Create a corner of my own at home by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Passar um tempo no meu cantinho",
+            "en": "Spend time in my corner"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 3
+        },
+        {
+          "titulo": {
+            "pt-BR": "Deixar o espaço arrumado antes de dormir",
+            "en": "Leave the space tidy before bed"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Juntar ideias e inspirações para o espaço",
+            "en": "Gather ideas and inspiration for the space"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Escolher o lugar da casa que vai ser só meu",
+            "en": "Choose the spot in my home that will be mine"
+          },
+          "prazoDias": 3
+        },
+        {
+          "titulo": {
+            "pt-BR": "Listar o que o espaço precisa para me acolher: luz, cadeira, cheiro, som",
+            "en": "List what the space needs to welcome me: light, chair, scent, sound"
+          },
+          "prazoDias": 14
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Lugar escolhido",
+            "en": "Spot chosen"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Espaço arrumado",
+            "en": "Space set up"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Primeiros momentos ali",
+            "en": "First moments there"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Cantinho que me acolhe",
+            "en": "A corner that welcomes me"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu tenho um espaço que me acolhe.",
+          "en": "I have a space that welcomes me."
+        },
+        {
+          "pt-BR": "Eu mereço um lugar só meu.",
+          "en": "I deserve a place that is mine alone."
+        },
+        {
+          "pt-BR": "Eu me sinto em paz no meu cantinho.",
+          "en": "I feel at peace in my corner."
+        },
+        {
+          "pt-BR": "Eu crio o ambiente que me inspira.",
+          "en": "I create the setting that inspires me."
+        },
+        {
+          "pt-BR": "Eu volto para mim quando estou em casa.",
+          "en": "I return to myself when I am at home."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1361 @@
+{
+  "area": "career",
+  "generica": {
+    "id": "career.generica",
+    "palavras": {
+      "pt-BR": [],
+      "en": []
+    },
+    "subtemas": [
+      {
+        "id": "career.workspace",
+        "peso": 2
+      },
+      {
+        "id": "career.stage",
+        "peso": 1
+      },
+      {
+        "id": "career.study",
+        "peso": 1
+      }
+    ],
+    "tipoNumero": "nenhum",
+    "apelido": {
+      "pt-BR": "Carreira",
+      "en": "Career"
+    },
+    "meta": {
+      "pt-BR": "Dar um passo na minha carreira até {mes}",
+      "en": "Take a step in my career by {mes}"
+    },
+    "metaSemNumero": {
+      "pt-BR": "Dar um passo na minha carreira até {mes}",
+      "en": "Take a step in my career by {mes}"
+    },
+    "habitos": [
+      {
+        "titulo": {
+          "pt-BR": "Estudar 30 minutos",
+          "en": "Study for 30 minutes"
+        },
+        "frequencia": "semanal",
+        "vezesPorPeriodo": 3
+      },
+      {
+        "titulo": {
+          "pt-BR": "Revisar as prioridades da semana",
+          "en": "Review the week's priorities"
+        },
+        "frequencia": "semanal",
+        "vezesPorPeriodo": 1
+      },
+      {
+        "titulo": {
+          "pt-BR": "Registrar o que entreguei",
+          "en": "Note what I delivered"
+        },
+        "frequencia": "semanal",
+        "vezesPorPeriodo": 1
+      }
+    ],
+    "tarefas": [
+      {
+        "titulo": {
+          "pt-BR": "Atualizar o currículo",
+          "en": "Update my résumé"
+        },
+        "prazoDias": 14
+      }
+    ],
+    "marcos": [
+      {
+        "titulo": {
+          "pt-BR": "Primeiro mês cumprido",
+          "en": "First month done"
+        },
+        "fracaoDoPrazo": 0.25
+      },
+      {
+        "titulo": {
+          "pt-BR": "Metade do caminho",
+          "en": "Halfway there"
+        },
+        "fracaoDoPrazo": 0.5
+      },
+      {
+        "titulo": {
+          "pt-BR": "Passo na carreira dado",
+          "en": "Career step taken"
+        },
+        "fracaoDoPrazo": 1.0
+      }
+    ],
+    "afirmacoes": [
+      {
+        "pt-BR": "Eu faço meu trabalho com presença e cuidado.",
+        "en": "I do my work with presence and care."
+      },
+      {
+        "pt-BR": "Eu reconheço o valor do que eu entrego.",
+        "en": "I recognize the value of what I deliver."
+      },
+      {
+        "pt-BR": "Cada dia de estudo amplia meus caminhos.",
+        "en": "Every day of learning opens new paths for me."
+      },
+      {
+        "pt-BR": "Eu me comunico com clareza e confiança.",
+        "en": "I speak with clarity and confidence."
+      },
+      {
+        "pt-BR": "Eu dou um passo de cada vez na minha carreira.",
+        "en": "I take my career one step at a time."
+      }
+    ]
+  },
+  "receitas": [
+    {
+      "id": "career.promocao",
+      "palavras": {
+        "pt-BR": [
+          "promo",
+          "cargo",
+          "crescer na",
+          "crescimento",
+          "subir de",
+          "reconhecimento",
+          "valorizad",
+          "valorizacao",
+          "destaque",
+          "gerente",
+          "diretor",
+          "senioridade",
+          "evoluir na"
+        ],
+        "en": [
+          "promotion",
+          "promoted",
+          "advance",
+          "raise my profile",
+          "recognition",
+          "senior",
+          "get ahead",
+          "grow in my",
+          "move up",
+          "director",
+          "manager"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "career.stage",
+          "peso": 3
+        },
+        {
+          "id": "career.team",
+          "peso": 1
+        },
+        {
+          "id": "career.workspace",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Promoção",
+        "en": "Promotion"
+      },
+      "meta": {
+        "pt-BR": "Conquistar minha promoção até {mes}",
+        "en": "Earn my promotion by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Conquistar minha promoção até {mes}",
+        "en": "Earn my promotion by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Registrar o que entreguei na semana",
+            "en": "Write down what I delivered this week"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Estudar uma habilidade do próximo cargo",
+            "en": "Study a skill for the next role"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 2
+        },
+        {
+          "titulo": {
+            "pt-BR": "Mostrar meu trabalho a quem decide",
+            "en": "Share my work with decision-makers"
+          },
+          "frequencia": "mensal",
+          "vezesPorPeriodo": 1
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Conversar com a liderança sobre o que falta para o próximo passo",
+            "en": "Talk with my leader about what the next step requires"
+          },
+          "prazoDias": 21
+        },
+        {
+          "titulo": {
+            "pt-BR": "Montar uma lista das minhas conquistas dos últimos meses",
+            "en": "List my achievements from the past months"
+          },
+          "prazoDias": 14
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Conversa de expectativas feita",
+            "en": "Expectations conversation done"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Habilidade nova praticada",
+            "en": "New skill practiced"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Resultados mais visíveis",
+            "en": "Results more visible"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Pronto para o próximo cargo",
+            "en": "Ready for the next role"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu reconheço o valor do que eu entrego.",
+          "en": "I recognize the value of what I deliver."
+        },
+        {
+          "pt-BR": "Eu me preparo hoje para a função que quero amanhã.",
+          "en": "I prepare today for the role I want tomorrow."
+        },
+        {
+          "pt-BR": "Eu me comunico com clareza e confiança.",
+          "en": "I speak with clarity and confidence."
+        },
+        {
+          "pt-BR": "Eu cresço com cada desafio que assumo.",
+          "en": "I grow with every challenge I take on."
+        },
+        {
+          "pt-BR": "Meu trabalho é visto e valorizado.",
+          "en": "My work is seen and valued."
+        },
+        {
+          "pt-BR": "Eu dou um passo de cada vez na minha carreira.",
+          "en": "I take my career one step at a time."
+        }
+      ]
+    },
+    {
+      "id": "career.emprego",
+      "palavras": {
+        "pt-BR": [
+          "emprego",
+          "vaga",
+          "contratad",
+          "entrevista",
+          "curriculo",
+          "linkedin",
+          "trabalhar em",
+          "trabalho novo",
+          "novo trabalho",
+          "desempregad",
+          "recolocacao",
+          "processo seletivo",
+          "sair do emprego",
+          "outro trabalho",
+          "trabalhar na"
+        ],
+        "en": [
+          "job",
+          "hired",
+          "interview",
+          "resume",
+          "cv",
+          "linkedin",
+          "new job",
+          "unemployed",
+          "job search",
+          "apply",
+          "applications",
+          "get a job",
+          "recruiter",
+          "offer"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "career.workspace",
+          "peso": 3
+        },
+        {
+          "id": "career.stage",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Novo emprego",
+        "en": "New job"
+      },
+      "meta": {
+        "pt-BR": "Conquistar uma nova oportunidade de trabalho até {mes}",
+        "en": "Land a new job opportunity by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Conquistar uma nova oportunidade de trabalho até {mes}",
+        "en": "Land a new job opportunity by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Enviar candidaturas",
+            "en": "Send job applications"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Conversar com alguém da área",
+            "en": "Talk to someone in the field"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Praticar respostas de entrevista",
+            "en": "Practice interview answers"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 2
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Atualizar o currículo e o perfil profissional",
+            "en": "Update my résumé and professional profile"
+          },
+          "prazoDias": 7
+        },
+        {
+          "titulo": {
+            "pt-BR": "Listar as empresas onde eu gostaria de trabalhar",
+            "en": "List the companies I would like to work for"
+          },
+          "prazoDias": 7
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Currículo e perfil prontos",
+            "en": "Résumé and profile ready"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Primeiras entrevistas",
+            "en": "First interviews"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Mais conversas e retornos",
+            "en": "More conversations and replies"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Nova oportunidade conquistada",
+            "en": "New opportunity secured"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu apresento meu valor com confiança.",
+          "en": "I present my value with confidence."
+        },
+        {
+          "pt-BR": "Eu me abro para a oportunidade certa.",
+          "en": "I open myself to the right opportunity."
+        },
+        {
+          "pt-BR": "Cada candidatura me aproxima do meu próximo trabalho.",
+          "en": "Every application brings me closer to my next job."
+        },
+        {
+          "pt-BR": "Eu me preparo com calma e me expresso com clareza.",
+          "en": "I prepare calmly and express myself clearly."
+        },
+        {
+          "pt-BR": "Eu tenho muito a oferecer.",
+          "en": "I have a lot to offer."
+        },
+        {
+          "pt-BR": "Eu sigo em frente mesmo quando a resposta demora.",
+          "en": "I keep going even when the answer takes time."
+        }
+      ]
+    },
+    {
+      "id": "career.mudanca",
+      "palavras": {
+        "pt-BR": [
+          "mudar de carreira",
+          "mudar de area",
+          "transicao",
+          "nova carreira",
+          "recomecar",
+          "trocar de area",
+          "migrar para",
+          "tecnologia",
+          "programar",
+          "outra area",
+          "novo caminho profissional",
+          "proposito"
+        ],
+        "en": [
+          "career change",
+          "change careers",
+          "switch careers",
+          "transition",
+          "new career",
+          "pivot",
+          "start over",
+          "new field",
+          "tech",
+          "coding",
+          "purpose"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "career.study",
+          "peso": 2
+        },
+        {
+          "id": "career.workspace",
+          "peso": 2
+        },
+        {
+          "id": "career.stage",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Nova carreira",
+        "en": "New career"
+      },
+      "meta": {
+        "pt-BR": "Dar o primeiro passo na nova carreira até {mes}",
+        "en": "Take the first step in my new career by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Dar o primeiro passo na nova carreira até {mes}",
+        "en": "Take the first step in my new career by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Estudar a nova área",
+            "en": "Study the new field"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 3
+        },
+        {
+          "titulo": {
+            "pt-BR": "Conversar com alguém que já faz essa transição",
+            "en": "Talk to someone who has made this move"
+          },
+          "frequencia": "mensal",
+          "vezesPorPeriodo": 2
+        },
+        {
+          "titulo": {
+            "pt-BR": "Praticar com um projeto pequeno",
+            "en": "Practice with a small project"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Pesquisar o que a nova área pede e quanto tempo leva",
+            "en": "Research what the new field requires and how long it takes"
+          },
+          "prazoDias": 14
+        },
+        {
+          "titulo": {
+            "pt-BR": "Escolher um curso ou projeto para começar",
+            "en": "Choose a course or project to start with"
+          },
+          "prazoDias": 21
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Caminho entendido",
+            "en": "Path understood"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Primeiro projeto feito",
+            "en": "First project done"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Rede de contatos começando",
+            "en": "Network taking shape"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Primeira porta aberta na nova área",
+            "en": "First door open in the new field"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu tenho coragem para recomeçar.",
+          "en": "I have the courage to begin again."
+        },
+        {
+          "pt-BR": "Eu aprendo rápido e com curiosidade.",
+          "en": "I learn quickly and with curiosity."
+        },
+        {
+          "pt-BR": "Minhas experiências anteriores me levam longe.",
+          "en": "My past experience carries me far."
+        },
+        {
+          "pt-BR": "Eu construo meu novo caminho passo a passo.",
+          "en": "I build my new path step by step."
+        },
+        {
+          "pt-BR": "Mudar é uma forma de me escolher.",
+          "en": "Changing course is a way of choosing myself."
+        }
+      ]
+    },
+    {
+      "id": "career.estudo",
+      "palavras": {
+        "pt-BR": [
+          "faculdade",
+          "universidade",
+          "graduacao",
+          "diploma",
+          "mestrado",
+          "doutorado",
+          "pos-graduacao",
+          "vestibular",
+          "enem",
+          "concurso",
+          "tcc",
+          "formatura",
+          "oab",
+          "residencia",
+          "pos"
+        ],
+        "en": [
+          "college",
+          "university",
+          "degree",
+          "diploma",
+          "master",
+          "phd",
+          "graduate",
+          "exam",
+          "entrance exam",
+          "thesis",
+          "graduate school",
+          "bar exam",
+          "finish my studies"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "career.study",
+          "peso": 3
+        },
+        {
+          "id": "career.workspace",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Estudos",
+        "en": "Studies"
+      },
+      "meta": {
+        "pt-BR": "Concluir meus estudos até {mes}",
+        "en": "Complete my studies by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Concluir meus estudos até {mes}",
+        "en": "Complete my studies by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Estudar em horário fixo",
+            "en": "Study at a set time"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 4
+        },
+        {
+          "titulo": {
+            "pt-BR": "Revisar o que aprendi na semana",
+            "en": "Review what I learned this week"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Descansar antes de estudar mais",
+            "en": "Rest before studying more"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Montar um calendário de estudos até a data final",
+            "en": "Build a study calendar up to the final date"
+          },
+          "prazoDias": 7
+        },
+        {
+          "titulo": {
+            "pt-BR": "Separar os materiais e um lugar tranquilo para estudar",
+            "en": "Gather materials and a quiet place to study"
+          },
+          "prazoDias": 7
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Rotina de estudo firme",
+            "en": "Study routine set"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Metade do conteúdo vista",
+            "en": "Half of the material covered"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Revisões em andamento",
+            "en": "Reviews underway"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Etapa concluída",
+            "en": "Milestone reached"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Cada dia de estudo amplia meus caminhos.",
+          "en": "Every day of learning opens new paths for me."
+        },
+        {
+          "pt-BR": "Eu aprendo com paciência e constância.",
+          "en": "I learn with patience and consistency."
+        },
+        {
+          "pt-BR": "Eu confio na minha capacidade de aprender.",
+          "en": "I trust my ability to learn."
+        },
+        {
+          "pt-BR": "Eu respeito meu ritmo e continuo.",
+          "en": "I honor my pace and keep going."
+        },
+        {
+          "pt-BR": "Eu me vejo concluindo essa etapa.",
+          "en": "I see myself completing this stage."
+        }
+      ]
+    },
+    {
+      "id": "career.curso",
+      "palavras": {
+        "pt-BR": [
+          "curso",
+          "certificacao",
+          "certificado",
+          "idioma",
+          "ingles",
+          "espanhol",
+          "aprender",
+          "habilidade",
+          "especializacao",
+          "workshop",
+          "capacitacao",
+          "treinamento",
+          "mentoria",
+          "excel"
+        ],
+        "en": [
+          "course",
+          "certification",
+          "certificate",
+          "language",
+          "english",
+          "learn",
+          "skill",
+          "skills",
+          "workshop",
+          "training",
+          "mentor",
+          "upskill",
+          "bootcamp",
+          "class"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "career.study",
+          "peso": 3
+        },
+        {
+          "id": "career.stage",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Nova habilidade",
+        "en": "New skill"
+      },
+      "meta": {
+        "pt-BR": "Concluir meu curso e aplicar o que aprendi até {mes}",
+        "en": "Finish my course and apply what I learned by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Concluir meu curso e aplicar o que aprendi até {mes}",
+        "en": "Finish my course and apply what I learned by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Estudar 30 minutos",
+            "en": "Study for 30 minutes"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 3
+        },
+        {
+          "titulo": {
+            "pt-BR": "Praticar o que aprendi em algo real",
+            "en": "Practice what I learned on something real"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Anotar o que aprendi na semana",
+            "en": "Note what I learned this week"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Escolher o curso ou a certificação e conferir o que ela pede",
+            "en": "Choose the course or certification and check what it requires"
+          },
+          "prazoDias": 7
+        },
+        {
+          "titulo": {
+            "pt-BR": "Reservar horários fixos para estudar",
+            "en": "Block fixed times to study"
+          },
+          "prazoDias": 3
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Curso começado",
+            "en": "Course started"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Metade do conteúdo",
+            "en": "Halfway through the content"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Primeira aplicação prática",
+            "en": "First practical use"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Curso concluído",
+            "en": "Course completed"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu aprendo algo novo a cada dia.",
+          "en": "I learn something new every day."
+        },
+        {
+          "pt-BR": "Minha habilidade cresce com a prática.",
+          "en": "My skill grows with practice."
+        },
+        {
+          "pt-BR": "Eu invisto em mim com carinho e constância.",
+          "en": "I invest in myself with care and consistency."
+        },
+        {
+          "pt-BR": "Eu me orgulho de cada etapa concluída.",
+          "en": "I am proud of every stage I complete."
+        },
+        {
+          "pt-BR": "Aprender me abre portas.",
+          "en": "Learning opens doors for me."
+        }
+      ]
+    },
+    {
+      "id": "career.salario",
+      "palavras": {
+        "pt-BR": [
+          "salario",
+          "aumento",
+          "ganhar mais",
+          "negociar",
+          "remuneracao",
+          "renda do trabalho",
+          "pagar melhor",
+          "valorizar meu trabalho",
+          "receber mais",
+          "pro-labore",
+          "bonus",
+          "meta de faturamento",
+          "faturar",
+          "clientes"
+        ],
+        "en": [
+          "salary",
+          "raise",
+          "earn more",
+          "negotiate",
+          "pay",
+          "compensation",
+          "bonus",
+          "income",
+          "clients",
+          "revenue",
+          "get paid"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "career.stage",
+          "peso": 2
+        },
+        {
+          "id": "career.workspace",
+          "peso": 1
+        },
+        {
+          "id": "career.team",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "dinheiro",
+      "apelido": {
+        "pt-BR": "Valorização",
+        "en": "Fair pay"
+      },
+      "meta": {
+        "pt-BR": "Chegar a {valor} por mês até {mes}",
+        "en": "Reach {valor} a month by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Ser valorizado financeiramente no meu trabalho até {mes}",
+        "en": "Be fairly paid for my work by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Registrar minhas entregas e resultados",
+            "en": "Log my deliveries and results"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Pesquisar quanto o mercado paga pela minha função",
+            "en": "Research what the market pays for my role"
+          },
+          "frequencia": "mensal",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Estudar uma habilidade valorizada",
+            "en": "Study a highly valued skill"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 2
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Preparar os argumentos para uma conversa sobre valorização",
+            "en": "Prepare my case for a conversation about fair pay"
+          },
+          "prazoDias": 21
+        },
+        {
+          "titulo": {
+            "pt-BR": "Marcar a conversa com a liderança ou revisar meus preços",
+            "en": "Schedule the conversation with my leader or review my prices"
+          },
+          "prazoDias": 30
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Argumentos prontos",
+            "en": "My case is ready"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Conversa ou proposta feita",
+            "en": "Conversation or proposal done"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Resultado em análise",
+            "en": "Outcome under review"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Valorização conquistada",
+            "en": "Fair pay achieved"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu reconheço o valor do que eu entrego.",
+          "en": "I recognize the value of what I deliver."
+        },
+        {
+          "pt-BR": "Eu peço o que mereço com calma e clareza.",
+          "en": "I ask for what I deserve with calm and clarity."
+        },
+        {
+          "pt-BR": "Meu trabalho é bem pago e bem reconhecido.",
+          "en": "My work is well paid and well recognized."
+        },
+        {
+          "pt-BR": "Eu me comunico com firmeza e respeito.",
+          "en": "I speak with firmness and respect."
+        },
+        {
+          "pt-BR": "Eu construo uma carreira que me sustenta com tranquilidade.",
+          "en": "I am building a career that supports me with peace of mind."
+        }
+      ]
+    },
+    {
+      "id": "career.lideranca",
+      "palavras": {
+        "pt-BR": [
+          "lideranca",
+          "liderar",
+          "equipe",
+          "gestao",
+          "gerir",
+          "chefe",
+          "apresentar",
+          "palestra",
+          "falar em publico",
+          "comunicacao no trabalho",
+          "networking",
+          "reuniao",
+          "mentorar",
+          "influencia"
+        ],
+        "en": [
+          "leadership",
+          "lead",
+          "team",
+          "manage",
+          "manager",
+          "boss",
+          "public speaking",
+          "presentation",
+          "networking",
+          "meeting",
+          "mentor",
+          "influence"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "career.team",
+          "peso": 3
+        },
+        {
+          "id": "career.stage",
+          "peso": 2
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Liderança",
+        "en": "Leadership"
+      },
+      "meta": {
+        "pt-BR": "Me tornar uma liderança mais segura e clara até {mes}",
+        "en": "Become a more confident, clear leader by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Me tornar uma liderança mais segura e clara até {mes}",
+        "en": "Become a more confident, clear leader by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Dar um retorno gentil e claro a alguém da equipe",
+            "en": "Give kind, clear feedback to a teammate"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Praticar falar em público",
+            "en": "Practice speaking in public"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 2
+        },
+        {
+          "titulo": {
+            "pt-BR": "Ler ou ouvir algo sobre liderança",
+            "en": "Read or listen to something about leadership"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Pedir retorno a duas pessoas em quem confio",
+            "en": "Ask two people I trust for feedback"
+          },
+          "prazoDias": 14
+        },
+        {
+          "titulo": {
+            "pt-BR": "Escolher uma habilidade de liderança para desenvolver",
+            "en": "Pick one leadership skill to develop"
+          },
+          "prazoDias": 7
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Retornos recebidos",
+            "en": "Feedback received"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Primeira prática bem-sucedida",
+            "en": "First successful practice"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Equipe mais alinhada",
+            "en": "A more aligned team"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Liderança mais segura",
+            "en": "More confident leadership"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu lidero com clareza e respeito.",
+          "en": "I lead with clarity and respect."
+        },
+        {
+          "pt-BR": "Eu escuto antes de decidir.",
+          "en": "I listen before deciding."
+        },
+        {
+          "pt-BR": "Eu inspiro confiança por onde passo.",
+          "en": "I inspire trust wherever I go."
+        },
+        {
+          "pt-BR": "Eu falo com segurança e calma.",
+          "en": "I speak with confidence and calm."
+        },
+        {
+          "pt-BR": "Eu ajudo as pessoas a darem o melhor de si.",
+          "en": "I help people bring out their best."
+        }
+      ]
+    },
+    {
+      "id": "career.rotina",
+      "palavras": {
+        "pt-BR": [
+          "produtividade",
+          "organizar o trabalho",
+          "organizacao no trabalho",
+          "foco no trabalho",
+          "procrastin",
+          "equilibrio",
+          "burnout",
+          "trabalho remoto",
+          "home office",
+          "prazos",
+          "sobrecarga",
+          "agenda",
+          "prioridades",
+          "rotina de trabalho",
+          "trabalhar menos",
+          "ambiente de trabalho"
+        ],
+        "en": [
+          "productivity",
+          "work-life",
+          "balance",
+          "burnout",
+          "procrastinat",
+          "remote",
+          "home office",
+          "deadlines",
+          "overwhelmed",
+          "workload",
+          "priorities",
+          "schedule",
+          "focus at work",
+          "routine",
+          "time management"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "career.workspace",
+          "peso": 3
+        },
+        {
+          "id": "career.team",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Trabalho leve",
+        "en": "Calm work"
+      },
+      "meta": {
+        "pt-BR": "Ter uma rotina de trabalho mais leve e organizada até {mes}",
+        "en": "Have a lighter, more organized work routine by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Ter uma rotina de trabalho mais leve e organizada até {mes}",
+        "en": "Have a lighter, more organized work routine by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Escolher as 3 prioridades do dia",
+            "en": "Choose my top 3 priorities for the day"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Fazer uma pausa sem tela",
+            "en": "Take a screen-free break"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Fechar o dia de trabalho no horário combinado",
+            "en": "Close the workday at the agreed time"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 4
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Arrumar a mesa e o espaço de trabalho",
+            "en": "Tidy my desk and workspace"
+          },
+          "prazoDias": 3
+        },
+        {
+          "titulo": {
+            "pt-BR": "Listar o que posso delegar ou dizer não",
+            "en": "List what I can delegate or say no to"
+          },
+          "prazoDias": 7
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Espaço e agenda organizados",
+            "en": "Space and calendar organized"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Pausas viraram hábito",
+            "en": "Breaks became a habit"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Mais foco e menos correria",
+            "en": "More focus, less rush"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Rotina de trabalho equilibrada",
+            "en": "A balanced work routine"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu organizo meu dia com calma e clareza.",
+          "en": "I organize my day with calm and clarity."
+        },
+        {
+          "pt-BR": "Eu escolho o que é prioridade.",
+          "en": "I choose what is a priority."
+        },
+        {
+          "pt-BR": "Eu mereço pausas e descanso.",
+          "en": "I deserve breaks and rest."
+        },
+        {
+          "pt-BR": "Eu trabalho bem sem abrir mão do meu bem-estar.",
+          "en": "I work well without giving up my wellbeing."
+        },
+        {
+          "pt-BR": "Eu faço uma coisa de cada vez, com presença.",
+          "en": "I do one thing at a time, with presence."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1377 @@
+{
+  "area": "love",
+  "generica": {
+    "id": "love.generica",
+    "palavras": {
+      "pt-BR": [],
+      "en": []
+    },
+    "subtemas": [
+      {
+        "id": "love.selflove",
+        "peso": 2
+      },
+      {
+        "id": "love.couple",
+        "peso": 1
+      },
+      {
+        "id": "love.romance",
+        "peso": 1
+      }
+    ],
+    "tipoNumero": "nenhum",
+    "apelido": {
+      "pt-BR": "Amor",
+      "en": "Love"
+    },
+    "meta": {
+      "pt-BR": "Cultivar mais amor na minha vida até {mes}",
+      "en": "Nurture more love in my life by {mes}"
+    },
+    "metaSemNumero": {
+      "pt-BR": "Cultivar mais amor na minha vida até {mes}",
+      "en": "Nurture more love in my life by {mes}"
+    },
+    "habitos": [
+      {
+        "titulo": {
+          "pt-BR": "Fazer algo só por mim",
+          "en": "Do something just for me"
+        },
+        "frequencia": "semanal",
+        "vezesPorPeriodo": 1
+      },
+      {
+        "titulo": {
+          "pt-BR": "Mandar uma mensagem de carinho",
+          "en": "Send a kind message"
+        },
+        "frequencia": "semanal",
+        "vezesPorPeriodo": 2
+      },
+      {
+        "titulo": {
+          "pt-BR": "Anotar uma gratidão sobre quem amo",
+          "en": "Write one thing I am grateful for about someone I love"
+        },
+        "frequencia": "semanal",
+        "vezesPorPeriodo": 2
+      }
+    ],
+    "tarefas": [
+      {
+        "titulo": {
+          "pt-BR": "Planejar um momento especial",
+          "en": "Plan a special moment"
+        },
+        "prazoDias": 21
+      }
+    ],
+    "marcos": [
+      {
+        "titulo": {
+          "pt-BR": "Primeiro mês cumprido",
+          "en": "First month done"
+        },
+        "fracaoDoPrazo": 0.25
+      },
+      {
+        "titulo": {
+          "pt-BR": "Metade do caminho",
+          "en": "Halfway there"
+        },
+        "fracaoDoPrazo": 0.5
+      },
+      {
+        "titulo": {
+          "pt-BR": "Mais amor no dia a dia",
+          "en": "More love in daily life"
+        },
+        "fracaoDoPrazo": 1.0
+      }
+    ],
+    "afirmacoes": [
+      {
+        "pt-BR": "Eu me trato com o mesmo carinho que ofereço a quem amo.",
+        "en": "I treat myself with the same kindness I offer the people I love."
+      },
+      {
+        "pt-BR": "Eu escolho relações que me fazem bem.",
+        "en": "I choose relationships that are good for me."
+      },
+      {
+        "pt-BR": "Meu coração tem espaço para receber amor.",
+        "en": "My heart has room to receive love."
+      },
+      {
+        "pt-BR": "Eu cultivo o amor nos pequenos gestos.",
+        "en": "I nurture love in small gestures."
+      },
+      {
+        "pt-BR": "Eu falo com sinceridade e afeto.",
+        "en": "I speak with honesty and warmth."
+      }
+    ]
+  },
+  "receitas": [
+    {
+      "id": "love.encontrar",
+      "palavras": {
+        "pt-BR": [
+          "encontrar",
+          "namorad",
+          "namorar",
+          "conhecer alguem",
+          "alguem especial",
+          "amor da minha vida",
+          "relacionamento novo",
+          "parceir",
+          "solteir",
+          "encontros",
+          "app de relacionamento",
+          "atrair",
+          "par ideal",
+          "companheir",
+          "crush"
+        ],
+        "en": [
+          "find love",
+          "meet someone",
+          "dating",
+          "date",
+          "boyfriend",
+          "girlfriend",
+          "partner",
+          "single",
+          "relationship",
+          "soulmate",
+          "special someone",
+          "companion"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "love.romance",
+          "peso": 3
+        },
+        {
+          "id": "love.selflove",
+          "peso": 2
+        },
+        {
+          "id": "love.couple",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Novo amor",
+        "en": "New love"
+      },
+      "meta": {
+        "pt-BR": "Abrir meu coração para um novo amor até {mes}",
+        "en": "Open my heart to a new love by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Abrir meu coração para um novo amor até {mes}",
+        "en": "Open my heart to a new love by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Sair e conhecer pessoas",
+            "en": "Go out and meet people"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Fazer algo só por mim",
+            "en": "Do something just for me"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 2
+        },
+        {
+          "titulo": {
+            "pt-BR": "Escrever o que valorizo em uma relação",
+            "en": "Write down what I value in a relationship"
+          },
+          "frequencia": "mensal",
+          "vezesPorPeriodo": 1
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Listar o que eu quero e o que não aceito em uma relação",
+            "en": "List what I want and what I won't accept in a relationship"
+          },
+          "prazoDias": 7
+        },
+        {
+          "titulo": {
+            "pt-BR": "Aceitar um convite ou marcar um encontro",
+            "en": "Accept an invitation or plan a date"
+          },
+          "prazoDias": 21
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Clareza do que eu quero",
+            "en": "Clarity about what I want"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Mais convites e conversas",
+            "en": "More invitations and conversations"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Encontros leves e sem pressão",
+            "en": "Light, pressure-free dates"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Coração aberto e tranquilo",
+            "en": "An open and peaceful heart"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Meu coração tem espaço para receber amor.",
+          "en": "My heart has room to receive love."
+        },
+        {
+          "pt-BR": "Eu escolho relações que me fazem bem.",
+          "en": "I choose relationships that are good for me."
+        },
+        {
+          "pt-BR": "Eu me conheço e me valorizo.",
+          "en": "I know myself and I value myself."
+        },
+        {
+          "pt-BR": "Eu me permito viver encontros com leveza.",
+          "en": "I allow myself to enjoy meeting people with lightness."
+        },
+        {
+          "pt-BR": "Eu mereço um amor que me faz bem.",
+          "en": "I deserve a love that does me good."
+        },
+        {
+          "pt-BR": "Eu já sou suficiente, mesmo antes de encontrar alguém.",
+          "en": "I am enough, even before I meet someone."
+        }
+      ]
+    },
+    {
+      "id": "love.relacao",
+      "palavras": {
+        "pt-BR": [
+          "nosso relacionamento",
+          "minha relacao",
+          "reconectar",
+          "mais tempo juntos",
+          "tempo a dois",
+          "melhorar o relacionamento",
+          "reacender",
+          "parceria",
+          "cumplicidade",
+          "intimidade",
+          "namoro",
+          "meu marido",
+          "minha esposa",
+          "meu namorado",
+          "minha namorada",
+          "casal",
+          "a dois"
+        ],
+        "en": [
+          "our relationship",
+          "my relationship",
+          "reconnect",
+          "time together",
+          "quality time",
+          "couple",
+          "intimacy",
+          "spark",
+          "marriage",
+          "my husband",
+          "my wife",
+          "my boyfriend",
+          "my girlfriend",
+          "my partner",
+          "together"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "love.couple",
+          "peso": 3
+        },
+        {
+          "id": "love.romance",
+          "peso": 2
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Nós dois",
+        "en": "Us"
+      },
+      "meta": {
+        "pt-BR": "Fortalecer a conexão com quem eu amo até {mes}",
+        "en": "Strengthen my connection with the person I love by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Fortalecer a conexão com quem eu amo até {mes}",
+        "en": "Strengthen my connection with the person I love by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Conversar sem celular por 20 minutos",
+            "en": "Talk for 20 minutes with no phones"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Dizer algo que admiro",
+            "en": "Say something I admire"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Planejar um momento só nosso",
+            "en": "Plan a moment just for us"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Marcar um programa a dois",
+            "en": "Plan a date for the two of us"
+          },
+          "prazoDias": 14
+        },
+        {
+          "titulo": {
+            "pt-BR": "Perguntar o que a outra pessoa sonha para nós",
+            "en": "Ask what the other person dreams of for us"
+          },
+          "prazoDias": 21
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Conversas mais presentes",
+            "en": "More present conversations"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Rotina de momentos a dois",
+            "en": "A routine of time together"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Mais carinho no dia a dia",
+            "en": "More affection in daily life"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Conexão mais forte",
+            "en": "A stronger connection"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu cultivo o amor nos pequenos gestos.",
+          "en": "I nurture love in small gestures."
+        },
+        {
+          "pt-BR": "Eu escuto com atenção e falo com carinho.",
+          "en": "I listen with attention and speak with warmth."
+        },
+        {
+          "pt-BR": "Eu escolho estar presente.",
+          "en": "I choose to be present."
+        },
+        {
+          "pt-BR": "Nosso vínculo cresce a cada conversa honesta.",
+          "en": "Our bond grows with every honest conversation."
+        },
+        {
+          "pt-BR": "Eu valorizo o que construímos juntos.",
+          "en": "I value what we are building together."
+        },
+        {
+          "pt-BR": "Eu falo com sinceridade e afeto.",
+          "en": "I speak with honesty and warmth."
+        }
+      ]
+    },
+    {
+      "id": "love.casamento",
+      "palavras": {
+        "pt-BR": [
+          "casar",
+          "casamento",
+          "noivad",
+          "noivo",
+          "noiva",
+          "pedido de casamento",
+          "alianca",
+          "cerimonia",
+          "festa de casamento",
+          "vestido de noiva",
+          "bodas",
+          "altar",
+          "buque",
+          "madrinha",
+          "lua de mel"
+        ],
+        "en": [
+          "wedding",
+          "marry",
+          "married",
+          "engaged",
+          "engagement",
+          "propose",
+          "proposal",
+          "bride",
+          "groom",
+          "ceremony",
+          "honeymoon",
+          "ring",
+          "vows"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "love.wedding",
+          "peso": 3
+        },
+        {
+          "id": "love.couple",
+          "peso": 2
+        },
+        {
+          "id": "love.romance",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "dinheiro",
+      "apelido": {
+        "pt-BR": "Casamento",
+        "en": "Wedding"
+      },
+      "meta": {
+        "pt-BR": "Juntar {valor} para o nosso casamento até {mes}",
+        "en": "Save {valor} for our wedding by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Realizar o nosso casamento até {mes}",
+        "en": "Celebrate our wedding by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Guardar {parcela} para o casamento",
+            "en": "Set aside {parcela} for the wedding"
+          },
+          "frequencia": "mensal",
+          "vezesPorPeriodo": 1,
+          "precisaNumero": true
+        },
+        {
+          "titulo": {
+            "pt-BR": "Pesquisar locais e fornecedores",
+            "en": "Research venues and vendors"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Conversar sobre o casamento que queremos",
+            "en": "Talk about the wedding we want"
+          },
+          "frequencia": "mensal",
+          "vezesPorPeriodo": 2
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Definir o estilo, o número de convidados e o orçamento",
+            "en": "Decide the style, guest count and budget"
+          },
+          "prazoDias": 21
+        },
+        {
+          "titulo": {
+            "pt-BR": "Visitar ou orçar três opções de local",
+            "en": "Visit or get quotes from three venues"
+          },
+          "prazoDias": 45
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Orçamento e estilo definidos",
+            "en": "Budget and style set"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Local e data escolhidos",
+            "en": "Venue and date chosen"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Fornecedores e convites em andamento",
+            "en": "Vendors and invitations underway"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Dia do casamento",
+            "en": "The wedding day"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu planejo esse dia com leveza e alegria.",
+          "en": "I plan this day with lightness and joy."
+        },
+        {
+          "pt-BR": "Eu celebro o amor que construímos.",
+          "en": "I celebrate the love we have built."
+        },
+        {
+          "pt-BR": "Eu aproveito cada etapa do caminho até o grande dia.",
+          "en": "I enjoy every stage of the road to the big day."
+        },
+        {
+          "pt-BR": "Eu escolho o que realmente tem a nossa cara.",
+          "en": "I choose what truly feels like us."
+        },
+        {
+          "pt-BR": "Eu me vejo vivendo esse dia com presença.",
+          "en": "I see myself living this day fully present."
+        }
+      ]
+    },
+    {
+      "id": "love.amorproprio",
+      "palavras": {
+        "pt-BR": [
+          "amor proprio",
+          "amor-proprio",
+          "autoestima",
+          "autoconfianca",
+          "me amar",
+          "me valorizar",
+          "me aceitar",
+          "me cuidar",
+          "autocuidado",
+          "autoconhecimento",
+          "terapia",
+          "me respeitar",
+          "limites",
+          "dizer nao",
+          "me priorizar",
+          "insegur",
+          "espelho"
+        ],
+        "en": [
+          "self-love",
+          "self love",
+          "self-esteem",
+          "self esteem",
+          "love myself",
+          "accept myself",
+          "self-care",
+          "boundaries",
+          "say no",
+          "therapy",
+          "confidence",
+          "worth",
+          "insecure",
+          "mirror"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "love.selflove",
+          "peso": 3
+        },
+        {
+          "id": "love.romance",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Amor-próprio",
+        "en": "Self-love"
+      },
+      "meta": {
+        "pt-BR": "Me tratar com mais carinho e respeito até {mes}",
+        "en": "Treat myself with more kindness and respect by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Me tratar com mais carinho e respeito até {mes}",
+        "en": "Treat myself with more kindness and respect by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Dizer algo gentil para mim",
+            "en": "Say something kind to myself"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Fazer algo só por mim",
+            "en": "Do something just for me"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 2
+        },
+        {
+          "titulo": {
+            "pt-BR": "Anotar uma coisa que fiz bem",
+            "en": "Write down one thing I did well"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Listar o que eu gosto em mim",
+            "en": "List what I like about myself"
+          },
+          "prazoDias": 7
+        },
+        {
+          "titulo": {
+            "pt-BR": "Definir um limite que preciso colocar e como vou comunicá-lo",
+            "en": "Define a boundary I need and how I will express it"
+          },
+          "prazoDias": 14
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Mais gentileza no meu diálogo interno",
+            "en": "More gentleness in my inner voice"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Um limite colocado com calma",
+            "en": "One boundary set with calm"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Mais tempo só para mim",
+            "en": "More time just for me"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Mais confiança em quem eu sou",
+            "en": "More confidence in who I am"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu me trato com o mesmo carinho que ofereço a quem amo.",
+          "en": "I treat myself with the same kindness I offer the people I love."
+        },
+        {
+          "pt-BR": "Eu mereço respeito, começando por mim.",
+          "en": "I deserve respect, starting with myself."
+        },
+        {
+          "pt-BR": "Eu me aceito como sou, e sigo crescendo.",
+          "en": "I accept myself as I am, and keep growing."
+        },
+        {
+          "pt-BR": "Eu posso dizer não com tranquilidade.",
+          "en": "I can say no with ease."
+        },
+        {
+          "pt-BR": "Meu valor não depende da opinião dos outros.",
+          "en": "My worth does not depend on other people's opinions."
+        },
+        {
+          "pt-BR": "Eu me escolho todos os dias.",
+          "en": "I choose myself every day."
+        }
+      ]
+    },
+    {
+      "id": "love.superar",
+      "palavras": {
+        "pt-BR": [
+          "superar",
+          "termino",
+          "terminei",
+          "acabou",
+          "ex-",
+          "fim do relacionamento",
+          "separacao",
+          "separei",
+          "divorcio",
+          "luto",
+          "saudade",
+          "curar o coracao",
+          "seguir em frente",
+          "esquecer",
+          "recomecar",
+          "traicao",
+          "decepcao"
+        ],
+        "en": [
+          "breakup",
+          "broke up",
+          "move on",
+          "moving on",
+          "heal",
+          "divorce",
+          "separation",
+          "heartbreak",
+          "heartbroken",
+          "get over",
+          "betrayal"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "love.selflove",
+          "peso": 3
+        },
+        {
+          "id": "love.romance",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Recomeço",
+        "en": "Fresh start"
+      },
+      "meta": {
+        "pt-BR": "Cuidar do meu coração e seguir em frente até {mes}",
+        "en": "Care for my heart and move forward by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Cuidar do meu coração e seguir em frente até {mes}",
+        "en": "Care for my heart and move forward by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Escrever o que estou sentindo",
+            "en": "Write down what I am feeling"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Passar tempo com quem me faz bem",
+            "en": "Spend time with people who do me good"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 2
+        },
+        {
+          "titulo": {
+            "pt-BR": "Caminhar ao ar livre",
+            "en": "Walk outdoors"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 3
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Conversar com alguém de confiança ou com um profissional",
+            "en": "Talk to someone I trust or to a professional"
+          },
+          "prazoDias": 14
+        },
+        {
+          "titulo": {
+            "pt-BR": "Guardar ou afastar o que me prende ao passado",
+            "en": "Put away or distance what ties me to the past"
+          },
+          "prazoDias": 14
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Sentimentos acolhidos",
+            "en": "Feelings acknowledged"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Dias mais leves",
+            "en": "Lighter days"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Planos novos só meus",
+            "en": "New plans of my own"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Coração mais em paz",
+            "en": "A calmer heart"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu me dou o tempo que preciso.",
+          "en": "I give myself the time I need."
+        },
+        {
+          "pt-BR": "Eu acolho o que sinto, sem pressa.",
+          "en": "I welcome what I feel, without rushing."
+        },
+        {
+          "pt-BR": "Cada dia fico mais leve.",
+          "en": "Every day I feel a little lighter."
+        },
+        {
+          "pt-BR": "Eu mereço recomeçar com carinho.",
+          "en": "I deserve to begin again with kindness."
+        },
+        {
+          "pt-BR": "Eu confio no meu coração e no meu caminho.",
+          "en": "I trust my heart and my path."
+        },
+        {
+          "pt-BR": "Eu sou forte e sensível ao mesmo tempo.",
+          "en": "I am strong and tender at once."
+        }
+      ]
+    },
+    {
+      "id": "love.comunicacao",
+      "palavras": {
+        "pt-BR": [
+          "comunicar",
+          "comunicacao",
+          "conversar",
+          "brigas",
+          "brigar",
+          "discutir",
+          "ciume",
+          "confianca",
+          "conflito",
+          "perdoar",
+          "perdao",
+          "entender",
+          "escutar",
+          "ouvir",
+          "dialogo",
+          "respeito"
+        ],
+        "en": [
+          "communicate",
+          "communication",
+          "talk",
+          "argue",
+          "fight",
+          "fights",
+          "jealous",
+          "trust",
+          "conflict",
+          "forgive",
+          "forgiveness",
+          "listen",
+          "understand",
+          "dialogue"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "love.couple",
+          "peso": 2
+        },
+        {
+          "id": "love.selflove",
+          "peso": 2
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Diálogo",
+        "en": "Dialogue"
+      },
+      "meta": {
+        "pt-BR": "Conversar com mais calma e carinho até {mes}",
+        "en": "Talk with more calm and kindness by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Conversar com mais calma e carinho até {mes}",
+        "en": "Talk with more calm and kindness by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Respirar fundo antes de responder",
+            "en": "Take a deep breath before replying"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Dizer o que sinto sem acusar",
+            "en": "Say what I feel without blaming"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 2
+        },
+        {
+          "titulo": {
+            "pt-BR": "Perguntar como a pessoa está de verdade",
+            "en": "Ask how the other person really is"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 3
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Combinar um horário semanal para conversar com calma",
+            "en": "Agree on a weekly time to talk calmly"
+          },
+          "prazoDias": 7
+        },
+        {
+          "titulo": {
+            "pt-BR": "Escrever o que eu preciso e o que posso oferecer",
+            "en": "Write down what I need and what I can offer"
+          },
+          "prazoDias": 7
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Conversas mais calmas",
+            "en": "Calmer conversations"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Menos brigas por pequenas coisas",
+            "en": "Fewer fights over small things"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Mais confiança entre nós",
+            "en": "More trust between us"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Diálogo aberto e carinhoso",
+            "en": "Open, warm dialogue"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu falo com sinceridade e afeto.",
+          "en": "I speak with honesty and warmth."
+        },
+        {
+          "pt-BR": "Eu escuto para compreender.",
+          "en": "I listen to understand."
+        },
+        {
+          "pt-BR": "Eu respiro antes de reagir.",
+          "en": "I breathe before I react."
+        },
+        {
+          "pt-BR": "Eu escolho o diálogo.",
+          "en": "I choose dialogue."
+        },
+        {
+          "pt-BR": "Eu aceito pedir e dar perdão.",
+          "en": "I allow myself to ask for and offer forgiveness."
+        }
+      ]
+    },
+    {
+      "id": "love.morarjuntos",
+      "palavras": {
+        "pt-BR": [
+          "morar junto",
+          "morar juntos",
+          "morar com",
+          "juntar as escovas",
+          "casa nossa",
+          "vida a dois",
+          "construir uma vida",
+          "nossa casa",
+          "futuro juntos",
+          "planos juntos",
+          "filhos juntos",
+          "compromisso",
+          "dividir"
+        ],
+        "en": [
+          "move in",
+          "moving in",
+          "live together",
+          "living together",
+          "our home",
+          "build a life",
+          "future together",
+          "commitment",
+          "plans together",
+          "share a home"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "love.couple",
+          "peso": 3
+        },
+        {
+          "id": "love.wedding",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Vida juntos",
+        "en": "Life together"
+      },
+      "meta": {
+        "pt-BR": "Construir nossa vida a dois com tranquilidade até {mes}",
+        "en": "Build our life together with peace of mind by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Construir nossa vida a dois com tranquilidade até {mes}",
+        "en": "Build our life together with peace of mind by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Conversar sobre nossos planos",
+            "en": "Talk about our plans"
+          },
+          "frequencia": "mensal",
+          "vezesPorPeriodo": 2
+        },
+        {
+          "titulo": {
+            "pt-BR": "Guardar uma parte do que entrar para a nossa casa",
+            "en": "Set aside part of what comes in for our home"
+          },
+          "frequencia": "mensal",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Fazer algo juntos que nos aproxima",
+            "en": "Do something together that brings us closer"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Combinar como vamos dividir contas e tarefas",
+            "en": "Agree on how we will share bills and chores"
+          },
+          "prazoDias": 21
+        },
+        {
+          "titulo": {
+            "pt-BR": "Listar o que cada um quer para a casa",
+            "en": "List what each of us wants for the home"
+          },
+          "prazoDias": 14
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Planos conversados",
+            "en": "Plans discussed"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Combinados de convivência feitos",
+            "en": "Living agreements made"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Casa escolhida ou arrumada",
+            "en": "Home chosen or prepared"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Vida a dois começando",
+            "en": "Life together begins"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu construo uma vida a dois com respeito e leveza.",
+          "en": "I build a shared life with respect and lightness."
+        },
+        {
+          "pt-BR": "Eu escolho dividir a vida com carinho.",
+          "en": "I choose to share life with care."
+        },
+        {
+          "pt-BR": "Nós crescemos juntos, no nosso ritmo.",
+          "en": "We grow together, at our own pace."
+        },
+        {
+          "pt-BR": "Eu me sinto em casa ao lado de quem eu amo.",
+          "en": "I feel at home beside the person I love."
+        },
+        {
+          "pt-BR": "Eu falo do que preciso com tranquilidade.",
+          "en": "I speak about what I need with calm."
+        }
+      ]
+    },
+    {
+      "id": "love.romance",
+      "palavras": {
+        "pt-BR": [
+          "romance",
+          "romantic",
+          "surpreender",
+          "surpresa",
+          "jantar a dois",
+          "date night",
+          "encontro a dois",
+          "presente",
+          "declarar",
+          "carta de amor",
+          "conquistar",
+          "paixao",
+          "namoro divertido",
+          "flerte",
+          "viagem a dois"
+        ],
+        "en": [
+          "romance",
+          "romantic",
+          "surprise",
+          "date night",
+          "dinner for two",
+          "love letter",
+          "passion",
+          "flirt",
+          "spark",
+          "impress",
+          "gift"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "love.romance",
+          "peso": 3
+        },
+        {
+          "id": "love.couple",
+          "peso": 2
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Romance",
+        "en": "Romance"
+      },
+      "meta": {
+        "pt-BR": "Trazer mais romance para o nosso dia a dia até {mes}",
+        "en": "Bring more romance into our days by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Trazer mais romance para o nosso dia a dia até {mes}",
+        "en": "Bring more romance into our days by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Fazer um gesto de carinho inesperado",
+            "en": "Make a small surprise gesture of affection"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Escrever um bilhete ou mensagem carinhosa",
+            "en": "Write a loving note or message"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 2
+        },
+        {
+          "titulo": {
+            "pt-BR": "Planejar um encontro só nosso",
+            "en": "Plan a date just for us"
+          },
+          "frequencia": "mensal",
+          "vezesPorPeriodo": 2
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Escolher três programas românticos que combinam com a gente",
+            "en": "Pick three romantic outings that suit us"
+          },
+          "prazoDias": 14
+        },
+        {
+          "titulo": {
+            "pt-BR": "Reservar uma noite sem tarefas nem telas",
+            "en": "Set aside an evening with no chores or screens"
+          },
+          "prazoDias": 7
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Primeiro gesto de carinho feito",
+            "en": "First affectionate gesture made"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Encontros a dois na agenda",
+            "en": "Dates on the calendar"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Mais leveza e riso juntos",
+            "en": "More lightness and laughter together"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Romance presente no dia a dia",
+            "en": "Romance part of everyday life"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu cultivo o romance nos pequenos gestos.",
+          "en": "I cultivate romance in small gestures."
+        },
+        {
+          "pt-BR": "Eu me permito demonstrar carinho e criatividade no amor.",
+          "en": "I allow myself to be tender and creative in love."
+        },
+        {
+          "pt-BR": "Eu reservo tempo para quem eu amo.",
+          "en": "I make time for the person I love."
+        },
+        {
+          "pt-BR": "Eu me divirto ao lado de quem eu amo.",
+          "en": "I have fun beside the person I love."
+        },
+        {
+          "pt-BR": "O amor se renova quando eu presto atenção.",
+          "en": "Love renews itself when I pay attention."
+        }
+      ]
+    }
+  ]
+}

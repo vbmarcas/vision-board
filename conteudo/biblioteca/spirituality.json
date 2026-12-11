@@ -1,0 +1,1388 @@
+{
+  "area": "spirituality",
+  "generica": {
+    "id": "spirituality.generica",
+    "palavras": {
+      "pt-BR": [],
+      "en": []
+    },
+    "subtemas": [
+      {
+        "id": "spirituality.meditation",
+        "peso": 2
+      },
+      {
+        "id": "spirituality.gratitude",
+        "peso": 2
+      },
+      {
+        "id": "spirituality.nature",
+        "peso": 1
+      }
+    ],
+    "tipoNumero": "nenhum",
+    "apelido": {
+      "pt-BR": "Espiritualidade",
+      "en": "Spirit"
+    },
+    "meta": {
+      "pt-BR": "Cultivar meu mundo interior até {mes}",
+      "en": "Nurture my inner world by {mes}"
+    },
+    "metaSemNumero": {
+      "pt-BR": "Cultivar meu mundo interior até {mes}",
+      "en": "Nurture my inner world by {mes}"
+    },
+    "habitos": [
+      {
+        "titulo": {
+          "pt-BR": "Meditar 10 minutos",
+          "en": "Meditate for 10 minutes"
+        },
+        "frequencia": "diaria",
+        "vezesPorPeriodo": 1
+      },
+      {
+        "titulo": {
+          "pt-BR": "Anotar 3 gratidões",
+          "en": "Write down 3 things I am grateful for"
+        },
+        "frequencia": "diaria",
+        "vezesPorPeriodo": 1
+      },
+      {
+        "titulo": {
+          "pt-BR": "Passar um tempo em silêncio",
+          "en": "Spend some time in silence"
+        },
+        "frequencia": "semanal",
+        "vezesPorPeriodo": 2
+      }
+    ],
+    "tarefas": [
+      {
+        "titulo": {
+          "pt-BR": "Escolher um canto tranquilo em casa",
+          "en": "Choose a quiet spot at home"
+        },
+        "prazoDias": 7
+      }
+    ],
+    "marcos": [
+      {
+        "titulo": {
+          "pt-BR": "Primeiro mês cumprido",
+          "en": "First month done"
+        },
+        "fracaoDoPrazo": 0.25
+      },
+      {
+        "titulo": {
+          "pt-BR": "Metade do caminho",
+          "en": "Halfway there"
+        },
+        "fracaoDoPrazo": 0.5
+      },
+      {
+        "titulo": {
+          "pt-BR": "Mais calma por dentro",
+          "en": "More calm inside"
+        },
+        "fracaoDoPrazo": 1.0
+      }
+    ],
+    "afirmacoes": [
+      {
+        "pt-BR": "Eu encontro silêncio dentro de mim.",
+        "en": "I find stillness within me."
+      },
+      {
+        "pt-BR": "Eu agradeço pelo que já tenho.",
+        "en": "I am grateful for what I already have."
+      },
+      {
+        "pt-BR": "Eu me conecto com o que dá sentido à minha vida.",
+        "en": "I connect with what gives my life meaning."
+      },
+      {
+        "pt-BR": "Cada respiração me traz de volta ao presente.",
+        "en": "Each breath brings me back to the present."
+      },
+      {
+        "pt-BR": "Eu confio no meu caminho, um dia de cada vez.",
+        "en": "I trust my path, one day at a time."
+      }
+    ]
+  },
+  "receitas": [
+    {
+      "id": "spirituality.meditacao",
+      "palavras": {
+        "pt-BR": [
+          "meditar",
+          "meditacao",
+          "mindfulness",
+          "atencao plena",
+          "silencio",
+          "respiracao",
+          "respirar",
+          "mente quieta",
+          "presente",
+          "presenca",
+          "relaxamento",
+          "pausa",
+          "quietude",
+          "calma interior"
+        ],
+        "en": [
+          "meditate",
+          "meditation",
+          "mindfulness",
+          "silence",
+          "breathwork",
+          "breathing",
+          "stillness",
+          "present moment",
+          "quiet mind",
+          "relaxation",
+          "pause"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "spirituality.meditation",
+          "peso": 3
+        },
+        {
+          "id": "spirituality.nature",
+          "peso": 1
+        },
+        {
+          "id": "spirituality.gratitude",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Meditação",
+        "en": "Meditation"
+      },
+      "meta": {
+        "pt-BR": "Criar o hábito de meditar até {mes}",
+        "en": "Build a meditation habit by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Criar o hábito de meditar até {mes}",
+        "en": "Build a meditation habit by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Meditar 10 minutos",
+            "en": "Meditate for 10 minutes"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Respirar fundo três vezes antes de começar o dia",
+            "en": "Take three deep breaths before starting my day"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Passar um tempo em silêncio",
+            "en": "Spend some time in silence"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 2
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Escolher um canto tranquilo em casa",
+            "en": "Choose a quiet spot at home"
+          },
+          "prazoDias": 7
+        },
+        {
+          "titulo": {
+            "pt-BR": "Experimentar três tipos de meditação e ficar com o que combina comigo",
+            "en": "Try three kinds of meditation and keep the one that suits me"
+          },
+          "prazoDias": 21
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Primeira semana de prática",
+            "en": "First week of practice"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Hábito mais firme",
+            "en": "A steadier habit"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Mais calma no dia a dia",
+            "en": "More calm in daily life"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Meditação como parte da minha vida",
+            "en": "Meditation as part of my life"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu encontro silêncio dentro de mim.",
+          "en": "I find stillness within me."
+        },
+        {
+          "pt-BR": "Cada respiração me traz de volta ao presente.",
+          "en": "Each breath brings me back to the present."
+        },
+        {
+          "pt-BR": "Eu me permito parar e sentir.",
+          "en": "I allow myself to stop and feel."
+        },
+        {
+          "pt-BR": "Minha mente se acalma quando eu respiro.",
+          "en": "My mind settles when I breathe."
+        },
+        {
+          "pt-BR": "Eu volto ao meu centro sempre que preciso.",
+          "en": "I return to my center whenever I need to."
+        },
+        {
+          "pt-BR": "Meditar é um presente que eu dou a mim.",
+          "en": "Meditating is a gift I give myself."
+        }
+      ]
+    },
+    {
+      "id": "spirituality.gratidao",
+      "palavras": {
+        "pt-BR": [
+          "gratidao",
+          "grato",
+          "agradecer",
+          "agradecimento",
+          "diario de gratidao",
+          "valorizar o que tenho",
+          "apreciar",
+          "bencaos",
+          "abundancia",
+          "contentamento",
+          "satisfacao"
+        ],
+        "en": [
+          "gratitude",
+          "grateful",
+          "thankful",
+          "thank",
+          "appreciate",
+          "appreciation",
+          "blessings",
+          "abundance",
+          "contentment",
+          "count my"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "spirituality.gratitude",
+          "peso": 3
+        },
+        {
+          "id": "spirituality.meditation",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Gratidão",
+        "en": "Gratitude"
+      },
+      "meta": {
+        "pt-BR": "Viver cada dia com mais gratidão até {mes}",
+        "en": "Live each day with more gratitude by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Viver cada dia com mais gratidão até {mes}",
+        "en": "Live each day with more gratitude by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Anotar 3 gratidões",
+            "en": "Write down 3 things I am grateful for"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Agradecer a alguém, pessoalmente ou por mensagem",
+            "en": "Thank someone, in person or by message"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 2
+        },
+        {
+          "titulo": {
+            "pt-BR": "Perceber algo bonito no meu dia",
+            "en": "Notice something beautiful in my day"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Escolher um caderno ou espaço só para a gratidão",
+            "en": "Choose a notebook or space just for gratitude"
+          },
+          "prazoDias": 3
+        },
+        {
+          "titulo": {
+            "pt-BR": "Escrever uma carta de agradecimento a alguém importante",
+            "en": "Write a thank-you letter to someone important"
+          },
+          "prazoDias": 21
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Primeira semana de gratidões",
+            "en": "First week of gratitudes"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Um mês de anotações",
+            "en": "A month of entries"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Olhar mais atento ao que é bom",
+            "en": "A sharper eye for what is good"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Gratidão como jeito de viver",
+            "en": "Gratitude as a way of living"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu agradeço pelo que já tenho.",
+          "en": "I am grateful for what I already have."
+        },
+        {
+          "pt-BR": "Eu percebo a beleza nos detalhes do meu dia.",
+          "en": "I notice the beauty in the details of my day."
+        },
+        {
+          "pt-BR": "Eu valorizo quem eu sou e o caminho que percorri.",
+          "en": "I am thankful for who I am and how far I have come."
+        },
+        {
+          "pt-BR": "A gratidão abre espaço para mais coisas boas.",
+          "en": "Gratitude makes room for more good things."
+        },
+        {
+          "pt-BR": "Eu valorizo as pessoas que caminham comigo.",
+          "en": "I value the people who walk with me."
+        }
+      ]
+    },
+    {
+      "id": "spirituality.fe",
+      "palavras": {
+        "pt-BR": [
+          "minha fe",
+          "fe em",
+          "tenho fe",
+          "ter fe",
+          "fortalecer a fe",
+          "oracao",
+          "orar",
+          "rezar",
+          "deus",
+          "jesus",
+          "espirito santo",
+          "igreja",
+          "culto",
+          "missa",
+          "terco",
+          "biblia",
+          "escritura",
+          "religiao",
+          "devocao",
+          "louvor",
+          "santos",
+          "anjo",
+          "universo",
+          "sagrado",
+          "fe em deus"
+        ],
+        "en": [
+          "faith",
+          "pray",
+          "prayer",
+          "god",
+          "jesus",
+          "church",
+          "bible",
+          "religion",
+          "scripture",
+          "worship",
+          "devotion",
+          "angel",
+          "sacred",
+          "spiritual path"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "spirituality.faith",
+          "peso": 3
+        },
+        {
+          "id": "spirituality.gratitude",
+          "peso": 2
+        },
+        {
+          "id": "spirituality.meditation",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Minha fé",
+        "en": "My faith"
+      },
+      "meta": {
+        "pt-BR": "Fortalecer minha fé e minha prática até {mes}",
+        "en": "Strengthen my faith and practice by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Fortalecer minha fé e minha prática até {mes}",
+        "en": "Strengthen my faith and practice by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Reservar um momento diário de oração ou conexão",
+            "en": "Set aside a daily moment of prayer or connection"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Ler algo que me inspira",
+            "en": "Read something that inspires me"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 3
+        },
+        {
+          "titulo": {
+            "pt-BR": "Participar de um encontro ou prática da minha fé",
+            "en": "Take part in a gathering or practice of my faith"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Escolher o horário e o lugar da minha prática diária",
+            "en": "Choose the time and place for my daily practice"
+          },
+          "prazoDias": 7
+        },
+        {
+          "titulo": {
+            "pt-BR": "Procurar um grupo ou comunidade que me acolha",
+            "en": "Find a group or community that welcomes me"
+          },
+          "prazoDias": 21
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Prática diária iniciada",
+            "en": "Daily practice begun"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Leitura e rotina firmes",
+            "en": "Reading and routine steady"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Mais conexão e confiança",
+            "en": "More connection and trust"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Fé presente no meu dia a dia",
+            "en": "Faith part of my daily life"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu confio no meu caminho, um dia de cada vez.",
+          "en": "I trust my path, one day at a time."
+        },
+        {
+          "pt-BR": "Eu me conecto com o que dá sentido à minha vida.",
+          "en": "I connect with what gives my life meaning."
+        },
+        {
+          "pt-BR": "Eu sinto que algo maior me acolhe.",
+          "en": "I feel held by something greater."
+        },
+        {
+          "pt-BR": "Minha fé me dá paz e direção.",
+          "en": "My faith gives me peace and direction."
+        },
+        {
+          "pt-BR": "Eu agradeço e confio.",
+          "en": "I give thanks and I trust."
+        }
+      ]
+    },
+    {
+      "id": "spirituality.yoga",
+      "palavras": {
+        "pt-BR": [
+          "yoga",
+          "ioga",
+          "pilates meditativo",
+          "alongamento consciente",
+          "asanas",
+          "pratica corporal",
+          "tai chi",
+          "qigong",
+          "kundalini",
+          "vinyasa",
+          "postura de yoga"
+        ],
+        "en": [
+          "yoga",
+          "tai chi",
+          "qigong",
+          "mindful movement",
+          "asana",
+          "yin yoga",
+          "vinyasa",
+          "kundalini"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "spirituality.yoga",
+          "peso": 3
+        },
+        {
+          "id": "spirituality.meditation",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Yoga",
+        "en": "Yoga"
+      },
+      "meta": {
+        "pt-BR": "Criar uma prática de yoga que me faça bem até {mes}",
+        "en": "Build a yoga practice that does me good by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Criar uma prática de yoga que me faça bem até {mes}",
+        "en": "Build a yoga practice that does me good by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Praticar yoga",
+            "en": "Practice yoga"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 3
+        },
+        {
+          "titulo": {
+            "pt-BR": "Fazer 5 minutos de alongamento e respiração",
+            "en": "Do 5 minutes of stretching and breathing"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Respirar fundo no meio do dia",
+            "en": "Take deep breaths midday"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Escolher uma aula presencial ou um vídeo para começar",
+            "en": "Choose a class or a video to begin with"
+          },
+          "prazoDias": 7
+        },
+        {
+          "titulo": {
+            "pt-BR": "Separar um tapete e um canto em casa para praticar",
+            "en": "Set aside a mat and a corner at home to practice"
+          },
+          "prazoDias": 7
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Prática semanal criada",
+            "en": "Weekly practice set"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Mais flexibilidade e calma",
+            "en": "More flexibility and calm"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Posturas mais firmes",
+            "en": "Steadier poses"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Yoga como parte do meu dia",
+            "en": "Yoga as part of my day"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Meu corpo e minha respiração caminham juntos.",
+          "en": "My body and my breath move together."
+        },
+        {
+          "pt-BR": "Eu me movimento com consciência.",
+          "en": "I move with awareness."
+        },
+        {
+          "pt-BR": "Cada prática me traz equilíbrio.",
+          "en": "Every practice brings me balance."
+        },
+        {
+          "pt-BR": "Eu respeito o meu corpo e os meus limites.",
+          "en": "I respect my body and my limits."
+        },
+        {
+          "pt-BR": "Eu me sinto leve depois de praticar.",
+          "en": "I feel light after I practice."
+        }
+      ]
+    },
+    {
+      "id": "spirituality.natureza",
+      "palavras": {
+        "pt-BR": [
+          "natureza",
+          "ao ar livre",
+          "contato com a natureza",
+          "terra",
+          "arvore",
+          "descalca",
+          "descalco",
+          "trilha leve",
+          "jardim interior",
+          "lua",
+          "ceu",
+          "estrelas",
+          "silencio na natureza",
+          "retiro",
+          "caminhada na natureza",
+          "horizonte"
+        ],
+        "en": [
+          "nature",
+          "outdoors",
+          "sunrise",
+          "sunset",
+          "earth",
+          "tree",
+          "barefoot",
+          "ocean",
+          "moon",
+          "stars",
+          "sky",
+          "retreat",
+          "forest walk",
+          "grounding"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "spirituality.nature",
+          "peso": 3
+        },
+        {
+          "id": "spirituality.meditation",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Natureza",
+        "en": "Nature"
+      },
+      "meta": {
+        "pt-BR": "Me conectar com a natureza com mais frequência até {mes}",
+        "en": "Connect with nature more often by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Me conectar com a natureza com mais frequência até {mes}",
+        "en": "Connect with nature more often by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Passar um tempo ao ar livre sem celular",
+            "en": "Spend time outdoors without my phone"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 3
+        },
+        {
+          "titulo": {
+            "pt-BR": "Observar o céu ou uma planta por alguns minutos",
+            "en": "Look at the sky or a plant for a few minutes"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Caminhar descalço na grama ou na areia",
+            "en": "Walk barefoot on grass or sand"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Escolher um lugar de natureza perto de mim para visitar",
+            "en": "Choose a nature spot near me to visit"
+          },
+          "prazoDias": 7
+        },
+        {
+          "titulo": {
+            "pt-BR": "Planejar um dia de retiro ou silêncio",
+            "en": "Plan a day of retreat or silence"
+          },
+          "prazoDias": 30
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Primeiros momentos ao ar livre",
+            "en": "First moments outdoors"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Rotina semanal na natureza",
+            "en": "Weekly routine in nature"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Mais calma e presença",
+            "en": "More calm and presence"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Natureza como refúgio",
+            "en": "Nature as a refuge"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu me conecto com a natureza e com o meu silêncio.",
+          "en": "I connect with nature and my own stillness."
+        },
+        {
+          "pt-BR": "Eu respiro o ar livre e me renovo.",
+          "en": "I breathe fresh air and renew myself."
+        },
+        {
+          "pt-BR": "Eu faço parte de algo maior e vivo.",
+          "en": "I am part of something larger and alive."
+        },
+        {
+          "pt-BR": "Eu desacelero ao contato com a terra.",
+          "en": "I slow down in touch with the earth."
+        },
+        {
+          "pt-BR": "A natureza me lembra de voltar ao presente.",
+          "en": "Nature reminds me to return to the present."
+        }
+      ]
+    },
+    {
+      "id": "spirituality.proposito",
+      "palavras": {
+        "pt-BR": [
+          "proposito",
+          "missao",
+          "sentido da vida",
+          "sentido",
+          "autoconhecimento",
+          "me conhecer",
+          "quem sou",
+          "valores",
+          "proposito de vida",
+          "energia",
+          "desenvolvimento espiritual",
+          "evoluir",
+          "consciencia",
+          "despertar",
+          "caminho",
+          "alma",
+          "intuicao"
+        ],
+        "en": [
+          "purpose",
+          "mission",
+          "meaning",
+          "self-discovery",
+          "know myself",
+          "who i am",
+          "values",
+          "inner work",
+          "consciousness",
+          "awakening",
+          "soul",
+          "intuition",
+          "path",
+          "spiritual growth",
+          "calling"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "spirituality.meditation",
+          "peso": 2
+        },
+        {
+          "id": "spirituality.gratitude",
+          "peso": 2
+        },
+        {
+          "id": "spirituality.nature",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Propósito",
+        "en": "Purpose"
+      },
+      "meta": {
+        "pt-BR": "Me aproximar do meu propósito até {mes}",
+        "en": "Move closer to my purpose by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Me aproximar do meu propósito até {mes}",
+        "en": "Move closer to my purpose by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Escrever livremente por 10 minutos",
+            "en": "Write freely for 10 minutes"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 3
+        },
+        {
+          "titulo": {
+            "pt-BR": "Pausar para perguntar o que realmente importa",
+            "en": "Pause to ask what really matters"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Fazer algo que combina com os meus valores",
+            "en": "Do something aligned with my values"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 2
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Listar os meus 5 valores mais importantes",
+            "en": "List my 5 most important values"
+          },
+          "prazoDias": 7
+        },
+        {
+          "titulo": {
+            "pt-BR": "Escrever como seria um dia que faz sentido para mim",
+            "en": "Write what a meaningful day would look like for me"
+          },
+          "prazoDias": 14
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Valores claros",
+            "en": "Clear values"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Escolhas mais alinhadas",
+            "en": "More aligned choices"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Um passo prático no meu propósito",
+            "en": "One practical step toward my purpose"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Mais sentido no meu dia a dia",
+            "en": "More meaning in daily life"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu me conecto com o que dá sentido à minha vida.",
+          "en": "I connect with what gives my life meaning."
+        },
+        {
+          "pt-BR": "Eu confio na minha intuição.",
+          "en": "I trust my intuition."
+        },
+        {
+          "pt-BR": "Eu escolho viver de acordo com os meus valores.",
+          "en": "I choose to live by my values."
+        },
+        {
+          "pt-BR": "Eu me conheço mais a cada dia.",
+          "en": "I get to know myself more every day."
+        },
+        {
+          "pt-BR": "Meu caminho se revela a cada passo.",
+          "en": "My path unfolds with each step."
+        }
+      ]
+    },
+    {
+      "id": "spirituality.paz",
+      "palavras": {
+        "pt-BR": [
+          "paz",
+          "paz interior",
+          "soltar",
+          "desapego",
+          "deixar ir",
+          "perdao",
+          "perdoar",
+          "cura",
+          "curar",
+          "limpeza energetica",
+          "ansiedade",
+          "aceitacao",
+          "confiar no processo",
+          "espera",
+          "entrega",
+          "rotina espiritual",
+          "ritual",
+          "intencao",
+          "manifestar",
+          "manifestacao",
+          "lua nova"
+        ],
+        "en": [
+          "peace",
+          "inner peace",
+          "let go",
+          "letting go",
+          "forgive",
+          "healing",
+          "release",
+          "anxiety",
+          "acceptance",
+          "trust the process",
+          "surrender",
+          "ritual",
+          "intention",
+          "manifest",
+          "manifesting",
+          "new moon"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "spirituality.meditation",
+          "peso": 2
+        },
+        {
+          "id": "spirituality.gratitude",
+          "peso": 2
+        },
+        {
+          "id": "spirituality.nature",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Paz interior",
+        "en": "Inner peace"
+      },
+      "meta": {
+        "pt-BR": "Cultivar mais paz interior até {mes}",
+        "en": "Cultivate more inner peace by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Cultivar mais paz interior até {mes}",
+        "en": "Cultivate more inner peace by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Criar um pequeno ritual de paz no meu dia",
+            "en": "Keep a small daily ritual of peace"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Escrever uma intenção para o dia",
+            "en": "Write an intention for the day"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Soltar uma preocupação por escrito",
+            "en": "Let go of a worry by writing it down"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 2
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Escolher um ritual simples que me acalma",
+            "en": "Choose a simple ritual that calms me"
+          },
+          "prazoDias": 7
+        },
+        {
+          "titulo": {
+            "pt-BR": "Escrever o que eu quero soltar e o que quero acolher",
+            "en": "Write what I want to release and what I want to welcome"
+          },
+          "prazoDias": 14
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Ritual criado",
+            "en": "Ritual created"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Mais calma nos dias difíceis",
+            "en": "More calm on hard days"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Menos peso na mente",
+            "en": "Less weight on my mind"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Paz como ponto de partida",
+            "en": "Peace as my starting point"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu me permito soltar o que pesa.",
+          "en": "I allow myself to let go of what weighs on me."
+        },
+        {
+          "pt-BR": "Eu confio no tempo das coisas.",
+          "en": "I trust the timing of things."
+        },
+        {
+          "pt-BR": "Eu escolho a paz neste momento.",
+          "en": "I choose peace in this moment."
+        },
+        {
+          "pt-BR": "Eu recebo o que é bom para mim com calma.",
+          "en": "I receive what is good for me with calm."
+        },
+        {
+          "pt-BR": "Eu acolho o que sinto e sigo em frente.",
+          "en": "I welcome what I feel and move forward."
+        },
+        {
+          "pt-BR": "Eu vivo um dia de cada vez.",
+          "en": "I live one day at a time."
+        }
+      ]
+    },
+    {
+      "id": "spirituality.rotina",
+      "palavras": {
+        "pt-BR": [
+          "rotina da manha",
+          "ritual da manha",
+          "manha",
+          "rotina matinal",
+          "acordar",
+          "noite",
+          "antes de dormir",
+          "ritual da noite",
+          "comeco do dia",
+          "fim do dia",
+          "leitura inspiradora",
+          "livros espirituais",
+          "estudar espiritualidade",
+          "terapia",
+          "diario",
+          "journaling",
+          "caderno"
+        ],
+        "en": [
+          "morning routine",
+          "morning ritual",
+          "wake up",
+          "evening routine",
+          "night ritual",
+          "before bed",
+          "start my day",
+          "end my day",
+          "journal",
+          "journaling",
+          "inspiring reading",
+          "spiritual books",
+          "notebook"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "spirituality.meditation",
+          "peso": 2
+        },
+        {
+          "id": "spirituality.gratitude",
+          "peso": 2
+        },
+        {
+          "id": "spirituality.yoga",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Ritual do dia",
+        "en": "Daily ritual"
+      },
+      "meta": {
+        "pt-BR": "Ter um ritual de manhã ou de noite que me nutre até {mes}",
+        "en": "Have a morning or evening ritual that nourishes me by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Ter um ritual de manhã ou de noite que me nutre até {mes}",
+        "en": "Have a morning or evening ritual that nourishes me by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Começar o dia sem celular por 10 minutos",
+            "en": "Start my day phone-free for 10 minutes"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Escrever algumas linhas no diário",
+            "en": "Write a few lines in my journal"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Ler algo que me inspira antes de dormir",
+            "en": "Read something inspiring before bed"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 4
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Escolher o que cabe no meu ritual: respirar, escrever, ler ou agradecer",
+            "en": "Choose what goes in my ritual: breathing, writing, reading or gratitude"
+          },
+          "prazoDias": 3
+        },
+        {
+          "titulo": {
+            "pt-BR": "Deixar o caderno e uma vela ou luz suave à vista",
+            "en": "Keep my notebook and a candle or soft light in view"
+          },
+          "prazoDias": 3
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Ritual simples criado",
+            "en": "Simple ritual created"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Duas semanas seguidas",
+            "en": "Two steady weeks"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Dias com mais direção",
+            "en": "Days with more direction"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Ritual que faz parte de mim",
+            "en": "A ritual that is part of me"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu começo o dia com presença.",
+          "en": "I start my day with presence."
+        },
+        {
+          "pt-BR": "Eu termino o dia com gratidão.",
+          "en": "I end my day with gratitude."
+        },
+        {
+          "pt-BR": "Eu reservo tempo para o que me nutre por dentro.",
+          "en": "I make time for what nourishes me inside."
+        },
+        {
+          "pt-BR": "Pequenos rituais me trazem de volta para mim.",
+          "en": "Small rituals bring me back to myself."
+        },
+        {
+          "pt-BR": "Eu cuido do meu mundo interior todos os dias.",
+          "en": "I tend to my inner world every day."
+        }
+      ]
+    }
+  ]
+}

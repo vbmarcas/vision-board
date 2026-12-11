@@ -1,0 +1,1438 @@
+{
+  "area": "leisure",
+  "generica": {
+    "id": "leisure.generica",
+    "palavras": {
+      "pt-BR": [],
+      "en": []
+    },
+    "subtemas": [
+      {
+        "id": "leisure.creativity",
+        "peso": 1
+      },
+      {
+        "id": "leisure.friends",
+        "peso": 1
+      },
+      {
+        "id": "leisure.outdoors",
+        "peso": 1
+      },
+      {
+        "id": "leisure.music",
+        "peso": 1
+      }
+    ],
+    "tipoNumero": "nenhum",
+    "apelido": {
+      "pt-BR": "Lazer",
+      "en": "Leisure"
+    },
+    "meta": {
+      "pt-BR": "Ter mais lazer e alegria na minha rotina até {mes}",
+      "en": "Bring more leisure and joy into my routine by {mes}"
+    },
+    "metaSemNumero": {
+      "pt-BR": "Ter mais lazer e alegria na minha rotina até {mes}",
+      "en": "Bring more leisure and joy into my routine by {mes}"
+    },
+    "habitos": [
+      {
+        "titulo": {
+          "pt-BR": "Um tempo para o que eu gosto",
+          "en": "Time for what I enjoy"
+        },
+        "frequencia": "semanal",
+        "vezesPorPeriodo": 2
+      },
+      {
+        "titulo": {
+          "pt-BR": "Sair ao ar livre",
+          "en": "Get outdoors"
+        },
+        "frequencia": "semanal",
+        "vezesPorPeriodo": 1
+      },
+      {
+        "titulo": {
+          "pt-BR": "Encontrar alguém de quem gosto",
+          "en": "See someone I like"
+        },
+        "frequencia": "semanal",
+        "vezesPorPeriodo": 1
+      }
+    ],
+    "tarefas": [
+      {
+        "titulo": {
+          "pt-BR": "Marcar um encontro com amigos",
+          "en": "Plan a meetup with friends"
+        },
+        "prazoDias": 14
+      }
+    ],
+    "marcos": [
+      {
+        "titulo": {
+          "pt-BR": "Primeiro mês cumprido",
+          "en": "First month done"
+        },
+        "fracaoDoPrazo": 0.25
+      },
+      {
+        "titulo": {
+          "pt-BR": "Metade do caminho",
+          "en": "Halfway there"
+        },
+        "fracaoDoPrazo": 0.5
+      },
+      {
+        "titulo": {
+          "pt-BR": "Mais alegria na rotina",
+          "en": "More joy in my routine"
+        },
+        "fracaoDoPrazo": 1.0
+      }
+    ],
+    "afirmacoes": [
+      {
+        "pt-BR": "Eu tenho tempo para o que me dá alegria.",
+        "en": "I make time for what brings me joy."
+      },
+      {
+        "pt-BR": "Eu me permito descansar e brincar.",
+        "en": "I allow myself to rest and play."
+      },
+      {
+        "pt-BR": "Eu celebro os bons momentos com amigos.",
+        "en": "I celebrate good moments with friends."
+      },
+      {
+        "pt-BR": "Eu deixo a criatividade fluir.",
+        "en": "I let my creativity flow."
+      },
+      {
+        "pt-BR": "O ar livre renova a minha energia.",
+        "en": "Being outdoors renews my energy."
+      }
+    ]
+  },
+  "receitas": [
+    {
+      "id": "leisure.arte",
+      "palavras": {
+        "pt-BR": [
+          "arte",
+          "pintar",
+          "pintura",
+          "desenhar",
+          "desenho",
+          "aquarela",
+          "artesanato",
+          "croche",
+          "trico",
+          "bordado",
+          "ceramica",
+          "escultura",
+          "criatividade",
+          "criar",
+          "diy",
+          "scrapbook",
+          "caligrafia",
+          "escrever poemas",
+          "ilustracao",
+          "costura"
+        ],
+        "en": [
+          "arts",
+          "artwork",
+          "paint",
+          "painting",
+          "draw",
+          "drawing",
+          "watercolor",
+          "craft",
+          "crochet",
+          "knit",
+          "knitting",
+          "embroidery",
+          "pottery",
+          "sculpture",
+          "creativity",
+          "creative",
+          "diy",
+          "calligraphy",
+          "illustration",
+          "sewing"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "leisure.creativity",
+          "peso": 3
+        },
+        {
+          "id": "leisure.outdoors",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Criar",
+        "en": "Creating"
+      },
+      "meta": {
+        "pt-BR": "Dar espaço para a minha criatividade até {mes}",
+        "en": "Make room for my creativity by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Dar espaço para a minha criatividade até {mes}",
+        "en": "Make room for my creativity by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Criar por 20 minutos, sem cobrança",
+            "en": "Create for 20 minutes, with no pressure"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 3
+        },
+        {
+          "titulo": {
+            "pt-BR": "Guardar uma inspiração que me chamou atenção",
+            "en": "Save an inspiration that caught my eye"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 2
+        },
+        {
+          "titulo": {
+            "pt-BR": "Mostrar o que fiz para alguém",
+            "en": "Show someone what I made"
+          },
+          "frequencia": "mensal",
+          "vezesPorPeriodo": 1
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Separar materiais e um canto para criar",
+            "en": "Gather materials and a corner to create in"
+          },
+          "prazoDias": 7
+        },
+        {
+          "titulo": {
+            "pt-BR": "Escolher um projeto pequeno para começar",
+            "en": "Choose one small project to begin with"
+          },
+          "prazoDias": 7
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Espaço de criar pronto",
+            "en": "Creative space ready"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Primeira peça concluída",
+            "en": "First piece finished"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Rotina criativa firme",
+            "en": "Creative routine steady"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Criar como parte da minha vida",
+            "en": "Creating as part of my life"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu deixo a criatividade fluir.",
+          "en": "I let my creativity flow."
+        },
+        {
+          "pt-BR": "Eu crio por prazer, sem precisar de perfeição.",
+          "en": "I create for pleasure, without having to be perfect."
+        },
+        {
+          "pt-BR": "Eu reservo tempo para o que me dá alegria.",
+          "en": "I make time for what brings me joy."
+        },
+        {
+          "pt-BR": "Minhas ideias merecem espaço.",
+          "en": "My ideas deserve room."
+        },
+        {
+          "pt-BR": "Criar me deixa em paz.",
+          "en": "Creating gives me peace."
+        }
+      ]
+    },
+    {
+      "id": "leisure.musica",
+      "palavras": {
+        "pt-BR": [
+          "musica",
+          "cantar",
+          "canto",
+          "violao",
+          "piano",
+          "guitarra",
+          "bateria",
+          "tocar",
+          "instrumento musical",
+          "show",
+          "festival",
+          "coral",
+          "banda",
+          "playlist",
+          "ukulele",
+          "violino",
+          "dj",
+          "compor",
+          "aulas de musica",
+          "ouvir musica"
+        ],
+        "en": [
+          "music",
+          "to sing",
+          "singing",
+          "guitar",
+          "piano",
+          "drums",
+          "play an instrument",
+          "concert",
+          "festival",
+          "choir",
+          "band",
+          "playlist",
+          "ukulele",
+          "violin",
+          "dj",
+          "compose",
+          "music lessons",
+          "listen to music"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "leisure.music",
+          "peso": 3
+        },
+        {
+          "id": "leisure.friends",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Música",
+        "en": "Music"
+      },
+      "meta": {
+        "pt-BR": "Ter mais música na minha vida até {mes}",
+        "en": "Bring more music into my life by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Ter mais música na minha vida até {mes}",
+        "en": "Bring more music into my life by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Praticar ou cantar por 15 minutos",
+            "en": "Practice or sing for 15 minutes"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 4
+        },
+        {
+          "titulo": {
+            "pt-BR": "Ouvir um álbum inteiro com atenção",
+            "en": "Listen to a whole album with attention"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Descobrir uma música ou artista novo",
+            "en": "Discover a new song or artist"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Escolher o instrumento ou a atividade musical que quero",
+            "en": "Choose the instrument or musical activity I want"
+          },
+          "prazoDias": 7
+        },
+        {
+          "titulo": {
+            "pt-BR": "Marcar uma aula, um ensaio ou um show",
+            "en": "Book a lesson, rehearsal or concert"
+          },
+          "prazoDias": 21
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Primeira semana de prática",
+            "en": "First week of practice"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Primeira música tocada ou cantada",
+            "en": "First song played or sung"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Apresentação para alguém",
+            "en": "Playing for someone"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Música no meu dia a dia",
+            "en": "Music in my daily life"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "A música abre o meu coração.",
+          "en": "Music opens my heart."
+        },
+        {
+          "pt-BR": "Eu me permito cantar, tocar e dançar.",
+          "en": "I allow myself to sing, play and dance."
+        },
+        {
+          "pt-BR": "Eu aprendo com prazer, no meu ritmo.",
+          "en": "I learn with pleasure, at my own pace."
+        },
+        {
+          "pt-BR": "Eu reservo tempo para a música.",
+          "en": "I make time for music."
+        },
+        {
+          "pt-BR": "Eu me expresso através dos sons.",
+          "en": "I express myself through sound."
+        }
+      ]
+    },
+    {
+      "id": "leisure.amigos",
+      "palavras": {
+        "pt-BR": [
+          "amigos",
+          "amigas",
+          "amizade",
+          "encontrar os amigos",
+          "sair com amigos",
+          "reencontrar",
+          "reunir os amigos",
+          "role",
+          "churrasco com amigos",
+          "festa",
+          "comemorar",
+          "aniversario com amigos",
+          "happy hour",
+          "vida social",
+          "fazer amizades",
+          "novas amizades",
+          "turma",
+          "grupo de amigos",
+          "saudade dos amigos"
+        ],
+        "en": [
+          "friends",
+          "friendship",
+          "hang out",
+          "meet friends",
+          "reconnect",
+          "social life",
+          "party",
+          "celebrate",
+          "birthday with friends",
+          "make friends",
+          "new friends",
+          "girls' night",
+          "game night",
+          "brunch",
+          "catch up"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "leisure.friends",
+          "peso": 3
+        },
+        {
+          "id": "leisure.music",
+          "peso": 1
+        },
+        {
+          "id": "leisure.outdoors",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Amizades",
+        "en": "Friends"
+      },
+      "meta": {
+        "pt-BR": "Ter mais momentos com amigos até {mes}",
+        "en": "Have more time with friends by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Ter mais momentos com amigos até {mes}",
+        "en": "Have more time with friends by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Mandar mensagem para um amigo",
+            "en": "Message a friend"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 2
+        },
+        {
+          "titulo": {
+            "pt-BR": "Marcar um encontro, um café ou um programa",
+            "en": "Plan a get-together, coffee or outing"
+          },
+          "frequencia": "mensal",
+          "vezesPorPeriodo": 2
+        },
+        {
+          "titulo": {
+            "pt-BR": "Estar presente, sem olhar o celular, quando estou com eles",
+            "en": "Be fully present, phone away, when I am with them"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Listar quem eu gostaria de ver mais",
+            "en": "List who I would like to see more of"
+          },
+          "prazoDias": 7
+        },
+        {
+          "titulo": {
+            "pt-BR": "Marcar um encontro simples para este mês",
+            "en": "Plan one simple get-together this month"
+          },
+          "prazoDias": 14
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Primeiros reencontros",
+            "en": "First reunions"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Encontros viraram rotina",
+            "en": "Get-togethers became routine"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Laços mais fortes",
+            "en": "Stronger bonds"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Vida social mais cheia",
+            "en": "A fuller social life"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu celebro os bons momentos com amigos.",
+          "en": "I celebrate good moments with friends."
+        },
+        {
+          "pt-BR": "Eu cultivo amizades que me fazem bem.",
+          "en": "I nurture friendships that are good for me."
+        },
+        {
+          "pt-BR": "Eu me permito rir e relaxar com quem eu gosto.",
+          "en": "I allow myself to laugh and relax with the people I like."
+        },
+        {
+          "pt-BR": "Eu reservo tempo para quem importa.",
+          "en": "I make time for the people who matter."
+        },
+        {
+          "pt-BR": "Eu sou uma amizade presente e sincera.",
+          "en": "I am a present, honest friend."
+        }
+      ]
+    },
+    {
+      "id": "leisure.arlivre",
+      "palavras": {
+        "pt-BR": [
+          "ar livre",
+          "caminhar no parque",
+          "parque",
+          "piquenique",
+          "acampar",
+          "camping",
+          "pedalar",
+          "bicicleta",
+          "trilha",
+          "cachoeira",
+          "praia no fim de semana",
+          "passeio",
+          "passear",
+          "esporte",
+          "futebol",
+          "volei",
+          "surf",
+          "corrida de rua",
+          "ciclismo",
+          "natureza"
+        ],
+        "en": [
+          "outdoors",
+          "outdoor",
+          "park",
+          "picnic",
+          "camping",
+          "cycling",
+          "bike",
+          "hike",
+          "hiking",
+          "waterfall",
+          "weekend",
+          "stroll",
+          "sport",
+          "soccer",
+          "volleyball",
+          "surf",
+          "fresh air",
+          "nature walk"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "leisure.outdoors",
+          "peso": 3
+        },
+        {
+          "id": "leisure.friends",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Ar livre",
+        "en": "Outdoors"
+      },
+      "meta": {
+        "pt-BR": "Passar mais tempo ao ar livre até {mes}",
+        "en": "Spend more time outdoors by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Passar mais tempo ao ar livre até {mes}",
+        "en": "Spend more time outdoors by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Sair ao ar livre",
+            "en": "Get outdoors"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 2
+        },
+        {
+          "titulo": {
+            "pt-BR": "Tomar sol por alguns minutos",
+            "en": "Get a few minutes of sunlight"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Planejar um passeio no fim de semana",
+            "en": "Plan a weekend outing"
+          },
+          "frequencia": "mensal",
+          "vezesPorPeriodo": 2
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Escolher três lugares ao ar livre perto de mim",
+            "en": "Pick three outdoor places near me"
+          },
+          "prazoDias": 7
+        },
+        {
+          "titulo": {
+            "pt-BR": "Convidar alguém para um passeio",
+            "en": "Invite someone on an outing"
+          },
+          "prazoDias": 14
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Primeiros passeios",
+            "en": "First outings"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Rotina de ar livre",
+            "en": "Outdoor routine"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Mais energia e leveza",
+            "en": "More energy and lightness"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Ar livre como parte da vida",
+            "en": "The outdoors as part of life"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "O ar livre renova a minha energia.",
+          "en": "Being outdoors renews my energy."
+        },
+        {
+          "pt-BR": "Eu me dou tempo para respirar fundo lá fora.",
+          "en": "I give myself time to breathe deeply outside."
+        },
+        {
+          "pt-BR": "Eu aproveito o dia, o sol e o céu.",
+          "en": "I enjoy the day, the sun and the sky."
+        },
+        {
+          "pt-BR": "Eu me movimento por prazer.",
+          "en": "I move for pleasure."
+        },
+        {
+          "pt-BR": "Cada passeio me recarrega.",
+          "en": "Every outing recharges me."
+        }
+      ]
+    },
+    {
+      "id": "leisure.cozinhar",
+      "palavras": {
+        "pt-BR": [
+          "cozinhar",
+          "culinaria",
+          "receitas",
+          "receita",
+          "fazer pao",
+          "padaria",
+          "confeitaria",
+          "bolo",
+          "doces",
+          "confeitar",
+          "churrasco",
+          "vinho",
+          "cafe",
+          "degustacao",
+          "gastronomia",
+          "jantar",
+          "aprender a cozinhar",
+          "cozinha criativa",
+          "barista",
+          "drinks"
+        ],
+        "en": [
+          "cook",
+          "cooking",
+          "culinary",
+          "recipe",
+          "recipes",
+          "bake",
+          "baking",
+          "bread",
+          "pastry",
+          "cake",
+          "dessert",
+          "wine",
+          "coffee",
+          "tasting",
+          "cuisine",
+          "dinner party",
+          "barista",
+          "cocktails"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "leisure.creativity",
+          "peso": 3
+        },
+        {
+          "id": "leisure.friends",
+          "peso": 2
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Cozinhar",
+        "en": "Cooking"
+      },
+      "meta": {
+        "pt-BR": "Ter prazer em cozinhar e compartilhar boas refeições até {mes}",
+        "en": "Enjoy cooking and sharing good meals by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Ter prazer em cozinhar e compartilhar boas refeições até {mes}",
+        "en": "Enjoy cooking and sharing good meals by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Testar uma receita nova",
+            "en": "Try a new recipe"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Cozinhar sem pressa, com música",
+            "en": "Cook slowly, with music"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 2
+        },
+        {
+          "titulo": {
+            "pt-BR": "Chamar alguém para provar",
+            "en": "Invite someone to taste"
+          },
+          "frequencia": "mensal",
+          "vezesPorPeriodo": 1
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Separar três receitas que eu quero aprender",
+            "en": "Choose three recipes I want to learn"
+          },
+          "prazoDias": 7
+        },
+        {
+          "titulo": {
+            "pt-BR": "Montar uma lista de ingredientes e utensílios básicos",
+            "en": "Make a list of basic ingredients and utensils"
+          },
+          "prazoDias": 7
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Primeira receita nova feita",
+            "en": "First new recipe made"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Receitas que me orgulham",
+            "en": "Recipes I'm proud of"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Mesa cheia de gente querida",
+            "en": "A table full of loved ones"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Cozinhar como momento de prazer",
+            "en": "Cooking as a moment of pleasure"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu me divirto na cozinha.",
+          "en": "I have fun in the kitchen."
+        },
+        {
+          "pt-BR": "Eu crio sabores e memórias.",
+          "en": "I create flavors and memories."
+        },
+        {
+          "pt-BR": "Eu compartilho o que faço com carinho.",
+          "en": "I share what I make with warmth."
+        },
+        {
+          "pt-BR": "Eu aprendo com cada receita.",
+          "en": "I learn with every recipe."
+        },
+        {
+          "pt-BR": "Cozinhar me deixa presente.",
+          "en": "Cooking keeps me present."
+        }
+      ]
+    },
+    {
+      "id": "leisure.danca",
+      "palavras": {
+        "pt-BR": [
+          "danca",
+          "dancar",
+          "zumba",
+          "forro",
+          "samba",
+          "ballet",
+          "salsa",
+          "hip hop",
+          "dance",
+          "aula de danca",
+          "ritmo",
+          "balada",
+          "performance",
+          "teatro",
+          "atuar",
+          "palco",
+          "stand-up",
+          "fantasia"
+        ],
+        "en": [
+          "dance",
+          "dancing",
+          "zumba",
+          "salsa",
+          "ballet",
+          "hip hop",
+          "dance class",
+          "clubbing",
+          "theater",
+          "acting",
+          "stage",
+          "stand-up",
+          "performance",
+          "karaoke"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "leisure.music",
+          "peso": 2
+        },
+        {
+          "id": "leisure.creativity",
+          "peso": 2
+        },
+        {
+          "id": "leisure.friends",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Dançar",
+        "en": "Dancing"
+      },
+      "meta": {
+        "pt-BR": "Colocar dança e movimento alegre na minha rotina até {mes}",
+        "en": "Bring dance and joyful movement into my routine by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Colocar dança e movimento alegre na minha rotina até {mes}",
+        "en": "Bring dance and joyful movement into my routine by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Dançar uma música em casa",
+            "en": "Dance to a song at home"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 3
+        },
+        {
+          "titulo": {
+            "pt-BR": "Ir a uma aula ou a um encontro de dança",
+            "en": "Go to a dance class or social"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Aprender um passo novo",
+            "en": "Learn a new step"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Escolher o estilo de dança que me chama mais",
+            "en": "Choose the dance style I'm most drawn to"
+          },
+          "prazoDias": 7
+        },
+        {
+          "titulo": {
+            "pt-BR": "Marcar uma aula experimental",
+            "en": "Book a trial class"
+          },
+          "prazoDias": 14
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Primeira aula feita",
+            "en": "First class done"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Passos mais seguros",
+            "en": "Steadier steps"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Dançando sem vergonha",
+            "en": "Dancing without self-consciousness"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Dança como parte da minha alegria",
+            "en": "Dance as part of my joy"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu me movimento com alegria.",
+          "en": "I move with joy."
+        },
+        {
+          "pt-BR": "Eu danço como me sinto.",
+          "en": "I dance the way I feel."
+        },
+        {
+          "pt-BR": "Meu corpo gosta de se expressar.",
+          "en": "My body loves to express itself."
+        },
+        {
+          "pt-BR": "Eu me permito ser leve e me divertir.",
+          "en": "I allow myself to be light and playful."
+        },
+        {
+          "pt-BR": "Eu me solto e aproveito.",
+          "en": "I let go and enjoy."
+        }
+      ]
+    },
+    {
+      "id": "leisure.descanso",
+      "palavras": {
+        "pt-BR": [
+          "descansar",
+          "descanso",
+          "tempo livre",
+          "tempo para mim",
+          "ferias do trabalho",
+          "folga",
+          "filmes",
+          "filme",
+          "series",
+          "cinema",
+          "jogos",
+          "videogame",
+          "tabuleiro",
+          "quebra-cabeca",
+          "dia de spa",
+          "spa",
+          "massagem",
+          "preguica boa",
+          "hobby",
+          "lazer",
+          "diversao",
+          "me divertir",
+          "brincar"
+        ],
+        "en": [
+          "resting",
+          "relax",
+          "free time",
+          "time for myself",
+          "days off",
+          "movies",
+          "movie",
+          "series",
+          "cinema",
+          "games",
+          "video games",
+          "board games",
+          "puzzle",
+          "spa",
+          "massage",
+          "hobby",
+          "leisure",
+          "have fun",
+          "play"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "leisure.creativity",
+          "peso": 1
+        },
+        {
+          "id": "leisure.friends",
+          "peso": 1
+        },
+        {
+          "id": "leisure.outdoors",
+          "peso": 1
+        },
+        {
+          "id": "leisure.music",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Tempo livre",
+        "en": "Free time"
+      },
+      "meta": {
+        "pt-BR": "Ter mais tempo livre e diversão na minha vida até {mes}",
+        "en": "Have more free time and fun in my life by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Ter mais tempo livre e diversão na minha vida até {mes}",
+        "en": "Have more free time and fun in my life by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Reservar um tempo só para o que eu gosto",
+            "en": "Set aside time just for what I enjoy"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 2
+        },
+        {
+          "titulo": {
+            "pt-BR": "Fazer uma pausa sem culpa",
+            "en": "Take a guilt-free break"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Experimentar uma atividade nova",
+            "en": "Try a new activity"
+          },
+          "frequencia": "mensal",
+          "vezesPorPeriodo": 1
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Listar dez coisas que me divertem",
+            "en": "List ten things that I enjoy"
+          },
+          "prazoDias": 7
+        },
+        {
+          "titulo": {
+            "pt-BR": "Colocar um horário de lazer na agenda da semana",
+            "en": "Put a leisure slot in my weekly calendar"
+          },
+          "prazoDias": 3
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Lista de prazeres pronta",
+            "en": "Joy list ready"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Horário de lazer protegido",
+            "en": "Leisure time protected"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Mais leveza nos dias",
+            "en": "More lightness in my days"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Lazer como prioridade",
+            "en": "Leisure as a priority"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu tenho tempo para o que me dá alegria.",
+          "en": "I make time for what brings me joy."
+        },
+        {
+          "pt-BR": "Eu me permito descansar e brincar.",
+          "en": "I allow myself to rest and play."
+        },
+        {
+          "pt-BR": "Descansar também é cuidar de mim.",
+          "en": "Resting is also caring for myself."
+        },
+        {
+          "pt-BR": "Eu mereço me divertir sem culpa.",
+          "en": "I deserve to have fun without guilt."
+        },
+        {
+          "pt-BR": "Eu aproveito os momentos leves da vida.",
+          "en": "I enjoy the light moments of life."
+        }
+      ]
+    },
+    {
+      "id": "leisure.fotografia",
+      "palavras": {
+        "pt-BR": [
+          "fotografia",
+          "fotografar",
+          "camera",
+          "tirar fotos",
+          "fotografo",
+          "filmar",
+          "editar videos",
+          "video",
+          "vlog",
+          "olhar fotografico",
+          "lente",
+          "polaroid",
+          "colecao",
+          "colecionar",
+          "viajar com camera"
+        ],
+        "en": [
+          "photography",
+          "photograph",
+          "camera",
+          "take photos",
+          "photographer",
+          "film",
+          "filming",
+          "edit videos",
+          "video",
+          "vlog",
+          "lens",
+          "polaroid",
+          "collection",
+          "collect"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "leisure.creativity",
+          "peso": 3
+        },
+        {
+          "id": "leisure.outdoors",
+          "peso": 2
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Fotografia",
+        "en": "Photography"
+      },
+      "meta": {
+        "pt-BR": "Desenvolver meu olhar criativo com a fotografia até {mes}",
+        "en": "Develop my creative eye through photography by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Desenvolver meu olhar criativo com a fotografia até {mes}",
+        "en": "Develop my creative eye through photography by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Sair para fotografar",
+            "en": "Go out and take photos"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Escolher a melhor foto da semana",
+            "en": "Pick the best photo of the week"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Estudar uma foto que admiro",
+            "en": "Study a photo I admire"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Escolher o equipamento que vou usar: celular ou câmera",
+            "en": "Choose my gear: phone or camera"
+          },
+          "prazoDias": 7
+        },
+        {
+          "titulo": {
+            "pt-BR": "Escolher um tema para fotografar durante um mês",
+            "en": "Pick a theme to photograph for a month"
+          },
+          "prazoDias": 7
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Primeiro tema escolhido",
+            "en": "First theme chosen"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "30 fotos de que gostei",
+            "en": "30 photos I like"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Seleção das melhores",
+            "en": "Best photos selected"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Um conjunto de fotos para mostrar",
+            "en": "A set of photos to show"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu enxergo beleza nas coisas simples.",
+          "en": "I see beauty in simple things."
+        },
+        {
+          "pt-BR": "Eu presto atenção ao mundo à minha volta.",
+          "en": "I pay attention to the world around me."
+        },
+        {
+          "pt-BR": "Eu registro o que me toca.",
+          "en": "I capture what moves me."
+        },
+        {
+          "pt-BR": "Meu olhar é único.",
+          "en": "My view is one of a kind."
+        },
+        {
+          "pt-BR": "Eu me divirto aprendendo com o que crio.",
+          "en": "I enjoy learning from what I create."
+        }
+      ]
+    }
+  ]
+}

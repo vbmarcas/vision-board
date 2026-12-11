@@ -1,0 +1,1391 @@
+{
+  "area": "personal_growth",
+  "generica": {
+    "id": "personal_growth.generica",
+    "palavras": {
+      "pt-BR": [],
+      "en": []
+    },
+    "subtemas": [
+      {
+        "id": "personal_growth.discipline",
+        "peso": 2
+      },
+      {
+        "id": "personal_growth.reading",
+        "peso": 1
+      },
+      {
+        "id": "personal_growth.confidence",
+        "peso": 1
+      }
+    ],
+    "tipoNumero": "nenhum",
+    "apelido": {
+      "pt-BR": "Crescimento",
+      "en": "Growth"
+    },
+    "meta": {
+      "pt-BR": "Crescer um pouco a cada dia até {mes}",
+      "en": "Grow a little each day by {mes}"
+    },
+    "metaSemNumero": {
+      "pt-BR": "Crescer um pouco a cada dia até {mes}",
+      "en": "Grow a little each day by {mes}"
+    },
+    "habitos": [
+      {
+        "titulo": {
+          "pt-BR": "Ler 15 minutos",
+          "en": "Read for 15 minutes"
+        },
+        "frequencia": "diaria",
+        "vezesPorPeriodo": 1
+      },
+      {
+        "titulo": {
+          "pt-BR": "Revisar o dia antes de dormir",
+          "en": "Reflect on my day before bed"
+        },
+        "frequencia": "diaria",
+        "vezesPorPeriodo": 1
+      },
+      {
+        "titulo": {
+          "pt-BR": "Aprender algo novo",
+          "en": "Learn something new"
+        },
+        "frequencia": "semanal",
+        "vezesPorPeriodo": 2
+      }
+    ],
+    "tarefas": [
+      {
+        "titulo": {
+          "pt-BR": "Escolher um curso ou um livro",
+          "en": "Choose a course or a book"
+        },
+        "prazoDias": 7
+      }
+    ],
+    "marcos": [
+      {
+        "titulo": {
+          "pt-BR": "Primeiro mês cumprido",
+          "en": "First month done"
+        },
+        "fracaoDoPrazo": 0.25
+      },
+      {
+        "titulo": {
+          "pt-BR": "Metade do caminho",
+          "en": "Halfway there"
+        },
+        "fracaoDoPrazo": 0.5
+      },
+      {
+        "titulo": {
+          "pt-BR": "Mais crescimento no dia a dia",
+          "en": "More growth day by day"
+        },
+        "fracaoDoPrazo": 1.0
+      }
+    ],
+    "afirmacoes": [
+      {
+        "pt-BR": "Eu aprendo algo novo a cada dia.",
+        "en": "I learn something new every day."
+      },
+      {
+        "pt-BR": "Eu cumpro as promessas que faço a mim.",
+        "en": "I keep the promises I make to myself."
+      },
+      {
+        "pt-BR": "Eu respeito o meu ritmo e sigo em frente.",
+        "en": "I honor my pace and keep moving forward."
+      },
+      {
+        "pt-BR": "Eu confio na minha capacidade de mudar.",
+        "en": "I trust my ability to change."
+      },
+      {
+        "pt-BR": "Pequenos hábitos constroem quem eu sou.",
+        "en": "Small habits shape who I am."
+      }
+    ]
+  },
+  "receitas": [
+    {
+      "id": "personal_growth.leitura",
+      "palavras": {
+        "pt-BR": [
+          "ler",
+          "leitura",
+          "livro",
+          "livros",
+          "ler mais",
+          "ler um livro",
+          "audiolivro",
+          "biblioteca",
+          "clube do livro",
+          "kindle",
+          "artigos",
+          "podcast"
+        ],
+        "en": [
+          "to read",
+          "read more",
+          "reading",
+          "book",
+          "books",
+          "audiobook",
+          "library",
+          "book club",
+          "kindle",
+          "articles",
+          "podcast"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "personal_growth.reading",
+          "peso": 3
+        },
+        {
+          "id": "personal_growth.discipline",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "contagem",
+      "apelido": {
+        "pt-BR": "Leitura",
+        "en": "Reading"
+      },
+      "meta": {
+        "pt-BR": "Ler {valor} até {mes}",
+        "en": "Read {valor} by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Criar o hábito de ler até {mes}",
+        "en": "Build a reading habit by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Ler 15 minutos",
+            "en": "Read for 15 minutes"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Deixar o livro à vista, longe do celular",
+            "en": "Keep my book in sight, away from my phone"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Anotar uma ideia do que li",
+            "en": "Jot down one idea from what I read"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 2
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Escolher os próximos livros e colocá-los na minha lista",
+            "en": "Pick my next books and add them to my list"
+          },
+          "prazoDias": 7
+        },
+        {
+          "titulo": {
+            "pt-BR": "Definir o melhor horário do dia para ler",
+            "en": "Choose the best time of day to read"
+          },
+          "prazoDias": 3
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Primeiro livro começado",
+            "en": "First book started"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Hábito firme de leitura",
+            "en": "Reading habit steady"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Metade da meta alcançada",
+            "en": "Halfway to my goal"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Meta de leitura concluída",
+            "en": "Reading goal reached"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu aprendo algo novo a cada dia.",
+          "en": "I learn something new every day."
+        },
+        {
+          "pt-BR": "Cada página me abre uma porta.",
+          "en": "Every page opens a door for me."
+        },
+        {
+          "pt-BR": "Eu reservo tempo para ler com prazer.",
+          "en": "I make time to read with pleasure."
+        },
+        {
+          "pt-BR": "Eu cumpro as promessas que faço a mim.",
+          "en": "I keep the promises I make to myself."
+        },
+        {
+          "pt-BR": "Ler me ajuda a pensar e sentir mais.",
+          "en": "Reading helps me think and feel more."
+        }
+      ]
+    },
+    {
+      "id": "personal_growth.rotina",
+      "palavras": {
+        "pt-BR": [
+          "rotina",
+          "disciplina",
+          "habito",
+          "habitos",
+          "constancia",
+          "consistencia",
+          "acordar cedo",
+          "rotina da manha",
+          "organizar o tempo",
+          "organizacao",
+          "metas diarias",
+          "procrastinacao",
+          "procrastinar",
+          "foco",
+          "preguica",
+          "compromisso comigo",
+          "cumprir"
+        ],
+        "en": [
+          "routine",
+          "discipline",
+          "habit",
+          "habits",
+          "consistency",
+          "consistent",
+          "wake up early",
+          "morning routine",
+          "procrastinate",
+          "procrastination",
+          "focus",
+          "lazy",
+          "commit",
+          "follow through",
+          "self-discipline"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "personal_growth.discipline",
+          "peso": 3
+        },
+        {
+          "id": "personal_growth.confidence",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Disciplina",
+        "en": "Discipline"
+      },
+      "meta": {
+        "pt-BR": "Criar uma rotina que eu consiga manter até {mes}",
+        "en": "Build a routine I can keep by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Criar uma rotina que eu consiga manter até {mes}",
+        "en": "Build a routine I can keep by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Começar o dia com uma pequena vitória",
+            "en": "Begin the day with one small win"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Revisar o dia antes de dormir",
+            "en": "Reflect on my day before bed"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Escolher as 3 prioridades do dia",
+            "en": "Choose my top 3 priorities for the day"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Escolher um hábito pequeno para começar",
+            "en": "Choose one small habit to start with"
+          },
+          "prazoDias": 3
+        },
+        {
+          "titulo": {
+            "pt-BR": "Preparar o ambiente para facilitar o hábito",
+            "en": "Prepare my space to make the habit easier"
+          },
+          "prazoDias": 7
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Primeira semana cumprida",
+            "en": "First week completed"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Hábito mais automático",
+            "en": "Habit becoming automatic"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Segundo hábito adicionado",
+            "en": "Second habit added"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Rotina que sustenta meus planos",
+            "en": "A routine that supports my plans"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Pequenos hábitos constroem quem eu sou.",
+          "en": "Small habits shape who I am."
+        },
+        {
+          "pt-BR": "Eu cumpro as promessas que faço a mim.",
+          "en": "I keep the promises I make to myself."
+        },
+        {
+          "pt-BR": "Eu respeito o meu ritmo e sigo em frente.",
+          "en": "I honor my pace and keep moving forward."
+        },
+        {
+          "pt-BR": "Eu recomeço quando preciso, sem culpa.",
+          "en": "I begin again when I need to, without guilt."
+        },
+        {
+          "pt-BR": "A constância me leva longe.",
+          "en": "Consistency takes me far."
+        }
+      ]
+    },
+    {
+      "id": "personal_growth.habilidade",
+      "palavras": {
+        "pt-BR": [
+          "aprender a",
+          "instrumento",
+          "violao",
+          "piano",
+          "idioma",
+          "ingles",
+          "espanhol",
+          "frances",
+          "italiano",
+          "dirigir",
+          "habilitacao",
+          "nadar",
+          "cozinhar",
+          "programar",
+          "fotografia",
+          "desenhar",
+          "costurar",
+          "novo hobby",
+          "habilidade"
+        ],
+        "en": [
+          "learn to",
+          "instrument",
+          "guitar",
+          "piano",
+          "language",
+          "english",
+          "spanish",
+          "french",
+          "italian",
+          "drive",
+          "driving license",
+          "swim",
+          "cook",
+          "photography",
+          "draw",
+          "sew",
+          "new skill",
+          "skill"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "personal_growth.skills",
+          "peso": 3
+        },
+        {
+          "id": "personal_growth.discipline",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Nova habilidade",
+        "en": "New skill"
+      },
+      "meta": {
+        "pt-BR": "Aprender algo novo que eu sempre quis até {mes}",
+        "en": "Learn something new I've always wanted by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Aprender algo novo que eu sempre quis até {mes}",
+        "en": "Learn something new I've always wanted by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Praticar 20 minutos",
+            "en": "Practice for 20 minutes"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 4
+        },
+        {
+          "titulo": {
+            "pt-BR": "Revisar o que aprendi",
+            "en": "Review what I learned"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Mostrar o que aprendi para alguém",
+            "en": "Show someone what I've learned"
+          },
+          "frequencia": "mensal",
+          "vezesPorPeriodo": 1
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Escolher o método: aula, curso, vídeo ou professor",
+            "en": "Choose the method: class, course, video or teacher"
+          },
+          "prazoDias": 7
+        },
+        {
+          "titulo": {
+            "pt-BR": "Reservar horários fixos para praticar",
+            "en": "Set aside fixed times to practice"
+          },
+          "prazoDias": 3
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Primeiras aulas feitas",
+            "en": "First lessons done"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Primeiras conquistas pequenas",
+            "en": "First small wins"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Mais confiança ao praticar",
+            "en": "More confidence while practicing"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Habilidade que me orgulha",
+            "en": "A skill I'm proud of"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu aprendo com curiosidade e paciência.",
+          "en": "I learn with curiosity and patience."
+        },
+        {
+          "pt-BR": "Cada prática me deixa um pouco melhor.",
+          "en": "Every practice makes me a little better."
+        },
+        {
+          "pt-BR": "Eu celebro meu progresso, por menor que seja.",
+          "en": "I celebrate my progress, however small."
+        },
+        {
+          "pt-BR": "Eu me permito ser iniciante.",
+          "en": "I allow myself to be a beginner."
+        },
+        {
+          "pt-BR": "Eu confio na minha capacidade de mudar.",
+          "en": "I trust my ability to change."
+        }
+      ]
+    },
+    {
+      "id": "personal_growth.confianca",
+      "palavras": {
+        "pt-BR": [
+          "confianca",
+          "timidez",
+          "timid",
+          "medo",
+          "coragem",
+          "inseguranca",
+          "vergonha",
+          "me expressar",
+          "falar em publico",
+          "sair da zona de conforto",
+          "autoconfianca",
+          "ousar",
+          "impostora",
+          "sindrome",
+          "perfeccionismo",
+          "comparacao",
+          "comparar"
+        ],
+        "en": [
+          "confidence",
+          "shy",
+          "shyness",
+          "fear",
+          "courage",
+          "insecurity",
+          "self-doubt",
+          "comfort zone",
+          "speak up",
+          "public speaking",
+          "imposter",
+          "perfectionism",
+          "comparison",
+          "brave"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "personal_growth.confidence",
+          "peso": 3
+        },
+        {
+          "id": "personal_growth.discipline",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Confiança",
+        "en": "Confidence"
+      },
+      "meta": {
+        "pt-BR": "Ter mais confiança em mim até {mes}",
+        "en": "Have more confidence in myself by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Ter mais confiança em mim até {mes}",
+        "en": "Have more confidence in myself by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Fazer uma coisa pequena que me desafia",
+            "en": "Do one small thing that challenges me"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 2
+        },
+        {
+          "titulo": {
+            "pt-BR": "Anotar uma conquista do dia",
+            "en": "Write down one win from today"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Falar ou me posicionar em uma conversa",
+            "en": "Speak up in a conversation"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 2
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Listar situações em que me sinto segura ou seguro e o que elas têm em comum",
+            "en": "List situations where I feel confident and what they share"
+          },
+          "prazoDias": 7
+        },
+        {
+          "titulo": {
+            "pt-BR": "Escolher um desafio pequeno para esta semana",
+            "en": "Pick one small challenge for this week"
+          },
+          "prazoDias": 3
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Primeiro desafio cumprido",
+            "en": "First challenge completed"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Mais voz nas conversas",
+            "en": "More voice in conversations"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Desafio maior enfrentado",
+            "en": "Bigger challenge faced"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Confiança crescendo",
+            "en": "Confidence growing"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu confio na minha capacidade de mudar.",
+          "en": "I trust my ability to change."
+        },
+        {
+          "pt-BR": "Eu tenho coragem de dar o primeiro passo.",
+          "en": "I have the courage to take the first step."
+        },
+        {
+          "pt-BR": "Meu valor não depende de perfeição.",
+          "en": "My worth doesn't depend on being perfect."
+        },
+        {
+          "pt-BR": "Eu me expresso com calma e segurança.",
+          "en": "I express myself with calm and assurance."
+        },
+        {
+          "pt-BR": "Cada pequeno desafio me fortalece.",
+          "en": "Every small challenge makes me stronger."
+        },
+        {
+          "pt-BR": "Eu mereço ocupar o meu lugar.",
+          "en": "I deserve to take up my space."
+        }
+      ]
+    },
+    {
+      "id": "personal_growth.digital",
+      "palavras": {
+        "pt-BR": [
+          "celular demais",
+          "tempo de tela",
+          "redes sociais",
+          "instagram",
+          "tiktok",
+          "vicio em celular",
+          "largar o celular",
+          "uso do celular",
+          "scroll",
+          "detox digital",
+          "distracao",
+          "distrair",
+          "notificacoes",
+          "jogos demais",
+          "series demais",
+          "internet demais",
+          "telas"
+        ],
+        "en": [
+          "screen time",
+          "social media",
+          "phone addiction",
+          "too much phone",
+          "doomscroll",
+          "scrolling",
+          "digital detox",
+          "distraction",
+          "distracted",
+          "notifications",
+          "instagram",
+          "tiktok",
+          "less phone",
+          "screens"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "personal_growth.discipline",
+          "peso": 3
+        },
+        {
+          "id": "personal_growth.confidence",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Menos tela",
+        "en": "Less screen"
+      },
+      "meta": {
+        "pt-BR": "Usar o celular com mais intenção até {mes}",
+        "en": "Use my phone with more intention by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Usar o celular com mais intenção até {mes}",
+        "en": "Use my phone with more intention by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Passar a primeira hora do dia sem redes sociais",
+            "en": "Spend the first hour of the day off social media"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Deixar o celular fora do quarto à noite",
+            "en": "Keep my phone out of the bedroom at night"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Fazer algo que gosto longe da tela",
+            "en": "Do something I enjoy away from screens"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 3
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Desligar as notificações que não me ajudam",
+            "en": "Turn off notifications that don't help me"
+          },
+          "prazoDias": 3
+        },
+        {
+          "titulo": {
+            "pt-BR": "Escolher o que quero fazer com o tempo que eu ganhar",
+            "en": "Decide what I want to do with the time I gain"
+          },
+          "prazoDias": 7
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Notificações em ordem",
+            "en": "Notifications under control"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Manhãs mais calmas",
+            "en": "Calmer mornings"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Mais tempo para o que gosto",
+            "en": "More time for what I love"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Uso do celular com mais intenção",
+            "en": "More intentional phone use"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu escolho onde colocar a minha atenção.",
+          "en": "I choose where to place my attention."
+        },
+        {
+          "pt-BR": "Eu estou presente no que estou fazendo.",
+          "en": "I am present in what I am doing."
+        },
+        {
+          "pt-BR": "Eu uso a tecnologia a meu favor.",
+          "en": "I use technology on my own terms."
+        },
+        {
+          "pt-BR": "Eu valorizo o meu tempo.",
+          "en": "I value my time."
+        },
+        {
+          "pt-BR": "Eu me dou espaço para o silêncio e para os outros.",
+          "en": "I give myself room for quiet and for the people around me."
+        }
+      ]
+    },
+    {
+      "id": "personal_growth.autoconhecimento",
+      "palavras": {
+        "pt-BR": [
+          "autoconhecimento",
+          "me conhecer",
+          "terapia",
+          "psicologa",
+          "psicologo",
+          "diario",
+          "escrever",
+          "journaling",
+          "emocoes",
+          "sentimentos",
+          "inteligencia emocional",
+          "reflexao",
+          "reflexoes",
+          "raiva",
+          "paciencia",
+          "gerenciar emocoes",
+          "saude emocional",
+          "autoconsciencia"
+        ],
+        "en": [
+          "self-awareness",
+          "know myself",
+          "therapy",
+          "therapist",
+          "journal",
+          "journaling",
+          "emotions",
+          "feelings",
+          "emotional intelligence",
+          "reflection",
+          "anger",
+          "patience",
+          "emotional health",
+          "mindset"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "personal_growth.confidence",
+          "peso": 2
+        },
+        {
+          "id": "personal_growth.discipline",
+          "peso": 1
+        },
+        {
+          "id": "personal_growth.reading",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Me conhecer",
+        "en": "Self-awareness"
+      },
+      "meta": {
+        "pt-BR": "Me conhecer melhor e cuidar das minhas emoções até {mes}",
+        "en": "Know myself better and care for my emotions by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Me conhecer melhor e cuidar das minhas emoções até {mes}",
+        "en": "Know myself better and care for my emotions by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Escrever o que senti no dia",
+            "en": "Write what I felt today"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Nomear uma emoção antes de reagir",
+            "en": "Name an emotion before reacting"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Conversar com alguém de confiança",
+            "en": "Talk with someone I trust"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Procurar um profissional ou grupo de apoio, se eu quiser",
+            "en": "Look for a professional or support group, if I want to"
+          },
+          "prazoDias": 21
+        },
+        {
+          "titulo": {
+            "pt-BR": "Escolher um caderno só para as minhas reflexões",
+            "en": "Choose a notebook just for my reflections"
+          },
+          "prazoDias": 3
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Hábito de escrever criado",
+            "en": "Writing habit set"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Padrões que percebo em mim",
+            "en": "Patterns I notice in myself"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Mais calma ao reagir",
+            "en": "More calm when reacting"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Mais clareza sobre quem sou",
+            "en": "More clarity about who I am"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu me conheço mais a cada dia.",
+          "en": "I get to know myself more every day."
+        },
+        {
+          "pt-BR": "Eu acolho o que sinto sem me julgar.",
+          "en": "I welcome what I feel without judging myself."
+        },
+        {
+          "pt-BR": "Eu respiro antes de reagir.",
+          "en": "I breathe before reacting."
+        },
+        {
+          "pt-BR": "Eu aprendo com os meus erros e sigo.",
+          "en": "I learn from my mistakes and move on."
+        },
+        {
+          "pt-BR": "Cuidar da minha mente também é força.",
+          "en": "Caring for my mind is strength too."
+        }
+      ]
+    },
+    {
+      "id": "personal_growth.projeto",
+      "palavras": {
+        "pt-BR": [
+          "projeto",
+          "projeto pessoal",
+          "escrever um livro",
+          "livro meu",
+          "blog",
+          "canal",
+          "youtube",
+          "podcast meu",
+          "portfolio",
+          "terminar",
+          "concluir",
+          "finalizar",
+          "comecar",
+          "iniciar",
+          "tirar do papel",
+          "criar conteudo",
+          "arte minha",
+          "newsletter",
+          "curso meu"
+        ],
+        "en": [
+          "project",
+          "personal project",
+          "write a book",
+          "my book",
+          "blog",
+          "channel",
+          "youtube",
+          "my podcast",
+          "portfolio",
+          "get off the ground",
+          "create content",
+          "newsletter"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "personal_growth.skills",
+          "peso": 2
+        },
+        {
+          "id": "personal_growth.discipline",
+          "peso": 2
+        },
+        {
+          "id": "personal_growth.confidence",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Meu projeto",
+        "en": "My project"
+      },
+      "meta": {
+        "pt-BR": "Tirar meu projeto do papel até {mes}",
+        "en": "Bring my project to life by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Tirar meu projeto do papel até {mes}",
+        "en": "Bring my project to life by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Trabalhar no projeto por 30 minutos",
+            "en": "Work on my project for 30 minutes"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 4
+        },
+        {
+          "titulo": {
+            "pt-BR": "Registrar o que avancei",
+            "en": "Note what I moved forward"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Mostrar uma parte para alguém de confiança",
+            "en": "Share a piece with someone I trust"
+          },
+          "frequencia": "mensal",
+          "vezesPorPeriodo": 1
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Escrever em uma página o que o projeto é e por que importa",
+            "en": "Write on one page what the project is and why it matters"
+          },
+          "prazoDias": 7
+        },
+        {
+          "titulo": {
+            "pt-BR": "Dividir o projeto em etapas pequenas",
+            "en": "Break the project into small steps"
+          },
+          "prazoDias": 14
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Ideia clara e dividida em etapas",
+            "en": "Idea clear and broken into steps"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Primeira versão feita",
+            "en": "First draft done"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Retorno de alguém de confiança",
+            "en": "Feedback from someone I trust"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Projeto concluído ou publicado",
+            "en": "Project completed or shared"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu transformo ideias em ações.",
+          "en": "I turn ideas into action."
+        },
+        {
+          "pt-BR": "Eu avanço um pouco a cada dia.",
+          "en": "I move forward a little every day."
+        },
+        {
+          "pt-BR": "Eu termino o que começo, no meu tempo.",
+          "en": "I finish what I begin, in my own time."
+        },
+        {
+          "pt-BR": "Minha criação merece existir.",
+          "en": "My creation deserves to exist."
+        },
+        {
+          "pt-BR": "Eu me orgulho de cada etapa concluída.",
+          "en": "I am proud of every stage I complete."
+        }
+      ]
+    },
+    {
+      "id": "personal_growth.melhor",
+      "palavras": {
+        "pt-BR": [
+          "melhor versao",
+          "evoluir",
+          "evolucao",
+          "mudar de vida",
+          "mudar minha vida",
+          "transformar",
+          "transformacao",
+          "nova fase",
+          "crescer",
+          "crescimento pessoal",
+          "reinventar",
+          "recomeco",
+          "virar a pagina",
+          "ser melhor",
+          "outra pessoa",
+          "desenvolvimento pessoal",
+          "novo ciclo"
+        ],
+        "en": [
+          "best version",
+          "evolve",
+          "change my life",
+          "transform",
+          "transformation",
+          "new chapter",
+          "personal growth",
+          "reinvent",
+          "fresh start",
+          "turn the page",
+          "better person",
+          "self-improvement",
+          "new me",
+          "new cycle"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "personal_growth.confidence",
+          "peso": 2
+        },
+        {
+          "id": "personal_growth.discipline",
+          "peso": 2
+        },
+        {
+          "id": "personal_growth.skills",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Nova fase",
+        "en": "New chapter"
+      },
+      "meta": {
+        "pt-BR": "Começar uma nova fase da minha vida até {mes}",
+        "en": "Begin a new chapter of my life by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Começar uma nova fase da minha vida até {mes}",
+        "en": "Begin a new chapter of my life by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Fazer uma coisa pequena que me aproxima de quem quero ser",
+            "en": "Do one small thing that moves me toward who I want to be"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Revisar a semana: o que funcionou e o que ajustar",
+            "en": "Review the week: what worked and what to adjust"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Cuidar de mim em um momento do dia",
+            "en": "Take a moment of the day for myself"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Escrever como eu quero estar daqui a um ano",
+            "en": "Write how I want to be a year from now"
+          },
+          "prazoDias": 7
+        },
+        {
+          "titulo": {
+            "pt-BR": "Escolher a área da vida que mais pede atenção agora",
+            "en": "Pick the area of life that needs attention most right now"
+          },
+          "prazoDias": 7
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Direção clara",
+            "en": "Clear direction"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Primeiras mudanças sentidas",
+            "en": "First changes felt"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Novos hábitos firmes",
+            "en": "New habits steady"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Nova fase em andamento",
+            "en": "A new chapter underway"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu escolho quem eu quero me tornar.",
+          "en": "I choose who I want to become."
+        },
+        {
+          "pt-BR": "Eu sou capaz de mudar o que não me serve mais.",
+          "en": "I can change what no longer serves me."
+        },
+        {
+          "pt-BR": "Cada dia é uma chance de recomeçar.",
+          "en": "Every day is a chance to begin again."
+        },
+        {
+          "pt-BR": "Eu confio no processo e no meu ritmo.",
+          "en": "I trust the process and my own pace."
+        },
+        {
+          "pt-BR": "Eu me orgulho da pessoa que estou me tornando.",
+          "en": "I am proud of who I am becoming."
+        }
+      ]
+    }
+  ]
+}
