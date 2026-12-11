@@ -143,6 +143,13 @@ struct LockGuideView: View {
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
+        GeometryReader { geo in
+            content(small: geo.size.height < 700)
+        }
+        .background(Palette.background.ignoresSafeArea())
+    }
+
+    private func content(small: Bool) -> some View {
         VStack(spacing: 0) {
             HStack {
                 GlassCircleButton(systemImage: "chevron.left", label: "Voltar", plain: true) { dismiss() }
@@ -150,7 +157,7 @@ struct LockGuideView: View {
             }
             .padding(.horizontal, 18)
             .padding(.top, 8)
-            LockScreenMock(width: 190, height: 250).padding(.top, 8)
+            LockScreenMock(width: small ? 140 : 190, height: small ? 184 : 250).padding(.top, small ? 0 : 8)
             VStack(alignment: .leading, spacing: 16) {
                 Text("Seus murais trocando na tela de bloqueio")
                     .font(Typo.serif(25)).foregroundStyle(Palette.ink)
@@ -160,16 +167,15 @@ struct LockGuideView: View {
                 step(3, "Frequência: “Diariamente”", "O iPhone troca o mural sozinho todo dia.")
             }
             .padding(.horizontal, 24)
-            .padding(.top, 32)
+            .padding(.top, small ? 18 : 32)
             Spacer(minLength: 0)
             VStack(spacing: 6) {
                 WideButton(title: "Abrir a tela de bloqueio") {}
                 TextLink(title: "Prefiro o atalho automático (avançado)") {}
             }
             .padding(.horizontal, Metrics.screenPadding)
-            .padding(.bottom, 12)
+            .padding(.bottom, Metrics.bottomExtra)
         }
-        .background(Palette.background.ignoresSafeArea())
     }
 
     private func step(_ n: Int, _ title: LocalizedStringKey, _ detail: LocalizedStringKey) -> some View {

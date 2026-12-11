@@ -221,9 +221,11 @@ struct LockScreenPreview: View {
                     .offset(y: 60)
             }
         }
+        .statusBarHidden(true)
     }
 
     private func pill(_ text: Text) -> some View {
+        // (a barra de status some: na tela de bloqueio de verdade o relógio grande já está lá)
         text.font(.system(size: 12.5, weight: .semibold))
             .padding(.vertical, 8)
             .padding(.horizontal, 14)

@@ -97,8 +97,11 @@ struct TodayView: View {
                 Text(verbatim: model.areaName(area))
                     .font(Typo.sans(14, .semibold))
                     .foregroundStyle(Palette.ink)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.85)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                ProgressLine(value: model.focusProgress ?? 0).frame(width: 90)
+                    .layoutPriority(1)
+                ProgressLine(value: model.focusProgress ?? 0).frame(minWidth: 44, maxWidth: 90)
             } else {
                 Text("Escolha o foco do mês em Metas")
                     .font(Typo.sans(13.5, .medium)).foregroundStyle(Palette.muted)

@@ -186,8 +186,8 @@ struct PlayerView: View {
                 }
                 Spacer(minLength: 0)
                 VStack(alignment: .leading, spacing: 6) {
-                    Text(verbatim: "\(topicName) · ").font(Typo.sans(11, .semibold)).tracking(1.8)
-                        + Text("Manhã").font(Typo.sans(11, .semibold)).tracking(1.8)
+                    Text(verbatim: "\(topicName) · \(momentName)")
+                        .font(Typo.sans(11, .semibold)).tracking(1.8)
                     Text(title).font(Typo.serif(30)).fixedSize(horizontal: false, vertical: true)
                     if let kind = current?.kind {
                         Text(verbatim: "“\(model.language.pick(DemoContent.caption(for: kind)))”")
@@ -251,6 +251,8 @@ struct PlayerView: View {
         .onAppear { prepareDemo(plan) }
         .onDisappear { stop() }
     }
+
+    private var momentName: String { String(localized: "Manhã").uppercased() }
 
     private var topicName: String {
         switch topic {

@@ -58,6 +58,6 @@ struct FloatingTabBar: View {
         .frame(height: 64)
         .glass(Capsule())
         .padding(.horizontal, 14)
-        .padding(.bottom, 8)
+        .padding(.bottom, Metrics.tabBarBottom)
     }
 }

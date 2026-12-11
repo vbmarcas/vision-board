@@ -159,8 +159,7 @@ struct WelcomeScreen: View {
                 .init(color: Palette.background, location: 0.74),
             ], startPoint: .top, endPoint: .bottom)
             .ignoresSafeArea()
-            VStack(spacing: 0) {
-                Spacer(minLength: 0)
+            GeometryReader { geo in
                 VStack(spacing: 14) {
                     Text(verbatim: AppIdentity.name.uppercased())
                         .font(Typo.sans(12, .semibold))
@@ -170,13 +169,18 @@ struct WelcomeScreen: View {
                                   subtitle: "Seu plano cria um vision board novo todo dia.", size: 34, alignment: .center)
                 }
                 .padding(.horizontal, 28)
-                Spacer().frame(height: 56)
+                .padding(.top, geo.size.height < 700 ? geo.size.height * 0.5 : geo.size.height * 470 / 844)
+                .frame(maxWidth: .infinity)
+            }
+            .ignoresSafeArea()
+            VStack(spacing: 0) {
+                Spacer(minLength: 0)
                 VStack(spacing: 6) {
                     WideButton(title: "Começar", action: onStart)
                     TextLink(title: "Já uso o \(AppIdentity.name): restaurar") {}
                 }
                 .padding(.horizontal, Metrics.screenPadding)
-                .padding(.bottom, 12)
+                .padding(.bottom, Metrics.bottomExtra)
             }
         }
     }
@@ -450,12 +454,14 @@ struct FirstBoardScreen: View {
             VStack(spacing: 12) {
                 if let big = state.boards.first {
                     boardButton(big, height: 286, affirmation: big.affirmation)
+                        .frame(minHeight: 170, maxHeight: 286)
                 }
                 HStack(spacing: 10) {
                     ForEach(state.boards.dropFirst()) { board in
                         boardButton(board, height: 136, affirmation: nil)
                     }
                 }
+                .frame(minHeight: 90, maxHeight: 136)
             }
             .padding(.top, 26)
         } bottom: {
@@ -470,7 +476,7 @@ struct FirstBoardScreen: View {
         } label: {
             Collage(board: board, gap: height > 200 ? 4 : 3, cornerRadius: height > 200 ? 14 : 12,
                     affirmation: affirmation)
-                .frame(height: height)
+                .frame(maxHeight: height)
                 .opacity(chosen || height > 200 ? 1 : 0.9)
                 .overlay(alignment: .topTrailing) {
                     if chosen {
@@ -521,7 +527,7 @@ struct FirstAffirmationScreen: View {
                     TextLink(title: "Ouvir depois", color: .white, action: onContinue)
                 }
                 .padding(.horizontal, Metrics.screenPadding)
-                .padding(.bottom, 12)
+                .padding(.bottom, Metrics.bottomExtra)
             }
         }
         .fullScreenCover(isPresented: $showPlayer, onDismiss: onContinue) {
@@ -564,7 +570,7 @@ struct OnboardingPage<Content: View, Bottom: View>: View {
             }
             VStack(spacing: 6) { bottom() }
                 .padding(.horizontal, Metrics.screenPadding)
-                .padding(.bottom, 12)
+                .padding(.bottom, Metrics.bottomExtra)
         }
     }
 }

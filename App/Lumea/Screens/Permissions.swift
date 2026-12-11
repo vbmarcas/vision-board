@@ -46,7 +46,7 @@ struct PrePermissionScreen: View {
                 TextLink(title: "Agora não", action: onLater)
             }
             .padding(.horizontal, Metrics.screenPadding)
-            .padding(.bottom, 12)
+            .padding(.bottom, Metrics.bottomExtra)
         }
     }
 
@@ -208,8 +208,9 @@ struct PaywallScreen: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(title).font(Typo.sans(15.5, .semibold))
                     Text(detail).font(Typo.sans(12.5)).foregroundStyle(Palette.muted)
+                        .lineLimit(1).minimumScaleFactor(0.8)
                 }
-                Spacer()
+                Spacer(minLength: 8)
                 Text(verbatim: price).font(Typo.sans(15, .semibold))
             }
             .foregroundStyle(Palette.ink)
