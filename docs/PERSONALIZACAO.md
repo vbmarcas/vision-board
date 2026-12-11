@@ -57,8 +57,9 @@ Todos os textos vêm em PT-BR e EN: `{ "pt-BR": "...", "en": "..." }`. Sem gêne
 }
 ```
 
-- **Quantidade:** 8 receitas por área, mais a genérica. Cada receita tem de 2 a 3 hábitos, de 1 a 2 tarefas, de 2 a 4 marcos e de 5 a 8 afirmações. São as mesmas faixas do contrato.
+- **Quantidade:** 8 receitas por área, mais a genérica. Em `personal_growth`, uma das 8 é "largar um hábito" (fumar, beber, celular, doce, roer unha), com hábitos de observação e troca e uma tarefa de procurar apoio profissional, se fizer sentido. Sem conselho médico e sem promessa. Cada receita tem de 2 a 3 hábitos, de 1 a 2 tarefas, de 2 a 4 marcos e de 5 a 8 afirmações. São as mesmas faixas do contrato.
 - **`palavras`:** escritas sem acento e em minúsculas. Vale o começo da palavra: "econom" pega "economizar" e "economia". Inclua sinônimos e jeitos comuns de falar.
+  - Pode ter mais de uma palavra ("renda extra", "nome sujo", "lose weight"). Nesse caso, a expressão inteira precisa aparecer no sonho, já normalizado, nessa ordem; o começo de palavra vale só para a última.
 - **`subtemas`:** de 2 a 6, só da lista de `docs/IA_CONTRATO.md`. O subtema `spirituality.faith` só entra numa receita cujas palavras falem de fé.
 - **`tipoNumero`:** `dinheiro`, `peso`, `distancia`, `contagem` ou `nenhum`.
   - Se o sonho trouxer um número do tipo certo, usa `meta`.
@@ -77,7 +78,16 @@ Todos os textos vêm em PT-BR e EN: `{ "pt-BR": "...", "en": "..." }`. Sem gêne
 | `{lugar}`, `{doLugar}`, `{paraLugar}` | lugar encontrado no sonho, com a preposição certa | "Japão", "do Japão", "para o Japão" |
 | `{apelido}` | apelido da meta (decisão 34) | "Japão" |
 
-Uma frase que usa `{lugar}` precisa de uma versão sem lugar. Faça isso com duas chaves: `"meta"` e `"metaSemLugar"`, ou na afirmação, `{ "pt-BR": ..., "en": ..., "precisaLugar": true }`. O motor pula a frase quando faltar o dado.
+**Escolha do texto da meta (regra fechada em 11/12, depois das dúvidas do Redator):**
+- A receita pode ter até 4 versões da meta. O motor tenta nesta ordem e fica com a **primeira cujas lacunas tenham todas um dado**:
+  1. `metaLugar` (opcional): número e lugar juntos, como "Juntar {valor} para viajar {paraLugar} até {mes}";
+  2. `meta`;
+  3. `metaSemNumero`;
+  4. `metaSemLugar`.
+- Pelo menos uma das versões precisa usar só `{mes}` e `{apelido}`, para nunca ficar sem texto. O validador confere isso.
+- Uma receita sem número (`tipoNumero: "nenhum"`) pode repetir o mesmo texto em `meta` e `metaSemNumero`.
+
+**Qualquer outra frase** (hábito, tarefa, marco ou afirmação) que tenha uma lacuna sem dado é pulada. `precisaNumero` e `precisaLugar` podem ser escritos para deixar claro, mas o motor pula a frase mesmo sem eles. Se, depois de pular, uma faixa ficar abaixo do mínimo, o motor completa com a genérica da área.
 
 ### `conteudo/biblioteca/lugares.json`
 
@@ -127,6 +137,7 @@ Modelos de título para os murais ("{apelido1} e {apelido2}", "Foco: {area}", "M
    - Distância: "10 km", "5k" numa receita de corrida.
    - Contagem: "12 livros".
    - Número de tipo errado para a receita é ignorado.
+   - Número absurdo também é ignorado, e vale a versão sem número. Peso: acima de 30 kg em 90 dias ou de 50 kg em 1 ano. Distância: acima de 100 km. Contagem: acima de 365.
 4. **Achar o prazo:** um mês escrito no sonho ("em outubro de 2027") ganha do prazo escolhido, se couber nele. Senão, vale o prazo escolhido: 90 dias ou 1 ano.
 5. **Achar o lugar:** pela lista de `lugares.json`.
 6. **Montar:**
