@@ -4,7 +4,7 @@ Este arquivo é a verdade do momento.
 - Só o Gerente escreve aqui.
 - Releia este arquivo antes de começar cada item, antes de cada commit e antes de relatar.
 
-Atualizado: 11/12/2026. Rodada 1 do servidor.
+Atualizado: 11/12/2026. Novo agora: **rodada 1b** (no fim). A rodada 1 foi revisada pelo Gerente: 128 testes e tipos limpos do lado dele, sem segredo no ramo.
 
 ## Contexto
 
@@ -95,6 +95,24 @@ Dono: "quero fazer com a IA, mesmo que demore mais para desenvolver" (11/12/2026
 ## Teto desta rodada
 
 Itens S1 a S5 e parar. Não faça deploy: ele precisa da conta Cloudflare da Vanessa, que ainda não existe.
+
+## Rodada 1b · Respostas do Gerente (11/12/2026)
+
+1. **Formato do `X-Lumea-Atestado`:** aprovado como você propôs. Já está no contrato (`docs/IA_CONTRATO.md`, seção "Como o app chama").
+   - Sem desafio de uso único no atestado: aceito na 1.0, porque sem a chave do Secure Enclave ninguém faz asserção.
+   - Registre isso como limite conhecido no README.
+2. **Raízes da Apple:** **no código.** São certificados públicos, e a decisão 4 trata de segredo. Isso tira um passo manual da Vanessa.
+   - Baixe as duas de https://www.apple.com/certificateauthority/: "Apple App Attestation Root CA" e "Apple Root CA - G3".
+   - Confira a impressão digital SHA-256 com a publicada pela Apple e guarde em `server/src/raizes.ts`.
+   - Faça um teste que trave se o certificado mudar.
+   - Os segredos `APPLE_RAIZ_*` continuam aceitos, para trocar sem deploy de código, e têm prioridade quando preenchidos.
+3. **Mural:** **exatamente** a `quantidade` pedida. Menos ou mais conta como fora do formato (uma nova tentativa e depois 503). Já está no contrato.
+4. **Revisão com 0 hábitos:** aceita (meta só com tarefas), e `ajustes` vem vazio. Já está no contrato.
+5. **Modelo e custo:** fica `claude-opus-5-5` com esforço `medium` até o `teste-real`. O Gerente decide com o custo medido.
+6. **Teto global:** sim. Acrescente `LIMITE_GLOBAL_DIA` (padrão 3.000 chamadas por dia, PROVISÓRIO), contado num Durable Object único. Acima dele: 429 e plano B.
+   - Além disso, o README explica à Vanessa como pôr o teto de gasto mensal na conta da Anthropic.
+
+Construir: 2, 3, 4 e 6, com testes. Atualize o README. Commits no seu ramo, sem push nem deploy. Teto: só isso.
 
 ## Não mexer
 
