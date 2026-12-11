@@ -117,6 +117,8 @@ const Afirmacoes = z.array(texto(160)).min(3).max(5);
 export const RespostaPlano = z.object({
   meta: z.object({
     texto: texto(140),
+    // Nome curto da meta (decisão 34): até 16 caracteres; as 1 a 2 palavras são conferidas em conferirSaida.
+    apelido: texto(16),
     numero: z.number().nullable(),
     unidade: z.string().trim().max(20).nullable(),
     prazoDias: z.number().int().min(1).max(366),

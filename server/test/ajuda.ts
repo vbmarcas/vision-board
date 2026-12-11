@@ -36,7 +36,7 @@ export const PEDIDOS: Record<Ferramenta, object> = { plano: PEDIDO_PLANO, mural:
 // ------------------------------------------- respostas da IA falsa (contrato)
 
 export const RESPOSTA_PLANO = {
-  meta: { texto: "Perder 6 kg com saúde até março", numero: 6, unidade: "kg", prazoDias: 90 },
+  meta: { texto: "Perder 6 kg com saúde até março", apelido: "Corpo", numero: 6, unidade: "kg", prazoDias: 90 },
   habitos: [
     { titulo: "Caminhar 30 minutos", frequencia: "semanal", vezesPorPeriodo: 3, valor: 30, unidade: "min" },
     { titulo: "Beber 2 litros de água", frequencia: "diaria", vezesPorPeriodo: 1, valor: null, unidade: null },
@@ -55,7 +55,7 @@ export const RESPOSTA_PLANO = {
 
 export const RESPOSTA_PLANO_EN = {
   ...RESPOSTA_PLANO,
-  meta: { texto: "Lose 13 lb in a healthy way by March", numero: 13, unidade: "lb", prazoDias: 90 },
+  meta: { texto: "Lose 13 lb in a healthy way by March", apelido: "Body", numero: 13, unidade: "lb", prazoDias: 90 },
   afirmacoes: [
     "My body grows stronger and lighter every day.",
     "I take care of myself with love and consistency.",
