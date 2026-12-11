@@ -151,6 +151,15 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
 
+      - name: 6. App Group com assinatura local do simulador (só informação, não deixa a execução vermelha)
+        if: success()
+        continue-on-error: true
+        working-directory: App
+        run: |
+          # Sem assinatura o sistema não dá a pasta do App Group. Aqui o simulador assina "para rodar localmente"
+          # (identidade "-", sem conta da Apple) e o teste do retrato roda de novo.
+          xcodebuild test             -project Lumea.xcodeproj -scheme Lumea -configuration Debug             -destination "id=${SIM_GRANDE}"             -derivedDataPath ~/dd-assinado             -only-testing:LumeaTests/SharedStoreTests             -parallel-testing-enabled NO             CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM=             CODE_SIGNING_REQUIRED=YES CODE_SIGNING_ALLOWED=YES             2>&1 | tee /tmp/appgroup.log | grep -E "error:|APP GROUP|passed|failed|skipped|\*\*" || true
+
       - name: Desligar os simuladores
         if: always()
         run: xcrun simctl shutdown all || true
