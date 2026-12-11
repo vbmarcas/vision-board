@@ -3,6 +3,7 @@ import type { ConfigAssinatura } from "./assinatura";
 import type { ConfigAtestado } from "./atestado";
 import { pemParaDer } from "./bytes";
 import type { Esforco } from "./ia";
+import { RAIZ_APP_ATTEST_PEM, RAIZ_G3_PEM } from "./raizes";
 
 export interface Env {
   /** Segredo: `wrangler secret put ANTHROPIC_API_KEY`. Localmente, em .dev.vars. */
@@ -13,14 +14,15 @@ export interface Env {
   APPLE_APP_ID?: string;
   APPLE_BUNDLE_ID?: string;
   APP_ATTEST_ACEITAR_DESENVOLVIMENTO?: string;
-  /** PEM da "Apple App Attestation Root CA" (público, baixado da Apple). */
+  /** Opcional: troca a "Apple App Attestation Root CA" do código, sem deploy. */
   APPLE_RAIZ_APP_ATTEST?: string;
-  /** PEM da "Apple Root CA - G3" (público, baixado da Apple). */
+  /** Opcional: troca a "Apple Root CA - G3" do código, sem deploy. */
   APPLE_RAIZ_G3?: string;
   STOREKIT_AMBIENTES?: string;
   STOREKIT_PRODUTOS?: string;
   LIMITE_DIA?: string;
   LIMITE_MURAL_GRATIS?: string;
+  LIMITE_GLOBAL_DIA?: string;
   TEMPO_TOTAL_MS?: string;
   INSTALACOES: DurableObjectNamespace;
 }
@@ -33,6 +35,8 @@ export interface Config {
   assinatura: ConfigAssinatura;
   limiteDia: number;
   limiteMuralGratis: number;
+  /** Chamadas por dia (UTC) no servidor inteiro, todas as pessoas juntas. */
+  limiteGlobalDia: number;
   /** Tempo total do servidor por chamada, com a 2ª tentativa incluída. O app desiste em 30 s. */
   tempoTotalMs: number;
 }
@@ -47,6 +51,10 @@ const lista = (v?: string) =>
     .split(",")
     .map((s) => s.trim())
     .filter(Boolean);
+/** O segredo, quando preenchido, tem prioridade sobre a raiz do código. */
+const raiz = (segredo: string | undefined, doCodigo: string) =>
+  pemParaDer(segredo && segredo.trim() ? segredo : doCodigo);
+
 const numero = (v: string | undefined, padrao: number) => {
   const n = Number(v);
   return Number.isFinite(n) && n > 0 ? n : padrao;
@@ -60,18 +68,19 @@ export function lerConfig(env: Partial<Env>): Config {
     // Ligado a menos que digam "false" com todas as letras: na dúvida, protege.
     exigirAtestado: (env.EXIGIR_ATESTADO ?? "true").trim().toLowerCase() !== "false",
     atestado: {
-      raizes: pemParaDer(env.APPLE_RAIZ_APP_ATTEST ?? ""),
+      raizes: raiz(env.APPLE_RAIZ_APP_ATTEST, RAIZ_APP_ATTEST_PEM),
       appId: env.APPLE_APP_ID ?? "",
       aceitarDesenvolvimento: env.APP_ATTEST_ACEITAR_DESENVOLVIMENTO === "true",
     },
     assinatura: {
-      raizes: pemParaDer(env.APPLE_RAIZ_G3 ?? ""),
+      raizes: raiz(env.APPLE_RAIZ_G3, RAIZ_G3_PEM),
       bundleId: env.APPLE_BUNDLE_ID ?? "",
       ambientes: env.STOREKIT_AMBIENTES ? lista(env.STOREKIT_AMBIENTES) : ["Production", "Sandbox"],
       produtos: lista(env.STOREKIT_PRODUTOS),
     },
     limiteDia: numero(env.LIMITE_DIA, 30),
     limiteMuralGratis: numero(env.LIMITE_MURAL_GRATIS, 1),
+    limiteGlobalDia: numero(env.LIMITE_GLOBAL_DIA, 3000),
     tempoTotalMs: numero(env.TEMPO_TOTAL_MS, 25_000),
   };
 }
