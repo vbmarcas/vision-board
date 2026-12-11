@@ -1124,8 +1124,8 @@
       ],
       "tipoNumero": "nenhum",
       "apelido": {
-        "pt-BR": "Cuidar da saúde",
-        "en": "Health care"
+        "pt-BR": "Check-up",
+        "en": "Check-up"
       },
       "meta": {
         "pt-BR": "Colocar meus cuidados de saúde em dia até {mes}",

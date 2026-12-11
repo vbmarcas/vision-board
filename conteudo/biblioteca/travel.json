@@ -1163,8 +1163,8 @@
       ],
       "tipoNumero": "nenhum",
       "apelido": {
-        "pt-BR": "Viagem a dois",
-        "en": "Trip together"
+        "pt-BR": "Nossa viagem",
+        "en": "Our trip"
       },
       "meta": {
         "pt-BR": "Fazer uma viagem inesquecível com quem amo até {mes}",
@@ -1317,7 +1317,7 @@
       ],
       "tipoNumero": "nenhum",
       "apelido": {
-        "pt-BR": "Fora do país",
+        "pt-BR": "Exterior",
         "en": "Abroad"
       },
       "meta": {
