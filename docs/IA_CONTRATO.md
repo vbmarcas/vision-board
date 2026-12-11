@@ -79,13 +79,14 @@ Pedido:
 
 Resposta 200:
 ```json
-{ "meta": { "texto": "Perder 6 kg com saúde até março", "numero": 6, "unidade": "kg", "prazoDias": 90 },
+{ "meta": { "texto": "Perder 6 kg com saúde até março", "apelido": "Corpo", "numero": 6, "unidade": "kg", "prazoDias": 90 },
   "habitos": [ { "titulo": "Caminhar 30 minutos", "frequencia": "semanal", "vezesPorPeriodo": 3, "valor": null, "unidade": null } ],
   "tarefas": [ { "titulo": "Marcar consulta com nutricionista", "prazoDias": 14 } ],
   "marcos": [ { "titulo": "Primeiros 2 kg", "aposDias": 30 } ],
   "afirmacoes": [ "Meu corpo fica mais forte e leve a cada dia." ] }
 ```
 Formato:
+- `apelido`: nome curto da meta, de 1 a 2 palavras e até 16 caracteres, no idioma pedido (decisão 34). Exemplos: "Japão", "Corpo", "Reserva";
 - de 2 a 3 hábitos;
 - de 1 a 2 tarefas;
 - de 2 a 4 marcos;

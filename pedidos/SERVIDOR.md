@@ -4,7 +4,7 @@ Este arquivo é a verdade do momento.
 - Só o Gerente escreve aqui.
 - Releia este arquivo antes de começar cada item, antes de cada commit e antes de relatar.
 
-Atualizado: 11/12/2026. Novo agora: **rodada 1b** (no fim). A rodada 1 foi revisada pelo Gerente: 128 testes e tipos limpos do lado dele, sem segredo no ramo.
+Atualizado: 11/12/2026, à noite. Novo agora: **rodada 1c** (pequena, no fim). A rodada 1b foi revisada (145 testes) e o Gerente juntou o servidor na `main` remota (commit `5089cc3`).
 
 ## Contexto
 
@@ -113,6 +113,17 @@ Itens S1 a S5 e parar. Não faça deploy: ele precisa da conta Cloudflare da Van
    - Além disso, o README explica à Vanessa como pôr o teto de gasto mensal na conta da Anthropic.
 
 Construir: 2, 3, 4 e 6, com testes. Atualize o README. Commits no seu ramo, sem push nem deploy. Teto: só isso.
+
+## Rodada 1c · Apelido da meta (11/12/2026)
+
+O contrato mudou (decisão 34): `/v1/plano` devolve `meta.apelido`, o nome curto da meta, de 1 a 2 palavras e até 16 caracteres, no idioma pedido. Exemplos: "Japão", "Corpo", "Reserva".
+
+- **Base:** trabalhe a partir da `main` atual (já tem o servidor e o app). Faça merge da `main` no seu ramo antes de começar.
+- Esquema de saída e validação com o campo novo.
+- `server/prompts/plano.md`: peça o apelido.
+- Testes: resposta com apelido aceita; sem apelido ou com mais de 16 caracteres, recusada como resposta inválida (vai para o tratamento de 5xx do contrato).
+- `npm test` e `tsc` limpos. Push só no ramo remoto `servidor` (`git push origin HEAD:servidor`). Nada de deploy.
+- Relato curto ao Gerente: "feito" / "travado em X".
 
 ## Não mexer
 

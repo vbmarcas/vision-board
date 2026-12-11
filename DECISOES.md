@@ -122,6 +122,11 @@ A numeração nunca reinicia. Decisão que muda é riscada e aponta para a nova.
     - Servidor próprio, com a chave da IA guardada nele (regra dela: "As chaves de API deverão ficar protegidas no backend"). Um segundo programador cuida dele (pedidos/SERVIDOR.md).
     - Leitura do Gerente: o prazo de dezembro (31) continua sendo a meta, e a IA pode empurrar o envio para o começo de janeiro.
 
+34. **Rodada 3 das telas revisada; duas dúvidas resolvidas pelo Gerente** (11/12/2026). As 21 telas abriram no Mac do GitHub em PT-BR e EN, no iPhone 16 e no SE; o Core passa nos 123 testes.
+    - **Nome curto da meta:** segue o esboço aprovado (32). Em Hoje aparece "Japão", "Corpo", e não o nome da área. A meta ganha um `apelido` de 1 ou 2 palavras: a IA sugere no plano, o plano B usa o nome curto da área, e a pessoa edita.
+    - **Formulário de meta nova (o "+" de Metas):** entra já, na rodada 4. Reaproveita os passos do onboarding (sonho, área, prazo, plano, revisar e salvar), porque não tem esboço próprio.
+    - Data dos esboços: o esboço diz "quinta, 11 de dezembro"; o certo é sexta, e o app mostra o certo.
+
 ## Em aberto
 - Voz dos blocos: Kokoro × ElevenLabs (por amostra).
 - Imagens de fé só quando a meta pede (leitura da 26; confirmar).
