@@ -180,6 +180,27 @@ enum Installment {
         }
     }
 
+    /// Regra 8 para uma meta já em andamento: as parcelas que faltam cabem nos períodos até o prazo?
+    /// Conta o período de hoje se ele ainda não foi marcado. Sem valor ou sem alvo: não há o que conferir.
+    public static func fits(_ habit: RecurringAction, deadline: DayKey, today: DayKey) -> Bool {
+        guard let per = habit.amountPerOccurrence, per > 0, let target = habit.targetTotal else { return true }
+        let missing = max(0, target - (habit.accumulated ?? 0))
+        let needed = Int((missing / per).rounded(.up))
+        return needed <= periodsLeft(habit, deadline: deadline, today: today)
+    }
+
+    /// Períodos livres de hoje até o prazo (o de hoje entra se ainda não foi marcado).
+    public static func periodsLeft(_ habit: RecurringAction, deadline: DayKey, today: DayKey) -> Int {
+        guard today <= deadline else { return 0 }
+        let thisOne = habit.count(inPeriodOf: today) < max(1, habit.timesPerPeriod) ? 1 : 0
+        let after: Int = switch habit.frequency {
+        case .monthly: (deadline.year * 12 + deadline.month) - (today.year * 12 + today.month)
+        case .weekly: today.days(until: deadline) / 7
+        default: today.days(until: deadline)
+        }
+        return thisOne + after
+    }
+
     /// Valor ÷ períodos, arredondado para cima (inteiro para dinheiro, uma casa para o resto).
     static func amount(total: Double, frequency: AIFrequency, days: Int, wholeUnits: Bool) -> Double {
         let raw = total / Double(periods(frequency, days: days))

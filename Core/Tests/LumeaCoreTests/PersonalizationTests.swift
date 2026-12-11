@@ -405,6 +405,34 @@ final class PersonalizationRulesTests: XCTestCase {
                        "a tela mostra R$ 0 de R$ 9.000")
     }
 
+    func testMetaDoJapaoDaDemonstracaoCabeNoPrazo() throws {
+        // Começou em maio de 2026: 7 depósitos de R$ 500 (maio a novembro) + 11 que faltam (dezembro a outubro de 2027) = 18.
+        let japan = try XCTUnwrap(DemoContent.snapshot(language: .ptBR).goals.first { $0.nickname == "Japão" })
+        let saving = try XCTUnwrap(japan.plan.recurringActions.first { $0.targetTotal != nil })
+        let deadline = try XCTUnwrap(japan.targetDate)
+        XCTAssertEqual(Installment.periodsLeft(saving, deadline: deadline, today: DemoContent.today), 11)
+        XCTAssertTrue(Installment.fits(saving, deadline: deadline, today: DemoContent.today), "faltam R$ 5.500: 11 × R$ 500")
+        XCTAssertFalse(Installment.fits(saving, deadline: DayKey(year: 2027, month: 6, day: 30)!, today: DemoContent.today),
+                       "com prazo em junho de 2027, R$ 500 por mês não fecha")
+    }
+
+    func testPlanoNovoNuncaTemMaisParcelasQueMesesAteOPrazo() throws {
+        let library = try LibraryFolder.library
+        for (dream, horizon) in [("Juntar R$ 9.000 até outubro de 2027", AIHorizon.year), ("Guardar 9 mil", .year),
+                                 ("Juntar R$ 9.000", .ninetyDays), ("Guardar R$ 50.000 para a reserva", .ninetyDays)] {
+            let plan = Personalization.plan(dream: dream, area: .finances, horizon: horizon, language: .ptBR, today: today,
+                                            library: library)
+            let goal = PlanMapper.goal(from: plan.response, area: .finances, dreamID: nil, today: today, priorityRank: 1)
+            let deadline = try XCTUnwrap(goal.targetDate)
+            for habit in goal.plan.recurringActions where habit.targetTotal != nil {
+                XCTAssertTrue(Installment.fits(habit, deadline: deadline, today: today), "\(dream): \(habit.title)")
+            }
+        }
+        let tooLong = RecurringAction(title: "Guardar R$ 500", frequency: .monthly, amountPerOccurrence: 500, targetTotal: 9_000)
+        XCTAssertFalse(Installment.fits(tooLong, deadline: DayKey(year: 2027, month: 10, day: 31)!, today: today),
+                       "18 parcelas não cabem em 11 meses")
+    }
+
     func testParcelaDe10MesesNaoViraDe18() {
         XCTAssertEqual(Installment.periods(.monthly, days: 304), 10)
         XCTAssertEqual(Installment.amount(total: 5_000, frequency: .monthly, days: 304, wholeUnits: true), 500)
