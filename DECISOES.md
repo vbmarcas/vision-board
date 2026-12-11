@@ -108,6 +108,10 @@ A numeração nunca reinicia. Decisão que muda é riscada e aponta para a nova.
     - Resposta da Vanessa: "Sim, pode".
     - A base são as regras do app num pacote Swift testado no Windows (decisão 6). As telas esperam os esboços aprovados (etapa 3).
 
+31. **Prazo: terminar ainda em dezembro/2026** (Vanessa, 11/12/2026). Substitui o prazo da 29 (janeiro a abril, lançamento em maio), que veio na lista aprovada em bloco sem ser conversado. Palavras dela: "Eu quero o mais rápido possível, ainda esse mês finalizar."
+    - As telas passam a ser escritas no Windows e conferidas no Mac do GitHub (montagem + iPhone simulado + fotos das telas). O Mac do namorado deixa de ser condição para começar.
+    - O que cabe na 1.0 de dezembro e o que vai para a 1.1 está em aberto.
+
 ## Em aberto
 - Esboços de cada tela do 1º envio (etapa 3): onboarding, Hoje, Metas, Murais, Ouvir, Você, assinatura, widgets e "gerar murais".
 - Voz dos blocos: Kokoro × ElevenLabs (por amostra).
