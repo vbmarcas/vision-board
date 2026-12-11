@@ -1,0 +1,242 @@
+[
+  {
+    "sonho": "quero junta 15 mil pra reserva de emergencia ate dezembro",
+    "area": "finances",
+    "idioma": "pt-BR",
+    "receitaEsperada": "finances.reserva"
+  },
+  {
+    "sonho": "sair do vermelho, to devendo o cartao e o cheque especial ja faz anos",
+    "area": "finances",
+    "idioma": "pt-BR",
+    "receitaEsperada": "finances.dividas"
+  },
+  {
+    "sonho": "comprar um carro novo em 2027, ja to pesquisando",
+    "area": "finances",
+    "idioma": "pt-BR",
+    "receitaEsperada": "finances.compra"
+  },
+  {
+    "sonho": "fazer uns bicos aos fins de semana pra ganhar uns 2 mil a mais",
+    "area": "finances",
+    "idioma": "pt-BR",
+    "receitaEsperada": "finances.rendaextra"
+  },
+  {
+    "sonho": "emagrecer 8kg ate o verao sem passar fome",
+    "area": "health_body",
+    "idioma": "pt-BR",
+    "receitaEsperada": "health_body.emagrecer"
+  },
+  {
+    "sonho": "dormir melhor!! to com insonia e acordo cansada todo dia",
+    "area": "health_body",
+    "idioma": "pt-BR",
+    "receitaEsperada": "health_body.sono"
+  },
+  {
+    "sonho": "correr 10km sem parar, hj eu nao aguento nem 2",
+    "area": "health_body",
+    "idioma": "pt-BR",
+    "receitaEsperada": "health_body.correr"
+  },
+  {
+    "sonho": "viajar pro japao em outubro de 2027",
+    "area": "travel",
+    "idioma": "pt-BR",
+    "receitaEsperada": "travel.viagem"
+  },
+  {
+    "sonho": "passar uma semana de ferias na praia no nordeste, so descansando",
+    "area": "travel",
+    "idioma": "pt-BR",
+    "receitaEsperada": "travel.praia"
+  },
+  {
+    "sonho": "quero morar fora do brasil, tirar a cidadania italiana e o passaporte",
+    "area": "travel",
+    "idioma": "pt-BR",
+    "receitaEsperada": "travel.exterior"
+  },
+  {
+    "sonho": "conseguir uma promocao na empresa ainda esse ano, ja faz 3 anos q to no msm cargo",
+    "area": "career",
+    "idioma": "pt-BR",
+    "receitaEsperada": "career.promocao"
+  },
+  {
+    "sonho": "quero ganhar 8 mil por mes",
+    "area": "career",
+    "idioma": "pt-BR",
+    "receitaEsperada": "career.salario"
+  },
+  {
+    "sonho": "terminar a faculdade de direito e passar na oab",
+    "area": "career",
+    "idioma": "pt-BR",
+    "receitaEsperada": "career.estudo"
+  },
+  {
+    "sonho": "casar em 2028, um casamento simples na praia com poucos convidados",
+    "area": "love",
+    "idioma": "pt-BR",
+    "receitaEsperada": "love.casamento"
+  },
+  {
+    "sonho": "to solteira ha muito tempo e queria encontrar alguem legal de verdade",
+    "area": "love",
+    "idioma": "pt-BR",
+    "receitaEsperada": "love.encontrar"
+  },
+  {
+    "sonho": "melhorar minha autoestima e aprender a dizer nao sem me sentir culpada",
+    "area": "love",
+    "idioma": "pt-BR",
+    "receitaEsperada": "love.amorproprio"
+  },
+  {
+    "sonho": "ter mais tempo com meus filhos, to sempre correndo e chegando tarde",
+    "area": "family",
+    "idioma": "pt-BR",
+    "receitaEsperada": "family.tempofilhos"
+  },
+  {
+    "sonho": "cuidar melhor da minha mae q ja ta idosa e mora longe",
+    "area": "family",
+    "idioma": "pt-BR",
+    "receitaEsperada": "family.cuidarpais"
+  },
+  {
+    "sonho": "meditar todo dia de manha, nem q seja 5 minutinhos",
+    "area": "spirituality",
+    "idioma": "pt-BR",
+    "receitaEsperada": "spirituality.meditacao"
+  },
+  {
+    "sonho": "fortalecer minha fe e orar mais",
+    "area": "spirituality",
+    "idioma": "pt-BR",
+    "receitaEsperada": "spirituality.fe"
+  },
+  {
+    "sonho": "preciso de paz, minha cabeça nao para nunca",
+    "area": "spirituality",
+    "idioma": "pt-BR",
+    "receitaEsperada": "spirituality.paz"
+  },
+  {
+    "sonho": "comprar minha casa propria ate 2029, entrada de 60 mil",
+    "area": "home",
+    "idioma": "pt-BR",
+    "receitaEsperada": "home.propria"
+  },
+  {
+    "sonho": "organizar o guarda roupa e a bagunça da casa toda",
+    "area": "home",
+    "idioma": "pt-BR",
+    "receitaEsperada": "home.organizar"
+  },
+  {
+    "sonho": "plantar uma hortinha e umas flores na varanda do ap",
+    "area": "home",
+    "idioma": "pt-BR",
+    "receitaEsperada": "home.jardim"
+  },
+  {
+    "sonho": "ler 12 livros esse ano",
+    "area": "personal_growth",
+    "idioma": "pt-BR",
+    "receitaEsperada": "personal_growth.leitura"
+  },
+  {
+    "sonho": "parar de roer unha, ja tentei mil vezes",
+    "area": "personal_growth",
+    "idioma": "pt-BR",
+    "receitaEsperada": "personal_growth.largar"
+  },
+  {
+    "sonho": "terminar meu livro, escrever um pouco todo dia",
+    "area": "personal_growth",
+    "idioma": "pt-BR",
+    "receitaEsperada": "personal_growth.projeto"
+  },
+  {
+    "sonho": "aprender a tocar violao",
+    "area": "leisure",
+    "idioma": "pt-BR",
+    "receitaEsperada": "leisure.musica"
+  },
+  {
+    "sonho": "reencontrar as amigas e sair mais, to mt sozinha",
+    "area": "leisure",
+    "idioma": "pt-BR",
+    "receitaEsperada": "leisure.amigos"
+  },
+  {
+    "sonho": "ter mais tempo livre pra mim, so descansar e me divertir",
+    "area": "leisure",
+    "idioma": "pt-BR",
+    "receitaEsperada": "leisure.descanso"
+  },
+  {
+    "sonho": "i wanna save 10k for an emergnecy fund by june",
+    "area": "finances",
+    "idioma": "en",
+    "receitaEsperada": "finances.reserva"
+  },
+  {
+    "sonho": "lose 15 pounds before summer",
+    "area": "health_body",
+    "idioma": "en",
+    "receitaEsperada": "health_body.emagrecer"
+  },
+  {
+    "sonho": "get promoted to manager this year",
+    "area": "career",
+    "idioma": "en",
+    "receitaEsperada": "career.promocao"
+  },
+  {
+    "sonho": "meet a guy who actually treats me right",
+    "area": "love",
+    "idioma": "en",
+    "receitaEsperada": "love.encontrar"
+  },
+  {
+    "sonho": "spend more time w my kids, im always at work",
+    "area": "family",
+    "idioma": "en",
+    "receitaEsperada": "family.tempofilhos"
+  },
+  {
+    "sonho": "buy my first house, need 30k for the down payment",
+    "area": "home",
+    "idioma": "en",
+    "receitaEsperada": "home.propria"
+  },
+  {
+    "sonho": "quit smoking for good",
+    "area": "personal_growth",
+    "idioma": "en",
+    "receitaEsperada": "personal_growth.largar"
+  },
+  {
+    "sonho": "read more books, like 20 a year",
+    "area": "personal_growth",
+    "idioma": "en",
+    "receitaEsperada": "personal_growth.leitura"
+  },
+  {
+    "sonho": "take a family trip to disney next year",
+    "area": "travel",
+    "idioma": "en",
+    "receitaEsperada": "travel.familia"
+  },
+  {
+    "sonho": "learn to play the guitar",
+    "area": "leisure",
+    "idioma": "en",
+    "receitaEsperada": "leisure.musica"
+  }
+]

@@ -130,9 +130,11 @@
           "maternidade",
           "paternidade",
           "tentando ter",
-          "filho",
-          "filha",
-          "filhos"
+          "um filho",
+          "outro filho",
+          "segundo filho",
+          "primeiro filho",
+          "quero filho"
         ],
         "en": [
           "have a baby",
@@ -144,9 +146,10 @@
           "parenthood",
           "start a family",
           "become a parent",
-          "child",
-          "children",
-          "kids"
+          "have a child",
+          "have kids",
+          "second child",
+          "first child"
         ]
       },
       "subtemas": [
@@ -275,6 +278,12 @@
       "id": "family.tempofilhos",
       "palavras": {
         "pt-BR": [
+          "filhos",
+          "filhas",
+          "meus filhos",
+          "minha filha",
+          "meu filho",
+          "minhas filhas",
           "tempo com os filhos",
           "tempo com meu filho",
           "tempo com minha filha",
@@ -292,6 +301,10 @@
           "crianca"
         ],
         "en": [
+          "my kids",
+          "my children",
+          "my son",
+          "my daughter",
           "time with my kids",
           "time with my children",
           "be present",
@@ -931,8 +944,10 @@
           "forgive",
           "estranged",
           "distance",
-          "in-laws",
-          "mother-in-law",
+          "in laws",
+          "inlaws",
+          "mother in law",
+          "motherinlaw",
           "brother",
           "sister",
           "difficult relationship",
@@ -1086,7 +1101,8 @@
           "traditions",
           "family schedule",
           "work and family",
-          "work-life",
+          "work life",
+          "worklife",
           "bedtime routine",
           "breakfast together",
           "balance"

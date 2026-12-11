@@ -301,7 +301,8 @@
           "lazy",
           "commit",
           "follow through",
-          "self-discipline"
+          "self discipline",
+          "selfdiscipline"
         ]
       },
       "subtemas": [
@@ -614,7 +615,8 @@
           "fear",
           "courage",
           "insecurity",
-          "self-doubt",
+          "self doubt",
+          "selfdoubt",
           "comfort zone",
           "speak up",
           "public speaking",
@@ -676,7 +678,7 @@
       "tarefas": [
         {
           "titulo": {
-            "pt-BR": "Listar situações em que me sinto segura ou seguro e o que elas têm em comum",
+            "pt-BR": "Listar situações em que me sinto à vontade e o que elas têm em comum",
             "en": "List situations where I feel confident and what they share"
           },
           "prazoDias": 7
@@ -747,42 +749,57 @@
       ]
     },
     {
-      "id": "personal_growth.digital",
+      "id": "personal_growth.largar",
       "palavras": {
         "pt-BR": [
+          "largar",
+          "parar de",
+          "deixar de",
+          "fumar",
+          "cigarro",
+          "vape",
+          "cigarro eletronico",
+          "beber",
+          "alcool",
+          "bebida",
+          "roer unha",
+          "roer as unhas",
+          "unha",
+          "vicio",
+          "compulsao",
+          "comer doce",
+          "parar com o doce",
           "celular demais",
           "tempo de tela",
           "redes sociais",
-          "instagram",
-          "tiktok",
-          "vicio em celular",
-          "largar o celular",
-          "uso do celular",
           "scroll",
-          "detox digital",
-          "distracao",
-          "distrair",
-          "notificacoes",
           "jogos demais",
-          "series demais",
-          "internet demais",
-          "telas"
+          "apostas",
+          "compras por impulso"
         ],
         "en": [
+          "quit",
+          "stop smoking",
+          "smoking",
+          "cigarette",
+          "vaping",
+          "drinking",
+          "alcohol",
+          "nail biting",
+          "bite my nails",
+          "addiction",
+          "compulsion",
+          "sugar",
           "screen time",
           "social media",
-          "phone addiction",
-          "too much phone",
           "doomscroll",
           "scrolling",
-          "digital detox",
-          "distraction",
-          "distracted",
-          "notifications",
-          "instagram",
-          "tiktok",
-          "less phone",
-          "screens"
+          "phone",
+          "stop doing",
+          "give up",
+          "break the habit",
+          "bad habit",
+          "impulse"
         ]
       },
       "subtemas": [
@@ -797,109 +814,109 @@
       ],
       "tipoNumero": "nenhum",
       "apelido": {
-        "pt-BR": "Menos tela",
-        "en": "Less screen"
+        "pt-BR": "Novo hábito",
+        "en": "Break a habit"
       },
       "meta": {
-        "pt-BR": "Usar o celular com mais intenção até {mes}",
-        "en": "Use my phone with more intention by {mes}"
+        "pt-BR": "Dar passos para largar um hábito que não me faz bem até {mes}",
+        "en": "Take steps to let go of a habit that doesn't serve me by {mes}"
       },
       "metaSemNumero": {
-        "pt-BR": "Usar o celular com mais intenção até {mes}",
-        "en": "Use my phone with more intention by {mes}"
+        "pt-BR": "Dar passos para largar um hábito que não me faz bem até {mes}",
+        "en": "Take steps to let go of a habit that doesn't serve me by {mes}"
       },
       "habitos": [
         {
           "titulo": {
-            "pt-BR": "Passar a primeira hora do dia sem redes sociais",
-            "en": "Spend the first hour of the day off social media"
+            "pt-BR": "Anotar quando a vontade aparece e o que eu sentia",
+            "en": "Note when the urge appears and what I was feeling"
           },
           "frequencia": "diaria",
           "vezesPorPeriodo": 1
         },
         {
           "titulo": {
-            "pt-BR": "Deixar o celular fora do quarto à noite",
-            "en": "Keep my phone out of the bedroom at night"
+            "pt-BR": "Trocar o hábito por algo que me acalma: água, respiração ou uma caminhada",
+            "en": "Swap the habit for something calming: water, a breath or a short walk"
           },
           "frequencia": "diaria",
           "vezesPorPeriodo": 1
         },
         {
           "titulo": {
-            "pt-BR": "Fazer algo que gosto longe da tela",
-            "en": "Do something I enjoy away from screens"
+            "pt-BR": "Comemorar um dia em que consegui",
+            "en": "Celebrate a day I managed it"
           },
           "frequencia": "semanal",
-          "vezesPorPeriodo": 3
+          "vezesPorPeriodo": 1
         }
       ],
       "tarefas": [
         {
           "titulo": {
-            "pt-BR": "Desligar as notificações que não me ajudam",
-            "en": "Turn off notifications that don't help me"
+            "pt-BR": "Escolher uma meta pequena e realista para a primeira semana",
+            "en": "Choose a small, realistic goal for the first week"
           },
           "prazoDias": 3
         },
         {
           "titulo": {
-            "pt-BR": "Escolher o que quero fazer com o tempo que eu ganhar",
-            "en": "Decide what I want to do with the time I gain"
+            "pt-BR": "Procurar apoio de um profissional ou de um grupo, se fizer sentido para mim",
+            "en": "Look for support from a professional or a group, if it feels right for me"
           },
-          "prazoDias": 7
+          "prazoDias": 14
         }
       ],
       "marcos": [
         {
           "titulo": {
-            "pt-BR": "Notificações em ordem",
-            "en": "Notifications under control"
+            "pt-BR": "Padrões percebidos",
+            "en": "Patterns noticed"
           },
           "fracaoDoPrazo": 0.25
         },
         {
           "titulo": {
-            "pt-BR": "Manhãs mais calmas",
-            "en": "Calmer mornings"
+            "pt-BR": "Trocas funcionando",
+            "en": "Swaps working"
           },
           "fracaoDoPrazo": 0.5
         },
         {
           "titulo": {
-            "pt-BR": "Mais tempo para o que gosto",
-            "en": "More time for what I love"
+            "pt-BR": "Mais dias bons seguidos",
+            "en": "More good days in a row"
           },
           "fracaoDoPrazo": 0.75
         },
         {
           "titulo": {
-            "pt-BR": "Uso do celular com mais intenção",
-            "en": "More intentional phone use"
+            "pt-BR": "Mais liberdade no dia a dia",
+            "en": "More freedom in daily life"
           },
           "fracaoDoPrazo": 1.0
         }
       ],
       "afirmacoes": [
         {
-          "pt-BR": "Eu escolho onde colocar a minha atenção.",
-          "en": "I choose where to place my attention."
+          "pt-BR": "Eu observo os meus hábitos com gentileza.",
+          "en": "I look at my habits with kindness."
         },
         {
-          "pt-BR": "Eu estou presente no que estou fazendo.",
-          "en": "I am present in what I am doing."
+          "pt-BR": "Eu escolho o que me faz bem, um dia de cada vez.",
+          "en": "I choose what is good for me, one day at a time."
         },
         {
-          "pt-BR": "Eu uso a tecnologia a meu favor.",
-          "en": "I use technology on my own terms."
+          "pt-BR": "Eu recomeço sem culpa quando preciso.",
+          "en": "I begin again without guilt when I need to."
         },
         {
-          "pt-BR": "Eu valorizo o meu tempo.",
-          "en": "I value my time."
+          "pt-BR": "Eu peço apoio quando preciso, e isso é força.",
+          "en": "I ask for support when I need it, and that is strength."
         },
         {
-          "pt-BR": "Eu me dou espaço para o silêncio e para os outros.",
-          "en": "I give myself room for quiet and for the people around me."
+          "pt-BR": "Cada dia em que eu me escolho conta.",
+          "en": "Every day I choose myself counts."
         }
       ]
     },
@@ -927,7 +944,8 @@
           "autoconsciencia"
         ],
         "en": [
-          "self-awareness",
+          "self awareness",
+          "selfawareness",
           "know myself",
           "therapy",
           "therapist",
@@ -1071,6 +1089,8 @@
         "pt-BR": [
           "projeto",
           "projeto pessoal",
+          "meu livro",
+          "escrever",
           "escrever um livro",
           "livro meu",
           "blog",
@@ -1092,8 +1112,9 @@
         "en": [
           "project",
           "personal project",
-          "write a book",
           "my book",
+          "write",
+          "write a book",
           "blog",
           "channel",
           "youtube",
@@ -1260,7 +1281,8 @@
           "fresh start",
           "turn the page",
           "better person",
-          "self-improvement",
+          "self improvement",
+          "selfimprovement",
           "new me",
           "new cycle"
         ]

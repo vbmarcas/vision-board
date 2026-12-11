@@ -1,0 +1,3592 @@
+[
+  {
+    "id": "japao",
+    "nomes": {
+      "pt-BR": [
+        "japao",
+        "kyoto",
+        "quioto",
+        "osaka",
+        "hokkaido"
+      ],
+      "en": [
+        "japan",
+        "kyoto",
+        "osaka"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Japão",
+      "en": "Japan"
+    },
+    "doLugar": {
+      "pt-BR": "do Japão",
+      "en": "Japan"
+    },
+    "paraLugar": {
+      "pt-BR": "para o Japão",
+      "en": "to Japan"
+    }
+  },
+  {
+    "id": "coreia-do-sul",
+    "nomes": {
+      "pt-BR": [
+        "coreia do sul",
+        "coreia"
+      ],
+      "en": [
+        "south korea",
+        "korea"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Coreia do Sul",
+      "en": "South Korea"
+    },
+    "doLugar": {
+      "pt-BR": "da Coreia do Sul",
+      "en": "South Korea"
+    },
+    "paraLugar": {
+      "pt-BR": "para a Coreia do Sul",
+      "en": "to South Korea"
+    }
+  },
+  {
+    "id": "china",
+    "nomes": {
+      "pt-BR": [
+        "china",
+        "pequim",
+        "xangai",
+        "muralha da china"
+      ],
+      "en": [
+        "china",
+        "beijing",
+        "shanghai",
+        "great wall"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "China",
+      "en": "China"
+    },
+    "doLugar": {
+      "pt-BR": "da China",
+      "en": "China"
+    },
+    "paraLugar": {
+      "pt-BR": "para a China",
+      "en": "to China"
+    }
+  },
+  {
+    "id": "tailandia",
+    "nomes": {
+      "pt-BR": [
+        "tailandia",
+        "bangkok",
+        "phuket",
+        "chiang mai"
+      ],
+      "en": [
+        "thailand",
+        "bangkok",
+        "phuket",
+        "chiang mai"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Tailândia",
+      "en": "Thailand"
+    },
+    "doLugar": {
+      "pt-BR": "da Tailândia",
+      "en": "Thailand"
+    },
+    "paraLugar": {
+      "pt-BR": "para a Tailândia",
+      "en": "to Thailand"
+    }
+  },
+  {
+    "id": "vietna",
+    "nomes": {
+      "pt-BR": [
+        "vietna",
+        "hanoi",
+        "ha long"
+      ],
+      "en": [
+        "vietnam",
+        "hanoi",
+        "ho chi minh",
+        "ha long"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Vietnã",
+      "en": "Vietnam"
+    },
+    "doLugar": {
+      "pt-BR": "do Vietnã",
+      "en": "Vietnam"
+    },
+    "paraLugar": {
+      "pt-BR": "para o Vietnã",
+      "en": "to Vietnam"
+    }
+  },
+  {
+    "id": "bali",
+    "nomes": {
+      "pt-BR": [
+        "bali",
+        "indonesia"
+      ],
+      "en": [
+        "bali",
+        "indonesia"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Bali",
+      "en": "Bali"
+    },
+    "doLugar": {
+      "pt-BR": "de Bali",
+      "en": "Bali"
+    },
+    "paraLugar": {
+      "pt-BR": "para Bali",
+      "en": "to Bali"
+    }
+  },
+  {
+    "id": "india",
+    "nomes": {
+      "pt-BR": [
+        "india",
+        "taj mahal",
+        "nova delhi",
+        "goa"
+      ],
+      "en": [
+        "india",
+        "taj mahal",
+        "new delhi",
+        "goa"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Índia",
+      "en": "India"
+    },
+    "doLugar": {
+      "pt-BR": "da Índia",
+      "en": "India"
+    },
+    "paraLugar": {
+      "pt-BR": "para a Índia",
+      "en": "to India"
+    }
+  },
+  {
+    "id": "nepal",
+    "nomes": {
+      "pt-BR": [
+        "nepal",
+        "himalaia",
+        "everest",
+        "katmandu"
+      ],
+      "en": [
+        "nepal",
+        "himalayas",
+        "everest",
+        "kathmandu"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Nepal",
+      "en": "Nepal"
+    },
+    "doLugar": {
+      "pt-BR": "do Nepal",
+      "en": "Nepal"
+    },
+    "paraLugar": {
+      "pt-BR": "para o Nepal",
+      "en": "to Nepal"
+    }
+  },
+  {
+    "id": "maldivas",
+    "nomes": {
+      "pt-BR": [
+        "maldivas"
+      ],
+      "en": [
+        "maldives"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Maldivas",
+      "en": "the Maldives"
+    },
+    "doLugar": {
+      "pt-BR": "das Maldivas",
+      "en": "the Maldives"
+    },
+    "paraLugar": {
+      "pt-BR": "para as Maldivas",
+      "en": "to the Maldives"
+    }
+  },
+  {
+    "id": "emirados-arabes",
+    "nomes": {
+      "pt-BR": [
+        "emirados arabes",
+        "emirados",
+        "abu dhabi"
+      ],
+      "en": [
+        "uae",
+        "emirates",
+        "abu dhabi"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Emirados Árabes",
+      "en": "the UAE"
+    },
+    "doLugar": {
+      "pt-BR": "dos Emirados Árabes",
+      "en": "the UAE"
+    },
+    "paraLugar": {
+      "pt-BR": "para os Emirados Árabes",
+      "en": "to the UAE"
+    }
+  },
+  {
+    "id": "dubai",
+    "nomes": {
+      "pt-BR": [
+        "dubai"
+      ],
+      "en": [
+        "dubai"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Dubai",
+      "en": "Dubai"
+    },
+    "doLugar": {
+      "pt-BR": "de Dubai",
+      "en": "Dubai"
+    },
+    "paraLugar": {
+      "pt-BR": "para Dubai",
+      "en": "to Dubai"
+    }
+  },
+  {
+    "id": "turquia",
+    "nomes": {
+      "pt-BR": [
+        "turquia",
+        "capadocia",
+        "turkiye"
+      ],
+      "en": [
+        "turkey",
+        "turkiye",
+        "cappadocia"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Turquia",
+      "en": "Turkey"
+    },
+    "doLugar": {
+      "pt-BR": "da Turquia",
+      "en": "Turkey"
+    },
+    "paraLugar": {
+      "pt-BR": "para a Turquia",
+      "en": "to Turkey"
+    }
+  },
+  {
+    "id": "istambul",
+    "nomes": {
+      "pt-BR": [
+        "istambul"
+      ],
+      "en": [
+        "istanbul"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Istambul",
+      "en": "Istanbul"
+    },
+    "doLugar": {
+      "pt-BR": "de Istambul",
+      "en": "Istanbul"
+    },
+    "paraLugar": {
+      "pt-BR": "para Istambul",
+      "en": "to Istanbul"
+    }
+  },
+  {
+    "id": "israel",
+    "nomes": {
+      "pt-BR": [
+        "israel",
+        "jerusalem",
+        "tel aviv"
+      ],
+      "en": [
+        "israel",
+        "jerusalem",
+        "tel aviv"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Israel",
+      "en": "Israel"
+    },
+    "doLugar": {
+      "pt-BR": "de Israel",
+      "en": "Israel"
+    },
+    "paraLugar": {
+      "pt-BR": "para Israel",
+      "en": "to Israel"
+    }
+  },
+  {
+    "id": "jordania",
+    "nomes": {
+      "pt-BR": [
+        "jordania",
+        "petra"
+      ],
+      "en": [
+        "jordan",
+        "petra"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Jordânia",
+      "en": "Jordan"
+    },
+    "doLugar": {
+      "pt-BR": "da Jordânia",
+      "en": "Jordan"
+    },
+    "paraLugar": {
+      "pt-BR": "para a Jordânia",
+      "en": "to Jordan"
+    }
+  },
+  {
+    "id": "egito",
+    "nomes": {
+      "pt-BR": [
+        "egito",
+        "piramides"
+      ],
+      "en": [
+        "egypt",
+        "pyramids"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Egito",
+      "en": "Egypt"
+    },
+    "doLugar": {
+      "pt-BR": "do Egito",
+      "en": "Egypt"
+    },
+    "paraLugar": {
+      "pt-BR": "para o Egito",
+      "en": "to Egypt"
+    }
+  },
+  {
+    "id": "marrocos",
+    "nomes": {
+      "pt-BR": [
+        "marrocos",
+        "casablanca"
+      ],
+      "en": [
+        "morocco",
+        "casablanca"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Marrocos",
+      "en": "Morocco"
+    },
+    "doLugar": {
+      "pt-BR": "do Marrocos",
+      "en": "Morocco"
+    },
+    "paraLugar": {
+      "pt-BR": "para o Marrocos",
+      "en": "to Morocco"
+    }
+  },
+  {
+    "id": "africa-do-sul",
+    "nomes": {
+      "pt-BR": [
+        "africa do sul",
+        "safari na africa do sul"
+      ],
+      "en": [
+        "south africa",
+        "safari in south africa"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "África do Sul",
+      "en": "South Africa"
+    },
+    "doLugar": {
+      "pt-BR": "da África do Sul",
+      "en": "South Africa"
+    },
+    "paraLugar": {
+      "pt-BR": "para a África do Sul",
+      "en": "to South Africa"
+    }
+  },
+  {
+    "id": "quenia",
+    "nomes": {
+      "pt-BR": [
+        "quenia"
+      ],
+      "en": [
+        "kenya"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Quênia",
+      "en": "Kenya"
+    },
+    "doLugar": {
+      "pt-BR": "do Quênia",
+      "en": "Kenya"
+    },
+    "paraLugar": {
+      "pt-BR": "para o Quênia",
+      "en": "to Kenya"
+    }
+  },
+  {
+    "id": "tanzania",
+    "nomes": {
+      "pt-BR": [
+        "tanzania",
+        "zanzibar",
+        "kilimanjaro"
+      ],
+      "en": [
+        "tanzania",
+        "zanzibar",
+        "kilimanjaro"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Tanzânia",
+      "en": "Tanzania"
+    },
+    "doLugar": {
+      "pt-BR": "da Tanzânia",
+      "en": "Tanzania"
+    },
+    "paraLugar": {
+      "pt-BR": "para a Tanzânia",
+      "en": "to Tanzania"
+    }
+  },
+  {
+    "id": "cabo-verde",
+    "nomes": {
+      "pt-BR": [
+        "cabo verde"
+      ],
+      "en": [
+        "cape verde",
+        "cabo verde"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Cabo Verde",
+      "en": "Cape Verde"
+    },
+    "doLugar": {
+      "pt-BR": "de Cabo Verde",
+      "en": "Cape Verde"
+    },
+    "paraLugar": {
+      "pt-BR": "para Cabo Verde",
+      "en": "to Cape Verde"
+    }
+  },
+  {
+    "id": "seicheles",
+    "nomes": {
+      "pt-BR": [
+        "seicheles",
+        "seychelles"
+      ],
+      "en": [
+        "seychelles"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Seicheles",
+      "en": "the Seychelles"
+    },
+    "doLugar": {
+      "pt-BR": "das Seicheles",
+      "en": "the Seychelles"
+    },
+    "paraLugar": {
+      "pt-BR": "para as Seicheles",
+      "en": "to the Seychelles"
+    }
+  },
+  {
+    "id": "italia",
+    "nomes": {
+      "pt-BR": [
+        "italia"
+      ],
+      "en": [
+        "italy",
+        "italia"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Itália",
+      "en": "Italy"
+    },
+    "doLugar": {
+      "pt-BR": "da Itália",
+      "en": "Italy"
+    },
+    "paraLugar": {
+      "pt-BR": "para a Itália",
+      "en": "to Italy"
+    }
+  },
+  {
+    "id": "roma",
+    "nomes": {
+      "pt-BR": [
+        "em roma",
+        "para roma",
+        "de roma",
+        "a roma",
+        "conhecer roma",
+        "coliseu"
+      ],
+      "en": [
+        "rome",
+        "colosseum"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Roma",
+      "en": "Rome"
+    },
+    "doLugar": {
+      "pt-BR": "de Roma",
+      "en": "Rome"
+    },
+    "paraLugar": {
+      "pt-BR": "para Roma",
+      "en": "to Rome"
+    }
+  },
+  {
+    "id": "veneza",
+    "nomes": {
+      "pt-BR": [
+        "veneza"
+      ],
+      "en": [
+        "venice"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Veneza",
+      "en": "Venice"
+    },
+    "doLugar": {
+      "pt-BR": "de Veneza",
+      "en": "Venice"
+    },
+    "paraLugar": {
+      "pt-BR": "para Veneza",
+      "en": "to Venice"
+    }
+  },
+  {
+    "id": "florenca",
+    "nomes": {
+      "pt-BR": [
+        "florenca"
+      ],
+      "en": [
+        "florence"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Florença",
+      "en": "Florence"
+    },
+    "doLugar": {
+      "pt-BR": "de Florença",
+      "en": "Florence"
+    },
+    "paraLugar": {
+      "pt-BR": "para Florença",
+      "en": "to Florence"
+    }
+  },
+  {
+    "id": "toscana",
+    "nomes": {
+      "pt-BR": [
+        "toscana"
+      ],
+      "en": [
+        "tuscany"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Toscana",
+      "en": "Tuscany"
+    },
+    "doLugar": {
+      "pt-BR": "da Toscana",
+      "en": "Tuscany"
+    },
+    "paraLugar": {
+      "pt-BR": "para a Toscana",
+      "en": "to Tuscany"
+    }
+  },
+  {
+    "id": "milao",
+    "nomes": {
+      "pt-BR": [
+        "milao"
+      ],
+      "en": [
+        "milan"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Milão",
+      "en": "Milan"
+    },
+    "doLugar": {
+      "pt-BR": "de Milão",
+      "en": "Milan"
+    },
+    "paraLugar": {
+      "pt-BR": "para Milão",
+      "en": "to Milan"
+    }
+  },
+  {
+    "id": "sicilia",
+    "nomes": {
+      "pt-BR": [
+        "sicilia"
+      ],
+      "en": [
+        "sicily"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Sicília",
+      "en": "Sicily"
+    },
+    "doLugar": {
+      "pt-BR": "da Sicília",
+      "en": "Sicily"
+    },
+    "paraLugar": {
+      "pt-BR": "para a Sicília",
+      "en": "to Sicily"
+    }
+  },
+  {
+    "id": "franca",
+    "nomes": {
+      "pt-BR": [
+        "franca"
+      ],
+      "en": [
+        "france"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "França",
+      "en": "France"
+    },
+    "doLugar": {
+      "pt-BR": "da França",
+      "en": "France"
+    },
+    "paraLugar": {
+      "pt-BR": "para a França",
+      "en": "to France"
+    }
+  },
+  {
+    "id": "paris",
+    "nomes": {
+      "pt-BR": [
+        "paris",
+        "torre eiffel"
+      ],
+      "en": [
+        "paris",
+        "eiffel"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Paris",
+      "en": "Paris"
+    },
+    "doLugar": {
+      "pt-BR": "de Paris",
+      "en": "Paris"
+    },
+    "paraLugar": {
+      "pt-BR": "para Paris",
+      "en": "to Paris"
+    }
+  },
+  {
+    "id": "provenca",
+    "nomes": {
+      "pt-BR": [
+        "provenca"
+      ],
+      "en": [
+        "provence"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Provença",
+      "en": "Provence"
+    },
+    "doLugar": {
+      "pt-BR": "da Provença",
+      "en": "Provence"
+    },
+    "paraLugar": {
+      "pt-BR": "para a Provença",
+      "en": "to Provence"
+    }
+  },
+  {
+    "id": "espanha",
+    "nomes": {
+      "pt-BR": [
+        "espanha"
+      ],
+      "en": [
+        "spain"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Espanha",
+      "en": "Spain"
+    },
+    "doLugar": {
+      "pt-BR": "da Espanha",
+      "en": "Spain"
+    },
+    "paraLugar": {
+      "pt-BR": "para a Espanha",
+      "en": "to Spain"
+    }
+  },
+  {
+    "id": "barcelona",
+    "nomes": {
+      "pt-BR": [
+        "barcelona"
+      ],
+      "en": [
+        "barcelona"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Barcelona",
+      "en": "Barcelona"
+    },
+    "doLugar": {
+      "pt-BR": "de Barcelona",
+      "en": "Barcelona"
+    },
+    "paraLugar": {
+      "pt-BR": "para Barcelona",
+      "en": "to Barcelona"
+    }
+  },
+  {
+    "id": "madri",
+    "nomes": {
+      "pt-BR": [
+        "madri",
+        "madrid"
+      ],
+      "en": [
+        "madrid"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Madri",
+      "en": "Madrid"
+    },
+    "doLugar": {
+      "pt-BR": "de Madri",
+      "en": "Madrid"
+    },
+    "paraLugar": {
+      "pt-BR": "para Madri",
+      "en": "to Madrid"
+    }
+  },
+  {
+    "id": "portugal",
+    "nomes": {
+      "pt-BR": [
+        "portugal"
+      ],
+      "en": [
+        "portugal"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Portugal",
+      "en": "Portugal"
+    },
+    "doLugar": {
+      "pt-BR": "de Portugal",
+      "en": "Portugal"
+    },
+    "paraLugar": {
+      "pt-BR": "para Portugal",
+      "en": "to Portugal"
+    }
+  },
+  {
+    "id": "lisboa",
+    "nomes": {
+      "pt-BR": [
+        "lisboa"
+      ],
+      "en": [
+        "lisbon"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Lisboa",
+      "en": "Lisbon"
+    },
+    "doLugar": {
+      "pt-BR": "de Lisboa",
+      "en": "Lisbon"
+    },
+    "paraLugar": {
+      "pt-BR": "para Lisboa",
+      "en": "to Lisbon"
+    }
+  },
+  {
+    "id": "porto",
+    "nomes": {
+      "pt-BR": [
+        "em porto",
+        "para porto",
+        "no porto",
+        "conhecer porto"
+      ],
+      "en": [
+        "porto"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Porto",
+      "en": "Porto"
+    },
+    "doLugar": {
+      "pt-BR": "de Porto",
+      "en": "Porto"
+    },
+    "paraLugar": {
+      "pt-BR": "para Porto",
+      "en": "to Porto"
+    }
+  },
+  {
+    "id": "grecia",
+    "nomes": {
+      "pt-BR": [
+        "grecia"
+      ],
+      "en": [
+        "greece"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Grécia",
+      "en": "Greece"
+    },
+    "doLugar": {
+      "pt-BR": "da Grécia",
+      "en": "Greece"
+    },
+    "paraLugar": {
+      "pt-BR": "para a Grécia",
+      "en": "to Greece"
+    }
+  },
+  {
+    "id": "santorini",
+    "nomes": {
+      "pt-BR": [
+        "santorini"
+      ],
+      "en": [
+        "santorini"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Santorini",
+      "en": "Santorini"
+    },
+    "doLugar": {
+      "pt-BR": "de Santorini",
+      "en": "Santorini"
+    },
+    "paraLugar": {
+      "pt-BR": "para Santorini",
+      "en": "to Santorini"
+    }
+  },
+  {
+    "id": "atenas",
+    "nomes": {
+      "pt-BR": [
+        "atenas"
+      ],
+      "en": [
+        "athens"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Atenas",
+      "en": "Athens"
+    },
+    "doLugar": {
+      "pt-BR": "de Atenas",
+      "en": "Athens"
+    },
+    "paraLugar": {
+      "pt-BR": "para Atenas",
+      "en": "to Athens"
+    }
+  },
+  {
+    "id": "inglaterra",
+    "nomes": {
+      "pt-BR": [
+        "inglaterra",
+        "reino unido"
+      ],
+      "en": [
+        "england",
+        "united kingdom",
+        "uk",
+        "britain"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Inglaterra",
+      "en": "England"
+    },
+    "doLugar": {
+      "pt-BR": "da Inglaterra",
+      "en": "England"
+    },
+    "paraLugar": {
+      "pt-BR": "para a Inglaterra",
+      "en": "to England"
+    }
+  },
+  {
+    "id": "londres",
+    "nomes": {
+      "pt-BR": [
+        "londres"
+      ],
+      "en": [
+        "london"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Londres",
+      "en": "London"
+    },
+    "doLugar": {
+      "pt-BR": "de Londres",
+      "en": "London"
+    },
+    "paraLugar": {
+      "pt-BR": "para Londres",
+      "en": "to London"
+    }
+  },
+  {
+    "id": "escocia",
+    "nomes": {
+      "pt-BR": [
+        "escocia",
+        "edimburgo"
+      ],
+      "en": [
+        "scotland",
+        "edinburgh"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Escócia",
+      "en": "Scotland"
+    },
+    "doLugar": {
+      "pt-BR": "da Escócia",
+      "en": "Scotland"
+    },
+    "paraLugar": {
+      "pt-BR": "para a Escócia",
+      "en": "to Scotland"
+    }
+  },
+  {
+    "id": "irlanda",
+    "nomes": {
+      "pt-BR": [
+        "irlanda",
+        "dublin"
+      ],
+      "en": [
+        "ireland",
+        "dublin"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Irlanda",
+      "en": "Ireland"
+    },
+    "doLugar": {
+      "pt-BR": "da Irlanda",
+      "en": "Ireland"
+    },
+    "paraLugar": {
+      "pt-BR": "para a Irlanda",
+      "en": "to Ireland"
+    }
+  },
+  {
+    "id": "alemanha",
+    "nomes": {
+      "pt-BR": [
+        "alemanha",
+        "munique"
+      ],
+      "en": [
+        "germany",
+        "munich"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Alemanha",
+      "en": "Germany"
+    },
+    "doLugar": {
+      "pt-BR": "da Alemanha",
+      "en": "Germany"
+    },
+    "paraLugar": {
+      "pt-BR": "para a Alemanha",
+      "en": "to Germany"
+    }
+  },
+  {
+    "id": "berlim",
+    "nomes": {
+      "pt-BR": [
+        "berlim"
+      ],
+      "en": [
+        "berlin"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Berlim",
+      "en": "Berlin"
+    },
+    "doLugar": {
+      "pt-BR": "de Berlim",
+      "en": "Berlin"
+    },
+    "paraLugar": {
+      "pt-BR": "para Berlim",
+      "en": "to Berlin"
+    }
+  },
+  {
+    "id": "suica",
+    "nomes": {
+      "pt-BR": [
+        "suica",
+        "zurique"
+      ],
+      "en": [
+        "switzerland",
+        "zurich"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Suíça",
+      "en": "Switzerland"
+    },
+    "doLugar": {
+      "pt-BR": "da Suíça",
+      "en": "Switzerland"
+    },
+    "paraLugar": {
+      "pt-BR": "para a Suíça",
+      "en": "to Switzerland"
+    }
+  },
+  {
+    "id": "austria",
+    "nomes": {
+      "pt-BR": [
+        "austria"
+      ],
+      "en": [
+        "austria"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Áustria",
+      "en": "Austria"
+    },
+    "doLugar": {
+      "pt-BR": "da Áustria",
+      "en": "Austria"
+    },
+    "paraLugar": {
+      "pt-BR": "para a Áustria",
+      "en": "to Austria"
+    }
+  },
+  {
+    "id": "viena",
+    "nomes": {
+      "pt-BR": [
+        "viena"
+      ],
+      "en": [
+        "vienna"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Viena",
+      "en": "Vienna"
+    },
+    "doLugar": {
+      "pt-BR": "de Viena",
+      "en": "Vienna"
+    },
+    "paraLugar": {
+      "pt-BR": "para Viena",
+      "en": "to Vienna"
+    }
+  },
+  {
+    "id": "holanda",
+    "nomes": {
+      "pt-BR": [
+        "holanda",
+        "paises baixos",
+        "amsterdam"
+      ],
+      "en": [
+        "netherlands",
+        "holland"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Holanda",
+      "en": "the Netherlands"
+    },
+    "doLugar": {
+      "pt-BR": "da Holanda",
+      "en": "the Netherlands"
+    },
+    "paraLugar": {
+      "pt-BR": "para a Holanda",
+      "en": "to the Netherlands"
+    }
+  },
+  {
+    "id": "amsterda",
+    "nomes": {
+      "pt-BR": [
+        "amsterda"
+      ],
+      "en": [
+        "amsterdam"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Amsterdã",
+      "en": "Amsterdam"
+    },
+    "doLugar": {
+      "pt-BR": "de Amsterdã",
+      "en": "Amsterdam"
+    },
+    "paraLugar": {
+      "pt-BR": "para Amsterdã",
+      "en": "to Amsterdam"
+    }
+  },
+  {
+    "id": "belgica",
+    "nomes": {
+      "pt-BR": [
+        "belgica",
+        "bruges",
+        "bruxelas"
+      ],
+      "en": [
+        "belgium",
+        "bruges",
+        "brussels"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Bélgica",
+      "en": "Belgium"
+    },
+    "doLugar": {
+      "pt-BR": "da Bélgica",
+      "en": "Belgium"
+    },
+    "paraLugar": {
+      "pt-BR": "para a Bélgica",
+      "en": "to Belgium"
+    }
+  },
+  {
+    "id": "republica-tcheca",
+    "nomes": {
+      "pt-BR": [
+        "republica tcheca",
+        "tcheca"
+      ],
+      "en": [
+        "czechia",
+        "czech republic"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "República Tcheca",
+      "en": "Czechia"
+    },
+    "doLugar": {
+      "pt-BR": "da República Tcheca",
+      "en": "Czechia"
+    },
+    "paraLugar": {
+      "pt-BR": "para a República Tcheca",
+      "en": "to Czechia"
+    }
+  },
+  {
+    "id": "praga",
+    "nomes": {
+      "pt-BR": [
+        "praga"
+      ],
+      "en": [
+        "prague"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Praga",
+      "en": "Prague"
+    },
+    "doLugar": {
+      "pt-BR": "de Praga",
+      "en": "Prague"
+    },
+    "paraLugar": {
+      "pt-BR": "para Praga",
+      "en": "to Prague"
+    }
+  },
+  {
+    "id": "hungria",
+    "nomes": {
+      "pt-BR": [
+        "hungria"
+      ],
+      "en": [
+        "hungary"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Hungria",
+      "en": "Hungary"
+    },
+    "doLugar": {
+      "pt-BR": "da Hungria",
+      "en": "Hungary"
+    },
+    "paraLugar": {
+      "pt-BR": "para a Hungria",
+      "en": "to Hungary"
+    }
+  },
+  {
+    "id": "budapeste",
+    "nomes": {
+      "pt-BR": [
+        "budapeste"
+      ],
+      "en": [
+        "budapest"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Budapeste",
+      "en": "Budapest"
+    },
+    "doLugar": {
+      "pt-BR": "de Budapeste",
+      "en": "Budapest"
+    },
+    "paraLugar": {
+      "pt-BR": "para Budapeste",
+      "en": "to Budapest"
+    }
+  },
+  {
+    "id": "polonia",
+    "nomes": {
+      "pt-BR": [
+        "polonia",
+        "cracovia"
+      ],
+      "en": [
+        "poland",
+        "krakow"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Polônia",
+      "en": "Poland"
+    },
+    "doLugar": {
+      "pt-BR": "da Polônia",
+      "en": "Poland"
+    },
+    "paraLugar": {
+      "pt-BR": "para a Polônia",
+      "en": "to Poland"
+    }
+  },
+  {
+    "id": "croacia",
+    "nomes": {
+      "pt-BR": [
+        "croacia"
+      ],
+      "en": [
+        "croatia"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Croácia",
+      "en": "Croatia"
+    },
+    "doLugar": {
+      "pt-BR": "da Croácia",
+      "en": "Croatia"
+    },
+    "paraLugar": {
+      "pt-BR": "para a Croácia",
+      "en": "to Croatia"
+    }
+  },
+  {
+    "id": "islandia",
+    "nomes": {
+      "pt-BR": [
+        "islandia",
+        "aurora boreal"
+      ],
+      "en": [
+        "iceland",
+        "northern lights"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Islândia",
+      "en": "Iceland"
+    },
+    "doLugar": {
+      "pt-BR": "da Islândia",
+      "en": "Iceland"
+    },
+    "paraLugar": {
+      "pt-BR": "para a Islândia",
+      "en": "to Iceland"
+    }
+  },
+  {
+    "id": "noruega",
+    "nomes": {
+      "pt-BR": [
+        "noruega",
+        "fiordes"
+      ],
+      "en": [
+        "norway",
+        "fjords"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Noruega",
+      "en": "Norway"
+    },
+    "doLugar": {
+      "pt-BR": "da Noruega",
+      "en": "Norway"
+    },
+    "paraLugar": {
+      "pt-BR": "para a Noruega",
+      "en": "to Norway"
+    }
+  },
+  {
+    "id": "suecia",
+    "nomes": {
+      "pt-BR": [
+        "suecia"
+      ],
+      "en": [
+        "sweden"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Suécia",
+      "en": "Sweden"
+    },
+    "doLugar": {
+      "pt-BR": "da Suécia",
+      "en": "Sweden"
+    },
+    "paraLugar": {
+      "pt-BR": "para a Suécia",
+      "en": "to Sweden"
+    }
+  },
+  {
+    "id": "dinamarca",
+    "nomes": {
+      "pt-BR": [
+        "dinamarca"
+      ],
+      "en": [
+        "denmark"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Dinamarca",
+      "en": "Denmark"
+    },
+    "doLugar": {
+      "pt-BR": "da Dinamarca",
+      "en": "Denmark"
+    },
+    "paraLugar": {
+      "pt-BR": "para a Dinamarca",
+      "en": "to Denmark"
+    }
+  },
+  {
+    "id": "finlandia",
+    "nomes": {
+      "pt-BR": [
+        "finlandia",
+        "laponia"
+      ],
+      "en": [
+        "finland",
+        "lapland"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Finlândia",
+      "en": "Finland"
+    },
+    "doLugar": {
+      "pt-BR": "da Finlândia",
+      "en": "Finland"
+    },
+    "paraLugar": {
+      "pt-BR": "para a Finlândia",
+      "en": "to Finland"
+    }
+  },
+  {
+    "id": "russia",
+    "nomes": {
+      "pt-BR": [
+        "russia",
+        "moscou"
+      ],
+      "en": [
+        "russia",
+        "moscow"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Rússia",
+      "en": "Russia"
+    },
+    "doLugar": {
+      "pt-BR": "da Rússia",
+      "en": "Russia"
+    },
+    "paraLugar": {
+      "pt-BR": "para a Rússia",
+      "en": "to Russia"
+    }
+  },
+  {
+    "id": "malta",
+    "nomes": {
+      "pt-BR": [
+        "malta"
+      ],
+      "en": [
+        "malta"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Malta",
+      "en": "Malta"
+    },
+    "doLugar": {
+      "pt-BR": "de Malta",
+      "en": "Malta"
+    },
+    "paraLugar": {
+      "pt-BR": "para Malta",
+      "en": "to Malta"
+    }
+  },
+  {
+    "id": "estados-unidos",
+    "nomes": {
+      "pt-BR": [
+        "estados unidos",
+        "eua",
+        "usa"
+      ],
+      "en": [
+        "united states",
+        "usa"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Estados Unidos",
+      "en": "the US"
+    },
+    "doLugar": {
+      "pt-BR": "dos Estados Unidos",
+      "en": "the United States"
+    },
+    "paraLugar": {
+      "pt-BR": "para os Estados Unidos",
+      "en": "to the United States"
+    }
+  },
+  {
+    "id": "nova-york",
+    "nomes": {
+      "pt-BR": [
+        "nova york",
+        "nova iorque"
+      ],
+      "en": [
+        "new york",
+        "nyc"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Nova York",
+      "en": "New York"
+    },
+    "doLugar": {
+      "pt-BR": "de Nova York",
+      "en": "New York"
+    },
+    "paraLugar": {
+      "pt-BR": "para Nova York",
+      "en": "to New York"
+    }
+  },
+  {
+    "id": "los-angeles",
+    "nomes": {
+      "pt-BR": [
+        "los angeles",
+        "hollywood"
+      ],
+      "en": [
+        "los angeles",
+        "hollywood"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Los Angeles",
+      "en": "Los Angeles"
+    },
+    "doLugar": {
+      "pt-BR": "de Los Angeles",
+      "en": "Los Angeles"
+    },
+    "paraLugar": {
+      "pt-BR": "para Los Angeles",
+      "en": "to Los Angeles"
+    }
+  },
+  {
+    "id": "las-vegas",
+    "nomes": {
+      "pt-BR": [
+        "las vegas"
+      ],
+      "en": [
+        "las vegas"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Las Vegas",
+      "en": "Las Vegas"
+    },
+    "doLugar": {
+      "pt-BR": "de Las Vegas",
+      "en": "Las Vegas"
+    },
+    "paraLugar": {
+      "pt-BR": "para Las Vegas",
+      "en": "to Las Vegas"
+    }
+  },
+  {
+    "id": "miami",
+    "nomes": {
+      "pt-BR": [
+        "miami"
+      ],
+      "en": [
+        "miami"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Miami",
+      "en": "Miami"
+    },
+    "doLugar": {
+      "pt-BR": "de Miami",
+      "en": "Miami"
+    },
+    "paraLugar": {
+      "pt-BR": "para Miami",
+      "en": "to Miami"
+    }
+  },
+  {
+    "id": "orlando",
+    "nomes": {
+      "pt-BR": [
+        "orlando",
+        "disney",
+        "disneylandia"
+      ],
+      "en": [
+        "orlando",
+        "disney",
+        "disney world"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Orlando",
+      "en": "Orlando"
+    },
+    "doLugar": {
+      "pt-BR": "de Orlando",
+      "en": "Orlando"
+    },
+    "paraLugar": {
+      "pt-BR": "para Orlando",
+      "en": "to Orlando"
+    }
+  },
+  {
+    "id": "sao-francisco",
+    "nomes": {
+      "pt-BR": [
+        "sao francisco",
+        "san francisco"
+      ],
+      "en": [
+        "san francisco"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "São Francisco",
+      "en": "San Francisco"
+    },
+    "doLugar": {
+      "pt-BR": "de São Francisco",
+      "en": "San Francisco"
+    },
+    "paraLugar": {
+      "pt-BR": "para São Francisco",
+      "en": "to San Francisco"
+    }
+  },
+  {
+    "id": "havai",
+    "nomes": {
+      "pt-BR": [
+        "havai",
+        "hawai"
+      ],
+      "en": [
+        "hawaii",
+        "hawai"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Havaí",
+      "en": "Hawaii"
+    },
+    "doLugar": {
+      "pt-BR": "do Havaí",
+      "en": "Hawaii"
+    },
+    "paraLugar": {
+      "pt-BR": "para o Havaí",
+      "en": "to Hawaii"
+    }
+  },
+  {
+    "id": "alasca",
+    "nomes": {
+      "pt-BR": [
+        "alasca"
+      ],
+      "en": [
+        "alaska"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Alasca",
+      "en": "Alaska"
+    },
+    "doLugar": {
+      "pt-BR": "do Alasca",
+      "en": "Alaska"
+    },
+    "paraLugar": {
+      "pt-BR": "para o Alasca",
+      "en": "to Alaska"
+    }
+  },
+  {
+    "id": "canada",
+    "nomes": {
+      "pt-BR": [
+        "canada",
+        "vancouver",
+        "toronto"
+      ],
+      "en": [
+        "canada",
+        "vancouver",
+        "toronto"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Canadá",
+      "en": "Canada"
+    },
+    "doLugar": {
+      "pt-BR": "do Canadá",
+      "en": "Canada"
+    },
+    "paraLugar": {
+      "pt-BR": "para o Canadá",
+      "en": "to Canada"
+    }
+  },
+  {
+    "id": "mexico",
+    "nomes": {
+      "pt-BR": [
+        "mexico",
+        "tulum"
+      ],
+      "en": [
+        "mexico",
+        "tulum"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "México",
+      "en": "Mexico"
+    },
+    "doLugar": {
+      "pt-BR": "do México",
+      "en": "Mexico"
+    },
+    "paraLugar": {
+      "pt-BR": "para o México",
+      "en": "to Mexico"
+    }
+  },
+  {
+    "id": "cancun",
+    "nomes": {
+      "pt-BR": [
+        "cancun"
+      ],
+      "en": [
+        "cancun"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Cancún",
+      "en": "Cancún"
+    },
+    "doLugar": {
+      "pt-BR": "de Cancún",
+      "en": "Cancún"
+    },
+    "paraLugar": {
+      "pt-BR": "para Cancún",
+      "en": "to Cancún"
+    }
+  },
+  {
+    "id": "cidade-do-mexico",
+    "nomes": {
+      "pt-BR": [
+        "cidade do mexico"
+      ],
+      "en": [
+        "mexico city"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Cidade do México",
+      "en": "Mexico City"
+    },
+    "doLugar": {
+      "pt-BR": "da Cidade do México",
+      "en": "Mexico City"
+    },
+    "paraLugar": {
+      "pt-BR": "para a Cidade do México",
+      "en": "to Mexico City"
+    }
+  },
+  {
+    "id": "cuba",
+    "nomes": {
+      "pt-BR": [
+        "cuba",
+        "havana"
+      ],
+      "en": [
+        "cuba",
+        "havana"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Cuba",
+      "en": "Cuba"
+    },
+    "doLugar": {
+      "pt-BR": "de Cuba",
+      "en": "Cuba"
+    },
+    "paraLugar": {
+      "pt-BR": "para Cuba",
+      "en": "to Cuba"
+    }
+  },
+  {
+    "id": "jamaica",
+    "nomes": {
+      "pt-BR": [
+        "jamaica"
+      ],
+      "en": [
+        "jamaica"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Jamaica",
+      "en": "Jamaica"
+    },
+    "doLugar": {
+      "pt-BR": "da Jamaica",
+      "en": "Jamaica"
+    },
+    "paraLugar": {
+      "pt-BR": "para a Jamaica",
+      "en": "to Jamaica"
+    }
+  },
+  {
+    "id": "caribe",
+    "nomes": {
+      "pt-BR": [
+        "caribe",
+        "punta cana",
+        "aruba"
+      ],
+      "en": [
+        "caribbean",
+        "punta cana",
+        "aruba"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Caribe",
+      "en": "the Caribbean"
+    },
+    "doLugar": {
+      "pt-BR": "do Caribe",
+      "en": "the Caribbean"
+    },
+    "paraLugar": {
+      "pt-BR": "para o Caribe",
+      "en": "to the Caribbean"
+    }
+  },
+  {
+    "id": "costa-rica",
+    "nomes": {
+      "pt-BR": [
+        "costa rica"
+      ],
+      "en": [
+        "costa rica"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Costa Rica",
+      "en": "Costa Rica"
+    },
+    "doLugar": {
+      "pt-BR": "de Costa Rica",
+      "en": "Costa Rica"
+    },
+    "paraLugar": {
+      "pt-BR": "para Costa Rica",
+      "en": "to Costa Rica"
+    }
+  },
+  {
+    "id": "panama",
+    "nomes": {
+      "pt-BR": [
+        "panama"
+      ],
+      "en": [
+        "panama"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Panamá",
+      "en": "Panama"
+    },
+    "doLugar": {
+      "pt-BR": "do Panamá",
+      "en": "Panama"
+    },
+    "paraLugar": {
+      "pt-BR": "para o Panamá",
+      "en": "to Panama"
+    }
+  },
+  {
+    "id": "colombia",
+    "nomes": {
+      "pt-BR": [
+        "colombia",
+        "cartagena",
+        "bogota"
+      ],
+      "en": [
+        "colombia",
+        "cartagena",
+        "bogota"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Colômbia",
+      "en": "Colombia"
+    },
+    "doLugar": {
+      "pt-BR": "da Colômbia",
+      "en": "Colombia"
+    },
+    "paraLugar": {
+      "pt-BR": "para a Colômbia",
+      "en": "to Colombia"
+    }
+  },
+  {
+    "id": "peru",
+    "nomes": {
+      "pt-BR": [
+        "peru",
+        "cusco"
+      ],
+      "en": [
+        "peru",
+        "cusco"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Peru",
+      "en": "Peru"
+    },
+    "doLugar": {
+      "pt-BR": "do Peru",
+      "en": "Peru"
+    },
+    "paraLugar": {
+      "pt-BR": "para o Peru",
+      "en": "to Peru"
+    }
+  },
+  {
+    "id": "machu-picchu",
+    "nomes": {
+      "pt-BR": [
+        "machu picchu",
+        "machu pichu"
+      ],
+      "en": [
+        "machu picchu",
+        "machu pichu"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Machu Picchu",
+      "en": "Machu Picchu"
+    },
+    "doLugar": {
+      "pt-BR": "de Machu Picchu",
+      "en": "Machu Picchu"
+    },
+    "paraLugar": {
+      "pt-BR": "para Machu Picchu",
+      "en": "to Machu Picchu"
+    }
+  },
+  {
+    "id": "chile",
+    "nomes": {
+      "pt-BR": [
+        "chile",
+        "santiago",
+        "atacama"
+      ],
+      "en": [
+        "chile",
+        "santiago",
+        "atacama"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Chile",
+      "en": "Chile"
+    },
+    "doLugar": {
+      "pt-BR": "do Chile",
+      "en": "Chile"
+    },
+    "paraLugar": {
+      "pt-BR": "para o Chile",
+      "en": "to Chile"
+    }
+  },
+  {
+    "id": "argentina",
+    "nomes": {
+      "pt-BR": [
+        "argentina"
+      ],
+      "en": [
+        "argentina"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Argentina",
+      "en": "Argentina"
+    },
+    "doLugar": {
+      "pt-BR": "da Argentina",
+      "en": "Argentina"
+    },
+    "paraLugar": {
+      "pt-BR": "para a Argentina",
+      "en": "to Argentina"
+    }
+  },
+  {
+    "id": "buenos-aires",
+    "nomes": {
+      "pt-BR": [
+        "buenos aires"
+      ],
+      "en": [
+        "buenos aires"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Buenos Aires",
+      "en": "Buenos Aires"
+    },
+    "doLugar": {
+      "pt-BR": "de Buenos Aires",
+      "en": "Buenos Aires"
+    },
+    "paraLugar": {
+      "pt-BR": "para Buenos Aires",
+      "en": "to Buenos Aires"
+    }
+  },
+  {
+    "id": "patagonia",
+    "nomes": {
+      "pt-BR": [
+        "patagonia"
+      ],
+      "en": [
+        "patagonia"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Patagônia",
+      "en": "Patagonia"
+    },
+    "doLugar": {
+      "pt-BR": "da Patagônia",
+      "en": "Patagonia"
+    },
+    "paraLugar": {
+      "pt-BR": "para a Patagônia",
+      "en": "to Patagonia"
+    }
+  },
+  {
+    "id": "uruguai",
+    "nomes": {
+      "pt-BR": [
+        "uruguai",
+        "punta del este"
+      ],
+      "en": [
+        "uruguay",
+        "punta del este"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Uruguai",
+      "en": "Uruguay"
+    },
+    "doLugar": {
+      "pt-BR": "do Uruguai",
+      "en": "Uruguay"
+    },
+    "paraLugar": {
+      "pt-BR": "para o Uruguai",
+      "en": "to Uruguay"
+    }
+  },
+  {
+    "id": "paraguai",
+    "nomes": {
+      "pt-BR": [
+        "paraguai"
+      ],
+      "en": [
+        "paraguay"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Paraguai",
+      "en": "Paraguay"
+    },
+    "doLugar": {
+      "pt-BR": "do Paraguai",
+      "en": "Paraguay"
+    },
+    "paraLugar": {
+      "pt-BR": "para o Paraguai",
+      "en": "to Paraguay"
+    }
+  },
+  {
+    "id": "bolivia",
+    "nomes": {
+      "pt-BR": [
+        "bolivia",
+        "uyuni"
+      ],
+      "en": [
+        "bolivia",
+        "uyuni"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Bolívia",
+      "en": "Bolivia"
+    },
+    "doLugar": {
+      "pt-BR": "da Bolívia",
+      "en": "Bolivia"
+    },
+    "paraLugar": {
+      "pt-BR": "para a Bolívia",
+      "en": "to Bolivia"
+    }
+  },
+  {
+    "id": "equador",
+    "nomes": {
+      "pt-BR": [
+        "equador",
+        "galapagos"
+      ],
+      "en": [
+        "ecuador",
+        "galapagos"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Equador",
+      "en": "Ecuador"
+    },
+    "doLugar": {
+      "pt-BR": "do Equador",
+      "en": "Ecuador"
+    },
+    "paraLugar": {
+      "pt-BR": "para o Equador",
+      "en": "to Ecuador"
+    }
+  },
+  {
+    "id": "brasil",
+    "nomes": {
+      "pt-BR": [
+        "brasil"
+      ],
+      "en": [
+        "brazil"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Brasil",
+      "en": "Brazil"
+    },
+    "doLugar": {
+      "pt-BR": "do Brasil",
+      "en": "Brazil"
+    },
+    "paraLugar": {
+      "pt-BR": "para o Brasil",
+      "en": "to Brazil"
+    }
+  },
+  {
+    "id": "rio-de-janeiro",
+    "nomes": {
+      "pt-BR": [
+        "rio de janeiro",
+        "para o rio",
+        "no rio",
+        "do rio",
+        "cristo redentor"
+      ],
+      "en": [
+        "rio de janeiro",
+        "to rio",
+        "in rio",
+        "christ the redeemer"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Rio de Janeiro",
+      "en": "Rio de Janeiro"
+    },
+    "doLugar": {
+      "pt-BR": "do Rio de Janeiro",
+      "en": "Rio de Janeiro"
+    },
+    "paraLugar": {
+      "pt-BR": "para o Rio de Janeiro",
+      "en": "to Rio de Janeiro"
+    }
+  },
+  {
+    "id": "sao-paulo",
+    "nomes": {
+      "pt-BR": [
+        "sao paulo"
+      ],
+      "en": [
+        "sao paulo"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "São Paulo",
+      "en": "São Paulo"
+    },
+    "doLugar": {
+      "pt-BR": "de São Paulo",
+      "en": "São Paulo"
+    },
+    "paraLugar": {
+      "pt-BR": "para São Paulo",
+      "en": "to São Paulo"
+    }
+  },
+  {
+    "id": "salvador",
+    "nomes": {
+      "pt-BR": [
+        "salvador"
+      ],
+      "en": [
+        "salvador"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Salvador",
+      "en": "Salvador"
+    },
+    "doLugar": {
+      "pt-BR": "de Salvador",
+      "en": "Salvador"
+    },
+    "paraLugar": {
+      "pt-BR": "para Salvador",
+      "en": "to Salvador"
+    }
+  },
+  {
+    "id": "bahia",
+    "nomes": {
+      "pt-BR": [
+        "bahia",
+        "trancoso",
+        "porto seguro",
+        "morro de sao paulo"
+      ],
+      "en": [
+        "bahia",
+        "trancoso"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Bahia",
+      "en": "Bahia"
+    },
+    "doLugar": {
+      "pt-BR": "da Bahia",
+      "en": "Bahia"
+    },
+    "paraLugar": {
+      "pt-BR": "para a Bahia",
+      "en": "to Bahia"
+    }
+  },
+  {
+    "id": "noronha",
+    "nomes": {
+      "pt-BR": [
+        "noronha",
+        "fernando de noronha"
+      ],
+      "en": [
+        "noronha",
+        "fernando de noronha"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Noronha",
+      "en": "Noronha"
+    },
+    "doLugar": {
+      "pt-BR": "de Noronha",
+      "en": "Noronha"
+    },
+    "paraLugar": {
+      "pt-BR": "para Noronha",
+      "en": "to Noronha"
+    }
+  },
+  {
+    "id": "gramado",
+    "nomes": {
+      "pt-BR": [
+        "gramado",
+        "canela"
+      ],
+      "en": [
+        "gramado"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Gramado",
+      "en": "Gramado"
+    },
+    "doLugar": {
+      "pt-BR": "de Gramado",
+      "en": "Gramado"
+    },
+    "paraLugar": {
+      "pt-BR": "para Gramado",
+      "en": "to Gramado"
+    }
+  },
+  {
+    "id": "foz-do-iguacu",
+    "nomes": {
+      "pt-BR": [
+        "foz do iguacu",
+        "cataratas"
+      ],
+      "en": [
+        "foz do iguacu",
+        "iguazu",
+        "iguassu"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Foz do Iguaçu",
+      "en": "Foz do Iguaçu"
+    },
+    "doLugar": {
+      "pt-BR": "de Foz do Iguaçu",
+      "en": "Foz do Iguaçu"
+    },
+    "paraLugar": {
+      "pt-BR": "para Foz do Iguaçu",
+      "en": "to Foz do Iguaçu"
+    }
+  },
+  {
+    "id": "jericoacoara",
+    "nomes": {
+      "pt-BR": [
+        "jericoacoara",
+        "jeri"
+      ],
+      "en": [
+        "jericoacoara",
+        "jeri"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Jericoacoara",
+      "en": "Jericoacoara"
+    },
+    "doLugar": {
+      "pt-BR": "de Jericoacoara",
+      "en": "Jericoacoara"
+    },
+    "paraLugar": {
+      "pt-BR": "para Jericoacoara",
+      "en": "to Jericoacoara"
+    }
+  },
+  {
+    "id": "maceio",
+    "nomes": {
+      "pt-BR": [
+        "maceio",
+        "maragogi"
+      ],
+      "en": [
+        "maceio",
+        "maragogi"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Maceió",
+      "en": "Maceió"
+    },
+    "doLugar": {
+      "pt-BR": "de Maceió",
+      "en": "Maceió"
+    },
+    "paraLugar": {
+      "pt-BR": "para Maceió",
+      "en": "to Maceió"
+    }
+  },
+  {
+    "id": "porto-de-galinhas",
+    "nomes": {
+      "pt-BR": [
+        "porto de galinhas",
+        "galinhas"
+      ],
+      "en": [
+        "porto de galinhas",
+        "galinhas"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Galinhas",
+      "en": "Galinhas"
+    },
+    "doLugar": {
+      "pt-BR": "de Porto de Galinhas",
+      "en": "Porto de Galinhas"
+    },
+    "paraLugar": {
+      "pt-BR": "para Porto de Galinhas",
+      "en": "to Porto de Galinhas"
+    }
+  },
+  {
+    "id": "florianopolis",
+    "nomes": {
+      "pt-BR": [
+        "florianopolis",
+        "floripa"
+      ],
+      "en": [
+        "florianopolis",
+        "floripa"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Florianópolis",
+      "en": "Florianópolis"
+    },
+    "doLugar": {
+      "pt-BR": "de Florianópolis",
+      "en": "Florianópolis"
+    },
+    "paraLugar": {
+      "pt-BR": "para Florianópolis",
+      "en": "to Florianópolis"
+    }
+  },
+  {
+    "id": "bonito",
+    "nomes": {
+      "pt-BR": [
+        "bonito"
+      ],
+      "en": [
+        "bonito"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Bonito",
+      "en": "Bonito"
+    },
+    "doLugar": {
+      "pt-BR": "de Bonito",
+      "en": "Bonito"
+    },
+    "paraLugar": {
+      "pt-BR": "para Bonito",
+      "en": "to Bonito"
+    }
+  },
+  {
+    "id": "pantanal",
+    "nomes": {
+      "pt-BR": [
+        "pantanal"
+      ],
+      "en": [
+        "pantanal"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Pantanal",
+      "en": "the Pantanal"
+    },
+    "doLugar": {
+      "pt-BR": "do Pantanal",
+      "en": "the Pantanal"
+    },
+    "paraLugar": {
+      "pt-BR": "para o Pantanal",
+      "en": "to the Pantanal"
+    }
+  },
+  {
+    "id": "amazonia",
+    "nomes": {
+      "pt-BR": [
+        "amazonia",
+        "amazonas",
+        "manaus"
+      ],
+      "en": [
+        "amazon",
+        "manaus"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Amazônia",
+      "en": "the Amazon"
+    },
+    "doLugar": {
+      "pt-BR": "da Amazônia",
+      "en": "the Amazon"
+    },
+    "paraLugar": {
+      "pt-BR": "para a Amazônia",
+      "en": "to the Amazon"
+    }
+  },
+  {
+    "id": "nordeste",
+    "nomes": {
+      "pt-BR": [
+        "nordeste"
+      ],
+      "en": [
+        "northeast brazil"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Nordeste",
+      "en": "Northeast Brazil"
+    },
+    "doLugar": {
+      "pt-BR": "do Nordeste",
+      "en": "Northeast Brazil"
+    },
+    "paraLugar": {
+      "pt-BR": "para o Nordeste",
+      "en": "to Northeast Brazil"
+    }
+  },
+  {
+    "id": "australia",
+    "nomes": {
+      "pt-BR": [
+        "australia"
+      ],
+      "en": [
+        "australia",
+        "melbourne"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Austrália",
+      "en": "Australia"
+    },
+    "doLugar": {
+      "pt-BR": "da Austrália",
+      "en": "Australia"
+    },
+    "paraLugar": {
+      "pt-BR": "para a Austrália",
+      "en": "to Australia"
+    }
+  },
+  {
+    "id": "sydney",
+    "nomes": {
+      "pt-BR": [
+        "sydney"
+      ],
+      "en": [
+        "sydney"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Sydney",
+      "en": "Sydney"
+    },
+    "doLugar": {
+      "pt-BR": "de Sydney",
+      "en": "Sydney"
+    },
+    "paraLugar": {
+      "pt-BR": "para Sydney",
+      "en": "to Sydney"
+    }
+  },
+  {
+    "id": "nova-zelandia",
+    "nomes": {
+      "pt-BR": [
+        "nova zelandia"
+      ],
+      "en": [
+        "new zealand"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Nova Zelândia",
+      "en": "New Zealand"
+    },
+    "doLugar": {
+      "pt-BR": "da Nova Zelândia",
+      "en": "New Zealand"
+    },
+    "paraLugar": {
+      "pt-BR": "para a Nova Zelândia",
+      "en": "to New Zealand"
+    }
+  },
+  {
+    "id": "filipinas",
+    "nomes": {
+      "pt-BR": [
+        "filipinas"
+      ],
+      "en": [
+        "philippines"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Filipinas",
+      "en": "the Philippines"
+    },
+    "doLugar": {
+      "pt-BR": "das Filipinas",
+      "en": "the Philippines"
+    },
+    "paraLugar": {
+      "pt-BR": "para as Filipinas",
+      "en": "to the Philippines"
+    }
+  },
+  {
+    "id": "malasia",
+    "nomes": {
+      "pt-BR": [
+        "malasia",
+        "kuala lumpur"
+      ],
+      "en": [
+        "malaysia",
+        "kuala lumpur"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Malásia",
+      "en": "Malaysia"
+    },
+    "doLugar": {
+      "pt-BR": "da Malásia",
+      "en": "Malaysia"
+    },
+    "paraLugar": {
+      "pt-BR": "para a Malásia",
+      "en": "to Malaysia"
+    }
+  },
+  {
+    "id": "singapura",
+    "nomes": {
+      "pt-BR": [
+        "singapura"
+      ],
+      "en": [
+        "singapore"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Singapura",
+      "en": "Singapore"
+    },
+    "doLugar": {
+      "pt-BR": "de Singapura",
+      "en": "Singapore"
+    },
+    "paraLugar": {
+      "pt-BR": "para Singapura",
+      "en": "to Singapore"
+    }
+  },
+  {
+    "id": "camboja",
+    "nomes": {
+      "pt-BR": [
+        "camboja",
+        "angkor"
+      ],
+      "en": [
+        "cambodia",
+        "angkor"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Camboja",
+      "en": "Cambodia"
+    },
+    "doLugar": {
+      "pt-BR": "do Camboja",
+      "en": "Cambodia"
+    },
+    "paraLugar": {
+      "pt-BR": "para o Camboja",
+      "en": "to Cambodia"
+    }
+  },
+  {
+    "id": "sri-lanka",
+    "nomes": {
+      "pt-BR": [
+        "sri lanka"
+      ],
+      "en": [
+        "sri lanka"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Sri Lanka",
+      "en": "Sri Lanka"
+    },
+    "doLugar": {
+      "pt-BR": "de Sri Lanka",
+      "en": "Sri Lanka"
+    },
+    "paraLugar": {
+      "pt-BR": "para Sri Lanka",
+      "en": "to Sri Lanka"
+    }
+  },
+  {
+    "id": "hong-kong",
+    "nomes": {
+      "pt-BR": [
+        "hong kong"
+      ],
+      "en": [
+        "hong kong"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Hong Kong",
+      "en": "Hong Kong"
+    },
+    "doLugar": {
+      "pt-BR": "de Hong Kong",
+      "en": "Hong Kong"
+    },
+    "paraLugar": {
+      "pt-BR": "para Hong Kong",
+      "en": "to Hong Kong"
+    }
+  },
+  {
+    "id": "toquio",
+    "nomes": {
+      "pt-BR": [
+        "toquio"
+      ],
+      "en": [
+        "tokyo"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Tóquio",
+      "en": "Tokyo"
+    },
+    "doLugar": {
+      "pt-BR": "de Tóquio",
+      "en": "Tokyo"
+    },
+    "paraLugar": {
+      "pt-BR": "para Tóquio",
+      "en": "to Tokyo"
+    }
+  },
+  {
+    "id": "seul",
+    "nomes": {
+      "pt-BR": [
+        "seul"
+      ],
+      "en": [
+        "seoul"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Seul",
+      "en": "Seoul"
+    },
+    "doLugar": {
+      "pt-BR": "de Seul",
+      "en": "Seoul"
+    },
+    "paraLugar": {
+      "pt-BR": "para Seul",
+      "en": "to Seoul"
+    }
+  },
+  {
+    "id": "alpes",
+    "nomes": {
+      "pt-BR": [
+        "alpes"
+      ],
+      "en": [
+        "alps"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Alpes",
+      "en": "the Alps"
+    },
+    "doLugar": {
+      "pt-BR": "dos Alpes",
+      "en": "the Alps"
+    },
+    "paraLugar": {
+      "pt-BR": "para os Alpes",
+      "en": "to the Alps"
+    }
+  },
+  {
+    "id": "cairo",
+    "nomes": {
+      "pt-BR": [
+        "cairo"
+      ],
+      "en": [
+        "cairo"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Cairo",
+      "en": "Cairo"
+    },
+    "doLugar": {
+      "pt-BR": "do Cairo",
+      "en": "Cairo"
+    },
+    "paraLugar": {
+      "pt-BR": "para o Cairo",
+      "en": "to Cairo"
+    }
+  },
+  {
+    "id": "cidade-do-cabo",
+    "nomes": {
+      "pt-BR": [
+        "cidade do cabo"
+      ],
+      "en": [
+        "cape town"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Cidade do Cabo",
+      "en": "Cape Town"
+    },
+    "doLugar": {
+      "pt-BR": "da Cidade do Cabo",
+      "en": "Cape Town"
+    },
+    "paraLugar": {
+      "pt-BR": "para a Cidade do Cabo",
+      "en": "to Cape Town"
+    }
+  },
+  {
+    "id": "dubrovnik",
+    "nomes": {
+      "pt-BR": [
+        "dubrovnik"
+      ],
+      "en": [
+        "dubrovnik"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Dubrovnik",
+      "en": "Dubrovnik"
+    },
+    "doLugar": {
+      "pt-BR": "de Dubrovnik",
+      "en": "Dubrovnik"
+    },
+    "paraLugar": {
+      "pt-BR": "para Dubrovnik",
+      "en": "to Dubrovnik"
+    }
+  },
+  {
+    "id": "copenhague",
+    "nomes": {
+      "pt-BR": [
+        "copenhague"
+      ],
+      "en": [
+        "copenhagen"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Copenhague",
+      "en": "Copenhagen"
+    },
+    "doLugar": {
+      "pt-BR": "de Copenhague",
+      "en": "Copenhagen"
+    },
+    "paraLugar": {
+      "pt-BR": "para Copenhague",
+      "en": "to Copenhagen"
+    }
+  },
+  {
+    "id": "estocolmo",
+    "nomes": {
+      "pt-BR": [
+        "estocolmo"
+      ],
+      "en": [
+        "stockholm"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Estocolmo",
+      "en": "Stockholm"
+    },
+    "doLugar": {
+      "pt-BR": "de Estocolmo",
+      "en": "Stockholm"
+    },
+    "paraLugar": {
+      "pt-BR": "para Estocolmo",
+      "en": "to Stockholm"
+    }
+  },
+  {
+    "id": "curitiba",
+    "nomes": {
+      "pt-BR": [
+        "curitiba"
+      ],
+      "en": [
+        "curitiba"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Curitiba",
+      "en": "Curitiba"
+    },
+    "doLugar": {
+      "pt-BR": "de Curitiba",
+      "en": "Curitiba"
+    },
+    "paraLugar": {
+      "pt-BR": "para Curitiba",
+      "en": "to Curitiba"
+    }
+  },
+  {
+    "id": "napoles",
+    "nomes": {
+      "pt-BR": [
+        "napoles"
+      ],
+      "en": [
+        "naples"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Nápoles",
+      "en": "Naples"
+    },
+    "doLugar": {
+      "pt-BR": "de Nápoles",
+      "en": "Naples"
+    },
+    "paraLugar": {
+      "pt-BR": "para Nápoles",
+      "en": "to Naples"
+    }
+  },
+  {
+    "id": "amalfi",
+    "nomes": {
+      "pt-BR": [
+        "amalfi"
+      ],
+      "en": [
+        "amalfi"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Amalfi",
+      "en": "Amalfi"
+    },
+    "doLugar": {
+      "pt-BR": "de Amalfi",
+      "en": "Amalfi"
+    },
+    "paraLugar": {
+      "pt-BR": "para Amalfi",
+      "en": "to Amalfi"
+    }
+  },
+  {
+    "id": "bariloche",
+    "nomes": {
+      "pt-BR": [
+        "bariloche"
+      ],
+      "en": [
+        "bariloche"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Bariloche",
+      "en": "Bariloche"
+    },
+    "doLugar": {
+      "pt-BR": "de Bariloche",
+      "en": "Bariloche"
+    },
+    "paraLugar": {
+      "pt-BR": "para Bariloche",
+      "en": "to Bariloche"
+    }
+  },
+  {
+    "id": "mendoza",
+    "nomes": {
+      "pt-BR": [
+        "mendoza"
+      ],
+      "en": [
+        "mendoza"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Mendoza",
+      "en": "Mendoza"
+    },
+    "doLugar": {
+      "pt-BR": "de Mendoza",
+      "en": "Mendoza"
+    },
+    "paraLugar": {
+      "pt-BR": "para Mendoza",
+      "en": "to Mendoza"
+    }
+  },
+  {
+    "id": "washington",
+    "nomes": {
+      "pt-BR": [
+        "washington"
+      ],
+      "en": [
+        "washington"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Washington",
+      "en": "Washington"
+    },
+    "doLugar": {
+      "pt-BR": "de Washington",
+      "en": "Washington"
+    },
+    "paraLugar": {
+      "pt-BR": "para Washington",
+      "en": "to Washington"
+    }
+  },
+  {
+    "id": "chicago",
+    "nomes": {
+      "pt-BR": [
+        "chicago"
+      ],
+      "en": [
+        "chicago"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Chicago",
+      "en": "Chicago"
+    },
+    "doLugar": {
+      "pt-BR": "de Chicago",
+      "en": "Chicago"
+    },
+    "paraLugar": {
+      "pt-BR": "para Chicago",
+      "en": "to Chicago"
+    }
+  },
+  {
+    "id": "boston",
+    "nomes": {
+      "pt-BR": [
+        "boston"
+      ],
+      "en": [
+        "boston"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Boston",
+      "en": "Boston"
+    },
+    "doLugar": {
+      "pt-BR": "de Boston",
+      "en": "Boston"
+    },
+    "paraLugar": {
+      "pt-BR": "para Boston",
+      "en": "to Boston"
+    }
+  },
+  {
+    "id": "seattle",
+    "nomes": {
+      "pt-BR": [
+        "seattle"
+      ],
+      "en": [
+        "seattle"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Seattle",
+      "en": "Seattle"
+    },
+    "doLugar": {
+      "pt-BR": "de Seattle",
+      "en": "Seattle"
+    },
+    "paraLugar": {
+      "pt-BR": "para Seattle",
+      "en": "to Seattle"
+    }
+  },
+  {
+    "id": "marrakech",
+    "nomes": {
+      "pt-BR": [
+        "marrakech"
+      ],
+      "en": [
+        "marrakech"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Marrakech",
+      "en": "Marrakech"
+    },
+    "doLugar": {
+      "pt-BR": "de Marrakech",
+      "en": "Marrakech"
+    },
+    "paraLugar": {
+      "pt-BR": "para Marrakech",
+      "en": "to Marrakech"
+    }
+  },
+  {
+    "id": "belo-horizonte",
+    "nomes": {
+      "pt-BR": [
+        "belo horizonte"
+      ],
+      "en": [
+        "belo horizonte"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Belo Horizonte",
+      "en": "Belo Horizonte"
+    },
+    "doLugar": {
+      "pt-BR": "de Belo Horizonte",
+      "en": "Belo Horizonte"
+    },
+    "paraLugar": {
+      "pt-BR": "para Belo Horizonte",
+      "en": "to Belo Horizonte"
+    }
+  },
+  {
+    "id": "brasilia",
+    "nomes": {
+      "pt-BR": [
+        "brasilia"
+      ],
+      "en": [
+        "brasilia"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Brasília",
+      "en": "Brasília"
+    },
+    "doLugar": {
+      "pt-BR": "de Brasília",
+      "en": "Brasília"
+    },
+    "paraLugar": {
+      "pt-BR": "para Brasília",
+      "en": "to Brasília"
+    }
+  },
+  {
+    "id": "recife",
+    "nomes": {
+      "pt-BR": [
+        "recife"
+      ],
+      "en": [
+        "recife"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Recife",
+      "en": "Recife"
+    },
+    "doLugar": {
+      "pt-BR": "de Recife",
+      "en": "Recife"
+    },
+    "paraLugar": {
+      "pt-BR": "para Recife",
+      "en": "to Recife"
+    }
+  },
+  {
+    "id": "fortaleza",
+    "nomes": {
+      "pt-BR": [
+        "fortaleza"
+      ],
+      "en": [
+        "fortaleza"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Fortaleza",
+      "en": "Fortaleza"
+    },
+    "doLugar": {
+      "pt-BR": "de Fortaleza",
+      "en": "Fortaleza"
+    },
+    "paraLugar": {
+      "pt-BR": "para Fortaleza",
+      "en": "to Fortaleza"
+    }
+  },
+  {
+    "id": "paraty",
+    "nomes": {
+      "pt-BR": [
+        "paraty"
+      ],
+      "en": [
+        "paraty"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Paraty",
+      "en": "Paraty"
+    },
+    "doLugar": {
+      "pt-BR": "de Paraty",
+      "en": "Paraty"
+    },
+    "paraLugar": {
+      "pt-BR": "para Paraty",
+      "en": "to Paraty"
+    }
+  },
+  {
+    "id": "buzios",
+    "nomes": {
+      "pt-BR": [
+        "buzios"
+      ],
+      "en": [
+        "buzios"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Búzios",
+      "en": "Búzios"
+    },
+    "doLugar": {
+      "pt-BR": "de Búzios",
+      "en": "Búzios"
+    },
+    "paraLugar": {
+      "pt-BR": "para Búzios",
+      "en": "to Búzios"
+    }
+  },
+  {
+    "id": "ilhabela",
+    "nomes": {
+      "pt-BR": [
+        "ilhabela"
+      ],
+      "en": [
+        "ilhabela"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Ilhabela",
+      "en": "Ilhabela"
+    },
+    "doLugar": {
+      "pt-BR": "de Ilhabela",
+      "en": "Ilhabela"
+    },
+    "paraLugar": {
+      "pt-BR": "para Ilhabela",
+      "en": "to Ilhabela"
+    }
+  },
+  {
+    "id": "campos-do-jordao",
+    "nomes": {
+      "pt-BR": [
+        "campos do jordao"
+      ],
+      "en": [
+        "campos do jordao"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Campos do Jordão",
+      "en": "Campos do Jordão"
+    },
+    "doLugar": {
+      "pt-BR": "de Campos do Jordão",
+      "en": "Campos do Jordão"
+    },
+    "paraLugar": {
+      "pt-BR": "para Campos do Jordão",
+      "en": "to Campos do Jordão"
+    }
+  },
+  {
+    "id": "ouro-preto",
+    "nomes": {
+      "pt-BR": [
+        "ouro preto"
+      ],
+      "en": [
+        "ouro preto"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Ouro Preto",
+      "en": "Ouro Preto"
+    },
+    "doLugar": {
+      "pt-BR": "de Ouro Preto",
+      "en": "Ouro Preto"
+    },
+    "paraLugar": {
+      "pt-BR": "para Ouro Preto",
+      "en": "to Ouro Preto"
+    }
+  },
+  {
+    "id": "chapada",
+    "nomes": {
+      "pt-BR": [
+        "chapada"
+      ],
+      "en": [
+        "chapada"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Chapada",
+      "en": "Chapada"
+    },
+    "doLugar": {
+      "pt-BR": "da Chapada",
+      "en": "Chapada"
+    },
+    "paraLugar": {
+      "pt-BR": "para a Chapada",
+      "en": "to Chapada"
+    }
+  }
+]

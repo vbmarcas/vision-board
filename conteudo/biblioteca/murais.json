@@ -1,0 +1,147 @@
+{
+  "titulos": {
+    "umaMeta": [
+      {
+        "pt-BR": "{apelido1}, passo a passo",
+        "en": "{apelido1}, step by step"
+      },
+      {
+        "pt-BR": "{apelido1} no meu horizonte",
+        "en": "{apelido1} on my horizon"
+      },
+      {
+        "pt-BR": "{apelido1}, hoje",
+        "en": "{apelido1}, today"
+      },
+      {
+        "pt-BR": "O que eu vou viver: {apelido1}",
+        "en": "What I'm going to live: {apelido1}"
+      }
+    ],
+    "duasMetas": [
+      {
+        "pt-BR": "{apelido1} e {apelido2}",
+        "en": "{apelido1} and {apelido2}"
+      },
+      {
+        "pt-BR": "{apelido1} + {apelido2}",
+        "en": "{apelido1} + {apelido2}"
+      },
+      {
+        "pt-BR": "Entre {apelido1} e {apelido2}",
+        "en": "Between {apelido1} and {apelido2}"
+      }
+    ],
+    "tresOuMais": [
+      {
+        "pt-BR": "{apelido1}, {apelido2} e mais",
+        "en": "{apelido1}, {apelido2} and more"
+      },
+      {
+        "pt-BR": "Meus sonhos de hoje",
+        "en": "My dreams today"
+      },
+      {
+        "pt-BR": "Tudo o que eu escolho viver",
+        "en": "Everything I choose to live"
+      }
+    ],
+    "foco": [
+      {
+        "pt-BR": "Foco: {area}",
+        "en": "Focus: {area}"
+      },
+      {
+        "pt-BR": "Este mês: {area}",
+        "en": "This month: {area}"
+      },
+      {
+        "pt-BR": "Mês de {area}",
+        "en": "The month of {area}"
+      }
+    ],
+    "mes": [
+      {
+        "pt-BR": "Meu {mes}",
+        "en": "My {mes}"
+      },
+      {
+        "pt-BR": "{mes}: o que eu quero viver",
+        "en": "{mes}: what I want to live"
+      }
+    ],
+    "geral": [
+      {
+        "pt-BR": "Meu mural de hoje",
+        "en": "My board for today"
+      },
+      {
+        "pt-BR": "Hoje é dia de sonhar",
+        "en": "Today is a day to dream"
+      },
+      {
+        "pt-BR": "Um dia de cada vez",
+        "en": "One day at a time"
+      },
+      {
+        "pt-BR": "Para onde eu vou",
+        "en": "Where I'm going"
+      },
+      {
+        "pt-BR": "Meus planos em foco",
+        "en": "My plans in focus"
+      }
+    ]
+  },
+  "areas": {
+    "health_body": {
+      "pt-BR": "Saúde e corpo",
+      "en": "Health & body"
+    },
+    "finances": {
+      "pt-BR": "Finanças",
+      "en": "Finances"
+    },
+    "career": {
+      "pt-BR": "Carreira",
+      "en": "Career"
+    },
+    "love": {
+      "pt-BR": "Amor",
+      "en": "Love"
+    },
+    "family": {
+      "pt-BR": "Família",
+      "en": "Family"
+    },
+    "spirituality": {
+      "pt-BR": "Espiritualidade",
+      "en": "Spirituality"
+    },
+    "home": {
+      "pt-BR": "Casa",
+      "en": "Home"
+    },
+    "travel": {
+      "pt-BR": "Viagens",
+      "en": "Travel"
+    },
+    "personal_growth": {
+      "pt-BR": "Crescimento pessoal",
+      "en": "Personal growth"
+    },
+    "leisure": {
+      "pt-BR": "Lazer",
+      "en": "Leisure"
+    }
+  },
+  "pesos": {
+    "focoDoMesFracaoDasFotos": 0.5,
+    "diasSemRepetir": 7,
+    "layouts": [
+      4,
+      6,
+      9
+    ]
+  }
+}

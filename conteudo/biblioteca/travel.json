@@ -442,7 +442,11 @@
           "pt-BR": "Meu planejamento torna a viagem possível.",
           "en": "My planning makes the trip possible."
         }
-      ]
+      ],
+      "metaLugar": {
+        "pt-BR": "Juntar {valor} para viajar {paraLugar} até {mes}",
+        "en": "Save {valor} to travel {paraLugar} by {mes}"
+      }
     },
     {
       "id": "travel.praia",
@@ -461,8 +465,7 @@
           "bali",
           "jericoacoara",
           "nadar no mar",
-          "descansar na praia",
-          "litoral"
+          "descansar na praia"
         ],
         "en": [
           "beach",

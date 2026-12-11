@@ -300,9 +300,10 @@
           "gain weight",
           "bulk",
           "stronger",
-          "push-up",
+          "push up",
           "pushup",
-          "pull-up"
+          "pull up",
+          "pullup"
         ]
       },
       "subtemas": [
@@ -922,8 +923,8 @@
           "relax",
           "saude mental",
           "mente",
-          "bem-estar",
           "bem estar",
+          "bemestar",
           "respirar",
           "meditar para",
           "foco",
@@ -940,8 +941,8 @@
           "calm",
           "burnout",
           "wellbeing",
-          "well-being",
-          "self-care",
+          "well being",
+          "self care",
           "selfcare",
           "relax",
           "drained",
@@ -1078,7 +1079,7 @@
       "id": "health_body.checkup",
       "palavras": {
         "pt-BR": [
-          "check-up",
+          "check up",
           "checkup",
           "consulta",
           "exame",
@@ -1095,7 +1096,7 @@
           "fisioterap"
         ],
         "en": [
-          "check-up",
+          "check up",
           "checkup",
           "doctor",
           "appointment",

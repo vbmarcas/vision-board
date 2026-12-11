@@ -1,0 +1,1222 @@
+{
+  "health_body": [
+    {
+      "pt-BR": "Meu corpo fica mais forte a cada dia.",
+      "en": "My body grows stronger every day."
+    },
+    {
+      "pt-BR": "Eu escolho alimentos que me fazem bem.",
+      "en": "I choose food that nourishes me."
+    },
+    {
+      "pt-BR": "Eu me movimento com alegria.",
+      "en": "I move with joy."
+    },
+    {
+      "pt-BR": "Eu descanso quando meu corpo pede.",
+      "en": "I rest when my body asks for it."
+    },
+    {
+      "pt-BR": "Cada cuidado comigo conta.",
+      "en": "Every bit of self-care counts."
+    },
+    {
+      "pt-BR": "Eu escuto os sinais do meu corpo.",
+      "en": "I listen to my body's signals."
+    },
+    {
+      "pt-BR": "Meu corpo é meu parceiro, e eu cuido dele.",
+      "en": "My body is my partner, and I take care of it."
+    },
+    {
+      "pt-BR": "Eu bebo água e me hidrato ao longo do dia.",
+      "en": "I drink water and stay hydrated through the day."
+    },
+    {
+      "pt-BR": "Eu respiro fundo e relaxo os ombros.",
+      "en": "I breathe deeply and let my shoulders drop."
+    },
+    {
+      "pt-BR": "Eu durmo bem e acordo com energia.",
+      "en": "I sleep well and wake up with energy."
+    },
+    {
+      "pt-BR": "Eu sinto prazer em me exercitar.",
+      "en": "I enjoy exercising."
+    },
+    {
+      "pt-BR": "Eu respeito o meu ritmo.",
+      "en": "I respect my own pace."
+    },
+    {
+      "pt-BR": "Eu escolho me cuidar hoje.",
+      "en": "I choose to take care of myself today."
+    },
+    {
+      "pt-BR": "Eu agradeço ao meu corpo por tudo o que ele faz.",
+      "en": "I thank my body for everything it does."
+    },
+    {
+      "pt-BR": "Eu como com atenção e sem pressa.",
+      "en": "I eat mindfully and without rushing."
+    },
+    {
+      "pt-BR": "Pequenos passos de hoje constroem a minha saúde de amanhã.",
+      "en": "Small steps today build my health tomorrow."
+    },
+    {
+      "pt-BR": "Eu tenho energia para os momentos que importam.",
+      "en": "I have energy for the moments that matter."
+    },
+    {
+      "pt-BR": "Eu me levanto, me alongo e começo o dia com leveza.",
+      "en": "I stand up, stretch and start my day with lightness."
+    },
+    {
+      "pt-BR": "Eu aprecio como me sinto depois de me movimentar.",
+      "en": "I appreciate how I feel after I move."
+    },
+    {
+      "pt-BR": "Eu cuido da minha mente tanto quanto do meu corpo.",
+      "en": "I care for my mind as much as my body."
+    },
+    {
+      "pt-BR": "Eu mereço sentir bem-estar.",
+      "en": "I deserve to feel well."
+    },
+    {
+      "pt-BR": "Eu me dou o descanso de que preciso.",
+      "en": "I give myself the rest I need."
+    },
+    {
+      "pt-BR": "Eu me movo todos os dias, do meu jeito.",
+      "en": "I move every day, in my own way."
+    },
+    {
+      "pt-BR": "Eu faço escolhas que sustentam a minha saúde.",
+      "en": "I make choices that support my health."
+    },
+    {
+      "pt-BR": "Eu cuido de mim com carinho, não com cobrança.",
+      "en": "I care for myself with kindness, not pressure."
+    },
+    {
+      "pt-BR": "Cada refeição é uma chance de me nutrir.",
+      "en": "Every meal is a chance to nourish myself."
+    },
+    {
+      "pt-BR": "Eu construo o meu bem-estar com constância.",
+      "en": "I build my wellbeing with consistency."
+    },
+    {
+      "pt-BR": "Eu me sinto bem na minha pele.",
+      "en": "I feel good in my own skin."
+    },
+    {
+      "pt-BR": "Eu celebro cada pequeno progresso.",
+      "en": "I celebrate every small step of progress."
+    },
+    {
+      "pt-BR": "Eu respiro, relaxo e volto a mim.",
+      "en": "I breathe, relax and return to myself."
+    }
+  ],
+  "finances": [
+    {
+      "pt-BR": "Eu cuido do meu dinheiro com atenção e calma.",
+      "en": "I look after my money with care and calm."
+    },
+    {
+      "pt-BR": "Cada valor guardado me aproxima dos meus planos.",
+      "en": "Every amount I save brings my plans closer."
+    },
+    {
+      "pt-BR": "Eu faço escolhas conscientes com o que ganho.",
+      "en": "I make mindful choices with what I earn."
+    },
+    {
+      "pt-BR": "Eu mereço viver com tranquilidade financeira.",
+      "en": "I deserve to feel at ease with money."
+    },
+    {
+      "pt-BR": "Eu aprendo um pouco mais sobre dinheiro a cada mês.",
+      "en": "I learn a little more about money every month."
+    },
+    {
+      "pt-BR": "Eu sei para onde vai o meu dinheiro.",
+      "en": "I know where my money goes."
+    },
+    {
+      "pt-BR": "Eu planejo hoje o que quero viver amanhã.",
+      "en": "I plan today what I want to live tomorrow."
+    },
+    {
+      "pt-BR": "Eu gasto no que realmente importa para mim.",
+      "en": "I spend on what truly matters to me."
+    },
+    {
+      "pt-BR": "Eu construo minha segurança um passo de cada vez.",
+      "en": "I build my security one step at a time."
+    },
+    {
+      "pt-BR": "Eu tenho uma relação saudável com o dinheiro.",
+      "en": "I have a healthy relationship with money."
+    },
+    {
+      "pt-BR": "Eu valorizo o meu trabalho e o meu tempo.",
+      "en": "I value my work and my time."
+    },
+    {
+      "pt-BR": "Eu olho para as minhas contas sem medo.",
+      "en": "I look at my accounts without fear."
+    },
+    {
+      "pt-BR": "Guardar é um gesto de carinho com o meu futuro.",
+      "en": "Saving is a gesture of kindness toward my future."
+    },
+    {
+      "pt-BR": "Eu faço o meu dinheiro trabalhar a favor dos meus sonhos.",
+      "en": "I make my money work for my dreams."
+    },
+    {
+      "pt-BR": "Eu me organizo para ter menos preocupação.",
+      "en": "I organize myself to worry less."
+    },
+    {
+      "pt-BR": "Eu comemoro cada meta financeira alcançada.",
+      "en": "I celebrate every financial goal I reach."
+    },
+    {
+      "pt-BR": "Eu aprendo com cada decisão que tomo.",
+      "en": "I learn from every decision I make."
+    },
+    {
+      "pt-BR": "Eu me sinto em paz com as minhas finanças.",
+      "en": "I feel at peace with my finances."
+    },
+    {
+      "pt-BR": "Eu abro espaço para novas fontes de renda.",
+      "en": "I make room for new sources of income."
+    },
+    {
+      "pt-BR": "Eu cuido de hoje sem esquecer de amanhã.",
+      "en": "I look after today without forgetting tomorrow."
+    },
+    {
+      "pt-BR": "Eu decido com calma, sem pressa nem culpa.",
+      "en": "I decide calmly, without rush or guilt."
+    },
+    {
+      "pt-BR": "Eu uso o dinheiro como ferramenta para viver bem.",
+      "en": "I use money as a tool to live well."
+    },
+    {
+      "pt-BR": "Eu respeito os meus limites e o meu orçamento.",
+      "en": "I respect my limits and my budget."
+    },
+    {
+      "pt-BR": "Eu sou constante, e a constância me traz tranquilidade.",
+      "en": "I am consistent, and consistency brings me peace of mind."
+    },
+    {
+      "pt-BR": "Eu acredito no valor de começar pequeno.",
+      "en": "I believe in the value of starting small."
+    },
+    {
+      "pt-BR": "Eu escolho a clareza em vez da confusão com o dinheiro.",
+      "en": "I choose clarity over confusion with money."
+    },
+    {
+      "pt-BR": "Eu mereço descansar ao saber que preparo o meu futuro.",
+      "en": "I deserve to rest knowing I am preparing my future."
+    },
+    {
+      "pt-BR": "Eu cultivo uma mentalidade de cuidado e de abundância.",
+      "en": "I cultivate a mindset of care and abundance."
+    },
+    {
+      "pt-BR": "Cada passo financeiro que dou é uma vitória.",
+      "en": "Every financial step I take is a win."
+    },
+    {
+      "pt-BR": "Eu estou no controle das minhas escolhas.",
+      "en": "I am in charge of my choices."
+    }
+  ],
+  "career": [
+    {
+      "pt-BR": "Eu faço meu trabalho com presença e cuidado.",
+      "en": "I do my work with presence and care."
+    },
+    {
+      "pt-BR": "Eu reconheço o valor do que eu entrego.",
+      "en": "I recognize the value of what I deliver."
+    },
+    {
+      "pt-BR": "Cada dia de estudo amplia meus caminhos.",
+      "en": "Every day of learning opens new paths for me."
+    },
+    {
+      "pt-BR": "Eu me comunico com clareza e confiança.",
+      "en": "I speak with clarity and confidence."
+    },
+    {
+      "pt-BR": "Eu dou um passo de cada vez na minha carreira.",
+      "en": "I take my career one step at a time."
+    },
+    {
+      "pt-BR": "Eu cresço com cada desafio que assumo.",
+      "en": "I grow with every challenge I take on."
+    },
+    {
+      "pt-BR": "Meu trabalho tem propósito.",
+      "en": "My work has purpose."
+    },
+    {
+      "pt-BR": "Eu mereço reconhecimento pelo que faço.",
+      "en": "I deserve to be recognized for what I do."
+    },
+    {
+      "pt-BR": "Eu aprendo rápido e com curiosidade.",
+      "en": "I learn quickly and with curiosity."
+    },
+    {
+      "pt-BR": "Eu confio nas minhas decisões profissionais.",
+      "en": "I trust my professional decisions."
+    },
+    {
+      "pt-BR": "Eu busco oportunidades que combinam comigo.",
+      "en": "I seek opportunities that suit me."
+    },
+    {
+      "pt-BR": "Eu mostro o meu valor com calma e segurança.",
+      "en": "I show my worth with calm and assurance."
+    },
+    {
+      "pt-BR": "Eu organizo o meu dia com foco e leveza.",
+      "en": "I organize my day with focus and ease."
+    },
+    {
+      "pt-BR": "Eu escolho o que é prioridade.",
+      "en": "I choose what is a priority."
+    },
+    {
+      "pt-BR": "Eu construo relações profissionais sinceras.",
+      "en": "I build honest professional relationships."
+    },
+    {
+      "pt-BR": "Eu peço o que preciso com respeito e clareza.",
+      "en": "I ask for what I need with respect and clarity."
+    },
+    {
+      "pt-BR": "Eu sou capaz de ir além do que já fiz.",
+      "en": "I am capable of going beyond what I have done."
+    },
+    {
+      "pt-BR": "Meus resultados refletem o meu esforço.",
+      "en": "My results reflect my effort."
+    },
+    {
+      "pt-BR": "Eu me preparo hoje para a oportunidade de amanhã.",
+      "en": "I prepare today for tomorrow's opportunity."
+    },
+    {
+      "pt-BR": "Eu equilibro trabalho e vida com gentileza.",
+      "en": "I balance work and life with gentleness."
+    },
+    {
+      "pt-BR": "Eu celebro cada conquista, grande ou pequena.",
+      "en": "I celebrate every achievement, big or small."
+    },
+    {
+      "pt-BR": "Eu aprendo com os erros e sigo em frente.",
+      "en": "I learn from mistakes and keep going."
+    },
+    {
+      "pt-BR": "Eu inspiro confiança por onde passo.",
+      "en": "I inspire trust wherever I go."
+    },
+    {
+      "pt-BR": "Eu me orgulho do trabalho que estou construindo.",
+      "en": "I am proud of the work I am building."
+    },
+    {
+      "pt-BR": "Eu trabalho com paixão e sem me esquecer de mim.",
+      "en": "I work with passion without forgetting myself."
+    },
+    {
+      "pt-BR": "Eu transformo desafios em aprendizado.",
+      "en": "I turn challenges into learning."
+    },
+    {
+      "pt-BR": "Eu confio no meu talento.",
+      "en": "I trust my talent."
+    },
+    {
+      "pt-BR": "Eu sigo uma direção que faz sentido para mim.",
+      "en": "I follow a direction that makes sense to me."
+    },
+    {
+      "pt-BR": "Eu uso o meu tempo com intenção.",
+      "en": "I use my time with intention."
+    },
+    {
+      "pt-BR": "Eu tenho muito a oferecer.",
+      "en": "I have a lot to offer."
+    }
+  ],
+  "love": [
+    {
+      "pt-BR": "Eu me trato com o mesmo carinho que ofereço a quem amo.",
+      "en": "I treat myself with the same kindness I offer the people I love."
+    },
+    {
+      "pt-BR": "Eu escolho relações que me fazem bem.",
+      "en": "I choose relationships that are good for me."
+    },
+    {
+      "pt-BR": "Meu coração tem espaço para receber amor.",
+      "en": "My heart has room to receive love."
+    },
+    {
+      "pt-BR": "Eu cultivo o amor nos pequenos gestos.",
+      "en": "I nurture love in small gestures."
+    },
+    {
+      "pt-BR": "Eu falo com sinceridade e afeto.",
+      "en": "I speak with honesty and warmth."
+    },
+    {
+      "pt-BR": "Eu mereço um amor que me faz bem.",
+      "en": "I deserve a love that does me good."
+    },
+    {
+      "pt-BR": "Eu me aceito como sou, e sigo crescendo.",
+      "en": "I accept myself as I am, and keep growing."
+    },
+    {
+      "pt-BR": "Eu escuto com atenção e respondo com carinho.",
+      "en": "I listen with attention and respond with warmth."
+    },
+    {
+      "pt-BR": "Eu coloco limites com gentileza.",
+      "en": "I set boundaries with kindness."
+    },
+    {
+      "pt-BR": "Eu me valorizo em qualquer relação.",
+      "en": "I value myself in every relationship."
+    },
+    {
+      "pt-BR": "Eu me abro para o amor com leveza.",
+      "en": "I open myself to love with lightness."
+    },
+    {
+      "pt-BR": "Eu perdoo e me liberto do que pesa.",
+      "en": "I forgive and free myself from what weighs on me."
+    },
+    {
+      "pt-BR": "Eu me escolho todos os dias.",
+      "en": "I choose myself every day."
+    },
+    {
+      "pt-BR": "Eu aprecio o amor que já existe na minha vida.",
+      "en": "I appreciate the love that already exists in my life."
+    },
+    {
+      "pt-BR": "Eu demonstro afeto sem medo.",
+      "en": "I show affection without fear."
+    },
+    {
+      "pt-BR": "Eu construo vínculos baseados em respeito.",
+      "en": "I build bonds based on respect."
+    },
+    {
+      "pt-BR": "Eu sou capaz de amar e de receber amor.",
+      "en": "I am able to love and be loved."
+    },
+    {
+      "pt-BR": "Eu me divirto ao lado de quem eu amo.",
+      "en": "I have fun beside the people I love."
+    },
+    {
+      "pt-BR": "Eu me comunico com calma, mesmo quando é difícil.",
+      "en": "I communicate calmly, even when it is hard."
+    },
+    {
+      "pt-BR": "Eu mereço respeito e carinho.",
+      "en": "I deserve respect and kindness."
+    },
+    {
+      "pt-BR": "Eu confio no meu coração.",
+      "en": "I trust my heart."
+    },
+    {
+      "pt-BR": "Eu cuido dos meus afetos com atenção.",
+      "en": "I tend to my relationships with attention."
+    },
+    {
+      "pt-BR": "Eu celebro as pequenas alegrias a dois e a sós.",
+      "en": "I celebrate small joys, together and alone."
+    },
+    {
+      "pt-BR": "Eu sou suficiente como sou.",
+      "en": "I am enough as I am."
+    },
+    {
+      "pt-BR": "Eu escolho a presença em vez da pressa.",
+      "en": "I choose presence over hurry."
+    },
+    {
+      "pt-BR": "Eu agradeço pelas pessoas que me querem bem.",
+      "en": "I am thankful for the people who care for me."
+    },
+    {
+      "pt-BR": "Eu me cuido para poder amar melhor.",
+      "en": "I care for myself so I can love better."
+    },
+    {
+      "pt-BR": "Eu me permito sentir e expressar o que sinto.",
+      "en": "I allow myself to feel and express what I feel."
+    },
+    {
+      "pt-BR": "Cada dia me aproxima de relações mais leves.",
+      "en": "Every day brings me closer to lighter relationships."
+    },
+    {
+      "pt-BR": "O amor começa em mim.",
+      "en": "Love begins within me."
+    }
+  ],
+  "family": [
+    {
+      "pt-BR": "Eu estou presente nos momentos com a minha família.",
+      "en": "I am present in my moments with my family."
+    },
+    {
+      "pt-BR": "Minha casa tem espaço para conversa e riso.",
+      "en": "My home has room for talk and laughter."
+    },
+    {
+      "pt-BR": "Eu cuido de quem eu amo e também de mim.",
+      "en": "I care for the people I love, and for myself too."
+    },
+    {
+      "pt-BR": "Eu crio memórias boas com quem importa.",
+      "en": "I create good memories with the people who matter."
+    },
+    {
+      "pt-BR": "Eu escuto com paciência e falo com carinho.",
+      "en": "I listen with patience and speak with kindness."
+    },
+    {
+      "pt-BR": "Eu valorizo o tempo que passo com a minha família.",
+      "en": "I value the time I spend with my family."
+    },
+    {
+      "pt-BR": "Eu ofereço presença, e não só tarefas.",
+      "en": "I offer presence, not just tasks."
+    },
+    {
+      "pt-BR": "Eu demonstro o meu carinho com palavras e gestos.",
+      "en": "I show my love with words and gestures."
+    },
+    {
+      "pt-BR": "Eu respeito o jeito de cada pessoa da minha família.",
+      "en": "I respect each person in my family just as they are."
+    },
+    {
+      "pt-BR": "Eu faço o meu melhor, e isso basta.",
+      "en": "I do my best, and that is enough."
+    },
+    {
+      "pt-BR": "Eu crio rituais simples que nos aproximam.",
+      "en": "I create simple rituals that bring us closer."
+    },
+    {
+      "pt-BR": "Eu agradeço por quem caminha comigo.",
+      "en": "I am grateful for those who walk beside me."
+    },
+    {
+      "pt-BR": "Eu resolvo conflitos com calma e respeito.",
+      "en": "I resolve conflicts with calm and respect."
+    },
+    {
+      "pt-BR": "Eu me permito rir com a minha família.",
+      "en": "I allow myself to laugh with my family."
+    },
+    {
+      "pt-BR": "Eu cuido da minha família sem me esquecer de mim.",
+      "en": "I care for my family without forgetting myself."
+    },
+    {
+      "pt-BR": "Eu faço da minha casa um lugar acolhedor.",
+      "en": "I make my home a welcoming place."
+    },
+    {
+      "pt-BR": "Eu aprendo com cada pessoa da minha família.",
+      "en": "I learn from every person in my family."
+    },
+    {
+      "pt-BR": "Eu sou paciente nos dias difíceis.",
+      "en": "I am patient on the hard days."
+    },
+    {
+      "pt-BR": "Eu celebro as conquistas de quem eu amo.",
+      "en": "I celebrate the achievements of the people I love."
+    },
+    {
+      "pt-BR": "Eu dedico atenção total aos momentos em família.",
+      "en": "I give my full attention to family moments."
+    },
+    {
+      "pt-BR": "Eu estou construindo laços fortes e saudáveis.",
+      "en": "I am building strong, healthy bonds."
+    },
+    {
+      "pt-BR": "Eu peço ajuda e aceito ajuda.",
+      "en": "I ask for help and accept help."
+    },
+    {
+      "pt-BR": "Eu deixo boas lembranças por onde passo.",
+      "en": "I leave good memories wherever I go."
+    },
+    {
+      "pt-BR": "Eu coloco limites com amor.",
+      "en": "I set boundaries with love."
+    },
+    {
+      "pt-BR": "Eu acolho a minha história familiar.",
+      "en": "I embrace my family story."
+    },
+    {
+      "pt-BR": "Eu planejo um tempo para estar junto.",
+      "en": "I plan time to be together."
+    },
+    {
+      "pt-BR": "Eu me importo com os pequenos detalhes do dia a dia.",
+      "en": "I care about the small details of daily life."
+    },
+    {
+      "pt-BR": "O amor da minha família me fortalece.",
+      "en": "My family's love strengthens me."
+    },
+    {
+      "pt-BR": "Eu escolho a gentileza em casa.",
+      "en": "I choose kindness at home."
+    },
+    {
+      "pt-BR": "Eu aproveito cada fase da vida em família.",
+      "en": "I enjoy every stage of family life."
+    }
+  ],
+  "spirituality": [
+    {
+      "pt-BR": "Eu encontro silêncio dentro de mim.",
+      "en": "I find stillness within me."
+    },
+    {
+      "pt-BR": "Eu agradeço pelo que já tenho.",
+      "en": "I am grateful for what I already have."
+    },
+    {
+      "pt-BR": "Eu me conecto com o que dá sentido à minha vida.",
+      "en": "I connect with what gives my life meaning."
+    },
+    {
+      "pt-BR": "Cada respiração me traz de volta ao presente.",
+      "en": "Each breath brings me back to the present."
+    },
+    {
+      "pt-BR": "Eu confio no meu caminho, um dia de cada vez.",
+      "en": "I trust my path, one day at a time."
+    },
+    {
+      "pt-BR": "Eu me permito parar e sentir.",
+      "en": "I allow myself to stop and feel."
+    },
+    {
+      "pt-BR": "Eu vivo o agora com presença.",
+      "en": "I live the present with awareness."
+    },
+    {
+      "pt-BR": "Eu cultivo a paz dentro de mim.",
+      "en": "I cultivate peace within me."
+    },
+    {
+      "pt-BR": "Eu me conecto com algo maior do que eu.",
+      "en": "I connect with something greater than myself."
+    },
+    {
+      "pt-BR": "Eu acolho o que sinto, sem me julgar.",
+      "en": "I welcome what I feel without judging myself."
+    },
+    {
+      "pt-BR": "Eu solto o que não posso controlar.",
+      "en": "I release what I cannot control."
+    },
+    {
+      "pt-BR": "Eu confio no tempo das coisas.",
+      "en": "I trust the timing of things."
+    },
+    {
+      "pt-BR": "Eu escuto a minha intuição.",
+      "en": "I listen to my intuition."
+    },
+    {
+      "pt-BR": "Eu agradeço por cada novo dia.",
+      "en": "I give thanks for each new day."
+    },
+    {
+      "pt-BR": "Eu me renovo a cada respiração.",
+      "en": "I renew myself with every breath."
+    },
+    {
+      "pt-BR": "Eu percebo a beleza nas coisas simples.",
+      "en": "I notice the beauty in simple things."
+    },
+    {
+      "pt-BR": "Eu vivo de acordo com os meus valores.",
+      "en": "I live in line with my values."
+    },
+    {
+      "pt-BR": "Eu abro o meu coração para a vida.",
+      "en": "I open my heart to life."
+    },
+    {
+      "pt-BR": "Eu me perdoo e sigo adiante.",
+      "en": "I forgive myself and move forward."
+    },
+    {
+      "pt-BR": "Eu estou em paz com quem eu sou.",
+      "en": "I am at peace with who I am."
+    },
+    {
+      "pt-BR": "Eu volto ao meu centro quando preciso.",
+      "en": "I return to my center when I need to."
+    },
+    {
+      "pt-BR": "Eu semeio intenções boas todos os dias.",
+      "en": "I plant good intentions every day."
+    },
+    {
+      "pt-BR": "Eu me conecto com a natureza e me renovo.",
+      "en": "I connect with nature and renew myself."
+    },
+    {
+      "pt-BR": "Eu reservo um momento do dia só para mim.",
+      "en": "I set aside a moment of the day just for me."
+    },
+    {
+      "pt-BR": "Eu confio no processo da vida.",
+      "en": "I trust the process of life."
+    },
+    {
+      "pt-BR": "Eu recebo o que é bom com gratidão.",
+      "en": "I receive what is good with gratitude."
+    },
+    {
+      "pt-BR": "Eu cuido do meu mundo interior com carinho.",
+      "en": "I tend to my inner world with care."
+    },
+    {
+      "pt-BR": "Eu sinto que algo maior me acolhe.",
+      "en": "I feel held by something greater."
+    },
+    {
+      "pt-BR": "Eu escolho a calma neste momento.",
+      "en": "I choose calm in this moment."
+    },
+    {
+      "pt-BR": "Eu sou parte de algo grande e belo.",
+      "en": "I am part of something grand and beautiful."
+    }
+  ],
+  "home": [
+    {
+      "pt-BR": "Minha casa é um lugar de paz.",
+      "en": "My home is a place of peace."
+    },
+    {
+      "pt-BR": "Eu organizo meu espaço com calma.",
+      "en": "I organize my space calmly."
+    },
+    {
+      "pt-BR": "Eu cuido do lugar onde eu vivo.",
+      "en": "I take care of the place where I live."
+    },
+    {
+      "pt-BR": "Cada canto da minha casa tem a minha cara.",
+      "en": "Every corner of my home reflects who I am."
+    },
+    {
+      "pt-BR": "Eu dou passos firmes rumo à casa que eu quero.",
+      "en": "I take steady steps toward the home I want."
+    },
+    {
+      "pt-BR": "Eu volto para casa e sinto acolhimento.",
+      "en": "I come home and feel welcome."
+    },
+    {
+      "pt-BR": "Eu mereço viver em um lugar que me faz bem.",
+      "en": "I deserve to live in a place that does me good."
+    },
+    {
+      "pt-BR": "Eu transformo o meu espaço aos poucos, com prazer.",
+      "en": "I transform my space little by little, with pleasure."
+    },
+    {
+      "pt-BR": "Eu mantenho a casa leve e organizada.",
+      "en": "I keep my home light and tidy."
+    },
+    {
+      "pt-BR": "Eu crio um ambiente que me inspira.",
+      "en": "I create an environment that inspires me."
+    },
+    {
+      "pt-BR": "Eu agradeço pelo teto que me abriga.",
+      "en": "I am thankful for the roof that shelters me."
+    },
+    {
+      "pt-BR": "Eu faço da minha casa um refúgio.",
+      "en": "I make my home a refuge."
+    },
+    {
+      "pt-BR": "Eu escolho com intenção o que entra na minha casa.",
+      "en": "I choose with intention what comes into my home."
+    },
+    {
+      "pt-BR": "Eu cuido das minhas plantas e elas cuidam de mim.",
+      "en": "I tend to my plants and they tend to me."
+    },
+    {
+      "pt-BR": "Eu aproveito a minha casa como um lugar de descanso.",
+      "en": "I enjoy my home as a place of rest."
+    },
+    {
+      "pt-BR": "Eu arrumo um cantinho de cada vez.",
+      "en": "I tidy one little corner at a time."
+    },
+    {
+      "pt-BR": "Eu mereço um espaço bonito e confortável.",
+      "en": "I deserve a beautiful, comfortable space."
+    },
+    {
+      "pt-BR": "Eu preparo o meu lar para receber boas visitas e bons momentos.",
+      "en": "I prepare my home to welcome good visits and good moments."
+    },
+    {
+      "pt-BR": "Eu sinto orgulho do meu espaço.",
+      "en": "I feel proud of my space."
+    },
+    {
+      "pt-BR": "Eu deixo a luz entrar na minha casa.",
+      "en": "I let the light into my home."
+    },
+    {
+      "pt-BR": "Eu planejo com calma o lar dos meus sonhos.",
+      "en": "I calmly plan the home of my dreams."
+    },
+    {
+      "pt-BR": "Eu tenho segurança e paz dentro de casa.",
+      "en": "I feel safe and at peace at home."
+    },
+    {
+      "pt-BR": "Eu valorizo os pequenos rituais do meu lar.",
+      "en": "I value the small rituals of my home."
+    },
+    {
+      "pt-BR": "Eu me liberto do que não uso mais.",
+      "en": "I free myself from what I no longer use."
+    },
+    {
+      "pt-BR": "Eu guardo para o meu lar com carinho.",
+      "en": "I save for my home with care."
+    },
+    {
+      "pt-BR": "Meu espaço reflete quem eu sou.",
+      "en": "My space reflects who I am."
+    },
+    {
+      "pt-BR": "Eu crio um canto só meu.",
+      "en": "I create a corner that is just mine."
+    },
+    {
+      "pt-BR": "Eu transformo a minha casa em um lugar acolhedor.",
+      "en": "I turn my house into a welcoming place."
+    },
+    {
+      "pt-BR": "Eu cuido do meu lar e o meu lar cuida de mim.",
+      "en": "I care for my home and my home cares for me."
+    },
+    {
+      "pt-BR": "Eu me sinto em casa onde eu estou.",
+      "en": "I feel at home where I am."
+    }
+  ],
+  "travel": [
+    {
+      "pt-BR": "Eu planejo minhas viagens com alegria.",
+      "en": "I plan my trips with joy."
+    },
+    {
+      "pt-BR": "Cada passo de hoje me aproxima do lugar que eu quero conhecer.",
+      "en": "Every step today brings me closer to the place I want to see."
+    },
+    {
+      "pt-BR": "Eu me abro para novas paisagens e culturas.",
+      "en": "I open myself to new places and cultures."
+    },
+    {
+      "pt-BR": "Eu guardo com carinho para a minha próxima viagem.",
+      "en": "I save with care for my next trip."
+    },
+    {
+      "pt-BR": "O mundo é grande e eu tenho curiosidade por ele.",
+      "en": "The world is wide, and I am curious about it."
+    },
+    {
+      "pt-BR": "Eu me permito explorar o que ainda não conheço.",
+      "en": "I allow myself to explore what I do not yet know."
+    },
+    {
+      "pt-BR": "Eu viajo com leveza e curiosidade.",
+      "en": "I travel with lightness and curiosity."
+    },
+    {
+      "pt-BR": "Eu mereço dias de descanso e descobertas.",
+      "en": "I deserve days of rest and discovery."
+    },
+    {
+      "pt-BR": "Eu confio em mim para me adaptar ao novo.",
+      "en": "I trust myself to adapt to the new."
+    },
+    {
+      "pt-BR": "Eu aproveito o caminho tanto quanto o destino.",
+      "en": "I enjoy the journey as much as the destination."
+    },
+    {
+      "pt-BR": "Eu me encanto com lugares e pessoas novas.",
+      "en": "I am delighted by new places and people."
+    },
+    {
+      "pt-BR": "Eu junto lembranças em cada lugar que visito.",
+      "en": "I gather memories in every place I visit."
+    },
+    {
+      "pt-BR": "Eu me preparo com calma para cada aventura.",
+      "en": "I prepare calmly for every adventure."
+    },
+    {
+      "pt-BR": "Eu me sinto livre quando exploro.",
+      "en": "I feel free when I explore."
+    },
+    {
+      "pt-BR": "Eu me vejo vivendo a viagem que eu sonhei.",
+      "en": "I see myself living the trip I dreamed of."
+    },
+    {
+      "pt-BR": "Eu aprendo com cada cultura que conheço.",
+      "en": "I learn from every culture I meet."
+    },
+    {
+      "pt-BR": "Eu me permito sair da rotina.",
+      "en": "I allow myself to step out of my routine."
+    },
+    {
+      "pt-BR": "Eu respiro fundo e me abro para o inesperado.",
+      "en": "I breathe deeply and open myself to the unexpected."
+    },
+    {
+      "pt-BR": "Eu mereço viver experiências que me emocionam.",
+      "en": "I deserve to live experiences that move me."
+    },
+    {
+      "pt-BR": "Eu planejo com cuidado e viajo com tranquilidade.",
+      "en": "I plan with care and travel with peace of mind."
+    },
+    {
+      "pt-BR": "Eu me conecto com o mundo ao meu redor.",
+      "en": "I connect with the world around me."
+    },
+    {
+      "pt-BR": "Eu organizo o que preciso para viajar com leveza.",
+      "en": "I organize what I need to travel lightly."
+    },
+    {
+      "pt-BR": "Eu transformo o meu sonho de viajar em um plano.",
+      "en": "I turn my dream of traveling into a plan."
+    },
+    {
+      "pt-BR": "Pensar na próxima viagem me enche de alegria.",
+      "en": "Thinking about my next trip fills me with joy."
+    },
+    {
+      "pt-BR": "Eu tenho coragem de ir mais longe.",
+      "en": "I have the courage to go further."
+    },
+    {
+      "pt-BR": "Eu guardo cada momento com gratidão.",
+      "en": "I keep every moment with gratitude."
+    },
+    {
+      "pt-BR": "Eu escolho experiências em vez de pressa.",
+      "en": "I choose experiences over hurry."
+    },
+    {
+      "pt-BR": "Eu me sinto em casa em qualquer lugar do mundo.",
+      "en": "I feel at home anywhere in the world."
+    },
+    {
+      "pt-BR": "Eu abro caminhos, e os caminhos se abrem para mim.",
+      "en": "I open paths, and paths open for me."
+    },
+    {
+      "pt-BR": "Viajar amplia o meu olhar.",
+      "en": "Travel widens my view."
+    }
+  ],
+  "personal_growth": [
+    {
+      "pt-BR": "Eu aprendo algo novo a cada dia.",
+      "en": "I learn something new every day."
+    },
+    {
+      "pt-BR": "Eu cumpro as promessas que faço a mim.",
+      "en": "I keep the promises I make to myself."
+    },
+    {
+      "pt-BR": "Eu respeito o meu ritmo e sigo em frente.",
+      "en": "I honor my pace and keep moving forward."
+    },
+    {
+      "pt-BR": "Eu confio na minha capacidade de mudar.",
+      "en": "I trust my ability to change."
+    },
+    {
+      "pt-BR": "Pequenos hábitos constroem quem eu sou.",
+      "en": "Small habits shape who I am."
+    },
+    {
+      "pt-BR": "Eu sou capaz de aprender qualquer coisa com tempo e prática.",
+      "en": "I am able to learn anything with time and practice."
+    },
+    {
+      "pt-BR": "Eu me dou permissão para recomeçar.",
+      "en": "I give myself permission to begin again."
+    },
+    {
+      "pt-BR": "Eu enfrento os desafios com coragem.",
+      "en": "I face challenges with courage."
+    },
+    {
+      "pt-BR": "Eu aprendo com os meus erros.",
+      "en": "I learn from my mistakes."
+    },
+    {
+      "pt-BR": "Eu assumo um compromisso comigo todos os dias.",
+      "en": "I commit to myself every day."
+    },
+    {
+      "pt-BR": "Eu avanço um pouco a cada dia.",
+      "en": "I move forward a little every day."
+    },
+    {
+      "pt-BR": "Eu escolho o crescimento em vez do medo.",
+      "en": "I choose growth over fear."
+    },
+    {
+      "pt-BR": "Eu me conheço mais a cada dia.",
+      "en": "I get to know myself more every day."
+    },
+    {
+      "pt-BR": "Eu confio no meu processo.",
+      "en": "I trust my process."
+    },
+    {
+      "pt-BR": "Eu comemoro a pessoa que estou me tornando.",
+      "en": "I celebrate who I am becoming."
+    },
+    {
+      "pt-BR": "Eu tenho curiosidade pelo que ainda posso ser.",
+      "en": "I am curious about who I can still become."
+    },
+    {
+      "pt-BR": "Eu cuido da minha mente com leituras e boas conversas.",
+      "en": "I nurture my mind with reading and good conversations."
+    },
+    {
+      "pt-BR": "Eu faço o que preciso, mesmo quando não estou com vontade.",
+      "en": "I do what I need to, even when I don't feel like it."
+    },
+    {
+      "pt-BR": "Eu sou constante, e a constância me leva longe.",
+      "en": "I am consistent, and consistency takes me far."
+    },
+    {
+      "pt-BR": "Eu me liberto de crenças que me limitam.",
+      "en": "I free myself from beliefs that limit me."
+    },
+    {
+      "pt-BR": "Eu me orgulho de cada passo que dou.",
+      "en": "I am proud of every step I take."
+    },
+    {
+      "pt-BR": "Eu escolho a minha atenção com cuidado.",
+      "en": "I choose my attention with care."
+    },
+    {
+      "pt-BR": "Eu me expresso com confiança.",
+      "en": "I express myself with confidence."
+    },
+    {
+      "pt-BR": "Eu transformo ideias em ação.",
+      "en": "I turn ideas into action."
+    },
+    {
+      "pt-BR": "Eu me permito ser iniciante.",
+      "en": "I allow myself to be a beginner."
+    },
+    {
+      "pt-BR": "Eu me dedico ao que importa para mim.",
+      "en": "I dedicate myself to what matters to me."
+    },
+    {
+      "pt-BR": "Eu tenho paciência comigo no processo.",
+      "en": "I am patient with myself in the process."
+    },
+    {
+      "pt-BR": "Eu mereço o tempo que invisto em mim.",
+      "en": "I deserve the time I invest in myself."
+    },
+    {
+      "pt-BR": "Eu cresço quando saio da zona de conforto.",
+      "en": "I grow when I step out of my comfort zone."
+    },
+    {
+      "pt-BR": "Eu me escolho e me desenvolvo todos os dias.",
+      "en": "I choose myself and grow every day."
+    }
+  ],
+  "leisure": [
+    {
+      "pt-BR": "Eu tenho tempo para o que me dá alegria.",
+      "en": "I make time for what brings me joy."
+    },
+    {
+      "pt-BR": "Eu me permito descansar e brincar.",
+      "en": "I allow myself to rest and play."
+    },
+    {
+      "pt-BR": "Eu celebro os bons momentos com amigos.",
+      "en": "I celebrate good moments with friends."
+    },
+    {
+      "pt-BR": "Eu deixo a criatividade fluir.",
+      "en": "I let my creativity flow."
+    },
+    {
+      "pt-BR": "O ar livre renova a minha energia.",
+      "en": "Being outdoors renews my energy."
+    },
+    {
+      "pt-BR": "Eu mereço me divertir sem culpa.",
+      "en": "I deserve to have fun without guilt."
+    },
+    {
+      "pt-BR": "Eu aproveito os momentos leves da vida.",
+      "en": "I enjoy the light moments of life."
+    },
+    {
+      "pt-BR": "Eu crio por prazer.",
+      "en": "I create for pleasure."
+    },
+    {
+      "pt-BR": "Eu me permito rir alto.",
+      "en": "I allow myself to laugh out loud."
+    },
+    {
+      "pt-BR": "Eu valorizo o meu tempo livre.",
+      "en": "I value my free time."
+    },
+    {
+      "pt-BR": "Eu escolho atividades que me fazem bem.",
+      "en": "I choose activities that do me good."
+    },
+    {
+      "pt-BR": "Eu cultivo amizades que me alegram.",
+      "en": "I nurture friendships that make me happy."
+    },
+    {
+      "pt-BR": "Eu danço, canto e me movimento como me sinto.",
+      "en": "I dance, sing and move the way I feel."
+    },
+    {
+      "pt-BR": "Eu me dou permissão para fazer nada de vez em quando.",
+      "en": "I give myself permission to do nothing now and then."
+    },
+    {
+      "pt-BR": "A música me traz alegria e calma.",
+      "en": "Music brings me joy and calm."
+    },
+    {
+      "pt-BR": "Eu me divirto aprendendo algo novo.",
+      "en": "I have fun learning something new."
+    },
+    {
+      "pt-BR": "Eu reservo tempo para os meus hobbies.",
+      "en": "I set aside time for my hobbies."
+    },
+    {
+      "pt-BR": "Eu aproveito o sol, o vento e o céu.",
+      "en": "I enjoy the sun, the wind and the sky."
+    },
+    {
+      "pt-BR": "Eu faço pausas que me renovam.",
+      "en": "I take breaks that renew me."
+    },
+    {
+      "pt-BR": "Eu me presenteio com momentos só meus.",
+      "en": "I gift myself moments that are just mine."
+    },
+    {
+      "pt-BR": "Eu me expresso de forma livre e criativa.",
+      "en": "I express myself freely and creatively."
+    },
+    {
+      "pt-BR": "Eu aprecio os pequenos prazeres do dia.",
+      "en": "I appreciate the small pleasures of the day."
+    },
+    {
+      "pt-BR": "Eu me reúno com quem me faz rir.",
+      "en": "I gather with people who make me laugh."
+    },
+    {
+      "pt-BR": "Eu me permito brincar como criança.",
+      "en": "I allow myself to play like a child."
+    },
+    {
+      "pt-BR": "Eu saboreio o que eu como e o que eu vivo.",
+      "en": "I savor what I eat and what I live."
+    },
+    {
+      "pt-BR": "Eu me dedico ao que me enche de vida.",
+      "en": "I devote myself to what fills me with life."
+    },
+    {
+      "pt-BR": "Eu me sinto leve quando me divirto.",
+      "en": "I feel light when I have fun."
+    },
+    {
+      "pt-BR": "Eu faço do meu tempo livre um presente.",
+      "en": "I make my free time a gift."
+    },
+    {
+      "pt-BR": "Eu me jogo em novas experiências.",
+      "en": "I dive into new experiences."
+    },
+    {
+      "pt-BR": "Eu equilibro obrigação e prazer.",
+      "en": "I balance duty and pleasure."
+    }
+  ]
+}

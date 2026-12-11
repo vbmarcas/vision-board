@@ -1,0 +1,417 @@
+{
+  "habito": {
+    "fraco": [
+      {
+        "pt-BR": "{habito} pesou nesta semana, e tudo bem. Que tal reduzir para {vezes} por semana, só para voltar com leveza?",
+        "en": "{habito} felt heavy this week, and that's okay. How about {vezes} a week, just to ease back in?"
+      },
+      {
+        "pt-BR": "Uma semana puxada acontece. Sugerimos começar menor com {habito}: {vezes} por semana.",
+        "en": "A tough week happens. We suggest starting smaller with {habito}: {vezes} a week."
+      },
+      {
+        "pt-BR": "Vamos facilitar? Com {habito} em {vezes} por semana, fica mais fácil manter o ritmo.",
+        "en": "Shall we make it easier? With {habito} at {vezes} a week, it's easier to keep your rhythm."
+      },
+      {
+        "pt-BR": "Menos pode ser mais. {habito} em {vezes} por semana ainda é um passo real.",
+        "en": "Less can be more. {habito} {vezes} times a week is still a real step."
+      }
+    ],
+    "medio": [
+      {
+        "pt-BR": "Você manteve {habito} em boa parte da semana. Vale seguir no mesmo ritmo.",
+        "en": "You kept up {habito} for much of the week. It's worth staying at the same pace."
+      },
+      {
+        "pt-BR": "{habito} está encontrando o seu lugar. Siga como está e observe o que ajuda.",
+        "en": "{habito} is finding its place. Keep going as it is and notice what helps."
+      },
+      {
+        "pt-BR": "Bom ritmo com {habito}. Mantenha em {vezes} por semana e celebre o que já fez.",
+        "en": "Good rhythm with {habito}. Keep it at {vezes} a week and celebrate what you've done."
+      },
+      {
+        "pt-BR": "Cada vez que você fez {habito} contou. Vamos manter o plano.",
+        "en": "Every time you did {habito} counted. Let's keep the plan."
+      }
+    ],
+    "forte": [
+      {
+        "pt-BR": "Que semana! {habito} foi quase todo dia. Aproveite essa conquista.",
+        "en": "What a week! {habito} happened almost every day. Enjoy that win."
+      },
+      {
+        "pt-BR": "Você cuidou muito bem de {habito}. Isso mostra o seu compromisso com você.",
+        "en": "You looked after {habito} really well. That shows your commitment to yourself."
+      },
+      {
+        "pt-BR": "{habito} virou parte da sua rotina. Respire e comemore.",
+        "en": "{habito} has become part of your routine. Take a breath and celebrate."
+      },
+      {
+        "pt-BR": "Constância de verdade com {habito}. O seu esforço está aparecendo.",
+        "en": "Real consistency with {habito}. Your effort is showing."
+      }
+    ],
+    "forteSobe": [
+      {
+        "pt-BR": "Depois de três semanas firmes, {habito} pode subir um pouco: que tal {vezes} por semana?",
+        "en": "After three steady weeks, {habito} could go up a little: how about {vezes} a week?"
+      },
+      {
+        "pt-BR": "Que tal um próximo degrau? {habito} em {vezes} por semana, se fizer sentido para você.",
+        "en": "Ready for the next step? {habito} at {vezes} a week, if it feels right to you."
+      },
+      {
+        "pt-BR": "Sua constância abre espaço para mais. Se quiser, aumente {habito} para {vezes} por semana.",
+        "en": "Your consistency opens room for more. If you like, raise {habito} to {vezes} a week."
+      }
+    ]
+  },
+  "motivos": {
+    "saude": {
+      "palavras": {
+        "pt-BR": [
+          "doente",
+          "doenca",
+          "gripe",
+          "resfriad",
+          "dores",
+          "dor de",
+          "dor no",
+          "dor na",
+          "com dor",
+          "machuc",
+          "lesao",
+          "febre",
+          "cirurgia",
+          "consulta",
+          "saude",
+          "internad",
+          "virose",
+          "covid",
+          "dente",
+          "enxaqueca"
+        ],
+        "en": [
+          "sick",
+          "illness",
+          "flu",
+          "pain",
+          "hurt",
+          "injury",
+          "fever",
+          "surgery",
+          "doctor",
+          "health",
+          "hospital",
+          "migraine",
+          "covid"
+        ]
+      },
+      "sugestoes": [
+        {
+          "pt-BR": "Cuidar da saúde vem primeiro. Pause {habito} sem culpa e volte quando o corpo permitir.",
+          "en": "Health comes first. Pause {habito} without guilt and come back when your body allows."
+        },
+        {
+          "pt-BR": "Quando estiver melhor, retome com metade do ritmo e vá aumentando.",
+          "en": "When you're feeling better, restart at half the pace and build back up."
+        },
+        {
+          "pt-BR": "Se for útil, troque por uma versão mais leve: alguns minutos de respiração ou alongamento.",
+          "en": "If it helps, swap in a lighter version: a few minutes of breathing or gentle stretching."
+        },
+        {
+          "pt-BR": "Descansar também é parte do plano.",
+          "en": "Resting is part of the plan too."
+        }
+      ]
+    },
+    "dinheiro": {
+      "palavras": {
+        "pt-BR": [
+          "dinheiro",
+          "muito caro",
+          "caro demais",
+          "ta caro",
+          "grana",
+          "custo",
+          "sem verba",
+          "aperto",
+          "apertad",
+          "salario",
+          "dividas",
+          "financeir",
+          "gasto",
+          "orcamento",
+          "pagar"
+        ],
+        "en": [
+          "money",
+          "too expensive",
+          "cost",
+          "budget",
+          "broke",
+          "tight",
+          "afford",
+          "bills",
+          "debt",
+          "paying",
+          "spend",
+          "cash"
+        ]
+      },
+      "sugestoes": [
+        {
+          "pt-BR": "Vamos buscar um jeito sem custo para {habito}: algo que você já tem ou possa fazer em casa.",
+          "en": "Let's find a no-cost way to do {habito}: something you already have or can do at home."
+        },
+        {
+          "pt-BR": "Que tal reduzir o valor ou a frequência só neste mês, sem abandonar o plano?",
+          "en": "How about reducing the amount or frequency just this month, without dropping the plan?"
+        },
+        {
+          "pt-BR": "Tempo difícil com dinheiro passa. Um passo pequeno já mantém o hábito vivo.",
+          "en": "Tight times with money pass. One small step keeps the habit alive."
+        },
+        {
+          "pt-BR": "Escolha o item mais importante e deixe o resto para depois.",
+          "en": "Choose the most important item and leave the rest for later."
+        }
+      ]
+    },
+    "esqueci": {
+      "palavras": {
+        "pt-BR": [
+          "esque",
+          "lembr",
+          "distra",
+          "passou batido",
+          "nem vi",
+          "esquecimento",
+          "sem lembrar",
+          "na correria"
+        ],
+        "en": [
+          "forgot",
+          "forget",
+          "remember",
+          "slipped",
+          "didn't notice",
+          "distracted",
+          "lost track",
+          "reminder"
+        ]
+      },
+      "sugestoes": [
+        {
+          "pt-BR": "Vamos ligar {habito} a algo que você já faz todo dia, como o café ou escovar os dentes.",
+          "en": "Let's link {habito} to something you already do daily, like coffee or brushing your teeth."
+        },
+        {
+          "pt-BR": "Um lembrete no horário certo pode ajudar. Quer criar um?",
+          "en": "A reminder at the right time can help. Want to set one?"
+        },
+        {
+          "pt-BR": "Deixe o que você precisa à vista, onde vai esbarrar nele.",
+          "en": "Leave what you need in sight, where you'll bump into it."
+        },
+        {
+          "pt-BR": "Esquecer é humano. Volte hoje, sem recomeçar do zero.",
+          "en": "Forgetting is human. Come back today, no need to start from zero."
+        }
+      ]
+    },
+    "tempo": {
+      "palavras": {
+        "pt-BR": [
+          "tempo",
+          "corrido",
+          "ocupad",
+          "agenda",
+          "correria",
+          "sem tempo",
+          "semana cheia",
+          "viajei",
+          "prazos",
+          "filhos",
+          "reunioes",
+          "pouco tempo"
+        ],
+        "en": [
+          "busy",
+          "schedule",
+          "rush",
+          "no time",
+          "packed",
+          "deadlines",
+          "kids",
+          "meetings",
+          "swamped"
+        ]
+      },
+      "sugestoes": [
+        {
+          "pt-BR": "Que tal uma versão menor de {habito}, de 5 minutos? Pouco ainda é muito.",
+          "en": "How about a smaller version of {habito}, just 5 minutes? A little is still a lot."
+        },
+        {
+          "pt-BR": "Escolha o horário em que o dia costuma dar uma folga e reserve esse espaço.",
+          "en": "Pick the time of day that usually gives you a breather and set that space aside."
+        },
+        {
+          "pt-BR": "Reduza a frequência por um tempo. Manter o hábito vivo vale mais que a quantidade.",
+          "en": "Lower the frequency for a while. Keeping the habit alive matters more than the amount."
+        },
+        {
+          "pt-BR": "Agrupe {habito} com outra coisa que você já faz.",
+          "en": "Pair {habito} with something you already do."
+        },
+        {
+          "pt-BR": "Semanas cheias acontecem. Você pode voltar ao ritmo quando respirar.",
+          "en": "Full weeks happen. You can return to your pace once you can breathe."
+        }
+      ]
+    },
+    "cansaco": {
+      "palavras": {
+        "pt-BR": [
+          "cans",
+          "exaust",
+          "sono",
+          "esgot",
+          "sem energia",
+          "energia",
+          "fadiga",
+          "moleza",
+          "dormi mal",
+          "pesad",
+          "sobrecarreg",
+          "estress"
+        ],
+        "en": [
+          "tired",
+          "exhaust",
+          "sleepy",
+          "drained",
+          "no energy",
+          "energy",
+          "fatigue",
+          "worn out",
+          "slept badly",
+          "overwhelmed",
+          "stress",
+          "burned out"
+        ]
+      },
+      "sugestoes": [
+        {
+          "pt-BR": "Seu corpo está pedindo calma. Faça {habito} em uma versão leve hoje, ou descanse sem culpa.",
+          "en": "Your body is asking for calm. Do a gentle version of {habito} today, or rest without guilt."
+        },
+        {
+          "pt-BR": "Tente mudar para um horário em que você tenha mais disposição.",
+          "en": "Try moving it to a time when you have more energy."
+        },
+        {
+          "pt-BR": "Cuidar do sono pode ajudar mais do que insistir. Descansar também é avançar.",
+          "en": "Looking after your sleep may help more than pushing. Resting is moving forward too."
+        },
+        {
+          "pt-BR": "Reduza um pouco por duas semanas e observe como se sente.",
+          "en": "Ease off a little for two weeks and notice how you feel."
+        }
+      ]
+    },
+    "motivacao": {
+      "palavras": {
+        "pt-BR": [
+          "motiva",
+          "vontade",
+          "preguica",
+          "desanim",
+          "sem animo",
+          "tedio",
+          "enjoei",
+          "nao quis",
+          "desisti",
+          "sem graca",
+          "perdi o interesse",
+          "chato",
+          "monotono"
+        ],
+        "en": [
+          "motivat",
+          "feel like",
+          "lazy",
+          "discourag",
+          "bored",
+          "boring",
+          "gave up",
+          "no interest",
+          "didn't want",
+          "monoton",
+          "unmotivated",
+          "burnt out on"
+        ]
+      },
+      "sugestoes": [
+        {
+          "pt-BR": "Quando a vontade some, volte ao motivo: por que {habito} importa para você?",
+          "en": "When the drive fades, return to the reason: why does {habito} matter to you?"
+        },
+        {
+          "pt-BR": "Mude um detalhe para ficar mais divertido: outro lugar, outra música ou companhia.",
+          "en": "Change one detail to make it more fun: another place, another song or some company."
+        },
+        {
+          "pt-BR": "Comece com 2 minutos. Muitas vezes a vontade chega depois de começar.",
+          "en": "Start with just 2 minutes. Often the motivation shows up after you begin."
+        },
+        {
+          "pt-BR": "Olhe o seu mural e lembre do que você está construindo.",
+          "en": "Look at your board and remember what you're building."
+        },
+        {
+          "pt-BR": "Dias sem vontade fazem parte. Você pode recomeçar hoje.",
+          "en": "Days without drive are part of it. You can begin again today."
+        }
+      ]
+    },
+    "outro": {
+      "palavras": {
+        "pt-BR": [],
+        "en": []
+      },
+      "sugestoes": [
+        {
+          "pt-BR": "Que bom que você contou. Quer ajustar {habito} para algo que caiba melhor na sua semana?",
+          "en": "Thank you for sharing. Want to adjust {habito} to something that fits your week better?"
+        },
+        {
+          "pt-BR": "Você pode mudar a frequência, o horário ou o tamanho do passo. Escolha o que for mais gentil.",
+          "en": "You can change the frequency, the timing or the size of the step. Choose whatever feels kindest."
+        },
+        {
+          "pt-BR": "Um passo pequeno ainda conta. Comece por ele.",
+          "en": "One small step still counts. Start there."
+        },
+        {
+          "pt-BR": "Observe o que ajudou nos dias bons e leve isso para o resto da semana.",
+          "en": "Notice what helped on the good days and carry it into the rest of the week."
+        }
+      ]
+    }
+  },
+  "ordemMotivos": [
+    "saude",
+    "dinheiro",
+    "esqueci",
+    "tempo",
+    "cansaco",
+    "motivacao",
+    "outro"
+  ]
+}

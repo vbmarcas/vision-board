@@ -137,6 +137,8 @@
         ],
         "en": [
           "find love",
+          "meet a",
+          "treats me right",
           "meet someone",
           "dating",
           "date",
@@ -602,7 +604,7 @@
       "palavras": {
         "pt-BR": [
           "amor proprio",
-          "amor-proprio",
+          "amorproprio",
           "autoestima",
           "autoconfianca",
           "me amar",
@@ -620,13 +622,14 @@
           "espelho"
         ],
         "en": [
-          "self-love",
           "self love",
-          "self-esteem",
+          "selflove",
           "self esteem",
+          "selfesteem",
           "love myself",
           "accept myself",
-          "self-care",
+          "self care",
+          "selfcare",
           "boundaries",
           "say no",
           "therapy",
@@ -766,7 +769,8 @@
           "termino",
           "terminei",
           "acabou",
-          "ex-",
+          "ex ",
+          "ex",
           "fim do relacionamento",
           "separacao",
           "separei",
