@@ -45,14 +45,26 @@ npx wrangler login
 npx wrangler secret put ANTHROPIC_API_KEY
 ```
 
+## Teto de gasto na conta da Anthropic
+
+Além dos limites do servidor, ponha um teto de gasto mensal na própria conta da Anthropic. Assim, nem um erro no servidor passa do valor escolhido:
+
+1. Entre no console da Anthropic (<https://platform.claude.com>) com a conta do Lumea.
+2. Abra **Settings → Limits** (o nome do menu pode mudar um pouco).
+3. Defina o limite de gasto mensal (*spend limit*) e ligue o aviso por e-mail perto do limite.
+
+Quando o teto da conta é atingido, a IA para de responder, e o app usa o plano B.
+
 ## Raízes da Apple (para o App Attest e a assinatura)
 
-O servidor confere o App Attest e a assinatura do StoreKit até as raízes públicas da Apple. Elas não são segredo, mas ficam fora do repositório (decisão 4) e entram como segredo do Worker:
+O servidor confere o App Attest e a assinatura do StoreKit até as raízes públicas da Apple. Elas já estão no código, em `src/raizes.ts`, e não são segredo:
 
-1. Baixe da Apple, em <https://www.apple.com/certificateauthority/>:
-   - `Apple_App_Attestation_Root_CA.pem` (App Attest);
-   - `AppleRootCA-G3.cer` (assinaturas do StoreKit).
-2. Envie cada uma:
+- **Apple App Attestation Root CA**: baixada do link da documentação do App Attest. A Apple não publica a impressão digital dela.
+- **Apple Root CA - G3**: a impressão digital SHA-256 é igual à publicada pela Apple (<https://support.apple.com/en-us/126047>).
+
+O teste `test/raizes.test.ts` trava se alguma delas mudar.
+
+Para trocar uma raiz sem deploy de código, preencha o segredo correspondente. Quando preenchido, ele tem prioridade:
 
 ```powershell
 Get-Content Apple_App_Attestation_Root_CA.pem -Raw | npx wrangler secret put APPLE_RAIZ_APP_ATTEST
@@ -62,7 +74,10 @@ Get-Content Apple_App_Attestation_Root_CA.pem -Raw | npx wrangler secret put APP
 [Convert]::ToBase64String([IO.File]::ReadAllBytes("AppleRootCA-G3.cer")) | npx wrangler secret put APPLE_RAIZ_G3
 ```
 
-Sem as raízes, o servidor fecha: com o atestado exigido, toda chamada é 401, e nenhuma assinatura conta como paga.
+## Limites conhecidos
+
+- **App Attest sem desafio de uso único:** o atestado assina um texto fixo por instalação, e não um desafio novo pedido ao servidor. Na 1.0 isso foi aceito (rodada 1b). Quem copiar o atestado de outra pessoa não consegue usar, porque toda chamada exige uma asserção assinada pela chave do Secure Enclave daquele iPhone, com um contador que só sobe.
+- **Assinatura:** uma transação válida copiada de um iPhone para outro continua valendo até vencer. O App Attest reduz esse risco, porque a cópia precisa sair do app verdadeiro.
 
 ## Configuração (`wrangler.toml`, sem segredos)
 
@@ -78,6 +93,7 @@ Sem as raízes, o servidor fecha: com o atestado exigido, toda chamada é 401, e
 | `STOREKIT_PRODUTOS` | vazio | Ids dos produtos de assinatura aceitos (vazio = qualquer um do app) |
 | `LIMITE_DIA` | `30` | Chamadas por instalação por dia (UTC) |
 | `LIMITE_MURAL_GRATIS` | `1` | Murais grátis na vida da instalação |
+| `LIMITE_GLOBAL_DIA` | `3000` | Chamadas por dia (UTC) no servidor inteiro, todas as pessoas juntas (PROVISÓRIO) |
 | `TEMPO_TOTAL_MS` | `25000` | Tempo do servidor por chamada, com a 2ª tentativa; o app desiste em 30 s |
 
 ## Comandos
@@ -94,10 +110,11 @@ O deploy (`npx wrangler deploy`) espera a conta da Cloudflare da Vanessa e o OK 
 
 ## Onde está cada coisa
 
-- `src/servidor.ts`: as rotas, na ordem 400 → 401 → 402 → 429 → IA.
+- `src/servidor.ts`: as rotas, na ordem 400 → 401 → 402 → 429 (instalação) → 429 (teto global) → IA.
 - `src/contrato.ts`: formatos do contrato e a lista de subtemas.
 - `src/ia.ts`: a IA de verdade (SDK oficial da Anthropic) e a falsa.
 - `prompts/*.md`: as instruções da IA (PROVISÓRIO; o Redator revisa o tom).
-- `src/limites.ts`: limites por instalação, num Durable Object por instalação.
+- `src/limites.ts`: limites por instalação, num Durable Object por instalação, e o teto global, num Durable Object único.
+- `src/raizes.ts`: as raízes públicas da Apple.
 - `src/atestado.ts` e `src/assinatura.ts`: App Attest e assinatura do StoreKit.
 - Log: só rota, código, tempo e tokens. Nunca o texto da pessoa nem o da IA.
