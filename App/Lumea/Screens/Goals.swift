@@ -6,10 +6,14 @@ struct GoalsView: View {
     @Environment(AppModel.self) private var model
     @State private var openGoal: Goal?
     @State private var sheetGoal: Goal?
-    @State private var showLimit = false
+    @State private var showPaywall = false
+    @State private var showNewGoal: Bool
+    private let newGoalStart: NewGoalStep
 
-    init(sheetGoal: Goal? = nil) {
+    init(sheetGoal: Goal? = nil, newGoalAt step: NewGoalStep? = nil) {
         _sheetGoal = State(initialValue: sheetGoal)
+        _showNewGoal = State(initialValue: step != nil)
+        newGoalStart = step ?? .dream
     }
 
     var body: some View {
@@ -19,11 +23,8 @@ struct GoalsView: View {
                     Text("Metas").font(Typo.serif(32)).foregroundStyle(Palette.ink)
                     Spacer()
                     Button {
-                        // O formulário de meta nova ainda não tem esboço aprovado (dúvida no relato da rodada 3).
-                        // Aqui só vale o limite do grátis (Entitlements).
-                        if !Entitlements.canCreateGoal(plan: model.plan, goals: model.snapshot.goals) {
-                            showLimit = true
-                        }
+                        // Limite do grátis (Entitlements): no limite, a assinatura; senão, o formulário.
+                        if model.canCreateGoal { showNewGoal = true } else { showPaywall = true }
                     } label: {
                         Image(systemName: "plus")
                             .font(.system(size: 20, weight: .regular))
@@ -59,10 +60,18 @@ struct GoalsView: View {
                 .presentationCornerRadius(30)
                 .presentationBackground(Palette.background)
         }
-        .alert(Text("Limite do plano grátis"), isPresented: $showLimit) {
-            Button("Entendi", role: .cancel) {}
-        } message: {
-            Text("No grátis cabem 3 metas. Com o \(AppIdentity.name) completo, metas sem limite.")
+        .fullScreenCover(isPresented: $showNewGoal) {
+            NewGoalFlow(start: newGoalStart, onSaved: { goal in
+                showNewGoal = false
+                // Depois de salvar: "Gerar murais com esta meta?" (NewGoalBoardsPlanner).
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { sheetGoal = goal }
+            }, onClose: { showNewGoal = false })
+            .environment(model)
+        }
+        .fullScreenCover(isPresented: $showPaywall) {
+            PaywallScreen(onClose: { showPaywall = false }, onFree: { showPaywall = false },
+                          onStartTrial: { showPaywall = false; showNewGoal = true })
+                .environment(model)
         }
     }
 
@@ -126,20 +135,7 @@ enum GoalArt {
     /// Linha de status: total guardado, vezes no período ou dias seguidos.
     @MainActor
     static func status(of goal: Goal, model: AppModel) -> String {
-        guard let habit = goal.plan.recurringActions.first else {
-            let done = goal.plan.oneTimeActions.filter(\.isDone).count
-            return String(localized: "\(done) de \(goal.plan.oneTimeActions.count) ações")
-        }
-        if let total = habit.accumulated, let target = habit.targetTotal {
-            return String(localized: "\(Formats.money(total, model.language)) de \(Formats.money(target, model.language))")
-        }
-        if habit.frequency == .daily {
-            var streak = 0
-            var day = habit.completions.contains(model.today) ? model.today : model.today.adding(days: -1)
-            while habit.completions.contains(day) { streak += 1; day = day.adding(days: -1) }
-            return String(localized: "\(streak) dias seguidos")
-        }
-        return model.subtitle(for: habit, in: goal).components(separatedBy: " · ").dropFirst().joined(separator: " · ")
+        GoalTexts.status(of: goal, today: model.today, language: model.language)
     }
 }
 

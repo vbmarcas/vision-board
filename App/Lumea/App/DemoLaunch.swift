@@ -24,6 +24,7 @@ enum DemoScreen: String, CaseIterable {
     case you = "19-voce"
     case homeWidgets = "20-widgets"
     case lockScreen = "21-tela-de-bloqueio"
+    case newGoalForm = "22-meta-nova-plano"
 }
 
 enum DemoLaunch {

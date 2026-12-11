@@ -89,6 +89,7 @@ struct DemoScreenView: View {
         case .you: MainView(tab: .you)
         case .homeWidgets: HomeWidgetsPreview()
         case .lockScreen: LockScreenPreview()
+        case .newGoalForm: NewGoalFlow(start: .plan, onSaved: { _ in }, onClose: {})
         }
     }
 }

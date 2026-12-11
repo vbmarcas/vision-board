@@ -8,7 +8,7 @@ final class TelasTests: XCTestCase {
         "01-boas-vindas", "02-areas", "03-sonho", "04-plano", "05-primeiro-mural", "06-afirmacao",
         "07-acesso-fotos", "08-lembrete", "09-assinatura", "10-hoje", "11-mural-aberto", "12-metas",
         "13-meta", "14-folha-gerar-murais", "15-murais", "16-guia-bloqueio", "17-ouvir", "18-player",
-        "19-voce", "20-widgets", "21-tela-de-bloqueio",
+        "19-voce", "20-widgets", "21-tela-de-bloqueio", "22-meta-nova-plano",
     ]
 
     override func setUp() {
