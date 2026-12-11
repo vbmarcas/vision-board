@@ -131,3 +131,10 @@ Leitura minha: as afirmações gravadas na voz da pessoa continuam dentro (eram 
 - O ramo `claude/servidor-ia-e455a8` tem cópia no GitHub como `servidor`. Ele entra na main junto com a revisão da rodada 3 do app.
 - Falta, só com conta real: deploy, teste-real (custo por pessoa), atestado e assinatura verdadeiros.
 
+
+11/12/2026 · Rodada 3 do app (as telas) revisada e aprovada pelo Gerente.
+- 123 testes do Core no Windows; execução 48722491466 verde no Mac do GitHub, com 84 fotos (21 telas × PT-BR/EN × iPhone 16/SE); 5 das 8 execuções.
+- Comparações com os esboços em docs/esbocos/comparacao/: Boas-vindas, Hoje e Assinatura quase idênticas.
+- Servidor e app juntos na main remota (5089cc3). O conteúdo juntado é idêntico ao que foi testado.
+- Decisão 34 (Gerente): apelido da meta em Hoje, como no esboço; formulário de meta nova já na rodada 4.
+- Liberadas: rodada 4 do app (14 a 20, sem contas da Apple, teto de 6 execuções) e rodada 1c do servidor (apelido).
