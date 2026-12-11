@@ -1,0 +1,48 @@
+import Foundation
+
+/// Telas que abrem direto por argumento de abertura (`-demo -tela <id>`), para as fotos do LumeaUITests.
+/// Só funciona nos builds Debug e Personal (LUMEA_DEMO); no Release o app ignora os argumentos.
+enum DemoScreen: String, CaseIterable {
+    case welcome = "01-boas-vindas"
+    case areas = "02-areas"
+    case dream = "03-sonho"
+    case plan = "04-plano"
+    case firstBoard = "05-primeiro-mural"
+    case affirmation = "06-afirmacao"
+    case photosAccess = "07-acesso-fotos"
+    case reminder = "08-lembrete"
+    case paywall = "09-assinatura"
+    case today = "10-hoje"
+    case boardOpen = "11-mural-aberto"
+    case goals = "12-metas"
+    case goalDetail = "13-meta"
+    case newGoalSheet = "14-folha-gerar-murais"
+    case boards = "15-murais"
+    case lockGuide = "16-guia-bloqueio"
+    case listen = "17-ouvir"
+    case player = "18-player"
+    case you = "19-voce"
+    case homeWidgets = "20-widgets"
+    case lockScreen = "21-tela-de-bloqueio"
+}
+
+enum DemoLaunch {
+    /// `true` quando o app abriu em modo de demonstração (dados de exemplo, nada gravado, IA falsa).
+    static var isDemo: Bool {
+        #if LUMEA_DEMO
+        return ProcessInfo.processInfo.arguments.contains("-demo")
+        #else
+        return false
+        #endif
+    }
+
+    static var screen: DemoScreen? {
+        #if LUMEA_DEMO
+        let args = ProcessInfo.processInfo.arguments
+        guard let i = args.firstIndex(of: "-tela"), i + 1 < args.count else { return nil }
+        return DemoScreen(rawValue: args[i + 1])
+        #else
+        return nil
+        #endif
+    }
+}
