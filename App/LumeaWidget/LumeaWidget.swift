@@ -2,48 +2,118 @@ import WidgetKit
 import SwiftUI
 import LumeaCore
 
-// Rodada 3: só o esqueleto do widget. O widget de verdade é da rodada 4.
+/// Widgets do Lumea (item 18). O app grava o retrato no App Group; aqui o widget lê e monta o dia
+/// pelo LumeaCore (`WidgetDay`), então o mural troca à meia-noite mesmo sem abrir o app.
 
 struct LumeaEntry: TimelineEntry {
     let date: Date
+    let day: WidgetDay
+    let language: AILanguage
 }
 
 struct LumeaProvider: TimelineProvider {
-    func placeholder(in context: Context) -> LumeaEntry {
-        LumeaEntry(date: Date())
+    private var language: AILanguage { AILanguage(languageCode: Locale.preferredLanguages.first ?? "pt-BR") }
+
+    /// Retrato do App Group; sem ele (app nunca aberto), a demonstração no lugar do desenho de espera.
+    private func entry(on date: Date, placeholder: Bool = false) -> LumeaEntry {
+        let today = DayKey(date: date, calendar: Calendar.current)
+        if !placeholder, let snapshot = SharedStore.read() {
+            return LumeaEntry(date: date, day: WidgetDay.make(snapshot: snapshot, today: today), language: language)
+        }
+        let demo = DemoContent.snapshot(language: language, onboardingDone: true)
+        return LumeaEntry(date: date, day: WidgetDay.make(snapshot: demo, today: DemoContent.today), language: language)
     }
+
+    func placeholder(in context: Context) -> LumeaEntry { entry(on: Date(), placeholder: true) }
 
     func getSnapshot(in context: Context, completion: @escaping (LumeaEntry) -> Void) {
-        completion(LumeaEntry(date: Date()))
+        completion(entry(on: Date(), placeholder: context.isPreview && SharedStore.read() == nil))
     }
 
+    /// Hoje agora e amanhã à meia-noite; depois o sistema pede de novo.
     func getTimeline(in context: Context, completion: @escaping (Timeline<LumeaEntry>) -> Void) {
-        completion(Timeline(entries: [LumeaEntry(date: Date())], policy: .never))
+        let now = Date()
+        let calendar = Calendar.current
+        let midnight = calendar.startOfDay(for: calendar.date(byAdding: .day, value: 1, to: now) ?? now)
+        let entries = [entry(on: now), entry(on: midnight.addingTimeInterval(1))]
+        completion(Timeline(entries: entries, policy: .after(midnight.addingTimeInterval(60))))
     }
 }
 
-struct LumeaWidgetView: View {
-    var entry: LumeaEntry
+struct LumeaHomeView: View {
+    @Environment(\.widgetFamily) private var family
+    let entry: LumeaEntry
 
     var body: some View {
-        Text(AppIdentity.name)
-            .containerBackground(Color(red: 0.957, green: 0.961, blue: 0.941), for: .widget)
+        switch family {
+        case .systemMedium:
+            FocusWidgetView(day: entry.day, language: entry.language)
+                .containerBackground(Palette.background, for: .widget)
+        default:
+            BoardWidgetView(day: entry.day)
+                .containerBackground(Palette.background, for: .widget)
+        }
     }
 }
 
-struct LumeaDayWidget: Widget {
+/// Pequeno (mural) e médio (foco do mês).
+struct LumeaBoardWidget: Widget {
     var body: some WidgetConfiguration {
-        StaticConfiguration(kind: "LumeaMuralDoDia", provider: LumeaProvider()) { entry in
-            LumeaWidgetView(entry: entry)
+        StaticConfiguration(kind: WidgetKinds.board, provider: LumeaProvider()) { entry in
+            LumeaHomeView(entry: entry)
         }
-        .configurationDisplayName(Text(verbatim: AppIdentity.name))
+        .configurationDisplayName(Text("Mural do dia"))
+        .description(Text("O mural de hoje e a meta do foco do mês."))
+        .supportedFamilies([.systemSmall, .systemMedium])
+        .contentMarginsDisabled()
+    }
+}
+
+/// Pequeno: a afirmação de hoje.
+struct LumeaAffirmationWidget: Widget {
+    var body: some WidgetConfiguration {
+        StaticConfiguration(kind: WidgetKinds.affirmation, provider: LumeaProvider()) { entry in
+            AffirmationWidgetView(day: entry.day)
+                .containerBackground(Palette.background, for: .widget)
+        }
+        .configurationDisplayName(Text("Afirmação de hoje"))
+        .description(Text("A afirmação do mural de hoje e as ações do dia."))
         .supportedFamilies([.systemSmall])
+        .contentMarginsDisabled()
+    }
+}
+
+/// Tela de bloqueio: apelido da meta, progresso e afirmação.
+struct LumeaLockWidget: Widget {
+    var body: some WidgetConfiguration {
+        StaticConfiguration(kind: WidgetKinds.lock, provider: LumeaProvider()) { entry in
+            LumeaLockView(entry: entry)
+                .containerBackground(.clear, for: .widget)
+        }
+        .configurationDisplayName(Text("Meta do foco"))
+        .description(Text("O apelido e o progresso da meta do foco do mês."))
+        .supportedFamilies([.accessoryRectangular, .accessoryCircular, .accessoryInline])
+    }
+}
+
+struct LumeaLockView: View {
+    @Environment(\.widgetFamily) private var family
+    let entry: LumeaEntry
+
+    var body: some View {
+        switch family {
+        case .accessoryCircular: LockCircularView(day: entry.day)
+        case .accessoryInline: LockInlineView(day: entry.day, language: entry.language)
+        default: LockRectangularView(day: entry.day, language: entry.language)
+        }
     }
 }
 
 @main
 struct LumeaWidgetBundle: WidgetBundle {
     var body: some Widget {
-        LumeaDayWidget()
+        LumeaBoardWidget()
+        LumeaAffirmationWidget()
+        LumeaLockWidget()
     }
 }
