@@ -147,3 +147,7 @@ Leitura minha: as afirmações gravadas na voz da pessoa continuam dentro (eram 
 ## 11/12/2026, noite: 4 abas (decisão 37)
 
 Rodada 4 revisada e no GitHub (172 testes, Mac verde). Vanessa pediu 4 abas: Hoje e Murais viram a aba Murais, abrindo no mural do dia. Pedido da rodada 4b ao Programador (itens 23 a 25), com a tela da revisão da semana.
+
+## 11/12/2026, noite: Metas primeiro (decisão 38)
+
+Rodada 4b revisada (181 testes, Mac verde 48759579795). Vanessa pediu as ações do dia em Metas e Metas como 1ª aba; aprovou o esboço. Pedido da rodada 4c (item 26) ao Programador. Ela perguntou de segurança: proposta de revisão por um Auditor antes do envio à Apple.

@@ -145,6 +145,13 @@ A numeração nunca reinicia. Decisão que muda é riscada e aponta para a nova.
     - Leitura do Gerente: "o diário" é o mural do dia. Volta à ideia original dela em docs/ESTRUTURA_DO_APP.md (4 abas, abrir no mural).
     - A revisão semanal guiada ganha tela nesta mudança (o motor já estava pronto no Core).
 
+38. **Metas vem primeiro, com as ações do dia; Murais fica só com a inspiração** (Vanessa, 11/12/2026; ajusta a 37). Palavras dela: "Essas metas diárias não faz mais sentido ficar em metas, essa parte ali do diário, e não em murais? E metas vir antes ali no aplicativo da aba de murais?" Ela aprovou o esboço com "Sim".
+    - Abas: **Metas · Murais · Ouvir · Você**. O app abre em Metas.
+    - Metas, de cima para baixo: as ações de hoje (com a data); "Esta semana" (Revisar a semana e Planejar algo novo); suas metas com o foco do mês, as prioridades e o "+".
+    - Murais: o mural do dia (afirmação e ritual da manhã) e "Seus murais" (Gerar novos e a tela de bloqueio).
+    - O Gerente avisou do custo: quem abre o app vê primeiro a lista do dia, e não o mural. O mural segue a um toque, na tela de bloqueio e nos widgets. Ela manteve.
+    - Esboço: docs/esbocos/Tela9MetasPrimeiro.png.
+
 ## Em aberto
 - Voz dos blocos: Kokoro × ElevenLabs (por amostra).
 - Imagens de fé só quando a meta pede (leitura da 26; confirmar).
