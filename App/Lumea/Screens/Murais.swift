@@ -25,6 +25,14 @@ struct MuraisView: View {
     }
 
     var body: some View {
+        // A altura da barra de status vem de fora da área que ignora o topo (lá dentro ela é zero).
+        GeometryReader { geo in
+            page(statusBar: geo.safeAreaInsets.top)
+        }
+    }
+
+    @ViewBuilder
+    private func page(statusBar: CGFloat) -> some View {
         let board = model.todayBoard
         ScrollViewReader { proxy in
             ScrollView(showsIndicators: false) {
@@ -65,13 +73,11 @@ struct MuraisView: View {
         .ignoresSafeArea(edges: .top)
         .overlay(alignment: .top) {
             // Fundo da barra de status só com a tela rolada (o mural do dia continua até o topo).
-            Color.clear.frame(height: 0)
-                .background(alignment: .bottom) {
-                    Rectangle().fill(.bar)
-                        .ignoresSafeArea(edges: .top)
-                        .opacity(scrolled ? 1 : 0)
-                        .allowsHitTesting(false)
-                }
+            Rectangle().fill(.bar)
+                .frame(height: statusBar)
+                .ignoresSafeArea(edges: .top)
+                .opacity(scrolled ? 1 : 0)
+                .allowsHitTesting(false)
         }
         .background(Palette.background)
         .onAppear { model.recordTodayBoard() }
