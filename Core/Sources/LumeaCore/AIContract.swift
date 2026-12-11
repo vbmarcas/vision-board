@@ -79,9 +79,13 @@ public struct AIPlanResponse: Codable, Sendable, Equatable {
         public var number: Double?
         public var unit: String?
         public var days: Int
-        enum CodingKeys: String, CodingKey { case text = "texto", number = "numero", unit = "unidade", days = "prazoDias" }
-        public init(text: String, number: Double? = nil, unit: String? = nil, days: Int) {
-            self.text = text; self.number = number; self.unit = unit; self.days = days
+        /// Apelido sugerido pela IA (decisão 34). Fora da regra não invalida a resposta: o app limpa ou usa o da área.
+        public var nickname: String?
+        enum CodingKeys: String, CodingKey {
+            case text = "texto", number = "numero", unit = "unidade", days = "prazoDias", nickname = "apelido"
+        }
+        public init(text: String, number: Double? = nil, unit: String? = nil, days: Int, nickname: String? = nil) {
+            self.text = text; self.number = number; self.unit = unit; self.days = days; self.nickname = nickname
         }
     }
 

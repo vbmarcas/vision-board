@@ -60,7 +60,8 @@ public enum DemoContent {
                                     amountPerOccurrence: 500, targetTotal: 9000, completions: saved),
                 ],
                 milestones: [Milestone(title: t("Metade da viagem guardada", "Half the trip saved", language), date: day(2027, 4, 30))]
-            )
+            ),
+            nickname: t("Japão", "Japan", language)
         )
         // Treinar 3x por semana: 2 nesta semana (terça 9 e hoje, quinta 11).
         let train = Goal(
@@ -70,7 +71,8 @@ public enum DemoContent {
             plan: ActionPlan(recurringActions: [
                 RecurringAction(title: t("Treinar 30 min", "Work out for 30 min", language), frequency: .weekly,
                                 timesPerPeriod: 3, completions: [day(2026, 12, 9), day(2026, 12, 11)]),
-            ])
+            ]),
+            nickname: t("Corpo", "Body", language)
         )
         // Meditar todo dia: 5 dias seguidos até ontem.
         let meditate = Goal(
@@ -80,7 +82,8 @@ public enum DemoContent {
             plan: ActionPlan(recurringActions: [
                 RecurringAction(title: t("Meditar 10 min", "Meditate for 10 min", language), frequency: .daily,
                                 completions: (1...5).map { d.adding(days: -$0) }),
-            ])
+            ]),
+            nickname: t("Meditação", "Meditation", language)
         )
         let goals = [japan, train, meditate]
 

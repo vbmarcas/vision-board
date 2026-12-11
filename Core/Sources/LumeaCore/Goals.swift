@@ -24,6 +24,9 @@ public struct Goal: Codable, Sendable, Equatable, Identifiable {
     public var priorityRank: Int
     public var targetDate: DayKey?
     public var plan: ActionPlan
+    /// Apelido da meta (decisão 34): 1 ou 2 palavras, até 16 caracteres ("Japão", "Corpo").
+    /// `nil` em dados antigos ou quando a IA mandou algo fora da regra: aí vale o nome curto da área.
+    public var nickname: String?
 
     public init(
         id: UUID = UUID(),
@@ -32,7 +35,8 @@ public struct Goal: Codable, Sendable, Equatable, Identifiable {
         text: String,
         priorityRank: Int,
         targetDate: DayKey? = nil,
-        plan: ActionPlan = ActionPlan()
+        plan: ActionPlan = ActionPlan(),
+        nickname: String? = nil
     ) {
         self.id = id
         self.dreamID = dreamID
@@ -41,6 +45,12 @@ public struct Goal: Codable, Sendable, Equatable, Identifiable {
         self.priorityRank = priorityRank
         self.targetDate = targetDate
         self.plan = plan
+        self.nickname = GoalNickname.clean(nickname)
+    }
+
+    /// O nome curto que a pessoa lê: o apelido ou, sem ele, o nome curto da área.
+    public func shortName(_ language: AILanguage) -> String {
+        nickname ?? language.pick(area.shortName)
     }
 
     /// Progresso da meta pelas ações, de 0 a 1.
@@ -267,4 +277,32 @@ public enum GoalRanking {
         }
         return result
     }
+}
+
+/// Regra do apelido da meta (decisão 34): de 1 a 2 palavras e até 16 caracteres.
+public enum GoalNickname {
+    public static let maxLength = 16
+    public static let maxWords = 2
+
+    /// Limpa o apelido que veio da IA ou da pessoa.
+    ///
+    /// - Tira espaços extras e pontuação das pontas (aspas, ponto final).
+    /// - Mais de 2 palavras: fica com as 2 primeiras.
+    /// - Passou de 16 caracteres: tenta só a 1ª palavra; se nem ela cabe, `nil` (vale o nome curto da área).
+    /// - Nunca corta uma palavra no meio.
+    public static func clean(_ raw: String?) -> String? {
+        guard let raw else { return nil }
+        let edges = CharacterSet.whitespacesAndNewlines.union(.punctuationCharacters).union(.symbols)
+        let words = raw.components(separatedBy: .whitespacesAndNewlines)
+            .map { $0.trimmingCharacters(in: edges) }
+            .filter { !$0.isEmpty }
+        guard !words.isEmpty else { return nil }
+        let two = words.prefix(maxWords).joined(separator: " ")
+        if two.count <= maxLength { return two }
+        if words[0].count <= maxLength { return words[0] }
+        return nil
+    }
+
+    /// Confere se o texto já está dentro da regra (sem precisar limpar).
+    public static func isValid(_ text: String) -> Bool { clean(text) == text }
 }

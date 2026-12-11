@@ -153,7 +153,7 @@ public enum PlanTemplates {
         if text.count > 120 { text = String(text.prefix(119)) + "…" }
         let days = horizon.days
         return AIPlanResponse(
-            goal: .init(text: text, number: nil, unit: nil, days: days),
+            goal: .init(text: text, number: nil, unit: nil, days: days, nickname: language.pick(area.shortName)),
             habits: template.habits.map { .init(title: language.pick($0.0), frequency: AIFrequency($0.1), timesPerPeriod: $0.2) },
             tasks: [.init(title: language.pick(template.task.0), days: template.task.1)],
             milestones: [.init(title: language.pick(firstMonth), afterDays: 30),
@@ -175,7 +175,8 @@ public enum PlanMapper {
         let milestones = response.milestones.map { Milestone(title: $0.title, date: today.adding(days: $0.afterDays)) }
         return Goal(id: id, dreamID: dreamID, area: area, text: response.goal.text, priorityRank: priorityRank,
                     targetDate: today.adding(days: response.goal.days),
-                    plan: ActionPlan(oneTimeActions: tasks, recurringActions: habits, milestones: milestones))
+                    plan: ActionPlan(oneTimeActions: tasks, recurringActions: habits, milestones: milestones),
+                    nickname: GoalNickname.clean(response.goal.nickname))
     }
 }
 

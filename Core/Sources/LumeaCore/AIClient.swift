@@ -86,9 +86,9 @@ public struct AIRequestContext: Sendable, Equatable {
     /// UUID aleatório criado na instalação. Não é dado pessoal e não vem do aparelho.
     public var installationID: UUID
     public var language: AILanguage
-    /// Prova do App Attest. Vazio nesta rodada (rodada 4).
+    /// Prova do App Attest já pronta (testes). No app, quem monta é o `AIRequestSigner` do `HTTPAIClient`.
     public var attestation: String?
-    /// Transação assinada do StoreKit (JWS), só nas ferramentas do pago. Vazio nesta rodada.
+    /// Transação assinada do StoreKit (JWS), só nas ferramentas do pago.
     public var signedTransaction: String?
 
     public init(installationID: UUID, language: AILanguage, attestation: String? = nil, signedTransaction: String? = nil) {
@@ -141,9 +141,11 @@ public struct HTTPAIClient: AIClient {
 
     public let base: URL?
     public let transport: AITransport
+    /// App Attest. `nil` = sem cabeçalho de atestado (o servidor responde 401 e o app usa o plano B).
+    public let signer: AIRequestSigner?
 
     /// `baseString` vem do .xcconfig. Vazio ou inválido = sem servidor (plano B).
-    public init(baseString: String?, transport: AITransport) {
+    public init(baseString: String?, transport: AITransport, signer: AIRequestSigner? = nil) {
         let trimmed = (baseString ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
         if let url = URL(string: trimmed), let scheme = url.scheme?.lowercased(), scheme == "https" || scheme == "http",
            url.host != nil {
@@ -152,6 +154,7 @@ public struct HTTPAIClient: AIClient {
             self.base = nil
         }
         self.transport = transport
+        self.signer = signer
     }
 
     public var isConfigured: Bool { base != nil }
@@ -179,14 +182,20 @@ public struct HTTPAIClient: AIClient {
                                                        _ type: Res.Type) async -> Result<Res, AIFailure> {
         guard let url = url(for: tool) else { return .failure(.notConfigured) }
         guard let body = try? JSONEncoder().encode(request) else { return .failure(.badRequest) }
+        var headers = context.headers(for: tool)
+        if let signer, let value = await signer.header(installationID: context.installationID.uuidString, path: url.path,
+                                                         body: body), !value.isEmpty {
+            headers[AppAttestFormat.headerName] = value
+        }
         let response: AIHTTPResponse
         do {
-            response = try await transport.post(url: url, body: body, headers: context.headers(for: tool), timeout: Self.timeout)
+            response = try await transport.post(url: url, body: body, headers: headers, timeout: Self.timeout)
         } catch AITransportError.timeout {
             return .failure(.timeout)
         } catch {
             return .failure(.network)
         }
+        await signer?.record(status: response.status)
         if let failure = AIFailure.from(status: response.status, body: response.body) { return .failure(failure) }
         guard let decoded = try? JSONDecoder().decode(Res.self, from: response.body) else { return .failure(.invalidResponse) }
         return .success(decoded)
@@ -224,7 +233,7 @@ public enum AISamples {
         let pt = language == .ptBR
         return AIPlanResponse(
             goal: .init(text: pt ? "Perder 6 kg com saúde até março" : "Lose 6 kg in a healthy way by March",
-                        number: 6, unit: "kg", days: 90),
+                        number: 6, unit: "kg", days: 90, nickname: pt ? "Corpo" : "Body"),
             habits: [
                 .init(title: pt ? "Caminhar 30 minutos" : "Walk for 30 minutes", frequency: .weekly, timesPerPeriod: 3),
                 .init(title: pt ? "Beber 2 litros de água" : "Drink 2 liters of water", frequency: .daily, timesPerPeriod: 1),
