@@ -87,6 +87,21 @@ extension Personalization {
     public static func review(goal: Goal, answers: AIReviewRequest.Answers, today: DayKey, language: AILanguage,
                               library: PersonalizationLibrary = .bundled) -> AIReviewResponse? {
         guard let review = library.review else { return nil }
+        return Self.review(goal: goal, motive: motive(of: answers.gotStuck, in: review), review: review, today: today,
+                           language: language)
+    }
+
+    /// A mesma revisão com o motivo escolhido na tela (um dos `ReviewLibrary.motiveIDs`).
+    /// `nil` ("nada atrapalhou"): só a frase do hábito, sem a sugestão do motivo.
+    public static func review(goal: Goal, motiveID: String?, today: DayKey, language: AILanguage,
+                              library: PersonalizationLibrary = .bundled) -> AIReviewResponse? {
+        guard let review = library.review else { return nil }
+        let motive = motiveID.flatMap { id in review.motives.first { $0.id == id } }
+        return Self.review(goal: goal, motive: motive, review: review, today: today, language: language)
+    }
+
+    static func review(goal: Goal, motive: ReviewLibrary.Motive?, review: ReviewLibrary, today: DayKey,
+                       language: AILanguage) -> AIReviewResponse? {
         var random = SeededRandom(seed: StableHash.fnv1a("revisao|\(goal.id.uuidString)|\(today.weekIndex)"))
         var adjustments: [AIReviewResponse.Adjustment] = []
         var focus: (habit: RecurringAction, band: ReviewLibrary.Band, times: Int, rate: Double)?
@@ -120,7 +135,6 @@ extension Personalization {
             let fallback = (review.phrases[.medium] ?? []).compactMap { fillReview($0, values, language) }
             if let phrase = random.shuffled(options.isEmpty ? fallback : options).first { sentences.append(phrase) }
         }
-        let motive = Self.motive(of: answers.gotStuck, in: review)
         if let motive, let phrase = random.shuffled(motive.suggestions.compactMap({ fillReview($0, ["habito": habitTitle], language) })).first {
             sentences.append(phrase)
         }

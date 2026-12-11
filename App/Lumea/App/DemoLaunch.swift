@@ -12,12 +12,12 @@ enum DemoScreen: String, CaseIterable {
     case photosAccess = "07-acesso-fotos"
     case reminder = "08-lembrete"
     case paywall = "09-assinatura"
-    case today = "10-hoje"
+    case boards = "10-murais"
     case boardOpen = "11-mural-aberto"
     case goals = "12-metas"
     case goalDetail = "13-meta"
     case newGoalSheet = "14-folha-gerar-murais"
-    case boards = "15-murais"
+    case boardsEnd = "15-murais-fim"
     case lockGuide = "16-guia-bloqueio"
     case listen = "17-ouvir"
     case player = "18-player"
@@ -25,6 +25,8 @@ enum DemoScreen: String, CaseIterable {
     case homeWidgets = "20-widgets"
     case lockScreen = "21-tela-de-bloqueio"
     case newGoalForm = "22-meta-nova-plano"
+    case review = "23-revisao"
+    case reviewAdjust = "24-revisao-ajustes"
 }
 
 enum DemoLaunch {

@@ -29,6 +29,14 @@ enum Formats {
         formatter("EEEEdMMMM", language).string(from: date(day)).replacingOccurrences(of: "-feira", with: "")
     }
 
+    /// "domingo" / "Sunday" (1 = domingo … 7 = sábado).
+    static func weekdayName(_ weekday: Int, _ language: AILanguage) -> String {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.locale = locale(language)
+        let names = calendar.standaloneWeekdaySymbols
+        return names[(max(1, min(7, weekday)) - 1) % names.count].replacingOccurrences(of: "-feira", with: "")
+    }
+
     /// "dezembro" / "December".
     static func monthName(_ day: DayKey, _ language: AILanguage) -> String {
         let f = DateFormatter()

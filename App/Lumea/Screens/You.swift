@@ -8,6 +8,7 @@ struct YouView: View {
     @State private var showWidgets = false
     @State private var showGuide = false
     @State private var showPaywall = false
+    @State private var choosingReviewDay = false
     @Environment(\.openURL) private var openURL
 
     var body: some View {
@@ -29,7 +30,11 @@ struct YouView: View {
                 .padding(.horizontal, 16)
                 .card()
                 VStack(spacing: 0) {
-                    row("target", "Revisões", value: String(localized: "Semanal"))
+                    Button { choosingReviewDay = true } label: {
+                        row("target", "Revisões", value: String(localized: "Semanal · \(reviewDayName)"))
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("voce.revisoes")
                     row("icloud", "iCloud", value: CloudSync.isAvailable ? String(localized: "Sincronizado")
                                                                          : String(localized: "Em breve"))
                     privacyRow
@@ -42,6 +47,14 @@ struct YouView: View {
             .padding(.bottom, Metrics.tabBarClearance)
         }
         .background(Palette.background)
+        .confirmationDialog(Text("Dia da revisão da semana"), isPresented: $choosingReviewDay, titleVisibility: .visible) {
+            // Ordem da semana de segunda a domingo; o domingo é o padrão.
+            ForEach([2, 3, 4, 5, 6, 7, 1], id: \.self) { weekday in
+                Button(Formats.weekdayName(weekday, model.language).capitalized(with: Formats.locale(model.language))) {
+                    model.setReviewWeekday(weekday)
+                }
+            }
+        }
         .fullScreenCover(isPresented: $showWidgets) { HomeWidgetsPreview(showsClose: true) }
         .fullScreenCover(isPresented: $showGuide) { LockGuideView() }
         .fullScreenCover(isPresented: $showPaywall) {
@@ -51,10 +64,12 @@ struct YouView: View {
         }
     }
 
+    private var reviewDayName: String { Formats.weekdayName(model.reviewWeekday, model.language) }
+
     /// Lembretes recusados: o app segue igual, e aqui fica o caminho para ligar depois (TEXTOS_ACESSOS).
     private var remindersOff: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Sem lembretes, tudo bem: seu mural do dia continua te esperando na aba Hoje. Se quiser avisos depois, ligue em Você.")
+            Text("Sem lembretes, tudo bem: seu mural do dia continua te esperando na aba Murais. Se quiser avisos depois, ligue em Você.")
                 .font(Typo.sans(12.5)).foregroundStyle(Palette.muted)
                 .fixedSize(horizontal: false, vertical: true)
             Button { openSettings() } label: {

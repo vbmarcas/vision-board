@@ -1,14 +1,13 @@
 import SwiftUI
 
-/// As 5 abas (decisão 21): Hoje · Metas · Murais · Ouvir · Você.
+/// As 4 abas (decisão 37): Murais · Metas · Ouvir · Você. Murais abre no mural do dia.
 enum AppTab: String, CaseIterable, Identifiable {
-    case today, goals, boards, listen, you
+    case boards, goals, listen, you
 
     var id: String { rawValue }
 
     var title: LocalizedStringKey {
         switch self {
-        case .today: "Hoje"
         case .goals: "Metas"
         case .boards: "Murais"
         case .listen: "Ouvir"
@@ -18,7 +17,6 @@ enum AppTab: String, CaseIterable, Identifiable {
 
     var icon: String {
         switch self {
-        case .today: "sun.max"
         case .goals: "target"
         case .boards: "square.grid.2x2"
         case .listen: "waveform"

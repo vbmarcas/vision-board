@@ -16,16 +16,20 @@ ESBOCOS = os.path.join(RAIZ, 'docs', 'esbocos')
 SAIDA = os.path.join(ESBOCOS, 'comparacao')
 FUNDO = (0xE6, 0xE9, 0xE2)
 
-# (nome da saída, foto do app, esboço, posição do iPhone no esboço)
+# (nome da saída, foto do app, esboço, posição do iPhone no esboço, ou a caixa (x0, y0, x1, y1) dele)
 PARES = [
     ('01-boas-vindas', '01-boas-vindas', 'Tela1Onboarding.png', 0),
-    ('10-hoje', '10-hoje', 'Tela3Hoje.png', 0),
+    # Decisão 37: a aba Murais (o antigo Hoje virou o topo dela). O esboço tem outra escala: vale a caixa.
+    ('10-murais', '10-murais', 'Tela8MuraisQuatroAbas.png', (866, 133, 1588, 1754)),
     ('09-assinatura', '09-assinatura', 'Tela2Onboarding.png', 3),
 ]
 
 
 def recorte_do_esboco(arquivo, indice):
     img = Image.open(os.path.join(ESBOCOS, arquivo)).convert('RGB')
+    if isinstance(indice, tuple):
+        caixa = img.crop(indice)
+        return caixa.resize((round(caixa.width * 844 / caixa.height), 844), Image.LANCZOS)
     x0 = 64 + indice * (390 + 56)
     meio = x0 + 195
     topo = None

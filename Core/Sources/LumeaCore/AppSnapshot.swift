@@ -12,20 +12,28 @@ public struct AppSettings: Codable, Sendable, Equatable {
     public var iCloudSync: Bool
     /// Última situação da assinatura que a loja confirmou.
     public var lastKnownSubscription: SubscriptionStatus?
+    /// Dia da revisão da semana (1 = domingo … 7 = sábado). `nil`: domingo.
+    public var reviewWeekday: Int?
+    /// Semana (`DayKey.weekIndex`) da última revisão concluída.
+    public var lastReviewWeek: Int?
 
     public init(aiConsent: Bool = false, installationID: UUID = UUID(), onboardingDone: Bool = false,
                 notifications: NotificationSettings = .default, iCloudSync: Bool = false,
-                lastKnownSubscription: SubscriptionStatus? = nil) {
+                lastKnownSubscription: SubscriptionStatus? = nil, reviewWeekday: Int? = nil,
+                lastReviewWeek: Int? = nil) {
         self.aiConsent = aiConsent
         self.installationID = installationID
         self.onboardingDone = onboardingDone
         self.notifications = notifications
         self.iCloudSync = iCloudSync
         self.lastKnownSubscription = lastKnownSubscription
+        self.reviewWeekday = reviewWeekday.flatMap { (1...7).contains($0) ? $0 : nil }
+        self.lastReviewWeek = lastReviewWeek
     }
 
     private enum CodingKeys: String, CodingKey {
         case aiConsent, installationID, onboardingDone, notifications, iCloudSync, lastKnownSubscription
+        case reviewWeekday, lastReviewWeek
     }
 
     /// Campo ausente (dado antigo) usa o padrão. Sem id salvo, cria um novo.
@@ -37,7 +45,9 @@ public struct AppSettings: Codable, Sendable, Equatable {
             onboardingDone: try c.decodeIfPresent(Bool.self, forKey: .onboardingDone) ?? false,
             notifications: try c.decodeIfPresent(NotificationSettings.self, forKey: .notifications) ?? .default,
             iCloudSync: try c.decodeIfPresent(Bool.self, forKey: .iCloudSync) ?? false,
-            lastKnownSubscription: try c.decodeIfPresent(SubscriptionStatus.self, forKey: .lastKnownSubscription)
+            lastKnownSubscription: try c.decodeIfPresent(SubscriptionStatus.self, forKey: .lastKnownSubscription),
+            reviewWeekday: try c.decodeIfPresent(Int.self, forKey: .reviewWeekday),
+            lastReviewWeek: try c.decodeIfPresent(Int.self, forKey: .lastReviewWeek)
         )
     }
 }

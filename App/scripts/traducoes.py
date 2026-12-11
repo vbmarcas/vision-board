@@ -176,12 +176,7 @@ TRADUCOES = {
 
     # Murais e guia da tela de bloqueio
     'Gerar novos': 'Make new',
-    'Tela de bloqueio ativa': 'Lock Screen on',
-    '%lld murais trocando todo dia': '%lld boards rotating daily',
     'Foco: %@': 'Focus: %@',
-    'novo': 'new',
-    'ontem': 'yesterday',
-    'há %lld dias': '%lld days ago',
     'Seus murais trocando na tela de bloqueio': 'Your boards rotating on your Lock Screen',
     'Segure o dedo na tela de bloqueio': 'Touch and hold your Lock Screen',
     'Toque em + para criar uma nova.': 'Tap + to create a new one.',
@@ -221,7 +216,6 @@ TRADUCOES = {
     'Minha voz': 'My voice',
     '3 gravações': '3 recordings',
     'Revisões': 'Reviews',
-    'Semanal': 'Weekly',
     'iCloud': 'iCloud',
     'Sincronizado': 'Synced',
     'Em breve': 'Coming soon',
@@ -264,7 +258,7 @@ TRADUCOES = {
     'Compra aguardando aprovação. O app libera assim que a Apple confirmar.': 'Purchase awaiting approval. The app unlocks as soon as Apple confirms.',
     'Não deu certo agora. Tente de novo em instantes.': "That didn't work right now. Try again in a moment.",
     'Nenhuma assinatura encontrada nesta conta.': 'No subscription found on this account.',
-    'Sem lembretes, tudo bem: seu mural do dia continua te esperando na aba Hoje. Se quiser avisos depois, ligue em Você.': "No reminders, no problem: today's board is always waiting for you in Today. If you want reminders later, turn them on in You.",
+    'Sem lembretes, tudo bem: seu mural do dia continua te esperando na aba Murais. Se quiser avisos depois, ligue em Você.': "No reminders, no problem: today's board is always waiting for you in Boards. If you want reminders later, turn them on in You.",
     'Abrir os Ajustes': 'Open Settings',
     'Teste grátis ativo': 'Free trial active',
     'Assinatura ativa': 'Subscription active',
@@ -277,6 +271,51 @@ TRADUCOES = {
     'A afirmação do mural de hoje e as ações do dia.': "The affirmation from today's board and today's actions.",
     'Meta do foco': 'Focus goal',
     'O apelido e o progresso da meta do foco do mês.': "The nickname and progress of this month's focus goal.",
+    # Rodada 4b: aba Murais e revisão da semana (PROVISÓRIOS, para o Redator revisar).
+    'Mural de hoje': "Today's board",
+    'Esta semana': 'This week',
+    'Revisar a semana': 'Review your week',
+    'Planejar algo novo': 'Plan something new',
+    'meta ou ação': 'goal or action',
+    'feita nesta semana': 'done this week',
+    '%@ · %lld min': '%@ · %lld min',
+    'Seus murais': 'Your boards',
+    'Seus outros murais aparecem aqui.': 'Your other boards show up here.',
+    'Tela de bloqueio ativa · %lld murais': 'Lock Screen on · %lld boards',
+    'Como foi a sua semana': 'How your week went',
+    'Pelo que você marcou em cada meta.': 'Based on what you checked off for each goal.',
+    'Pesou um pouco': 'A bit heavy',
+    'No caminho': 'On track',
+    'Semana forte': 'Strong week',
+    '%lld de %lld dias': '%lld of %lld days',
+    'O que mais atrapalhou nesta semana?': 'What got in the way most this week?',
+    'Escolha uma. Ajuda a sugerir o próximo passo.': 'Pick one. It helps suggest your next step.',
+    'Nada atrapalhou': 'Nothing got in the way',
+    'Falta de tempo': 'Short on time',
+    'Cansaço': 'Tiredness',
+    'Esqueci': 'I forgot',
+    'Motivação': 'Motivation',
+    'Saúde': 'Health',
+    'Dinheiro': 'Money',
+    'Outra coisa': 'Something else',
+    'Ajustes para a próxima semana': 'Adjustments for next week',
+    'Aceite só o que fizer sentido para você.': 'Accept only what feels right to you.',
+    'Nenhuma ação diária ou semanal para ajustar agora.': 'No daily or weekly actions to adjust right now.',
+    'Concluir': 'Finish',
+    'Sugestão: %@': 'Suggestion: %@',
+    'Aceitar': 'Accept',
+    'Manter': 'Keep',
+    'Nova ação': 'New action',
+    'Manter a ação': 'Keep this action',
+    'Trocar a ação': 'Swap this action',
+    '%lldx por dia': '%lldx a day',
+    '%lldx por semana': '%lldx a week',
+    '%lldx por mês': '%lldx a month',
+    'Semana revista': 'Week reviewed',
+    'Seu plano da próxima semana está pronto.': 'Your plan for next week is ready.',
+    'Voltar aos murais': 'Back to boards',
+    'Semanal · %@': 'Weekly · %@',
+    'Dia da revisão da semana': 'Weekly review day',
 }
 
 # Literais que não são texto para a pessoa (motivo ao lado).
@@ -315,6 +354,11 @@ IGNORAR = {
     'Montserrat-Light': 'fonte', 'Montserrat-Regular': 'fonte', 'Montserrat-Medium': 'fonte',
     'Montserrat-SemiBold': 'fonte', 'PlayfairDisplay-Regular': 'fonte', 'PlayfairDisplay-Italic': 'fonte',
 }
+# Rodada 4b: ids dos motivos da revisão (revisao.json) e a âncora de rolagem da aba Murais.
+for _nome in 'nada tempo cansaco esqueci motivacao saude dinheiro outro'.split():
+    IGNORAR[_nome] = 'id do motivo da revisão'
+IGNORAR['fim'] = 'âncora de rolagem'
+
 # Gradientes de demonstração e símbolos do sistema.
 for _nome in ('linen sage forest mist sand olive lake sea stone rose sky dawn '
               'checkmark target waveform person sparkles sparkle lock pin plus xmark circle bell star pencil mic icloud').split():
@@ -326,4 +370,5 @@ INTEIROS = {
     'model.rotationPool.count', 'months', 'n', 'option.rawValue', 'rank', 'rows.count',
     r'rows.filter(\.isDone).count', 'snapshot.boards.count', 'streak', 'times.count', 'today.dayNumber', 'total',
     'day.actionsDone', 'day.actionsTotal',
+    'WeeklyReview.minutes', 'habit.done', 'habit.expected', 'times',
 }

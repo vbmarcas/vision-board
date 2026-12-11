@@ -41,6 +41,16 @@
         }
       }
     },
+    "%@ · %lld min": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %lld min"
+          }
+        }
+      }
+    },
     "%@ · Meta": {
       "localizations": {
         "en": {
@@ -57,6 +67,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld of %lld actions"
+          }
+        }
+      }
+    },
+    "%lld de %lld dias": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld of %lld days"
           }
         }
       }
@@ -121,22 +141,42 @@
         }
       }
     },
-    "%lld murais trocando todo dia": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld boards rotating daily"
-          }
-        }
-      }
-    },
     "%lld por dia · %@": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "%lld a day · %@"
+          }
+        }
+      }
+    },
+    "%lldx por dia": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lldx a day"
+          }
+        }
+      }
+    },
+    "%lldx por mês": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lldx a month"
+          }
+        }
+      }
+    },
+    "%lldx por semana": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lldx a week"
           }
         }
       }
@@ -281,6 +321,26 @@
         }
       }
     },
+    "Aceitar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accept"
+          }
+        }
+      }
+    },
+    "Aceite só o que fizer sentido para você.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accept only what feels right to you."
+          }
+        }
+      }
+    },
     "Adicionar ação": {
       "localizations": {
         "en": {
@@ -317,6 +377,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Not now"
+          }
+        }
+      }
+    },
+    "Ajustes para a próxima semana": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adjustments for next week"
           }
         }
       }
@@ -451,6 +521,16 @@
         }
       }
     },
+    "Cansaço": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiredness"
+          }
+        }
+      }
+    },
     "Casa organizada": {
       "localizations": {
         "en": {
@@ -501,6 +581,16 @@
         }
       }
     },
+    "Como foi a sua semana": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How your week went"
+          }
+        }
+      }
+    },
     "Como é o seu sonho em %@?": {
       "localizations": {
         "en": {
@@ -517,6 +607,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Purchase awaiting approval. The app unlocks as soon as Apple confirms."
+          }
+        }
+      }
+    },
+    "Concluir": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finish"
           }
         }
       }
@@ -671,6 +771,26 @@
         }
       }
     },
+    "Dia da revisão da semana": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekly review day"
+          }
+        }
+      }
+    },
+    "Dinheiro": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Money"
+          }
+        }
+      }
+    },
     "Dormir melhor": {
       "localizations": {
         "en": {
@@ -761,6 +881,16 @@
         }
       }
     },
+    "Escolha uma. Ajuda a sugerir o próximo passo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pick one. It helps suggest your next step."
+          }
+        }
+      }
+    },
     "Escolha uma. Dá para mudar depois.": {
       "localizations": {
         "en": {
@@ -791,6 +921,26 @@
         }
       }
     },
+    "Esqueci": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I forgot"
+          }
+        }
+      }
+    },
+    "Esta semana": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This week"
+          }
+        }
+      }
+    },
     "Está ótimo": {
       "localizations": {
         "en": {
@@ -807,6 +957,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Example of the Lock Screen with your board"
+          }
+        }
+      }
+    },
+    "Falta de tempo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Short on time"
           }
         }
       }
@@ -1101,6 +1261,26 @@
         }
       }
     },
+    "Manter": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep"
+          }
+        }
+      }
+    },
+    "Manter a ação": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep this action"
+          }
+        }
+      }
+    },
     "Marcar %@ · + %@": {
       "localizations": {
         "en": {
@@ -1241,6 +1421,16 @@
         }
       }
     },
+    "Motivação": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Motivation"
+          }
+        }
+      }
+    },
     "Mudar de área": {
       "localizations": {
         "en": {
@@ -1311,6 +1501,16 @@
         }
       }
     },
+    "Mural de hoje": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today's board"
+          }
+        }
+      }
+    },
     "Mural do dia": {
       "localizations": {
         "en": {
@@ -1341,6 +1541,16 @@
         }
       }
     },
+    "Nada atrapalhou": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing got in the way"
+          }
+        }
+      }
+    },
     "Nada para hoje. Aproveite o dia.": {
       "localizations": {
         "en": {
@@ -1361,12 +1571,42 @@
         }
       }
     },
+    "Nenhuma ação diária ou semanal para ajustar agora.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No daily or weekly actions to adjust right now."
+          }
+        }
+      }
+    },
+    "No caminho": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On track"
+          }
+        }
+      }
+    },
     "Noite": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Evening"
+          }
+        }
+      }
+    },
+    "Nova ação": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New action"
           }
         }
       }
@@ -1451,6 +1691,16 @@
         }
       }
     },
+    "O que mais atrapalhou nesta semana?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What got in the way most this week?"
+          }
+        }
+      }
+    },
     "O que você quer transformar este ano?": {
       "localizations": {
         "en": {
@@ -1477,6 +1727,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "The others are saved and join the daily rotation."
+          }
+        }
+      }
+    },
+    "Outra coisa": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Something else"
           }
         }
       }
@@ -1557,6 +1817,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pause"
+          }
+        }
+      }
+    },
+    "Pelo que você marcou em cada meta.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Based on what you checked off for each goal."
+          }
+        }
+      }
+    },
+    "Pesou um pouco": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A bit heavy"
+          }
+        }
+      }
+    },
+    "Planejar algo novo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plan something new"
           }
         }
       }
@@ -1681,6 +1971,16 @@
         }
       }
     },
+    "Revisar a semana": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review your week"
+          }
+        }
+      }
+    },
     "Revise antes de salvar": {
       "localizations": {
         "en": {
@@ -1731,6 +2031,16 @@
         }
       }
     },
+    "Saúde": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Health"
+          }
+        }
+      }
+    },
     "Segure o dedo na tela de bloqueio": {
       "localizations": {
         "en": {
@@ -1751,22 +2061,42 @@
         }
       }
     },
-    "Sem lembretes, tudo bem: seu mural do dia continua te esperando na aba Hoje. Se quiser avisos depois, ligue em Você.": {
+    "Sem lembretes, tudo bem: seu mural do dia continua te esperando na aba Murais. Se quiser avisos depois, ligue em Você.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No reminders, no problem: today's board is always waiting for you in Today. If you want reminders later, turn them on in You."
+            "value": "No reminders, no problem: today's board is always waiting for you in Boards. If you want reminders later, turn them on in You."
           }
         }
       }
     },
-    "Semanal": {
+    "Semana forte": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Weekly"
+            "value": "Strong week"
+          }
+        }
+      }
+    },
+    "Semana revista": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Week reviewed"
+          }
+        }
+      }
+    },
+    "Semanal · %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekly · %@"
           }
         }
       }
@@ -1801,6 +2131,16 @@
         }
       }
     },
+    "Seu plano da próxima semana está pronto.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your plan for next week is ready."
+          }
+        }
+      }
+    },
     "Seu plano está pronto": {
       "localizations": {
         "en": {
@@ -1821,12 +2161,32 @@
         }
       }
     },
+    "Seus murais": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your boards"
+          }
+        }
+      }
+    },
     "Seus murais trocando na tela de bloqueio": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Your boards rotating on your Lock Screen"
+          }
+        }
+      }
+    },
+    "Seus outros murais aparecem aqui.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your other boards show up here."
           }
         }
       }
@@ -1861,6 +2221,16 @@
         }
       }
     },
+    "Sugestão: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suggestion: %@"
+          }
+        }
+      }
+    },
     "Tarefas": {
       "localizations": {
         "en": {
@@ -1881,12 +2251,12 @@
         }
       }
     },
-    "Tela de bloqueio ativa": {
+    "Tela de bloqueio ativa · %lld murais": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lock Screen on"
+            "value": "Lock Screen on · %lld boards"
           }
         }
       }
@@ -2037,6 +2407,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Train consistently"
+          }
+        }
+      }
+    },
+    "Trocar a ação": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Swap this action"
           }
         }
       }
@@ -2231,6 +2611,16 @@
         }
       }
     },
+    "Voltar aos murais": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back to boards"
+          }
+        }
+      }
+    },
     "Widgets": {
       "localizations": {
         "en": {
@@ -2251,22 +2641,22 @@
         }
       }
     },
+    "feita nesta semana": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "done this week"
+          }
+        }
+      }
+    },
     "feito em %@": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "done on %@"
-          }
-        }
-      }
-    },
-    "há %lld dias": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld days ago"
           }
         }
       }
@@ -2291,32 +2681,22 @@
         }
       }
     },
+    "meta ou ação": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "goal or action"
+          }
+        }
+      }
+    },
     "metade das fotos dos murais": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "half of the photos in your boards"
-          }
-        }
-      }
-    },
-    "novo": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "new"
-          }
-        }
-      }
-    },
-    "ontem": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "yesterday"
           }
         }
       }

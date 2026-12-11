@@ -1,7 +1,7 @@
 import SwiftUI
 import LumeaCore
 
-/// Raiz: onboarding na primeira vez, depois as 5 abas.
+/// Raiz: onboarding na primeira vez, depois as 4 abas (decisão 37).
 /// No modo de demonstração com `-tela <id>`, abre direto a tela pedida (fotos do LumeaUITests).
 struct RootView: View {
     @Environment(AppModel.self) private var model
@@ -28,23 +28,24 @@ struct RootView: View {
     }
 }
 
-/// As 5 abas com a barra de vidro flutuando por cima.
+/// As 4 abas com a barra de vidro flutuando por cima. O app abre em Murais.
 struct MainView: View {
     @State private var tab: AppTab
     private let sheetGoal: Goal?
+    private let scrollToEnd: Bool
 
-    init(tab: AppTab = .today, sheetGoal: Goal? = nil) {
+    init(tab: AppTab = .boards, sheetGoal: Goal? = nil, scrollToEnd: Bool = false) {
         _tab = State(initialValue: tab)
         self.sheetGoal = sheetGoal
+        self.scrollToEnd = scrollToEnd
     }
 
     var body: some View {
         ZStack(alignment: .bottom) {
             Group {
                 switch tab {
-                case .today: TodayView()
+                case .boards: MuraisView(scrollToEnd: scrollToEnd)
                 case .goals: GoalsView(sheetGoal: sheetGoal)
-                case .boards: BoardsView()
                 case .listen: ListenView()
                 case .you: YouView()
                 }
@@ -73,7 +74,7 @@ struct DemoScreenView: View {
         case .photosAccess: OnboardingFlow(start: .photosAccess)
         case .reminder: OnboardingFlow(start: .reminder)
         case .paywall: OnboardingFlow(start: .paywall)
-        case .today: MainView(tab: .today)
+        case .boards: MainView(tab: .boards)
         case .boardOpen:
             if let board = model.todayBoard { BoardFullView(board: board) }
         case .goals: MainView(tab: .goals)
@@ -81,7 +82,7 @@ struct DemoScreenView: View {
         case .newGoalSheet:
             MainView(tab: .goals, sheetGoal: Goal(id: DemoContent.runGoalID, area: .healthAndBody,
                                                  text: String(localized: "Correr 5 km"), priorityRank: 4))
-        case .boards: MainView(tab: .boards)
+        case .boardsEnd: MainView(tab: .boards, scrollToEnd: true)
         case .lockGuide: LockGuideView()
         case .listen: MainView(tab: .listen)
         case .player:
@@ -90,6 +91,8 @@ struct DemoScreenView: View {
         case .homeWidgets: HomeWidgetsPreview()
         case .lockScreen: LockScreenPreview()
         case .newGoalForm: NewGoalFlow(start: .plan, onSaved: { _ in }, onClose: {})
+        case .review: WeeklyReviewFlow()
+        case .reviewAdjust: WeeklyReviewFlow(start: .adjust, motive: "tempo")
         }
     }
 }

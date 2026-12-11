@@ -311,6 +311,42 @@ final class AppModel {
         Task { await refreshReminders() }
     }
 
+    // MARK: - Revisão da semana (rodada 4b, item 24)
+
+    /// A revisão guiada é do pago (decisão 29); no grátis, o cartão abre a assinatura.
+    var canReview: Bool { Entitlements.canUse(.guidedReviews, plan: plan) }
+
+    /// Dia escolhido em Você (1 = domingo … 7 = sábado); sem escolha, domingo.
+    var reviewWeekday: Int { WeeklyReview.weekday(snapshot.settings) }
+
+    var reviewDoneThisWeek: Bool { WeeklyReview.isDone(snapshot.settings, today: today) }
+
+    func setReviewWeekday(_ weekday: Int) {
+        guard (1...7).contains(weekday) else { return }
+        snapshot.settings.reviewWeekday = weekday
+        save()
+    }
+
+    /// Frase e ajustes do motor (`revisao.json`) para a semana revista. Nada sai do iPhone.
+    func reviewSuggestion(for goal: Goal, motiveID: String?) -> AIReviewResponse? {
+        Personalization.review(goal: goal, motiveID: motiveID, today: WeeklyReview.reviewedDay(today: today),
+                               language: language)
+    }
+
+    /// Grava o que a pessoa aceitou (vezes por semana, ação trocada) e marca a semana como revista.
+    func finishReview(_ choices: [UUID: WeeklyReview.Choice]) {
+        for gi in snapshot.goals.indices {
+            for habit in snapshot.goals[gi].plan.recurringActions {
+                if let choice = choices[habit.id] {
+                    WeeklyReview.apply(choice, habitID: habit.id, to: &snapshot.goals[gi])
+                }
+            }
+        }
+        WeeklyReview.markDone(&snapshot.settings, today: today)
+        save()
+        Task { await refreshReminders() }
+    }
+
     // MARK: - Visualizações (montador de blocos)
 
     func visualization(for topic: VisualizationTopic, length: VisualizationLength) -> VisualizationPlan {
