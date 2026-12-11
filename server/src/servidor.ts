@@ -4,7 +4,8 @@
  *
  * Ordem das checagens, e o código de cada uma:
  *   400 pedido malformado → 401 atestado inválido → 402 sem assinatura →
- *   429 limite do dia → IA → 200, 422 (recusa) ou 503 (IA falhou duas vezes).
+ *   429 limite do dia da instalação → 429 teto global do servidor →
+ *   IA → 200, 422 (recusa) ou 503 (IA falhou duas vezes).
  */
 import * as z from "zod/v4";
 import { assinaturaAtiva } from "./assinatura";
@@ -28,7 +29,7 @@ import {
 } from "./contrato";
 import { falaDeFe } from "./fe";
 import { SEM_TOKENS, type IA, type Tokens } from "./ia";
-import type { Armazem } from "./limites";
+import type { Armazem, ContadorGlobal } from "./limites";
 import { instrucoes, mensagemDoPedido } from "./prompts";
 
 export interface LinhaDeLog {
@@ -41,6 +42,8 @@ export interface LinhaDeLog {
 export interface Dependencias {
   ia: IA;
   armazem: (instalacao: string) => Armazem;
+  /** O teto do servidor inteiro (LIMITE_GLOBAL_DIA), num Durable Object único. */
+  global: () => ContadorGlobal;
   config: Config;
   agora?: () => Date;
   /** Log: só rota, código, tempo e tokens. Nunca o conteúdo (decisão 29). */
@@ -173,16 +176,25 @@ export function criarServidor(deps: Dependencias): (pedido: Request) => Promise<
       if (ferramenta === "revisao" && !pago) return responder({ erro: "assinatura_necessaria" }, 402);
 
       // -------------------------------------------------- 402 / 429
+      const dia = agora().toISOString().slice(0, 10);
       const reserva = await armazem.reservar({
         ferramenta,
         pago,
-        dia: agora().toISOString().slice(0, 10),
+        dia,
         agoraMs: agora().getTime(),
         limiteDia: config.limiteDia,
         limiteMuralGratis: config.limiteMuralGratis,
       });
       if (reserva === "precisa-assinatura") return responder({ erro: "assinatura_necessaria" }, 402);
       if (reserva === "limite-dia") return responder({ erro: "limite_do_dia" }, 429);
+
+      // Teto global: conferido depois dos limites da instalação, para que um
+      // pedido barrado por eles não gaste o teto de todo mundo. Se o teto barrar,
+      // a reserva da instalação é desfeita: a chamada não chegou à IA.
+      if (!(await deps.global().reservar({ dia, limite: config.limiteGlobalDia }))) {
+        await armazem.cancelar({ ferramenta, pago, dia });
+        return responder({ erro: "limite_global" }, 429);
+      }
 
       // ---------------------------------------------------- IA
       let sucesso = false;

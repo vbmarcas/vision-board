@@ -37,6 +37,18 @@ export interface PedidoReserva {
 
 export type ResultadoReserva = "ok" | "limite-dia" | "precisa-assinatura";
 
+export interface PedidoCancelamento {
+  ferramenta: Ferramenta;
+  pago: boolean;
+  dia: string;
+}
+
+/** Teto do servidor inteiro, todas as pessoas juntas (LIMITE_GLOBAL_DIA). */
+export interface ContadorGlobal {
+  /** Conta 1 chamada; `false` se o teto do dia já foi atingido (e aí não conta). */
+  reservar(p: { dia: string; limite: number }): Promise<boolean>;
+}
+
 export interface ConfirmacaoChave {
   keyId: string;
   chavePublica: string;
@@ -49,6 +61,8 @@ export interface ConfirmacaoChave {
 export interface Armazem {
   reservar(p: PedidoReserva): Promise<ResultadoReserva>;
   concluir(p: { ferramenta: Ferramenta; pago: boolean; sucesso: boolean }): Promise<void>;
+  /** Desfaz uma reserva que não chegou à IA (ex.: o teto global barrou). */
+  cancelar(p: PedidoCancelamento): Promise<void>;
   lerChave(): Promise<ChaveAtestado | null>;
   confirmarChave(c: ConfirmacaoChave): Promise<boolean>;
 }
@@ -101,6 +115,15 @@ export class RegrasDaInstalacao implements Armazem {
     return this.emFila(() => this.concluirAgora(p));
   }
 
+  cancelar(p: PedidoCancelamento): Promise<void> {
+    return this.emFila(async () => {
+      const a = this.armazenamento;
+      const uso = await a.get<Uso>("uso");
+      if (uso && uso.dia === p.dia && uso.chamadas > 0) await a.put<Uso>("uso", { dia: p.dia, chamadas: uso.chamadas - 1 });
+      if (p.ferramenta === "mural" && !p.pago) await a.put("muralGratisReservadoEm", 0);
+    });
+  }
+
   private async concluirAgora(p: { ferramenta: Ferramenta; pago: boolean; sucesso: boolean }): Promise<void> {
     if (p.ferramenta !== "mural" || p.pago) return;
     const a = this.armazenamento;
@@ -131,6 +154,29 @@ export class RegrasDaInstalacao implements Armazem {
   }
 }
 
+/** O teto global, sobre um armazenamento qualquer: guarda só o dia e o número. */
+export class RegrasGlobais implements ContadorGlobal {
+  private fila: Promise<unknown> = Promise.resolve();
+
+  constructor(private armazenamento: Armazenamento) {}
+
+  reservar(p: { dia: string; limite: number }): Promise<boolean> {
+    const operacao = async () => {
+      const uso = (await this.armazenamento.get<Uso>("usoGlobal")) ?? { dia: p.dia, chamadas: 0 };
+      const hoje = uso.dia === p.dia ? uso.chamadas : 0;
+      if (hoje >= p.limite) return false;
+      await this.armazenamento.put<Uso>("usoGlobal", { dia: p.dia, chamadas: hoje + 1 });
+      return true;
+    };
+    const resultado = this.fila.then(operacao, operacao);
+    this.fila = resultado.catch(() => undefined);
+    return resultado;
+  }
+}
+
+/** Nome do Durable Object único do teto global (os das instalações são UUIDs). */
+export const NOME_DO_GLOBAL = "teto-global";
+
 /** Armazenamento em memória, para os testes. */
 export class MemoriaArmazenamento implements Armazenamento {
   dados = new Map<string, unknown>();
@@ -147,18 +193,23 @@ export class MemoriaArmazenamento implements Armazenamento {
 type Operacao =
   | { op: "reservar"; p: PedidoReserva }
   | { op: "concluir"; p: { ferramenta: Ferramenta; pago: boolean; sucesso: boolean } }
+  | { op: "cancelar"; p: PedidoCancelamento }
+  | { op: "reservarGlobal"; p: { dia: string; limite: number } }
   | { op: "lerChave" }
   | { op: "confirmarChave"; c: ConfirmacaoChave };
 
 /**
- * Durable Object: um por instalação (nome = UUID da instalação).
+ * Durable Object: um por instalação (nome = UUID da instalação), mais um único
+ * para o teto global (nome = NOME_DO_GLOBAL).
  * Cada pedido roda inteiro antes do próximo, então reservar é atômico.
  */
 export class Instalacao {
   private regras: RegrasDaInstalacao;
+  private global: RegrasGlobais;
 
   constructor(estado: { storage: Armazenamento }, _env?: unknown) {
     this.regras = new RegrasDaInstalacao(estado.storage);
+    this.global = new RegrasGlobais(estado.storage);
   }
 
   async fetch(pedido: Request): Promise<Response> {
@@ -170,6 +221,12 @@ export class Instalacao {
         break;
       case "concluir":
         resultado = await this.regras.concluir(o.p);
+        break;
+      case "cancelar":
+        resultado = await this.regras.cancelar(o.p);
+        break;
+      case "reservarGlobal":
+        resultado = await this.global.reservar(o.p);
         break;
       case "lerChave":
         resultado = await this.regras.lerChave();
@@ -184,20 +241,37 @@ export class Instalacao {
   }
 }
 
+type Stub = { fetch(url: string, init: RequestInit): Promise<Response> };
+
+async function chamarDurable<T>(stub: Stub, o: Operacao): Promise<T> {
+  const r = await stub.fetch("https://instalacao/op", { method: "POST", body: JSON.stringify(o) });
+  if (!r.ok) throw new Error(`Durable Object respondeu ${r.status}`);
+  return ((await r.json()) as { resultado: T }).resultado;
+}
+
+/** O lado do Worker: fala com o Durable Object do teto global. */
+export class ContadorGlobalDurable implements ContadorGlobal {
+  constructor(private stub: Stub) {}
+  reservar(p: { dia: string; limite: number }) {
+    return chamarDurable<boolean>(this.stub, { op: "reservarGlobal", p });
+  }
+}
+
 /** O lado do Worker: fala com o Durable Object da instalação. */
 export class ArmazemDurable implements Armazem {
-  constructor(private stub: { fetch(url: string, init: RequestInit): Promise<Response> }) {}
+  constructor(private stub: Stub) {}
 
-  private async chamar<T>(o: Operacao): Promise<T> {
-    const r = await this.stub.fetch("https://instalacao/op", { method: "POST", body: JSON.stringify(o) });
-    if (!r.ok) throw new Error(`Durable Object respondeu ${r.status}`);
-    return ((await r.json()) as { resultado: T }).resultado;
+  private chamar<T>(o: Operacao): Promise<T> {
+    return chamarDurable<T>(this.stub, o);
   }
   reservar(p: PedidoReserva) {
     return this.chamar<ResultadoReserva>({ op: "reservar", p });
   }
   concluir(p: { ferramenta: Ferramenta; pago: boolean; sucesso: boolean }) {
     return this.chamar<void>({ op: "concluir", p });
+  }
+  cancelar(p: PedidoCancelamento) {
+    return this.chamar<void>({ op: "cancelar", p });
   }
   lerChave() {
     return this.chamar<ChaveAtestado | null>({ op: "lerChave" });

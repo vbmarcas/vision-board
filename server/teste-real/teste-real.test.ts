@@ -15,7 +15,7 @@ import { pemParaDer } from "../src/bytes";
 import { lerConfig, type Config } from "../src/config";
 import type { Ferramenta } from "../src/contrato";
 import { IAClaude, type IA, type PedidoIA, type RespostaIA, type Esforco } from "../src/ia";
-import { MemoriaArmazenamento, RegrasDaInstalacao } from "../src/limites";
+import { MemoriaArmazenamento, RegrasDaInstalacao, RegrasGlobais } from "../src/limites";
 import { criarServidor } from "../src/servidor";
 import { BUNDLE_ID, criarLoja, criarRaiz } from "../test/apple-falsa";
 import { pedir } from "../test/ajuda";
@@ -105,7 +105,8 @@ describe("teste com a IA de verdade", () => {
     };
     ia = new IAAnotada(new IAClaude({ apiKey: CHAVE, modelo: config.modelo, esforco: config.esforco as Esforco }));
     const regras = new RegrasDaInstalacao(new MemoriaArmazenamento());
-    servidor = criarServidor({ ia, config, armazem: () => regras, registrar: () => {} });
+    const global = new RegrasGlobais(new MemoriaArmazenamento());
+    servidor = criarServidor({ ia, config, armazem: () => regras, global: () => global, registrar: () => {} });
     console.log(`\nModelo: ${config.modelo} · esforço: ${config.esforco}\n`);
   });
 

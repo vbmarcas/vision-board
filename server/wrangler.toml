@@ -24,6 +24,8 @@ STOREKIT_AMBIENTES = "Production,Sandbox"
 STOREKIT_PRODUTOS = ""
 LIMITE_DIA = "30"
 LIMITE_MURAL_GRATIS = "1"
+# Teto do servidor inteiro, todas as pessoas juntas (PROVISÓRIO).
+LIMITE_GLOBAL_DIA = "3000"
 TEMPO_TOTAL_MS = "25000"
 
 # Um Durable Object por instalação: conta os limites e guarda a chave do App Attest.

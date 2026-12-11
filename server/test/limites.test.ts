@@ -145,14 +145,80 @@ describe("regras da instalação, direto", () => {
         throw new Error("Durable Object fora");
       },
       concluir: async () => undefined,
+      cancelar: async () => undefined,
       lerChave: async () => null,
       confirmarChave: async () => false,
     };
     const { criarServidor } = await import("../src/servidor");
-    const s = criarServidor({ ia: quebrado.ia, config: quebrado.config, armazem: () => falho, registrar: () => {} });
+    const s = criarServidor({ ia: quebrado.ia, config: quebrado.config, armazem: () => falho, global: () => quebrado.global, registrar: () => {} });
     expect((await s(pedir("plano", PEDIDO_PLANO))).status).toBe(503);
     expect(quebrado.ia.pedidos).toHaveLength(0);
     expect((await servidor(pedir("plano", PEDIDO_PLANO, {}, INSTALACAO))).status).toBe(200);
     void SEM_TOKENS;
+  });
+});
+
+describe("429: teto global do servidor (LIMITE_GLOBAL_DIA)", () => {
+  it("o padrão é 3.000 chamadas por dia", async () => {
+    const { lerConfig } = await import("../src/config");
+    expect(lerConfig({}).limiteGlobalDia).toBe(3000);
+    expect(lerConfig({ LIMITE_GLOBAL_DIA: "500" }).limiteGlobalDia).toBe(500);
+  });
+
+  it("conta todas as instalações juntas; acima do teto, 429 sem chegar à IA", async () => {
+    const { servidor, ia } = montar({ config: { limiteGlobalDia: 2 } });
+    expect((await servidor(pedir("plano", PEDIDO_PLANO, {}, INSTALACAO))).status).toBe(200);
+    expect((await servidor(pedir("plano", PEDIDO_PLANO, {}, OUTRA_INSTALACAO))).status).toBe(200);
+    const r = await servidor(pedir("plano", PEDIDO_PLANO, {}, "11111111-2222-4333-8444-555555555555"));
+    expect(r.status).toBe(429);
+    expect(await r.json()).toEqual({ erro: "limite_global" });
+    expect(ia.pedidos).toHaveLength(2);
+  });
+
+  it("barrada pelo teto global, a chamada não gasta o limite da instalação nem o mural grátis", async () => {
+    const m = montar({ config: { limiteGlobalDia: 1, limiteDia: 2 } });
+    expect((await m.servidor(pedir("plano", PEDIDO_PLANO, {}, OUTRA_INSTALACAO))).status).toBe(200);
+    expect((await m.servidor(pedir("mural", PEDIDO_MURAL))).status).toBe(429);
+    expect((await m.servidor(pedir("mural", PEDIDO_MURAL))).status).toBe(429);
+    // No dia seguinte, o teto zera e a instalação ainda tem o mural grátis e as 2 chamadas.
+    m.relogio.agora = new Date("2026-12-12T08:00:00Z");
+    m.config.limiteGlobalDia = 10;
+    expect((await m.servidor(pedir("mural", PEDIDO_MURAL))).status).toBe(200);
+    expect((await m.servidor(pedir("plano", PEDIDO_PLANO))).status).toBe(200);
+    expect((await m.servidor(pedir("plano", PEDIDO_PLANO))).status).toBe(429);
+  });
+
+  it("barrada pelo limite da instalação (429 ou 402), a chamada não gasta o teto global", async () => {
+    const { servidor } = montar({ config: { limiteGlobalDia: 2, limiteDia: 1 } });
+    expect((await servidor(pedir("plano", PEDIDO_PLANO))).status).toBe(200);
+    expect((await servidor(pedir("plano", PEDIDO_PLANO))).status).toBe(429);
+    expect((await servidor(pedir("plano", PEDIDO_PLANO))).status).toBe(429);
+    expect((await servidor(pedir("plano", PEDIDO_PLANO, {}, OUTRA_INSTALACAO))).status).toBe(200);
+  });
+
+  it("no dia seguinte (UTC) o teto zera", async () => {
+    const { servidor, relogio } = montar({ config: { limiteGlobalDia: 1 } });
+    expect((await servidor(pedir("plano", PEDIDO_PLANO))).status).toBe(200);
+    expect((await servidor(pedir("plano", PEDIDO_PLANO, {}, OUTRA_INSTALACAO))).status).toBe(429);
+    relogio.agora = new Date("2026-12-12T00:00:01Z");
+    expect((await servidor(pedir("plano", PEDIDO_PLANO, {}, OUTRA_INSTALACAO))).status).toBe(200);
+  });
+
+  it("o Durable Object único responde ao teto pelo fetch e guarda só o dia e o número", async () => {
+    const { ContadorGlobalDurable } = await import("../src/limites");
+    const memoria = new MemoriaArmazenamento();
+    const dobj = new Instalacao({ storage: memoria });
+    const global = new ContadorGlobalDurable({ fetch: (url, init) => dobj.fetch(new Request(url, init)) });
+    expect(await global.reservar({ dia: "2026-12-11", limite: 2 })).toBe(true);
+    expect(await global.reservar({ dia: "2026-12-11", limite: 2 })).toBe(true);
+    expect(await global.reservar({ dia: "2026-12-11", limite: 2 })).toBe(false);
+    expect([...memoria.dados.entries()]).toEqual([["usoGlobal", { dia: "2026-12-11", chamadas: 2 }]]);
+  });
+
+  it("muitas chamadas ao mesmo tempo não passam do teto", async () => {
+    const { RegrasGlobais } = await import("../src/limites");
+    const global = new RegrasGlobais(new MemoriaArmazenamento());
+    const resultados = await Promise.all(Array.from({ length: 50 }, () => global.reservar({ dia: "2026-12-11", limite: 30 })));
+    expect(resultados.filter(Boolean)).toHaveLength(30);
   });
 });

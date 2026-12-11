@@ -2,7 +2,7 @@
 import { lerConfig, type Config } from "../src/config";
 import type { Ferramenta } from "../src/contrato";
 import { IAFalsa, type PedidoIA, type RespostaIA } from "../src/ia";
-import { MemoriaArmazenamento, RegrasDaInstalacao } from "../src/limites";
+import { MemoriaArmazenamento, RegrasDaInstalacao, RegrasGlobais } from "../src/limites";
 import { criarServidor, type LinhaDeLog } from "../src/servidor";
 
 export const INSTALACAO = "3f2b8c1e-4a5d-4e6f-9a7b-1c2d3e4f5a6b";
@@ -123,6 +123,7 @@ export interface Montagem {
   ia: IAFalsa;
   logs: LinhaDeLog[];
   instalacoes: Map<string, RegrasDaInstalacao>;
+  global: RegrasGlobais;
   relogio: { agora: Date };
   config: Config;
 }
@@ -138,17 +139,19 @@ export function montar(
   const logs: LinhaDeLog[] = [];
   const instalacoes = new Map<string, RegrasDaInstalacao>();
   const relogio = { agora: new Date("2026-12-11T12:00:00Z") };
+  const global = new RegrasGlobais(new MemoriaArmazenamento());
   const servidor = criarServidor({
     ia,
     config,
     agora: () => relogio.agora,
     registrar: (l) => logs.push(l),
+    global: () => global,
     armazem: (id) => {
       if (!instalacoes.has(id)) instalacoes.set(id, new RegrasDaInstalacao(new MemoriaArmazenamento()));
       return instalacoes.get(id)!;
     },
   });
-  return { servidor, ia, logs, instalacoes, relogio, config };
+  return { servidor, ia, logs, instalacoes, global, relogio, config };
 }
 
 export function pedir(
