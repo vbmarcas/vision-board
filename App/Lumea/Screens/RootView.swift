@@ -28,13 +28,14 @@ struct RootView: View {
     }
 }
 
-/// As 4 abas com a barra de vidro flutuando por cima. O app abre em Murais.
+/// As 4 abas com a barra de vidro flutuando por cima. O app abre em Metas (decisão 38).
 struct MainView: View {
+    @Environment(AppModel.self) private var model
     @State private var tab: AppTab
     private let sheetGoal: Goal?
     private let scrollToEnd: Bool
 
-    init(tab: AppTab = .boards, sheetGoal: Goal? = nil, scrollToEnd: Bool = false) {
+    init(tab: AppTab = .goals, sheetGoal: Goal? = nil, scrollToEnd: Bool = false) {
         _tab = State(initialValue: tab)
         self.sheetGoal = sheetGoal
         self.scrollToEnd = scrollToEnd
@@ -44,8 +45,8 @@ struct MainView: View {
         ZStack(alignment: .bottom) {
             Group {
                 switch tab {
+                case .goals: GoalsView(sheetGoal: sheetGoal, scrollToEnd: scrollToEnd)
                 case .boards: MuraisView(scrollToEnd: scrollToEnd)
-                case .goals: GoalsView(sheetGoal: sheetGoal)
                 case .listen: ListenView()
                 case .you: YouView()
                 }
@@ -53,8 +54,17 @@ struct MainView: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             FloatingTabBar(selection: $tab)
         }
+        // Widget ou notificação pediram uma aba.
+        .onAppear(perform: takeRequestedTab)
+        .onChange(of: model.requestedTab) { _, _ in takeRequestedTab() }
         .background(Palette.background.ignoresSafeArea())
         .ignoresSafeArea(.keyboard)
+    }
+
+    private func takeRequestedTab() {
+        guard let requested = model.requestedTab else { return }
+        tab = requested
+        model.requestedTab = nil
     }
 }
 
@@ -78,6 +88,7 @@ struct DemoScreenView: View {
         case .boardOpen:
             if let board = model.todayBoard { BoardFullView(board: board) }
         case .goals: MainView(tab: .goals)
+        case .goalsEnd: MainView(tab: .goals, scrollToEnd: true)
         case .goalDetail: GoalDetailView(goalID: DemoContent.japanGoalID)
         case .newGoalSheet:
             MainView(tab: .goals, sheetGoal: Goal(id: DemoContent.runGoalID, area: .healthAndBody,

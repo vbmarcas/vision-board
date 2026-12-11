@@ -15,6 +15,7 @@ enum DemoScreen: String, CaseIterable {
     case boards = "10-murais"
     case boardOpen = "11-mural-aberto"
     case goals = "12-metas"
+    case goalsEnd = "12-metas-fim"
     case goalDetail = "13-meta"
     case newGoalSheet = "14-folha-gerar-murais"
     case boardsEnd = "15-murais-fim"

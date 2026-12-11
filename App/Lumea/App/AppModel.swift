@@ -28,6 +28,8 @@ final class AppModel {
     let blockCatalog: BlockCatalog
     let isDemo: Bool
     private let store: SnapshotStore?
+    /// Aba pedida por um widget ou pelo toque numa notificação (a barra de abas lê e limpa).
+    var requestedTab: AppTab?
     /// Compra e direito de uso (StoreKit 2).
     let subscriptions = StoreService()
     /// Permissões de verdade (rodada 4). `nil` = ainda não perguntou ao sistema.
@@ -156,6 +158,11 @@ final class AppModel {
     private func saveBoardToAlbum() async {
         guard !isDemo, let board = todayBoard else { return }
         _ = await PhotoAlbum.saveBoardOfTheDay(board, day: today)
+    }
+
+    /// Link de um widget (`lumea://murais`, `lumea://metas`).
+    func open(_ url: URL) {
+        if let tab = AppTab(link: url) { requestedTab = tab }
     }
 
     // MARK: - Personalização (sem IA, decisão 36)

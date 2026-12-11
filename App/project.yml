@@ -61,6 +61,10 @@ targets:
         LumeaIABase: $(LUMEA_IA_BASE)
         LumeaAppGroup: $(LUMEA_APP_GROUP)
         ITSAppUsesNonExemptEncryption: false
+        # Links dos widgets e das notificações (decisão 38): lumea://metas e lumea://murais.
+        CFBundleURLTypes:
+          - CFBundleURLName: $(PRODUCT_BUNDLE_IDENTIFIER)
+            CFBundleURLSchemes: [lumea]
         # Textos dos avisos do sistema (docs/copy/TEXTOS_ACESSOS.md; o inglês fica em InfoPlist.xcstrings).
         NSPhotoLibraryUsageDescription: "O Lumea cria um álbum com os seus murais para que o iPhone troque a imagem da tela de bloqueio. O app só mexe nesse álbum."
         NSPhotoLibraryAddUsageDescription: "O Lumea cria um álbum com os seus murais para que o iPhone troque a imagem da tela de bloqueio. O app só mexe nesse álbum."

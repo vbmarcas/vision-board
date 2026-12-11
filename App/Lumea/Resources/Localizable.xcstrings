@@ -861,16 +861,6 @@
         }
       }
     },
-    "Escolha o foco do mês em Metas": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choose this month's focus in Goals"
-          }
-        }
-      }
-    },
     "Escolha seu primeiro mural": {
       "localizations": {
         "en": {
@@ -1891,16 +1881,6 @@
         }
       }
     },
-    "Prioridades": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Priorities"
-          }
-        }
-      }
-    },
     "Privacidade": {
       "localizations": {
         "en": {
@@ -2237,6 +2217,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Your first affirmation"
+          }
+        }
+      }
+    },
+    "Suas metas": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your goals"
           }
         }
       }

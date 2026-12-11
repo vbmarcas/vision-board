@@ -47,11 +47,15 @@ struct LumeaHomeView: View {
     var body: some View {
         switch family {
         case .systemMedium:
+            // Meta do foco: abre Metas (decisão 38).
             FocusWidgetView(day: entry.day, language: entry.language)
                 .containerBackground(Palette.background, for: .widget)
+                .widgetURL(AppLink.goals)
         default:
+            // Mural do dia: abre Murais.
             BoardWidgetView(day: entry.day)
                 .containerBackground(Palette.background, for: .widget)
+                .widgetURL(AppLink.boards)
         }
     }
 }
@@ -73,8 +77,10 @@ struct LumeaBoardWidget: Widget {
 struct LumeaAffirmationWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: WidgetKinds.affirmation, provider: LumeaProvider()) { entry in
+            // "Hoje" com as ações do dia: abre Metas.
             AffirmationWidgetView(day: entry.day)
                 .containerBackground(Palette.background, for: .widget)
+                .widgetURL(AppLink.goals)
         }
         .configurationDisplayName(Text("Afirmação de hoje"))
         .description(Text("A afirmação do mural de hoje e as ações do dia."))
@@ -87,8 +93,10 @@ struct LumeaAffirmationWidget: Widget {
 struct LumeaLockWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: WidgetKinds.lock, provider: LumeaProvider()) { entry in
+            // Meta do foco: abre Metas.
             LumeaLockView(entry: entry)
                 .containerBackground(.clear, for: .widget)
+                .widgetURL(AppLink.goals)
         }
         .configurationDisplayName(Text("Meta do foco"))
         .description(Text("O apelido e o progresso da meta do foco do mês."))

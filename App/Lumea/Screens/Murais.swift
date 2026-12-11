@@ -1,8 +1,9 @@
 import SwiftUI
 import LumeaCore
 
-/// Aba Murais (decisão 37, esboço Tela8MuraisQuatroAbas): junta o antigo Hoje e os Murais.
-/// De cima para baixo: o mural do dia com o ritual, as ações de hoje, "Esta semana" e "Seus murais".
+/// Aba Murais (decisões 37 e 38, esboço Tela9MetasPrimeiro): a inspiração.
+/// De cima para baixo: o mural do dia com a afirmação e o ritual, e "Seus murais".
+/// As ações de hoje e "Esta semana" ficam em Metas (decisão 38).
 struct MuraisView: View {
     @Environment(AppModel.self) private var model
     /// Foto do fim da tela (modo de demonstração): rola até "Seus murais" ao abrir.
@@ -11,18 +12,9 @@ struct MuraisView: View {
     @State private var openBoard: Board?
     @State private var playing = false
     @State private var showGuide = false
-    @State private var showReview = false
-    @State private var showNewGoal = false
-    @State private var sheetGoal: Goal?
-    @State private var paywall: PaywallReason?
+    @State private var showPaywall = false
     /// A tela rolou até a data passar por baixo da barra de status: aparece o fundo dela, como no iOS.
     @State private var scrolled = false
-
-    /// O que abre depois da assinatura, se a pessoa começar o teste.
-    enum PaywallReason: String, Identifiable {
-        case review, newGoal, boards
-        var id: String { rawValue }
-    }
 
     var body: some View {
         // A altura da barra de status vem de fora da área que ignora o topo (lá dentro ela é zero).
@@ -46,9 +38,6 @@ struct MuraisView: View {
                         }
                     VStack(spacing: 14) {
                         WideButton(title: "Ritual da manhã · 5 min", icon: "play.fill") { playing = true }
-                        focusRow
-                        todaySection
-                        weekSection.padding(.top, 10)
                         boardsSection.padding(.top, 10)
                     }
                     .padding(.horizontal, 20)
@@ -89,26 +78,10 @@ struct MuraisView: View {
                        title: String(localized: "Ritual da manhã"), length: .seven, photoKey: "dawn")
         }
         .fullScreenCover(isPresented: $showGuide) { LockGuideView() }
-        .fullScreenCover(isPresented: $showReview) { WeeklyReviewFlow().environment(model) }
-        .fullScreenCover(isPresented: $showNewGoal) {
-            NewGoalFlow(onSaved: { goal in
-                showNewGoal = false
-                // Depois de salvar: "Gerar murais com esta meta?" (NewGoalBoardsPlanner), como em Metas.
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { sheetGoal = goal }
-            }, onClose: { showNewGoal = false })
-            .environment(model)
-        }
-        .sheet(item: $sheetGoal) { goal in
-            NewGoalBoardsSheet(goal: goal)
-                .presentationDetents([.height(480)])
-                .presentationDragIndicator(.visible)
-                .presentationCornerRadius(30)
-                .presentationBackground(Palette.background)
-        }
-        .fullScreenCover(item: $paywall) { reason in
-            PaywallScreen(onClose: { paywall = nil }, onFree: { paywall = nil }, onStartTrial: {
-                paywall = nil
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { show(reason) }
+        .fullScreenCover(isPresented: $showPaywall) {
+            PaywallScreen(onClose: { showPaywall = false }, onFree: { showPaywall = false }, onStartTrial: {
+                showPaywall = false
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { model.generateBoards() }
             })
             .environment(model)
         }
@@ -167,100 +140,7 @@ struct MuraisView: View {
         .frame(height: 470)
     }
 
-    // MARK: - 2 · Hoje
-
-    private var focusRow: some View {
-        HStack(spacing: 12) {
-            if let area = model.focusArea {
-                Text("Foco de \(Formats.monthName(model.today, model.language))")
-                    .capsLabel(11, color: Palette.accent)
-                    .lineLimit(1)
-                    .fixedSize()
-                Text(verbatim: model.areaName(area))
-                    .font(Typo.sans(14, .semibold))
-                    .foregroundStyle(Palette.ink)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.85)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                ProgressLine(value: model.focusProgress ?? 0).frame(width: Metrics.isNarrow ? 50 : 90)
-            } else {
-                Text("Escolha o foco do mês em Metas")
-                    .font(Typo.sans(13.5, .medium)).foregroundStyle(Palette.muted)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-            }
-        }
-        .padding(.vertical, 12)
-        .padding(.horizontal, 14)
-        .card(14)
-    }
-
-    private var todaySection: some View {
-        VStack(spacing: 0) {
-            SectionTitle(title: "Hoje")
-            let rows = model.todayActions
-            if rows.isEmpty {
-                Text("Nada para hoje. Aproveite o dia.")
-                    .font(Typo.sans(14)).foregroundStyle(Palette.muted)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.vertical, 14)
-            }
-            ForEach(Array(rows.enumerated()), id: \.element.id) { i, row in
-                CheckRow(title: row.title, subtitle: row.subtitle, isDone: row.isDone,
-                         showsDivider: i < rows.count - 1) {
-                    withAnimation(.easeOut(duration: 0.2)) { model.toggle(row) }
-                }
-            }
-        }
-    }
-
-    // MARK: - 3 · Esta semana
-
-    private var weekSection: some View {
-        VStack(spacing: 10) {
-            SectionTitle(title: "Esta semana")
-            HStack(alignment: .top, spacing: 10) {
-                weekCard(icon: "arrow.clockwise", title: "Revisar a semana", detail: reviewDetail) {
-                    if model.canReview { show(.review) } else { paywall = .review }
-                }
-                .accessibilityIdentifier("murais.revisar")
-                weekCard(icon: "plus", title: "Planejar algo novo", detail: String(localized: "meta ou ação")) {
-                    if model.canCreateGoal { show(.newGoal) } else { paywall = .newGoal }
-                }
-                .accessibilityIdentifier("murais.planejar")
-            }
-        }
-    }
-
-    /// "domingo · 3 min", ou "feita nesta semana".
-    private var reviewDetail: String {
-        if model.reviewDoneThisWeek { return String(localized: "feita nesta semana") }
-        let day = Formats.weekdayName(model.reviewWeekday, model.language)
-        return String(localized: "\(day) · \(WeeklyReview.minutes) min")
-    }
-
-    private func weekCard(icon: String, title: LocalizedStringKey, detail: String,
-                          action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            VStack(alignment: .leading, spacing: 4) {
-                Image(systemName: icon).font(.system(size: 15, weight: .medium)).foregroundStyle(Palette.accent)
-                    .padding(.bottom, 2)
-                Text(title).font(Typo.sans(14.5, .semibold)).foregroundStyle(Palette.ink)
-                    .lineLimit(2)
-                    .minimumScaleFactor(0.85)
-                    .fixedSize(horizontal: false, vertical: true)
-                Text(verbatim: detail).font(Typo.sans(12.5)).foregroundStyle(Palette.muted)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.85)
-            }
-            .padding(14)
-            .frame(maxWidth: .infinity, minHeight: 78, alignment: .topLeading)
-            .card(16)
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(PressStyle())
-    }
-
-    // MARK: - 4 · Seus murais
+    // MARK: - 2 · Seus murais
 
     private var otherBoards: [Board] {
         let todayID = model.todayBoard?.id
@@ -328,17 +208,9 @@ struct MuraisView: View {
 
     // MARK: - Ações
 
-    private func show(_ reason: PaywallReason) {
-        switch reason {
-        case .review: showReview = true
-        case .newGoal: showNewGoal = true
-        case .boards: model.generateBoards()
-        }
-    }
-
     private func generate() {
         guard model.canGenerateBoards else {
-            paywall = .boards
+            showPaywall = true
             return
         }
         withAnimation(.easeOut(duration: 0.2)) { model.generateBoards() }

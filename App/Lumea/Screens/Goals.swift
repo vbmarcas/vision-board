@@ -1,55 +1,75 @@
 import SwiftUI
 import LumeaCore
 
-/// Metas (esboço 4): foco do mês, prioridades em ordem e o "+" de meta nova.
+/// Metas, a 1ª aba (decisão 38, esboço Tela9MetasPrimeiro): o dia a dia e o planejamento.
+/// De cima para baixo: "Metas" com o "+", as ações de hoje com a data, "Esta semana" e suas metas
+/// (o foco do mês e as prioridades).
 struct GoalsView: View {
     @Environment(AppModel.self) private var model
     @State private var openGoal: Goal?
     @State private var sheetGoal: Goal?
-    @State private var showPaywall = false
+    @State private var paywall: PaywallFor?
     @State private var showNewGoal: Bool
+    @State private var showReview = false
     private let newGoalStart: NewGoalStep
+    /// Foto do fim da tela (modo de demonstração): rola até a última meta ao abrir.
+    private let scrollToEnd: Bool
 
-    init(sheetGoal: Goal? = nil, newGoalAt step: NewGoalStep? = nil) {
+    /// O que abre depois da assinatura, se a pessoa começar o teste.
+    enum PaywallFor: String, Identifiable {
+        case newGoal, review
+        var id: String { rawValue }
+    }
+
+    init(sheetGoal: Goal? = nil, newGoalAt step: NewGoalStep? = nil, scrollToEnd: Bool = false) {
         _sheetGoal = State(initialValue: sheetGoal)
         _showNewGoal = State(initialValue: step != nil)
         newGoalStart = step ?? .dream
+        self.scrollToEnd = scrollToEnd
     }
 
     var body: some View {
-        ScrollView(showsIndicators: false) {
-            VStack(alignment: .leading, spacing: 10) {
-                HStack {
-                    Text("Metas").font(Typo.serif(32)).foregroundStyle(Palette.ink)
-                    Spacer()
-                    Button {
-                        // Limite do grátis (Entitlements): no limite, a assinatura; senão, o formulário.
-                        if model.canCreateGoal { showNewGoal = true } else { showPaywall = true }
-                    } label: {
-                        Image(systemName: "plus")
-                            .font(.system(size: 20, weight: .regular))
-                            .foregroundStyle(.white)
-                            .frame(width: 44, height: 44)
-                            .background(Palette.accent, in: Circle())
-                    }
-                    .buttonStyle(PressStyle())
-                    .accessibilityLabel(Text("Nova meta"))
-                }
-                .padding(.horizontal, 4)
-                .padding(.bottom, 8)
-
-                focusCard
-                SectionTitle(title: "Prioridades", subtitle: "Arraste para mudar a ordem")
-                    .padding(.top, 8)
-                    .padding(.horizontal, 2)
-                ForEach(Array(model.goals.enumerated()), id: \.element.id) { i, goal in
-                    Button { openGoal = goal } label: { GoalRow(rank: i + 1, goal: goal) }
+        ScrollViewReader { proxy in
+            ScrollView(showsIndicators: false) {
+                VStack(alignment: .leading, spacing: 10) {
+                    HStack {
+                        Text("Metas").font(Typo.serif(32)).foregroundStyle(Palette.ink)
+                        Spacer()
+                        Button(action: planNew) {
+                            Image(systemName: "plus")
+                                .font(.system(size: 20, weight: .regular))
+                                .foregroundStyle(.white)
+                                .frame(width: 44, height: 44)
+                                .background(Palette.accent, in: Circle())
+                        }
                         .buttonStyle(PressStyle())
+                        .accessibilityLabel(Text("Nova meta"))
+                    }
+                    .padding(.horizontal, 4)
+                    .padding(.bottom, 4)
+
+                    TodayActionsSection().padding(.horizontal, 2)
+                    WeekCards(onReview: review, onPlan: planNew).padding(.top, 14)
+
+                    SectionTitle(title: "Suas metas", subtitle: "Arraste para mudar a ordem")
+                        .padding(.top, 18)
+                        .padding(.horizontal, 2)
+                    focusCard
+                    ForEach(Array(model.goals.enumerated()), id: \.element.id) { i, goal in
+                        Button { openGoal = goal } label: { GoalRow(rank: i + 1, goal: goal) }
+                            .buttonStyle(PressStyle())
+                    }
                 }
+                .padding(.horizontal, 18)
+                .padding(.top, 10)
+                .padding(.bottom, Metrics.tabBarClearance)
+                Color.clear.frame(height: 1).id("fim")
             }
-            .padding(.horizontal, 18)
-            .padding(.top, 10)
-            .padding(.bottom, Metrics.tabBarClearance)
+            .task {
+                guard scrollToEnd else { return }
+                try? await Task.sleep(for: .milliseconds(200))
+                proxy.scrollTo("fim", anchor: .bottom)
+            }
         }
         .background(Palette.background)
         .fullScreenCover(item: $openGoal) { GoalDetailView(goalID: $0.id) }
@@ -68,11 +88,29 @@ struct GoalsView: View {
             }, onClose: { showNewGoal = false })
             .environment(model)
         }
-        .fullScreenCover(isPresented: $showPaywall) {
-            PaywallScreen(onClose: { showPaywall = false }, onFree: { showPaywall = false },
-                          onStartTrial: { showPaywall = false; showNewGoal = true })
-                .environment(model)
+        .fullScreenCover(isPresented: $showReview) { WeeklyReviewFlow().environment(model) }
+        .fullScreenCover(item: $paywall) { reason in
+            PaywallScreen(onClose: { paywall = nil }, onFree: { paywall = nil }, onStartTrial: {
+                paywall = nil
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
+                    switch reason {
+                    case .newGoal: showNewGoal = true
+                    case .review: showReview = true
+                    }
+                }
+            })
+            .environment(model)
         }
+    }
+
+    /// "+" e "Planejar algo novo" abrem o mesmo formulário. No limite do grátis (Entitlements), a assinatura.
+    private func planNew() {
+        if model.canCreateGoal { showNewGoal = true } else { paywall = .newGoal }
+    }
+
+    /// Revisão guiada: do pago (decisão 29). No grátis, a assinatura.
+    private func review() {
+        if model.canReview { showReview = true } else { paywall = .review }
     }
 
     private var focusCard: some View {

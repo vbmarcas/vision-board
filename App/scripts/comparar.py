@@ -19,8 +19,9 @@ FUNDO = (0xE6, 0xE9, 0xE2)
 # (nome da saída, foto do app, esboço, posição do iPhone no esboço, ou a caixa (x0, y0, x1, y1) dele)
 PARES = [
     ('01-boas-vindas', '01-boas-vindas', 'Tela1Onboarding.png', 0),
-    # Decisão 37: a aba Murais (o antigo Hoje virou o topo dela). O esboço tem outra escala: vale a caixa.
-    ('10-murais', '10-murais', 'Tela8MuraisQuatroAbas.png', (866, 133, 1588, 1754)),
+    # Decisão 38: Metas (1ª aba) e Murais. O esboço tem outra escala: vale a caixa de cada iPhone.
+    ('12-metas', '12-metas', 'Tela9MetasPrimeiro.png', (60, 182, 784, 1345)),
+    ('10-murais', '10-murais', 'Tela9MetasPrimeiro.png', (864, 182, 1588, 1548)),
     ('09-assinatura', '09-assinatura', 'Tela2Onboarding.png', 3),
 ]
 

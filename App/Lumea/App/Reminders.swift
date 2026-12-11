@@ -6,6 +6,15 @@ import LumeaCore
 /// aqui só se pede a permissão e se agenda. Nada sobre cobrança é agendado (a Apple avisa do teste grátis).
 enum Reminders {
     static let prefix = "lumea."
+    /// Aba que o toque abre (decisão 38): o mural do dia e o ritual abrem Murais; o foco do mês abre Metas.
+    static let linkKey = "aba"
+
+    static func link(for content: NotificationContent) -> String {
+        switch content {
+        case .dailyBoard, .generalInvite: AppLink.boardsHost
+        case .monthlyFocusQuestion: AppLink.goalsHost
+        }
+    }
 
     static func status() async -> UNAuthorizationStatus {
         await UNUserNotificationCenter.current().notificationSettings().authorizationStatus
@@ -28,7 +37,9 @@ enum Reminders {
             content.title = language.pick(item.title)
             content.body = language.pick(item.body)
             content.sound = .default
-            if case .area(let area) = item.visualizationTopic { content.userInfo = ["area": area.rawValue] }
+            var info: [String: String] = [linkKey: link(for: item.content)]
+            if case .area(let area) = item.visualizationTopic { info["area"] = area.rawValue }
+            content.userInfo = info
             var when = DateComponents()
             when.year = item.day.year
             when.month = item.day.month

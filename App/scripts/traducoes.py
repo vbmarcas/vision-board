@@ -145,7 +145,6 @@ TRADUCOES = {
     'Nada para hoje. Aproveite o dia.': 'Nothing for today. Enjoy your day.',
     'Abrir o mural do dia': "Open today's board",
     'Foco de %@': '%@ focus',
-    'Escolha o foco do mês em Metas': "Choose this month's focus in Goals",
     'Baixar': 'Save',
     'Enviar': 'Share',
     'Fixar': 'Pin',
@@ -154,7 +153,6 @@ TRADUCOES = {
 
     # Metas
     'Nova meta': 'New goal',
-    'Prioridades': 'Priorities',
     'Arraste para mudar a ordem': 'Drag to reorder',
     'Sem foco': 'No focus',
     'metade das fotos dos murais': 'half of the photos in your boards',
@@ -318,6 +316,8 @@ TRADUCOES = {
     'Voltar aos murais': 'Back to boards',
     'Semanal · %@': 'Weekly · %@',
     'Dia da revisão da semana': 'Weekly review day',
+    # Rodada 4c: Metas primeiro (decisão 38).
+    'Suas metas': 'Your goals',
 }
 
 # Literais que não são texto para a pessoa (motivo ao lado).
@@ -360,7 +360,10 @@ IGNORAR = {
 for _nome in 'nada tempo cansaco esqueci motivacao saude dinheiro outro'.split():
     IGNORAR[_nome] = 'id do motivo da revisão'
 IGNORAR['fim'] = 'âncora de rolagem'
-IGNORAR['murais'] = 'nome do espaço de coordenadas da rolagem'
+IGNORAR['murais'] = 'nome do espaço de coordenadas da rolagem; parte dos links do app'
+# Rodada 4c: links do app (widgets e notificações) e a chave da aba na notificação.
+for _nome in ('lumea', 'metas', 'lumea://murais', 'lumea://metas', 'aba'):
+    IGNORAR[_nome] = 'link interno do app'
 
 # Gradientes de demonstração e símbolos do sistema.
 for _nome in ('linen sage forest mist sand olive lake sea stone rose sky dawn '

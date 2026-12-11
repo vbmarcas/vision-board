@@ -1,8 +1,23 @@
 import SwiftUI
 
-/// As 4 abas (decisão 37): Murais · Metas · Ouvir · Você. Murais abre no mural do dia.
+/// As 4 abas (decisão 38): Metas · Murais · Ouvir · Você. O app abre em Metas.
 enum AppTab: String, CaseIterable, Identifiable {
-    case boards, goals, listen, you
+    case goals, boards, listen, you
+
+    /// Aba de um link do app (`AppLink`, widget ou notificação).
+    init?(link: URL) {
+        switch link.host() ?? "" {
+        case AppLink.boardsHost: self = .boards
+        case AppLink.goalsHost: self = .goals
+        default: return nil
+        }
+    }
+
+    /// Aba pelo nome guardado na notificação ("murais" / "metas").
+    init?(linkName: String) {
+        guard let url = URL(string: AppLink.scheme + "://" + linkName) else { return nil }
+        self.init(link: url)
+    }
 
     var id: String { rawValue }
 
