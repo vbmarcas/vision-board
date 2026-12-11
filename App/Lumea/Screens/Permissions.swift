@@ -152,7 +152,7 @@ struct PaywallScreen: View {
                     timelineRow("bell", "Dia 5", "Lembramos que o teste acaba")
                     timelineRow("star", "Dia 7", "Cobrança de \(ExamplePrices.annual(l)). Cancele antes, se quiser")
                 }
-                .padding(.top, 22)
+                .padding(.top, 48)
                 Spacer(minLength: 16)
                 VStack(spacing: 14) {
                     planOption(title: "Anual", price: ExamplePrices.annual(l),
