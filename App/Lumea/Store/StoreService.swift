@@ -14,14 +14,14 @@ final class StoreService {
 
     private(set) var products: [String: Product] = [:]
     /// O que a loja diz agora. `nil` = ainda não perguntou (vale o último status guardado).
-    private(set) var status: SubscriptionStatus?
+    private(set) var status: LumeaCore.SubscriptionStatus?
     /// Fim do teste ou da renovação atual.
     private(set) var expiration: Date?
     private(set) var isEligibleForTrial = true
     private(set) var loadFailed = false
 
     /// Avisado sempre que o status muda (o AppModel guarda o último conhecido).
-    var onChange: ((SubscriptionStatus) -> Void)?
+    var onChange: ((LumeaCore.SubscriptionStatus) -> Void)?
     private var updates: Task<Void, Never>?
 
     var annual: Product? { products[StoreConfig.annualID] }
@@ -56,13 +56,13 @@ final class StoreService {
 
     /// Lê o direito atual. Só transações verificadas pela Apple, dos produtos do Lumea, sem reembolso.
     func refresh() async {
-        var best: (status: SubscriptionStatus, expiration: Date?)?
+        var best: (status: LumeaCore.SubscriptionStatus, expiration: Date?)?
         for await result in Transaction.currentEntitlements {
             guard case .verified(let transaction) = result,
                   StoreConfig.productIDs.contains(transaction.productID),
                   transaction.revocationDate == nil else { continue }
             if let end = transaction.expirationDate, end < Date() { continue }
-            let found: SubscriptionStatus = Self.isTrial(transaction) ? .trial : .paid
+            let found: LumeaCore.SubscriptionStatus = Self.isTrial(transaction) ? .trial : .paid
             if best == nil || (best?.status == .trial && found == .paid) {
                 best = (found, transaction.expirationDate)
             }

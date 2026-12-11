@@ -89,7 +89,7 @@ final class StoreTests: XCTestCase {
         XCTAssertEqual(store.status, .free)
     }
 
-    /// O direito chega ao app: plano pago, metas sem limite e a transação assinada nos pedidos pagos da IA.
+    /// O direito chega ao app: plano pago e metas sem limite.
     func testDireitoChegaAoApp() async throws {
         var snapshot = AppSnapshot()
         snapshot.goals = (1...3).map { Goal(area: .finances, text: "Meta \($0)", priorityRank: $0) }
