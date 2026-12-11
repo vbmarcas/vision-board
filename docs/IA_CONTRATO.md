@@ -1,5 +1,7 @@
 # Contrato da IA: o que o app pede e o que o servidor devolve
 
+> **Parado desde 11/12/2026 (decisão 36).** A 1.0 não chama IA. Este arquivo continua valendo para duas coisas: o **formato das respostas** (que o motor do app, `docs/PERSONALIZACAO.md`, também segue) e a **lista de subtemas**. As rotas, os cabeçalhos e os limites só voltam se o servidor voltar.
+
 Escrito pelo Gerente em 11/12/2026 (decisão 33). Os dois programadores seguem este arquivo: o do app (`pedidos/PROGRAMADOR.md`) e o do servidor (`pedidos/SERVIDOR.md`). Só o Gerente muda este arquivo. Quem precisar de mudança pede no relato.
 
 ## O que a IA faz na 1.0

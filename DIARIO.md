@@ -138,3 +138,8 @@ Leitura minha: as afirmações gravadas na voz da pessoa continuam dentro (eram 
 - Servidor e app juntos na main remota (5089cc3). O conteúdo juntado é idêntico ao que foi testado.
 - Decisão 34 (Gerente): apelido da meta em Hoje, como no esboço; formulário de meta nova já na rodada 4.
 - Liberadas: rodada 4 do app (14 a 20, sem contas da Apple, teto de 6 execuções) e rodada 1c do servidor (apelido).
+
+11/12/2026 · Duas decisões da Vanessa mudam o rumo.
+- 35: vender pela conta de desenvolvedor da Apple do namorado dela; não criar conta nova.
+- 36: sem IA na hora, nem custo por uso. A personalização vai pronta dentro do app: biblioteca do Redator + motor de regras no Core (docs/PERSONALIZACAO.md). O servidor da IA fica guardado e parado.
+- Programador: saem o App Attest e a parte de IA das telas; entram o motor (item 21) e a limpeza das telas (item 22). Redator: novo pedido (pedidos/REDATOR.md) com a biblioteca.

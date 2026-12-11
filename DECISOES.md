@@ -132,9 +132,15 @@ A numeração nunca reinicia. Decisão que muda é riscada e aponta para a nova.
     - Na loja, o vendedor que aparece é o titular da conta: o nome dele, se a conta for pessoal, ou o da empresa dele. A política de privacidade e os termos citam esse vendedor.
     - O identificador provisório `com.vbmarcas.lumea` pode ser registrado na conta dele.
 
+36. **Sem IA na hora: a personalização vai pronta dentro do app** (Vanessa, 11/12/2026). Substitui a 33 na parte da IA no servidor. Palavras dela: "não quero que tenha IA no app em si que gere custo inicialmente, pode seguir sem, achei que não teria um custo especifico para isso" e "crie as personalizações sem uso de IA na hora, e sim na criação da inteligencia por tras do app".
+    - O app não chama IA nenhuma e não tem custo por uso. Nada do que a pessoa escreve sai do iPhone.
+    - A "inteligência" é uma biblioteca escrita agora, na construção (Redator, com IA durante a escrita), mais regras no Core que escolhem e preenchem o conteúdo a partir do que a pessoa escreve. Formato em docs/PERSONALIZACAO.md.
+    - As três ferramentas da 33 continuam (transformar em plano, murais prontos, revisão guiada), feitas pelo motor do app, com a mesma divisão entre grátis e pago.
+    - O servidor da IA fica pronto e parado no repositório, sem deploy e sem contas da Anthropic e da Cloudflare. Pode voltar numa versão futura, se ela quiser.
+    - Saem da 1.0: a linha de consentimento da IA (tela 4), o interruptor de IA em Você e o App Attest.
+
 ## Em aberto
 - Voz dos blocos: Kokoro × ElevenLabs (por amostra).
 - Imagens de fé só quando a meta pede (leitura da 26; confirmar).
 - Nome definitivo (Lumea é de trabalho; busca no USPTO e em Singapura com a Vanessa).
-- Provedor e modelo da IA: Claude (Anthropic), com o modelo trocável no servidor; custo por pessoa medido no teste (padrão do Gerente, sem decisão dela).
 - Pacote próprio de imagens (por IA, sem rostos) e curadoria por subtema (lista em docs/IA_CONTRATO.md).

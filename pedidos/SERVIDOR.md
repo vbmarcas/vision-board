@@ -4,7 +4,7 @@ Este arquivo é a verdade do momento.
 - Só o Gerente escreve aqui.
 - Releia este arquivo antes de começar cada item, antes de cada commit e antes de relatar.
 
-Atualizado: 11/12/2026, à noite. Novo agora: **rodada 1c** (pequena, no fim). A rodada 1b foi revisada (145 testes) e o Gerente juntou o servidor na `main` remota (commit `5089cc3`).
+Atualizado: 11/12/2026, à noite (2ª versão). **Servidor PARADO (decisão 36):** a 1.0 não chama IA. A rodada 1c foi aprovada e está na `main` (c49deb2). Não há trabalho novo; o código fica guardado para uma versão futura.
 
 ## Contexto
 
