@@ -34,11 +34,12 @@ struct MuraisView: View {
                         todaySection
                         weekSection.padding(.top, 10)
                         boardsSection.padding(.top, 10)
-                        Color.clear.frame(height: 1).id("fim")
                     }
                     .padding(.horizontal, 20)
                     .padding(.top, 16)
                     .padding(.bottom, Metrics.tabBarClearance)
+                    // Âncora abaixo do espaço da barra de abas: rolar até ela mostra o fim inteiro.
+                    Color.clear.frame(height: 1).id("fim")
                 }
             }
             .task {
@@ -202,14 +203,12 @@ struct MuraisView: View {
                           action: @escaping () -> Void) -> some View {
         Button(action: action) {
             VStack(alignment: .leading, spacing: 4) {
-                HStack(alignment: .firstTextBaseline, spacing: 6) {
-                    Image(systemName: icon).font(.system(size: 13, weight: .medium))
-                    Text(title).font(Typo.sans(14.5, .semibold))
-                        .lineLimit(2)
-                        .minimumScaleFactor(0.85)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                .foregroundStyle(Palette.ink)
+                Image(systemName: icon).font(.system(size: 15, weight: .medium)).foregroundStyle(Palette.accent)
+                    .padding(.bottom, 2)
+                Text(title).font(Typo.sans(14.5, .semibold)).foregroundStyle(Palette.ink)
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.85)
+                    .fixedSize(horizontal: false, vertical: true)
                 Text(verbatim: detail).font(Typo.sans(12.5)).foregroundStyle(Palette.muted)
                     .lineLimit(1)
                     .minimumScaleFactor(0.85)
@@ -273,7 +272,7 @@ struct MuraisView: View {
     }
 
     private func thumbnail(_ board: Board) -> some View {
-        Collage(board: board, gap: 2, cornerRadius: 12)
+        Collage(board: board, gap: 2, cornerRadius: 12, padding: 0)
             .frame(height: 92)
             .overlay(alignment: .topTrailing) {
                 if board.isPinned {

@@ -52,6 +52,12 @@ final class AppModel {
                                                    .photosAccess, .reminder, .paywall]
             let inOnboarding = DemoLaunch.screen.map(onboardingScreens.contains) ?? false
             var snapshot = DemoContent.snapshot(language: language, onboardingDone: !inOnboarding)
+            if DemoLaunch.screen == .reviewAdjust {
+                // Foto dos ajustes: uma semana com 1 treino de 3, para aparecer a sugestão (2x) com Aceitar e Manter.
+                if let gi = snapshot.goals.firstIndex(where: { $0.id == DemoContent.trainGoalID }) {
+                    snapshot.goals[gi].plan.recurringActions[0].unmarkDone(inPeriodOf: DemoContent.today)
+                }
+            }
             return AppModel(snapshot: snapshot, today: DemoContent.today, language: language, isDemo: true,
                             store: nil)
         }
