@@ -125,3 +125,9 @@ Leitura minha: as afirmações gravadas na voz da pessoa continuam dentro (eram 
   - um novo Programador do servidor (IA) recebe a rodada 1, só no Windows, sem deploy.
 - Padrão do Gerente, sem decisão dela: Cloudflare Workers + Claude (Anthropic), com o modelo trocável.
 
+11/12/2026 · Servidor da IA, rodadas 1 e 1b, revisadas pelo Gerente.
+- 145 testes e tipos limpos, sem segredo no ramo.
+- A raiz G3 da Apple confere com a impressão digital publicada (63343ABF…9179). A raiz do App Attest veio do link oficial da Apple, que não publica a impressão digital dela.
+- O ramo `claude/servidor-ia-e455a8` tem cópia no GitHub como `servidor`. Ele entra na main junto com a revisão da rodada 3 do app.
+- Falta, só com conta real: deploy, teste-real (custo por pessoa), atestado e assinatura verdadeiros.
+
