@@ -1,13 +1,15 @@
 import SwiftUI
 import LumeaCore
 
-/// Entrada do app. Rodada 3, item 9: o app mínimo que abre e mostra o nome.
+/// Entrada do app.
 @main
 struct LumeaApp: App {
+    @State private var model = AppModel.make()
+
     var body: some Scene {
         WindowGroup {
-            Text(AppIdentity.name)
-                .accessibilityIdentifier("app.nome")
+            RootView()
+                .environment(model)
         }
     }
 }
