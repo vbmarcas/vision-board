@@ -1,0 +1,46 @@
+# Worker do servidor da IA do Lumea. Sem segredo nenhum aqui (decisão 4).
+# A chave da IA entra com `npx wrangler secret put ANTHROPIC_API_KEY` (ver README.md).
+name = "lumea-ia"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+# As instruções da IA (prompts/*.md) entram no Worker como texto.
+[[rules]]
+type = "Text"
+globs = ["**/*.md"]
+fallthrough = true
+
+[vars]
+MODELO = "claude-opus-5-5"
+ESFORCO = "medium"
+# Ligado em produção. Nos testes locais, desligue em .dev.vars (EXIGIR_ATESTADO=false).
+EXIGIR_ATESTADO = "true"
+APP_ATTEST_ACEITAR_DESENVOLVIMENTO = "false"
+# Preencher quando o app tiver Team ID e bundle id definitivos (não são segredo).
+APPLE_APP_ID = ""
+APPLE_BUNDLE_ID = ""
+STOREKIT_AMBIENTES = "Production,Sandbox"
+STOREKIT_PRODUTOS = ""
+LIMITE_DIA = "30"
+LIMITE_MURAL_GRATIS = "1"
+# Teto do servidor inteiro, todas as pessoas juntas (PROVISÓRIO).
+LIMITE_GLOBAL_DIA = "3000"
+TEMPO_TOTAL_MS = "25000"
+
+# Um Durable Object por instalação: conta os limites e guarda a chave do App Attest.
+[[durable_objects.bindings]]
+name = "INSTALACOES"
+class_name = "Instalacao"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Instalacao"]
+
+# Log: só o que o código escreve (rota, código, tempo, tokens). Sem o log
+# automático de cada chamada, que traria dados do pedido.
+[observability]
+enabled = true
+
+[observability.logs]
+invocation_logs = false
