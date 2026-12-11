@@ -27,7 +27,7 @@ struct MuraisView: View {
     var body: some View {
         // A altura da barra de status vem de fora da área que ignora o topo (lá dentro ela é zero).
         GeometryReader { geo in
-            page(statusBar: geo.safeAreaInsets.top)
+            page(statusBar: geo.safeAreaInsets.top > 0 ? geo.safeAreaInsets.top : Self.windowTopInset)
         }
     }
 
@@ -58,6 +58,7 @@ struct MuraisView: View {
                     Color.clear.frame(height: 1).id("fim")
                 }
             }
+            .modifier(ScrollWatch(scrolled: $scrolled))
             .coordinateSpace(name: "murais")
             .onPreferenceChange(HeaderOffsetKey.self) { minY in
                 // A data fica a ~110 pt do fim do mural (470): some sob a barra de status perto de -330.
@@ -73,7 +74,8 @@ struct MuraisView: View {
         .ignoresSafeArea(edges: .top)
         .overlay(alignment: .top) {
             // Fundo da barra de status só com a tela rolada (o mural do dia continua até o topo).
-            Rectangle().fill(.bar)
+            // Fundo sólido (um material ainda deixaria o texto aparecer, borrado).
+            Rectangle().fill(Palette.background)
                 .frame(height: statusBar)
                 .ignoresSafeArea(edges: .top)
                 .opacity(scrolled ? 1 : 0)
@@ -110,6 +112,13 @@ struct MuraisView: View {
             })
             .environment(model)
         }
+    }
+
+    /// Altura da barra de status pela janela (reserva, se a leitura do GeometryReader vier zero).
+    private static var windowTopInset: CGFloat {
+        let window = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+            .flatMap(\.windows).first { $0.isKeyWindow }
+        return window?.safeAreaInsets.top ?? 0
     }
 
     // MARK: - 1 · Mural do dia
@@ -340,4 +349,21 @@ struct MuraisView: View {
 private struct HeaderOffsetKey: PreferenceKey {
     static let defaultValue: CGFloat = 0
     static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) { value = nextValue() }
+}
+
+/// No iOS 18, a rolagem também diz direto quanto rolou (reforço da leitura pela posição do mural).
+private struct ScrollWatch: ViewModifier {
+    @Binding var scrolled: Bool
+
+    func body(content: Content) -> some View {
+        if #available(iOS 18.0, *) {
+            content.onScrollGeometryChange(for: Bool.self) { geo in
+                geo.contentOffset.y + geo.contentInsets.top > 300
+            } action: { _, now in
+                if now != scrolled { scrolled = now }
+            }
+        } else {
+            content
+        }
+    }
 }
