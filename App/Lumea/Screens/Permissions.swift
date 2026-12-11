@@ -2,7 +2,7 @@ import SwiftUI
 import LumeaCore
 
 /// Tela própria antes de cada acesso (docs/copy/TEXTOS_ACESSOS.md), com "Continuar" e "Agora não".
-/// Nesta rodada nenhum acesso real é pedido (rodada 4): os botões só seguem em frente.
+/// "Continuar" leva ao aviso de verdade do sistema; "Agora não" segue sem pedir nada.
 struct PrePermissionScreen: View {
     enum Kind { case photos, notifications }
 
@@ -54,6 +54,7 @@ struct PrePermissionScreen: View {
         let morning = model.snapshot.settings.notifications.times.first ?? NotificationSettings.defaultTime
         return VStack(spacing: 0) {
             timeRow(title: "Manhã", subtitle: "Mural novo + visualização", value: Formats.time(morning, model.language))
+                .overlay(alignment: .trailing) { MorningTimePicker(time: morning).padding(.trailing, 16) }
             Rectangle().fill(Palette.line).frame(height: 1)
             timeRow(title: "Noite", subtitle: "Desligado", value: "—")
         }
@@ -76,6 +77,31 @@ struct PrePermissionScreen: View {
         }
         .padding(.horizontal, 16)
         .frame(minHeight: 58)
+    }
+}
+
+/// Escolha do horário: o seletor do sistema fica por cima do valor, quase invisível, para o desenho seguir o esboço.
+struct MorningTimePicker: View {
+    @Environment(AppModel.self) private var model
+    let time: TimeOfDay
+
+    var body: some View {
+        DatePicker(selection: Binding(get: { date(time) }, set: { pick($0) }), displayedComponents: .hourAndMinute) {
+            Text("Horário do lembrete")
+        }
+        .labelsHidden()
+        .frame(width: 76, height: 36)
+        .opacity(0.02)
+        .accessibilityLabel(Text("Horário do lembrete"))
+    }
+
+    private func date(_ t: TimeOfDay) -> Date {
+        Calendar.current.date(bySettingHour: t.hour, minute: t.minute, second: 0, of: Date()) ?? Date()
+    }
+
+    private func pick(_ date: Date) {
+        let parts = Calendar.current.dateComponents([.hour, .minute], from: date)
+        if let t = TimeOfDay(hour: parts.hour ?? 8, minute: parts.minute ?? 0) { model.setMorningReminder(t) }
     }
 }
 
@@ -112,11 +138,36 @@ struct LockScreenMock: View {
 
 // MARK: - 9 · Assinatura
 
-/// Preços de exemplo (decisão 29). PROVISÓRIOS: na rodada 4 o preço vem sempre da loja, nunca do código.
-enum ExamplePrices {
+#if LUMEA_DEMO
+/// Só nas fotos das telas (modo de demonstração, sem loja): os preços PROVISÓRIOS do Lumea.storekit.
+/// O app de verdade mostra sempre o preço que a App Store informa (`StoreService`).
+enum DemoPrices {
     static func annual(_ l: AILanguage) -> String { l == .ptBR ? "R$ 129,90" : "$39.99" }
     static func annualPerMonth(_ l: AILanguage) -> String { l == .ptBR ? "R$ 10,83" : "$3.33" }
     static func monthly(_ l: AILanguage) -> String { l == .ptBR ? "R$ 24,90" : "$7.99" }
+}
+#endif
+
+/// Preços para a tela: da loja; na demonstração, os de exemplo.
+struct PriceTexts {
+    var annual: String?
+    var annualPerMonth: String?
+    var monthly: String?
+
+    @MainActor
+    init(model: AppModel) {
+        let store = model.subscriptions
+        annual = store.price(store.annual)
+        annualPerMonth = store.annualPerMonth
+        monthly = store.price(store.monthly)
+        #if LUMEA_DEMO
+        if model.isDemo && annual == nil {
+            annual = DemoPrices.annual(model.language)
+            annualPerMonth = DemoPrices.annualPerMonth(model.language)
+            monthly = DemoPrices.monthly(model.language)
+        }
+        #endif
+    }
 }
 
 struct PaywallScreen: View {
@@ -125,9 +176,14 @@ struct PaywallScreen: View {
     let onFree: () -> Void
     let onStartTrial: () -> Void
     @State private var annual = true
+    @State private var busy = false
+    @State private var message: LocalizedStringKey?
+
+    private var trial: Bool { model.isDemo || model.subscriptions.isEligibleForTrial }
 
     var body: some View {
-        let l = model.language
+        let prices = PriceTexts(model: model)
+        let dash = "—"
         ZStack(alignment: .top) {
             Palette.background.ignoresSafeArea()
             DemoPicture(key: "sage")
@@ -150,35 +206,82 @@ struct PaywallScreen: View {
                 VStack(alignment: .leading, spacing: 12) {
                     timelineRow("sparkle", "Hoje", "Tudo liberado")
                     timelineRow("bell", "Dia 5", "Lembramos que o teste acaba")
-                    timelineRow("star", "Dia 7", "Cobrança de \(ExamplePrices.annual(l)). Cancele antes, se quiser")
+                    timelineRow("star", "Dia 7", "Cobrança de \(prices.annual ?? dash). Cancele antes, se quiser")
                 }
                 .padding(.top, 48)
                 Spacer(minLength: 16)
                 VStack(spacing: 14) {
-                    planOption(title: "Anual", price: ExamplePrices.annual(l),
-                               detail: "7 dias grátis · \(ExamplePrices.annualPerMonth(l)) por mês",
+                    planOption(title: "Anual", price: prices.annual ?? dash,
+                               detail: trial ? "7 dias grátis · \(prices.annualPerMonth ?? dash) por mês"
+                                             : "\(prices.annualPerMonth ?? dash) por mês",
                                selected: annual, tag: "Mais escolhido") { annual = true }
-                    planOption(title: "Mensal", price: ExamplePrices.monthly(l), detail: "sem teste grátis",
+                    planOption(title: "Mensal", price: prices.monthly ?? dash, detail: "sem teste grátis",
                                selected: !annual, tag: nil) { annual = false }
                 }
                 Spacer(minLength: 16)
                 VStack(spacing: 6) {
-                    WideButton(title: annual ? "Começar 7 dias grátis" : "Assinar o mensal", action: onStartTrial)
+                    if let message {
+                        Text(message).font(Typo.sans(12)).foregroundStyle(Palette.muted)
+                            .multilineTextAlignment(.center).frame(maxWidth: .infinity)
+                    }
+                    WideButton(title: !annual ? "Assinar o mensal" : trial ? "Começar 7 dias grátis" : "Assinar o anual",
+                               action: buy)
+                        .disabled(busy)
+                        .opacity(busy ? 0.6 : 1)
                     TextLink(title: "Continuar com o grátis", action: onFree)
                     HStack(spacing: 4) {
-                        Text("Restaurar compras")
+                        Button("Restaurar compras", action: restore)
                         Text(verbatim: "·")
-                        Text("Termos")
+                        Link("Termos", destination: StoreConfig.termsURL)
                         Text(verbatim: "·")
-                        Text("Privacidade")
+                        Link("Privacidade", destination: StoreConfig.privacyURL)
                     }
                     .font(Typo.sans(11))
                     .foregroundStyle(Palette.muted)
+                    .tint(Palette.muted)
                     .frame(maxWidth: .infinity)
                 }
                 .padding(.bottom, 4)
             }
             .padding(.horizontal, 22)
+        }
+        .task {
+            if !model.isDemo && model.subscriptions.products.isEmpty { await model.subscriptions.loadProducts() }
+        }
+    }
+
+    /// Compra pela App Store. Só segue quando a Apple confirma; cancelar não mostra erro.
+    private func buy() {
+        if model.isDemo { onStartTrial(); return }
+        guard !busy else { return }
+        guard let product = annual ? model.subscriptions.annual : model.subscriptions.monthly else {
+            message = "Não deu para falar com a App Store agora. Tente de novo em instantes."
+            return
+        }
+        busy = true
+        message = nil
+        Task {
+            let outcome = await model.subscriptions.purchase(product)
+            busy = false
+            switch outcome {
+            case .purchased: onStartTrial()
+            case .pending: message = "Compra aguardando aprovação. O app libera assim que a Apple confirmar."
+            case .failed: message = "Não deu certo agora. Tente de novo em instantes."
+            case .cancelled: break
+            }
+        }
+    }
+
+    /// "Restaurar compras": a Apple devolve as compras desta conta.
+    private func restore() {
+        guard !busy else { return }
+        if model.isDemo { return }
+        busy = true
+        message = nil
+        Task {
+            await model.subscriptions.restore()
+            busy = false
+            if model.plan == .paid { onStartTrial() } else { message = "Nenhuma assinatura encontrada nesta conta." }
         }
     }
 
