@@ -118,3 +118,10 @@ Leitura minha: as afirmações gravadas na voz da pessoa continuam dentro (eram 
 11/12/2026 · Rodadas 2 e 2b revisadas: 105 testes no Windows. Commits no GitHub.
 - A verificação no GitHub passou para Linux (imagem oficial swift:6.2), porque o Mac grátis da nuvem não foi alocado em 15 min ("not acquired ... capacity constraints").
 - Primeira execução verde em 56 s. O pacote só usa Foundation, então o Linux prova o mesmo. A prova no Mac fica para o Xcode no Mac do namorado.
+
+11/12/2026 · Vanessa aprovou os esboços (decisão 32) e quer a IA na 1.0 mesmo que demore mais (decisão 33). O prazo é dezembro (decisão 31).
+- O Gerente escreveu o contrato da IA (docs/IA_CONTRATO.md) e duas rodadas:
+  - o Programador (app) recebe a rodada 3, das telas, compilada no Mac do GitHub pelo ramo `app`, com teto de 8 execuções;
+  - um novo Programador do servidor (IA) recebe a rodada 1, só no Windows, sem deploy.
+- Padrão do Gerente, sem decisão dela: Cloudflare Workers + Claude (Anthropic), com o modelo trocável.
+

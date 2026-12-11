@@ -112,8 +112,19 @@ A numeração nunca reinicia. Decisão que muda é riscada e aponta para a nova.
     - As telas passam a ser escritas no Windows e conferidas no Mac do GitHub (montagem + iPhone simulado + fotos das telas). O Mac do namorado deixa de ser condição para começar.
     - O que cabe na 1.0 de dezembro e o que vai para a 1.1 está em aberto.
 
+32. **Esboços das telas aprovados** (Vanessa, 11/12/2026). Palavras dela: "eu já aprovei, já verifiquei aqui e aprovo as telas."
+    - Vale para os 7 quadros: Onboarding 1 e 2, Hoje, Metas, Murais, Ouvir e Você (docs/esbocos/*.png e a página https://claude.ai/artifact/6oiDf6dQNYwAqZQTtLxaH8).
+    - As telas passam a ser programadas (rodada 3 do Programador).
+33. **IA na 1.0, mesmo que demore mais** (Vanessa, 11/12/2026). Palavras dela: "quero fazer com a IA, mesmo que demore mais para desenvolver."
+    - Ela recusou o corte proposto pelo Gerente (IA só na versão de janeiro).
+    - Na 1.0 entram três ferramentas: transformar a meta em plano, murais prontos e revisão guiada. Contrato em docs/IA_CONTRATO.md.
+    - Os textos das visualizações continuam montados por blocos (decisão 17), e as imagens continuam escolhidas e nunca desenhadas (decisão 11).
+    - Servidor próprio, com a chave da IA guardada nele (regra dela: "As chaves de API deverão ficar protegidas no backend"). Um segundo programador cuida dele (pedidos/SERVIDOR.md).
+    - Leitura do Gerente: o prazo de dezembro (31) continua sendo a meta, e a IA pode empurrar o envio para o começo de janeiro.
+
 ## Em aberto
-- Esboços de cada tela do 1º envio (etapa 3): onboarding, Hoje, Metas, Murais, Ouvir, Você, assinatura, widgets e "gerar murais".
 - Voz dos blocos: Kokoro × ElevenLabs (por amostra).
 - Imagens de fé só quando a meta pede (leitura da 26; confirmar).
 - Nome definitivo (Lumea é de trabalho; busca no USPTO e em Singapura com a Vanessa).
+- Provedor e modelo da IA: Claude (Anthropic), com o modelo trocável no servidor; custo por pessoa medido no teste (padrão do Gerente, sem decisão dela).
+- Pacote próprio de imagens (por IA, sem rostos) e curadoria por subtema (lista em docs/IA_CONTRATO.md).

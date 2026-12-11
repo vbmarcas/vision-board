@@ -10,6 +10,8 @@
 **/Secrets.swift
 **/*.xcconfig.local
 GoogleService-Info.plist
+.dev.vars
+.dev.vars.*
 
 # Swift / Xcode
 .build/
@@ -33,3 +35,10 @@ desktop.ini
 
 # Temporários do Swift no Windows
 /.tmp/
+
+# Servidor da IA (Node / Cloudflare)
+node_modules/
+.wrangler/
+
+# Projeto Xcode gerado pelo script (a fonte é App/project.yml)
+*.xcodeproj/
