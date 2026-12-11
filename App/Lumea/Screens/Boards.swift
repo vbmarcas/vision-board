@@ -85,16 +85,7 @@ struct BoardsView: View {
             showPaywall = true
             return
         }
-        working = true
-        let outcome = await model.generateBoards()
-        working = false
-        switch outcome {
-        case .fromAI: message = nil
-        case .planB: message = "Murais montados com as suas metas, sem a IA."
-        case .tryTomorrow: message = "Você já usou a IA bastante hoje. Tente amanhã; montamos estes sem ela."
-        case .needsSubscription: showPaywall = true
-        case .refused(let text): message = LocalizedStringKey(text)
-        }
+        model.generateBoards()
     }
 }
 
@@ -141,6 +132,7 @@ struct BoardCard: View {
 /// Passo a passo único para a tela de bloqueio trocar sozinha (decisão 27, Photo Shuffle por álbum).
 struct LockGuideView: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(AppModel.self) private var model
 
     var body: some View {
         GeometryReader { geo in
@@ -169,6 +161,14 @@ struct LockGuideView: View {
             .padding(.horizontal, 24)
             .padding(.top, small ? 18 : 32)
             Spacer(minLength: 0)
+            if model.photosRefused {
+                // Recusou o acesso às fotos: o resto do app segue igual (TEXTOS_ACESSOS).
+                Text("Tudo bem. Você ainda pode baixar ou compartilhar cada mural e usar como fundo de tela quando quiser. Se mudar de ideia, é só ligar em Ajustes.")
+                    .font(Typo.sans(12.5)).foregroundStyle(Palette.muted)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.horizontal, 24)
+                    .padding(.bottom, 10)
+            }
             VStack(spacing: 6) {
                 WideButton(title: "Abrir a tela de bloqueio") {}
                 TextLink(title: "Prefiro o atalho automático (avançado)") {}

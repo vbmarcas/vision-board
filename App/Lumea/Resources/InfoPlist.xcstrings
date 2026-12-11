@@ -1,0 +1,40 @@
+{
+  "sourceLanguage": "pt-BR",
+  "strings": {
+    "NSPhotoLibraryAddUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lumea creates an album with your boards so your iPhone can rotate your Lock Screen image. The app only works with that album."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Lumea cria um álbum com os seus murais para que o iPhone troque a imagem da tela de bloqueio. O app só mexe nesse álbum."
+          }
+        }
+      }
+    },
+    "NSPhotoLibraryUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lumea creates an album with your boards so your iPhone can rotate your Lock Screen image. The app only works with that album."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Lumea cria um álbum com os seus murais para que o iPhone troque a imagem da tela de bloqueio. O app só mexe nesse álbum."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}
