@@ -41,6 +41,16 @@ describe("formato de saída: as 3 rotas devolvem o formato do contrato", () => {
     expect(SaidaPlano.safeParse({ recusa: null, resposta: corpo }).success).toBe(true);
   });
 
+  it("apelido da meta: 1 a 2 palavras e até 16 caracteres passam (decisão 34)", async () => {
+    for (const apelido of ["Japão", "Independência Já"]) {
+      const resposta = { ...RESPOSTA_PLANO, meta: { ...RESPOSTA_PLANO.meta, apelido } };
+      const { servidor } = montar({ responder: () => ok(resposta) });
+      const r = await servidor(pedir("plano", PEDIDO_PLANO));
+      expect(r.status).toBe(200);
+      expect(((await r.json()) as typeof RESPOSTA_PLANO).meta.apelido).toBe(apelido);
+    }
+  });
+
   it("POST /v1/mural → 200 com murais", async () => {
     const { servidor } = montar();
     const r = await servidor(pedir("mural", PEDIDO_MURAL));
@@ -159,6 +169,10 @@ describe("validação da saída da IA: tenta de novo 1 vez; depois, 503", () => 
     ["frequência inventada", "plano", PEDIDO_PLANO, { ...RESPOSTA_PLANO, habitos: [{ ...RESPOSTA_PLANO.habitos[0], frequencia: "quinzenal" }, RESPOSTA_PLANO.habitos[1]] }],
     ["prazo de 120 dias numa meta de 90d", "plano", PEDIDO_PLANO, { ...RESPOSTA_PLANO, meta: { ...RESPOSTA_PLANO.meta, prazoDias: 120 } }],
     ["marco depois do prazo", "plano", PEDIDO_PLANO, { ...RESPOSTA_PLANO, marcos: [{ titulo: "a", aposDias: 30 }, { titulo: "b", aposDias: 95 }] }],
+    ["plano sem apelido", "plano", PEDIDO_PLANO, { ...RESPOSTA_PLANO, meta: { ...RESPOSTA_PLANO.meta, apelido: undefined } }],
+    ["apelido vazio", "plano", PEDIDO_PLANO, { ...RESPOSTA_PLANO, meta: { ...RESPOSTA_PLANO.meta, apelido: "  " } }],
+    ["apelido com 17 caracteres", "plano", PEDIDO_PLANO, { ...RESPOSTA_PLANO, meta: { ...RESPOSTA_PLANO.meta, apelido: "Independência Já!" } }],
+    ["apelido com 3 palavras", "plano", PEDIDO_PLANO, { ...RESPOSTA_PLANO, meta: { ...RESPOSTA_PLANO.meta, apelido: "Ir ao Japão" } }],
     ["mural com layout 5", "mural", PEDIDO_MURAL, { murais: [{ ...RESPOSTA_MURAL.murais[0], layout: 5 }] }],
     ["subtema fora da lista", "mural", PEDIDO_MURAL, { murais: [{ ...RESPOSTA_MURAL.murais[0], subtemas: [{ id: "health_body.gym", peso: 1, palavras: [] }, { id: "family.play", peso: 1, palavras: [] }] }] }],
     ["peso 4", "mural", PEDIDO_MURAL, { murais: [{ ...RESPOSTA_MURAL.murais[0], subtemas: [{ id: "family.play", peso: 4, palavras: [] }, { id: "health_body.food", peso: 1, palavras: [] }] }] }],

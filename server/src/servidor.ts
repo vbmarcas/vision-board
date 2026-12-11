@@ -79,6 +79,7 @@ export function conferirSaida(ferramenta: Ferramenta, pedido: unknown, dados: un
     case "plano": {
       const p = pedido as PedidoPlano;
       const r = resposta as RespostaPlano;
+      if (r.meta.apelido.split(/\s+/u).length > 2) return { tipo: "invalida" };
       const limite = p.prazo === "90d" ? 90 : 366;
       if (r.meta.prazoDias > limite) return { tipo: "invalida" };
       if (r.marcos.some((m) => m.aposDias > r.meta.prazoDias)) return { tipo: "invalida" };
