@@ -34,20 +34,21 @@ final class StoreTests: XCTestCase {
         let store = try await loadedStore()
         let annual = try XCTUnwrap(store.annual)
         let monthly = try XCTUnwrap(store.monthly)
-        XCTAssertEqual(annual.price, Decimal(string: "129.90"))
-        XCTAssertEqual(monthly.price, Decimal(string: "24.90"))
+        XCTAssertEqual(NSDecimalNumber(decimal: annual.price).doubleValue, 129.90, accuracy: 0.001)
+        XCTAssertEqual(NSDecimalNumber(decimal: monthly.price).doubleValue, 24.90, accuracy: 0.001)
         XCTAssertTrue(annual.displayPrice.contains("129,90") || annual.displayPrice.contains("129.90"), annual.displayPrice)
         let offer = try XCTUnwrap(annual.subscription?.introductoryOffer, "o anual tem teste grátis")
         XCTAssertEqual(offer.paymentMode, .freeTrial)
-        XCTAssertEqual(offer.period.value * (offer.period.unit == .week ? 7 : 1), 7, "7 dias")
+        let days = offer.period.unit == .week ? offer.period.value * 7 : offer.period.unit == .day ? offer.period.value : 0
+        XCTAssertEqual(days, 7, "7 dias")
         XCTAssertNil(monthly.subscription?.introductoryOffer, "o mensal não tem teste grátis")
-        XCTAssertTrue(store.isEligibleForTrial)
         let perMonth = try XCTUnwrap(store.annualPerMonth)
         XCTAssertTrue(perMonth.contains("10,83") || perMonth.contains("10.83"), perMonth)
     }
 
     func testComprarOAnualComecaOTesteGratis() async throws {
         let store = try await loadedStore()
+        XCTAssertTrue(store.isEligibleForTrial, "antes da 1ª compra, o teste grátis está disponível")
         let outcome = await store.purchase(try XCTUnwrap(store.annual))
         XCTAssertEqual(outcome, .purchased)
         XCTAssertEqual(store.status, .trial, "7 dias grátis contam como teste")
@@ -83,10 +84,15 @@ final class StoreTests: XCTestCase {
     func testReembolsoTiraODireito() async throws {
         let store = try await loadedStore()
         _ = await store.purchase(try XCTUnwrap(store.monthly))
-        let transaction = try XCTUnwrap(session.allTransactions().first)
+        XCTAssertEqual(store.status, .paid)
+        let transaction = try XCTUnwrap(session.allTransactions().last { $0.productIdentifier == StoreConfig.monthlyID })
         try session.refundTransaction(identifier: UInt(transaction.identifier))
-        await store.refresh()
-        XCTAssertEqual(store.status, .free)
+        // O reembolso chega à loja local um pouco depois: confere por até 5 segundos.
+        for _ in 0..<25 where store.status != .free {
+            try await Task.sleep(nanoseconds: 200_000_000)
+            await store.refresh()
+        }
+        XCTAssertEqual(store.status, .free, "reembolso tira o direito")
     }
 
     /// O direito chega ao app: plano pago e metas sem limite.

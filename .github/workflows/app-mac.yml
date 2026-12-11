@@ -114,6 +114,30 @@ jobs:
             -resultBundlePath /tmp/telas.xcresult \
             CODE_SIGNING_ALLOWED=NO \
             | tee /tmp/test.log | grep -E "error|failed|passed|skipped|APP GROUP|Test Suite|\*\*" || true
+          # Os testes em paralelo não escrevem o motivo da falha no log: ele vem do .xcresult.
+          xcrun xcresulttool get test-results tests --path /tmp/telas.xcresult > /tmp/resultados.json 2>/dev/null || true
+          python3 - <<'PY' || true
+          import json
+          try:
+              data = json.load(open("/tmp/resultados.json"))
+          except Exception as error:
+              raise SystemExit(f"sem resultados: {error}")
+          def leaves(node):
+              kids = node.get("children") or []
+              if not kids:
+                  yield node.get("name", "")
+              for kid in kids:
+                  yield from leaves(kid)
+          def walk(node):
+              if node.get("nodeType") == "Test Case" and node.get("result") in ("Failed", "Skipped"):
+                  for text in sorted(set(leaves(node))):
+                      print(f"MOTIVO {node.get('result')} {node.get('name')}: {text}")
+                  return
+              for kid in node.get("children") or []:
+                  walk(kid)
+          for node in data.get("testNodes", []):
+              walk(node)
+          PY
           grep -q "TEST EXECUTE SUCCEEDED" /tmp/test.log
           ls -1 "${TEST_RUNNER_TELAS_DIR}" | tee /tmp/telas.txt
           echo "Fotos: $(wc -l < /tmp/telas.txt)"
