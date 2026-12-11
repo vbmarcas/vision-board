@@ -1,4 +1,5 @@
 import SwiftUI
+import UserNotifications
 import LumeaCore
 
 /// Você (esboço 7): assinatura, lembretes, tela de bloqueio, widgets, voz, revisões, iCloud e privacidade.
@@ -6,14 +7,19 @@ struct YouView: View {
     @Environment(AppModel.self) private var model
     @State private var showWidgets = false
     @State private var showGuide = false
+    @State private var showPaywall = false
+    @Environment(\.openURL) private var openURL
 
     var body: some View {
         ScrollView(showsIndicators: false) {
             VStack(alignment: .leading, spacing: 14) {
                 Text("Você").font(Typo.serif(32)).foregroundStyle(Palette.ink).padding(.horizontal, 4)
-                subscriptionCard
+                Button { if model.plan == .free { showPaywall = true } } label: { subscriptionCard }
+                    .buttonStyle(.plain)
                 VStack(spacing: 0) {
-                    row("bell", "Lembretes", value: remindersValue)
+                    Button(action: remindersTapped) { row("bell", "Lembretes", value: remindersValue) }
+                        .buttonStyle(.plain)
+                    if model.remindersRefused { remindersOff }
                     Button { showGuide = true } label: { row("lock", "Tela de bloqueio", value: String(localized: "Ativa")) }
                         .buttonStyle(.plain)
                     Button { showWidgets = true } label: { row("square.grid.2x2", "Widgets") }
@@ -26,8 +32,7 @@ struct YouView: View {
                     row("target", "Revisões", value: String(localized: "Semanal"))
                     row("icloud", "iCloud", value: CloudSync.isAvailable ? String(localized: "Sincronizado")
                                                                          : String(localized: "Em breve"))
-                    aiToggle
-                    row("checkmark.shield", "Privacidade", last: true)
+                    privacyRow
                 }
                 .padding(.horizontal, 16)
                 .card()
@@ -39,23 +44,78 @@ struct YouView: View {
         .background(Palette.background)
         .fullScreenCover(isPresented: $showWidgets) { HomeWidgetsPreview(showsClose: true) }
         .fullScreenCover(isPresented: $showGuide) { LockGuideView() }
+        .fullScreenCover(isPresented: $showPaywall) {
+            PaywallScreen(onClose: { showPaywall = false }, onFree: { showPaywall = false },
+                          onStartTrial: { showPaywall = false })
+                .environment(model)
+        }
+    }
+
+    /// Lembretes recusados: o app segue igual, e aqui fica o caminho para ligar depois (TEXTOS_ACESSOS).
+    private var remindersOff: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Sem lembretes, tudo bem: seu mural do dia continua te esperando na aba Hoje. Se quiser avisos depois, ligue em Você.")
+                .font(Typo.sans(12.5)).foregroundStyle(Palette.muted)
+                .fixedSize(horizontal: false, vertical: true)
+            Button { openSettings() } label: {
+                Text("Abrir os Ajustes").font(Typo.sans(13, .semibold)).foregroundStyle(Palette.accent)
+            }
+        }
+        .padding(.vertical, 12)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .overlay(alignment: .bottom) { Rectangle().fill(Palette.line).frame(height: 1) }
+    }
+
+    private func remindersTapped() {
+        guard !model.isDemo else { return }
+        if model.remindersStatus == .notDetermined {
+            Task { await model.askReminders() }
+        } else if model.remindersRefused {
+            openSettings()
+        }
+    }
+
+    private func openSettings() {
+        if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
     }
 
     private var remindersValue: String {
+        if model.remindersRefused { return String(localized: "Desligados") }
         let times = model.snapshot.settings.notifications.effectiveTimes
         guard let first = times.first else { return String(localized: "Desligados") }
         return String(localized: "\(times.count) por dia · \(Formats.time(first, model.language))")
     }
 
+    /// Cartão da assinatura: o estado que a App Store informa (na demonstração, o teste grátis do esboço).
     private var subscriptionCard: some View {
         let l = model.language
-        let trialEnd = model.today.adding(days: 7)
+        let prices = PriceTexts(model: model)
+        let store = model.subscriptions
+        let status = model.isDemo ? SubscriptionStatus.trial : (store.status ?? model.snapshot.settings.lastKnownSubscription ?? .free)
+        let end: DayKey? = model.isDemo ? model.today.adding(days: 7) : store.expiration.map { DayKey(date: $0, calendar: Calendar.current) }
         return ZStack(alignment: .leading) {
             DemoPicture(key: "forest")
             VStack(alignment: .leading, spacing: 3) {
                 Text("\(AppIdentity.name) completo").capsLabel(11, color: .white.opacity(0.9), tracking: 0.16)
-                Text("Teste grátis até \(Formats.dayMonth(trialEnd, l))").font(Typo.serif(22)).foregroundStyle(.white)
-                Text("Depois, \(ExamplePrices.annual(l)) por ano").font(Typo.sans(12.5)).foregroundStyle(.white.opacity(0.9))
+                switch status {
+                case .trial:
+                    if let end {
+                        Text("Teste grátis até \(Formats.dayMonth(end, l))").font(Typo.serif(22)).foregroundStyle(.white)
+                    } else {
+                        Text("Teste grátis ativo").font(Typo.serif(22)).foregroundStyle(.white)
+                    }
+                    if let annual = prices.annual {
+                        Text("Depois, \(annual) por ano").font(Typo.sans(12.5)).foregroundStyle(.white.opacity(0.9))
+                    }
+                case .paid:
+                    Text("Assinatura ativa").font(Typo.serif(22)).foregroundStyle(.white)
+                    if let end {
+                        Text("Renova em \(Formats.dayMonth(end, l))").font(Typo.sans(12.5)).foregroundStyle(.white.opacity(0.9))
+                    }
+                case .free:
+                    Text("Murais novos todo dia").font(Typo.serif(22)).foregroundStyle(.white)
+                    Text("Conhecer o completo").font(Typo.sans(12.5, .semibold)).foregroundStyle(.white.opacity(0.9))
+                }
             }
             .padding(18)
         }
@@ -63,22 +123,20 @@ struct YouView: View {
         .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
     }
 
-    /// Interruptor da IA: desliga o envio do texto das metas. Sem consentimento, só o plano B.
-    private var aiToggle: some View {
-        Toggle(isOn: Binding(get: { model.snapshot.settings.aiConsent }, set: { model.setAIConsent($0) })) {
-            HStack(spacing: 14) {
-                Image(systemName: "sparkles").font(.system(size: 18, weight: .light)).foregroundStyle(Palette.accent)
-                    .frame(width: 22)
-                VStack(alignment: .leading, spacing: 1) {
-                    Text("IA para planos e murais").font(Typo.sans(15, .medium)).foregroundStyle(Palette.ink)
-                    Text("Só o texto das metas sai do iPhone").font(Typo.sans(12)).foregroundStyle(Palette.muted)
-                }
+    /// Privacidade (decisão 36): o texto das metas fica só no iPhone. Frase PROVISÓRIA, para o Redator revisar.
+    private var privacyRow: some View {
+        HStack(spacing: 14) {
+            Image(systemName: "checkmark.shield").font(.system(size: 18, weight: .light)).foregroundStyle(Palette.accent)
+                .frame(width: 22)
+            VStack(alignment: .leading, spacing: 1) {
+                Text("Privacidade").font(Typo.sans(15, .medium)).foregroundStyle(Palette.ink)
+                Text("O texto das suas metas fica só no seu iPhone.").font(Typo.sans(12)).foregroundStyle(Palette.muted)
+                    .fixedSize(horizontal: false, vertical: true)
             }
+            Spacer(minLength: 0)
         }
-        .tint(Palette.accent)
         .frame(minHeight: 60)
-        .overlay(alignment: .bottom) { Rectangle().fill(Palette.line).frame(height: 1) }
-        .accessibilityIdentifier("voce.ia")
+        .accessibilityElement(children: .combine)
     }
 
     private func row(_ icon: String, _ title: LocalizedStringKey, value: String? = nil, last: Bool = false) -> some View {
@@ -99,68 +157,32 @@ struct YouView: View {
     }
 }
 
-/// Como os widgets ficam na tela inicial (desenho; o widget de verdade é da rodada 4).
+/// Como os widgets ficam na tela inicial: as mesmas telas do widget de verdade (Shared/WidgetViews.swift).
 struct HomeWidgetsPreview: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     var showsClose = false
 
     var body: some View {
-        let board = model.todayBoard ?? model.snapshot.boards.first
-        let goal = model.goals.first { $0.area == model.focusArea } ?? model.goals.first
+        let day = WidgetDay.make(snapshot: model.snapshot, today: model.today)
         ZStack(alignment: .top) {
             DemoPicture(key: "sky").ignoresSafeArea()
             VStack(spacing: 0) {
                 LazyVGrid(columns: [GridItem(.flexible(), spacing: 22), GridItem(.flexible(), spacing: 22)], spacing: 22) {
-                    ZStack(alignment: .bottomLeading) {
-                        if let board {
-                            Collage(layout: .four, photoIDs: board.photos.prefix(4).map(\.id), gap: 2, cornerRadius: 0, padding: 0)
-                        }
-                        Text("Mural do dia").capsLabel(10, color: .white, tracking: 0.12)
-                            .shadow(color: .black.opacity(0.4), radius: 3).padding(10)
-                    }
-                    .frame(height: 158).clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
-                    .shadow(color: Palette.ink.opacity(0.15), radius: 9, y: 6)
-
-                    VStack(alignment: .leading) {
-                        Text("Hoje").capsLabel(10, color: Palette.accent, tracking: 0.12)
-                        Spacer(minLength: 4)
-                        Text(board?.affirmation ?? "").font(Typo.serifItalic(15)).foregroundStyle(Palette.ink)
-                            .lineLimit(4).minimumScaleFactor(0.8)
-                        Spacer(minLength: 4)
-                        let rows = model.todayActions
-                        Text("\(rows.filter(\.isDone).count) de \(rows.count) ações").font(Typo.sans(11)).foregroundStyle(Palette.muted)
-                    }
-                    .padding(14)
-                    .frame(maxWidth: .infinity, minHeight: 158, maxHeight: 158, alignment: .leading)
-                    .background(Palette.background, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
-                    .shadow(color: Palette.ink.opacity(0.15), radius: 9, y: 6)
+                    BoardWidgetView(day: day)
+                        .frame(height: 158).clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+                        .shadow(color: Palette.ink.opacity(0.15), radius: 9, y: 6)
+                    AffirmationWidgetView(day: day)
+                        .frame(height: 158)
+                        .background(Palette.background, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+                        .shadow(color: Palette.ink.opacity(0.15), radius: 9, y: 6)
                 }
-                HStack(spacing: 0) {
-                    if let board {
-                        Collage(board: board, gap: 2, cornerRadius: 0, padding: 0).frame(width: 150)
-                    }
-                    VStack(alignment: .leading, spacing: 8) {
-                        if let area = model.focusArea {
-                            Text("Foco: \(model.areaName(area))").capsLabel(10, color: Palette.accent, tracking: 0.12)
-                        }
-                        if let goal {
-                            Text(goal.text).font(Typo.sans(13, .semibold)).foregroundStyle(Palette.ink).lineLimit(1)
-                            ProgressLine(value: model.progress(of: goal) ?? 0, height: 5)
-                            Text(verbatim: GoalArt.status(of: goal, model: model)).font(Typo.sans(11)).foregroundStyle(Palette.muted)
-                        }
-                        Spacer(minLength: 0)
-                        Label { Text("Visualizar 3 min") } icon: { Image(systemName: "play.fill") }
-                            .font(Typo.sans(11.5, .semibold)).foregroundStyle(Palette.accent)
-                    }
-                    .padding(14)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                }
-                .frame(height: 158)
-                .background(Palette.background)
-                .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
-                .shadow(color: Palette.ink.opacity(0.15), radius: 9, y: 6)
-                .padding(.top, 22)
+                FocusWidgetView(day: day, language: model.language)
+                    .frame(height: 158)
+                    .background(Palette.background)
+                    .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+                    .shadow(color: Palette.ink.opacity(0.15), radius: 9, y: 6)
+                    .padding(.top, 22)
 
                 LazyVGrid(columns: Array(repeating: GridItem(.fixed(62), spacing: 0), count: 4), spacing: 26) {
                     ForEach(["stone", "rose", "mist", "olive", "sage", "linen", "dawn", "lake"], id: \.self) { key in
@@ -205,7 +227,7 @@ struct LockScreenPreview: View {
                 Text(verbatim: "7:42").font(.system(size: 92, weight: .light)).tracking(-2)
                 HStack(spacing: 10) {
                     if let goal, let p = model.progress(of: goal) {
-                        pill(Text(verbatim: "\(GoalShort.name(goal)) · \(Int((p * 100).rounded()))%"))
+                        pill(Text(verbatim: "\(goal.shortName(model.language)) · \(Int((p * 100).rounded()))%"))
                     }
                     pill(Text("Visualizar · 3 min"))
                 }
@@ -231,15 +253,5 @@ struct LockScreenPreview: View {
             .padding(.horizontal, 14)
             .background(.ultraThinMaterial, in: Capsule())
             .environment(\.colorScheme, .dark)
-    }
-}
-
-enum GoalShort {
-    /// Nome curto da meta para espaços pequenos: as 2 primeiras palavras que importam.
-    static func name(_ goal: Goal) -> String {
-        let stop: Set<String> = ["viajar", "para", "o", "a", "os", "as", "de", "do", "da", "com", "e", "travel", "to", "the", "with", "and"]
-        let words = goal.text.split(separator: " ").map(String.init)
-        let meaningful = words.filter { !stop.contains($0.lowercased().trimmingCharacters(in: .punctuationCharacters)) }
-        return (meaningful.first ?? words.first ?? "").trimmingCharacters(in: .punctuationCharacters)
     }
 }

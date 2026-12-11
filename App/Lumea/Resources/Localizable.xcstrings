@@ -141,6 +141,16 @@
         }
       }
     },
+    "1 ano": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 year"
+          }
+        }
+      }
+    },
     "3 gravações": {
       "localizations": {
         "en": {
@@ -181,6 +191,26 @@
         }
       }
     },
+    "90 dias": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "90 days"
+          }
+        }
+      }
+    },
+    "A afirmação do mural de hoje e as ações do dia.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The affirmation from today's board and today's actions."
+          }
+        }
+      }
+    },
     "A fazer": {
       "localizations": {
         "en": {
@@ -197,6 +227,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "The trip of my dreams"
+          }
+        }
+      }
+    },
+    "Abra o app para ver o mural de hoje.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open the app to see today's board."
           }
         }
       }
@@ -231,12 +271,42 @@
         }
       }
     },
+    "Abrir os Ajustes": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Settings"
+          }
+        }
+      }
+    },
     "Adicionar ação": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Add action"
+          }
+        }
+      }
+    },
+    "Adicionar tarefa": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add task"
+          }
+        }
+      }
+    },
+    "Afirmação de hoje": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today's affirmation"
           }
         }
       }
@@ -281,6 +351,16 @@
         }
       }
     },
+    "Apelido": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nickname"
+          }
+        }
+      }
+    },
     "Aprender um idioma": {
       "localizations": {
         "en": {
@@ -301,12 +381,32 @@
         }
       }
     },
+    "Assinar o anual": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subscribe yearly"
+          }
+        }
+      }
+    },
     "Assinar o mensal": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Subscribe monthly"
+          }
+        }
+      }
+    },
+    "Assinatura ativa": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subscription active"
           }
         }
       }
@@ -327,6 +427,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "On"
+          }
+        }
+      }
+    },
+    "Até 2 palavras, aparece no Hoje e nos widgets": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Up to 2 words, shown in Today and in widgets"
           }
         }
       }
@@ -397,6 +507,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "What does your dream look like in %@?"
+          }
+        }
+      }
+    },
+    "Compra aguardando aprovação. O app libera assim que a Apple confirmar.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Purchase awaiting approval. The app unlocks as soon as Apple confirms."
+          }
+        }
+      }
+    },
+    "Conhecer o completo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See the full plan"
           }
         }
       }
@@ -571,12 +701,22 @@
         }
       }
     },
-    "Entendi": {
+    "Em quanto tempo?": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Got it"
+            "value": "How soon?"
+          }
+        }
+      }
+    },
+    "Em que área da vida ele mora?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Which area of life does it belong to?"
           }
         }
       }
@@ -617,6 +757,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Choose your first board"
+          }
+        }
+      }
+    },
+    "Escolha uma. Dá para mudar depois.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose one. You can change it later."
           }
         }
       }
@@ -791,12 +941,22 @@
         }
       }
     },
-    "IA para planos e murais": {
+    "Horário do lembrete": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "AI for plans and boards"
+            "value": "Reminder time"
+          }
+        }
+      }
+    },
+    "Hábitos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Habits"
           }
         }
       }
@@ -867,16 +1027,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Read more"
-          }
-        }
-      }
-    },
-    "Limite do plano grátis": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Free plan limit"
           }
         }
       }
@@ -981,6 +1131,26 @@
         }
       }
     },
+    "Meta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Goal"
+          }
+        }
+      }
+    },
+    "Meta do foco": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Focus goal"
+          }
+        }
+      }
+    },
     "Meta nova · %@": {
       "localizations": {
         "en": {
@@ -1051,12 +1221,52 @@
         }
       }
     },
+    "Montamos a partir do que você escreveu. Revise no próximo passo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We built it from what you wrote. Review it in the next step."
+          }
+        }
+      }
+    },
+    "Montar o plano": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Build the plan"
+          }
+        }
+      }
+    },
     "Mudar de área": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Change careers"
+          }
+        }
+      }
+    },
+    "Mudar o sonho": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change the dream"
+          }
+        }
+      }
+    },
+    "Mude o que quiser. Tudo continua editável depois.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change anything you like. Everything stays editable later."
           }
         }
       }
@@ -1071,12 +1281,12 @@
         }
       }
     },
-    "Murais montados com as suas metas, sem a IA.": {
+    "Murais novos todo dia": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Boards made from your goals, without the AI."
+            "value": "New boards every day"
           }
         }
       }
@@ -1141,12 +1351,12 @@
         }
       }
     },
-    "No grátis cabem 3 metas. Com o %@ completo, metas sem limite.": {
+    "Nenhuma assinatura encontrada nesta conta.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The free plan holds 3 goals. With %@ Complete, goals are unlimited."
+            "value": "No subscription found on this account."
           }
         }
       }
@@ -1171,6 +1381,36 @@
         }
       }
     },
+    "Não deu certo agora. Tente de novo em instantes.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That didn't work right now. Try again in a moment."
+          }
+        }
+      }
+    },
+    "Não deu para falar com a App Store agora. Tente de novo em instantes.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We couldn't reach the App Store right now. Try again in a moment."
+          }
+        }
+      }
+    },
+    "O apelido e o progresso da meta do foco do mês.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The nickname and progress of this month's focus goal."
+          }
+        }
+      }
+    },
     "O dia da conquista": {
       "localizations": {
         "en": {
@@ -1191,6 +1431,26 @@
         }
       }
     },
+    "O mural de hoje e a meta do foco do mês.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today's board and this month's focus goal."
+          }
+        }
+      }
+    },
+    "O plano se ajusta ao prazo que você escolher.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The plan adapts to the timeframe you choose."
+          }
+        }
+      }
+    },
     "O que você quer transformar este ano?": {
       "localizations": {
         "en": {
@@ -1201,12 +1461,12 @@
         }
       }
     },
-    "O texto das suas metas vai para a nossa IA para montar o plano. Fotos e dados ficam no seu iPhone e no seu iCloud.": {
+    "O texto das suas metas fica só no seu iPhone.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The text of your goals goes to our AI to build the plan. Photos and data stay on your iPhone and in your iCloud."
+            "value": "Your goal text stays only on your iPhone."
           }
         }
       }
@@ -1351,6 +1611,16 @@
         }
       }
     },
+    "Qual é o seu novo sonho?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What is your new dream?"
+          }
+        }
+      }
+    },
     "Quem estou me tornando": {
       "localizations": {
         "en": {
@@ -1371,12 +1641,52 @@
         }
       }
     },
+    "Remover": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove"
+          }
+        }
+      }
+    },
+    "Renova em %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Renews on %@"
+          }
+        }
+      }
+    },
     "Restaurar compras": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Restore purchases"
+          }
+        }
+      }
+    },
+    "Revisar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review"
+          }
+        }
+      }
+    },
+    "Revise antes de salvar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review before saving"
           }
         }
       }
@@ -1411,6 +1721,16 @@
         }
       }
     },
+    "Salvar meta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save goal"
+          }
+        }
+      }
+    },
     "Segure o dedo na tela de bloqueio": {
       "localizations": {
         "en": {
@@ -1427,6 +1747,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "No focus"
+          }
+        }
+      }
+    },
+    "Sem lembretes, tudo bem: seu mural do dia continua te esperando na aba Hoje. Se quiser avisos depois, ligue em Você.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No reminders, no problem: today's board is always waiting for you in Today. If you want reminders later, turn them on in You."
           }
         }
       }
@@ -1531,12 +1861,12 @@
         }
       }
     },
-    "Só o texto das metas sai do iPhone": {
+    "Tarefas": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Only the text of your goals leaves your iPhone"
+            "value": "Tasks"
           }
         }
       }
@@ -1621,6 +1951,16 @@
         }
       }
     },
+    "Teste grátis ativo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Free trial active"
+          }
+        }
+      }
+    },
     "Teste grátis até %@": {
       "localizations": {
         "en": {
@@ -1701,6 +2041,16 @@
         }
       }
     },
+    "Tudo bem. Você ainda pode baixar ou compartilhar cada mural e usar como fundo de tela quando quiser. Se mudar de ideia, é só ligar em Ajustes.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No problem. You can still download or share any board and set it as your wallpaper whenever you like. If you change your mind, you can turn it on in Settings."
+          }
+        }
+      }
+    },
     "Tudo liberado": {
       "localizations": {
         "en": {
@@ -1747,6 +2097,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "One reminder a day with your board, today's step and your visualization."
+          }
+        }
+      }
+    },
+    "Um passo grande e próximo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A big step, close at hand"
+          }
+        }
+      }
+    },
+    "Um sonho maior, com calma": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A bigger dream, at a gentle pace"
           }
         }
       }
@@ -1847,16 +2217,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "You"
-          }
-        }
-      }
-    },
-    "Você já usou a IA bastante hoje. Tente amanhã; montamos estes sem ela.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "You've used the AI a lot today. Try again tomorrow; we made these without it."
           }
         }
       }

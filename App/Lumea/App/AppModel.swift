@@ -1,5 +1,8 @@
 import Foundation
 import Observation
+import Photos
+import UserNotifications
+import WidgetKit
 import LumeaCore
 
 /// Uma linha da lista "Hoje": ação pontual ou hábito de uma meta.
@@ -19,21 +22,24 @@ struct TodayAction: Identifiable, Equatable {
 final class AppModel {
     var snapshot: AppSnapshot
     /// Dia de hoje (fixo em 11/12/2026 no modo de demonstração, igual aos esboços).
-    let today: DayKey
+    private(set) var today: DayKey
     let language: AILanguage
     let catalog: SubthemeCatalog
     let blockCatalog: BlockCatalog
     let isDemo: Bool
     private let store: SnapshotStore?
-    private let aiClient: AIClient?
+    /// Compra e direito de uso (StoreKit 2).
+    let subscriptions = StoreService()
+    /// Permissões de verdade (rodada 4). `nil` = ainda não perguntou ao sistema.
+    private(set) var remindersStatus: UNAuthorizationStatus?
+    private(set) var photosStatus: PHAuthorizationStatus?
 
-    init(snapshot: AppSnapshot, today: DayKey, language: AILanguage, isDemo: Bool, store: SnapshotStore?, aiClient: AIClient?) {
+    init(snapshot: AppSnapshot, today: DayKey, language: AILanguage, isDemo: Bool, store: SnapshotStore?) {
         self.snapshot = snapshot
         self.today = today
         self.language = language
         self.isDemo = isDemo
         self.store = store
-        self.aiClient = aiClient
         self.catalog = DemoContent.subthemeCatalog
         self.blockCatalog = DemoContent.blockCatalog
     }
@@ -47,35 +53,139 @@ final class AppModel {
             let inOnboarding = DemoLaunch.screen.map(onboardingScreens.contains) ?? false
             var snapshot = DemoContent.snapshot(language: language, onboardingDone: !inOnboarding)
             return AppModel(snapshot: snapshot, today: DemoContent.today, language: language, isDemo: true,
-                            store: nil, aiClient: FakeAIClient())
+                            store: nil)
         }
         let store = try? SnapshotStore(inMemory: false)
         var snapshot = AppSnapshot()
         if let store, case .loaded(let saved) = store.load() { snapshot = saved }
         let today = DayKey(date: Date(), calendar: Calendar.current)
         return AppModel(snapshot: snapshot, today: today, language: language, isDemo: false,
-                        store: store, aiClient: AIConfig.realClient())
+                        store: store)
     }
 
     func save() {
         store?.save(snapshot)
+        publishForWidgets()
     }
 
-    // MARK: - IA
+    // MARK: - Abrir o app (rodada 4)
 
-    var ai: AIService {
-        AIService(client: aiClient, hasConsent: snapshot.settings.aiConsent,
-                  context: AIRequestContext(installationID: snapshot.settings.installationID, language: language))
+    /// Ao abrir: loja, widgets, lembretes e álbum. Nada disso no modo de demonstração (fotos das telas).
+    func start() async {
+        guard !isDemo else { return }
+        subscriptions.onChange = { [weak self] status in self?.remember(status) }
+        await becameActive()
+        await subscriptions.start()
     }
 
-    func setAIConsent(_ on: Bool) {
-        snapshot.settings.aiConsent = on
+    /// Voltou para o app (ou abriu): o dia pode ter mudado, e a pessoa pode ter mexido nos Ajustes.
+    func becameActive() async {
+        guard !isDemo else { return }
+        today = DayKey(date: Date(), calendar: Calendar.current)
+        recordTodayBoard()
+        publishForWidgets()
+        await refreshPermissions()
+        await refreshReminders()
+        await saveBoardToAlbum()
+    }
+
+    /// Retrato do dia no App Group para o widget, e o pedido para ele se redesenhar.
+    private func publishForWidgets() {
+        guard !isDemo else { return }
+        SharedStore.write(snapshot)
+        WidgetCenter.shared.reloadAllTimelines()
+    }
+
+    private func remember(_ status: SubscriptionStatus) {
+        guard snapshot.settings.lastKnownSubscription != status else { return }
+        snapshot.settings.lastKnownSubscription = status
         save()
+        Task { await refreshReminders() }
+    }
+
+    // MARK: - Lembretes e fotos (permissões de verdade)
+
+    func refreshPermissions() async {
+        remindersStatus = await Reminders.status()
+        photosStatus = PhotoAlbum.status
+    }
+
+    var remindersRefused: Bool { remindersStatus == .denied }
+    var photosRefused: Bool { photosStatus == .denied || photosStatus == .restricted }
+
+    /// Depois da tela própria "Lembrete": o aviso do sistema.
+    func askReminders() async {
+        guard !isDemo else { return }
+        _ = await Reminders.requestPermission()
+        await refreshPermissions()
+        await refreshReminders()
+    }
+
+    /// Depois da tela própria "Acesso às fotos": o aviso do sistema, e o mural de hoje no álbum.
+    func askPhotos() async {
+        guard !isDemo else { return }
+        _ = await PhotoAlbum.requestAccess()
+        await refreshPermissions()
+        await saveBoardToAlbum()
+    }
+
+    func refreshReminders() async {
+        guard !isDemo else { return }
+        let parts = Calendar.current.dateComponents([.hour, .minute], from: Date())
+        let now = TimeOfDay(hour: parts.hour ?? 0, minute: parts.minute ?? 0) ?? NotificationSettings.defaultTime
+        let planned = NotificationPlanner.plan(today: today, now: now, settings: snapshot.settings.notifications,
+                                               pool: rotationPool, goals: snapshot.goals, log: snapshot.log)
+        await Reminders.reschedule(planned, language: language)
+    }
+
+    /// Horário do lembrete da manhã (o primeiro da lista).
+    func setMorningReminder(_ time: TimeOfDay) {
+        var times = snapshot.settings.notifications.times
+        if times.isEmpty { times = [time] } else { times[0] = time }
+        snapshot.settings.notifications.times = times
+        save()
+        Task { await refreshReminders() }
+    }
+
+    private func saveBoardToAlbum() async {
+        guard !isDemo, let board = todayBoard else { return }
+        _ = await PhotoAlbum.saveBoardOfTheDay(board, day: today)
+    }
+
+    // MARK: - Personalização (sem IA, decisão 36)
+
+    /// Plano de um sonho pelo motor (docs/PERSONALIZACAO.md). O texto do sonho nunca sai do iPhone.
+    func makeGoal(dream: String, area: LifeArea, horizon: AIHorizon, priorityRank: Int = 1) -> Goal {
+        let plan = Personalization.plan(dream: dream, area: area, horizon: horizon, language: language, today: today)
+        return PlanMapper.goal(from: plan.response, area: area, dreamID: nil, today: today, priorityRank: priorityRank)
+    }
+
+    /// Murais pelo motor: fotos pelos subtemas das metas, títulos e afirmações da biblioteca.
+    func makeBoards(goals: [Goal], focus: LifeArea?, quantity: Int, seed: UInt64) -> [Board] {
+        BoardsMapper.planB(goals: goals, focus: focus, quantity: quantity, catalog: catalog, today: today, seed: seed,
+                           language: language)
     }
 
     // MARK: - Plano (assinatura)
 
-    var plan: Plan { Plan.resolve(current: nil, lastKnown: snapshot.settings.lastKnownSubscription) }
+    /// Da loja agora; sem resposta dela (ou na demonstração), o último status guardado.
+    var plan: Plan {
+        Plan.resolve(current: isDemo ? nil : subscriptions.status, lastKnown: snapshot.settings.lastKnownSubscription)
+    }
+
+    var canCreateGoal: Bool { Entitlements.canCreateGoal(plan: plan, goals: snapshot.goals) }
+
+    /// Meta nova (formulário do "+"). Respeita o limite do grátis; devolve `false` se não coube.
+    @discardableResult
+    func addGoal(_ goal: Goal) -> Bool {
+        guard canCreateGoal else { return false }
+        var goal = goal
+        goal.priorityRank = (snapshot.goals.map(\.priorityRank).max() ?? 0) + 1
+        snapshot.goals.append(goal)
+        save()
+        Task { await refreshReminders() }
+        return true
+    }
 
     // MARK: - Metas e foco
 
@@ -91,14 +201,8 @@ final class AppModel {
         return goals.first { $0.area == area }.flatMap { progress(of: $0) }
     }
 
-    /// Progresso mostrado na tela: o do total guardado quando existe, senão o do período, senão o das ações.
-    func progress(of goal: Goal) -> Double? {
-        if let money = goal.plan.recurringActions.first(where: { $0.progress != nil }) { return money.progress }
-        if let habit = goal.plan.recurringActions.first {
-            return min(1, Double(habit.count(inPeriodOf: today)) / Double(habit.timesPerPeriod))
-        }
-        return goal.progress
-    }
+    /// Progresso mostrado na tela (o mesmo do widget).
+    func progress(of goal: Goal) -> Double? { GoalTexts.progress(goal, today: today) }
 
     func areaName(_ area: LifeArea) -> String { language.pick(area.name) }
 
@@ -134,31 +238,14 @@ final class AppModel {
             for action in goal.plan.oneTimeActions where !action.isDone {
                 guard let date = action.date, date <= today else { continue }
                 rows.append(TodayAction(id: action.id, goalID: goal.id, kind: .oneTime, title: action.title,
-                                        subtitle: areaName(goal.area), isDone: false))
+                                        subtitle: goal.shortName(language), isDone: false))
             }
         }
         return rows
     }
 
     func subtitle(for action: RecurringAction, in goal: Goal) -> String {
-        let area = areaName(goal.area)
-        if let total = action.accumulated, let target = action.targetTotal {
-            let amount = String(localized: "\(Formats.money(total, language)) de \(Formats.money(target, language))")
-            return "\(area) · \(amount)"
-        }
-        if action.timesPerPeriod > 1 {
-            let count = action.count(inPeriodOf: today)
-            switch action.frequency {
-            case .weekly: return "\(area) · " + String(localized: "\(count) de \(action.timesPerPeriod) nesta semana")
-            case .monthly: return "\(area) · " + String(localized: "\(count) de \(action.timesPerPeriod) neste mês")
-            case .daily: return "\(area) · " + String(localized: "\(count) de \(action.timesPerPeriod) hoje")
-            }
-        }
-        switch action.frequency {
-        case .daily: return "\(area) · " + String(localized: "todo dia")
-        case .weekly: return "\(area) · " + String(localized: "toda semana")
-        case .monthly: return "\(area) · " + String(localized: "todo mês")
-        }
+        GoalTexts.subtitle(for: action, in: goal, today: today, language: language)
     }
 
     func toggle(_ row: TodayAction) {
@@ -200,16 +287,16 @@ final class AppModel {
 
     var canGenerateBoards: Bool { Entitlements.canUse(.readyMadeBoards, plan: plan) }
 
-    /// GERAR NOVOS: IA (com consentimento) ou plano B. Murais novos entram na reserva do dia.
-    func generateBoards() async -> AIOutcome<[Board]> {
-        let outcome = await ai.makeBoards(goals: snapshot.goals, focus: focusArea, quantity: 3, catalog: catalog,
-                                          today: today, seed: StableHash.fnv1a("lumea.gerar.\(today.dayNumber).\(snapshot.boards.count)"))
-        if let boards = outcome.value, !boards.isEmpty {
+    /// GERAR NOVOS pelo motor. Murais novos entram na reserva do dia.
+    func generateBoards() {
+        let boards = makeBoards(goals: snapshot.goals, focus: focusArea, quantity: 3,
+                                seed: StableHash.fnv1a("lumea.gerar.\(today.dayNumber).\(snapshot.boards.count)"))
+        if !boards.isEmpty {
             snapshot.boards.append(contentsOf: boards)
             snapshot.lastGeneration = today
             save()
+            Task { await refreshReminders() }
         }
-        return outcome
     }
 
     /// Folha "Gerar murais com esta meta?" (NewGoalBoardsPlanner).
@@ -221,6 +308,7 @@ final class AppModel {
                                                  affirmations: AffirmationLibrary.affirmations(for: goal.area, language: language))
         snapshot.boards = outcome.boards
         save()
+        Task { await refreshReminders() }
     }
 
     // MARK: - Visualizações (montador de blocos)

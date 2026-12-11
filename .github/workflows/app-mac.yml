@@ -1,12 +1,19 @@
 # Monta o app num Mac do GitHub, roda os testes do Core e tira as fotos das telas.
 # Roda a cada push no ramo `app` (só o Programador envia para ele) e à mão.
+# Push só de imagens ou de textos (docs/, .md) não liga o Mac.
 # Cada minuto de Mac gasta 10 dos minutos grátis: limite de 25 min e cancela a execução anterior.
-# Não usa segredo nenhum e não assina nada (rodada 3: só simulador).
+# Não usa segredo nenhum e não assina nada (só simulador). A loja é a local (Lumea.storekit).
 name: App no Mac
 
 on:
   push:
     branches: [app]
+    paths-ignore:
+      - "docs/**"
+      - "**/*.md"
+      - "**/*.png"
+      - "**/*.jpg"
+      - "**/*.jpeg"
   workflow_dispatch:
 
 concurrency:
@@ -92,7 +99,7 @@ jobs:
           set -o pipefail
           swift test 2>&1 | tail -5
 
-      - name: 5. Fotos das telas (LumeaUITests)
+      - name: 5. Testes do app (LumeaTests) e fotos das telas (LumeaUITests)
         working-directory: App
         env:
           TEST_RUNNER_TELAS_DIR: ${{ github.workspace }}/telas
@@ -106,7 +113,7 @@ jobs:
             -derivedDataPath ~/dd \
             -resultBundlePath /tmp/telas.xcresult \
             CODE_SIGNING_ALLOWED=NO \
-            | tee /tmp/test.log | grep -E "error|failed|passed|Test Suite|\*\*" || true
+            | tee /tmp/test.log | grep -E "error|failed|passed|skipped|APP GROUP|Test Suite|\*\*" || true
           grep -q "TEST EXECUTE SUCCEEDED" /tmp/test.log
           ls -1 "${TEST_RUNNER_TELAS_DIR}" | tee /tmp/telas.txt
           echo "Fotos: $(wc -l < /tmp/telas.txt)"

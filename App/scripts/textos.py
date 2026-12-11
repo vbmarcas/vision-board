@@ -9,7 +9,8 @@
 import json, os, re, sys
 
 RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-FONTES = os.path.join(RAIZ, 'Lumea')
+# Textos do app e do widget (o widget usa o mesmo catálogo).
+FONTES = [os.path.join(RAIZ, 'Lumea'), os.path.join(RAIZ, 'LumeaWidget')]
 CATALOGO = os.path.join(RAIZ, 'Lumea', 'Resources', 'Localizable.xcstrings')
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from traducoes import TRADUCOES, IGNORAR, INTEIROS  # noqa: E402
@@ -28,7 +29,7 @@ def chave(literal):
 
 def literais():
     achados = {}
-    for pasta, _, arquivos in os.walk(FONTES):
+    for pasta, _, arquivos in (item for raiz in FONTES for item in os.walk(raiz)):
         for nome in arquivos:
             if not nome.endswith('.swift'):
                 continue
@@ -53,7 +54,7 @@ def literais():
 def main():
     if '--expressoes' in sys.argv:
         vistas = set()
-        for pasta, _, arquivos in os.walk(FONTES):
+        for pasta, _, arquivos in (item for raiz in FONTES for item in os.walk(raiz)):
             for nome in arquivos:
                 if nome.endswith('.swift'):
                     for linha in open(os.path.join(pasta, nome), encoding='utf-8'):

@@ -28,6 +28,8 @@ targets:
     platform: iOS
     sources:
       - path: Lumea
+        excludes:
+          - "Store/Lumea.storekit"
     dependencies:
       - package: LumeaCore
       - target: LumeaWidget
@@ -59,12 +61,24 @@ targets:
         LumeaIABase: $(LUMEA_IA_BASE)
         LumeaAppGroup: $(LUMEA_APP_GROUP)
         ITSAppUsesNonExemptEncryption: false
+        # Textos dos avisos do sistema (docs/copy/TEXTOS_ACESSOS.md; o inglês fica em InfoPlist.xcstrings).
+        NSPhotoLibraryUsageDescription: "O Lumea cria um álbum com os seus murais para que o iPhone troque a imagem da tela de bloqueio. O app só mexe nesse álbum."
+        NSPhotoLibraryAddUsageDescription: "O Lumea cria um álbum com os seus murais para que o iPhone troque a imagem da tela de bloqueio. O app só mexe nesse álbum."
 
   LumeaWidget:
     type: app-extension
     platform: iOS
+    # O widget usa as mesmas telas, cores, fontes e textos do app (Lumea/Shared e parte de Lumea/Design).
     sources:
       - path: LumeaWidget
+      - path: Lumea/Shared
+      - path: Lumea/Design/Theme.swift
+      - path: Lumea/Design/Collage.swift
+      - path: Lumea/Design/DemoPicture.swift
+      - path: Lumea/Design/Components.swift
+      - path: Lumea/App/Formats.swift
+      - path: Lumea/Resources/Fonts
+      - path: Lumea/Resources/Localizable.xcstrings
     dependencies:
       - package: LumeaCore
     settings:
@@ -72,14 +86,41 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: $(LUMEA_BUNDLE_ID).widget
         PRODUCT_NAME: LumeaWidget
         CODE_SIGN_ENTITLEMENTS: LumeaWidget/LumeaWidget.entitlements
+        LOCALIZATION_PREFERS_STRING_CATALOGS: YES
     info:
       path: LumeaWidget/Info.plist
       properties:
         CFBundleDisplayName: Lumea
+        CFBundleDevelopmentRegion: pt-BR
+        CFBundleLocalizations: [pt-BR, en]
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LumeaAppGroup: $(LUMEA_APP_GROUP)
+        UIAppFonts:
+          - Montserrat-Light.ttf
+          - Montserrat-Regular.ttf
+          - Montserrat-Medium.ttf
+          - Montserrat-SemiBold.ttf
+          - PlayfairDisplay-Regular.ttf
+          - PlayfairDisplay-Italic.ttf
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
+
+  # Testes de unidade dentro do app: compra (StoreKit com o Lumea.storekit) e o App Group do widget.
+  LumeaTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: LumeaTests
+      - path: Lumea/Store/Lumea.storekit
+        buildPhase: resources
+    dependencies:
+      - target: Lumea
+      - package: LumeaCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(LUMEA_BUNDLE_ID).tests
+        GENERATE_INFOPLIST_FILE: YES
 
   LumeaUITests:
     type: bundle.ui-testing
@@ -98,8 +139,14 @@ schemes:
     build:
       targets:
         Lumea: all
+        LumeaTests: [test]
         LumeaUITests: [test]
+    run:
+      config: Debug
+      # Loja de teste local (PROVISÓRIA): preços e teste grátis sem conta da Apple.
+      storeKitConfiguration: Lumea/Store/Lumea.storekit
     test:
       config: Debug
       targets:
+        - LumeaTests
         - LumeaUITests

@@ -93,8 +93,6 @@ TRADUCOES = {
         'We built it from what you wrote. Change anything you like.',
     'Adicionar ação': 'Add action',
     'Está ótimo': 'Looks great',
-    'O texto das suas metas vai para a nossa IA para montar o plano. Fotos e dados ficam no seu iPhone e no seu iCloud.':
-        'The text of your goals goes to our AI to build the plan. Photos and data stay on your iPhone and in your iCloud.',
     '%@ · Meta': '%@ · Goal',
 
     # 5 · Primeiro mural
@@ -138,6 +136,8 @@ TRADUCOES = {
     'Restaurar compras': 'Restore purchases',
     'Termos': 'Terms',
     'Privacidade': 'Privacy',
+    # PROVISÓRIO (decisão 36), para o Redator revisar
+    'O texto das suas metas fica só no seu iPhone.': 'Your goal text stays only on your iPhone.',
 
     # Hoje e mural aberto
     'Ritual da manhã · 5 min': 'Morning ritual · 5 min',
@@ -156,10 +156,6 @@ TRADUCOES = {
     'Nova meta': 'New goal',
     'Prioridades': 'Priorities',
     'Arraste para mudar a ordem': 'Drag to reorder',
-    'Limite do plano grátis': 'Free plan limit',
-    'Entendi': 'Got it',
-    'No grátis cabem 3 metas. Com o %@ completo, metas sem limite.':
-        'The free plan holds 3 goals. With %@ Complete, goals are unlimited.',
     'Sem foco': 'No focus',
     'metade das fotos dos murais': 'half of the photos in your boards',
     '%lld de %lld ações': '%lld of %lld actions',
@@ -182,9 +178,6 @@ TRADUCOES = {
     'Gerar novos': 'Make new',
     'Tela de bloqueio ativa': 'Lock Screen on',
     '%lld murais trocando todo dia': '%lld boards rotating daily',
-    'Murais montados com as suas metas, sem a IA.': 'Boards made from your goals, without the AI.',
-    'Você já usou a IA bastante hoje. Tente amanhã; montamos estes sem ela.':
-        "You've used the AI a lot today. Try again tomorrow; we made these without it.",
     'Foco: %@': 'Focus: %@',
     'novo': 'new',
     'ontem': 'yesterday',
@@ -237,11 +230,53 @@ TRADUCOES = {
     '%@ completo': '%@ Complete',
     'Teste grátis até %@': 'Free trial until %@',
     'Depois, %@ por ano': 'Then %@ per year',
-    'IA para planos e murais': 'AI for plans and boards',
-    'Só o texto das metas sai do iPhone': 'Only the text of your goals leaves your iPhone',
     'Mural do dia': "Today's board",
     'Visualizar 3 min': 'Visualize 3 min',
     'Visualizar · 3 min': 'Visualize · 3 min',
+    # Rodada 4
+    'Tudo bem. Você ainda pode baixar ou compartilhar cada mural e usar como fundo de tela quando quiser. Se mudar de ideia, é só ligar em Ajustes.': 'No problem. You can still download or share any board and set it as your wallpaper whenever you like. If you change your mind, you can turn it on in Settings.',
+    'Qual é o seu novo sonho?': 'What is your new dream?',
+    'Em que área da vida ele mora?': 'Which area of life does it belong to?',
+    'Escolha uma. Dá para mudar depois.': 'Choose one. You can change it later.',
+    'Em quanto tempo?': 'How soon?',
+    'O plano se ajusta ao prazo que você escolher.': 'The plan adapts to the timeframe you choose.',
+    '90 dias': '90 days',
+    'Um passo grande e próximo': 'A big step, close at hand',
+    '1 ano': '1 year',
+    'Um sonho maior, com calma': 'A bigger dream, at a gentle pace',
+    'Montar o plano': 'Build the plan',
+    'Montamos a partir do que você escreveu. Revise no próximo passo.': 'We built it from what you wrote. Review it in the next step.',
+    'Mudar o sonho': 'Change the dream',
+    'Revisar': 'Review',
+    'Revise antes de salvar': 'Review before saving',
+    'Mude o que quiser. Tudo continua editável depois.': 'Change anything you like. Everything stays editable later.',
+    'Apelido': 'Nickname',
+    'Até 2 palavras, aparece no Hoje e nos widgets': 'Up to 2 words, shown in Today and in widgets',
+    'Meta': 'Goal',
+    'Hábitos': 'Habits',
+    'Tarefas': 'Tasks',
+    'Adicionar tarefa': 'Add task',
+    'Salvar meta': 'Save goal',
+    'Remover': 'Remove',
+    'Horário do lembrete': 'Reminder time',
+    'Assinar o anual': 'Subscribe yearly',
+    'Não deu para falar com a App Store agora. Tente de novo em instantes.': "We couldn't reach the App Store right now. Try again in a moment.",
+    'Compra aguardando aprovação. O app libera assim que a Apple confirmar.': 'Purchase awaiting approval. The app unlocks as soon as Apple confirms.',
+    'Não deu certo agora. Tente de novo em instantes.': "That didn't work right now. Try again in a moment.",
+    'Nenhuma assinatura encontrada nesta conta.': 'No subscription found on this account.',
+    'Sem lembretes, tudo bem: seu mural do dia continua te esperando na aba Hoje. Se quiser avisos depois, ligue em Você.': "No reminders, no problem: today's board is always waiting for you in Today. If you want reminders later, turn them on in You.",
+    'Abrir os Ajustes': 'Open Settings',
+    'Teste grátis ativo': 'Free trial active',
+    'Assinatura ativa': 'Subscription active',
+    'Renova em %@': 'Renews on %@',
+    'Murais novos todo dia': 'New boards every day',
+    'Conhecer o completo': 'See the full plan',
+    'Abra o app para ver o mural de hoje.': "Open the app to see today's board.",
+    'Afirmação de hoje': "Today's affirmation",
+    'O mural de hoje e a meta do foco do mês.': "Today's board and this month's focus goal.",
+    'A afirmação do mural de hoje e as ações do dia.': "The affirmation from today's board and today's actions.",
+    'Meta do foco': 'Focus goal',
+    'O apelido e o progresso da meta do foco do mês.': "The nickname and progress of this month's focus goal.",
 }
 
 # Literais que não são texto para a pessoa (motivo ao lado).
@@ -266,9 +301,17 @@ IGNORAR = {
     'h:mm a': 'modelo de hora',
     '%d:%02d': 'formato do relógio',
     '%lld': 'número sem texto',
-    'R$ 129,90': 'preço de exemplo (vem da loja na rodada 4)',
-    'R$ 10,83': 'preço de exemplo (vem da loja na rodada 4)',
-    'R$ 24,90': 'preço de exemplo (vem da loja na rodada 4)',
+    'R$ 129,90': 'preço de exemplo, só no modo de demonstração (o app usa o da loja)',
+    'R$ 10,83': 'preço de exemplo, só no modo de demonstração (o app usa o da loja)',
+    'R$ 24,90': 'preço de exemplo, só no modo de demonstração (o app usa o da loja)',
+    'title = %@': 'filtro da biblioteca de fotos',
+    'area': 'chave interna da notificação',
+    'LumeaAppGroup': 'chave do Info.plist',
+    'LumeaMuralDoDia': 'nome interno do widget',
+    'LumeaAfirmacao': 'nome interno do widget',
+    'LumeaTelaDeBloqueio': 'nome interno do widget',
+    'Me sentir leve e com energia': 'sonho da foto de demonstração, já escolhido pelo idioma',
+    'Feel light and full of energy': 'sonho da foto de demonstração, já escolhido pelo idioma',
     'Montserrat-Light': 'fonte', 'Montserrat-Regular': 'fonte', 'Montserrat-Medium': 'fonte',
     'Montserrat-SemiBold': 'fonte', 'PlayfairDisplay-Regular': 'fonte', 'PlayfairDisplay-Italic': 'fonte',
 }
@@ -276,13 +319,11 @@ IGNORAR = {
 for _nome in ('linen sage forest mist sand olive lake sea stone rose sky dawn '
               'checkmark target waveform person sparkles sparkle lock pin plus xmark circle bell star pencil mic icloud').split():
     IGNORAR[_nome] = 'nome interno'
-# Palavras ignoradas no nome curto da meta (GoalShort).
-for _nome in 'viajar para o a os as de do da com e travel to the with and'.split():
-    IGNORAR[_nome] = 'palavra ignorada no nome curto'
 
 # Expressões que são números inteiros (viram %lld).
 INTEIROS = {
     '$0', 'Int(value)', 'action.timesPerPeriod', 'count', 'days', 'done', 'goal.plan.oneTimeActions.count',
     'model.rotationPool.count', 'months', 'n', 'option.rawValue', 'rank', 'rows.count',
     r'rows.filter(\.isDone).count', 'snapshot.boards.count', 'streak', 'times.count', 'today.dayNumber', 'total',
+    'day.actionsDone', 'day.actionsTotal',
 }

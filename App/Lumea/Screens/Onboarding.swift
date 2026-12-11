@@ -69,9 +69,13 @@ struct OnboardingFlow: View {
         case .firstBoard: FirstBoardScreen(state: state) { go(.affirmation) }
         case .affirmation: FirstAffirmationScreen(state: state) { go(.photosAccess) }
         case .photosAccess:
-            PrePermissionScreen(kind: .photos, onContinue: { go(.reminder) }, onLater: { go(.reminder) })
+            PrePermissionScreen(kind: .photos, onContinue: {
+                Task { await model.askPhotos(); go(.reminder) }
+            }, onLater: { go(.reminder) })
         case .reminder:
-            PrePermissionScreen(kind: .notifications, onContinue: { go(.paywall) }, onLater: { go(.paywall) })
+            PrePermissionScreen(kind: .notifications, onContinue: {
+                Task { await model.askReminders(); go(.paywall) }
+            }, onLater: { go(.paywall) })
         case .paywall: PaywallScreen(onClose: finish, onFree: finish, onStartTrial: finish)
         }
     }
@@ -87,30 +91,19 @@ struct OnboardingFlow: View {
         }
     }
 
-    /// Plano de cada sonho: IA com consentimento, senão o plano B (nunca trava).
+    /// Plano de cada sonho pelo motor de personalização (sem IA, decisão 36). Nunca trava.
     func buildPlans() async {
-        state.isBuildingPlan = true
         var goals: [Goal] = []
         for (i, area) in state.areas.enumerated() {
             guard let dream = state.dreams[area], !dream.trimmingCharacters(in: .whitespaces).isEmpty else { continue }
-            let outcome = await model.ai.makePlan(dream: dream, area: area, horizon: .year)
-            switch outcome {
-            case .refused(let text):
-                state.refusal = text
-            default:
-                if let plan = outcome.value {
-                    goals.append(PlanMapper.goal(from: plan, area: area, dreamID: nil, today: model.today, priorityRank: i + 1))
-                }
-            }
+            goals.append(model.makeGoal(dream: dream, area: area, horizon: .year, priorityRank: i + 1))
         }
         state.goals = goals
         state.isBuildingPlan = false
     }
 
     private func makeBoards() async {
-        let outcome = await model.ai.makeBoards(goals: state.goals, focus: state.areas.first, quantity: 3,
-                                                catalog: model.catalog, today: model.today, seed: 11)
-        state.boards = outcome.value ?? []
+        state.boards = model.makeBoards(goals: state.goals, focus: state.areas.first, quantity: 3, seed: 11)
         state.chosenBoard = state.boards.first?.id
     }
 
@@ -328,56 +321,8 @@ struct PlanScreen: View {
             }
             .padding(.top, 24)
         } bottom: {
-            AIConsentLine()
             WideButton(title: "Está ótimo", action: onContinue)
         }
-        .onChange(of: model.snapshot.settings.aiConsent) { _, on in
-            guard on, !model.isDemo else { return }
-            Task { await rebuild() }
-        }
-    }
-
-    /// Com o consentimento ligado agora, refaz o plano pela IA.
-    private func rebuild() async {
-        state.isBuildingPlan = true
-        var goals: [Goal] = []
-        for (i, area) in state.areas.enumerated() {
-            guard let dream = state.dreams[area] else { continue }
-            if let plan = await model.ai.makePlan(dream: dream, area: area, horizon: .year).value {
-                goals.append(PlanMapper.goal(from: plan, area: area, dreamID: nil, today: model.today, priorityRank: i + 1))
-            }
-        }
-        if !goals.isEmpty { state.goals = goals }
-        state.isBuildingPlan = false
-    }
-}
-
-/// A linha de consentimento da IA (tela 4). Tocar liga ou desliga; sem ela, só o plano B.
-struct AIConsentLine: View {
-    @Environment(AppModel.self) private var model
-
-    var body: some View {
-        let on = model.snapshot.settings.aiConsent
-        Button {
-            model.setAIConsent(!on)
-        } label: {
-            HStack(alignment: .top, spacing: 8) {
-                Image(systemName: on ? "checkmark.circle.fill" : "circle")
-                    .font(.system(size: 14))
-                    .foregroundStyle(on ? Palette.accent : Palette.circleOff)
-                Text("O texto das suas metas vai para a nossa IA para montar o plano. Fotos e dados ficam no seu iPhone e no seu iCloud.")
-                    .font(Typo.sans(11.5))
-                    .foregroundStyle(Palette.muted)
-                    .lineSpacing(3)
-                    .multilineTextAlignment(.leading)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            .padding(.horizontal, 4)
-            .padding(.bottom, 6)
-        }
-        .buttonStyle(.plain)
-        .accessibilityIdentifier("consentimento.ia")
-        .accessibilityAddTraits(on ? .isSelected : [])
     }
 }
 
