@@ -164,6 +164,8 @@ describe("validação da saída da IA: tenta de novo 1 vez; depois, 503", () => 
     ["peso 4", "mural", PEDIDO_MURAL, { murais: [{ ...RESPOSTA_MURAL.murais[0], subtemas: [{ id: "family.play", peso: 4, palavras: [] }, { id: "health_body.food", peso: 1, palavras: [] }] }] }],
     ["meta que não veio no pedido", "mural", PEDIDO_MURAL, { murais: [{ ...RESPOSTA_MURAL.murais[0], metas: ["Z9"] }] }],
     ["2 murais quando pediram 1", "mural", PEDIDO_MURAL, { murais: [RESPOSTA_MURAL.murais[0], RESPOSTA_MURAL.murais[0]] }],
+    ["1 mural quando pediram 2", "mural", { ...PEDIDO_MURAL, quantidade: 2 }, RESPOSTA_MURAL],
+    ["ajuste com a revisão sem hábitos", "revisao", { ...PEDIDO_REVISAO, habitos: [] }, RESPOSTA_REVISAO],
     ["ajuste num hábito que não existe", "revisao", PEDIDO_REVISAO, { ...RESPOSTA_REVISAO, ajustes: [{ habito: "Correr", vezesPorPeriodo: 2 }] }],
   ];
   it.each(invalidas)("%s → 503 depois de 2 tentativas", async (_nome, ferramenta, pedido, resposta) => {
@@ -178,6 +180,34 @@ describe("validação da saída da IA: tenta de novo 1 vez; depois, 503", () => 
     expect((await ambas.servidor(pedir("plano", PEDIDO_PLANO))).status).toBe(503);
     const nenhuma = montar({ responder: () => ({ ...ok(RESPOSTA_PLANO), dados: { recusa: null, resposta: null } }) });
     expect((await nenhuma.servidor(pedir("plano", PEDIDO_PLANO))).status).toBe(503);
+  });
+});
+
+describe("quantidade exata e revisão sem hábitos", () => {
+  it("mural: exatamente a quantidade pedida passa (3 de 3)", async () => {
+    const tres = { murais: [0, 1, 2].map((i) => ({ ...RESPOSTA_MURAL.murais[0], titulo: `Mural ${i + 1}` })) };
+    const { servidor } = montar({ responder: () => ok(tres) });
+    const r = await servidor(pedir("mural", { ...PEDIDO_MURAL, quantidade: 3 }));
+    expect(r.status).toBe(200);
+    expect(((await r.json()) as typeof tres).murais).toHaveLength(3);
+  });
+
+  it("mural: 2 de 3 na 1ª vez, 3 de 3 na 2ª → 200 com 2 chamadas", async () => {
+    const mural = (i: number) => ({ ...RESPOSTA_MURAL.murais[0], titulo: `Mural ${i}` });
+    const { servidor, ia } = montar({
+      responder: (_p, t) => ok({ murais: t === 1 ? [mural(1), mural(2)] : [mural(1), mural(2), mural(3)] }),
+    });
+    expect((await servidor(pedir("mural", { ...PEDIDO_MURAL, quantidade: 3 }))).status).toBe(200);
+    expect(ia.pedidos).toHaveLength(2);
+  });
+
+  it("revisão com 0 hábitos (meta só com tarefas) é aceita, e `ajustes` vem vazio", async () => {
+    const semHabitos = { sugestao: "Você deu o primeiro passo. Que tal marcar a próxima tarefa para sábado?", ajustes: [] };
+    const { servidor, ia } = montar({ responder: () => ok(semHabitos), config: configPago });
+    const r = await servidor(pedir("revisao", { ...PEDIDO_REVISAO, habitos: [] }, await assinado()));
+    expect(r.status).toBe(200);
+    expect(await r.json()).toEqual(semHabitos);
+    expect(JSON.parse(ia.pedidos[0].usuario).habitos).toEqual([]);
   });
 });
 
