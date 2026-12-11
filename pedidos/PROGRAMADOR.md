@@ -121,7 +121,7 @@ Rodada 5, com as contas da Apple: assinatura do app, iCloud, App Store Connect e
 
 ## Esperando o dono
 
-1. Contas e chaves da Apple para assinar, iCloud e TestFlight (rodada 5).
+1. Acesso à conta da Apple do namorado da Vanessa (decisão 35) e as chaves para assinar, iCloud e TestFlight (rodada 5).
 2. Voz das visualizações (Kokoro × ElevenLabs): o som do Ouvir espera essa escolha.
 3. Pacote de imagens: até lá, os gradientes de demonstração continuam.
 

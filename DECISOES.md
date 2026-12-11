@@ -127,6 +127,11 @@ A numeração nunca reinicia. Decisão que muda é riscada e aponta para a nova.
     - **Formulário de meta nova (o "+" de Metas):** entra já, na rodada 4. Reaproveita os passos do onboarding (sonho, área, prazo, plano, revisar e salvar), porque não tem esboço próprio.
     - Data dos esboços: o esboço diz "quinta, 11 de dezembro"; o certo é sexta, e o app mostra o certo.
 
+35. **Venda pela conta de desenvolvedor da Apple do namorado da Vanessa** (Vanessa, 11/12/2026). Palavras dela: "vamos vender pela conta da apple do meu namorado, não preciso criar uma nova".
+    - Quem assina o acordo de apps pagos, cadastra banco e impostos e cria as chaves da App Store Connect é o titular da conta (ele), no site da Apple. Nada disso passa pelo chat nem entra no repositório.
+    - Na loja, o vendedor que aparece é o titular da conta: o nome dele, se a conta for pessoal, ou o da empresa dele. A política de privacidade e os termos citam esse vendedor.
+    - O identificador provisório `com.vbmarcas.lumea` pode ser registrado na conta dele.
+
 ## Em aberto
 - Voz dos blocos: Kokoro × ElevenLabs (por amostra).
 - Imagens de fé só quando a meta pede (leitura da 26; confirmar).
