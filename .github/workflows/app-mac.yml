@@ -78,6 +78,14 @@ jobs:
             | tee /tmp/build.log | grep -E "error:|warning: .*Lumea|BUILD|\*\*" || true
           grep -q "TEST BUILD SUCCEEDED" /tmp/build.log
 
+      - name: Ligar os simuladores (relógio 9:41, sem som)
+        run: |
+          for UDID in "$SIM_GRANDE" "${SIM_PEQUENO:-}"; do
+            [ -z "$UDID" ] && continue
+            xcrun simctl boot "$UDID" || true
+            xcrun simctl status_bar "$UDID" override --time "9:41" --batteryState charged --batteryLevel 100               --wifiBars 3 --cellularMode active --cellularBars 4 || true
+          done
+
       - name: 4. Testes do Core no Mac
         working-directory: Core
         run: |
@@ -100,7 +108,8 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             | tee /tmp/test.log | grep -E "error|failed|passed|Test Suite|\*\*" || true
           grep -q "TEST EXECUTE SUCCEEDED" /tmp/test.log
-          ls -1 "${TEST_RUNNER_TELAS_DIR}"
+          ls -1 "${TEST_RUNNER_TELAS_DIR}" | tee /tmp/telas.txt
+          echo "Fotos: $(wc -l < /tmp/telas.txt)"
 
       - name: Enviar as fotos
         if: always()
@@ -110,6 +119,10 @@ jobs:
           path: telas/*.png
           if-no-files-found: warn
           retention-days: 14
+
+      - name: Desligar os simuladores
+        if: always()
+        run: xcrun simctl shutdown all || true
 
       - name: Enviar os registros se falhar
         if: failure()

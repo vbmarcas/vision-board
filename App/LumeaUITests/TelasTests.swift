@@ -1,19 +1,39 @@
 import XCTest
 
-/// Abre cada tela com dados de demonstração e salva uma foto por idioma.
+/// Abre cada tela da rodada 3 com os dados de demonstração (`-demo -tela <id>`, sem tocar a tela)
+/// e salva uma foto por idioma: `NN-nome-idioma-aparelho.png`.
+/// A lista repete `DemoScreen` do app (o teste não importa o código do app).
 final class TelasTests: XCTestCase {
+    static let telas = [
+        "01-boas-vindas", "02-areas", "03-sonho", "04-plano", "05-primeiro-mural", "06-afirmacao",
+        "07-acesso-fotos", "08-lembrete", "09-assinatura", "10-hoje", "11-mural-aberto", "12-metas",
+        "13-meta", "14-folha-gerar-murais", "15-murais", "16-guia-bloqueio", "17-ouvir", "18-player",
+        "19-voce", "20-widgets", "21-tela-de-bloqueio",
+    ]
+
     override func setUp() {
-        continueAfterFailure = false
+        continueAfterFailure = true
     }
 
-    func test00AppMinimo() {
+    func testFotosDasTelas() {
+        var naoAbriram: [String] = []
         for idioma in Idioma.todos {
-            let app = XCUIApplication()
-            app.launchArguments = idioma.argumentos
-            app.launch()
-            XCTAssertTrue(app.staticTexts["app.nome"].waitForExistence(timeout: 15))
-            Fotos.salvar(app, numero: "00", nome: "app-minimo", idioma: idioma.codigo, em: self)
-            app.terminate()
+            for tela in Self.telas {
+                let app = XCUIApplication()
+                app.launchArguments = ["-demo", "-tela", tela] + idioma.argumentos
+                app.launch()
+                let marca = app.descendants(matching: .any)["tela.\(tela)"]
+                if !marca.waitForExistence(timeout: 12) {
+                    naoAbriram.append("\(tela) \(idioma.codigo)")
+                }
+                // Folhas e fontes terminam de aparecer.
+                Thread.sleep(forTimeInterval: tela.hasPrefix("14") ? 1.6 : 0.8)
+                XCTAssertEqual(app.state, .runningForeground, "\(tela) \(idioma.codigo): o app fechou")
+                let partes = tela.split(separator: "-", maxSplits: 1).map(String.init)
+                Fotos.salvar(app, numero: partes[0], nome: partes[1], idioma: idioma.codigo, em: self)
+                app.terminate()
+            }
         }
+        XCTAssertTrue(naoAbriram.isEmpty, "Telas sem a marca de abertura: \(naoAbriram)")
     }
 }
