@@ -216,7 +216,8 @@ public struct AIBoardsResponse: Codable, Sendable, Equatable {
     public func isValid(for request: AIBoardsRequest) -> Bool {
         let ids = Set(request.goals.map(\.id))
         let faithAllowed = request.goals.contains { ImageSubthemes.mentionsFaith($0.text) }
-        guard !boards.isEmpty, boards.count <= request.quantity else { return false }
+        // Exatamente a quantidade pedida (contrato, 11/12); menos ou mais é fora do formato.
+        guard boards.count == request.quantity else { return false }
         return boards.allSatisfy { b in
             b.boardLayout != nil
                 && !b.title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty

@@ -61,6 +61,13 @@ final class AIContractTests: XCTestCase {
                                       quantity: 1, language: .ptBR)
         XCTAssertTrue(boards.isValid(for: request))
         XCTAssertEqual(boards.boards.first?.boardLayout, .six)
+        // Contrato de 11/12: a resposta traz exatamente a quantidade pedida.
+        var twoAsked = request
+        twoAsked.quantity = 2
+        XCTAssertFalse(boards.isValid(for: twoAsked), "1 mural quando pediram 2: fora do formato")
+        var doubled = boards
+        doubled.boards += boards.boards
+        XCTAssertFalse(doubled.isValid(for: request), "2 murais quando pediram 1: fora do formato")
 
         let review = try JSONDecoder().decode(AIReviewResponse.self, from: Data(contractReviewJSON.utf8))
         XCTAssertTrue(review.isValid)
