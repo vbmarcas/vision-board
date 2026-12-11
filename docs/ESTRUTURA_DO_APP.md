@@ -26,7 +26,9 @@ Metas  ──►  Vision Board  ──►  Tela de bloqueio / tela inicial  ─�
 | **Visualizações** | Visualizações guiadas em áudio ligadas às metas e aos murais | [Vanessa] |
 | **Perfil** | Ajustes, assinatura, idioma, nível espiritual, notificações, privacidade, créditos das fotos | [Vanessa] |
 
-**[proposta] Ordem das abas:** Vision Board · Metas · Visualizações · Perfil. O mural é o que a pessoa quer ver ao abrir, e a aba Metas abre direto em **"Hoje"**, com as ações do dia.
+**[Vanessa] Abas da 1.0 (decisão 37, 11/12/2026):** Murais · Metas · Ouvir · Você. A aba Murais abre no mural do dia, com as ações de hoje, a revisão da semana e os outros murais embaixo. O texto abaixo é o plano antigo.
+
+**[proposta, antiga] Ordem das abas:** Vision Board · Metas · Visualizações · Perfil. O mural é o que a pessoa quer ver ao abrir, e a aba Metas abre direto em **"Hoje"**, com as ações do dia.
 
 ---
 

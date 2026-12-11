@@ -139,6 +139,12 @@ A numeração nunca reinicia. Decisão que muda é riscada e aponta para a nova.
     - O servidor da IA fica pronto e parado no repositório, sem deploy e sem contas da Anthropic e da Cloudflare. Pode voltar numa versão futura, se ela quiser.
     - Saem da 1.0: a linha de consentimento da IA (tela 4), o interruptor de IA em Você e o App Attest.
 
+37. **4 abas: Hoje e Murais viram uma aba só, chamada Murais** (Vanessa, 11/12/2026). Palavras dela: "o ideal é ter apenas 4 abas ali embaixo e tá com 5" e "O nome deve ser Murais, e aí no topo, assim, quando a pessoa clica, deve ter o diário, né? Que é o mais importante, depois o restante para ela editar e tal."
+    - Abas: **Murais · Metas · Ouvir · Você**. O app abre em Murais.
+    - Ordem da aba Murais, de cima para baixo: o mural do dia (data, afirmação e ritual da manhã); as ações de hoje; "Esta semana" (Revisar a semana e Planejar algo novo); "Seus murais" (os outros murais, Gerar novos e a tela de bloqueio).
+    - Leitura do Gerente: "o diário" é o mural do dia. Volta à ideia original dela em docs/ESTRUTURA_DO_APP.md (4 abas, abrir no mural).
+    - A revisão semanal guiada ganha tela nesta mudança (o motor já estava pronto no Core).
+
 ## Em aberto
 - Voz dos blocos: Kokoro × ElevenLabs (por amostra).
 - Imagens de fé só quando a meta pede (leitura da 26; confirmar).

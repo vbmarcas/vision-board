@@ -143,3 +143,7 @@ Leitura minha: as afirmações gravadas na voz da pessoa continuam dentro (eram 
 - 35: vender pela conta de desenvolvedor da Apple do namorado dela; não criar conta nova.
 - 36: sem IA na hora, nem custo por uso. A personalização vai pronta dentro do app: biblioteca do Redator + motor de regras no Core (docs/PERSONALIZACAO.md). O servidor da IA fica guardado e parado.
 - Programador: saem o App Attest e a parte de IA das telas; entram o motor (item 21) e a limpeza das telas (item 22). Redator: novo pedido (pedidos/REDATOR.md) com a biblioteca.
+
+## 11/12/2026, noite: 4 abas (decisão 37)
+
+Rodada 4 revisada e no GitHub (172 testes, Mac verde). Vanessa pediu 4 abas: Hoje e Murais viram a aba Murais, abrindo no mural do dia. Pedido da rodada 4b ao Programador (itens 23 a 25), com a tela da revisão da semana.
