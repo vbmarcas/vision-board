@@ -1,0 +1,105 @@
+# Projeto do app, gerado pelo XcodeGen: `xcodegen generate` dentro de App/.
+# O Lumea.xcodeproj é gerado e não vai para o git. Tudo que muda o projeto muda aqui.
+name: Lumea
+
+options:
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+  developmentLanguage: pt-BR
+
+configs:
+  Debug: debug
+  Personal: release
+  Release: release
+
+configFiles:
+  Debug: Config/Debug.xcconfig
+  Personal: Config/Personal.xcconfig
+  Release: Config/Release.xcconfig
+
+packages:
+  LumeaCore:
+    path: ../Core
+
+targets:
+  Lumea:
+    type: application
+    platform: iOS
+    sources:
+      - path: Lumea
+    dependencies:
+      - package: LumeaCore
+      - target: LumeaWidget
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(LUMEA_BUNDLE_ID)
+        PRODUCT_NAME: Lumea
+        CODE_SIGN_ENTITLEMENTS: Lumea/Lumea.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: ""
+        LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+        SWIFT_EMIT_LOC_STRINGS: YES
+    info:
+      path: Lumea/Info.plist
+      properties:
+        CFBundleDisplayName: Lumea
+        CFBundleDevelopmentRegion: pt-BR
+        CFBundleLocalizations: [pt-BR, en]
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIAppFonts:
+          - Montserrat-Light.ttf
+          - Montserrat-Regular.ttf
+          - Montserrat-Medium.ttf
+          - Montserrat-SemiBold.ttf
+          - PlayfairDisplay-Regular.ttf
+          - PlayfairDisplay-Italic.ttf
+        LumeaIABase: $(LUMEA_IA_BASE)
+        LumeaAppGroup: $(LUMEA_APP_GROUP)
+        ITSAppUsesNonExemptEncryption: false
+
+  LumeaWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: LumeaWidget
+    dependencies:
+      - package: LumeaCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(LUMEA_BUNDLE_ID).widget
+        PRODUCT_NAME: LumeaWidget
+        CODE_SIGN_ENTITLEMENTS: LumeaWidget/LumeaWidget.entitlements
+    info:
+      path: LumeaWidget/Info.plist
+      properties:
+        CFBundleDisplayName: Lumea
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+
+  LumeaUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: LumeaUITests
+    dependencies:
+      - target: Lumea
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(LUMEA_BUNDLE_ID).uitests
+        GENERATE_INFOPLIST_FILE: YES
+
+schemes:
+  Lumea:
+    build:
+      targets:
+        Lumea: all
+        LumeaUITests: [test]
+    test:
+      config: Debug
+      targets:
+        - LumeaUITests

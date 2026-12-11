@@ -38,6 +38,11 @@ Leitura do Gerente, PROVISÓRIA: o 1º mural do onboarding é grátis porque o g
   - `X-Lumea-Instalacao`: um UUID aleatório criado na instalação. Não é dado pessoal e não vem do aparelho.
   - `X-Lumea-Idioma`: `pt-BR` ou `en`.
   - `X-Lumea-Atestado`: prova do App Attest da Apple de que a chamada vem do app verdadeiro.
+    - Formato (11/12, proposta do servidor aprovada pelo Gerente): `v1.<keyId>.<asserção>` nas chamadas seguintes e `v1.<keyId>.<asserção>.<atestado>` na primeira chamada ou quando a chave muda. Tudo em base64.
+    - Dados assinados no **atestado**: SHA-256 de `lumea-atestado:<X-Lumea-Instalacao>`.
+    - Dados assinados na **asserção**: SHA-256 de `<X-Lumea-Instalacao>
+<caminho>
+` seguido do corpo, byte a byte. O contador só sobe.
   - `X-Lumea-Assinatura`: a transação assinada do StoreKit (JWS), só nas ferramentas do pago.
 - Tempo máximo: 30 s. Depois disso o app usa o plano B.
 
@@ -57,6 +62,7 @@ Leitura do Gerente, PROVISÓRIA: o 1º mural do onboarding é grátis porque o g
 **Limites por instalação, PROVISÓRIOS:**
 - 30 chamadas por dia no total;
 - no grátis, 1 chamada de `mural` na vida da instalação.
+- Teto global do servidor (todas as pessoas juntas), PROVISÓRIO: 3.000 chamadas por dia (`LIMITE_GLOBAL_DIA`). Acima dele, 429 e plano B. Além disso, a conta da Anthropic tem um teto de gasto mensal, que a Vanessa define.
 
 ## 1. `POST /v1/plano`
 
@@ -100,7 +106,7 @@ Pedido:
 ```
 - `metas`: de 1 a 20.
 - `focoDoMes`: pode ser `null`.
-- `quantidade`: de 1 a 3.
+- `quantidade`: de 1 a 3. A resposta traz **exatamente** essa quantidade de murais; menos ou mais conta como fora do formato.
 
 Resposta 200:
 ```json
@@ -133,6 +139,7 @@ Resposta 200:
 { "sugestao": "Três caminhadas pesaram nesta semana. Que tal duas, com uma mais longa no sábado?",
   "ajustes": [ { "habito": "Caminhar 30 minutos", "vezesPorPeriodo": 2 } ] }
 ```
+- `habitos` pode vir vazio (meta só com tarefas). Nesse caso `ajustes` vem vazio.
 - `ajustes` pode vir vazio.
 - A pessoa aceita ou ignora a sugestão. Nada muda sozinho.
 

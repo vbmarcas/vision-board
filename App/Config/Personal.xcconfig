@@ -1,0 +1,4 @@
+// Personal: para a Vanessa testar no aparelho (rodada 4). Otimizado como o Release,
+// mas aceita os dados de demonstração.
+#include "Base.xcconfig"
+SWIFT_ACTIVE_COMPILATION_CONDITIONS = PERSONAL LUMEA_DEMO

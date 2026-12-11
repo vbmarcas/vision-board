@@ -60,13 +60,43 @@ public struct Goal: Codable, Sendable, Equatable, Identifiable {
 public struct ActionPlan: Codable, Sendable, Equatable {
     public var oneTimeActions: [OneTimeAction]
     public var recurringActions: [RecurringAction]
+    /// Marcos opcionais da meta ("Primeiros 2 kg"). Não contam no progresso.
+    public var milestones: [Milestone]
 
-    public init(oneTimeActions: [OneTimeAction] = [], recurringActions: [RecurringAction] = []) {
+    public init(oneTimeActions: [OneTimeAction] = [], recurringActions: [RecurringAction] = [], milestones: [Milestone] = []) {
         self.oneTimeActions = oneTimeActions
         self.recurringActions = recurringActions
+        self.milestones = milestones
+    }
+
+    private enum CodingKeys: String, CodingKey { case oneTimeActions, recurringActions, milestones }
+
+    /// Dado salvo antes dos marcos lê sem eles.
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        self.init(
+            oneTimeActions: try c.decodeIfPresent([OneTimeAction].self, forKey: .oneTimeActions) ?? [],
+            recurringActions: try c.decodeIfPresent([RecurringAction].self, forKey: .recurringActions) ?? [],
+            milestones: try c.decodeIfPresent([Milestone].self, forKey: .milestones) ?? []
+        )
     }
 
     public var isEmpty: Bool { oneTimeActions.isEmpty && recurringActions.isEmpty }
+}
+
+/// Marco da meta: um ponto de checagem com data ("Primeiros 2 kg" até 10/01).
+public struct Milestone: Codable, Sendable, Equatable, Identifiable {
+    public var id: UUID
+    public var title: String
+    public var date: DayKey?
+    public var isReached: Bool
+
+    public init(id: UUID = UUID(), title: String, date: DayKey? = nil, isReached: Bool = false) {
+        self.id = id
+        self.title = title
+        self.date = date
+        self.isReached = isReached
+    }
 }
 
 /// Ação pontual: tarefa feita uma vez. Ex.: "Tirar o passaporte".

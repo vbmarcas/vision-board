@@ -1,0 +1,123 @@
+# Monta o app num Mac do GitHub, roda os testes do Core e tira as fotos das telas.
+# Roda a cada push no ramo `app` (só o Programador envia para ele) e à mão.
+# Cada minuto de Mac gasta 10 dos minutos grátis: limite de 25 min e cancela a execução anterior.
+# Não usa segredo nenhum e não assina nada (rodada 3: só simulador).
+name: App no Mac
+
+on:
+  push:
+    branches: [app]
+  workflow_dispatch:
+
+concurrency:
+  group: app-mac-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  XCODEGEN_VERSION: "2.49.1"
+
+jobs:
+  app:
+    name: Montar, testar e fotografar
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Versões
+        run: |
+          xcodebuild -version
+          swift --version
+          xcrun simctl list runtimes
+
+      - name: XcodeGen (cache)
+        id: cache-xcodegen
+        uses: actions/cache@v4
+        with:
+          path: ~/xcodegen
+          key: xcodegen-${{ env.XCODEGEN_VERSION }}
+
+      - name: 1. Instalar o XcodeGen
+        if: steps.cache-xcodegen.outputs.cache-hit != 'true'
+        run: |
+          curl -sSfL -o /tmp/xcodegen.zip "https://github.com/yonaskolb/XcodeGen/releases/download/${XCODEGEN_VERSION}/xcodegen.zip"
+          unzip -q /tmp/xcodegen.zip -d ~/xcodegen
+
+      - name: 2. Gerar o projeto
+        working-directory: App
+        run: |
+          XG=$(find ~/xcodegen -type f -path "*bin/xcodegen" | head -1)
+          chmod +x "$XG"
+          "$XG" --version
+          "$XG" generate
+
+      - name: Escolher os simuladores
+        run: bash App/scripts/simuladores.sh
+
+      - name: Cache dos módulos do sistema
+        uses: actions/cache@v4
+        with:
+          path: ~/dd/ModuleCache.noindex
+          key: modcache-${{ runner.os }}-${{ hashFiles('App/project.yml') }}
+          restore-keys: |
+            modcache-${{ runner.os }}-
+
+      - name: 3. Compilar para o simulador
+        working-directory: App
+        run: |
+          set -o pipefail
+          xcodebuild build-for-testing \
+            -project Lumea.xcodeproj -scheme Lumea -configuration Debug \
+            -destination "id=${SIM_GRANDE}" \
+            -derivedDataPath ~/dd \
+            CODE_SIGNING_ALLOWED=NO \
+            | tee /tmp/build.log | grep -E "error:|warning: .*Lumea|BUILD|\*\*" || true
+          grep -q "TEST BUILD SUCCEEDED" /tmp/build.log
+
+      - name: 4. Testes do Core no Mac
+        working-directory: Core
+        run: |
+          set -o pipefail
+          swift test 2>&1 | tail -5
+
+      - name: 5. Fotos das telas (LumeaUITests)
+        working-directory: App
+        env:
+          TEST_RUNNER_TELAS_DIR: ${{ github.workspace }}/telas
+        run: |
+          set -o pipefail
+          DESTS=(-destination "id=${SIM_GRANDE}")
+          if [ -n "${SIM_PEQUENO:-}" ]; then DESTS+=(-destination "id=${SIM_PEQUENO}"); fi
+          xcodebuild test-without-building \
+            -project Lumea.xcodeproj -scheme Lumea -configuration Debug \
+            "${DESTS[@]}" \
+            -derivedDataPath ~/dd \
+            -resultBundlePath /tmp/telas.xcresult \
+            CODE_SIGNING_ALLOWED=NO \
+            | tee /tmp/test.log | grep -E "error|failed|passed|Test Suite|\*\*" || true
+          grep -q "TEST EXECUTE SUCCEEDED" /tmp/test.log
+          ls -1 "${TEST_RUNNER_TELAS_DIR}"
+
+      - name: Enviar as fotos
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: telas
+          path: telas/*.png
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Enviar os registros se falhar
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: registros
+          path: |
+            /tmp/build.log
+            /tmp/test.log
+          if-no-files-found: ignore
+          retention-days: 7
