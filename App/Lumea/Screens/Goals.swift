@@ -65,6 +65,11 @@ struct GoalsView: View {
                 .padding(.bottom, Metrics.tabBarClearance)
                 Color.clear.frame(height: 1).id("fim")
             }
+            // Fundo sólido da barra de status: o que rola passa por baixo dele, nunca por baixo do relógio.
+            // A faixa tem altura zero; o fundo (ShapeStyle) se estende até a borda de cima.
+            .safeAreaInset(edge: .top, spacing: 0) {
+                Color.clear.frame(height: 0).background(Palette.background)
+            }
             .task {
                 guard scrollToEnd else { return }
                 try? await Task.sleep(for: .milliseconds(200))
