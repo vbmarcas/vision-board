@@ -331,7 +331,7 @@ final class PlanBTests: XCTestCase {
         let boards = BoardsMapper.planB(goals: snapshot.goals, focus: .finances, quantity: 3,
                                         catalog: DemoContent.subthemeCatalog, today: DemoContent.today, seed: 3, language: .en)
         XCTAssertEqual(boards.map(\.layout), [.six, .four, .nine])
-        XCTAssertEqual(boards.first?.title, "My year")
+        XCTAssertEqual(boards.first?.title?.contains("December"), true, "1º mural: o mês (murais.json)")
         XCTAssertTrue(boards.allSatisfy { $0.affirmation != nil })
         XCTAssertEqual(BoardsMapper.planB(goals: [], focus: nil, quantity: 1, catalog: DemoContent.subthemeCatalog,
                                           today: DemoContent.today, seed: 3, language: .ptBR).count, 1,

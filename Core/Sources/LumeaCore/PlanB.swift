@@ -168,8 +168,11 @@ public enum PlanMapper {
     public static func goal(from response: AIPlanResponse, area: LifeArea, dreamID: UUID?, today: DayKey,
                             priorityRank: Int, id: UUID = UUID()) -> Goal {
         let habits = response.habits.map { h in
-            RecurringAction(title: h.title, frequency: h.frequency.recurrence, timesPerPeriod: h.timesPerPeriod,
-                            amountPerOccurrence: h.value)
+            // Hábito com valor na unidade da meta ("Guardar R$ 900 por mês" numa meta de R$ 9.000):
+            // o total da meta vira o alvo, e a tela mostra "R$ 3.500 de R$ 9.000".
+            let target = h.value != nil && h.unit != nil && h.unit == response.goal.unit ? response.goal.number : nil
+            return RecurringAction(title: h.title, frequency: h.frequency.recurrence, timesPerPeriod: h.timesPerPeriod,
+                                   amountPerOccurrence: h.value, targetTotal: target)
         }
         let tasks = response.tasks.map { OneTimeAction(title: $0.title, date: today.adding(days: $0.days)) }
         let milestones = response.milestones.map { Milestone(title: $0.title, date: today.adding(days: $0.afterDays)) }
@@ -211,7 +214,8 @@ public enum BoardsMapper {
     /// Plano B: `quantity` murais pelo montador, com as afirmações da biblioteca.
     /// Layouts na ordem 6, 4, 9; o 1º se chama "Meu ano", os outros levam o nome da área principal.
     public static func planB(goals: [Goal], focus: LifeArea?, quantity: Int, catalog: SubthemeCatalog,
-                             today: DayKey, seed: UInt64, language: AILanguage) -> [Board] {
+                             today: DayKey, seed: UInt64, language: AILanguage,
+                             library: PersonalizationLibrary = .bundled) -> [Board] {
         let layouts: [BoardLayout] = [.six, .four, .nine]
         let ordered = GoalRanking.ordered(goals)
         var areas: [LifeArea] = []
@@ -220,15 +224,20 @@ public enum BoardsMapper {
         var used = Set<String>()
         for i in 0..<max(0, min(3, quantity)) {
             let main = areas.isEmpty ? nil : areas[i % areas.count]
-            let library = main.map { AffirmationLibrary.affirmations(for: $0, language: language) } ?? []
-            let affirmation = library.isEmpty ? nil : library[(i * 2) % library.count]
+            // Afirmações gerais da biblioteca (afirmacoes.json); sem elas, as antigas do plano B.
+            let general = main.flatMap { library.generalAffirmations[$0] }?.map(language.pick) ?? []
+            let texts = general.isEmpty ? (main.map { AffirmationLibrary.affirmations(for: $0, language: language) } ?? []) : general
+            var random = SeededRandom(seed: seed &+ UInt64(100 + i))
+            let affirmation = texts.isEmpty ? nil : texts[random.weightedIndex(texts.map { _ in 1.0 }) ?? 0]
             let request = BoardAssemblyRequest(
                 goals: goals, focusArea: focus ?? main, layout: layouts[i % layouts.count], catalog: catalog.fullCatalog,
                 createdOn: today, affirmation: affirmation, avoidPhotoIDs: used, seed: seed &+ UInt64(i))
             guard case .success(let assembly) = BoardAssembler.assemble(request) else { continue }
             var board = assembly.board
-            board.title = i == 0 ? language.pick(LocalizedText(ptBR: "Meu ano", en: "My year"))
-                                 : main.map { language.pick($0.name) }
+            let boardGoals = goals.filter { board.goalIDs.contains($0.id) }
+            board.title = Personalization.boardTitle(index: i, goals: boardGoals, focus: focus, today: today,
+                                                     language: language, seed: seed, library: library)
+                ?? (i == 0 ? language.pick(LocalizedText(ptBR: "Meu ano", en: "My year")) : main.map { language.pick($0.name) })
             used.formUnion(board.photos.map(\.id))
             result.append(board)
         }

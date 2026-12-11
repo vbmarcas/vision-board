@@ -47,8 +47,11 @@ public struct AIService: Sendable {
     }
 
     /// Ferramenta 1: transformar o sonho em plano.
-    public func makePlan(dream: String, area: LifeArea, horizon: AIHorizon) async -> AIOutcome<AIPlanResponse> {
-        let fallback = { PlanTemplates.plan(dream: dream, area: area, horizon: horizon, language: context.language) }
+    /// Sem IA (decisão 36), o plano vem do motor de personalização (`Personalization`).
+    public func makePlan(dream: String, area: LifeArea, horizon: AIHorizon,
+                         today: DayKey = DayKey(date: Date(), calendar: Calendar.current)) async -> AIOutcome<AIPlanResponse> {
+        let language = context.language
+        let fallback = { Personalization.plan(dream: dream, area: area, horizon: horizon, language: language, today: today).response }
         if let reason = unavailable { return .planB(fallback(), reason: reason) }
         let request = AIPlanRequest(dream: dream, area: area, horizon: horizon, language: context.language)
         switch await client!.plan(request, context: context) {
