@@ -971,6 +971,16 @@
         }
       }
     },
+    "Falta este mês": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Due this month"
+          }
+        }
+      }
+    },
     "Fechar": {
       "localizations": {
         "en": {
@@ -1537,6 +1547,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Board, affirmation and visualization"
+          }
+        }
+      }
+    },
+    "Mês em dia": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Month done"
           }
         }
       }

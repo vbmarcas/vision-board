@@ -287,6 +287,8 @@ TRADUCOES = {
     'Pesou um pouco': 'A bit heavy',
     'No caminho': 'On track',
     'Semana forte': 'Strong week',
+    'Mês em dia': 'Month done',
+    'Falta este mês': 'Due this month',
     '%lld de %lld dias': '%lld of %lld days',
     'O que mais atrapalhou nesta semana?': 'What got in the way most this week?',
     'Escolha uma. Ajuda a sugerir o próximo passo.': 'Pick one. It helps suggest your next step.',
@@ -358,6 +360,7 @@ IGNORAR = {
 for _nome in 'nada tempo cansaco esqueci motivacao saude dinheiro outro'.split():
     IGNORAR[_nome] = 'id do motivo da revisão'
 IGNORAR['fim'] = 'âncora de rolagem'
+IGNORAR['murais'] = 'nome do espaço de coordenadas da rolagem'
 
 # Gradientes de demonstração e símbolos do sistema.
 for _nome in ('linen sage forest mist sand olive lake sea stone rose sky dawn '

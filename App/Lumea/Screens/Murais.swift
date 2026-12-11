@@ -15,6 +15,8 @@ struct MuraisView: View {
     @State private var showNewGoal = false
     @State private var sheetGoal: Goal?
     @State private var paywall: PaywallReason?
+    /// A tela rolou até a data passar por baixo da barra de status: aparece o fundo dela, como no iOS.
+    @State private var scrolled = false
 
     /// O que abre depois da assinatura, se a pessoa começar o teste.
     enum PaywallReason: String, Identifiable {
@@ -28,6 +30,12 @@ struct MuraisView: View {
             ScrollView(showsIndicators: false) {
                 VStack(spacing: 0) {
                     header(board)
+                        .background {
+                            GeometryReader { geo in
+                                Color.clear.preference(key: HeaderOffsetKey.self,
+                                                       value: geo.frame(in: .named("murais")).minY)
+                            }
+                        }
                     VStack(spacing: 14) {
                         WideButton(title: "Ritual da manhã · 5 min", icon: "play.fill") { playing = true }
                         focusRow
@@ -42,6 +50,12 @@ struct MuraisView: View {
                     Color.clear.frame(height: 1).id("fim")
                 }
             }
+            .coordinateSpace(name: "murais")
+            .onPreferenceChange(HeaderOffsetKey.self) { minY in
+                // A data fica a ~110 pt do fim do mural (470): some sob a barra de status perto de -330.
+                let now = minY < -300
+                if now != scrolled { withAnimation(.easeOut(duration: 0.15)) { scrolled = now } }
+            }
             .task {
                 guard scrollToEnd else { return }
                 try? await Task.sleep(for: .milliseconds(200))
@@ -49,6 +63,16 @@ struct MuraisView: View {
             }
         }
         .ignoresSafeArea(edges: .top)
+        .overlay(alignment: .top) {
+            // Fundo da barra de status só com a tela rolada (o mural do dia continua até o topo).
+            Color.clear.frame(height: 0)
+                .background(alignment: .bottom) {
+                    Rectangle().fill(.bar)
+                        .ignoresSafeArea(edges: .top)
+                        .opacity(scrolled ? 1 : 0)
+                        .allowsHitTesting(false)
+                }
+        }
         .background(Palette.background)
         .onAppear { model.recordTodayBoard() }
         .fullScreenCover(item: $openBoard) { BoardFullView(board: $0) }
@@ -304,4 +328,10 @@ struct MuraisView: View {
         }
         withAnimation(.easeOut(duration: 0.2)) { model.generateBoards() }
     }
+}
+
+/// Posição do mural do dia dentro da rolagem (para o fundo da barra de status).
+private struct HeaderOffsetKey: PreferenceKey {
+    static let defaultValue: CGFloat = 0
+    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) { value = nextValue() }
 }

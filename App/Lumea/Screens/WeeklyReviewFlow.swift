@@ -83,7 +83,12 @@ struct WeeklyReviewFlow: View {
                     .font(Typo.sans(15.5, .semibold)).foregroundStyle(Palette.ink)
                     .lineLimit(1)
                 Spacer(minLength: 8)
-                if let band = week.band { bandLabel(band) }
+                if let band = week.band {
+                    bandLabel(band)
+                } else if let monthDone = monthDone(week) {
+                    // Só hábito mensal (ex.: guardar por mês): o Core não dá faixa da semana; vale a parcela do mês.
+                    seal(monthDone ? "Mês em dia" : "Falta este mês", strong: monthDone)
+                }
             }
             ForEach(week.habits) { habit in
                 VStack(alignment: .leading, spacing: 5) {
@@ -93,9 +98,7 @@ struct WeeklyReviewFlow: View {
                         Text(verbatim: habitCount(habit, in: goal))
                             .font(Typo.sans(12.5)).foregroundStyle(Palette.muted).lineLimit(1).fixedSize()
                     }
-                    if habit.frequency != .monthly {
-                        ProgressLine(value: habit.rate, height: 5)
-                    }
+                    ProgressLine(value: habit.rate, height: 5)
                 }
             }
         }
@@ -110,9 +113,19 @@ struct WeeklyReviewFlow: View {
         case .medium: "No caminho"
         case .strong, .strongUp: "Semana forte"
         }
-        return Text(text)
+        return seal(text, strong: band != .weak)
+    }
+
+    /// Parcela do mês marcada? `nil` quando a meta não tem hábito mensal.
+    private func monthDone(_ week: WeeklyReview.GoalWeek) -> Bool? {
+        let monthly = week.habits.filter { $0.frequency == .monthly }
+        return monthly.isEmpty ? nil : monthly.allSatisfy { $0.done >= $0.expected }
+    }
+
+    private func seal(_ text: LocalizedStringKey, strong: Bool) -> some View {
+        Text(text)
             .font(Typo.sans(11.5, .semibold))
-            .foregroundStyle(band == .weak ? Palette.ink : Palette.accent)
+            .foregroundStyle(strong ? Palette.accent : Palette.ink)
             .padding(.horizontal, 10)
             .padding(.vertical, 4)
             .background(Palette.soft, in: Capsule())
