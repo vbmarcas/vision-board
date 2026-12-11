@@ -195,3 +195,32 @@ final class AppAttestTests: XCTestCase {
         XCTAssertTrue(statuses.isEmpty, "sem resposta do servidor, nada a registrar")
     }
 }
+
+final class WidgetDayTests: XCTestCase {
+    func testRetratoDoDiaDaDemonstracao() {
+        let snapshot = DemoContent.snapshot(language: .ptBR, onboardingDone: true)
+        let day = WidgetDay.make(snapshot: snapshot, today: DemoContent.today)
+        XCTAssertEqual(day.board?.id, DemoContent.boardIDs[0], "o mesmo mural que o Hoje registrou")
+        XCTAssertEqual(day.affirmation, "Cada passo que eu dou me aproxima do Japão.")
+        XCTAssertEqual(day.focusArea, .finances)
+        XCTAssertEqual(day.focusGoal?.id, DemoContent.japanGoalID)
+        XCTAssertEqual(day.actionsTotal, 3)
+        XCTAssertEqual(day.actionsDone, 1)
+    }
+
+    func testOMuralTrocaNoDiaSeguinteSemOApp() throws {
+        let snapshot = DemoContent.snapshot(language: .ptBR, onboardingDone: true)
+        let tomorrow = WidgetDay.make(snapshot: snapshot, today: DemoContent.today.adding(days: 1))
+        XCTAssertNotNil(tomorrow.board)
+        let data = try JSONEncoder().encode(snapshot)
+        guard case .loaded(let back) = AppSnapshot.decode(data) else { return XCTFail("o widget lê o mesmo arquivo") }
+        XCTAssertEqual(WidgetDay.make(snapshot: back, today: DemoContent.today.adding(days: 1)), tomorrow)
+    }
+
+    func testSemMetasNemMurais() {
+        let day = WidgetDay.make(snapshot: AppSnapshot(), today: DemoContent.today)
+        XCTAssertNil(day.board)
+        XCTAssertNil(day.focusGoal)
+        XCTAssertEqual(day.actionsTotal, 0)
+    }
+}
