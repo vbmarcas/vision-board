@@ -208,7 +208,8 @@ struct PaywallScreen: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(title).font(Typo.sans(15.5, .semibold))
                     Text(detail).font(Typo.sans(12.5)).foregroundStyle(Palette.muted)
-                        .lineLimit(1).minimumScaleFactor(0.8)
+                        .lineLimit(Metrics.isNarrow ? 2 : 1).minimumScaleFactor(0.85)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer(minLength: 8)
                 Text(verbatim: price).font(Typo.sans(15, .semibold))
