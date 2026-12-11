@@ -1,0 +1,109 @@
+import Foundation
+
+/// Ajustes da pessoa guardados no aparelho.
+public struct AppSettings: Codable, Sendable, Equatable {
+    /// Consentimento da IA: a linha do onboarding (tela 4) liga; o interruptor em Você desliga.
+    public var aiConsent: Bool
+    /// UUID aleatório da instalação, enviado como `X-Lumea-Instalacao`. Não é dado pessoal.
+    public var installationID: UUID
+    public var onboardingDone: Bool
+    public var notifications: NotificationSettings
+    /// Sincronização pelo iCloud: desligada até a rodada 4 (precisa de assinatura do app).
+    public var iCloudSync: Bool
+    /// Última situação da assinatura que a loja confirmou.
+    public var lastKnownSubscription: SubscriptionStatus?
+
+    public init(aiConsent: Bool = false, installationID: UUID = UUID(), onboardingDone: Bool = false,
+                notifications: NotificationSettings = .default, iCloudSync: Bool = false,
+                lastKnownSubscription: SubscriptionStatus? = nil) {
+        self.aiConsent = aiConsent
+        self.installationID = installationID
+        self.onboardingDone = onboardingDone
+        self.notifications = notifications
+        self.iCloudSync = iCloudSync
+        self.lastKnownSubscription = lastKnownSubscription
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case aiConsent, installationID, onboardingDone, notifications, iCloudSync, lastKnownSubscription
+    }
+
+    /// Campo ausente (dado antigo) usa o padrão. Sem id salvo, cria um novo.
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        self.init(
+            aiConsent: try c.decodeIfPresent(Bool.self, forKey: .aiConsent) ?? false,
+            installationID: try c.decodeIfPresent(UUID.self, forKey: .installationID) ?? UUID(),
+            onboardingDone: try c.decodeIfPresent(Bool.self, forKey: .onboardingDone) ?? false,
+            notifications: try c.decodeIfPresent(NotificationSettings.self, forKey: .notifications) ?? .default,
+            iCloudSync: try c.decodeIfPresent(Bool.self, forKey: .iCloudSync) ?? false,
+            lastKnownSubscription: try c.decodeIfPresent(SubscriptionStatus.self, forKey: .lastKnownSubscription)
+        )
+    }
+}
+
+/// Tudo o que o app guarda, num pacote só. O app grava isto no SwiftData.
+public struct AppSnapshot: Codable, Sendable, Equatable {
+    public static let schemaVersion = 1
+
+    public var schemaVersion: Int
+    public var dreams: [Dream]
+    public var goals: [Goal]
+    public var boards: [Board]
+    public var log: DailyBoardLog
+    public var focus: FocusSchedule
+    public var settings: AppSettings
+    /// Última vez que murais foram gerados (para a regra de renovação).
+    public var lastGeneration: DayKey?
+
+    public init(dreams: [Dream] = [], goals: [Goal] = [], boards: [Board] = [], log: DailyBoardLog = DailyBoardLog(),
+                focus: FocusSchedule = FocusSchedule(), settings: AppSettings = AppSettings(), lastGeneration: DayKey? = nil) {
+        self.schemaVersion = Self.schemaVersion
+        self.dreams = dreams
+        self.goals = goals
+        self.boards = boards
+        self.log = log
+        self.focus = focus
+        self.settings = settings
+        self.lastGeneration = lastGeneration
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case schemaVersion, dreams, goals, boards, log, focus, settings, lastGeneration
+    }
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        schemaVersion = try c.decodeIfPresent(Int.self, forKey: .schemaVersion) ?? Self.schemaVersion
+        dreams = try c.decodeIfPresent([Dream].self, forKey: .dreams) ?? []
+        goals = try c.decodeIfPresent([Goal].self, forKey: .goals) ?? []
+        boards = try c.decodeIfPresent([Board].self, forKey: .boards) ?? []
+        log = try c.decodeIfPresent(DailyBoardLog.self, forKey: .log) ?? DailyBoardLog()
+        focus = try c.decodeIfPresent(FocusSchedule.self, forKey: .focus) ?? FocusSchedule()
+        settings = try c.decodeIfPresent(AppSettings.self, forKey: .settings) ?? AppSettings()
+        lastGeneration = try c.decodeIfPresent(DayKey.self, forKey: .lastGeneration)
+    }
+
+    /// Lê o pacote salvo. Dado ilegível nunca falha calado: devolve `.unreadable` e o app começa limpo
+    /// guardando a cópia ilegível à parte.
+    public static func decode(_ data: Data) -> SnapshotLoad {
+        if data.isEmpty { return .empty }
+        guard let snapshot = try? JSONDecoder().decode(AppSnapshot.self, from: data) else { return .unreadable }
+        if snapshot.schemaVersion > schemaVersion { return .newerVersion }
+        return .loaded(snapshot)
+    }
+
+    public func encoded() -> Data {
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys]
+        return (try? encoder.encode(self)) ?? Data()
+    }
+}
+
+public enum SnapshotLoad: Sendable, Equatable {
+    case empty
+    case loaded(AppSnapshot)
+    case unreadable
+    /// Salvo por uma versão mais nova do app: não sobrescrever.
+    case newerVersion
+}

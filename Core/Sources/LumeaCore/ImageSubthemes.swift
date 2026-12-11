@@ -1,0 +1,126 @@
+import Foundation
+
+/// Subtema de imagem: a lista fechada do contrato da IA (docs/IA_CONTRATO.md, PROVISÓRIA).
+/// O id completo é `<área>.<subtema>`, ex.: `health_body.movement`.
+public struct ImageSubtheme: Sendable, Equatable, Hashable, Identifiable {
+    public var id: String
+    public var area: LifeArea
+    public var name: LocalizedText
+    /// `true` só para `spirituality.faith`: sai apenas quando o texto da pessoa fala de fé.
+    public var needsFaithMention: Bool
+
+    public init(id: String, area: LifeArea, name: LocalizedText, needsFaithMention: Bool = false) {
+        self.id = id
+        self.area = area
+        self.name = name
+        self.needsFaithMention = needsFaithMention
+    }
+}
+
+public enum ImageSubthemes {
+    public static let all: [ImageSubtheme] = [
+        s(.healthAndBody, "food", "Alimentação saudável", "Healthy eating"),
+        s(.healthAndBody, "movement", "Atividade física", "Movement"),
+        s(.healthAndBody, "rest", "Descanso e sono", "Rest and sleep"),
+        s(.healthAndBody, "energy", "Bem-estar e energia", "Well-being and energy"),
+        s(.finances, "savings", "Reserva e organização", "Savings and order"),
+        s(.finances, "investing", "Investimentos", "Investing"),
+        s(.finances, "freedom", "Liberdade", "Freedom"),
+        s(.finances, "business", "Negócio próprio", "Own business"),
+        s(.career, "workspace", "Espaço de trabalho", "Workspace"),
+        s(.career, "stage", "Palco e reconhecimento", "Stage and recognition"),
+        s(.career, "study", "Estudo e diploma", "Study and degree"),
+        s(.career, "team", "Equipe e liderança", "Team and leadership"),
+        s(.love, "couple", "Casal", "Couple"),
+        s(.love, "romance", "Encontros", "Dates"),
+        s(.love, "wedding", "Casamento", "Wedding"),
+        s(.love, "selflove", "Amor-próprio", "Self-love"),
+        s(.family, "children", "Filhos", "Children"),
+        s(.family, "gathering", "Família reunida", "Family together"),
+        s(.family, "play", "Brincar", "Play"),
+        s(.family, "care", "Cuidar de quem amamos", "Caring for loved ones"),
+        s(.spirituality, "meditation", "Meditação", "Meditation"),
+        s(.spirituality, "nature", "Natureza e silêncio", "Nature and silence"),
+        s(.spirituality, "gratitude", "Gratidão", "Gratitude"),
+        s(.spirituality, "yoga", "Yoga", "Yoga"),
+        ImageSubtheme(id: "spirituality.faith", area: .spirituality,
+                      name: LocalizedText(ptBR: "Fé", en: "Faith"), needsFaithMention: true),
+        s(.home, "own_home", "Casa própria", "Own home"),
+        s(.home, "decor", "Decoração", "Decor"),
+        s(.home, "garden", "Jardim", "Garden"),
+        s(.home, "order", "Organização", "Tidy home"),
+        s(.travel, "beach", "Praia", "Beach"),
+        s(.travel, "mountains", "Montanha", "Mountains"),
+        s(.travel, "cities", "Cidades", "Cities"),
+        s(.travel, "adventure", "Aventura", "Adventure"),
+        s(.personalGrowth, "reading", "Leitura", "Reading"),
+        s(.personalGrowth, "discipline", "Rotina e disciplina", "Routine and discipline"),
+        s(.personalGrowth, "skills", "Novas habilidades", "New skills"),
+        s(.personalGrowth, "confidence", "Confiança", "Confidence"),
+        s(.leisure, "creativity", "Arte e criatividade", "Art and creativity"),
+        s(.leisure, "music", "Música", "Music"),
+        s(.leisure, "friends", "Amigos", "Friends"),
+        s(.leisure, "outdoors", "Ar livre", "Outdoors"),
+    ]
+
+    private static func s(_ area: LifeArea, _ id: String, _ pt: String, _ en: String) -> ImageSubtheme {
+        ImageSubtheme(id: "\(area.rawValue).\(id)", area: area, name: LocalizedText(ptBR: pt, en: en))
+    }
+
+    private static let byID: [String: ImageSubtheme] = Dictionary(uniqueKeysWithValues: all.map { ($0.id, $0) })
+
+    public static func subtheme(id: String) -> ImageSubtheme? { byID[id] }
+
+    /// Subtemas da área, na ordem do contrato. Sem `faith`, a não ser que a pessoa fale de fé.
+    public static func of(_ area: LifeArea, includingFaith: Bool = false) -> [ImageSubtheme] {
+        all.filter { $0.area == area && (includingFaith || !$0.needsFaithMention) }
+    }
+
+    /// O texto fala de fé, oração ou religião? (regra do subtema `spirituality.faith`)
+    public static func mentionsFaith(_ text: String) -> Bool {
+        let t = text.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil)
+        let words = ["fe", "oracao", "orar", "rezar", "reza", "religiao", "religios", "igreja", "biblia",
+                     "deus", "jesus", "faith", "pray", "praying", "prayer", "religion", "church", "bible", "god"]
+        let tokens = t.split { !$0.isLetter }.map(String.init)
+        return tokens.contains { token in words.contains { token == $0 || ($0.count > 4 && token.hasPrefix($0)) } }
+    }
+}
+
+/// Fotos por subtema. É o que a curadoria entrega; o app escolhe as fotos por aqui.
+public struct SubthemeCatalog: Sendable, Equatable {
+    /// id do subtema → ids das fotos, em ordem estável.
+    public var photosBySubtheme: [String: [String]]
+
+    public init(_ photosBySubtheme: [String: [String]]) {
+        self.photosBySubtheme = photosBySubtheme
+    }
+
+    /// Catálogo por área com as fotos dos subtemas escolhidos.
+    /// Subtema com peso maior entra com mais fotos (peso × `photosPerWeight`).
+    /// `words` reordena as fotos do subtema: as que têm uma das palavras no id vêm primeiro.
+    public func catalog(for picks: [(id: String, weight: Int, words: [String])], photosPerWeight: Int = 3) -> PhotoCatalog {
+        var byArea: [LifeArea: [String]] = [:]
+        for pick in picks {
+            guard let sub = ImageSubthemes.subtheme(id: pick.id) else { continue }
+            let photos = photosBySubtheme[pick.id] ?? []
+            let words = pick.words.map { $0.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil) }
+            let ordered = photos.enumerated().sorted { a, b in
+                let ha = words.contains { !$0.isEmpty && a.element.lowercased().contains($0) }
+                let hb = words.contains { !$0.isEmpty && b.element.lowercased().contains($0) }
+                return ha != hb ? ha : a.offset < b.offset
+            }.map(\.element)
+            let weight = min(3, max(1, pick.weight))
+            byArea[sub.area, default: []] += ordered.prefix(weight * photosPerWeight)
+        }
+        return PhotoCatalog(byArea)
+    }
+
+    /// Catálogo por área com todas as fotos (para o montador sem IA).
+    public var fullCatalog: PhotoCatalog {
+        var byArea: [LifeArea: [String]] = [:]
+        for sub in ImageSubthemes.all {
+            byArea[sub.area, default: []] += photosBySubtheme[sub.id] ?? []
+        }
+        return PhotoCatalog(byArea)
+    }
+}
