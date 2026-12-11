@@ -1,0 +1,1438 @@
+{
+  "area": "travel",
+  "generica": {
+    "id": "travel.generica",
+    "palavras": {
+      "pt-BR": [],
+      "en": []
+    },
+    "subtemas": [
+      {
+        "id": "travel.cities",
+        "peso": 2
+      },
+      {
+        "id": "travel.beach",
+        "peso": 1
+      },
+      {
+        "id": "travel.adventure",
+        "peso": 1
+      }
+    ],
+    "tipoNumero": "nenhum",
+    "apelido": {
+      "pt-BR": "Viagem",
+      "en": "Trip"
+    },
+    "meta": {
+      "pt-BR": "Fazer a viagem dos meus sonhos até {mes}",
+      "en": "Take the trip of my dreams by {mes}"
+    },
+    "metaSemNumero": {
+      "pt-BR": "Fazer a viagem dos meus sonhos até {mes}",
+      "en": "Take the trip of my dreams by {mes}"
+    },
+    "habitos": [
+      {
+        "titulo": {
+          "pt-BR": "Guardar para a viagem",
+          "en": "Save for the trip"
+        },
+        "frequencia": "mensal",
+        "vezesPorPeriodo": 1
+      },
+      {
+        "titulo": {
+          "pt-BR": "Pesquisar o destino",
+          "en": "Research my destination"
+        },
+        "frequencia": "semanal",
+        "vezesPorPeriodo": 1
+      },
+      {
+        "titulo": {
+          "pt-BR": "Ver fotos do lugar que quero conhecer",
+          "en": "Look at photos of the place I want to see"
+        },
+        "frequencia": "semanal",
+        "vezesPorPeriodo": 2
+      }
+    ],
+    "tarefas": [
+      {
+        "titulo": {
+          "pt-BR": "Conferir os documentos da viagem",
+          "en": "Check my travel documents"
+        },
+        "prazoDias": 30
+      }
+    ],
+    "marcos": [
+      {
+        "titulo": {
+          "pt-BR": "Primeiro mês cumprido",
+          "en": "First month done"
+        },
+        "fracaoDoPrazo": 0.25
+      },
+      {
+        "titulo": {
+          "pt-BR": "Metade do caminho",
+          "en": "Halfway there"
+        },
+        "fracaoDoPrazo": 0.5
+      },
+      {
+        "titulo": {
+          "pt-BR": "Pronto para viajar",
+          "en": "Ready to travel"
+        },
+        "fracaoDoPrazo": 1.0
+      }
+    ],
+    "afirmacoes": [
+      {
+        "pt-BR": "Eu planejo minhas viagens com alegria.",
+        "en": "I plan my trips with joy."
+      },
+      {
+        "pt-BR": "Cada passo de hoje me aproxima do lugar que eu quero conhecer.",
+        "en": "Every step today brings me closer to the place I want to see."
+      },
+      {
+        "pt-BR": "Eu me abro para novas paisagens e culturas.",
+        "en": "I open myself to new places and cultures."
+      },
+      {
+        "pt-BR": "Eu guardo com carinho para a minha próxima viagem.",
+        "en": "I save with care for my next trip."
+      },
+      {
+        "pt-BR": "O mundo é grande e eu tenho curiosidade por ele.",
+        "en": "The world is wide, and I am curious about it."
+      }
+    ]
+  },
+  "receitas": [
+    {
+      "id": "travel.viagem",
+      "palavras": {
+        "pt-BR": [
+          "viaj",
+          "viagem",
+          "conhecer",
+          "passagem",
+          "passagens",
+          "ferias",
+          "destino",
+          "roteiro",
+          "passeio",
+          "turismo",
+          "pacote",
+          "hospedagem",
+          "hotel",
+          "sonho de viajar"
+        ],
+        "en": [
+          "travel",
+          "trip",
+          "vacation",
+          "holiday",
+          "visit",
+          "flight",
+          "flights",
+          "hotel",
+          "destination",
+          "itinerary",
+          "getaway"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "travel.cities",
+          "peso": 2
+        },
+        {
+          "id": "travel.adventure",
+          "peso": 1
+        },
+        {
+          "id": "travel.beach",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Viagem",
+        "en": "Trip"
+      },
+      "meta": {
+        "pt-BR": "Viajar {paraLugar} até {mes}",
+        "en": "Travel {paraLugar} by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Viajar {paraLugar} até {mes}",
+        "en": "Travel {paraLugar} by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Guardar uma parte do que entrar para a viagem",
+            "en": "Set aside part of what comes in for the trip"
+          },
+          "frequencia": "mensal",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Pesquisar o destino",
+            "en": "Research my destination"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Ver fotos e vídeos do lugar que quero conhecer",
+            "en": "Look at photos and videos of the place I want to see"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 2
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Escolher as datas e a duração da viagem",
+            "en": "Choose the dates and length of the trip"
+          },
+          "prazoDias": 14
+        },
+        {
+          "titulo": {
+            "pt-BR": "Conferir os documentos necessários",
+            "en": "Check the documents I need"
+          },
+          "prazoDias": 30
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Datas e orçamento definidos",
+            "en": "Dates and budget set"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Metade do valor guardada",
+            "en": "Half of the budget saved"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Passagens e hospedagem em andamento",
+            "en": "Tickets and stay in progress"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Pronto para embarcar",
+            "en": "Ready to go"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu planejo minhas viagens com alegria.",
+          "en": "I plan my trips with joy."
+        },
+        {
+          "pt-BR": "Cada passo de hoje me aproxima do lugar que eu quero conhecer.",
+          "en": "Every step today brings me closer to the place I want to see."
+        },
+        {
+          "pt-BR": "Eu me abro para novas paisagens e culturas.",
+          "en": "I open myself to new places and cultures."
+        },
+        {
+          "pt-BR": "Eu guardo com carinho para a minha próxima viagem.",
+          "en": "I save with care for my next trip."
+        },
+        {
+          "pt-BR": "O mundo é grande e eu tenho curiosidade por ele.",
+          "en": "The world is wide, and I am curious about it."
+        },
+        {
+          "pt-BR": "Cada passo de hoje me leva {paraLugar}.",
+          "en": "Every step today takes me {paraLugar}.",
+          "precisaLugar": true
+        },
+        {
+          "pt-BR": "Eu sinto a alegria de conhecer as paisagens {doLugar}.",
+          "en": "I feel the joy of discovering the sights of {doLugar}.",
+          "precisaLugar": true
+        },
+        {
+          "pt-BR": "Eu aproveito cada momento da minha viagem {paraLugar}.",
+          "en": "I enjoy every moment of my trip {paraLugar}.",
+          "precisaLugar": true
+        }
+      ],
+      "metaSemLugar": {
+        "pt-BR": "Fazer a viagem dos meus sonhos até {mes}",
+        "en": "Take the trip of my dreams by {mes}"
+      }
+    },
+    {
+      "id": "travel.dinheiro",
+      "palavras": {
+        "pt-BR": [
+          "guardar",
+          "juntar",
+          "economizar",
+          "poupar",
+          "orcamento",
+          "quanto custa",
+          "custo",
+          "gastar menos",
+          "caixinha",
+          "dinheiro para viajar",
+          "dinheiro da viagem"
+        ],
+        "en": [
+          "save",
+          "saving",
+          "budget",
+          "afford",
+          "how much",
+          "cost",
+          "put aside",
+          "trip fund",
+          "travel fund"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "travel.cities",
+          "peso": 1
+        },
+        {
+          "id": "travel.adventure",
+          "peso": 1
+        },
+        {
+          "id": "travel.beach",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "dinheiro",
+      "apelido": {
+        "pt-BR": "Fundo viagem",
+        "en": "Trip fund"
+      },
+      "meta": {
+        "pt-BR": "Juntar {valor} para a viagem até {mes}",
+        "en": "Save {valor} for my trip by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Guardar para a minha viagem até {mes}",
+        "en": "Save for my trip by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Guardar {parcela} para a viagem",
+            "en": "Set aside {parcela} for the trip"
+          },
+          "frequencia": "mensal",
+          "vezesPorPeriodo": 1,
+          "precisaNumero": true
+        },
+        {
+          "titulo": {
+            "pt-BR": "Pesquisar preços de passagem e hospedagem",
+            "en": "Check prices for flights and stays"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Anotar o que gastei hoje",
+            "en": "Write down what I spent today"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Abrir uma caixinha só para a viagem",
+            "en": "Open a separate pot just for the trip"
+          },
+          "prazoDias": 7
+        },
+        {
+          "titulo": {
+            "pt-BR": "Estimar o custo total: passagem, hospedagem, comida e passeios",
+            "en": "Estimate the total cost: flights, stay, food and activities"
+          },
+          "prazoDias": 14
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Custo da viagem estimado",
+            "en": "Trip cost estimated"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Metade guardada",
+            "en": "Half saved"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Quase lá",
+            "en": "Almost there"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Viagem paga",
+            "en": "Trip fully funded"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Cada valor guardado me aproxima da minha viagem.",
+          "en": "Every amount I save brings me closer to my trip."
+        },
+        {
+          "pt-BR": "Eu guardo com carinho para viver essa experiência.",
+          "en": "I save with care to live this experience."
+        },
+        {
+          "pt-BR": "Eu planejo com calma e viajo com tranquilidade.",
+          "en": "I plan with calm and travel with peace of mind."
+        },
+        {
+          "pt-BR": "Eu escolho o que importa para chegar lá.",
+          "en": "I choose what matters to get there."
+        },
+        {
+          "pt-BR": "Eu aproveito o caminho até a viagem.",
+          "en": "I enjoy the road leading up to the trip."
+        },
+        {
+          "pt-BR": "Meu planejamento torna a viagem possível.",
+          "en": "My planning makes the trip possible."
+        }
+      ]
+    },
+    {
+      "id": "travel.praia",
+      "palavras": {
+        "pt-BR": [
+          "praia",
+          "ilha",
+          "caribe",
+          "nordeste",
+          "litoral",
+          "resort",
+          "sol e mar",
+          "maldivas",
+          "cancun",
+          "noronha",
+          "bali",
+          "jericoacoara",
+          "nadar no mar",
+          "descansar na praia",
+          "litoral"
+        ],
+        "en": [
+          "beach",
+          "island",
+          "ocean",
+          "seaside",
+          "coast",
+          "resort",
+          "caribbean",
+          "tropical",
+          "maldives",
+          "bali",
+          "hawaii",
+          "sand"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "travel.beach",
+          "peso": 3
+        },
+        {
+          "id": "travel.adventure",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Praia",
+        "en": "Beach trip"
+      },
+      "meta": {
+        "pt-BR": "Viajar {paraLugar} até {mes}",
+        "en": "Travel {paraLugar} by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Viajar {paraLugar} até {mes}",
+        "en": "Travel {paraLugar} by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Guardar uma parte do que entrar para a viagem",
+            "en": "Set aside part of what comes in for the trip"
+          },
+          "frequencia": "mensal",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Pesquisar praias e lugares para ficar",
+            "en": "Research beaches and places to stay"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Me exercitar para curtir a viagem com disposição",
+            "en": "Exercise to enjoy the trip with energy"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 2
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Escolher a praia e a época do ano",
+            "en": "Choose the beach and the time of year"
+          },
+          "prazoDias": 14
+        },
+        {
+          "titulo": {
+            "pt-BR": "Reservar hospedagem com bastante antecedência",
+            "en": "Book accommodation well in advance"
+          },
+          "prazoDias": 45
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Praia e datas escolhidas",
+            "en": "Beach and dates chosen"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Orçamento guardado pela metade",
+            "en": "Half of the budget saved"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Reservas feitas",
+            "en": "Reservations made"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Pés na areia",
+            "en": "Toes in the sand"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu me vejo caminhando na praia, em paz.",
+          "en": "I see myself walking along the beach, at peace."
+        },
+        {
+          "pt-BR": "Eu mereço dias de descanso e mar.",
+          "en": "I deserve days of rest and sea."
+        },
+        {
+          "pt-BR": "O som das ondas me acalma.",
+          "en": "The sound of the waves calms me."
+        },
+        {
+          "pt-BR": "Eu planejo minhas férias com alegria.",
+          "en": "I plan my vacation with joy."
+        },
+        {
+          "pt-BR": "Eu me permito desacelerar e aproveitar o sol.",
+          "en": "I allow myself to slow down and enjoy the sun."
+        },
+        {
+          "pt-BR": "Cada passo de hoje me leva à beira do mar.",
+          "en": "Every step today takes me to the water's edge."
+        }
+      ],
+      "metaSemLugar": {
+        "pt-BR": "Passar dias de descanso na praia até {mes}",
+        "en": "Spend restful days at the beach by {mes}"
+      }
+    },
+    {
+      "id": "travel.montanha",
+      "palavras": {
+        "pt-BR": [
+          "montanha",
+          "serra",
+          "neve",
+          "esqui",
+          "campo",
+          "cachoeira",
+          "natureza",
+          "chale",
+          "patagonia",
+          "alpes",
+          "camping",
+          "acampar",
+          "lago",
+          "fazenda",
+          "interior",
+          "aurora",
+          "floresta"
+        ],
+        "en": [
+          "mountain",
+          "mountains",
+          "snow",
+          "ski",
+          "skiing",
+          "countryside",
+          "waterfall",
+          "nature",
+          "cabin",
+          "patagonia",
+          "alps",
+          "camping",
+          "lake",
+          "forest",
+          "northern lights",
+          "glacier"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "travel.mountains",
+          "peso": 3
+        },
+        {
+          "id": "travel.adventure",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Montanha",
+        "en": "Mountains"
+      },
+      "meta": {
+        "pt-BR": "Viajar {paraLugar} até {mes}",
+        "en": "Travel {paraLugar} by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Viajar {paraLugar} até {mes}",
+        "en": "Travel {paraLugar} by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Guardar uma parte do que entrar para a viagem",
+            "en": "Set aside part of what comes in for the trip"
+          },
+          "frequencia": "mensal",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Caminhar ao ar livre",
+            "en": "Walk outdoors"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 2
+        },
+        {
+          "titulo": {
+            "pt-BR": "Pesquisar roteiros e lugares para ficar",
+            "en": "Research routes and places to stay"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Escolher o destino e a melhor época do ano",
+            "en": "Choose the destination and the best time of year"
+          },
+          "prazoDias": 14
+        },
+        {
+          "titulo": {
+            "pt-BR": "Separar as roupas e os itens certos para o clima",
+            "en": "Gather the right clothes and gear for the weather"
+          },
+          "prazoDias": 30
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Destino e época escolhidos",
+            "en": "Destination and season chosen"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Preparo físico em dia",
+            "en": "Fitness on track"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Reservas e equipamentos prontos",
+            "en": "Bookings and gear ready"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Ar puro e horizonte aberto",
+            "en": "Fresh air and open horizons"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu respiro fundo e sinto a calma da natureza.",
+          "en": "I breathe deep and feel the calm of nature."
+        },
+        {
+          "pt-BR": "Eu me conecto com a imensidão das montanhas.",
+          "en": "I connect with the vastness of the mountains."
+        },
+        {
+          "pt-BR": "Eu me preparo com carinho para essa viagem.",
+          "en": "I prepare for this trip with care."
+        },
+        {
+          "pt-BR": "Eu mereço silêncio, ar puro e paisagens grandes.",
+          "en": "I deserve stillness, fresh air and wide views."
+        },
+        {
+          "pt-BR": "Cada passo de hoje me leva mais perto do horizonte que quero ver.",
+          "en": "Every step today takes me closer to the horizon I want to see."
+        }
+      ],
+      "metaSemLugar": {
+        "pt-BR": "Passar dias em contato com a natureza até {mes}",
+        "en": "Spend days in nature by {mes}"
+      }
+    },
+    {
+      "id": "travel.cidades",
+      "palavras": {
+        "pt-BR": [
+          "cidade",
+          "europa",
+          "paris",
+          "londres",
+          "nova york",
+          "new york",
+          "museu",
+          "gastronomia",
+          "cultura",
+          "arquitetura",
+          "lisboa",
+          "italia",
+          "franca",
+          "espanha",
+          "portugal",
+          "compras",
+          "show",
+          "restaurante"
+        ],
+        "en": [
+          "city",
+          "cities",
+          "europe",
+          "paris",
+          "rome",
+          "london",
+          "new york",
+          "museum",
+          "food",
+          "culture",
+          "architecture",
+          "lisbon",
+          "italy",
+          "france",
+          "spain",
+          "shopping",
+          "sightseeing"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "travel.cities",
+          "peso": 3
+        },
+        {
+          "id": "travel.adventure",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Cidades",
+        "en": "City trip"
+      },
+      "meta": {
+        "pt-BR": "Viajar {paraLugar} até {mes}",
+        "en": "Travel {paraLugar} by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Viajar {paraLugar} até {mes}",
+        "en": "Travel {paraLugar} by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Guardar uma parte do que entrar para a viagem",
+            "en": "Set aside part of what comes in for the trip"
+          },
+          "frequencia": "mensal",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Pesquisar o que ver, comer e viver na cidade",
+            "en": "Research what to see, eat and do in the city"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Praticar o idioma por 10 minutos",
+            "en": "Practice the language for 10 minutes"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Montar uma lista dos lugares que não quero perder",
+            "en": "Make a list of the places I don't want to miss"
+          },
+          "prazoDias": 14
+        },
+        {
+          "titulo": {
+            "pt-BR": "Conferir passaporte, visto e seguro viagem",
+            "en": "Check passport, visa and travel insurance"
+          },
+          "prazoDias": 30
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Roteiro desenhado",
+            "en": "Itinerary sketched"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Metade do valor guardada",
+            "en": "Half of the budget saved"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Passagens e hospedagem garantidas",
+            "en": "Flights and stay secured"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "A cidade me esperando",
+            "en": "The city is waiting for me"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu me encanto com novas ruas, sabores e histórias.",
+          "en": "I am delighted by new streets, flavors and stories."
+        },
+        {
+          "pt-BR": "Eu me abro para novas culturas.",
+          "en": "I open myself to new cultures."
+        },
+        {
+          "pt-BR": "Eu caminho pela cidade que sonhei conhecer.",
+          "en": "I walk through the city I dreamed of seeing."
+        },
+        {
+          "pt-BR": "Eu planejo com cuidado e viajo com leveza.",
+          "en": "I plan with care and travel lightly."
+        },
+        {
+          "pt-BR": "Viajar amplia o meu olhar.",
+          "en": "Travel widens my view."
+        }
+      ],
+      "metaSemLugar": {
+        "pt-BR": "Conhecer uma cidade que sempre quis até {mes}",
+        "en": "Discover a city I've always wanted to see by {mes}"
+      }
+    },
+    {
+      "id": "travel.aventura",
+      "palavras": {
+        "pt-BR": [
+          "aventura",
+          "mochil",
+          "mochilao",
+          "safari",
+          "radical",
+          "sozinha",
+          "sozinho",
+          "solo",
+          "volta ao mundo",
+          "nomade",
+          "estrada",
+          "roadtrip",
+          "expedicao",
+          "surf",
+          "mergulho",
+          "paraquedas",
+          "rapel",
+          "kilimanjaro",
+          "peru",
+          "machu"
+        ],
+        "en": [
+          "adventure",
+          "backpack",
+          "backpacking",
+          "safari",
+          "extreme",
+          "solo",
+          "round the world",
+          "nomad",
+          "road trip",
+          "roadtrip",
+          "expedition",
+          "scuba",
+          "diving",
+          "surf",
+          "skydiving",
+          "machu picchu",
+          "gap year"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "travel.adventure",
+          "peso": 3
+        },
+        {
+          "id": "travel.mountains",
+          "peso": 1
+        },
+        {
+          "id": "travel.cities",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Aventura",
+        "en": "Adventure"
+      },
+      "meta": {
+        "pt-BR": "Viver minha aventura {paraLugar} até {mes}",
+        "en": "Go on my adventure {paraLugar} by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Viver minha aventura {paraLugar} até {mes}",
+        "en": "Go on my adventure {paraLugar} by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Guardar uma parte do que entrar para a viagem",
+            "en": "Set aside part of what comes in for the trip"
+          },
+          "frequencia": "mensal",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Cuidar do corpo para a aventura",
+            "en": "Train my body for the adventure"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 3
+        },
+        {
+          "titulo": {
+            "pt-BR": "Pesquisar o roteiro e os cuidados de segurança",
+            "en": "Research the route and safety tips"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Desenhar um roteiro com folga para o inesperado",
+            "en": "Draft a route with room for the unexpected"
+          },
+          "prazoDias": 21
+        },
+        {
+          "titulo": {
+            "pt-BR": "Providenciar seguro viagem e documentos",
+            "en": "Arrange travel insurance and documents"
+          },
+          "prazoDias": 30
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Roteiro e segurança planejados",
+            "en": "Route and safety planned"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Corpo e orçamento a caminho",
+            "en": "Body and budget on track"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Tudo reservado",
+            "en": "Everything booked"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Aventura começando",
+            "en": "The adventure begins"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu confio na minha coragem e na minha curiosidade.",
+          "en": "I trust my courage and my curiosity."
+        },
+        {
+          "pt-BR": "Eu me abro para o novo e para o inesperado.",
+          "en": "I open myself to the new and the unexpected."
+        },
+        {
+          "pt-BR": "Eu me preparo com cuidado para ir longe.",
+          "en": "I prepare carefully to go far."
+        },
+        {
+          "pt-BR": "Eu sou capaz de ir além do que eu conheço.",
+          "en": "I am able to go beyond what I know."
+        },
+        {
+          "pt-BR": "Cada passo de hoje me leva mais perto da aventura que quero viver.",
+          "en": "Every step today brings me closer to the adventure I want to live."
+        }
+      ],
+      "metaSemLugar": {
+        "pt-BR": "Viver uma aventura que me tire da rotina até {mes}",
+        "en": "Go on an adventure that takes me out of my routine by {mes}"
+      }
+    },
+    {
+      "id": "travel.familia",
+      "palavras": {
+        "pt-BR": [
+          "familia",
+          "filhos",
+          "criancas",
+          "casal",
+          "lua de mel",
+          "romantica",
+          "amigos",
+          "grupo",
+          "aniversario",
+          "bodas",
+          "disney",
+          "avos",
+          "mae",
+          "namorad",
+          "marido",
+          "esposa"
+        ],
+        "en": [
+          "family",
+          "kids",
+          "children",
+          "couple",
+          "honeymoon",
+          "romantic",
+          "friends",
+          "group",
+          "birthday",
+          "anniversary",
+          "disney",
+          "parents",
+          "grandparents",
+          "partner",
+          "wife",
+          "husband"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "travel.beach",
+          "peso": 2
+        },
+        {
+          "id": "travel.cities",
+          "peso": 1
+        },
+        {
+          "id": "travel.adventure",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Viagem a dois",
+        "en": "Trip together"
+      },
+      "meta": {
+        "pt-BR": "Fazer uma viagem inesquecível com quem amo até {mes}",
+        "en": "Take an unforgettable trip with the people I love by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Fazer uma viagem inesquecível com quem amo até {mes}",
+        "en": "Take an unforgettable trip with the people I love by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Guardar uma parte do que entrar para a viagem",
+            "en": "Set aside part of what comes in for the trip"
+          },
+          "frequencia": "mensal",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Conversar com quem vai comigo sobre o que cada um quer viver",
+            "en": "Talk with my travel companions about what each of us wants"
+          },
+          "frequencia": "mensal",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Pesquisar passeios para todos",
+            "en": "Research activities everyone will enjoy"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Combinar datas que sirvam para todos",
+            "en": "Agree on dates that work for everyone"
+          },
+          "prazoDias": 14
+        },
+        {
+          "titulo": {
+            "pt-BR": "Escolher um lugar que agrade a todos",
+            "en": "Choose a place that everyone will enjoy"
+          },
+          "prazoDias": 21
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Datas combinadas",
+            "en": "Dates agreed"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Destino escolhido",
+            "en": "Destination chosen"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Reservas feitas",
+            "en": "Reservations made"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Memórias a caminho",
+            "en": "Memories on the way"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu crio memórias boas com quem importa.",
+          "en": "I create good memories with the people who matter."
+        },
+        {
+          "pt-BR": "Eu estou presente em cada momento da viagem.",
+          "en": "I am present in every moment of the trip."
+        },
+        {
+          "pt-BR": "Eu planejo para que todos aproveitem.",
+          "en": "I plan so that everyone can enjoy it."
+        },
+        {
+          "pt-BR": "Eu valorizo o tempo que passo com quem eu amo.",
+          "en": "I treasure the time I spend with the people I love."
+        },
+        {
+          "pt-BR": "Rir junto em outro lugar me aproxima de quem amo.",
+          "en": "Laughing together somewhere new brings me closer to the people I love."
+        }
+      ]
+    },
+    {
+      "id": "travel.exterior",
+      "palavras": {
+        "pt-BR": [
+          "passaporte",
+          "visto",
+          "exterior",
+          "internacional",
+          "intercambio",
+          "morar fora",
+          "estudar fora",
+          "mudar de pais",
+          "mudar para",
+          "fora do pais",
+          "cidadania",
+          "aeroporto",
+          "seguro viagem",
+          "viver fora",
+          "trabalhar fora"
+        ],
+        "en": [
+          "passport",
+          "visa",
+          "abroad",
+          "overseas",
+          "international",
+          "exchange",
+          "move abroad",
+          "live abroad",
+          "study abroad",
+          "citizenship",
+          "immigrate",
+          "relocate",
+          "work abroad"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "travel.cities",
+          "peso": 2
+        },
+        {
+          "id": "travel.adventure",
+          "peso": 2
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Fora do país",
+        "en": "Abroad"
+      },
+      "meta": {
+        "pt-BR": "Preparar minha ida {paraLugar} até {mes}",
+        "en": "Get ready to go {paraLugar} by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Preparar minha ida {paraLugar} até {mes}",
+        "en": "Get ready to go {paraLugar} by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Estudar o idioma por 15 minutos",
+            "en": "Study the language for 15 minutes"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Guardar uma parte do que entrar para a ida",
+            "en": "Set aside part of what comes in for the move"
+          },
+          "frequencia": "mensal",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Pesquisar requisitos, prazos e custos",
+            "en": "Research requirements, deadlines and costs"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Conferir se o passaporte está válido ou tirar um novo",
+            "en": "Check that my passport is valid or apply for a new one"
+          },
+          "prazoDias": 30
+        },
+        {
+          "titulo": {
+            "pt-BR": "Descobrir qual visto ou documento eu preciso",
+            "en": "Find out which visa or document I need"
+          },
+          "prazoDias": 21
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Documentos mapeados",
+            "en": "Documents mapped out"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Passaporte e papéis em andamento",
+            "en": "Passport and paperwork underway"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Idioma e orçamento a caminho",
+            "en": "Language and budget on track"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Pronto para ir",
+            "en": "Ready to go"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu me preparo com calma para dar esse passo.",
+          "en": "I prepare calmly to take this step."
+        },
+        {
+          "pt-BR": "Eu confio na minha capacidade de me adaptar.",
+          "en": "I trust my ability to adapt."
+        },
+        {
+          "pt-BR": "Eu me abro para viver em outro lugar.",
+          "en": "I open myself to living somewhere new."
+        },
+        {
+          "pt-BR": "Eu organizo cada documento, um de cada vez.",
+          "en": "I organize each document, one at a time."
+        },
+        {
+          "pt-BR": "Cada passo de hoje me leva {paraLugar}.",
+          "en": "Every step today takes me {paraLugar}.",
+          "precisaLugar": true
+        },
+        {
+          "pt-BR": "Eu me imagino conhecendo as ruas {doLugar}.",
+          "en": "I picture myself exploring the streets of {doLugar}.",
+          "precisaLugar": true
+        },
+        {
+          "pt-BR": "Eu mereço realizar esse sonho.",
+          "en": "I deserve to make this dream real."
+        }
+      ],
+      "metaSemLugar": {
+        "pt-BR": "Preparar minha ida para fora do país até {mes}",
+        "en": "Get ready to go abroad by {mes}"
+      }
+    }
+  ]
+}

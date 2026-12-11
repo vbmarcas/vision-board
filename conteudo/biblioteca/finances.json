@@ -1,0 +1,1340 @@
+{
+  "area": "finances",
+  "generica": {
+    "id": "finances.generica",
+    "palavras": {
+      "pt-BR": [],
+      "en": []
+    },
+    "subtemas": [
+      {
+        "id": "finances.savings",
+        "peso": 2
+      },
+      {
+        "id": "finances.freedom",
+        "peso": 2
+      }
+    ],
+    "tipoNumero": "nenhum",
+    "apelido": {
+      "pt-BR": "Dinheiro",
+      "en": "Money"
+    },
+    "meta": {
+      "pt-BR": "Cuidar melhor do meu dinheiro até {mes}",
+      "en": "Take better care of my money by {mes}"
+    },
+    "metaSemNumero": {
+      "pt-BR": "Cuidar melhor do meu dinheiro até {mes}",
+      "en": "Take better care of my money by {mes}"
+    },
+    "habitos": [
+      {
+        "titulo": {
+          "pt-BR": "Anotar os gastos do dia",
+          "en": "Write down today's spending"
+        },
+        "frequencia": "diaria",
+        "vezesPorPeriodo": 1
+      },
+      {
+        "titulo": {
+          "pt-BR": "Revisar as contas da semana",
+          "en": "Review my accounts for the week"
+        },
+        "frequencia": "semanal",
+        "vezesPorPeriodo": 1
+      },
+      {
+        "titulo": {
+          "pt-BR": "Guardar uma parte do que entrar",
+          "en": "Set aside part of what comes in"
+        },
+        "frequencia": "mensal",
+        "vezesPorPeriodo": 1
+      }
+    ],
+    "tarefas": [
+      {
+        "titulo": {
+          "pt-BR": "Listar as contas fixas",
+          "en": "List my fixed bills"
+        },
+        "prazoDias": 7
+      }
+    ],
+    "marcos": [
+      {
+        "titulo": {
+          "pt-BR": "Primeiro mês cumprido",
+          "en": "First month done"
+        },
+        "fracaoDoPrazo": 0.25
+      },
+      {
+        "titulo": {
+          "pt-BR": "Metade do caminho",
+          "en": "Halfway there"
+        },
+        "fracaoDoPrazo": 0.5
+      },
+      {
+        "titulo": {
+          "pt-BR": "Dinheiro mais tranquilo",
+          "en": "Money feeling calmer"
+        },
+        "fracaoDoPrazo": 1.0
+      }
+    ],
+    "afirmacoes": [
+      {
+        "pt-BR": "Eu cuido do meu dinheiro com atenção e calma.",
+        "en": "I look after my money with care and calm."
+      },
+      {
+        "pt-BR": "Cada valor guardado me aproxima dos meus planos.",
+        "en": "Every amount I save brings my plans closer."
+      },
+      {
+        "pt-BR": "Eu faço escolhas conscientes com o que ganho.",
+        "en": "I make mindful choices with what I earn."
+      },
+      {
+        "pt-BR": "Eu mereço viver com tranquilidade financeira.",
+        "en": "I deserve to feel at ease with money."
+      },
+      {
+        "pt-BR": "Eu aprendo um pouco mais sobre dinheiro a cada mês.",
+        "en": "I learn a little more about money every month."
+      }
+    ]
+  },
+  "receitas": [
+    {
+      "id": "finances.dividas",
+      "palavras": {
+        "pt-BR": [
+          "divid",
+          "devendo",
+          "deve",
+          "quitar",
+          "negativad",
+          "nome sujo",
+          "limpar o nome",
+          "emprestimo",
+          "financiament",
+          "cartao",
+          "parcelas atrasadas",
+          "cheque especial",
+          "juros"
+        ],
+        "en": [
+          "debt",
+          "owe",
+          "pay off",
+          "paying off",
+          "credit card",
+          "loan",
+          "loans",
+          "student loan",
+          "overdraft",
+          "interest"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "finances.freedom",
+          "peso": 3
+        },
+        {
+          "id": "finances.savings",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "dinheiro",
+      "apelido": {
+        "pt-BR": "Dívidas livres",
+        "en": "Debt-free"
+      },
+      "meta": {
+        "pt-BR": "Quitar {valor} de dívidas até {mes}",
+        "en": "Pay off {valor} of debt by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Quitar minhas dívidas até {mes}",
+        "en": "Pay off my debt by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Pagar {parcela} das dívidas",
+            "en": "Put {parcela} toward my debt"
+          },
+          "frequencia": "mensal",
+          "vezesPorPeriodo": 1,
+          "precisaNumero": true
+        },
+        {
+          "titulo": {
+            "pt-BR": "Conferir as contas e os vencimentos",
+            "en": "Check my bills and due dates"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Anotar o que gastei hoje",
+            "en": "Write down what I spent today"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Listar todas as dívidas, com valor e juros",
+            "en": "List every debt, with amount and interest"
+          },
+          "prazoDias": 7
+        },
+        {
+          "titulo": {
+            "pt-BR": "Conversar com quem eu devo sobre um acordo",
+            "en": "Talk to my creditors about a payment plan"
+          },
+          "prazoDias": 21
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Dívidas todas listadas e sem surpresa",
+            "en": "Every debt listed, no surprises"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Primeira dívida quitada",
+            "en": "First debt paid off"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Mais da metade do caminho",
+            "en": "Past the halfway point"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Livre das dívidas",
+            "en": "Debt-free"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu olho para as minhas dívidas com calma e sigo um passo de cada vez.",
+          "en": "I look at my debts calmly and take one step at a time."
+        },
+        {
+          "pt-BR": "Cada parcela paga me deixa mais leve.",
+          "en": "Every payment I make lightens the load."
+        },
+        {
+          "pt-BR": "Eu escolho gastar com consciência para me libertar das dívidas.",
+          "en": "I choose to spend mindfully so I can be free of debt."
+        },
+        {
+          "pt-BR": "Eu mereço viver sem a pressão das contas atrasadas.",
+          "en": "I deserve to live without the pressure of overdue bills."
+        },
+        {
+          "pt-BR": "Meu nome e minha vida financeira estão ficando em ordem.",
+          "en": "My name and my finances are coming back into order."
+        },
+        {
+          "pt-BR": "Eu sigo meu plano de pagamento com paciência.",
+          "en": "I follow my payment plan with patience."
+        }
+      ]
+    },
+    {
+      "id": "finances.negocio",
+      "palavras": {
+        "pt-BR": [
+          "negocio",
+          "empreend",
+          "empresa",
+          "abrir",
+          "loja",
+          "cnpj",
+          "startup",
+          "minha marca",
+          "autonom",
+          "meu proprio",
+          "por conta propria",
+          "produto",
+          "servico"
+        ],
+        "en": [
+          "business",
+          "entrepreneur",
+          "startup",
+          "open a",
+          "launch",
+          "my own boss",
+          "shop",
+          "store",
+          "company",
+          "self-employed",
+          "freelanc"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "finances.business",
+          "peso": 3
+        },
+        {
+          "id": "finances.freedom",
+          "peso": 2
+        },
+        {
+          "id": "finances.savings",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "dinheiro",
+      "apelido": {
+        "pt-BR": "Meu negócio",
+        "en": "My business"
+      },
+      "meta": {
+        "pt-BR": "Juntar {valor} para abrir meu negócio até {mes}",
+        "en": "Save {valor} to start my business by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Abrir meu negócio até {mes}",
+        "en": "Start my business by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Guardar {parcela} para o negócio",
+            "en": "Set aside {parcela} for the business"
+          },
+          "frequencia": "mensal",
+          "vezesPorPeriodo": 1,
+          "precisaNumero": true
+        },
+        {
+          "titulo": {
+            "pt-BR": "Dedicar uma hora ao plano do negócio",
+            "en": "Spend an hour on my business plan"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 3
+        },
+        {
+          "titulo": {
+            "pt-BR": "Conversar com alguém que já empreende",
+            "en": "Talk to someone who already runs a business"
+          },
+          "frequencia": "mensal",
+          "vezesPorPeriodo": 1
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Escrever em uma página o que o negócio vende e para quem",
+            "en": "Write one page on what the business sells and to whom"
+          },
+          "prazoDias": 14
+        },
+        {
+          "titulo": {
+            "pt-BR": "Descobrir como formalizar o negócio e quanto custa",
+            "en": "Find out how to register the business and what it costs"
+          },
+          "prazoDias": 30
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Ideia clara e escrita",
+            "en": "Idea clear and on paper"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Custos e valores levantados",
+            "en": "Costs and prices worked out"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Primeiros passos práticos dados",
+            "en": "First practical steps taken"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Negócio aberto",
+            "en": "Business open"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu transformo minha ideia em algo real, um passo de cada vez.",
+          "en": "I turn my idea into something real, one step at a time."
+        },
+        {
+          "pt-BR": "Eu aprendo com cada passo que dou no meu negócio.",
+          "en": "I learn from every step I take in my business."
+        },
+        {
+          "pt-BR": "Eu confio na minha capacidade de criar e cuidar do que é meu.",
+          "en": "I trust my ability to create and care for what is mine."
+        },
+        {
+          "pt-BR": "Eu planejo com calma e ajo com coragem.",
+          "en": "I plan with care and act with courage."
+        },
+        {
+          "pt-BR": "Meu trabalho tem valor e eu sei comunicá-lo.",
+          "en": "My work has value and I know how to share it."
+        },
+        {
+          "pt-BR": "Eu construo algo com a minha cara.",
+          "en": "I am building something that is truly mine."
+        }
+      ]
+    },
+    {
+      "id": "finances.aposentadoria",
+      "palavras": {
+        "pt-BR": [
+          "aposent",
+          "previdencia",
+          "velhice",
+          "independencia financeira",
+          "liberdade financeira",
+          "renda passiva",
+          "parar de trabalhar",
+          "patrimonio",
+          "longo prazo",
+          "meu futuro"
+        ],
+        "en": [
+          "retire",
+          "retirement",
+          "pension",
+          "financial independence",
+          "financial freedom",
+          "passive income",
+          "long term",
+          "nest egg",
+          "future"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "finances.freedom",
+          "peso": 3
+        },
+        {
+          "id": "finances.investing",
+          "peso": 2
+        },
+        {
+          "id": "finances.savings",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "dinheiro",
+      "apelido": {
+        "pt-BR": "Futuro",
+        "en": "Future"
+      },
+      "meta": {
+        "pt-BR": "Juntar {valor} para o meu futuro até {mes}",
+        "en": "Build {valor} for my future by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Cuidar do meu futuro financeiro até {mes}",
+        "en": "Take care of my financial future by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Separar {parcela} para o futuro",
+            "en": "Set aside {parcela} for the future"
+          },
+          "frequencia": "mensal",
+          "vezesPorPeriodo": 1,
+          "precisaNumero": true
+        },
+        {
+          "titulo": {
+            "pt-BR": "Olhar meu patrimônio e meus planos",
+            "en": "Review my savings and my plans"
+          },
+          "frequencia": "mensal",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Aprender um conceito novo sobre dinheiro",
+            "en": "Learn one new money concept"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Descobrir quanto eu preciso por mês para viver bem no futuro",
+            "en": "Work out how much I would need each month to live well later"
+          },
+          "prazoDias": 14
+        },
+        {
+          "titulo": {
+            "pt-BR": "Conhecer as opções de previdência e comparar com calma",
+            "en": "Look at pension options and compare them calmly"
+          },
+          "prazoDias": 30
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Meu número do futuro definido",
+            "en": "My future number defined"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Contribuição mensal em dia",
+            "en": "Monthly contribution on track"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Metade do caminho",
+            "en": "Halfway there"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Plano do futuro em andamento",
+            "en": "Future plan well underway"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu cuido hoje do meu eu de amanhã.",
+          "en": "I take care today of who I will be tomorrow."
+        },
+        {
+          "pt-BR": "Cada contribuição constrói a minha segurança.",
+          "en": "Every contribution builds my security."
+        },
+        {
+          "pt-BR": "Eu penso no futuro com tranquilidade e planejamento.",
+          "en": "I think about the future with calm and planning."
+        },
+        {
+          "pt-BR": "Eu mereço uma fase da vida com liberdade para escolher.",
+          "en": "I deserve a stage of life where I get to choose."
+        },
+        {
+          "pt-BR": "Pequenos passos constantes me levam longe.",
+          "en": "Small, steady steps take me far."
+        },
+        {
+          "pt-BR": "Eu tenho paciência com o tempo e confiança no meu plano.",
+          "en": "I have patience with time and trust in my plan."
+        }
+      ]
+    },
+    {
+      "id": "finances.compra",
+      "palavras": {
+        "pt-BR": [
+          "carro",
+          "moto",
+          "comprar",
+          "veiculo",
+          "caminhonete",
+          "notebook",
+          "computador",
+          "celular",
+          "entrada",
+          "financiar",
+          "bicicleta",
+          "equipamento",
+          "sonho de consumo",
+          "algo grande"
+        ],
+        "en": [
+          "car",
+          "motorbike",
+          "buy",
+          "purchase",
+          "laptop",
+          "computer",
+          "down payment",
+          "vehicle",
+          "big purchase",
+          "afford"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "finances.savings",
+          "peso": 3
+        },
+        {
+          "id": "finances.freedom",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "dinheiro",
+      "apelido": {
+        "pt-BR": "Minha compra",
+        "en": "Big purchase"
+      },
+      "meta": {
+        "pt-BR": "Juntar {valor} para a minha compra até {mes}",
+        "en": "Save {valor} for my big purchase by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Fazer minha compra com tranquilidade até {mes}",
+        "en": "Make my big purchase with peace of mind by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Guardar {parcela} para a compra",
+            "en": "Set aside {parcela} for the purchase"
+          },
+          "frequencia": "mensal",
+          "vezesPorPeriodo": 1,
+          "precisaNumero": true
+        },
+        {
+          "titulo": {
+            "pt-BR": "Pesquisar preços e opções",
+            "en": "Research prices and options"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Anotar o que gastei hoje",
+            "en": "Write down what I spent today"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Definir exatamente o que quero comprar e o limite de preço",
+            "en": "Decide exactly what I want to buy and my price limit"
+          },
+          "prazoDias": 7
+        },
+        {
+          "titulo": {
+            "pt-BR": "Comparar três opções antes de decidir",
+            "en": "Compare three options before deciding"
+          },
+          "prazoDias": 30
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Escolha definida",
+            "en": "Choice made"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Metade do valor guardada",
+            "en": "Half the amount saved"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Quase lá",
+            "en": "Almost there"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Pronto para comprar",
+            "en": "Ready to buy"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu junto com calma para conquistar o que quero.",
+          "en": "I save steadily to get what I want."
+        },
+        {
+          "pt-BR": "Cada valor guardado me aproxima da minha compra.",
+          "en": "Every amount I save brings my purchase closer."
+        },
+        {
+          "pt-BR": "Eu compro com planejamento e sem pressa.",
+          "en": "I buy with a plan and without rushing."
+        },
+        {
+          "pt-BR": "Eu aproveito o caminho até a minha conquista.",
+          "en": "I enjoy the path to what I am working toward."
+        },
+        {
+          "pt-BR": "Eu escolho o que realmente faz sentido para a minha vida.",
+          "en": "I choose what truly makes sense for my life."
+        }
+      ]
+    },
+    {
+      "id": "finances.rendaextra",
+      "palavras": {
+        "pt-BR": [
+          "renda extra",
+          "extra",
+          "bico",
+          "freela",
+          "freelance",
+          "segunda renda",
+          "vender",
+          "aumentar a renda",
+          "ganhar mais",
+          "aumentar minha renda",
+          "fonte de renda",
+          "trabalho a mais",
+          "revender"
+        ],
+        "en": [
+          "extra income",
+          "side income",
+          "side hustle",
+          "second income",
+          "freelance",
+          "sell",
+          "earn more",
+          "raise my income",
+          "gig"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "finances.business",
+          "peso": 2
+        },
+        {
+          "id": "finances.freedom",
+          "peso": 2
+        },
+        {
+          "id": "finances.savings",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "dinheiro",
+      "apelido": {
+        "pt-BR": "Renda extra",
+        "en": "Extra income"
+      },
+      "meta": {
+        "pt-BR": "Criar uma renda extra de {valor} até {mes}",
+        "en": "Create {valor} of extra income by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Criar uma renda extra até {mes}",
+        "en": "Create an extra income by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Dedicar uma hora à renda extra",
+            "en": "Spend an hour on my extra income"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 3
+        },
+        {
+          "titulo": {
+            "pt-BR": "Contar para alguém o que eu ofereço",
+            "en": "Tell someone what I offer"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Guardar {parcela} do que entrar de renda extra",
+            "en": "Set aside {parcela} of my extra income"
+          },
+          "frequencia": "mensal",
+          "vezesPorPeriodo": 1,
+          "precisaNumero": true
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Listar três habilidades minhas que alguém pagaria para ter",
+            "en": "List three skills of mine that someone would pay for"
+          },
+          "prazoDias": 7
+        },
+        {
+          "titulo": {
+            "pt-BR": "Definir o que vou oferecer e por qual preço",
+            "en": "Decide what I will offer and at what price"
+          },
+          "prazoDias": 21
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Ideia e preço definidos",
+            "en": "Idea and price set"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Primeira pessoa interessada",
+            "en": "First interested person"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Primeira venda ou serviço feito",
+            "en": "First sale or job done"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Renda extra funcionando",
+            "en": "Extra income up and running"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu reconheço o valor do que sei fazer.",
+          "en": "I recognize the value of what I know how to do."
+        },
+        {
+          "pt-BR": "Eu abro espaço para novas fontes de renda.",
+          "en": "I make room for new sources of income."
+        },
+        {
+          "pt-BR": "Eu ofereço meu trabalho com confiança.",
+          "en": "I offer my work with confidence."
+        },
+        {
+          "pt-BR": "Cada pequeno passo amplia as minhas possibilidades.",
+          "en": "Every small step widens my possibilities."
+        },
+        {
+          "pt-BR": "Eu aprendo e me ajusto até encontrar o meu jeito.",
+          "en": "I learn and adjust until I find my own way."
+        }
+      ]
+    },
+    {
+      "id": "finances.investir",
+      "palavras": {
+        "pt-BR": [
+          "invest",
+          "aplicar",
+          "aplicacao",
+          "renda fixa",
+          "tesouro",
+          "acoes",
+          "bolsa",
+          "cdb",
+          "fii",
+          "fundos",
+          "dividendo",
+          "rendimento",
+          "comecar a investir"
+        ],
+        "en": [
+          "invest",
+          "investing",
+          "stocks",
+          "index fund",
+          "bonds",
+          "portfolio",
+          "dividends",
+          "brokerage",
+          "etf"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "finances.investing",
+          "peso": 3
+        },
+        {
+          "id": "finances.freedom",
+          "peso": 1
+        },
+        {
+          "id": "finances.savings",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "dinheiro",
+      "apelido": {
+        "pt-BR": "Investir",
+        "en": "Investing"
+      },
+      "meta": {
+        "pt-BR": "Investir {valor} até {mes}",
+        "en": "Invest {valor} by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Começar a investir até {mes}",
+        "en": "Start investing by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Investir {parcela}",
+            "en": "Invest {parcela}"
+          },
+          "frequencia": "mensal",
+          "vezesPorPeriodo": 1,
+          "precisaNumero": true
+        },
+        {
+          "titulo": {
+            "pt-BR": "Estudar um conceito de investimento",
+            "en": "Study one investing concept"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Olhar minha carteira sem pânico",
+            "en": "Check my portfolio calmly"
+          },
+          "frequencia": "mensal",
+          "vezesPorPeriodo": 1
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Separar o que é reserva do que pode ser investido",
+            "en": "Separate my emergency money from what I can invest"
+          },
+          "prazoDias": 14
+        },
+        {
+          "titulo": {
+            "pt-BR": "Escolher uma fonte confiável para aprender o básico",
+            "en": "Choose a trustworthy source to learn the basics"
+          },
+          "prazoDias": 21
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Básico aprendido",
+            "en": "Basics learned"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Primeiro aporte feito",
+            "en": "First deposit made"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Aportes em dia",
+            "en": "Deposits on track"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Hábito de investir criado",
+            "en": "Investing habit in place"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu aprendo sobre dinheiro com calma e curiosidade.",
+          "en": "I learn about money with calm and curiosity."
+        },
+        {
+          "pt-BR": "Eu invisto com paciência, pensando no longo prazo.",
+          "en": "I invest with patience, thinking long term."
+        },
+        {
+          "pt-BR": "Cada aporte é um passo de cuidado com o meu futuro.",
+          "en": "Every deposit is a step of care for my future."
+        },
+        {
+          "pt-BR": "Eu tomo decisões financeiras informadas.",
+          "en": "I make informed financial decisions."
+        },
+        {
+          "pt-BR": "Eu não preciso saber tudo para começar.",
+          "en": "I don't need to know everything to begin."
+        }
+      ]
+    },
+    {
+      "id": "finances.organizar",
+      "palavras": {
+        "pt-BR": [
+          "organiz",
+          "gasto",
+          "gastar",
+          "orcamento",
+          "controle",
+          "planilha",
+          "despesa",
+          "financas",
+          "sobrar",
+          "desperdicio",
+          "fim do mes",
+          "mes inteiro",
+          "controlar",
+          "contas"
+        ],
+        "en": [
+          "budget",
+          "spending",
+          "expenses",
+          "track",
+          "organize",
+          "overspend",
+          "end of the month",
+          "bills",
+          "money management",
+          "control my"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "finances.savings",
+          "peso": 2
+        },
+        {
+          "id": "finances.freedom",
+          "peso": 2
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Gastos",
+        "en": "Spending"
+      },
+      "meta": {
+        "pt-BR": "Organizar meu dinheiro até {mes}",
+        "en": "Get my money organized by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Organizar meu dinheiro até {mes}",
+        "en": "Get my money organized by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Anotar os gastos do dia",
+            "en": "Write down today's spending"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Revisar a semana: para onde foi o dinheiro",
+            "en": "Review the week: where my money went"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Separar um valor para o que eu mais gosto",
+            "en": "Set aside something for what I enjoy most"
+          },
+          "frequencia": "mensal",
+          "vezesPorPeriodo": 1
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Listar as contas fixas e as datas de vencimento",
+            "en": "List my fixed bills and due dates"
+          },
+          "prazoDias": 7
+        },
+        {
+          "titulo": {
+            "pt-BR": "Escolher o jeito de anotar que combina comigo (papel, planilha ou app)",
+            "en": "Choose the way of tracking that suits me (paper, sheet or app)"
+          },
+          "prazoDias": 7
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Primeira semana anotada",
+            "en": "First week tracked"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Primeiro mês fechado",
+            "en": "First month wrapped up"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Orçamento ajustado",
+            "en": "Budget adjusted"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Dinheiro em ordem",
+            "en": "Money in order"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu sei para onde vai o meu dinheiro.",
+          "en": "I know where my money goes."
+        },
+        {
+          "pt-BR": "Eu faço escolhas conscientes com o que ganho.",
+          "en": "I make mindful choices with what I earn."
+        },
+        {
+          "pt-BR": "Organizar minhas contas me traz clareza e calma.",
+          "en": "Organizing my accounts brings me clarity and calm."
+        },
+        {
+          "pt-BR": "Cada anotação é um gesto de cuidado comigo.",
+          "en": "Every note I make is an act of care for myself."
+        },
+        {
+          "pt-BR": "Eu gasto no que importa para mim.",
+          "en": "I spend on what matters to me."
+        }
+      ]
+    },
+    {
+      "id": "finances.reserva",
+      "palavras": {
+        "pt-BR": [
+          "reserva",
+          "emergenc",
+          "poupar",
+          "poupanca",
+          "guard",
+          "economi",
+          "colchao",
+          "imprevisto",
+          "tranquilidade financeira",
+          "juntar dinheiro",
+          "caixinha"
+        ],
+        "en": [
+          "emergency",
+          "savings",
+          "save",
+          "saving",
+          "rainy day",
+          "cushion",
+          "safety net",
+          "put aside",
+          "set aside"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "finances.savings",
+          "peso": 3
+        },
+        {
+          "id": "finances.freedom",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "dinheiro",
+      "apelido": {
+        "pt-BR": "Reserva",
+        "en": "Savings"
+      },
+      "meta": {
+        "pt-BR": "Juntar {valor} para a reserva até {mes}",
+        "en": "Save {valor} for my emergency fund by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Montar minha reserva até {mes}",
+        "en": "Build my emergency fund by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Guardar {parcela}",
+            "en": "Set aside {parcela}"
+          },
+          "frequencia": "mensal",
+          "vezesPorPeriodo": 1,
+          "precisaNumero": true
+        },
+        {
+          "titulo": {
+            "pt-BR": "Anotar os gastos do dia",
+            "en": "Write down today's spending"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Olhar o saldo da reserva",
+            "en": "Check my savings balance"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Abrir uma conta só para a reserva",
+            "en": "Open an account just for savings"
+          },
+          "prazoDias": 7
+        },
+        {
+          "titulo": {
+            "pt-BR": "Definir quanto eu preciso para me sentir em paz por três meses",
+            "en": "Work out how much would cover me for three months"
+          },
+          "prazoDias": 14
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Primeiro quarto do caminho",
+            "en": "First quarter of the way"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Metade da reserva",
+            "en": "Half of my fund"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Quase lá",
+            "en": "Almost there"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Reserva completa",
+            "en": "Fund complete"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Cada valor guardado me dá mais tranquilidade.",
+          "en": "Every amount I save gives me more peace of mind."
+        },
+        {
+          "pt-BR": "Eu construo minha segurança um passo de cada vez.",
+          "en": "I build my security one step at a time."
+        },
+        {
+          "pt-BR": "Eu cuido do meu dinheiro com atenção e calma.",
+          "en": "I look after my money with care and calm."
+        },
+        {
+          "pt-BR": "Eu mereço a tranquilidade de estar preparado para o que vier.",
+          "en": "I deserve the calm of being ready for whatever comes."
+        },
+        {
+          "pt-BR": "Guardar é um gesto de carinho com o meu futuro.",
+          "en": "Saving is a gesture of kindness toward my future."
+        },
+        {
+          "pt-BR": "Eu mantenho meu ritmo, mesmo quando é pequeno.",
+          "en": "I keep my pace, even when it is small."
+        }
+      ]
+    }
+  ]
+}

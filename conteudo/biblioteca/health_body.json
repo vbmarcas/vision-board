@@ -1,0 +1,1396 @@
+{
+  "area": "health_body",
+  "generica": {
+    "id": "health_body.generica",
+    "palavras": {
+      "pt-BR": [],
+      "en": []
+    },
+    "subtemas": [
+      {
+        "id": "health_body.energy",
+        "peso": 2
+      },
+      {
+        "id": "health_body.movement",
+        "peso": 2
+      },
+      {
+        "id": "health_body.food",
+        "peso": 1
+      }
+    ],
+    "tipoNumero": "nenhum",
+    "apelido": {
+      "pt-BR": "Saúde",
+      "en": "Wellbeing"
+    },
+    "meta": {
+      "pt-BR": "Cuidar melhor do meu corpo até {mes}",
+      "en": "Take better care of my body by {mes}"
+    },
+    "metaSemNumero": {
+      "pt-BR": "Cuidar melhor do meu corpo até {mes}",
+      "en": "Take better care of my body by {mes}"
+    },
+    "habitos": [
+      {
+        "titulo": {
+          "pt-BR": "Caminhar 30 minutos",
+          "en": "Walk for 30 minutes"
+        },
+        "frequencia": "semanal",
+        "vezesPorPeriodo": 3
+      },
+      {
+        "titulo": {
+          "pt-BR": "Beber água ao acordar",
+          "en": "Drink water when I wake up"
+        },
+        "frequencia": "diaria",
+        "vezesPorPeriodo": 1
+      },
+      {
+        "titulo": {
+          "pt-BR": "Dormir no mesmo horário",
+          "en": "Go to bed at a steady time"
+        },
+        "frequencia": "semanal",
+        "vezesPorPeriodo": 5
+      }
+    ],
+    "tarefas": [
+      {
+        "titulo": {
+          "pt-BR": "Marcar um check-up",
+          "en": "Book a check-up"
+        },
+        "prazoDias": 14
+      }
+    ],
+    "marcos": [
+      {
+        "titulo": {
+          "pt-BR": "Primeiro mês cumprido",
+          "en": "First month done"
+        },
+        "fracaoDoPrazo": 0.25
+      },
+      {
+        "titulo": {
+          "pt-BR": "Metade do caminho",
+          "en": "Halfway there"
+        },
+        "fracaoDoPrazo": 0.5
+      },
+      {
+        "titulo": {
+          "pt-BR": "Mais energia no dia a dia",
+          "en": "More energy in daily life"
+        },
+        "fracaoDoPrazo": 1.0
+      }
+    ],
+    "afirmacoes": [
+      {
+        "pt-BR": "Meu corpo fica mais forte a cada dia.",
+        "en": "My body grows stronger every day."
+      },
+      {
+        "pt-BR": "Eu escolho alimentos que me fazem bem.",
+        "en": "I choose food that nourishes me."
+      },
+      {
+        "pt-BR": "Eu me movimento com alegria.",
+        "en": "I move with joy."
+      },
+      {
+        "pt-BR": "Eu descanso quando meu corpo pede.",
+        "en": "I rest when my body asks for it."
+      },
+      {
+        "pt-BR": "Cada cuidado comigo conta.",
+        "en": "Every bit of self-care counts."
+      }
+    ]
+  },
+  "receitas": [
+    {
+      "id": "health_body.emagrecer",
+      "palavras": {
+        "pt-BR": [
+          "emagrec",
+          "perder peso",
+          "perder",
+          "peso",
+          "barriga",
+          "gordura",
+          "secar",
+          "quilos",
+          "kilos",
+          "emagrecimento",
+          "definir o corpo",
+          "abdomen"
+        ],
+        "en": [
+          "lose weight",
+          "weight loss",
+          "weight",
+          "slim",
+          "lighter",
+          "belly",
+          "fat",
+          "pounds",
+          "kilos",
+          "drop"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "health_body.food",
+          "peso": 3
+        },
+        {
+          "id": "health_body.movement",
+          "peso": 2
+        },
+        {
+          "id": "health_body.energy",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "peso",
+      "apelido": {
+        "pt-BR": "Corpo leve",
+        "en": "Lighter"
+      },
+      "meta": {
+        "pt-BR": "Perder {valor} com saúde até {mes}",
+        "en": "Lose {valor} in a healthy way by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Cuidar do meu peso com saúde até {mes}",
+        "en": "Care for my weight in a healthy way by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Caminhar 30 minutos",
+            "en": "Walk for 30 minutes"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 3
+        },
+        {
+          "titulo": {
+            "pt-BR": "Colocar uma verdura ou fruta em cada refeição principal",
+            "en": "Add a vegetable or fruit to each main meal"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Beber um copo de água ao acordar",
+            "en": "Drink a glass of water when I wake up"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Marcar uma consulta para conversar sobre alimentação",
+            "en": "Book an appointment to talk about nutrition"
+          },
+          "prazoDias": 14
+        },
+        {
+          "titulo": {
+            "pt-BR": "Planejar as refeições da semana",
+            "en": "Plan the week's meals"
+          },
+          "prazoDias": 7
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Rotina de caminhada criada",
+            "en": "Walking routine set"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Alimentação mais leve no dia a dia",
+            "en": "Lighter eating in daily life"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Mais energia e disposição",
+            "en": "More energy and drive"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Corpo mais leve, no meu ritmo",
+            "en": "A lighter body, at my own pace"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Meu corpo fica mais leve e forte a cada dia.",
+          "en": "My body grows lighter and stronger every day."
+        },
+        {
+          "pt-BR": "Eu escolho alimentos que me fazem bem.",
+          "en": "I choose food that nourishes me."
+        },
+        {
+          "pt-BR": "Eu cuido do meu corpo com respeito e carinho.",
+          "en": "I care for my body with respect and kindness."
+        },
+        {
+          "pt-BR": "Eu me movimento porque gosto de me sentir bem.",
+          "en": "I move because I like how it makes me feel."
+        },
+        {
+          "pt-BR": "Cada escolha de hoje é um passo de cuidado comigo.",
+          "en": "Every choice today is a step of care for myself."
+        },
+        {
+          "pt-BR": "Eu respeito o meu ritmo e sigo em frente.",
+          "en": "I honor my pace and keep moving forward."
+        }
+      ]
+    },
+    {
+      "id": "health_body.massa",
+      "palavras": {
+        "pt-BR": [
+          "massa",
+          "musculo",
+          "muscul",
+          "forca",
+          "academia",
+          "treino",
+          "hipertrofia",
+          "malhar",
+          "ganhar peso",
+          "definicao",
+          "marombar",
+          "musculacao",
+          "barras",
+          "flexao"
+        ],
+        "en": [
+          "muscle",
+          "strength",
+          "gym",
+          "workout",
+          "lift",
+          "lifting",
+          "gain weight",
+          "bulk",
+          "stronger",
+          "push-up",
+          "pushup",
+          "pull-up"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "health_body.movement",
+          "peso": 3
+        },
+        {
+          "id": "health_body.food",
+          "peso": 2
+        },
+        {
+          "id": "health_body.rest",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "peso",
+      "apelido": {
+        "pt-BR": "Mais força",
+        "en": "Stronger"
+      },
+      "meta": {
+        "pt-BR": "Ganhar {valor} de massa com saúde até {mes}",
+        "en": "Gain {valor} of muscle in a healthy way by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Ficar mais forte até {mes}",
+        "en": "Get stronger by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Treinar força",
+            "en": "Do a strength workout"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 3
+        },
+        {
+          "titulo": {
+            "pt-BR": "Comer uma fonte de proteína em cada refeição",
+            "en": "Include protein in each meal"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Dormir o suficiente para o corpo se recuperar",
+            "en": "Sleep enough for my body to recover"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Definir um plano de treino simples, de preferência com orientação",
+            "en": "Set a simple training plan, ideally with guidance"
+          },
+          "prazoDias": 7
+        },
+        {
+          "titulo": {
+            "pt-BR": "Marcar um dia fixo de treino na agenda",
+            "en": "Block fixed training days in my calendar"
+          },
+          "prazoDias": 3
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Rotina de treino firme",
+            "en": "Training routine in place"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Primeiros ganhos de força",
+            "en": "First strength gains"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Mais carga e mais confiança",
+            "en": "More weight, more confidence"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Corpo mais forte",
+            "en": "A stronger body"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Meu corpo fica mais forte a cada treino.",
+          "en": "My body grows stronger with every workout."
+        },
+        {
+          "pt-BR": "Eu cumpro as promessas que faço a mim.",
+          "en": "I keep the promises I make to myself."
+        },
+        {
+          "pt-BR": "Eu dou ao meu corpo o que ele precisa para crescer.",
+          "en": "I give my body what it needs to grow."
+        },
+        {
+          "pt-BR": "Eu aprecio a força que construo.",
+          "en": "I appreciate the strength I build."
+        },
+        {
+          "pt-BR": "Descansar também faz parte do meu progresso.",
+          "en": "Rest is part of my progress too."
+        },
+        {
+          "pt-BR": "Eu sou constante, e a constância me traz resultado.",
+          "en": "I am consistent, and consistency carries me forward."
+        }
+      ]
+    },
+    {
+      "id": "health_body.correr",
+      "palavras": {
+        "pt-BR": [
+          "corr",
+          "corrida",
+          "maratona",
+          "caminhad",
+          "pedalar",
+          "ciclismo",
+          "natacao",
+          "nadar",
+          "triatlo",
+          "exercicio",
+          "exercit",
+          "atividade fisica",
+          "pilates",
+          "danca",
+          "esporte",
+          "5k",
+          "10k",
+          "trilha"
+        ],
+        "en": [
+          "run",
+          "running",
+          "marathon",
+          "walk",
+          "walking",
+          "cycling",
+          "swim",
+          "swimming",
+          "exercise",
+          "workout",
+          "fitness",
+          "active",
+          "sport",
+          "dance",
+          "hike",
+          "5k",
+          "10k"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "health_body.movement",
+          "peso": 3
+        },
+        {
+          "id": "health_body.energy",
+          "peso": 2
+        }
+      ],
+      "tipoNumero": "distancia",
+      "apelido": {
+        "pt-BR": "Movimento",
+        "en": "Moving"
+      },
+      "meta": {
+        "pt-BR": "Chegar a {valor} de corrida ou caminhada até {mes}",
+        "en": "Reach {valor} of running or walking by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Colocar movimento na minha rotina até {mes}",
+        "en": "Make movement part of my routine by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Me exercitar por 30 minutos",
+            "en": "Exercise for 30 minutes"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 3
+        },
+        {
+          "titulo": {
+            "pt-BR": "Alongar por 5 minutos",
+            "en": "Stretch for 5 minutes"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Subir um pouco o ritmo ou a distância",
+            "en": "Raise my pace or distance a little"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Escolher o tipo de movimento que eu mais gosto",
+            "en": "Pick the kind of movement I enjoy most"
+          },
+          "prazoDias": 3
+        },
+        {
+          "titulo": {
+            "pt-BR": "Separar um tênis e uma roupa confortável",
+            "en": "Set out comfortable shoes and clothes"
+          },
+          "prazoDias": 3
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Três semanas seguidas de movimento",
+            "en": "Three weeks of steady movement"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Primeira meta de distância alcançada",
+            "en": "First distance goal reached"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Fôlego e disposição maiores",
+            "en": "More stamina and energy"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Meta de movimento conquistada",
+            "en": "Movement goal reached"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu me movimento com alegria.",
+          "en": "I move with joy."
+        },
+        {
+          "pt-BR": "Meu corpo agradece cada passo que eu dou.",
+          "en": "My body thanks me for every step I take."
+        },
+        {
+          "pt-BR": "Eu ganho fôlego e energia a cada semana.",
+          "en": "My stamina and energy grow every week."
+        },
+        {
+          "pt-BR": "Eu escolho me movimentar, mesmo nos dias difíceis.",
+          "en": "I choose to move, even on the hard days."
+        },
+        {
+          "pt-BR": "Eu aproveito o caminho tanto quanto a chegada.",
+          "en": "I enjoy the road as much as the finish line."
+        },
+        {
+          "pt-BR": "Pequenos treinos somam grandes mudanças.",
+          "en": "Small workouts add up to big changes."
+        }
+      ]
+    },
+    {
+      "id": "health_body.alimentacao",
+      "palavras": {
+        "pt-BR": [
+          "aliment",
+          "comer",
+          "comida",
+          "dieta",
+          "reeducacao",
+          "acucar",
+          "doce",
+          "refrigerante",
+          "fast food",
+          "ultraprocessad",
+          "cozinhar",
+          "marmita",
+          "nutricao",
+          "nutricionista",
+          "saudavel",
+          "refeicao",
+          "jejum"
+        ],
+        "en": [
+          "eat",
+          "eating",
+          "food",
+          "diet",
+          "sugar",
+          "soda",
+          "junk",
+          "cook",
+          "cooking",
+          "meal",
+          "meals",
+          "nutrition",
+          "healthy"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "health_body.food",
+          "peso": 3
+        },
+        {
+          "id": "health_body.energy",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Alimentação",
+        "en": "Nourishing"
+      },
+      "meta": {
+        "pt-BR": "Me alimentar com mais cuidado até {mes}",
+        "en": "Eat with more care by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Me alimentar com mais cuidado até {mes}",
+        "en": "Eat with more care by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Preparar uma refeição em casa",
+            "en": "Cook a meal at home"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 4
+        },
+        {
+          "titulo": {
+            "pt-BR": "Beber água ao longo do dia",
+            "en": "Drink water through the day"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Comer sem pressa, sem tela",
+            "en": "Eat slowly, away from screens"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Fazer uma lista de compras com alimentos que me fazem bem",
+            "en": "Make a shopping list of foods that do me good"
+          },
+          "prazoDias": 3
+        },
+        {
+          "titulo": {
+            "pt-BR": "Montar o cardápio da semana",
+            "en": "Plan the week's menu"
+          },
+          "prazoDias": 7
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Primeira semana de refeições planejadas",
+            "en": "First week of planned meals"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Cozinhar virou rotina",
+            "en": "Cooking became routine"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Mais disposição depois das refeições",
+            "en": "More energy after meals"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Alimentação que me faz bem",
+            "en": "Eating that does me good"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu escolho alimentos que me fazem bem.",
+          "en": "I choose food that nourishes me."
+        },
+        {
+          "pt-BR": "Eu como com atenção e sem culpa.",
+          "en": "I eat with attention and without guilt."
+        },
+        {
+          "pt-BR": "Eu aprecio cada refeição.",
+          "en": "I enjoy each meal."
+        },
+        {
+          "pt-BR": "Eu cuido de mim também na cozinha.",
+          "en": "I take care of myself in the kitchen too."
+        },
+        {
+          "pt-BR": "Eu escuto a fome e a saciedade do meu corpo.",
+          "en": "I listen to my body's hunger and fullness."
+        },
+        {
+          "pt-BR": "Um passo de cada vez, eu crio hábitos que duram.",
+          "en": "One step at a time, I build habits that last."
+        }
+      ]
+    },
+    {
+      "id": "health_body.sono",
+      "palavras": {
+        "pt-BR": [
+          "sono",
+          "dormir",
+          "dorm",
+          "insonia",
+          "descans",
+          "cansad",
+          "acordar cedo",
+          "madrugar",
+          "rotina de sono",
+          "cochil",
+          "travesseiro",
+          "acordo"
+        ],
+        "en": [
+          "sleep",
+          "sleeping",
+          "insomnia",
+          "rest",
+          "tired",
+          "wake up early",
+          "bedtime",
+          "nap",
+          "rested",
+          "exhausted"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "health_body.rest",
+          "peso": 3
+        },
+        {
+          "id": "health_body.energy",
+          "peso": 2
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Bom sono",
+        "en": "Good sleep"
+      },
+      "meta": {
+        "pt-BR": "Ter noites mais tranquilas até {mes}",
+        "en": "Have calmer nights by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Ter noites mais tranquilas até {mes}",
+        "en": "Have calmer nights by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Deitar sempre no mesmo horário",
+            "en": "Go to bed at the same time"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Desligar as telas 30 minutos antes de dormir",
+            "en": "Switch off screens 30 minutes before bed"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Respirar fundo por 3 minutos antes de deitar",
+            "en": "Take 3 minutes of deep breathing before bed"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Deixar o quarto escuro, fresco e arrumado",
+            "en": "Make my bedroom dark, cool and tidy"
+          },
+          "prazoDias": 7
+        },
+        {
+          "titulo": {
+            "pt-BR": "Conversar com um profissional se o sono não melhorar",
+            "en": "Talk to a professional if my sleep doesn't improve"
+          },
+          "prazoDias": 30
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Horário fixo criado",
+            "en": "A steady bedtime set"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Noites mais tranquilas",
+            "en": "Calmer nights"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Acordando com mais disposição",
+            "en": "Waking up more refreshed"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Sono que me renova",
+            "en": "Sleep that restores me"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu descanso quando meu corpo pede.",
+          "en": "I rest when my body asks for it."
+        },
+        {
+          "pt-BR": "Minhas noites me renovam.",
+          "en": "My nights restore me."
+        },
+        {
+          "pt-BR": "Eu solto o dia e permito que o corpo relaxe.",
+          "en": "I let go of the day and allow my body to relax."
+        },
+        {
+          "pt-BR": "Eu mereço descansar sem culpa.",
+          "en": "I deserve to rest without guilt."
+        },
+        {
+          "pt-BR": "Eu crio um fim de dia tranquilo para mim.",
+          "en": "I create a peaceful end of day for myself."
+        },
+        {
+          "pt-BR": "Acordo com mais energia a cada semana.",
+          "en": "I wake up with more energy each week."
+        }
+      ]
+    },
+    {
+      "id": "health_body.energia",
+      "palavras": {
+        "pt-BR": [
+          "energia",
+          "disposicao",
+          "ansiedade",
+          "estress",
+          "stress",
+          "cansaco",
+          "calma",
+          "relax",
+          "saude mental",
+          "mente",
+          "bem-estar",
+          "bem estar",
+          "respirar",
+          "meditar para",
+          "foco",
+          "motivacao fisica",
+          "autocuidado",
+          "cuidar de mim"
+        ],
+        "en": [
+          "energy",
+          "stress",
+          "stressed",
+          "anxiety",
+          "anxious",
+          "calm",
+          "burnout",
+          "wellbeing",
+          "well-being",
+          "self-care",
+          "selfcare",
+          "relax",
+          "drained",
+          "focus"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "health_body.energy",
+          "peso": 3
+        },
+        {
+          "id": "health_body.rest",
+          "peso": 2
+        },
+        {
+          "id": "health_body.movement",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Energia",
+        "en": "Energy"
+      },
+      "meta": {
+        "pt-BR": "Ter mais energia e calma no dia a dia até {mes}",
+        "en": "Have more energy and calm in my days by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Ter mais energia e calma no dia a dia até {mes}",
+        "en": "Have more energy and calm in my days by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Respirar fundo por 3 minutos",
+            "en": "Take 3 minutes of deep breathing"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Fazer uma pausa sem tela no meio do dia",
+            "en": "Take a screen-free break midday"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Fazer algo só por mim",
+            "en": "Do something just for me"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 2
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Listar o que mais me cansa e o que me dá energia",
+            "en": "List what drains me and what gives me energy"
+          },
+          "prazoDias": 7
+        },
+        {
+          "titulo": {
+            "pt-BR": "Escolher um momento do dia só meu",
+            "en": "Choose a moment of the day that is only mine"
+          },
+          "prazoDias": 3
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Pausas no dia viraram hábito",
+            "en": "Daily breaks became a habit"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Menos peso na rotina",
+            "en": "A lighter routine"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Mais calma no meu dia",
+            "en": "More calm in my day"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Energia que dura o dia todo",
+            "en": "Energy that lasts all day"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu tenho energia para os momentos que importam.",
+          "en": "I have energy for the moments that matter."
+        },
+        {
+          "pt-BR": "Eu respiro fundo e volto para o meu centro.",
+          "en": "I breathe deeply and return to my center."
+        },
+        {
+          "pt-BR": "Eu me permito pausar.",
+          "en": "I allow myself to pause."
+        },
+        {
+          "pt-BR": "Eu cuido da minha mente com a mesma atenção que cuido do meu corpo.",
+          "en": "I care for my mind as carefully as my body."
+        },
+        {
+          "pt-BR": "Cada cuidado comigo conta.",
+          "en": "Every bit of self-care counts."
+        },
+        {
+          "pt-BR": "Eu escolho a calma, mesmo no meio da correria.",
+          "en": "I choose calm, even in the middle of the rush."
+        }
+      ]
+    },
+    {
+      "id": "health_body.checkup",
+      "palavras": {
+        "pt-BR": [
+          "check-up",
+          "checkup",
+          "consulta",
+          "exame",
+          "medico",
+          "dentista",
+          "dermato",
+          "ginecolog",
+          "urolog",
+          "cardio",
+          "prevenc",
+          "cuidar da saude",
+          "saude",
+          "tratamento",
+          "fisioterap"
+        ],
+        "en": [
+          "check-up",
+          "checkup",
+          "doctor",
+          "appointment",
+          "exam",
+          "dentist",
+          "preventive",
+          "physical therapy",
+          "health",
+          "medical"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "health_body.energy",
+          "peso": 2
+        },
+        {
+          "id": "health_body.movement",
+          "peso": 2
+        },
+        {
+          "id": "health_body.rest",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Cuidar da saúde",
+        "en": "Health care"
+      },
+      "meta": {
+        "pt-BR": "Colocar meus cuidados de saúde em dia até {mes}",
+        "en": "Catch up on my health care by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Colocar meus cuidados de saúde em dia até {mes}",
+        "en": "Catch up on my health care by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Anotar como me senti na semana, para levar à consulta",
+            "en": "Note how I felt this week, to bring to my appointment"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Tomar os cuidados que o profissional indicou",
+            "en": "Follow the care my doctor recommended"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Anotar como me senti no dia",
+            "en": "Note how I felt today"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 2
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Marcar as consultas e os exames que estão atrasados",
+            "en": "Book the appointments and tests I am due for"
+          },
+          "prazoDias": 14
+        },
+        {
+          "titulo": {
+            "pt-BR": "Juntar os documentos e resultados de saúde em uma pasta",
+            "en": "Gather my health documents and results in one folder"
+          },
+          "prazoDias": 14
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Consultas marcadas",
+            "en": "Appointments booked"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Exames feitos",
+            "en": "Tests done"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Orientações do profissional na rotina",
+            "en": "My doctor's guidance built into my routine"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Saúde em dia",
+            "en": "Health care up to date"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu cuido da minha saúde com atenção e constância.",
+          "en": "I care for my health with attention and consistency."
+        },
+        {
+          "pt-BR": "Cuidar de mim é prioridade.",
+          "en": "Taking care of myself is a priority."
+        },
+        {
+          "pt-BR": "Eu escuto os sinais do meu corpo.",
+          "en": "I listen to my body's signals."
+        },
+        {
+          "pt-BR": "Eu busco ajuda quando preciso, e isso é força.",
+          "en": "I ask for help when I need it, and that is strength."
+        },
+        {
+          "pt-BR": "Cada consulta é um gesto de carinho comigo.",
+          "en": "Every appointment is an act of kindness toward myself."
+        },
+        {
+          "pt-BR": "Meu corpo merece cuidado, hoje e sempre.",
+          "en": "My body deserves care, today and always."
+        }
+      ]
+    },
+    {
+      "id": "health_body.flex",
+      "palavras": {
+        "pt-BR": [
+          "alongar",
+          "alongamento",
+          "flexibilidade",
+          "postura",
+          "coluna",
+          "dor nas",
+          "dor no",
+          "dor de",
+          "mobilidade",
+          "yoga para",
+          "mexer o corpo",
+          "rigidez",
+          "pescoco",
+          "ombros"
+        ],
+        "en": [
+          "stretch",
+          "stretching",
+          "flexibility",
+          "posture",
+          "back pain",
+          "neck",
+          "shoulders",
+          "mobility",
+          "stiff",
+          "sore",
+          "aches"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "health_body.movement",
+          "peso": 3
+        },
+        {
+          "id": "health_body.rest",
+          "peso": 1
+        },
+        {
+          "id": "health_body.energy",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Corpo solto",
+        "en": "Loose body"
+      },
+      "meta": {
+        "pt-BR": "Ter um corpo mais solto e sem tensão até {mes}",
+        "en": "Have a looser, more relaxed body by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Ter um corpo mais solto e sem tensão até {mes}",
+        "en": "Have a looser, more relaxed body by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Alongar por 10 minutos",
+            "en": "Stretch for 10 minutes"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Levantar e me mexer a cada hora de trabalho",
+            "en": "Stand up and move every hour of work"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Fazer uma aula ou um treino de mobilidade",
+            "en": "Do a mobility class or session"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 2
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Ajeitar a cadeira e a tela para uma postura confortável",
+            "en": "Adjust my chair and screen for a comfortable posture"
+          },
+          "prazoDias": 7
+        },
+        {
+          "titulo": {
+            "pt-BR": "Conversar com um profissional se a dor continuar",
+            "en": "Talk to a professional if the pain continues"
+          },
+          "prazoDias": 21
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Alongamento virou parte do dia",
+            "en": "Stretching became part of my day"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Menos tensão no corpo",
+            "en": "Less tension in my body"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Movimentos mais livres",
+            "en": "Freer movement"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Corpo mais solto",
+            "en": "A looser body"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Meu corpo se solta e relaxa a cada alongamento.",
+          "en": "My body loosens and relaxes with every stretch."
+        },
+        {
+          "pt-BR": "Eu me movimento com leveza.",
+          "en": "I move with ease."
+        },
+        {
+          "pt-BR": "Eu escuto o meu corpo e respeito os seus limites.",
+          "en": "I listen to my body and respect its limits."
+        },
+        {
+          "pt-BR": "Eu dedico alguns minutos por dia ao meu bem-estar.",
+          "en": "I give a few minutes each day to my wellbeing."
+        },
+        {
+          "pt-BR": "Cada respiração solta uma tensão.",
+          "en": "Every breath releases a little tension."
+        },
+        {
+          "pt-BR": "Eu me cuido com gentileza.",
+          "en": "I care for myself with gentleness."
+        }
+      ]
+    }
+  ]
+}
