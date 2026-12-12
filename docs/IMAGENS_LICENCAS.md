@@ -114,6 +114,8 @@ As fotos do Unsplash não podem ir embutidas. Três jeitos de ter esse pacote, e
 
 ## Rascunho do e-mail ao Unsplash (você envia, se aprovar)
 
+**Enviado em 12/12/2026** para api@unsplash.com, da conta da Vanessa, assinado "Vanessa Batista". Aguardando resposta. Decisão 42: na 1.0 a fonte principal é o pacote próprio; o Unsplash fica para depois, se aprovarem.
+
 ```
 To: api@unsplash.com
 Subject: API use case check before integration – vision board app (iOS)

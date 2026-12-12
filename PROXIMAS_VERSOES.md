@@ -6,7 +6,7 @@ Nada de uma versão começa antes de a anterior ir para a Apple.
 Estrutura em 4 abas: Vision Board · Metas · Visualizações · Perfil (decisão 12; docs/ESTRUTURA_DO_APP.md).
 Proposta da pesquisa (PESQUISA_MERCADO.md §8), com as decisões de 10/12. **A lista final depende da aprovação da Vanessa.**
 - Onboarding com quiz curto, que gera o 1º mural e a 1ª meta.
-- Murais por área da vida: fotos próprias + busca em banco de imagens (decisão 11) + pacote inicial próprio.
+- Murais por área da vida: fotos da própria pessoa + pacote próprio de imagens (decisão 42).
 - Metas: sonho → meta (90 dias ou anual) → plano de ação (hábitos e tarefas), aba "Hoje" e revisão semanal (decisão 16).
 - Murais montados pela IA a partir das metas, com grupos de imagens por área e por fé (decisão 13).
 - Imagens + afirmações trocando na tela: Photo Shuffle com imagens compostas e widget da tela inicial (decisão 14).
@@ -42,4 +42,5 @@ Proposta da pesquisa (PESQUISA_MERCADO.md §8), com as decisões de 10/12. **A l
 - Imagens de mural geradas por IA → substituídas por banco de imagens (decisão 11).
 - Plano semanal → fora: queima confiança; a receita da categoria vem do anual.
 
+- Busca de fotos do Unsplash dentro do app: depende da resposta do Unsplash ao e-mail de 12/12/2026 e de um servidor pequeno para guardar a chave (decisão 42).
 - Editor de mural (trocar imagem, frase e ordem dentro de um mural): o botão "Editar" saiu na rodada 4e porque não havia editor (12/12/2026).

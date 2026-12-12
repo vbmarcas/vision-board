@@ -154,3 +154,6 @@ Rodada 4b revisada (181 testes, Mac verde 48759579795). Vanessa pediu as ações
 
 ## 12/12/2026 · Pronto para o iPhone
 Vanessa: "Faça tudo o que ainda está pendente!" e "para testar no iphone na verdade". Decisões 39 (Auditor) e 40 (1ª instalação pelo Mac do namorado, com cabo). Rodada 4d: assinatura automática no Personal e no Release, equipe num arquivo local fora do git, esquema "Lumea no iPhone", guia `App/INSTALAR_NO_IPHONE.md`; Mac verde 48934651034, com montagem para iPhone de verdade. Auditor (1ª passagem): nenhum segredo, nenhum achado alto, 6 médios. Redator R7-R10: frase de privacidade, textos da revisão, rascunho da política e do rótulo da loja. Rodada 4e corrigiu os médios e 6 baixos (Mac verde 48937274177; 187 testes). Roteiro de teste para ela: `docs/TESTE_NO_IPHONE.md`. Esperando dela: widget com a meta na tela bloqueada, ajustes do GitHub, verificação em duas etapas, dados da política.
+
+## 12/12/2026 · GitHub, privacidade e imagens (decisões 41 e 42)
+Widget discreto na tela bloqueada aprovado (vai ao Programador). Os ajustes do GitHub não existem no plano gratuito; nada mudou. Verificação em duas etapas e política de privacidade ficaram para depois (a política, na rodada 5). E-mail ao Unsplash enviado da conta dela; a 1.0 usa o pacote próprio de imagens e o Unsplash fica para depois, se aprovarem.

@@ -165,6 +165,12 @@ A numeração nunca reinicia. Decisão que muda é riscada e aponta para a nova.
     - Verificação em duas etapas: a Vanessa preferiu não ligar agora ("Não quero fazer verificação de duas etapas agora"). Fica em aberto.
     - Política de privacidade (responsável, e-mail de contato, parágrafo da LGPD) fica para a rodada 5. Não é preciso para instalar no iPhone; é preciso antes de enviar à Apple.
 
+42. **Imagens da 1.0: pacote próprio; Unsplash consultado e adiado** (Vanessa, 12/12/2026; ajusta a 11). Ela perguntou "Esse é o melhor caminho?" e respondeu "Sim, enviar" à recomendação do Gerente.
+    - Fonte principal das imagens da 1.0: o pacote próprio (gerado uma vez, escolhido a dedo, sem rostos), junto com as fotos da própria pessoa. Funciona sem internet e sem servidor, e libera o papel de parede e o Photo Shuffle.
+    - Motivo: o Unsplash exige servidor para guardar a chave (e a 36 deixou o app sem servidor), só funciona com internet e as regras dele proíbem "aplicativos de papel de parede".
+    - E-mail ao Unsplash enviado em 12/12/2026, da conta da Vanessa para api@unsplash.com, com o rascunho de docs/IMAGENS_LICENCAS.md. Se responderem que sim, a busca no Unsplash entra numa versão seguinte, como extra.
+    - Tamanho e custo do pacote maior (por subtema): a definir. A estimativa do Gerente, não pesquisada, é de algumas centenas de dólares para cerca de 1.500 imagens.
+
 ## Em aberto
 - Verificação em duas etapas no GitHub da Vanessa e na conta da Apple do namorado (ela adiou em 12/12/2026).
 - Ícone do app (hoje vazio): esboços para a Vanessa aprovar antes da loja.
