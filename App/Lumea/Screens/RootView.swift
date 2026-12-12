@@ -101,10 +101,14 @@ struct DemoScreenView: View {
             PlayerView(topic: .area(.finances), title: String(localized: "O dia da conquista"), length: .seven, photoKey: "sea")
         case .you: MainView(tab: .you)
         case .homeWidgets: HomeWidgetsPreview()
+        case .homeWidgetsHidden: HomeWidgetsPreview(hidden: true)
         case .lockScreen: LockScreenPreview()
+        case .lockWidgets: LockWidgetsPreview()
+        case .lockWidgetsHidden: LockWidgetsPreview(hidden: true)
         case .newGoalForm: NewGoalFlow(start: .plan, onSaved: { _ in }, onClose: {}) // botoes.py: só a foto 22
         case .review: WeeklyReviewFlow()
         case .reviewAdjust: WeeklyReviewFlow(start: .adjust, motive: "tempo")
+        case .reviewDone: WeeklyReviewFlow(start: .done)
         }
     }
 }

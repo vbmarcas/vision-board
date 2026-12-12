@@ -198,11 +198,14 @@ struct PaywallScreen: View {
                     GlassCircleButton(systemImage: "xmark", label: "Fechar", size: 40, action: onClose)
                 }
                 .padding(.top, 6)
+                // Os espaços entre os blocos encolhem na tela baixa (iPhone SE em EN), para os três links de
+                // baixo caberem inteiros com a tela parada (rodada 4f). O texto e o preço não diminuem.
+                Spacer(minLength: 12).frame(maxHeight: 26)
                 Text("Murais novos todo dia, para todas as suas metas")
                     .font(Typo.serif(29))
                     .foregroundStyle(Palette.ink)
                     .fixedSize(horizontal: false, vertical: true)
-                    .padding(.top, 26)
+                Spacer(minLength: 16).frame(maxHeight: 48)
                 VStack(alignment: .leading, spacing: 12) {
                     timelineRow("sparkle", "Hoje", "Tudo liberado")
                     // A promessa do aviso só aparece quando ele vai ser agendado (TrialReminder, rodada 4e).
@@ -213,9 +216,8 @@ struct PaywallScreen: View {
                     }
                     timelineRow("star", "Dia 7", "Cobrança de \(prices.annual ?? dash). Cancele antes, se quiser")
                 }
-                .padding(.top, 48)
-                Spacer(minLength: 16)
-                VStack(spacing: 14) {
+                Spacer(minLength: 18) // o selo "Mais escolhido" sobe uns 10 pontos acima do cartão
+                VStack(spacing: 12) {
                     planOption(title: "Anual", price: prices.annual ?? dash,
                                detail: trial ? "7 dias grátis · \(prices.annualPerMonth ?? dash) por mês"
                                              : "\(prices.annualPerMonth ?? dash) por mês",
@@ -223,7 +225,7 @@ struct PaywallScreen: View {
                     planOption(title: "Mensal", price: prices.monthly ?? dash, detail: "sem teste grátis",
                                selected: !annual, tag: nil) { annual = false }
                 }
-                Spacer(minLength: 16)
+                Spacer(minLength: 12)
                 VStack(spacing: 6) {
                     if let message {
                         Text(message).font(Typo.sans(12)).foregroundStyle(Palette.muted)
@@ -245,8 +247,9 @@ struct PaywallScreen: View {
                     .foregroundStyle(Palette.muted)
                     .tint(Palette.muted)
                     .frame(maxWidth: .infinity)
+                    .fixedSize(horizontal: false, vertical: true)
                 }
-                .padding(.bottom, 4)
+                .padding(.bottom, 8)
             }
             .padding(.horizontal, 22)
         }

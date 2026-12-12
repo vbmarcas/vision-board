@@ -12,38 +12,49 @@ struct YouView: View {
     @Environment(\.openURL) private var openURL
 
     var body: some View {
+        // Tela baixa (iPhone SE): linhas mais justas, para a última linha (Privacidade) caber inteira acima
+        // das abas com a tela parada (rodada 4f, aviso de foto 2 da 4e).
+        GeometryReader { proxy in
+            content(short: proxy.size.height < 700)
+        }
+        .background(Palette.background)
+    }
+
+    private func content(short: Bool) -> some View {
         ScrollView(showsIndicators: false) {
-            VStack(alignment: .leading, spacing: 14) {
+            VStack(alignment: .leading, spacing: short ? 10 : 14) {
                 Text("Você").font(Typo.serif(32)).foregroundStyle(Palette.ink).padding(.horizontal, 4)
                 Button { if model.plan == .free { showPaywall = true } } label: { subscriptionCard }
                     .buttonStyle(.plain)
                 VStack(spacing: 0) {
-                    Button(action: remindersTapped) { row("bell", "Lembretes", value: remindersValue) }
+                    Button(action: remindersTapped) { row("bell", "Lembretes", value: remindersValue, short: short) }
                         .buttonStyle(.plain)
                     if model.remindersRefused { remindersOff }
-                    Button { showGuide = true } label: { row("lock", "Tela de bloqueio", value: String(localized: "Ativa")) }
+                    Button { showGuide = true } label: {
+                        row("lock", "Tela de bloqueio", value: String(localized: "Ativa"), short: short)
+                    }
                         .buttonStyle(.plain)
-                    Button { showWidgets = true } label: { row("square.grid.2x2", "Widgets") }
+                    Button { showWidgets = true } label: { row("square.grid.2x2", "Widgets", short: short) }
                         .buttonStyle(.plain)
-                    row("mic", "Minha voz", value: String(localized: "3 gravações"), last: true)
+                    row("mic", "Minha voz", value: String(localized: "3 gravações"), last: true, short: short)
                 }
                 .padding(.horizontal, 16)
                 .card()
                 VStack(spacing: 0) {
                     Button { choosingReviewDay = true } label: {
-                        row("target", "Revisões", value: String(localized: "Semanal · \(reviewDayName)"))
+                        row("target", "Revisões", value: String(localized: "Semanal · \(reviewDayName)"), short: short)
                     }
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("voce.revisoes")
                     row("icloud", "iCloud", value: CloudSync.isAvailable ? String(localized: "Sincronizado")
-                                                                         : String(localized: "Em breve"))
+                                                                         : String(localized: "Em breve"), short: short)
                     privacyRow
                 }
                 .padding(.horizontal, 16)
                 .card()
             }
             .padding(.horizontal, 18)
-            .padding(.top, 10)
+            .padding(.top, short ? 4 : 10)
             .padding(.bottom, Metrics.tabBarClearance)
         }
         .background(Palette.background)
@@ -166,7 +177,8 @@ struct YouView: View {
         .accessibilityElement(children: .combine)
     }
 
-    private func row(_ icon: String, _ title: LocalizedStringKey, value: String? = nil, last: Bool = false) -> some View {
+    private func row(_ icon: String, _ title: LocalizedStringKey, value: String? = nil, last: Bool = false,
+                     short: Bool = false) -> some View {
         HStack(spacing: 14) {
             Image(systemName: icon).font(.system(size: 18, weight: .light)).foregroundStyle(Palette.accent).frame(width: 22)
             Text(title).font(Typo.sans(15, .medium)).foregroundStyle(Palette.ink)
@@ -176,7 +188,7 @@ struct YouView: View {
             }
             Image(systemName: "chevron.right").font(.system(size: 13, weight: .light)).foregroundStyle(Palette.handle)
         }
-        .frame(minHeight: 54)
+        .frame(minHeight: short ? 46 : 54)
         .contentShape(Rectangle())
         .overlay(alignment: .bottom) {
             if !last { Rectangle().fill(Palette.line).frame(height: 1) }
@@ -189,6 +201,8 @@ struct HomeWidgetsPreview: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     var showsClose = false
+    /// Como o iOS mostra com o iPhone bloqueado: some o que tem `.privacySensitive()` (decisão 41).
+    var hidden = false
 
     var body: some View {
         let day = WidgetDay.make(snapshot: model.snapshot, today: model.today)
@@ -222,6 +236,7 @@ struct HomeWidgetsPreview: View {
                 .accessibilityHidden(true)
                 Spacer(minLength: 0)
             }
+            .redacted(reason: hidden ? .privacy : [])
             .padding(.horizontal, 22)
             .padding(.top, 26)
             if showsClose {
@@ -233,6 +248,48 @@ struct HomeWidgetsPreview: View {
                 .offset(y: -6)
             }
         }
+    }
+}
+
+/// Os widgets da tela de bloqueio (Shared/LockViews.swift, o mesmo código do widget), para as fotos
+/// 21-widgets-bloqueio. Com `hidden`, como o iOS mostra com o iPhone bloqueado (decisão 41).
+struct LockWidgetsPreview: View {
+    @Environment(AppModel.self) private var model
+    var hidden = false
+
+    var body: some View {
+        let day = WidgetDay.make(snapshot: model.snapshot, today: model.today)
+        let board = model.todayBoard ?? model.snapshot.boards.first
+        ZStack {
+            if let board {
+                Collage(board: board, gap: 2, cornerRadius: 0, padding: 0).ignoresSafeArea()
+            }
+            Color.black.opacity(0.3).ignoresSafeArea()
+            VStack(spacing: 0) {
+                LockInlineView(day: day, language: model.language)
+                    .font(.system(size: 17, weight: .medium))
+                    .lineLimit(1)
+                Text(verbatim: "7:42").font(.system(size: 92, weight: .light)).tracking(-2)
+                HStack(spacing: 12) {
+                    LockCircularView(day: day)
+                        .frame(width: 72, height: 72)
+                        .background(.ultraThinMaterial, in: Circle())
+                    LockRectangularView(day: day, language: model.language)
+                        .padding(.horizontal, 10)
+                        .frame(width: 170, height: 72)
+                        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                }
+                .padding(.top, 8)
+                Spacer()
+            }
+            .padding(.horizontal, 24)
+            .padding(.top, 20)
+            .foregroundStyle(.white)
+            .tint(.white)
+            .environment(\.colorScheme, .dark)
+            .redacted(reason: hidden ? .privacy : [])
+        }
+        .statusBarHidden(true)
     }
 }
 

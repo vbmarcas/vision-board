@@ -2811,12 +2811,12 @@
         }
       }
     },
-    "Voltar aos murais": {
+    "Voltar às metas": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Back to boards"
+            "value": "Back to goals"
           }
         }
       }

@@ -326,7 +326,11 @@ struct WeeklyReviewFlow: View {
                           alignment: .center)
                 .padding(.top, 20)
         } bottom: {
-            WideButton(title: "Voltar aos murais") { dismiss() }
+            // A revisão abre em Metas desde a decisão 38, então o fim volta para lá (rodada 4f).
+            WideButton(title: "Voltar às metas") {
+                model.requestedTab = .goals
+                dismiss()
+            }
         }
     }
 }

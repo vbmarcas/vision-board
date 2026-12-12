@@ -3,6 +3,10 @@ import LumeaCore
 
 /// As telas dos widgets (item 18). O mesmo código desenha o widget de verdade e a prévia dentro do app
 /// (fotos 20 e 21), então a prévia nunca fica diferente do widget.
+///
+/// Widget discreto (decisão 41; auditor-1, achado 9): com o iPhone bloqueado, o iOS esconde o que tem
+/// `.privacySensitive()`: a afirmação, a área do foco, o texto da meta e a situação dela. Ficam o nome do
+/// widget, o mural, o enfeite e a contagem de ações. As fotos 20-widgets-escondidos mostram esse modo.
 
 /// Pequeno: o mural do dia.
 struct BoardWidgetView: View {
@@ -32,6 +36,7 @@ struct AffirmationWidgetView: View {
             if let text = day.affirmation {
                 Text(verbatim: text).font(Typo.serifItalic(15)).foregroundStyle(Palette.ink)
                     .lineLimit(4).minimumScaleFactor(0.8)
+                    .privacySensitive()
             } else {
                 OpenAppHint()
             }
@@ -63,12 +68,15 @@ struct FocusWidgetView: View {
                 if let area = day.focusArea {
                     Text("Foco: \(language.pick(area.name))").capsLabel(10, color: Palette.accent, tracking: 0.12)
                         .lineLimit(1)
+                        .privacySensitive()
                 }
                 if let goal = day.focusGoal {
                     Text(verbatim: goal.text).font(Typo.sans(13, .semibold)).foregroundStyle(Palette.ink).lineLimit(1)
+                        .privacySensitive()
                     ProgressLine(value: GoalTexts.progress(goal, today: day.day) ?? 0, height: 5)
                     Text(verbatim: GoalTexts.status(of: goal, today: day.day, language: language))
                         .font(Typo.sans(11)).foregroundStyle(Palette.muted)
+                        .privacySensitive()
                 } else {
                     OpenAppHint()
                 }

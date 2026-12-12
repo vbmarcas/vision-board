@@ -26,10 +26,14 @@ enum DemoScreen: String, CaseIterable {
     case player = "18-player"
     case you = "19-voce"
     case homeWidgets = "20-widgets"
+    case homeWidgetsHidden = "20-widgets-escondidos"
     case lockScreen = "21-tela-de-bloqueio"
+    case lockWidgets = "21-widgets-bloqueio"
+    case lockWidgetsHidden = "21-widgets-bloqueio-escondidos"
     case newGoalForm = "22-meta-nova-plano"
     case review = "23-revisao"
     case reviewAdjust = "24-revisao-ajustes"
+    case reviewDone = "25-revisao-fim"
 }
 
 enum DemoLaunch {

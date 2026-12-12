@@ -307,7 +307,7 @@ TRADUCOES = {
     '%lldx por mês': '%lldx a month',
     'Semana revista': 'Week reviewed',
     'Seu plano da próxima semana está pronto.': 'Your plan for next week is ready.',
-    'Voltar aos murais': 'Back to boards',
+    'Voltar às metas': 'Back to goals',
     'Semanal · %@': 'Weekly · %@',
     'Dia da revisão da semana': 'Weekly review day',
     # Rodada 4c: Metas primeiro (decisão 38).
