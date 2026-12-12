@@ -17,6 +17,11 @@ final class StoreService {
     private(set) var status: LumeaCore.SubscriptionStatus?
     /// Fim do teste ou da renovação atual.
     private(set) var expiration: Date?
+    /// Começo do teste grátis (o aviso do dia 5 conta daqui). `nil` fora do teste.
+    private(set) var trialStart: Date?
+    /// Renovação ligada? `nil` = a loja não disse (sem assinatura, ou sem resposta).
+    /// Desligada: o cartão diz "Termina em" e o aviso do fim do teste não é agendado.
+    private(set) var willAutoRenew: Bool?
     private(set) var isEligibleForTrial = true
     private(set) var loadFailed = false
 
@@ -56,7 +61,7 @@ final class StoreService {
 
     /// Lê o direito atual. Só transações verificadas pela Apple, dos produtos do Lumea, sem reembolso.
     func refresh() async {
-        var best: (status: LumeaCore.SubscriptionStatus, expiration: Date?)?
+        var best: (status: LumeaCore.SubscriptionStatus, transaction: Transaction)?
         for await result in Transaction.currentEntitlements {
             guard case .verified(let transaction) = result,
                   StoreConfig.productIDs.contains(transaction.productID),
@@ -64,12 +69,18 @@ final class StoreService {
             if let end = transaction.expirationDate, end < Date() { continue }
             let found: LumeaCore.SubscriptionStatus = Self.isTrial(transaction) ? .trial : .paid
             if best == nil || (best?.status == .trial && found == .paid) {
-                best = (found, transaction.expirationDate)
+                best = (found, transaction)
             }
         }
         let newStatus = best?.status ?? .free
         status = newStatus
-        expiration = best?.expiration
+        expiration = best?.transaction.expirationDate
+        trialStart = newStatus == .trial ? best?.transaction.purchaseDate : nil
+        willAutoRenew = nil
+        if let transaction = best?.transaction, let subscription = await transaction.subscriptionStatus,
+           case .verified(let renewal) = subscription.renewalInfo {
+            willAutoRenew = renewal.willAutoRenew
+        }
         if let annual {
             isEligibleForTrial = await annual.subscription?.isEligibleForIntroOffer ?? false
         }

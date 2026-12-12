@@ -205,7 +205,12 @@ struct PaywallScreen: View {
                     .padding(.top, 26)
                 VStack(alignment: .leading, spacing: 12) {
                     timelineRow("sparkle", "Hoje", "Tudo liberado")
-                    timelineRow("bell", "Dia 5", "Lembramos que o teste acaba")
+                    // A promessa do aviso só aparece quando ele vai ser agendado (TrialReminder, rodada 4e).
+                    if TrialReminder.willRemind(remindersAllowed: model.remindersAllowed) {
+                        timelineRow("bell", "Dia 5", "Lembramos que o teste acaba")
+                    } else {
+                        timelineRow("bell", "Dia 5", "Cancele quando quiser, nos Ajustes do iPhone")
+                    }
                     timelineRow("star", "Dia 7", "Cobrança de \(prices.annual ?? dash). Cancele antes, se quiser")
                 }
                 .padding(.top, 48)

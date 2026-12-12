@@ -9,6 +9,7 @@ enum AppTab: String, CaseIterable, Identifiable {
         switch link.host() ?? "" {
         case AppLink.boardsHost: self = .boards
         case AppLink.goalsHost: self = .goals
+        case AppLink.youHost: self = .you
         default: return nil
         }
     }

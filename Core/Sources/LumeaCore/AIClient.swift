@@ -144,10 +144,11 @@ public struct HTTPAIClient: AIClient {
     /// App Attest. `nil` = sem cabeçalho de atestado (o servidor responde 401 e o app usa o plano B).
     public let signer: AIRequestSigner?
 
-    /// `baseString` vem do .xcconfig. Vazio ou inválido = sem servidor (plano B).
+    /// `baseString` vem do .xcconfig. Vazio, inválido ou sem `https` = sem servidor (plano B).
+    /// Só `https` (auditor-1, achado 11): o texto do sonho nunca sairia sem criptografia.
     public init(baseString: String?, transport: AITransport, signer: AIRequestSigner? = nil) {
         let trimmed = (baseString ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
-        if let url = URL(string: trimmed), let scheme = url.scheme?.lowercased(), scheme == "https" || scheme == "http",
+        if let url = URL(string: trimmed), let scheme = url.scheme?.lowercased(), scheme == "https",
            url.host != nil {
             self.base = url
         } else {

@@ -35,7 +35,7 @@ jobs:
     timeout-minutes: 25
     steps:
       - name: Baixar o código
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Versões
         run: |
@@ -43,9 +43,12 @@ jobs:
           swift --version
           xcrun simctl list runtimes
 
+      - name: Botões sem ação (auditor-1, achado 4)
+        run: python3 App/scripts/botoes.py
+
       - name: XcodeGen (cache)
         id: cache-xcodegen
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: ~/xcodegen
           key: xcodegen-${{ env.XCODEGEN_VERSION }}
@@ -68,7 +71,7 @@ jobs:
         run: bash App/scripts/simuladores.sh
 
       - name: Cache dos módulos do sistema
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: ~/dd/ModuleCache.noindex
           key: modcache-${{ runner.os }}-${{ hashFiles('App/project.yml') }}
@@ -146,7 +149,7 @@ jobs:
 
       - name: Enviar as fotos
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: telas
           path: telas/*.png
@@ -171,6 +174,14 @@ jobs:
           xcodebuild build             -project Lumea.xcodeproj -scheme "$ESQUEMA" -configuration Personal             -sdk iphoneos -destination "generic/platform=iOS"             -derivedDataPath ~/dd             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=             | tee /tmp/aparelho.log | grep -E "error:|warning: .*Lumea|BUILD|\*\*" || true
           echo "APARELHO: ${SECONDS}s"
           grep -q "BUILD SUCCEEDED" /tmp/aparelho.log
+          # Manifestos de privacidade no pacote (auditor-1, achado 1) e o Info.plist sem endereço de IA (achado 11).
+          APP=~/dd/Build/Products/Personal-iphoneos/Lumea.app
+          for M in "$APP/PrivacyInfo.xcprivacy" "$APP/PlugIns/LumeaWidget.appex/PrivacyInfo.xcprivacy"; do
+            test -f "$M" || { echo "FALTA o manifesto: $M"; exit 1; }
+            echo "MANIFESTO ${M#$APP/}: $(plutil -convert json -o - "$M")"
+          done
+          if plutil -p "$APP/Info.plist" | grep -q LumeaIABase; then echo "Info.plist ainda tem LumeaIABase"; exit 1; fi
+          echo "INFO.PLIST sem LumeaIABase"
 
       - name: 6. App Group com assinatura local do simulador (só informação, não deixa a execução vermelha)
         if: success()
@@ -187,7 +198,7 @@ jobs:
 
       - name: Enviar os registros se falhar
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: registros
           path: |

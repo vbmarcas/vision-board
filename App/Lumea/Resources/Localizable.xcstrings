@@ -261,6 +261,16 @@
         }
       }
     },
+    "A imagem do mural de hoje, do tamanho da tela, para usar como fundo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The image of today's board, sized for your screen, to use as a wallpaper."
+          }
+        }
+      }
+    },
     "A viagem dos sonhos": {
       "localizations": {
         "en": {
@@ -271,22 +281,32 @@
         }
       }
     },
+    "Abra o Lumea uma vez para criar o mural de hoje.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Lumea once to create today's board."
+          }
+        }
+      }
+    },
+    "Abra o app Atalhos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open the Shortcuts app"
+          }
+        }
+      }
+    },
     "Abra o app para ver o mural de hoje.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Open the app to see today's board."
-          }
-        }
-      }
-    },
-    "Abrir a tela de bloqueio": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open the Lock Screen"
           }
         }
       }
@@ -357,6 +377,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Add task"
+          }
+        }
+      }
+    },
+    "Adicione a ação “Mural do dia”": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add the “Today's board” action"
+          }
+        }
+      }
+    },
+    "Adicione “Definir Foto do Papel de Parede”": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add “Set Wallpaper Photo”"
           }
         }
       }
@@ -451,6 +491,16 @@
         }
       }
     },
+    "Assim a troca acontece sem pedir nada. Toque em OK.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That way the change happens without asking. Tap Done."
+          }
+        }
+      }
+    },
     "Assinar o anual": {
       "localizations": {
         "en": {
@@ -477,6 +527,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Subscription active"
+          }
+        }
+      }
+    },
+    "Assinatura restaurada. Agora é só montar suas metas.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subscription restored. Now just set up your goals."
+          }
+        }
+      }
+    },
+    "Atalho automático": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatic shortcut"
           }
         }
       }
@@ -517,6 +587,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Save"
+          }
+        }
+      }
+    },
+    "Cancele quando quiser, nos Ajustes do iPhone": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel anytime in your iPhone Settings"
           }
         }
       }
@@ -751,6 +831,16 @@
         }
       }
     },
+    "Desligue “Mostrar Pré-Visualização”": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn off “Show Preview”"
+          }
+        }
+      }
+    },
     "Dia 5": {
       "localizations": {
         "en": {
@@ -801,12 +891,12 @@
         }
       }
     },
-    "Editar": {
+    "Ela é do %@ e entrega a imagem do mural de hoje.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Edit"
+            "value": "It comes from %@ and gives you the image of today's board."
           }
         }
       }
@@ -841,12 +931,32 @@
         }
       }
     },
+    "Entendi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Got it"
+          }
+        }
+      }
+    },
     "Enviar": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Share"
+          }
+        }
+      }
+    },
+    "Escolha a tela de bloqueio, a tela inicial ou as duas.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose the Lock Screen, the Home Screen, or both."
           }
         }
       }
@@ -871,12 +981,12 @@
         }
       }
     },
-    "Escolha uma. Ajuda a sugerir o próximo passo.": {
+    "Escolha uma opção. Ela ajuda a sugerir o próximo passo.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pick one. It helps suggest your next step."
+            "value": "Choose one. It helps suggest your next step."
           }
         }
       }
@@ -897,6 +1007,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Choose “Photo Shuffle”"
+          }
+        }
+      }
+    },
+    "Escolha “Horário do Dia”": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose “Time of Day”"
           }
         }
       }
@@ -947,26 +1067,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Example of the Lock Screen with your board"
-          }
-        }
-      }
-    },
-    "Falta de tempo": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Short on time"
-          }
-        }
-      }
-    },
-    "Falta este mês": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Due this month"
           }
         }
       }
@@ -1421,16 +1521,6 @@
         }
       }
     },
-    "Motivação": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Motivation"
-          }
-        }
-      }
-    },
     "Mudar de área": {
       "localizations": {
         "en": {
@@ -1546,17 +1636,27 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Month done"
+            "value": "Month on track"
           }
         }
       }
     },
-    "Nada atrapalhou": {
+    "Nada em especial": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nothing got in the way"
+            "value": "Nothing in particular"
+          }
+        }
+      }
+    },
+    "Nada para ajustar por agora.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing to adjust for now."
           }
         }
       }
@@ -1577,16 +1677,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "No subscription found on this account."
-          }
-        }
-      }
-    },
-    "Nenhuma ação diária ou semanal para ajustar agora.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No daily or weekly actions to adjust right now."
           }
         }
       }
@@ -1661,6 +1751,16 @@
         }
       }
     },
+    "O app Atalhos pode trocar o fundo pelo mural do dia, todo dia, sozinho. Você monta uma vez.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Shortcuts app can set the board of the day as your wallpaper, every day, on its own. You set it up once."
+          }
+        }
+      }
+    },
     "O dia da conquista": {
       "localizations": {
         "en": {
@@ -1701,12 +1801,12 @@
         }
       }
     },
-    "O que mais atrapalhou nesta semana?": {
+    "O que mais pesou nesta semana": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "What got in the way most this week?"
+            "value": "What weighed on your week most"
           }
         }
       }
@@ -1717,16 +1817,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "What do you want to change this year?"
-          }
-        }
-      }
-    },
-    "O texto das suas metas fica só no seu iPhone.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your goal text stays only on your iPhone."
           }
         }
       }
@@ -1787,6 +1877,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Play visualization · 3 min"
+          }
+        }
+      }
+    },
+    "Para este mês": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Due this month"
           }
         }
       }
@@ -1857,6 +1957,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Plan something new"
+          }
+        }
+      }
+    },
+    "Por exemplo, 6h, Diariamente. Marque “Executar Imediatamente”.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For example, 6 AM, Daily. Select “Run Immediately”."
+          }
+        }
+      }
+    },
+    "Pouca motivação": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Low motivation"
+          }
+        }
+      }
+    },
+    "Pouco tempo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Short on time"
           }
         }
       }
@@ -2031,6 +2161,16 @@
         }
       }
     },
+    "Salvo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved"
+          }
+        }
+      }
+    },
     "Saúde": {
       "localizations": {
         "en": {
@@ -2041,12 +2181,32 @@
         }
       }
     },
+    "Se o seu iPhone não fizer a troca, use o passo a passo da tela anterior: ele não depende do Atalhos.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If your iPhone doesn't make the change, use the steps on the previous screen: they don't depend on Shortcuts."
+          }
+        }
+      }
+    },
     "Segure o dedo na tela de bloqueio": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Touch and hold your Lock Screen"
+          }
+        }
+      }
+    },
+    "Sem acesso": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No access"
           }
         }
       }
@@ -2221,6 +2381,16 @@
         }
       }
     },
+    "Suas metas ficam no seu iPhone. O app não as envia para lugar nenhum.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your goals stay on your iPhone. The app doesn't send them anywhere."
+          }
+        }
+      }
+    },
     "Sugestão: %@": {
       "localizations": {
         "en": {
@@ -2297,6 +2467,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Have more energy"
+          }
+        }
+      }
+    },
+    "Termina em %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ends on %@"
           }
         }
       }
@@ -2381,12 +2561,32 @@
         }
       }
     },
+    "Toque e segure a tela de bloqueio para trocar o fundo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touch and hold the Lock Screen to change the wallpaper."
+          }
+        }
+      }
+    },
     "Toque em + para criar uma nova.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Tap + to create a new one."
+          }
+        }
+      }
+    },
+    "Toque em Automação e depois em Nova automação.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap Automation, then New Automation."
           }
         }
       }

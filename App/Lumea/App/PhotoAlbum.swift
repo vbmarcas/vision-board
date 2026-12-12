@@ -43,6 +43,22 @@ enum PhotoAlbum {
         }
     }
 
+    /// "Baixar" no mural aberto: guarda a imagem do mural no app Fotos (fora do álbum). Pede só o acesso de
+    /// adicionar; quem já deu o acesso de leitura e gravação não vê aviso nenhum. Devolve `false` se não deu.
+    @MainActor
+    static func saveToLibrary(_ board: Board) async -> Bool {
+        let access = await PHPhotoLibrary.requestAuthorization(for: .addOnly)
+        guard access == .authorized || access == .limited, let image = render(board) else { return false }
+        do {
+            try await PHPhotoLibrary.shared().performChanges {
+                _ = PHAssetChangeRequest.creationRequestForAsset(from: image)
+            }
+            return true
+        } catch {
+            return false
+        }
+    }
+
     /// O álbum do app: o guardado, senão um com o nome do app, senão um novo.
     private static func albumCollection() async throws -> PHAssetCollection {
         let defaults = UserDefaults.standard
@@ -69,9 +85,10 @@ enum PhotoAlbum {
         return created
     }
 
-    /// O mural em tamanho de tela de iPhone (retrato), com a afirmação.
+    /// O mural em tamanho de tela de iPhone (retrato), com a afirmação. Também é a imagem da ação
+    /// "Mural do dia" do app Atalhos (`TodayBoardIntent`).
     @MainActor
-    private static func render(_ board: Board) -> UIImage? {
+    static func render(_ board: Board) -> UIImage? {
         let view = Collage(board: board, gap: 4, cornerRadius: 0, padding: 0,
                            affirmation: board.affirmation, affirmationSize: 19)
             .frame(width: 393, height: 852)

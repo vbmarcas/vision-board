@@ -137,7 +137,6 @@ TRADUCOES = {
     'Termos': 'Terms',
     'Privacidade': 'Privacy',
     # PROVISÓRIO (decisão 36), para o Redator revisar
-    'O texto das suas metas fica só no seu iPhone.': 'Your goal text stays only on your iPhone.',
 
     # Hoje e mural aberto
     'Ritual da manhã · 5 min': 'Morning ritual · 5 min',
@@ -148,7 +147,6 @@ TRADUCOES = {
     'Enviar': 'Share',
     'Fixar': 'Pin',
     'Fixado': 'Pinned',
-    'Editar': 'Edit',
 
     # Metas
     'Nova meta': 'New goal',
@@ -179,7 +177,6 @@ TRADUCOES = {
     'Depois, “Álbum” e o álbum %@.': 'Then “Album” and the %@ album.',
     'Frequência: “Diariamente”': 'Frequency: “Daily”',
     'O iPhone troca o mural sozinho todo dia.': 'Your iPhone changes the board for you every day.',
-    'Abrir a tela de bloqueio': 'Open the Lock Screen',
     'Prefiro o atalho automático (avançado)': 'I prefer the automatic shortcut (advanced)',
 
     # Ouvir e player (nomes PROVISÓRIOS)
@@ -282,22 +279,22 @@ TRADUCOES = {
     'Pesou um pouco': 'A bit heavy',
     'No caminho': 'On track',
     'Semana forte': 'Strong week',
-    'Mês em dia': 'Month done',
-    'Falta este mês': 'Due this month',
+    'Mês em dia': 'Month on track',
+    'Para este mês': 'Due this month',
     '%lld de %lld dias': '%lld of %lld days',
-    'O que mais atrapalhou nesta semana?': 'What got in the way most this week?',
-    'Escolha uma. Ajuda a sugerir o próximo passo.': 'Pick one. It helps suggest your next step.',
-    'Nada atrapalhou': 'Nothing got in the way',
-    'Falta de tempo': 'Short on time',
+    'O que mais pesou nesta semana': 'What weighed on your week most',
+    'Escolha uma opção. Ela ajuda a sugerir o próximo passo.': 'Choose one. It helps suggest your next step.',
+    'Nada em especial': 'Nothing in particular',
+    'Pouco tempo': 'Short on time',
     'Cansaço': 'Tiredness',
     'Esqueci': 'I forgot',
-    'Motivação': 'Motivation',
+    'Pouca motivação': 'Low motivation',
     'Saúde': 'Health',
     'Dinheiro': 'Money',
     'Outra coisa': 'Something else',
     'Ajustes para a próxima semana': 'Adjustments for next week',
     'Aceite só o que fizer sentido para você.': 'Accept only what feels right to you.',
-    'Nenhuma ação diária ou semanal para ajustar agora.': 'No daily or weekly actions to adjust right now.',
+    'Nada para ajustar por agora.': 'Nothing to adjust for now.',
     'Concluir': 'Finish',
     'Sugestão: %@': 'Suggestion: %@',
     'Aceitar': 'Accept',
@@ -317,12 +314,35 @@ TRADUCOES = {
     'Suas metas': 'Your goals',
     # Rodada 4d: o foco do mês no título de "Suas metas" (esboço Tela9).
     'Foco de %@: %@': '%@ focus: %@',
+    # Rodada 4e: correções do Auditor (auditor-1). PROVISÓRIOS, para o Redator.
+    'Cancele quando quiser, nos Ajustes do iPhone': 'Cancel anytime in your iPhone Settings',
+    'Termina em %@': 'Ends on %@',
+    'Suas metas ficam no seu iPhone. O app não as envia para lugar nenhum.': "Your goals stay on your iPhone. The app doesn't send them anywhere.",
+    'Assinatura restaurada. Agora é só montar suas metas.': 'Subscription restored. Now just set up your goals.',
+    'Salvo': 'Saved',
+    'Sem acesso': 'No access',
+    'Toque e segure a tela de bloqueio para trocar o fundo.': 'Touch and hold the Lock Screen to change the wallpaper.',
+    'Atalho automático': 'Automatic shortcut',
+    'O app Atalhos pode trocar o fundo pelo mural do dia, todo dia, sozinho. Você monta uma vez.': 'The Shortcuts app can set the board of the day as your wallpaper, every day, on its own. You set it up once.',
+    'Abra o app Atalhos': 'Open the Shortcuts app',
+    'Toque em Automação e depois em Nova automação.': 'Tap Automation, then New Automation.',
+    'Escolha “Horário do Dia”': 'Choose “Time of Day”',
+    'Por exemplo, 6h, Diariamente. Marque “Executar Imediatamente”.': 'For example, 6 AM, Daily. Select “Run Immediately”.',
+    'Adicione a ação “Mural do dia”': "Add the “Today's board” action",
+    'Ela é do %@ e entrega a imagem do mural de hoje.': "It comes from %@ and gives you the image of today's board.",
+    'Adicione “Definir Foto do Papel de Parede”': 'Add “Set Wallpaper Photo”',
+    'Escolha a tela de bloqueio, a tela inicial ou as duas.': 'Choose the Lock Screen, the Home Screen, or both.',
+    'Desligue “Mostrar Pré-Visualização”': 'Turn off “Show Preview”',
+    'Assim a troca acontece sem pedir nada. Toque em OK.': "That way the change happens without asking. Tap Done.",
+    'Se o seu iPhone não fizer a troca, use o passo a passo da tela anterior: ele não depende do Atalhos.': "If your iPhone doesn't make the change, use the steps on the previous screen: they don't depend on Shortcuts.",
+    'Entendi': 'Got it',
+    'A imagem do mural de hoje, do tamanho da tela, para usar como fundo.': "The image of today's board, sized for your screen, to use as a wallpaper.",
+    'Abra o Lumea uma vez para criar o mural de hoje.': "Open Lumea once to create today's board.",
 }
 
 # Literais que não são texto para a pessoa (motivo ao lado).
 IGNORAR = {
     'POST': 'método HTTP',
-    'LumeaIABase': 'chave do Info.plist',
     'pt-BR': 'código de idioma',
     'pt_BR': 'código de região',
     'en_US': 'código de região',
@@ -361,7 +381,7 @@ for _nome in 'nada tempo cansaco esqueci motivacao saude dinheiro outro'.split()
 IGNORAR['fim'] = 'âncora de rolagem'
 IGNORAR['murais'] = 'nome do espaço de coordenadas da rolagem; parte dos links do app'
 # Rodada 4c: links do app (widgets e notificações) e a chave da aba na notificação.
-for _nome in ('lumea', 'metas', 'lumea://murais', 'lumea://metas', 'aba'):
+for _nome in ('lumea', 'metas', 'lumea://murais', 'lumea://metas', 'aba', 'voce'):
     IGNORAR[_nome] = 'link interno do app'
 
 # Gradientes de demonstração e símbolos do sistema.

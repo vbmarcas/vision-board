@@ -74,13 +74,18 @@ struct OnboardingFlow: View {
             }, onLater: { go(.reminder) })
         case .reminder:
             PrePermissionScreen(kind: .notifications, onContinue: {
-                Task { await model.askReminders(); go(.paywall) }
-            }, onLater: { go(.paywall) })
+                Task { await model.askReminders(); toPaywall() }
+            }, onLater: { toPaywall() })
         case .paywall: PaywallScreen(onClose: finish, onFree: finish, onStartTrial: finish)
         }
     }
 
     private func go(_ step: OnboardingStep) { state.step = step }
+
+    /// Quem já restaurou a assinatura nas boas-vindas não vê a tela de assinatura de novo.
+    private func toPaywall() {
+        if !model.isDemo && model.plan == .paid { finish() } else { go(.paywall) }
+    }
 
     private func finishDream() {
         if state.dreamIndex + 1 < state.areas.count {
@@ -141,7 +146,27 @@ struct OnboardingFlow: View {
 // MARK: - 1 · Boas-vindas
 
 struct WelcomeScreen: View {
+    @Environment(AppModel.self) private var model
     let onStart: () -> Void
+    @State private var restoring = false
+    @State private var restoreMessage: LocalizedStringKey?
+
+    /// "Já uso o Lumea: restaurar": a Apple devolve as compras desta conta. Com a assinatura de volta,
+    /// segue para montar as metas (sem a tela de assinatura no fim).
+    private func restore() {
+        guard !restoring, !model.isDemo else { return }
+        restoring = true
+        restoreMessage = nil
+        Task {
+            await model.subscriptions.restore()
+            restoring = false
+            if model.plan == .paid {
+                restoreMessage = "Assinatura restaurada. Agora é só montar suas metas."
+            } else {
+                restoreMessage = "Nenhuma assinatura encontrada nesta conta."
+            }
+        }
+    }
 
     var body: some View {
         ZStack {
@@ -170,7 +195,15 @@ struct WelcomeScreen: View {
                 Spacer(minLength: 0)
                 VStack(spacing: 6) {
                     WideButton(title: "Começar", action: onStart)
-                    TextLink(title: "Já uso o \(AppIdentity.name): restaurar") {}
+                    if let restoreMessage {
+                        Text(restoreMessage).font(Typo.sans(12)).foregroundStyle(Palette.muted)
+                            .multilineTextAlignment(.center).frame(maxWidth: .infinity)
+                    }
+                    // A mesma restauração da tela de assinatura (auditor-1, achado 4).
+                    TextLink(title: "Já uso o \(AppIdentity.name): restaurar", action: restore)
+                        .disabled(restoring)
+                        .opacity(restoring ? 0.6 : 1)
+                        .accessibilityIdentifier("boasvindas.restaurar")
                 }
                 .padding(.horizontal, Metrics.screenPadding)
                 .padding(.bottom, Metrics.bottomExtra)

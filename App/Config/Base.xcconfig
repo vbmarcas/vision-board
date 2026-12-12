@@ -5,9 +5,8 @@
 LUMEA_BUNDLE_ID = com.vbmarcas.lumea
 LUMEA_APP_GROUP = group.com.vbmarcas.lumea
 
-// Endereço base do servidor da IA (docs/IA_CONTRATO.md). Vazio = plano B, sem IA.
-// Em .xcconfig, "//" abre comentário: escreva https:/$()/servidor.exemplo
-LUMEA_IA_BASE =
+// A 1.0 não chama IA nem a internet (decisão 36; auditor-1, achado 11): o endereço do servidor saiu daqui
+// e o cliente de rede está guardado em App/ForaDoApp/AIRuntime.swift.
 
 MARKETING_VERSION = 1.0
 CURRENT_PROJECT_VERSION = 1

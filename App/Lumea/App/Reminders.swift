@@ -2,17 +2,21 @@ import Foundation
 import UserNotifications
 import LumeaCore
 
-/// Lembrete diário do ritual (item 17). O que dizer e quando vem do LumeaCore (`NotificationPlanner`);
-/// aqui só se pede a permissão e se agenda. Nada sobre cobrança é agendado (a Apple avisa do teste grátis).
+/// Lembrete diário do ritual (item 17) e o aviso do fim do teste grátis (rodada 4e). O que dizer e quando vem
+/// do LumeaCore (`NotificationPlanner` e `TrialReminder`); aqui só se pede a permissão e se agenda.
+/// O aviso do teste só existe com os lembretes permitidos e a renovação ligada (a tela de assinatura promete
+/// o aviso pela mesma regra, `TrialReminder.willRemind`).
 enum Reminders {
     static let prefix = "lumea."
-    /// Aba que o toque abre (decisão 38): o mural do dia e o ritual abrem Murais; o foco do mês abre Metas.
+    /// Aba que o toque abre (decisão 38): o mural do dia e o ritual abrem Murais; o foco do mês abre Metas;
+    /// o fim do teste abre Você (onde está a assinatura).
     static let linkKey = "aba"
 
     static func link(for content: NotificationContent) -> String {
         switch content {
         case .dailyBoard, .generalInvite: AppLink.boardsHost
         case .monthlyFocusQuestion: AppLink.goalsHost
+        case .trialEnding: AppLink.youHost
         }
     }
 
@@ -21,8 +25,9 @@ enum Reminders {
     }
 
     /// Pede a permissão de verdade (depois da tela própria "Lembrete"). Recusa não trava nada.
+    /// Só aviso e som: o app não usa o número no ícone (auditor-1, achado 10).
     static func requestPermission() async -> Bool {
-        (try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge])) ?? false
+        (try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])) ?? false
     }
 
     /// Troca os lembretes dos próximos 7 dias pelos novos. Sem permissão, só apaga os antigos.

@@ -107,6 +107,8 @@ struct YouView: View {
         let prices = PriceTexts(model: model)
         let store = model.subscriptions
         let status = model.isDemo ? SubscriptionStatus.trial : (store.status ?? model.snapshot.settings.lastKnownSubscription ?? .free)
+        // Sem resposta da loja sobre a renovação, vale o normal (ligada).
+        let renews = model.isDemo || store.willAutoRenew != false
         let end: DayKey? = model.isDemo ? model.today.adding(days: 7) : store.expiration.map { DayKey(date: $0, calendar: Calendar.current) }
         return ZStack(alignment: .leading) {
             DemoPicture(key: "forest")
@@ -119,13 +121,22 @@ struct YouView: View {
                     } else {
                         Text("Teste grátis ativo").font(Typo.serif(22)).foregroundStyle(.white)
                     }
-                    if let annual = prices.annual {
+                    // Renovação desligada: não há "depois" para cobrar (auditor-1, achado 13).
+                    if let annual = prices.annual, renews {
                         Text("Depois, \(annual) por ano").font(Typo.sans(12.5)).foregroundStyle(.white.opacity(0.9))
                     }
                 case .paid:
                     Text("Assinatura ativa").font(Typo.serif(22)).foregroundStyle(.white)
                     if let end {
-                        Text("Renova em \(Formats.dayMonth(end, l))").font(Typo.sans(12.5)).foregroundStyle(.white.opacity(0.9))
+                        // Renovação desligada: a assinatura termina nessa data (auditor-1, achado 13).
+                        Group {
+                            if renews {
+                                Text("Renova em \(Formats.dayMonth(end, l))")
+                            } else {
+                                Text("Termina em \(Formats.dayMonth(end, l))")
+                            }
+                        }
+                        .font(Typo.sans(12.5)).foregroundStyle(.white.opacity(0.9))
                     }
                 case .free:
                     Text("Murais novos todo dia").font(Typo.serif(22)).foregroundStyle(.white)
@@ -138,14 +149,15 @@ struct YouView: View {
         .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
     }
 
-    /// Privacidade (decisão 36): o texto das metas fica só no iPhone. Frase PROVISÓRIA, para o Redator revisar.
+    /// Privacidade (decisão 36): versão A de docs/copy/FRASE_PRIVACIDADE.md (app sem sincronização).
+    /// Sem "só": o backup do próprio iPhone pode levar uma cópia (auditor-1, achado 2). Com o iCloud, vale a versão B.
     private var privacyRow: some View {
         HStack(spacing: 14) {
             Image(systemName: "checkmark.shield").font(.system(size: 18, weight: .light)).foregroundStyle(Palette.accent)
                 .frame(width: 22)
             VStack(alignment: .leading, spacing: 1) {
                 Text("Privacidade").font(Typo.sans(15, .medium)).foregroundStyle(Palette.ink)
-                Text("O texto das suas metas fica só no seu iPhone.").font(Typo.sans(12)).foregroundStyle(Palette.muted)
+                Text("Suas metas ficam no seu iPhone. O app não as envia para lugar nenhum.").font(Typo.sans(12)).foregroundStyle(Palette.muted)
                     .fixedSize(horizontal: false, vertical: true)
             }
             Spacer(minLength: 0)

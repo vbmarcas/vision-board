@@ -83,7 +83,7 @@ struct DemoScreenView: View {
         case .affirmation: OnboardingFlow(start: .affirmation)
         case .photosAccess: OnboardingFlow(start: .photosAccess)
         case .reminder: OnboardingFlow(start: .reminder)
-        case .paywall: OnboardingFlow(start: .paywall)
+        case .paywall, .paywallNoReminders: OnboardingFlow(start: .paywall)
         case .boards: MainView(tab: .boards)
         case .boardOpen:
             if let board = model.todayBoard { BoardFullView(board: board) }
@@ -95,13 +95,14 @@ struct DemoScreenView: View {
                                                  text: String(localized: "Correr 5 km"), priorityRank: 4))
         case .boardsEnd: MainView(tab: .boards, scrollToEnd: true)
         case .lockGuide: LockGuideView()
+        case .shortcutGuide: ShortcutGuideSheet().background(Palette.background.ignoresSafeArea())
         case .listen: MainView(tab: .listen)
         case .player:
             PlayerView(topic: .area(.finances), title: String(localized: "O dia da conquista"), length: .seven, photoKey: "sea")
         case .you: MainView(tab: .you)
         case .homeWidgets: HomeWidgetsPreview()
         case .lockScreen: LockScreenPreview()
-        case .newGoalForm: NewGoalFlow(start: .plan, onSaved: { _ in }, onClose: {})
+        case .newGoalForm: NewGoalFlow(start: .plan, onSaved: { _ in }, onClose: {}) // botoes.py: só a foto 22
         case .review: WeeklyReviewFlow()
         case .reviewAdjust: WeeklyReviewFlow(start: .adjust, motive: "tempo")
         }

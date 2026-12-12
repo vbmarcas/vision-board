@@ -87,7 +87,7 @@ struct WeeklyReviewFlow: View {
                     bandLabel(band)
                 } else if let monthDone = monthDone(week) {
                     // Só hábito mensal (ex.: guardar por mês): o Core não dá faixa da semana; vale a parcela do mês.
-                    seal(monthDone ? "Mês em dia" : "Falta este mês", strong: monthDone)
+                    seal(monthDone ? "Mês em dia" : "Para este mês", strong: monthDone)
                 }
             }
             ForEach(week.habits) { habit in
@@ -148,8 +148,8 @@ struct WeeklyReviewFlow: View {
 
     private var motiveStep: some View {
         OnboardingPage {
-            ScreenHeading(title: "O que mais atrapalhou nesta semana?",
-                          subtitle: "Escolha uma. Ajuda a sugerir o próximo passo.")
+            ScreenHeading(title: "O que mais pesou nesta semana",
+                          subtitle: "Escolha uma opção. Ela ajuda a sugerir o próximo passo.")
             FlowLayout(spacing: 10) {
                 ForEach(Self.motives, id: \.self) { id in
                     Button { motive = id } label: { Chip(title: motiveName(id), isOn: motive == id) }
@@ -166,11 +166,11 @@ struct WeeklyReviewFlow: View {
 
     private func motiveName(_ id: String) -> String {
         switch id {
-        case Self.nothing: String(localized: "Nada atrapalhou")
-        case "tempo": String(localized: "Falta de tempo")
+        case Self.nothing: String(localized: "Nada em especial")
+        case "tempo": String(localized: "Pouco tempo")
         case "cansaco": String(localized: "Cansaço")
         case "esqueci": String(localized: "Esqueci")
-        case "motivacao": String(localized: "Motivação")
+        case "motivacao": String(localized: "Pouca motivação")
         case "saude": String(localized: "Saúde")
         case "dinheiro": String(localized: "Dinheiro")
         default: String(localized: "Outra coisa")
@@ -192,7 +192,7 @@ struct WeeklyReviewFlow: View {
             VStack(spacing: 12) {
                 let items = reviewable
                 if items.isEmpty {
-                    Text("Nenhuma ação diária ou semanal para ajustar agora.")
+                    Text("Nada para ajustar por agora.")
                         .font(Typo.sans(14)).foregroundStyle(Palette.muted)
                 }
                 ForEach(items, id: \.goal.id) { item in

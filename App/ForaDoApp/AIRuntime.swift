@@ -1,3 +1,8 @@
+// FORA DO APP (decisão 36; auditor-1, achado 11): a 1.0 não chama IA nem a internet. O cliente de rede fica
+// guardado aqui, fora das pastas que o project.yml compila, para quando a IA voltar. Não entra em nenhum alvo.
+// Quando voltar: a chave LumeaIABase volta ao Info.plist (project.yml) e LUMEA_IA_BASE ao Base.xcconfig, e a
+// frase de privacidade da aba Você e a política mudam junto.
+
 import Foundation
 import LumeaCore
 

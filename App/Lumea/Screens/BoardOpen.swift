@@ -1,11 +1,17 @@
 import SwiftUI
 import LumeaCore
 
-/// Mural do dia aberto, em tela cheia (Baixar, Enviar, Fixar, Editar).
+/// Mural do dia aberto, em tela cheia (Baixar, Enviar, Fixar).
+/// "Editar" saiu na rodada 4e: não havia editor, e botão que não faz nada é recusado pela Apple (auditor-1, achado 4).
 struct BoardFullView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     let board: Board
+    /// A imagem do mural (a mesma do álbum), para enviar.
+    @State private var image: UIImage?
+    @State private var download: DownloadState = .idle
+
+    enum DownloadState { case idle, saving, saved, refused }
 
     var body: some View {
         let current = model.snapshot.boards.first { $0.id == board.id } ?? board
@@ -31,12 +37,19 @@ struct BoardFullView: View {
                 }
                 Spacer()
                 HStack {
-                    actionButton("arrow.down.to.line", "Baixar") {}
-                    actionButton("square.and.arrow.up", "Enviar") {}
+                    downloadButton(current)
+                    if let image {
+                        ShareLink(item: Image(uiImage: image),
+                                  preview: SharePreview(Text("Mural do dia"), image: Image(uiImage: image))) {
+                            actionLabel("square.and.arrow.up", "Enviar")
+                        }
+                        .buttonStyle(PressStyle())
+                    } else {
+                        actionLabel("square.and.arrow.up", "Enviar").opacity(0.4)
+                    }
                     actionButton(current.isPinned ? "pin.fill" : "pin", current.isPinned ? "Fixado" : "Fixar") {
                         model.togglePin(current.id)
                     }
-                    actionButton("pencil", "Editar") {}
                 }
                 .frame(height: 66)
                 .glass(Capsule())
@@ -45,18 +58,38 @@ struct BoardFullView: View {
             .padding(.top, 8)
             .padding(.bottom, 12)
         }
+        .task { image = PhotoAlbum.render(current) }
+    }
+
+    /// "Baixar": guarda a imagem do mural no app Fotos (só adicionar; o aviso do sistema aparece na 1ª vez).
+    @ViewBuilder
+    private func downloadButton(_ board: Board) -> some View {
+        switch download {
+        case .idle, .saving:
+            actionButton("arrow.down.to.line", "Baixar") {
+                guard download == .idle, !model.isDemo else { return }
+                download = .saving
+                Task { download = await PhotoAlbum.saveToLibrary(board) ? .saved : .refused }
+            }
+        case .saved:
+            actionLabel("checkmark", "Salvo")
+        case .refused:
+            actionLabel("exclamationmark.circle", "Sem acesso")
+        }
     }
 
     private func actionButton(_ icon: String, _ title: LocalizedStringKey, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            VStack(spacing: 2) {
-                Image(systemName: icon).font(.system(size: 19, weight: .light))
-                Text(title).font(Typo.sans(10.5, .medium))
-            }
-            .foregroundStyle(Palette.ink)
-            .frame(maxWidth: .infinity, minHeight: 56)
-            .contentShape(Rectangle())
+        Button(action: action) { actionLabel(icon, title) }
+            .buttonStyle(PressStyle())
+    }
+
+    private func actionLabel(_ icon: String, _ title: LocalizedStringKey) -> some View {
+        VStack(spacing: 2) {
+            Image(systemName: icon).font(.system(size: 19, weight: .light))
+            Text(title).font(Typo.sans(10.5, .medium))
         }
-        .buttonStyle(PressStyle())
+        .foregroundStyle(Palette.ink)
+        .frame(maxWidth: .infinity, minHeight: 56)
+        .contentShape(Rectangle())
     }
 }

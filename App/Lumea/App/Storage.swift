@@ -30,6 +30,20 @@ final class SnapshotStore {
         let config = ModelConfiguration(isStoredInMemoryOnly: inMemory,
                                         cloudKitDatabase: CloudSync.isAvailable ? .automatic : .none)
         container = try ModelContainer(for: StoredSnapshot.self, configurations: config)
+        if !inMemory { Self.protect(config.url) }
+    }
+
+    /// Proteção explícita do banco (auditor-1, achado 7): até o 1º desbloqueio depois de ligar o iPhone, a mesma
+    /// padrão do iOS, agora escrita. Não a `.complete`: o app grava o mural no álbum e refaz os lembretes ao voltar
+    /// para a tela, e a classe mais forte travaria a leitura com o iPhone bloqueado. Inclui os arquivos -wal e -shm.
+    private static func protect(_ url: URL) {
+        let attributes: [FileAttributeKey: Any] = [.protectionKey: FileProtectionType.completeUntilFirstUserAuthentication]
+        for suffix in ["", "-wal", "-shm"] {
+            let path = url.path + suffix
+            if FileManager.default.fileExists(atPath: path) {
+                try? FileManager.default.setAttributes(attributes, ofItemAtPath: path)
+            }
+        }
     }
 
     /// O mais recente que dá para ler. Um pacote ilegível não é apagado: fica guardado e o app segue com o próximo.

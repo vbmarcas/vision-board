@@ -30,6 +30,10 @@ targets:
       - path: Lumea
         excludes:
           - "Store/Lumea.storekit"
+          - "PrivacyInfo.xcprivacy"
+      # Manifesto de privacidade da Apple (auditor-1, achado 1).
+      - path: Lumea/PrivacyInfo.xcprivacy
+        buildPhase: resources
     dependencies:
       - package: LumeaCore
       - target: LumeaWidget
@@ -58,7 +62,6 @@ targets:
           - Montserrat-SemiBold.ttf
           - PlayfairDisplay-Regular.ttf
           - PlayfairDisplay-Italic.ttf
-        LumeaIABase: $(LUMEA_IA_BASE)
         LumeaAppGroup: $(LUMEA_APP_GROUP)
         ITSAppUsesNonExemptEncryption: false
         # Links dos widgets e das notificações (decisão 38): lumea://metas e lumea://murais.
@@ -75,6 +78,10 @@ targets:
     # O widget usa as mesmas telas, cores, fontes e textos do app (Lumea/Shared e parte de Lumea/Design).
     sources:
       - path: LumeaWidget
+        excludes:
+          - "PrivacyInfo.xcprivacy"
+      - path: LumeaWidget/PrivacyInfo.xcprivacy
+        buildPhase: resources
       - path: Lumea/Shared
       - path: Lumea/Design/Theme.swift
       - path: Lumea/Design/Collage.swift

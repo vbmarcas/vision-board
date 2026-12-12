@@ -93,6 +93,9 @@ final class AppModel {
         recordTodayBoard()
         publishForWidgets()
         await refreshPermissions()
+        // A pessoa pode ter desligado a renovação nos Ajustes: a loja é lida de novo (o aviso do teste depende disso).
+        // Na 1ª abertura a loja ainda não começou; o `start()` cuida dela logo depois.
+        if subscriptions.status != nil { await subscriptions.refresh() }
         await refreshReminders()
         await saveBoardToAlbum()
     }
@@ -104,10 +107,12 @@ final class AppModel {
         WidgetCenter.shared.reloadAllTimelines()
     }
 
+    /// A loja respondeu: guarda o status e refaz os lembretes (o aviso do fim do teste depende do teste e da renovação).
     private func remember(_ status: SubscriptionStatus) {
-        guard snapshot.settings.lastKnownSubscription != status else { return }
-        snapshot.settings.lastKnownSubscription = status
-        save()
+        if snapshot.settings.lastKnownSubscription != status {
+            snapshot.settings.lastKnownSubscription = status
+            save()
+        }
         Task { await refreshReminders() }
     }
 
@@ -119,6 +124,13 @@ final class AppModel {
     }
 
     var remindersRefused: Bool { remindersStatus == .denied }
+
+    /// Lembretes permitidos de verdade. A tela de assinatura só promete o aviso do fim do teste com eles
+    /// (`TrialReminder.willRemind`). Nas fotos, a tela "09-assinatura-sem-lembretes" mostra o outro caso.
+    var remindersAllowed: Bool {
+        if isDemo { return DemoLaunch.screen != .paywallNoReminders }
+        return remindersStatus == .authorized || remindersStatus == .provisional || remindersStatus == .ephemeral
+    }
     var photosRefused: Bool { photosStatus == .denied || photosStatus == .restricted }
 
     /// Depois da tela própria "Lembrete": o aviso do sistema.
@@ -141,8 +153,16 @@ final class AppModel {
         guard !isDemo else { return }
         let parts = Calendar.current.dateComponents([.hour, .minute], from: Date())
         let now = TimeOfDay(hour: parts.hour ?? 0, minute: parts.minute ?? 0) ?? NotificationSettings.defaultTime
-        let planned = NotificationPlanner.plan(today: today, now: now, settings: snapshot.settings.notifications,
+        var planned = NotificationPlanner.plan(today: today, now: now, settings: snapshot.settings.notifications,
                                                pool: rotationPool, goals: snapshot.goals, log: snapshot.log)
+        // Dia 5 do teste grátis (só com lembretes permitidos e renovação ligada; senão, nada é agendado).
+        if subscriptions.status == .trial, let start = subscriptions.trialStart,
+           let trial = TrialReminder.plan(trialStart: DayKey(date: start, calendar: Calendar.current),
+                                          willAutoRenew: subscriptions.willAutoRenew ?? true,
+                                          remindersAllowed: remindersAllowed, today: today, now: now,
+                                          settings: snapshot.settings.notifications) {
+            planned.append(trial)
+        }
         await Reminders.reschedule(planned, language: language)
     }
 

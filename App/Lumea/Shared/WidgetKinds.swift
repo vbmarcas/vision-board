@@ -6,6 +6,7 @@ enum AppLink {
     static let scheme = "lumea"
     static let boardsHost = "murais"
     static let goalsHost = "metas"
+    static let youHost = "voce"
     static let boards = URL(string: "lumea://murais")!
     static let goals = URL(string: "lumea://metas")!
 }

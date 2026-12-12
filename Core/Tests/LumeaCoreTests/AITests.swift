@@ -162,7 +162,7 @@ final class AIContractTests: XCTestCase {
     }
 
     func testEnderecoVazioOuInvalidoEPlanoB() async {
-        for base in [nil, "", "   ", "ia.sem.esquema", "ftp://x.test"] {
+        for base in [nil, "", "   ", "ia.sem.esquema", "ftp://x.test", "http://x.test"] {
             let spy = SpyTransport(body: contractPlanJSON)
             let client = HTTPAIClient(baseString: base, transport: spy)
             XCTAssertFalse(client.isConfigured, "\(String(describing: base))")
