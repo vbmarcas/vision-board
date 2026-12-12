@@ -41,3 +41,5 @@ Proposta da pesquisa (PESQUISA_MERCADO.md §8), com as decisões de 10/12. **A l
 ## Adiado, com motivo
 - Imagens de mural geradas por IA → substituídas por banco de imagens (decisão 11).
 - Plano semanal → fora: queima confiança; a receita da categoria vem do anual.
+
+- Editor de mural (trocar imagem, frase e ordem dentro de um mural): o botão "Editar" saiu na rodada 4e porque não havia editor (12/12/2026).

@@ -28,6 +28,7 @@ Dono: "eu já aprovei, já verifiquei aqui e aprovo as telas. Então, já pode i
 ## Feito antes (não refazer)
 
 - Rodadas 1, 2 e 2b: `LumeaCore`, revisado e no GitHub (main). A verificação do Core roda num Linux do GitHub (`core-tests.yml`). **Não volte esse arquivo para Mac.**
+- **Rodada 4e (itens 29 a 31): revisada pelo Gerente em 12/12/2026** (1 execução de Mac, verde 48937274177; 187 testes; commit `0ebc708`). Relato: `.relatos/programador-rodada4e.md`.
 - **Rodada 4d (itens 27 e 28): revisada pelo Gerente em 12/12/2026** (1 execução de Mac, verde 48934651034, com a montagem para iPhone de verdade; commit `71e81b7`). Guia: `App/INSTALAR_NO_IPHONE.md`. Falta só o relato curto em `.relatos/programador-rodada4d.md`.
 - **Rodada 4c (item 26): revisada pelo Gerente em 11/12/2026** (2 execuções de Mac, última verde 48767830341, commit `ccf4912`). Relato: `.relatos/programador-rodada4c.md`. As duas dúvidas do relato estão respondidas no item 28.
 - **Rodada 4b (itens 23 a 25): revisada pelo Gerente em 11/12/2026** (4 execuções de Mac, última verde 48759579795, commit `29045e2`). Relato: `.relatos/programador-rodada4b.md`. A aba Murais e a revisão da semana ficam; a 4c só muda o que vai em cada aba.
@@ -93,6 +94,8 @@ O Auditor fez a 1ª passagem: `C:\apps\vision-board\.relatos\auditor-1.md`. Leia
 Itens 29 a 31, **no máximo 1 execução de Mac** (uma 2ª só se a 1ª cair por falha do próprio GitHub). Restam cerca de 60 minutos de Mac no mês. Confira no Windows tudo o que der antes de enviar.
 
 ## Próxima rodada (não fazer agora)
+
+- **Respostas ao relato da 4e** (Gerente, 12/12/2026): fim da revisão vira "Voltar às metas" / "Back to goals"; os 2 avisos de foto (tela baixa no SE e a frase de privacidade em EN no SE) entram na próxima execução de Mac; o editor de mural fica anotado em `PROXIMAS_VERSOES.md`; os textos provisórios da 4e vão ao Redator.
 
 - **Rodada 5, com a conta da Apple do namorado:**
   - registro do app no App Store Connect;
