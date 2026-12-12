@@ -157,3 +157,6 @@ Vanessa: "Faça tudo o que ainda está pendente!" e "para testar no iphone na ve
 
 ## 12/12/2026 · GitHub, privacidade e imagens (decisões 41 e 42)
 Widget discreto na tela bloqueada aprovado (vai ao Programador). Os ajustes do GitHub não existem no plano gratuito; nada mudou. Verificação em duas etapas e política de privacidade ficaram para depois (a política, na rodada 5). E-mail ao Unsplash enviado da conta dela; a 1.0 usa o pacote próprio de imagens e o Unsplash fica para depois, se aprovarem.
+
+## 12/12/2026 · Rodada 4f
+Revisada e na main (Mac verde 48981150453; 187 testes). "Voltar às metas" no fim da revisão; links da assinatura e frase de privacidade inteiros no iPhone SE; widget discreto com o iPhone bloqueado (decisão 41). Falta provar no aparelho: bloquear o iPhone e ver o widget esconder os textos.
