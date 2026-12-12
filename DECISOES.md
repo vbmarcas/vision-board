@@ -152,7 +152,16 @@ A numeração nunca reinicia. Decisão que muda é riscada e aponta para a nova.
     - O Gerente avisou do custo: quem abre o app vê primeiro a lista do dia, e não o mural. O mural segue a um toque, na tela de bloqueio e nos widgets. Ela manteve.
     - Esboço: docs/esbocos/Tela9MetasPrimeiro.png.
 
+39. **Revisão de segurança e privacidade por um Auditor** (Vanessa, 12/12/2026). Ela perguntou "Em que momento a gente tem que se preocupar com questão de segurança?" e respondeu "sim" à proposta do Gerente.
+    - Duas passagens. A 1ª é agora, sobre o código que existe, para corrigir cedo o que for barato. A 2ª é antes do envio à Apple, com a assinatura, o iCloud e a política de privacidade prontos.
+    - O Auditor só lê e relata. Quem corrige é o Programador, pelo pedido do Gerente.
+    - Pontos fixos: nada de segredo no repositório nem no histórico; cada frase de privacidade literalmente verdadeira; dados guardados com proteção do iPhone; permissões mínimas; rótulo da loja coerente com o código.
+
+40. **Primeiro teste no iPhone da Vanessa pelo Mac do namorado, com cabo** (Gerente, 12/12/2026, quando ela pediu "para testar no iphone"). Esse caminho não gasta os minutos de Mac do GitHub e não põe nenhuma chave no GitHub. Com a conta paga dele (decisão 35), o app instalado dura um ano no aparelho. O TestFlight, que atualiza o app sem cabo, entra na rodada 5.
+
 ## Em aberto
+- Ícone do app (hoje vazio): esboços para a Vanessa aprovar antes da loja.
+- Endereço de verdade da política de privacidade (hoje `example.com`): onde publicar.
 - Voz dos blocos: Kokoro × ElevenLabs (por amostra).
 - Imagens de fé só quando a meta pede (leitura da 26; confirmar).
 - Nome definitivo (Lumea é de trabalho; busca no USPTO e em Singapura com a Vanessa).

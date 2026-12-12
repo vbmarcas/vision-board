@@ -5,7 +5,7 @@ Este arquivo é a verdade do momento.
 - Releia este arquivo antes de começar cada item, antes de cada commit e antes de relatar.
 - Se uma mensagem antiga divergir deste arquivo, vale este arquivo.
 
-Atualizado: 11/12/2026, à noite. Novo agora: **a biblioteca de personalização**. É o trabalho de texto mais importante do app.
+Atualizado: 12/12/2026. Novo agora: **R7 a R10, as frases de privacidade, os textos da revisão da semana e o rascunho da política de privacidade.**
 
 ## Contexto
 
@@ -20,48 +20,44 @@ Atualizado: 11/12/2026, à noite. Novo agora: **a biblioteca de personalização
   - `docs/copy/FRASE_ESSENCIA.md`;
   - `Core/Sources/LumeaCore/PlanB.swift`: as 5 afirmações provisórias por área. Pode reaproveitar.
 
-## Itens
+## Feito antes (não refazer)
 
-### R1 · Receitas das 10 áreas
+- **R1 a R6, a biblioteca de personalização:** entregues e em uso no app (rodada 4 do Programador: 40 de 40 sonhos certos). A amostra `docs/copy/AMOSTRA_PERSONALIZACAO.md` está com a Vanessa para aprovar o tom. Se ela pedir mudança, vem num pedido novo.
 
-- Um arquivo por área em `conteudo/biblioteca/<area>.json`, no formato de `docs/PERSONALIZACAO.md`. São 8 receitas por área, mais a genérica.
-- **Escolha das 8:** os sonhos mais comuns de quem usa vision board naquela área. Exemplos em Finanças: reserva, quitar dívidas, investir, renda extra, abrir negócio, comprar algo grande, aposentadoria, organizar gastos.
-- **Hábitos pequenos e possíveis.** Nada de dieta extrema, nada de promessa de dinheiro ou de cura.
-- **Afirmações:**
-  - na 1ª pessoa e no presente;
-  - sem gênero;
-  - sem religião;
-  - concretas para a receita, nunca genéricas de autoajuda.
-- **Fé:** `spirituality.faith` só numa receita cujas palavras falem de fé (decisão 26).
-- **Ordem:** Finanças, Saúde e corpo e Viagens primeiro. São as do exemplo das telas. Entregue essas três antes das outras.
+## Itens (rodada 2 do Redator, 12/12/2026)
 
-### R2 · Lugares
+A Vanessa pediu: "Faça tudo o que ainda está pendente!". Ela vai testar o app no iPhone em breve (decisão 40), e o Auditor está revisando a segurança e a privacidade (decisão 39).
 
-`conteudo/biblioteca/lugares.json`, com cerca de 150 destinos e as preposições certas em PT-BR ("do Japão", "da Itália", "de Portugal", "para a Grécia").
+### R7 · A frase de privacidade da aba Você
 
-### R3 · Afirmações gerais
+- Hoje: "O texto das suas metas fica só no seu iPhone." (PROVISÓRIA, em `App/Lumea/Screens/You.swift`).
+- Ela tem de ser **literalmente verdadeira**. Confira no código onde o app guarda as metas (`App/Lumea/App/Storage.swift`, o App Group do widget) e o que vai para fora. Pense no backup do iCloud do próprio iPhone e na sincronização por iCloud, que ainda não está decidida (rodada 5).
+- Entregue **duas versões**, PT-BR e EN: uma para o app sem sincronização e outra para quando a sincronização por iCloud existir. Cada uma com no máximo 2 linhas no iPhone SE.
 
-`conteudo/biblioteca/afirmacoes.json`, com 30 por área, em PT-BR e EN.
+### R8 · Os textos da revisão da semana
 
-### R4 · Revisão guiada e murais
+- A tela nova da revisão semanal (rodada 4b) usa textos escritos pelo Programador. Leia-os em `App/Lumea/Screens/` e em `App/Lumea/Resources/Localizable.xcstrings`, e as fotos em `docs/esbocos/comparacao/`.
+- Revise o tom pelo `docs/GUIA_ESTILO_VISUALIZACOES.md` e pela sua `revisao.json`. Entregue a tabela "texto atual → texto novo", PT-BR e EN, em `docs/copy/TEXTOS_REVISAO_SEMANA.md`. Quem troca no app é o Programador.
 
-- `conteudo/biblioteca/revisao.json`: frases por faixa (fraco, médio, forte) e de 3 a 5 sugestões por motivo (tempo, cansaço, esqueci, dinheiro, motivação, saúde, outro).
-- `conteudo/biblioteca/murais.json`: modelos de título.
+### R9 · Rascunho da política de privacidade
 
-### R5 · Os 40 sonhos de teste
+- `docs/copy/POLITICA_PRIVACIDADE.md`, em PT-BR e EN, curta e em linguagem simples. A Vanessa é advogada e vai revisar.
+- Só o que o app faz de verdade. Leia o código antes:
+  - onde ficam os dados;
+  - fotos: o app só mexe no próprio álbum "Lumea";
+  - lembretes locais;
+  - compra pela Apple (StoreKit): o app não vê cartão nem e-mail;
+  - nenhuma medição, nenhuma IA, nenhum servidor na 1.0 (decisão 36).
+- Deixe marcado com `[PREENCHER]` o que só ela sabe: quem é a responsável, o e-mail de contato e a data.
+- Para os termos de uso, recomende no fim se basta o contrato padrão da Apple (EULA) e diga por quê, em 3 linhas.
 
-- `conteudo/biblioteca/sonhos_teste.json`, com 40 sonhos escritos como as pessoas escrevem de verdade:
-  - com erros, gírias, falta de acento e frases longas ou curtas demais;
-  - 30 em PT-BR e 10 em EN;
-  - de todas as áreas.
-- Cada sonho leva a área escolhida e a receita esperada: `{ "sonho": "...", "area": "...", "idioma": "pt-BR", "receitaEsperada": "finances.reserva" }`.
-- Escreva os sonhos **antes** de olhar o quanto a sua biblioteca acerta. O teste existe para pegar buracos nas palavras, e não para confirmar o que já funciona.
+### R10 · Respostas do rótulo de privacidade da loja
 
-### R6 · Amostra para a Vanessa
-
-`docs/copy/AMOSTRA_PERSONALIZACAO.md`: 6 sonhos de exemplo e o plano completo que sai de cada um, em português. É o que a Vanessa vai ler para aprovar o tom.
+- `docs/copy/PRIVACIDADE_LOJA.md`: as perguntas de privacidade do App Store Connect e a resposta de cada uma, com o motivo tirado do código ("Dados não coletados", se for isso mesmo).
+- O Auditor confere essa tabela depois.
 
 ## Como conferir
+
 
 - Valide o JSON a cada arquivo, por exemplo com `python -c "import json;json.load(open(...,encoding='utf-8'))"`.
 - O Programador está escrevendo um validador no Core, que confere idiomas, faixas, subtemas e lacunas. Quando ele existir, rode-o assim, de dentro da pasta `Core`: `powershell -NoProfile -ExecutionPolicy Bypass -File ..\ferramentas\swift.ps1 test`. Corrija tudo o que ele acusar.
@@ -69,9 +65,10 @@ Atualizado: 11/12/2026, à noite. Novo agora: **a biblioteca de personalização
 
 ## Entrega
 
-- Commits pequenos em português na `main` local, só dos seus caminhos (`git commit -- conteudo/ docs/copy/AMOSTRA_PERSONALIZACAO.md`). Use `git -c user.name=Vanessa -c user.email=noreply@users.noreply.github.com commit ...`. **Não faça push.**
+- Commits pequenos em português na `main` local, só dos seus caminhos (`git commit -- conteudo/ docs/copy/`). Use `git -c user.name=Vanessa -c user.email=noreply@users.noreply.github.com commit ...`. **Não faça push.**
 - O Programador trabalha na mesma pasta: nunca use `git add -A`, `git stash` ou `git checkout` de arquivos que não são seus.
-- Relato curto ao Gerente a cada entrega: R1 (as 3 primeiras áreas), depois R1 (o resto) com R2 e R3, depois R4 a R6. Diga "feito" / "travado em X" e as dúvidas.
+- Relato curto ao Gerente no fim de R7 a R10, gravado em `C:\apps\vision-board\.relatos\redator-rodada2.md`. Diga "feito" / "travado em X" e as dúvidas.
+edator-rodada2.md`. Diga "feito" / "travado em X" e as dúvidas.
 
 ## Vale sempre
 
