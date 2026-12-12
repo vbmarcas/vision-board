@@ -159,9 +159,15 @@ A numeração nunca reinicia. Decisão que muda é riscada e aponta para a nova.
 
 40. **Primeiro teste no iPhone da Vanessa pelo Mac do namorado, com cabo** (Gerente, 12/12/2026, quando ela pediu "para testar no iphone"). Esse caminho não gasta os minutos de Mac do GitHub e não põe nenhuma chave no GitHub. Com a conta paga dele (decisão 35), o app instalado dura um ano no aparelho. O TestFlight, que atualiza o app sem cabo, entra na rodada 5.
 
+41. **Widget discreto, GitHub e política de privacidade** (Vanessa, 12/12/2026, "vai de recomendação"; "sobre essa questão de privacidade, não tem como fazer depois"; "do GitHub pode fazer esses ajustes").
+    - Com o iPhone bloqueado, o widget esconde o texto das metas (`.privacySensitive()`). Entra na próxima rodada do Programador.
+    - GitHub: proteger a `main` e desligar as cópias (forks) não existem no plano gratuito de conta pessoal com repositório privado (o GitHub respondeu "Upgrade to GitHub Pro" e "só em repositório de organização"). Nada foi mudado. Hoje só a própria conta da Vanessa tem acesso, então ninguém mais consegue copiar o repositório; a cópia local em `C:ppsision-board` serve de reserva. O GitHub Pro (pago) fica como opção, sem necessidade agora.
+    - Verificação em duas etapas: a Vanessa liga na conta do GitHub e o namorado na conta da Apple.
+    - Política de privacidade (responsável, e-mail de contato, parágrafo da LGPD) fica para a rodada 5. Não é preciso para instalar no iPhone; é preciso antes de enviar à Apple.
+
 ## Em aberto
 - Ícone do app (hoje vazio): esboços para a Vanessa aprovar antes da loja.
-- Endereço de verdade da política de privacidade (hoje `example.com`): onde publicar.
+- Política de privacidade (rodada 5): endereço de verdade (hoje `example.com`), responsável, e-mail de contato e parágrafo da LGPD.
 - Voz dos blocos: Kokoro × ElevenLabs (por amostra).
 - Imagens de fé só quando a meta pede (leitura da 26; confirmar).
 - Nome definitivo (Lumea é de trabalho; busca no USPTO e em Singapura com a Vanessa).

@@ -96,6 +96,7 @@ Itens 29 a 31, **no máximo 1 execução de Mac** (uma 2ª só se a 1ª cair por
 ## Próxima rodada (não fazer agora)
 
 - **Respostas ao relato da 4e** (Gerente, 12/12/2026): fim da revisão vira "Voltar às metas" / "Back to goals"; os 2 avisos de foto (tela baixa no SE e a frase de privacidade em EN no SE) entram na próxima execução de Mac; o editor de mural fica anotado em `PROXIMAS_VERSOES.md`; os textos provisórios da 4e vão ao Redator.
+- **Widget discreto na tela bloqueada** (decisão 41, aprovada pela Vanessa em 12/12/2026): com o iPhone bloqueado, o widget não mostra o texto das metas, só o nome do app e um enfeite. Use `.privacySensitive()` nos textos de metas e frases de todos os tamanhos do widget, e confira na foto em modo bloqueado (`.redacted(reason: .privacy)` na prévia). Desbloqueado, o widget segue igual.
 
 - **Rodada 5, com a conta da Apple do namorado:**
   - registro do app no App Store Connect;
