@@ -21,7 +21,7 @@ O Lumea é oferecido por `[PREENCHER: nome da pessoa ou empresa titular da conta
 
 ## O que o app guarda, e onde
 
-- **Suas metas, o plano, as marcações de cada dia e as suas escolhas** (idioma, dia da revisão da semana, lembretes). Ficam no seu iPhone, dentro do próprio app. Uma cópia do mesmo conteúdo fica numa pasta compartilhada do aparelho para que o widget da tela de início consiga mostrá-lo. Ela também fica só no seu iPhone.
+- **Suas metas, o plano, as marcações de cada dia e as suas escolhas** (idioma, dia da revisão da semana, lembretes). Ficam no seu iPhone, dentro do próprio app. Uma cópia do mesmo conteúdo fica numa pasta compartilhada do aparelho para que o widget da tela de início consiga mostrá-lo. Ela também fica no seu iPhone e, como o resto, pode ir para o backup do aparelho.
 - **Nós não recebemos esses dados.** O app não os envia a nós nem a ninguém.
 - **Backup do iPhone.** O iOS pode incluir os dados do app no backup do iPhone (iCloud ou computador), se você mantiver o backup ligado. Isso é uma função do sistema, controlada por você nos Ajustes e regida pelas regras da Apple.
 
@@ -51,7 +51,7 @@ O Lumea não coleta dados de ninguém, incluindo menores de idade. `[PREENCHER: 
 
 ## Seus direitos
 
-Como não temos os seus dados, não há o que acessar, corrigir ou apagar do nosso lado. Para apagar tudo, desinstale o app: os dados dele saem do iPhone. Dúvidas ou pedidos: `[PREENCHER: e-mail]`.
+Como não temos os seus dados, não há o que acessar, corrigir ou apagar do nosso lado. Para apagar tudo, desinstale o app: os dados dele saem do iPhone. O álbum "Lumea" do app Fotos e as imagens nele **não** são apagados com o app: apague o álbum à mão. Backups antigos do iPhone que já tenham os dados seguem as regras da Apple. Dúvidas ou pedidos: `[PREENCHER: e-mail]`.
 
 ## Mudanças
 
@@ -75,7 +75,7 @@ Lumea is offered by `[FILL IN: name of the person or company that holds the Appl
 
 ## What the app stores, and where
 
-- **Your goals, your plan, your daily check-offs and your choices** (language, weekly review day, reminders). They stay on your iPhone, inside the app. A copy of the same content sits in a shared folder on the device so the Home Screen widget can show it. That copy also stays on your iPhone only.
+- **Your goals, your plan, your daily check-offs and your choices** (language, weekly review day, reminders). They stay on your iPhone, inside the app. A copy of the same content sits in a shared folder on the device so the Home Screen widget can show it. That copy also stays on your iPhone and, like the rest, may go into the device backup.
 - **We do not receive this data.** The app does not send it to us or to anyone else.
 - **iPhone backup.** iOS may include the app's data in your iPhone backup (iCloud or computer) if you keep backups on. That is a system feature, controlled by you in Settings and governed by Apple's rules.
 
@@ -105,7 +105,7 @@ Lumea collects no data from anyone, including minors. `[FILL IN: age rating chos
 
 ## Your rights
 
-Since we do not have your data, there is nothing for us to access, correct or delete. To erase everything, delete the app: its data leaves your iPhone. Questions or requests: `[FILL IN: email]`.
+Since we do not have your data, there is nothing for us to access, correct or delete. To erase everything, delete the app: its data leaves your iPhone. The "Lumea" album in the Photos app and the images in it are **not** deleted with the app: delete the album by hand. Older iPhone backups that already contain the data follow Apple's rules. Questions or requests: `[FILL IN: email]`.
 
 ## Changes
 

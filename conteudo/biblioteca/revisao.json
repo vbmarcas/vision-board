@@ -2,16 +2,16 @@
   "habito": {
     "fraco": [
       {
-        "pt-BR": "{habito} pesou nesta semana, e tudo bem. Que tal reduzir para {vezes} por semana, só para voltar com leveza?",
-        "en": "{habito} felt heavy this week, and that's okay. How about {vezes} a week, just to ease back in?"
+        "pt-BR": "{habito} pesou nesta semana, e tudo bem. Reduzir para {vezes} por semana ajuda a voltar com leveza.",
+        "en": "{habito} felt heavy this week, and that's okay. Going down to {vezes} a week can help you ease back in."
       },
       {
         "pt-BR": "Uma semana puxada acontece. Sugerimos começar menor com {habito}: {vezes} por semana.",
         "en": "A tough week happens. We suggest starting smaller with {habito}: {vezes} a week."
       },
       {
-        "pt-BR": "Vamos facilitar? Com {habito} em {vezes} por semana, fica mais fácil manter o ritmo.",
-        "en": "Shall we make it easier? With {habito} at {vezes} a week, it's easier to keep your rhythm."
+        "pt-BR": "Para facilitar: com {habito} em {vezes} por semana, fica mais fácil manter o ritmo.",
+        "en": "To make it easier: with {habito} at {vezes} a week, it's easier to keep your rhythm."
       },
       {
         "pt-BR": "Menos pode ser mais. {habito} em {vezes} por semana ainda é um passo real.",
@@ -56,12 +56,12 @@
     ],
     "forteSobe": [
       {
-        "pt-BR": "Depois de três semanas firmes, {habito} pode subir um pouco: que tal {vezes} por semana?",
-        "en": "After three steady weeks, {habito} could go up a little: how about {vezes} a week?"
+        "pt-BR": "Depois de três semanas firmes, {habito} pode subir um pouco, para {vezes} por semana.",
+        "en": "After three steady weeks, {habito} could go up a little, to {vezes} a week."
       },
       {
-        "pt-BR": "Que tal um próximo degrau? {habito} em {vezes} por semana, se fizer sentido para você.",
-        "en": "Ready for the next step? {habito} at {vezes} a week, if it feels right to you."
+        "pt-BR": "Um próximo degrau: {habito} em {vezes} por semana, se fizer sentido para você.",
+        "en": "A next step: {habito} at {vezes} a week, if it feels right to you."
       },
       {
         "pt-BR": "Sua constância abre espaço para mais. Se quiser, aumente {habito} para {vezes} por semana.",
@@ -169,8 +169,8 @@
           "en": "Let's find a no-cost way to do {habito}: something you already have or can do at home."
         },
         {
-          "pt-BR": "Que tal reduzir o valor ou a frequência só neste mês, sem abandonar o plano?",
-          "en": "How about reducing the amount or frequency just this month, without dropping the plan?"
+          "pt-BR": "Reduzir o valor ou a frequência só neste mês pode ajudar, sem abandonar o plano.",
+          "en": "Reducing the amount or frequency just this month can help, without dropping the plan."
         },
         {
           "pt-BR": "Tempo difícil com dinheiro passa. Um passo pequeno já mantém o hábito vivo.",
@@ -211,8 +211,8 @@
           "en": "Let's link {habito} to something you already do daily, like coffee or brushing your teeth."
         },
         {
-          "pt-BR": "Um lembrete no horário certo pode ajudar. Quer criar um?",
-          "en": "A reminder at the right time can help. Want to set one?"
+          "pt-BR": "Um lembrete no horário certo pode ajudar. Você pode criar um nos Ajustes.",
+          "en": "A reminder at the right time can help. You can set one in Settings."
         },
         {
           "pt-BR": "Deixe o que você precisa à vista, onde vai esbarrar nele.",
@@ -254,8 +254,8 @@
       },
       "sugestoes": [
         {
-          "pt-BR": "Que tal uma versão menor de {habito}, de 5 minutos? Pouco ainda é muito.",
-          "en": "How about a smaller version of {habito}, just 5 minutes? A little is still a lot."
+          "pt-BR": "Uma versão menor de {habito}, de 5 minutos, pode caber. Pouco ainda é muito.",
+          "en": "A smaller version of {habito}, just 5 minutes, may fit. A little is still a lot."
         },
         {
           "pt-BR": "Escolha o horário em que o dia costuma dar uma folga e reserve esse espaço.",
@@ -359,8 +359,8 @@
       },
       "sugestoes": [
         {
-          "pt-BR": "Quando a vontade some, volte ao motivo: por que {habito} importa para você?",
-          "en": "When the drive fades, return to the reason: why does {habito} matter to you?"
+          "pt-BR": "Quando a vontade some, volte ao motivo: lembre por que {habito} importa para você.",
+          "en": "When the drive fades, return to the reason: remember why {habito} matters to you."
         },
         {
           "pt-BR": "Mude um detalhe para ficar mais divertido: outro lugar, outra música ou companhia.",
@@ -387,8 +387,8 @@
       },
       "sugestoes": [
         {
-          "pt-BR": "Que bom que você contou. Quer ajustar {habito} para algo que caiba melhor na sua semana?",
-          "en": "Thank you for sharing. Want to adjust {habito} to something that fits your week better?"
+          "pt-BR": "Que bom que você contou. Vale ajustar {habito} para algo que caiba melhor na sua semana.",
+          "en": "Thank you for sharing. It may be worth adjusting {habito} to something that fits your week better."
         },
         {
           "pt-BR": "Você pode mudar a frequência, o horário ou o tamanho do passo. Escolha o que for mais gentil.",
