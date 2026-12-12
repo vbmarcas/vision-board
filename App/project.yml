@@ -154,3 +154,23 @@ schemes:
       targets:
         - LumeaTests
         - LumeaUITests
+
+  # Para instalar no iPhone da Vanessa pelo Mac do namorado (decisão 40, App/INSTALAR_NO_IPHONE.md).
+  # Run na configuração Personal, assinada com a equipe do arquivo local Config/Equipe.xcconfig.local.
+  # Abre como para uma pessoa nova: boas-vindas, primeira meta, plano. A demonstração só entra marcando "-demo".
+  Lumea no iPhone:
+    build:
+      targets:
+        Lumea: all
+    run:
+      config: Personal
+      # Loja de teste local: a assinatura dentro do app é de teste, sem cobrança de verdade.
+      storeKitConfiguration: Lumea/Store/Lumea.storekit
+      commandLineArguments:
+        "-demo": false
+    profile:
+      config: Personal
+    analyze:
+      config: Personal
+    archive:
+      config: Release

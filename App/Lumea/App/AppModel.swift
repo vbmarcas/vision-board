@@ -245,8 +245,9 @@ final class AppModel {
                 let done = action.completions.contains(today)
                 let full = action.isDone(inPeriodOf: today)
                 guard done || !full else { continue }
+                // Só o apelido na linha de baixo, como no esboço Tela9 (rodada 4d, item 28).
                 rows.append(TodayAction(id: action.id, goalID: goal.id, kind: .recurring, title: action.title,
-                                        subtitle: subtitle(for: action, in: goal), isDone: done))
+                                        subtitle: goal.shortName(language), isDone: done))
             }
             for action in goal.plan.oneTimeActions where !action.isDone {
                 guard let date = action.date, date <= today else { continue }

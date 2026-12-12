@@ -1011,12 +1011,12 @@
         }
       }
     },
-    "Foco de %@": {
+    "Foco de %@: %@": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ focus"
+            "value": "%@ focus: %@"
           }
         }
       }
@@ -2051,16 +2051,6 @@
         }
       }
     },
-    "Sem foco": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No focus"
-          }
-        }
-      }
-    },
     "Sem lembretes, tudo bem: seu mural do dia continua te esperando na aba Murais. Se quiser avisos depois, ligue em Você.": {
       "localizations": {
         "en": {
@@ -2697,16 +2687,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "goal or action"
-          }
-        }
-      }
-    },
-    "metade das fotos dos murais": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "half of the photos in your boards"
           }
         }
       }

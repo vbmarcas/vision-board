@@ -2,8 +2,8 @@ import SwiftUI
 import LumeaCore
 
 /// Metas, a 1ª aba (decisão 38, esboço Tela9MetasPrimeiro): o dia a dia e o planejamento.
-/// De cima para baixo: "Metas" com o "+", as ações de hoje com a data, "Esta semana" e suas metas
-/// (o foco do mês e as prioridades).
+/// De cima para baixo: "Metas" com o "+", as ações de hoje com a data, "Esta semana" e suas metas,
+/// com o foco do mês no título (rodada 4d).
 struct GoalsView: View {
     @Environment(AppModel.self) private var model
     @State private var openGoal: Goal?
@@ -51,10 +51,9 @@ struct GoalsView: View {
                     TodayActionsSection().padding(.horizontal, 2)
                     WeekCards(onReview: review, onPlan: planNew).padding(.top, 14)
 
-                    SectionTitle(title: "Suas metas", subtitle: "Arraste para mudar a ordem")
+                    goalsTitle
                         .padding(.top, 18)
                         .padding(.horizontal, 2)
-                    focusCard
                     ForEach(Array(model.goals.enumerated()), id: \.element.id) { i, goal in
                         Button { openGoal = goal } label: { GoalRow(rank: i + 1, goal: goal) }
                             .buttonStyle(PressStyle())
@@ -118,21 +117,23 @@ struct GoalsView: View {
         if model.canReview { showReview = true } else { paywall = .review }
     }
 
-    private var focusCard: some View {
-        ZStack(alignment: .topLeading) {
-            DemoPicture(key: "sand")
-            LinearGradient(colors: [Palette.ink.opacity(0.55), Palette.ink.opacity(0)], startPoint: .leading, endPoint: UnitPoint(x: 0.75, y: 0.5))
-            VStack(alignment: .leading, spacing: 2) {
-                Text("Foco de \(Formats.monthName(model.today, model.language))").capsLabel(11, color: .white, tracking: 0.16)
-                Text(verbatim: model.focusArea.map(model.areaName) ?? String(localized: "Sem foco"))
-                    .font(Typo.serif(24)).foregroundStyle(.white)
-                Text("metade das fotos dos murais").font(Typo.sans(12)).foregroundStyle(.white.opacity(0.9))
-            }
-            .padding(.leading, 16)
-            .padding(.top, 18)
+    /// "SUAS METAS · FOCO DE DEZEMBRO: FINANÇAS", como no esboço Tela9 (rodada 4d, item 28).
+    /// Sem foco escolhido, só "SUAS METAS".
+    private var goalsTitle: some View {
+        var title = String(localized: "Suas metas")
+        if let area = model.focusArea {
+            let month = Formats.monthName(model.today, model.language)
+            title += " · " + String(localized: "Foco de \(month): \(model.areaName(area))")
         }
-        .frame(height: 96)
-        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+        return VStack(alignment: .leading, spacing: 2) {
+            Text(verbatim: title)
+                .capsLabel(13.5)
+                .lineLimit(2)
+                .minimumScaleFactor(0.85)
+                .fixedSize(horizontal: false, vertical: true)
+            Text("Arraste para mudar a ordem").font(Typo.sans(14, .light)).foregroundStyle(Palette.muted)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 

@@ -1,0 +1,12 @@
+// Modelo do arquivo local da equipe (decisão 40). O script App/scripts/preparar_mac.sh copia este
+// arquivo para "Equipe.xcconfig.local" e pergunta o código. O .local não vai para o git
+// (.gitignore: **/*.xcconfig.local). Não ponha senha, chave nem certificado aqui.
+//
+// Código da equipe (Team ID): developer.apple.com > Conta (Account) > Detalhes da assinatura
+// (Membership details) > Código da equipe (Team ID). São 10 letras e números, como ABCDE12345.
+DEVELOPMENT_TEAM =
+
+// Só se o Xcode disser que o identificador já está em uso: tire as duas barras do começo das
+// duas linhas e troque "vbmarcas" pelo mesmo nome seu nas duas (só letras minúsculas e números).
+// LUMEA_BUNDLE_ID = com.vbmarcas.lumea
+// LUMEA_APP_GROUP = group.com.vbmarcas.lumea

@@ -1,0 +1,12 @@
+// Assinatura automática para o aparelho (decisão 40): entra no Personal e no Release.
+// O Debug continua sem assinatura: o Mac do GitHub monta para o simulador e tira as fotos como antes.
+// Nenhuma senha, chave ou certificado aqui (decisão 4): o Xcode do Mac do namorado assina com a conta dele.
+CODE_SIGNING_ALLOWED = YES
+CODE_SIGNING_REQUIRED = YES
+CODE_SIGN_STYLE = Automatic
+CODE_SIGN_IDENTITY = Apple Development
+DEVELOPMENT_TEAM =
+
+// O código da equipe (e, se preciso, outro identificador) vem de um arquivo local, fora do git.
+// Modelo: Equipe.xcconfig.exemplo. O "?" deixa o projeto abrir mesmo sem o arquivo.
+#include? "Equipe.xcconfig.local"

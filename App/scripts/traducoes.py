@@ -144,7 +144,6 @@ TRADUCOES = {
     'Ritual da manhã': 'Morning ritual',
     'Nada para hoje. Aproveite o dia.': 'Nothing for today. Enjoy your day.',
     'Abrir o mural do dia': "Open today's board",
-    'Foco de %@': '%@ focus',
     'Baixar': 'Save',
     'Enviar': 'Share',
     'Fixar': 'Pin',
@@ -154,8 +153,6 @@ TRADUCOES = {
     # Metas
     'Nova meta': 'New goal',
     'Arraste para mudar a ordem': 'Drag to reorder',
-    'Sem foco': 'No focus',
-    'metade das fotos dos murais': 'half of the photos in your boards',
     '%lld de %lld ações': '%lld of %lld actions',
     '%lld dias seguidos': '%lld days in a row',
     'Ouvir 7 min': 'Listen 7 min',
@@ -318,6 +315,8 @@ TRADUCOES = {
     'Dia da revisão da semana': 'Weekly review day',
     # Rodada 4c: Metas primeiro (decisão 38).
     'Suas metas': 'Your goals',
+    # Rodada 4d: o foco do mês no título de "Suas metas" (esboço Tela9).
+    'Foco de %@: %@': '%@ focus: %@',
 }
 
 # Literais que não são texto para a pessoa (motivo ao lado).

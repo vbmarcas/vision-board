@@ -1,3 +1,5 @@
 // Release: o que vai para a loja. Sem dados de demonstração.
+// Assinatura automática pelo mesmo arquivo local da equipe (Archive da rodada 5).
 #include "Base.xcconfig"
 SWIFT_ACTIVE_COMPILATION_CONDITIONS = RELEASE
+#include "Assinatura.xcconfig"

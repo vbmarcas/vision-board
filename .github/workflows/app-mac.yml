@@ -2,7 +2,9 @@
 # Roda a cada push no ramo `app` (só o Programador envia para ele) e à mão.
 # Push só de imagens ou de textos (docs/, .md) não liga o Mac.
 # Cada minuto de Mac gasta 10 dos minutos grátis: limite de 25 min e cancela a execução anterior.
-# Não usa segredo nenhum e não assina nada (só simulador). A loja é a local (Lumea.storekit).
+# Não usa segredo nenhum e não assina nada. A loja é a local (Lumea.storekit).
+# O passo 7 monta para iPhone de verdade (configuração Personal) sem assinar: pega erro que só aparece fora
+# do simulador. A assinatura de verdade é no Mac do namorado da Vanessa (decisão 40, App/INSTALAR_NO_IPHONE.md).
 name: App no Mac
 
 on:
@@ -151,6 +153,25 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
 
+      - name: 7. Montar para iPhone de verdade (Personal, sem assinatura)
+        if: success()
+        working-directory: App
+        run: |
+          set -o pipefail
+          SECONDS=0
+          ESQUEMA="Lumea no iPhone"
+          # Prova sem conta da Apple: o Personal lê a equipe do arquivo local (código falso, apagado logo depois)...
+          echo 'DEVELOPMENT_TEAM = ABCDE12345' > Config/Equipe.xcconfig.local
+          xcodebuild -project Lumea.xcodeproj -scheme "$ESQUEMA" -configuration Personal -sdk iphoneos -showBuildSettings 2>/dev/null             | grep -E "^ +(CODE_SIGN_STYLE|CODE_SIGNING_ALLOWED|CODE_SIGN_IDENTITY|DEVELOPMENT_TEAM|PRODUCT_BUNDLE_IDENTIFIER) ="             | sort -u | sed 's/^ */PERSONAL /' || true
+          rm -f Config/Equipe.xcconfig.local
+          # ...o Debug (simulador, fotos) continua sem assinatura...
+          xcodebuild -project Lumea.xcodeproj -scheme Lumea -configuration Debug -showBuildSettings 2>/dev/null             | grep -E "^ +(CODE_SIGNING_ALLOWED|DEVELOPMENT_TEAM) =" | sort -u | sed 's/^ */DEBUG /' || true
+          # ...e o esquema abre sem a demonstração (o -demo fica desmarcado).
+          grep -n -e '-demo' -A1 "Lumea.xcodeproj/xcshareddata/xcschemes/${ESQUEMA}.xcscheme" | sed 's/^/ESQUEMA /' || true
+          xcodebuild build             -project Lumea.xcodeproj -scheme "$ESQUEMA" -configuration Personal             -sdk iphoneos -destination "generic/platform=iOS"             -derivedDataPath ~/dd             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=             | tee /tmp/aparelho.log | grep -E "error:|warning: .*Lumea|BUILD|\*\*" || true
+          echo "APARELHO: ${SECONDS}s"
+          grep -q "BUILD SUCCEEDED" /tmp/aparelho.log
+
       - name: 6. App Group com assinatura local do simulador (só informação, não deixa a execução vermelha)
         if: success()
         continue-on-error: true
@@ -172,5 +193,6 @@ jobs:
           path: |
             /tmp/build.log
             /tmp/test.log
+            /tmp/aparelho.log
           if-no-files-found: ignore
           retention-days: 7
