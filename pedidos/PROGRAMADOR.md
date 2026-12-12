@@ -5,7 +5,7 @@ Este arquivo é a verdade do momento.
 - Releia este arquivo antes de começar cada item, antes de cada commit e antes de relatar.
 - Se uma mensagem antiga divergir deste arquivo, vale este arquivo.
 
-Atualizado: 12/12/2026 (rodada 4d). **Decisão 40: deixar o app pronto para o namorado da Vanessa instalar no iPhone dela pelo Mac dele, com cabo.** Valem a 38 (Metas primeiro) e a 36 (a 1.0 não chama IA).
+Atualizado: 12/12/2026 (rodada 4e). **Correções do Auditor (decisão 39) antes da 1ª instalação no iPhone da Vanessa (decisão 40).** Valem a 38 (Metas primeiro) e a 36 (a 1.0 não chama IA).
 
 ## Contexto
 
@@ -28,6 +28,7 @@ Dono: "eu já aprovei, já verifiquei aqui e aprovo as telas. Então, já pode i
 ## Feito antes (não refazer)
 
 - Rodadas 1, 2 e 2b: `LumeaCore`, revisado e no GitHub (main). A verificação do Core roda num Linux do GitHub (`core-tests.yml`). **Não volte esse arquivo para Mac.**
+- **Rodada 4d (itens 27 e 28): revisada pelo Gerente em 12/12/2026** (1 execução de Mac, verde 48934651034, com a montagem para iPhone de verdade; commit `71e81b7`). Guia: `App/INSTALAR_NO_IPHONE.md`. Falta só o relato curto em `.relatos/programador-rodada4d.md`.
 - **Rodada 4c (item 26): revisada pelo Gerente em 11/12/2026** (2 execuções de Mac, última verde 48767830341, commit `ccf4912`). Relato: `.relatos/programador-rodada4c.md`. As duas dúvidas do relato estão respondidas no item 28.
 - **Rodada 4b (itens 23 a 25): revisada pelo Gerente em 11/12/2026** (4 execuções de Mac, última verde 48759579795, commit `29045e2`). Relato: `.relatos/programador-rodada4b.md`. A aba Murais e a revisão da semana ficam; a 4c só muda o que vai em cada aba.
 - **Rodada 4 (itens 14 a 19, 21 e 22): revisada pelo Gerente em 11/12/2026.** Ele rodou os 172 testes do Core no Windows, conferiu a execução verde 48735886820 e as fotos, e subiu tudo na `main` remota (até `8e73335`). Relato: `.relatos/programador-rodada4.md`.
@@ -44,58 +45,55 @@ Dono: "eu já aprovei, já verifiquei aqui e aprovo as telas. Então, já pode i
   - Na última execução do teto, pare e relate.
   - Push que só muda imagem ou texto de `docs/` não deve disparar o Mac: ajuste o `app-mac.yml` para ignorar esses caminhos (`paths-ignore`).
 
-## Rodada 4d · Pronto para instalar no iPhone da Vanessa (decisão 40)
+## Rodada 4e · Correções do Auditor (decisão 39)
 
-A Vanessa quer testar o app no iPhone dela: "para testar no iphone na verdade". O caminho escolhido (decisão 40) é o Mac do namorado dela. Ele liga o iPhone da Vanessa por cabo e instala o app pelo Xcode, com a conta paga de desenvolvedor dele (decisão 35). Não vai chave nenhuma para o GitHub e não se gastam minutos do Mac do GitHub. O namorado não programa: tudo o que ele fizer tem de estar escrito passo a passo.
+O Auditor fez a 1ª passagem: `C:\apps\vision-board\.relatos\auditor-1.md`. Leia o relato inteiro antes de começar. Não houve segredo nem achado alto; o que segue é o que o Gerente escolheu corrigir agora. Tudo entra antes da 1ª instalação no iPhone da Vanessa, para ela já testar a versão certa.
 
-### Item 27 · Assinatura no aparelho, sem segredo no repositório
+### Item 29 · Os achados médios
 
-- **Configuração Personal** (a do aparelho):
-  - liga a assinatura automática (`CODE_SIGNING_ALLOWED = YES`, `CODE_SIGN_STYLE = Automatic`), por cima do `Base.xcconfig`;
-  - lê a equipe da conta dele (`DEVELOPMENT_TEAM`) de um arquivo local opcional, `App/Config/Equipe.xcconfig.local`, com `#include?`. Esse nome já está no `.gitignore` (`**/*.xcconfig.local`). Confira com `git check-ignore`.
-  - o mesmo arquivo local pode trocar `LUMEA_BUNDLE_ID` e `LUMEA_APP_GROUP`, caso `com.vbmarcas.lumea` já esteja em uso na Apple.
-- **Release:** a mesma assinatura automática pelo mesmo arquivo local, para o Archive da rodada 5.
-- **Debug continua sem assinatura.** O Mac do GitHub tem de seguir montando e tirando fotos como hoje.
-- **Modelo no repositório:** `App/Config/Equipe.xcconfig.exemplo`, com `DEVELOPMENT_TEAM =` vazio e um comentário dizendo onde ele acha o código da equipe (developer.apple.com, Conta, Detalhes da assinatura). O código da equipe dele **não** entra no git.
-- **Esquema "Lumea no iPhone":** Run na configuração Personal, com o `Lumea.storekit` para a loja de teste, e sem dados de demonstração. A Vanessa deve ver o app como uma pessoa nova: boas-vindas, primeira meta, plano. Se der para ligar a demonstração por um argumento desmarcado no esquema, melhor.
-- **Widget e App Group:** confirme que a assinatura automática registra sozinha o app, o widget e o grupo na conta dele. Se algum passo for manual no site da Apple, escreva-o no guia.
-- **Script `App/scripts/preparar_mac.sh`** (para o Mac dele):
-  - confere se há Xcode e XcodeGen. Se faltar, **não instala nada sozinho**: mostra o comando (`brew install xcodegen`) e para;
-  - cria o `Equipe.xcconfig.local` a partir do modelo, se não existir, e pede o código da equipe na tela;
-  - roda `xcodegen generate` e abre o projeto.
-- **Guia `App/INSTALAR_NO_IPHONE.md`**, em português simples, para o namorado. Um passo por linha:
-  - o que instalar (Xcode pela App Store);
-  - entrar com a conta Apple dele no Xcode (Ajustes, Contas);
-  - baixar o código. O repositório é privado: a Vanessa precisa convidá-lo no GitHub, ou mandar o zip;
-  - rodar o script;
-  - preparar o iPhone dela: cabo, "Confiar neste computador", Modo de Desenvolvedor (Ajustes, Privacidade e Segurança) e reiniciar;
-  - escolher o esquema "Lumea no iPhone" e o aparelho, e apertar Run;
-  - os erros mais comuns e o que fazer em cada um: identificador já em uso, aparelho não registrado, desenvolvedor não confiável, Modo de Desenvolvedor desligado, versão do iOS mais nova que a do Xcode;
-  - como instalar de novo uma versão nova (puxar o código e Run de novo), e quanto tempo a instalação dura no aparelho.
-- **Prova sem conta da Apple:** no `app-mac.yml`, um passo que monta o app para iPhone de verdade (`-sdk iphoneos`, configuração Personal) com `CODE_SIGNING_ALLOWED=NO`. Ele pega erro que só aparece fora do simulador. Se esse passo passar de 5 minutos, rode-o só quando a mensagem do commit tiver `[aparelho]`.
+1. **Manifestos de privacidade** (achado 1): `PrivacyInfo.xcprivacy` no app (UserDefaults, motivo `CA92.1`) e no widget, como o Auditor descreve, nos `sources` do `project.yml`.
+2. **Frase de privacidade da aba Você** (achado 2): a versão A de `docs/copy/FRASE_PRIVACIDADE.md`, em PT-BR e EN. Atualize o comentário de `You.swift`.
+3. **"Dia 5 · Lembramos que o teste acaba"** (achado 3). A tela foi aprovada com essa promessa, então ela fica e passa a ser cumprida:
+   - quando o teste grátis começar, agende uma notificação local para o dia 5, só se a pessoa permitiu lembretes;
+   - cancele-a quando a renovação estiver desligada ou a assinatura acabar;
+   - a linha da tela só promete o aviso quando ele vai acontecer de fato. Sem permissão de lembretes, troque-a por "Dia 5 · Cancele quando quiser, nos Ajustes do iPhone" (EN na mesma linha de tom);
+   - texto do aviso em PT-BR e EN, sem pressão;
+   - um teste que falhe se a tela prometer aviso sem agendamento.
+4. **Botões que não fazem nada** (achado 4):
+   - "Já uso o Lumea: restaurar" chama a mesma restauração da tela de assinatura;
+   - "Prefiro o atalho automático (avançado)" abre o passo a passo de `docs/TROCAR_PAPEL_DE_PAREDE.md`, numa folha dentro do app;
+   - "Abrir a tela de bloqueio": se não houver jeito permitido pela Apple de levar até lá, troque por uma instrução curta ("Toque e segure a tela de bloqueio para trocar o fundo") e não por um botão. Nada de contornar regra da Apple.
+   - Uma busca por ações de botão vazias no `app-mac.yml` ou nos testes, para não voltar.
 
-### Item 28 · Respostas às duas dúvidas da rodada 4c
+### Item 30 · Os achados baixos que valem agora
 
-Siga o esboço aprovado `docs/esbocos/Tela9MetasPrimeiro.png` nas duas.
-1. **"Suas metas":** junte o foco do mês ao título, como no esboço, e tire o cartão com foto.
-2. **Ações de hoje:** deixe só o apelido na linha de baixo, como no esboço.
+- Achado 7: proteção de arquivo explícita (`.completeFileProtectionUntilFirstUserAuthentication`), com o comentário do porquê.
+- Achado 10: notificações só com `[.alert, .sound]`.
+- Achado 11: tire o `AIRuntime.swift` e a chave `LumeaIABase` do app (guarde em `App/ForaDoApp/`); no Core, só `https`.
+- Achado 13: "Termina em [data]" quando a renovação estiver desligada.
+- Achado 14: fixe as ações dos workflows pelo SHA, com a versão em comentário.
+- Achado 16: `.claude/worktrees/` e `.claude/settings.local.json` no `.gitignore`.
+- Ficam para depois: 8 (o widget com menos dados, rodada 5), 9 (decisão da Vanessa), 12 (aceitável), 15 (ajuste dela no GitHub).
 
-### Fotos e prova da rodada 4d
+### Item 31 · Textos do Redator
 
-- Fotos de Metas (topo e fim), nos dois iPhones, PT-BR e EN; comparação com o esboço em `docs/esbocos/comparacao/`.
+- Aplique a tabela de `docs/copy/TEXTOS_REVISAO_SEMANA.md` na tela da revisão da semana, em PT-BR e EN.
+- O Redator já trocou as sugestões do `revisao.json` que terminavam em pergunta (`798fb44`), e o Gerente já gerou de novo a `BibliotecaGerada.swift` (181 testes, 0 falhas). Só confira as fotos da revisão.
+
+### Fotos e prova da rodada 4e
+
+- Fotos: a revisão da semana, a assinatura (com e sem lembretes), Você e o onboarding no ponto do "restaurar", nos dois iPhones, PT-BR e EN.
 - O passo "montar para iPhone de verdade" verde na mesma execução.
 - `swift test` do Core no Windows, com o resumo colado, e o link da execução verde.
-- No relato, cole o guia do item 27 inteiro e diga o que você não conseguiu provar sem a conta da Apple.
-- **Grave o relato em `C:\apps\vision-board\.relatos\programador-rodada4d.md`** e diga o caminho completo.
+- **Grave o relato em `C:\apps\vision-board\.relatos\programador-rodada4e.md`** e diga o caminho completo.
 - Resposta ao Gerente: "feito" / "travado em X" / "parei em N%: falta X".
 
 ## Teto desta rodada
 
-Itens 27 e 28, **no máximo 1 execução de Mac** (uma 2ª só se a 1ª cair por falha do próprio GitHub), e parar. Sobra pouco minuto de Mac no mês. Confira no Windows tudo o que der antes de enviar: a sintaxe do `project.yml` e dos `.xcconfig`, o `git check-ignore` e o script com `bash -n`.
+Itens 29 a 31, **no máximo 1 execução de Mac** (uma 2ª só se a 1ª cair por falha do próprio GitHub). Restam cerca de 60 minutos de Mac no mês. Confira no Windows tudo o que der antes de enviar.
 
 ## Próxima rodada (não fazer agora)
 
-- **Correções do Auditor (decisão 39):** o relato dele chega em `.relatos/auditor-1.md`. O Gerente manda o que corrigir.
 - **Rodada 5, com a conta da Apple do namorado:**
   - registro do app no App Store Connect;
   - Archive e envio ao TestFlight pelo Xcode do Mac dele, sem gastar o Mac do GitHub;
