@@ -5,13 +5,13 @@ Este arquivo é a verdade do momento.
 - Releia este arquivo antes de começar cada item, antes de cada commit e antes de relatar.
 - Se uma mensagem antiga divergir deste arquivo, vale este arquivo.
 
-Atualizado: 12/12/2026 (rodada 4e). **Correções do Auditor (decisão 39) antes da 1ª instalação no iPhone da Vanessa (decisão 40).** Valem a 38 (Metas primeiro) e a 36 (a 1.0 não chama IA).
+Atualizado: 12/12/2026 (rodada 4f). **Acabamento antes da 1ª instalação no iPhone da Vanessa (decisão 40): respostas ao relato da 4e e o widget discreto (decisão 41).** Valem a 38 (Metas primeiro), a 36 (a 1.0 não chama IA) e a 42 (imagens da 1.0 vêm do pacote próprio; até ele chegar, os gradientes continuam).
 
 ## Contexto
 
 - **App:** Lumea, nome de trabalho (decisão 28). É um app iOS nativo em Swift/SwiftUI com vision board, metas e visualizações em áudio.
 - **Ler antes:**
-  - `DECISOES.md`, sobretudo da 26 à 40 (a 36 manda na IA; a 38, nas abas; a 40, no aparelho) (as mais novas mandam);
+  - `DECISOES.md`, sobretudo da 26 à 42 (a 36 manda na IA; a 38, nas abas; a 40, no aparelho; a 41, no widget) (as mais novas mandam);
   - `docs/ESTRUTURA_DO_APP.md` e `docs/PRODUTO_OBJETIVO_E_MECANICA.md`;
   - `docs/PERSONALIZACAO.md`, o motor de personalização sem IA (item 21);
   - `docs/IA_CONTRATO.md`, agora só pelo formato das respostas e pela lista de subtemas;
@@ -28,7 +28,7 @@ Dono: "eu já aprovei, já verifiquei aqui e aprovo as telas. Então, já pode i
 ## Feito antes (não refazer)
 
 - Rodadas 1, 2 e 2b: `LumeaCore`, revisado e no GitHub (main). A verificação do Core roda num Linux do GitHub (`core-tests.yml`). **Não volte esse arquivo para Mac.**
-- **Rodada 4e (itens 29 a 31): revisada pelo Gerente em 12/12/2026** (1 execução de Mac, verde 48937274177; 187 testes; commit `0ebc708`). Relato: `.relatos/programador-rodada4e.md`.
+- **Rodada 4e (itens 29 a 31): revisada pelo Gerente em 12/12/2026; respostas ao relato no item 32** (1 execução de Mac, verde 48937274177; 187 testes; commit `0ebc708`). Relato: `.relatos/programador-rodada4e.md`.
 - **Rodada 4d (itens 27 e 28): revisada pelo Gerente em 12/12/2026** (1 execução de Mac, verde 48934651034, com a montagem para iPhone de verdade; commit `71e81b7`). Guia: `App/INSTALAR_NO_IPHONE.md`. Falta só o relato curto em `.relatos/programador-rodada4d.md`.
 - **Rodada 4c (item 26): revisada pelo Gerente em 11/12/2026** (2 execuções de Mac, última verde 48767830341, commit `ccf4912`). Relato: `.relatos/programador-rodada4c.md`. As duas dúvidas do relato estão respondidas no item 28.
 - **Rodada 4b (itens 23 a 25): revisada pelo Gerente em 11/12/2026** (4 execuções de Mac, última verde 48759579795, commit `29045e2`). Relato: `.relatos/programador-rodada4b.md`. A aba Murais e a revisão da semana ficam; a 4c só muda o que vai em cada aba.
@@ -46,65 +46,49 @@ Dono: "eu já aprovei, já verifiquei aqui e aprovo as telas. Então, já pode i
   - Na última execução do teto, pare e relate.
   - Push que só muda imagem ou texto de `docs/` não deve disparar o Mac: ajuste o `app-mac.yml` para ignorar esses caminhos (`paths-ignore`).
 
-## Rodada 4e · Correções do Auditor (decisão 39)
+## Rodada 4f · Acabamento antes do iPhone da Vanessa
 
-O Auditor fez a 1ª passagem: `C:\apps\vision-board\.relatos\auditor-1.md`. Leia o relato inteiro antes de começar. Não houve segredo nem achado alto; o que segue é o que o Gerente escolheu corrigir agora. Tudo entra antes da 1ª instalação no iPhone da Vanessa, para ela já testar a versão certa.
+Rodada pequena. O app vai para o iPhone da Vanessa pelo Mac do namorado (decisão 40), e ela vai testar com `docs/TESTE_NO_IPHONE.md`. Esta rodada fecha o que sobrou do relato da 4e (`.relatos/programador-rodada4e.md`) e liga o widget discreto.
 
-### Item 29 · Os achados médios
+### Item 32 · Respostas ao relato da 4e
 
-1. **Manifestos de privacidade** (achado 1): `PrivacyInfo.xcprivacy` no app (UserDefaults, motivo `CA92.1`) e no widget, como o Auditor descreve, nos `sources` do `project.yml`.
-2. **Frase de privacidade da aba Você** (achado 2): a versão A de `docs/copy/FRASE_PRIVACIDADE.md`, em PT-BR e EN. Atualize o comentário de `You.swift`.
-3. **"Dia 5 · Lembramos que o teste acaba"** (achado 3). A tela foi aprovada com essa promessa, então ela fica e passa a ser cumprida:
-   - quando o teste grátis começar, agende uma notificação local para o dia 5, só se a pessoa permitiu lembretes;
-   - cancele-a quando a renovação estiver desligada ou a assinatura acabar;
-   - a linha da tela só promete o aviso quando ele vai acontecer de fato. Sem permissão de lembretes, troque-a por "Dia 5 · Cancele quando quiser, nos Ajustes do iPhone" (EN na mesma linha de tom);
-   - texto do aviso em PT-BR e EN, sem pressão;
-   - um teste que falhe se a tela prometer aviso sem agendamento.
-4. **Botões que não fazem nada** (achado 4):
-   - "Já uso o Lumea: restaurar" chama a mesma restauração da tela de assinatura;
-   - "Prefiro o atalho automático (avançado)" abre o passo a passo de `docs/TROCAR_PAPEL_DE_PAREDE.md`, numa folha dentro do app;
-   - "Abrir a tela de bloqueio": se não houver jeito permitido pela Apple de levar até lá, troque por uma instrução curta ("Toque e segure a tela de bloqueio para trocar o fundo") e não por um botão. Nada de contornar regra da Apple.
-   - Uma busca por ações de botão vazias no `app-mac.yml` ou nos testes, para não voltar.
+1. **Fim da revisão da semana:** o botão vira "Voltar às metas" / "Back to goals" e leva à aba Metas (a revisão abre em Metas desde a decisão 38).
+2. **Aviso de foto 1:** na tela de assinatura, no iPhone SE em EN, os links "Restore purchases · Terms · Privacy" saem cortados na borda de baixo. Eles precisam aparecer inteiros, com a tela parada, nos dois iPhones e nos dois idiomas. Pode apertar espaços ou deixar a linha quebrar; não corte nem esconda nenhum dos três links, e não diminua o texto do preço nem a linha do dia 5.
+3. **Aviso de foto 2:** na aba Você, no iPhone SE em EN, a frase de privacidade encosta na barra de abas. Dê folga embaixo (margem segura acima da barra), para ela ficar inteira e sem encostar com a tela parada.
+4. Os textos provisórios da 4e (aviso do teste, linha sem lembretes, "Termina em", "Salvo" / "Sem acesso", a instrução da tela de bloqueio, o passo a passo do atalho e a ação "Mural do dia") **não mudam nesta rodada**: vão para o Redator depois.
 
-### Item 30 · Os achados baixos que valem agora
+### Item 33 · Widget discreto na tela bloqueada (decisão 41; achado 9 do Auditor)
 
-- Achado 7: proteção de arquivo explícita (`.completeFileProtectionUntilFirstUserAuthentication`), com o comentário do porquê.
-- Achado 10: notificações só com `[.alert, .sound]`.
-- Achado 11: tire o `AIRuntime.swift` e a chave `LumeaIABase` do app (guarde em `App/ForaDoApp/`); no Core, só `https`.
-- Achado 13: "Termina em [data]" quando a renovação estiver desligada.
-- Achado 14: fixe as ações dos workflows pelo SHA, com a versão em comentário.
-- Achado 16: `.claude/worktrees/` e `.claude/settings.local.json` no `.gitignore`.
-- Ficam para depois: 8 (o widget com menos dados, rodada 5), 9 (decisão da Vanessa), 12 (aceitável), 15 (ajuste dela no GitHub).
+- Com o iPhone bloqueado, nenhum widget mostra o apelido, o texto de meta, a afirmação ou a frase do dia. Aparece só o que não identifica a pessoa (o nome do app, o enfeite, a contagem de ações, se houver).
+- Use `.privacySensitive()` nesses textos em todos os tamanhos: tela de bloqueio (`LockViews.swift`) e tela inicial (`WidgetViews.swift`). Desbloqueado, tudo segue igual.
+- Prova em foto: cada widget também em modo escondido (`.redacted(reason: .privacy)`), nos dois idiomas. Se o simulador não deixar fotografar assim, monte as fotos pela prévia com o `redacted` e explique no relato.
+- O achado 8 do Auditor (o widget ler só o `WidgetDay`) **continua na rodada 5**: não mexa no formato do App Group agora.
 
-### Item 31 · Textos do Redator
+### Fotos e prova da rodada 4f
 
-- Aplique a tabela de `docs/copy/TEXTOS_REVISAO_SEMANA.md` na tela da revisão da semana, em PT-BR e EN.
-- O Redator já trocou as sugestões do `revisao.json` que terminavam em pergunta (`798fb44`), e o Gerente já gerou de novo a `BibliotecaGerada.swift` (181 testes, 0 falhas). Só confira as fotos da revisão.
-
-### Fotos e prova da rodada 4e
-
-- Fotos: a revisão da semana, a assinatura (com e sem lembretes), Você e o onboarding no ponto do "restaurar", nos dois iPhones, PT-BR e EN.
+- Fotos: o fim da revisão da semana, a assinatura (com e sem lembretes), Você, e os widgets normais e escondidos, nos dois iPhones, PT-BR e EN.
 - O passo "montar para iPhone de verdade" verde na mesma execução.
 - `swift test` do Core no Windows, com o resumo colado, e o link da execução verde.
-- **Grave o relato em `C:\apps\vision-board\.relatos\programador-rodada4e.md`** e diga o caminho completo.
+- **Grave o relato em `C:\apps\vision-board\.relatos\programador-rodada4f.md`** e diga o caminho completo.
 - Resposta ao Gerente: "feito" / "travado em X" / "parei em N%: falta X".
 
 ## Teto desta rodada
 
-Itens 29 a 31, **no máximo 1 execução de Mac** (uma 2ª só se a 1ª cair por falha do próprio GitHub). Restam cerca de 60 minutos de Mac no mês. Confira no Windows tudo o que der antes de enviar.
+Itens 32 e 33, **no máximo 1 execução de Mac** (uma 2ª só se a 1ª cair por falha do próprio GitHub). Restam cerca de 50 minutos de Mac no mês, e cada execução leva uns 12. Confira no Windows tudo o que der antes de enviar.
 
 ## Próxima rodada (não fazer agora)
 
-- **Respostas ao relato da 4e** (Gerente, 12/12/2026): fim da revisão vira "Voltar às metas" / "Back to goals"; os 2 avisos de foto (tela baixa no SE e a frase de privacidade em EN no SE) entram na próxima execução de Mac; o editor de mural fica anotado em `PROXIMAS_VERSOES.md`; os textos provisórios da 4e vão ao Redator.
-- **Widget discreto na tela bloqueada** (decisão 41, aprovada pela Vanessa em 12/12/2026): com o iPhone bloqueado, o widget não mostra o texto das metas, só o nome do app e um enfeite. Use `.privacySensitive()` nos textos de metas e frases de todos os tamanhos do widget, e confira na foto em modo bloqueado (`.redacted(reason: .privacy)` na prévia). Desbloqueado, o widget segue igual.
+- **Textos do Redator para a 4e:** quando chegarem, aplicar em PT-BR e EN.
+- **O que a Vanessa achar no 1º teste no iPhone.**
 
 - **Rodada 5, com a conta da Apple do namorado:**
   - registro do app no App Store Connect;
   - Archive e envio ao TestFlight pelo Xcode do Mac dele, sem gastar o Mac do GitHub;
   - iCloud;
   - endereço real da privacidade;
-  - 2ª passagem do Auditor antes do envio à Apple.
-- **Depois:** som do Ouvir (voz escolhida) e o pacote de imagens.
+  - 2ª passagem do Auditor antes do envio à Apple;
+  - achado 8 do Auditor: o widget lê só o `WidgetDay`.
+- **Depois:** som do Ouvir (voz escolhida) e o pacote próprio de imagens (decisão 42).
 
 ## Não mexer
 
@@ -118,7 +102,7 @@ Itens 29 a 31, **no máximo 1 execução de Mac** (uma 2ª só se a 1ª cair por
 
 1. O namorado da Vanessa com o Mac dele e a conta paga, para a 1ª instalação no iPhone dela (item 27), e depois o App Store Connect e o TestFlight (rodada 5).
 2. Voz das visualizações (Kokoro × ElevenLabs): o som do Ouvir espera essa escolha.
-3. Pacote de imagens: até lá, os gradientes de demonstração continuam.
+3. Pacote próprio de imagens (decisão 42): até lá, os gradientes de demonstração continuam.
 
 ## Vale sempre
 
