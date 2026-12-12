@@ -25,9 +25,7 @@
 3. Visualizações: voz dos blocos e música (formato decidido: blocos, decisão 17).
 4. Imagens: enviar o e-mail ao Unsplash (rascunho em IMAGENS_LICENCAS.md) e escolher como fazer o pacote inicial.
 5. Tornar privada a página "Concorrentes Vision Board".
-6. Cancelar os testes grátis dos concorrentes:
-   - Vision Board & Goal Tracker, Vision Board++ e Myla até 11/12;
-   - Finch e Stella até 14/12.
+6. ~~Cancelar os testes grátis dos concorrentes~~: feito (Finch e Stella confirmados por ela em 13/12/2026).
 
 ## Uso da semana e teto
 Não definido pelo dono.
@@ -160,3 +158,6 @@ Widget discreto na tela bloqueada aprovado (vai ao Programador). Os ajustes do G
 
 ## 12/12/2026 · Rodada 4f
 Revisada e na main (Mac verde 48981150453; 187 testes). "Voltar às metas" no fim da revisão; links da assinatura e frase de privacidade inteiros no iPhone SE; widget discreto com o iPhone bloqueado (decisão 41). Falta provar no aparelho: bloquear o iPhone e ver o widget esconder os textos.
+
+## 13/12/2026 · Testes grátis cancelados
+Vanessa: "Ja cancelei os testes grátis". Nenhuma cobrança dos concorrentes pendente.
