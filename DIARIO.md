@@ -151,3 +151,6 @@ Rodada 4 revisada e no GitHub (172 testes, Mac verde). Vanessa pediu 4 abas: Hoj
 ## 11/12/2026, noite: Metas primeiro (decisão 38)
 
 Rodada 4b revisada (181 testes, Mac verde 48759579795). Vanessa pediu as ações do dia em Metas e Metas como 1ª aba; aprovou o esboço. Pedido da rodada 4c (item 26) ao Programador. Ela perguntou de segurança: proposta de revisão por um Auditor antes do envio à Apple.
+
+## 12/12/2026 · Pronto para o iPhone
+Vanessa: "Faça tudo o que ainda está pendente!" e "para testar no iphone na verdade". Decisões 39 (Auditor) e 40 (1ª instalação pelo Mac do namorado, com cabo). Rodada 4d: assinatura automática no Personal e no Release, equipe num arquivo local fora do git, esquema "Lumea no iPhone", guia `App/INSTALAR_NO_IPHONE.md`; Mac verde 48934651034, com montagem para iPhone de verdade. Auditor (1ª passagem): nenhum segredo, nenhum achado alto, 6 médios. Redator R7-R10: frase de privacidade, textos da revisão, rascunho da política e do rótulo da loja. Rodada 4e corrigiu os médios e 6 baixos (Mac verde 48937274177; 187 testes). Roteiro de teste para ela: `docs/TESTE_NO_IPHONE.md`. Esperando dela: widget com a meta na tela bloqueada, ajustes do GitHub, verificação em duas etapas, dados da política.
