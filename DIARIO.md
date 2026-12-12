@@ -99,7 +99,7 @@ Leitura minha: as afirmações gravadas na voz da pessoa continuam dentro (eram 
 10/12/2026 · Vanessa escolheu Lumea como nome de trabalho (decisão 28) e perguntou o que falta para começar.
 - Conferi o ambiente: a pasta não é um repositório git, o Swift não está instalado no Windows e o GitHub (gh) não está logado.
 
-10/12/2026 · Avast segurava os executáveis de teste do Swift. A Vanessa criou a exceção para C:ppsision-board\*, e o teste passou. O atalho ferramentas/swift.ps1 põe os temporários em .tmp/.
+10/12/2026 · Avast segurava os executáveis de teste do Swift. A Vanessa criou a exceção para C:\apps\vision-board\*, e o teste passou. O atalho ferramentas/swift.ps1 põe os temporários em .tmp/.
 - Repositório privado criado: github.com/vbmarcas/vision-board (conta vbmarcas). Push feito pelo Gerente depois de revisar.
 - Programador aberto: "Lumea · Programador (base de regras)", itens 1 a 4.
 
