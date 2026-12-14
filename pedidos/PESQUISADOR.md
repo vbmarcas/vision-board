@@ -77,6 +77,49 @@ Atualizado: 14/12/2026. **Piloto das imagens prontas dos murais (decisão 43).**
 - Se um subtema não tiver 6 fotos boas nas fontes permitidas, entregue as que tiver e diga no relato o que faltou e por quê. Não complete com foto fraca.
 - Se achar que algum subtema só se resolve com IA (por exemplo, aura e energia), não gere nada: diga no relato.
 
+## Item P2: trocar Reserva e Fé (14/12/2026)
+
+P1 entregue e revisado. A Vanessa olhou a página e pediu duas trocas, com estas palavras:
+- Finanças: "essas moedas eu acho que não fez muito sentido ali, essas fotos que é só as moedas, veja algo que faça mais sentido."
+- Espiritualidade: "só tem arte, não tem como colocar algo mais de Jesus, assim, de anjos, algo nesse sentido."
+
+**P2a · `finances.savings` (Reserva e organização): 6 fotos novas no lugar de F1 a F6.**
+- Fica **fora**: moeda, pilha de moedas, cofrinho, nota de dinheiro e pote de moedas.
+- A ideia é a sensação de ter reserva e a vida em ordem, no clima de "prosperidade" dos prints: luz dourada e brilho. Exemplos (escolha o que ficar bonito):
+  - mãos escrevendo num caderno ou planner com café, em luz quente;
+  - casa arrumada e calma;
+  - pessoa tranquila na varanda ou na janela;
+  - chave na mão, porta se abrindo;
+  - mãos em concha recebendo luz;
+  - mesa organizada com flores.
+- Números novos: **F25 a F30**. Arquivos `finances.savings-7.jpg` a `-12.jpg`.
+
+**P2b · `spirituality.faith` (Fé): 12 candidatas novas no lugar de E25 a E30**, mais claras que as pinturas holandesas:
+1. **6 pinturas clássicas claras de Jesus e de anjos**, em domínio público.
+   - Exemplos de estilo: Carl Bloch, William-Adolphe Bouguereau, Bartolomé Murillo nas obras claras, Rafael.
+   - Fontes: os museus da lista de cima e, só para pinturas com mais de 100 anos, o **Wikimedia Commons**, quando a página do arquivo marcar "Public domain" ou "PD-Art". Anote a marcação exata.
+2. **6 fotos reais** do Pexels, no estilo dos prints:
+   - estátua de anjo ou de Jesus em luz suave;
+   - cruz no pôr do sol;
+   - Bíblia aberta com luz;
+   - mãos em oração com terço;
+   - pomba na luz;
+   - vitral ou interior de igreja iluminado.
+- Fica **fora**:
+  - o **Cristo Redentor** do Rio (a imagem tem direitos reivindicados pela Arquidiocese do Rio);
+  - pinturas e ilustrações modernas, de artista vivo ou morto há menos de 70 anos;
+  - imagem feita por IA;
+  - rosto nítido em foto. Em pintura clássica, rosto pode.
+- Números novos: **E31 a E42**. Arquivos `spirituality.faith-7.jpg` a `-18.jpg`.
+
+**Depois:**
+- Tire da página `index.html` as fotos antigas F1 a F6 e E25 a E30, e entre com as novas nos mesmos grupos.
+- Na lista `docs/imagens/PILOTO_CANDIDATAS.md`, marque as antigas como "trocada (P2)", sem apagar, e acrescente as novas.
+- Não apague as miniaturas antigas da pasta.
+- Valem todas as regras de cima.
+
+**Relato:** acrescente uma seção "P2" ao mesmo relato.
+
 ## Relato
 
 Ao terminar, escreva `C:\apps\vision-board\.relatos\pesquisador-piloto-imagens.md`:
