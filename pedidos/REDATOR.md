@@ -5,7 +5,7 @@ Este arquivo é a verdade do momento.
 - Releia este arquivo antes de começar cada item, antes de cada commit e antes de relatar.
 - Se uma mensagem antiga divergir deste arquivo, vale este arquivo.
 
-Atualizado: 12/12/2026. Novo agora: **R7 a R10, as frases de privacidade, os textos da revisão da semana e o rascunho da política de privacidade.**
+Atualizado: 14/12/2026. Novo agora: **R11 a R13: o guia da pasta Vision Board e os textos das fotos, o roteiro-piloto de 7 minutos e os textos provisórios da 4e.**
 
 ## Contexto
 
@@ -22,39 +22,63 @@ Atualizado: 12/12/2026. Novo agora: **R7 a R10, as frases de privacidade, os tex
 
 ## Feito antes (não refazer)
 
+- **R7 a R10 (rodada 2):** entregues em 12/12/2026 (frase de privacidade, textos da revisão da semana, rascunho da política e do rótulo da loja).
 - **R1 a R6, a biblioteca de personalização:** entregues e em uso no app (rodada 4 do Programador: 40 de 40 sonhos certos). A amostra `docs/copy/AMOSTRA_PERSONALIZACAO.md` está com a Vanessa para aprovar o tom. Se ela pedir mudança, vem num pedido novo.
 
-## Itens (rodada 2 do Redator, 12/12/2026)
+## Itens (rodada 3 do Redator, 14/12/2026)
 
-A Vanessa pediu: "Faça tudo o que ainda está pendente!". Ela vai testar o app no iPhone em breve (decisão 40), e o Auditor está revisando a segurança e a privacidade (decisão 39).
+R7 a R10 (rodada 2) já foram entregues: não refazer. A Vanessa já instalou o app no iPhone e pediu: "já pegue essas ideias e já comece a programar tudo aquilo que está faltando" (decisão 44). Esta rodada traz os textos das telas novas e o roteiro-piloto das visualizações.
 
-### R7 · A frase de privacidade da aba Você
+### R11 · Guia "Como montar sua pasta Vision Board" e os textos das fotos
 
-- Hoje: "O texto das suas metas fica só no seu iPhone." (PROVISÓRIA, em `App/Lumea/Screens/You.swift`).
-- Ela tem de ser **literalmente verdadeira**. Confira no código onde o app guarda as metas (`App/Lumea/App/Storage.swift`, o App Group do widget) e o que vai para fora. Pense no backup do iCloud do próprio iPhone e na sincronização por iCloud, que ainda não está decidida (rodada 5).
-- Entregue **duas versões**, PT-BR e EN: uma para o app sem sincronização e outra para quando a sincronização por iCloud existir. Cada uma com no máximo 2 linhas no iPhone SE.
+- Arquivo novo: `docs/copy/GUIA_FOTOS.md`, em PT-BR e EN.
+- **O guia** (decisão 44) é uma tela de passos curtos, que a pessoa lê no iPhone. A ideia dela:
+  - "quanto mais pessoal a imagem for para ela, melhor, quanto melhor ela se sentir, mais acolhedora for a imagem para ela, mais inspirador";
+  - ela faz a pré-seleção num painel "Vision Board" no Pinterest;
+  - baixa as imagens para o iPhone;
+  - cria um álbum "Vision Board" no app Fotos e junta ali também fotos dela, da família e de viagens;
+  - no Lumea, toca em "Adicionar suas fotos" e escolhe o álbum.
+- **Regras do guia:**
+  - Ensine o **"Baixar imagem" do próprio Pinterest** (uma por vez).
+  - **Não cite nem sugira site ou app que baixa um painel inteiro de uma vez** (decisão 44: as regras do Pinterest proíbem esse tipo de cópia, e a Apple barra app que incentiva isso).
+  - Não diga que pode usar qualquer imagem: o tom é "imagens que tocam você, para o seu uso". Uma linha curta e gentil lembra que o mural é pessoal.
+  - Passos com no máximo 1 ou 2 frases. Os nomes dos botões do Pinterest e do app Fotos ficam como aparecem no iPhone em cada idioma.
+  - Aviso: confira os nomes dos botões. Se não tiver certeza, marque [conferir] e diga no relato.
+- **Textos das telas novas** (rodada 5a do Programador, itens 34 a 36), cada um em PT-BR e EN, curtos:
+  - ação na aba Murais: "Adicionar suas fotos";
+  - linha em Você: "Suas fotos";
+  - linha curta da tela de conferência (as fotos com a área sugerida);
+  - rótulo "Sem área";
+  - botão "Usar nos murais";
+  - aviso de foto já adicionada;
+  - estado vazio de "Suas fotos";
+  - link "Como escolher suas imagens";
+  - linha "Créditos das imagens" e o título da lista, mais "Domínio público" para as pinturas.
 
-### R8 · Os textos da revisão da semana
+### R12 · Roteiro-piloto de 7 minutos, em blocos
 
-- A tela nova da revisão semanal (rodada 4b) usa textos escritos pelo Programador. Leia-os em `App/Lumea/Screens/` e em `App/Lumea/Resources/Localizable.xcstrings`, e as fotos em `docs/esbocos/comparacao/`.
-- Revise o tom pelo `docs/GUIA_ESTILO_VISUALIZACOES.md` e pela sua `revisao.json`. Entregue a tabela "texto atual → texto novo", PT-BR e EN, em `docs/copy/TEXTOS_REVISAO_SEMANA.md`. Quem troca no app é o Programador.
+- Ordem do plano (`docs/VISUALIZACOES_AUDIO_PLANO.md`): a Vanessa aprova um roteiro-piloto, depois ouve amostras de voz, e só então se gravam os blocos.
+- **Ler antes:** a decisão 17 (montagem por blocos), a 19 (voz por IA), a 26 (linguagem neutra e espiritualista, sem religião), `docs/GUIA_ESTILO_VISUALIZACOES.md` inteiro e `docs/copy/FRASE_ESSENCIA.md`.
+- **Arquivo:** `docs/copy/ROTEIRO_PILOTO_7MIN.md`, primeiro só em PT-BR (o EN vem depois da aprovação).
+- **O que escrever:** uma visualização genérica de 7 minutos, de manhã, que sirva para qualquer meta, dividida em blocos.
+  - Os blocos seguem o arco do guia de estilo: chegada e respiração, lugar seguro, encontro com o futuro eu, sentir a meta realizada, afirmações, gratidão, aterramento e passo do dia.
+  - Cada bloco tem um nome, a duração alvo, o texto e as **pausas marcadas** (por exemplo, [pausa 5 s]), mirando cerca de 75 palavras por minuto com as pausas.
+- **Onde o app encaixa a pessoa:** só nos blocos de "sentir a meta realizada" e de afirmações, como **variantes por área** (as 10 de `docs/IA_CONTRATO.md`).
+  - Por isso, cada uma dessas variantes é um bloco gravado à parte: sem ler o texto da pessoa e sem nome dela, já que a voz é gravada uma vez só (decisão 17).
+  - Neste piloto, escreva as variantes de 2 áreas: saúde e corpo, e finanças.
+  - No fim do arquivo, uma tabela de como o app monta a sessão: blocos fixos + variante da área.
+- Nada copiado das vivências originais citadas no guia. Sem promessa de cura nem de dinheiro (regra da Apple 1.4.1).
 
-### R9 · Rascunho da política de privacidade
+### R13 · Textos provisórios da rodada 4e
 
-- `docs/copy/POLITICA_PRIVACIDADE.md`, em PT-BR e EN, curta e em linguagem simples. A Vanessa é advogada e vai revisar.
-- Só o que o app faz de verdade. Leia o código antes:
-  - onde ficam os dados;
-  - fotos: o app só mexe no próprio álbum "Lumea";
-  - lembretes locais;
-  - compra pela Apple (StoreKit): o app não vê cartão nem e-mail;
-  - nenhuma medição, nenhuma IA, nenhum servidor na 1.0 (decisão 36).
-- Deixe marcado com `[PREENCHER]` o que só ela sabe: quem é a responsável, o e-mail de contato e a data.
-- Para os termos de uso, recomende no fim se basta o contrato padrão da Apple (EULA) e diga por quê, em 3 linhas.
-
-### R10 · Respostas do rótulo de privacidade da loja
-
-- `docs/copy/PRIVACIDADE_LOJA.md`: as perguntas de privacidade do App Store Connect e a resposta de cada uma, com o motivo tirado do código ("Dados não coletados", se for isso mesmo).
-- O Auditor confere essa tabela depois.
+- Revise e entregue em `docs/copy/TEXTOS_4E.md`, em PT-BR e EN, os textos que o Programador deixou provisórios. A lista e o contexto estão em `.relatos/programador-rodada4e.md` (seção dos textos provisórios):
+  - aviso do teste grátis;
+  - linha sem lembretes;
+  - "Termina em";
+  - "Salvo" / "Sem acesso" na restauração;
+  - instrução da tela de bloqueio;
+  - passo a passo do atalho;
+  - descrição da ação "Mural do dia".
 
 ## Como conferir
 
@@ -67,7 +91,7 @@ A Vanessa pediu: "Faça tudo o que ainda está pendente!". Ela vai testar o app 
 
 - Commits pequenos em português na `main` local, só dos seus caminhos (`git commit -- conteudo/ docs/copy/`). Use `git -c user.name=Vanessa -c user.email=noreply@users.noreply.github.com commit ...`. **Não faça push.**
 - O Programador trabalha na mesma pasta: nunca use `git add -A`, `git stash` ou `git checkout` de arquivos que não são seus.
-- Relato curto ao Gerente no fim de R7 a R10, gravado em `C:\apps\vision-board\.relatos\redator-rodada2.md`. Diga "feito" / "travado em X" e as dúvidas.
+- Relato curto ao Gerente no fim de R11 a R13, gravado em `C:\apps\vision-board\.relatos\redator-rodada3.md`. Diga "feito" / "travado em X" e as dúvidas. Faça a R11 primeiro: o Programador espera por ela.
 edator-rodada2.md`. Diga "feito" / "travado em X" e as dúvidas.
 
 ## Vale sempre

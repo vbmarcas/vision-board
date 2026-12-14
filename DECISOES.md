@@ -179,6 +179,14 @@ A numeração nunca reinicia. Decisão que muda é riscada e aponta para a nova.
     - Caminho: o Pesquisador pré-seleciona e monta uma página de opções; a Vanessa aprova foto por foto antes de qualquer imagem entrar no app. Começa por um piloto de 3 áreas para ela validar o estilo.
     - Continua de pé: a pessoa pode pôr as fotos dela no mural, pelo seletor do iPhone (sem permissão ampla da galeria), com o iPhone sugerindo a área. Tela a esboçar e aprovar antes.
 
+44. **Fotos do piloto aprovadas; fotos da galeria; guia do Pinterest; vozes** (Vanessa, 14/12/2026). Palavras dela: "pode usar essas fotos mesmo" e "já pegue essas ideias e já comece a programar tudo aquilo que está faltando".
+    - As 84 fotos da página do piloto (versão P2) entram no app: 72 do Pexels, 6 pinturas de Fé e 6 fotos de Fé (lista em docs/imagens/PILOTO_CANDIDATAS.md, situação "nova" ou sem troca). As outras 7 áreas seguem o mesmo caminho: o Pesquisador pré-seleciona e ela aprova pela página.
+    - Fotos da própria pessoa: o seletor do iPhone, sem permissão ampla da galeria; o iPhone sugere a área de cada foto (no aparelho, sem internet) e a pessoa confirma. As fotos dela têm prioridade nos murais da área.
+    - Guia dentro do app de como montar a pasta "Vision Board": quanto mais pessoal e acolhedora a imagem, melhor; salvar no Pinterest, baixar para o iPhone, juntar num álbum com fotos dela, da família e de viagens, e escolher no Lumea.
+    - O texto do app **não indica sites que baixam um painel inteiro do Pinterest** (leitura do Gerente): esses sites copiam em massa, o que as regras do Pinterest proíbem, e a Apple barra app que incentiva baixar conteúdo de terceiros sem autorização. O guia ensina o "Baixar imagem" do próprio Pinterest. Uso pessoal dela, fora do app, é escolha dela.
+    - Telas novas: o Programador segue o desenho aprovado das telas atuais e mostra as fotos do simulador; a Vanessa vê antes da próxima instalação no iPhone e pode pedir ajuste.
+    - Vozes: antes da voz vem o roteiro (ordem da VISUALIZACOES_AUDIO_PLANO.md). O Redator escreve o roteiro-piloto de 7 minutos em blocos; a amostra de voz sai com o Kokoro, grátis, no computador, depois do sim dela para instalar.
+
 ## Em aberto
 - Verificação em duas etapas no GitHub da Vanessa e na conta da Apple do namorado (ela adiou em 12/12/2026).
 - Ícone do app (hoje vazio): esboços para a Vanessa aprovar antes da loja.
@@ -186,5 +194,5 @@ A numeração nunca reinicia. Decisão que muda é riscada e aponta para a nova.
 - Voz dos blocos: Kokoro × ElevenLabs (por amostra).
 - Imagens de fé só quando a meta pede (leitura da 26; confirmar).
 - Nome definitivo (Lumea é de trabalho; busca no USPTO e em Singapura com a Vanessa).
-- Pacote de imagens (decisão 43): piloto do Pesquisador em andamento; depois, as outras 7 áreas.
+- Pacote de imagens: 3 áreas aprovadas (decisão 44); faltam as outras 7 áreas e completar 8 a 10 fotos por subtema.
 - Confirmação por escrito do Pexels e do Unsplash para o uso em murais (opcional; a oferecer à Vanessa).

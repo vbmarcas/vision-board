@@ -120,6 +120,36 @@ P1 entregue e revisado. A Vanessa olhou a página e pediu duas trocas, com estas
 
 **Relato:** acrescente uma seção "P2" ao mesmo relato.
 
+## Item P3: pacote das fotos aprovadas e as outras 7 áreas (14/12/2026)
+
+A Vanessa aprovou todas as 84 fotos da página do piloto ("pode usar essas fotos mesmo"; decisão 44). As fotos marcadas "trocada (P2)" **não** entram.
+
+**P3a · Baixar as 84 aprovadas para o app** (faça primeiro: o Programador espera por elas).
+1. Baixe cada foto aprovada **da página oficial** (Pexels, Wikimedia Commons). Para as pinturas da Wikimedia, prefira a cópia do próprio museu, se você conseguir conferir a marcação de domínio público. Se não conseguir, use a cópia do Commons.
+2. Salve em `C:\apps\vision-board\App\Lumea\Resources\Imagens\` com o nome `<area>.<subtema>-NN.jpg`, numerado de 01 em diante dentro de cada subtema (exemplo: `health_body.food-01.jpg`).
+   - JPEG, sRGB, lado maior com **1600 px**, qualidade perto de 80.
+   - **Sem metadados** (EXIF, GPS e o que mais houver): tire tudo.
+   - Corte nenhum: a foto inteira.
+3. Escreva `C:\apps\vision-board\App\Lumea\Resources\Imagens\manifest.json`, com um objeto por foto: `{"id": "health_body.food-01", "area": "health_body", "subtema": "food", "arquivo": "health_body.food-01.jpg", "fonte": "Pexels", "autor": "...", "pagina": "https://...", "licenca": "...", "numeroNoPiloto": "S1"}`.
+   - O `area` e o `subtema` usam exatamente os ids de `docs/IA_CONTRATO.md`.
+   - O JSON tem de ser válido.
+4. Confira:
+   - 84 arquivos e 84 itens no manifest;
+   - cada arquivo abre;
+   - nenhum tem metadado;
+   - o tamanho total. Escreva o número no relato.
+
+**P3b · As outras 7 áreas: página de escolha** (depois da P3a).
+- São as áreas `career`, `love`, `family`, `home`, `travel`, `personal_growth` e `leisure`, com os subtemas de `docs/IA_CONTRATO.md`. Escolha **6 candidatas por subtema**.
+- Mesmo estilo, fontes e regras do P1. Os prints da aula mostram categorias como "viagem", "relacionamentos conscientes", "natureza" e "fundos inspiradores", que servem de referência para viagens, amor, família e lazer.
+- Miniaturas em `C:\apps\vision-board\.tmp\imagens-areas\`, com a página `index.html` no mesmo formato do piloto.
+  - Números com letra por área: C carreira, A amor, L família (lar), K casa, V viagens, D desenvolvimento pessoal, Z lazer. Exemplo: C1, A7.
+- Lista em `docs/imagens/AREAS_CANDIDATAS.md`, no mesmo formato da lista do piloto.
+- **Amor e família:** casal, filhos e família de costas, de longe ou só mãos (sem rosto nítido). Nada que sugira um tipo só de família: misture.
+- **Casamento:** alianças, flores, mãos, véu, sem rosto.
+
+**Relato:** acrescente uma seção "P3" ao mesmo relato.
+
 ## Relato
 
 Ao terminar, escreva `C:\apps\vision-board\.relatos\pesquisador-piloto-imagens.md`:

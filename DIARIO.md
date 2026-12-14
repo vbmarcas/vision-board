@@ -164,3 +164,6 @@ Vanessa: "Ja cancelei os testes grátis". Nenhuma cobrança dos concorrentes pen
 
 ## 14/12/2026 · App no iPhone; imagens prontas (decisão 43)
 O app está instalado no iPhone dela pelo perfil dela no Mac do namorado. Os murais aparecem vazios: não existe nenhuma imagem de verdade no app ainda. Ela mandou prints do material de uma aula (painel por áreas) como referência de estilo. Decisão 43: fotos reais do Pexels e do Unsplash, pinturas de museu em domínio público para a fé, aprovação dela foto por foto. Pedido P1 ao Pesquisador (pedidos/PESQUISADOR.md): piloto de 3 áreas, 78 candidatas.
+
+## 14/12/2026 · Fotos aprovadas e rodada 5a (decisão 44)
+Vanessa aprovou as 84 fotos do piloto (Saúde e corpo, Espiritualidade, Finanças), depois da troca de Reserva e Fé (P2). Login do Pinterest descartado (regras da API). Pedidos: Pesquisador P3 (baixar as 84 para o app; candidatas das outras 7 áreas), Programador rodada 5a (itens 34 a 36: pacote de imagens, fotos da própria pessoa com sugestão de área, guia da pasta Vision Board), Redator rodada 3 (R11 guia e textos das fotos, R12 roteiro-piloto de 7 minutos, R13 textos da 4e). A amostra de voz com o Kokoro espera o sim dela para instalar.

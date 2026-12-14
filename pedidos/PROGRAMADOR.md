@@ -5,13 +5,13 @@ Este arquivo é a verdade do momento.
 - Releia este arquivo antes de começar cada item, antes de cada commit e antes de relatar.
 - Se uma mensagem antiga divergir deste arquivo, vale este arquivo.
 
-Atualizado: 12/12/2026 (rodada 4f). **Acabamento antes da 1ª instalação no iPhone da Vanessa (decisão 40): respostas ao relato da 4e e o widget discreto (decisão 41).** Valem a 38 (Metas primeiro), a 36 (a 1.0 não chama IA) e a 42 (imagens da 1.0 vêm do pacote próprio; até ele chegar, os gradientes continuam).
+Atualizado: 14/12/2026 (rodada 5a). **Fotos de verdade nos murais, as fotos da própria pessoa e o guia da pasta Vision Board (decisões 43 e 44).** Valem a 38 (Metas primeiro), a 36 (a 1.0 não chama IA) e a 44.
 
 ## Contexto
 
 - **App:** Lumea, nome de trabalho (decisão 28). É um app iOS nativo em Swift/SwiftUI com vision board, metas e visualizações em áudio.
 - **Ler antes:**
-  - `DECISOES.md`, sobretudo da 26 à 42 (a 36 manda na IA; a 38, nas abas; a 40, no aparelho; a 41, no widget) (as mais novas mandam);
+  - `DECISOES.md`, sobretudo da 26 à 44 (a 36 manda na IA; a 38, nas abas; a 41, no widget; a 43 e a 44, nas imagens) (as mais novas mandam);
   - `docs/ESTRUTURA_DO_APP.md` e `docs/PRODUTO_OBJETIVO_E_MECANICA.md`;
   - `docs/PERSONALIZACAO.md`, o motor de personalização sem IA (item 21);
   - `docs/IA_CONTRATO.md`, agora só pelo formato das respostas e pela lista de subtemas;
@@ -47,35 +47,87 @@ Dono: "eu já aprovei, já verifiquei aqui e aprovo as telas. Então, já pode i
   - Na última execução do teto, pare e relate.
   - Push que só muda imagem ou texto de `docs/` não deve disparar o Mac: ajuste o `app-mac.yml` para ignorar esses caminhos (`paths-ignore`).
 
-## Rodada 4f · Acabamento antes do iPhone da Vanessa
+## Rodada 5a · Fotos de verdade nos murais e as fotos da própria pessoa (decisões 43 e 44)
 
-Rodada pequena. O app vai para o iPhone da Vanessa pelo Mac do namorado (decisão 40), e ela vai testar com `docs/TESTE_NO_IPHONE.md`. Esta rodada fecha o que sobrou do relato da 4e (`.relatos/programador-rodada4e.md`) e liga o widget discreto.
+O app já está no iPhone da Vanessa (pelo perfil dela no Mac do namorado). Os murais aparecem com os gradientes porque não existe imagem real no app. Ela aprovou as primeiras fotos e pediu: "já pegue essas ideias e já comece a programar tudo aquilo que está faltando".
 
-### Item 32 · Respostas ao relato da 4e
+### Item 34 · Pacote de imagens embutido
 
-1. **Fim da revisão da semana:** o botão vira "Voltar às metas" / "Back to goals" e leva à aba Metas (a revisão abre em Metas desde a decisão 38).
-2. **Aviso de foto 1:** na tela de assinatura, no iPhone SE em EN, os links "Restore purchases · Terms · Privacy" saem cortados na borda de baixo. Eles precisam aparecer inteiros, com a tela parada, nos dois iPhones e nos dois idiomas. Pode apertar espaços ou deixar a linha quebrar; não corte nem esconda nenhum dos três links, e não diminua o texto do preço nem a linha do dia 5.
-3. **Aviso de foto 2:** na aba Você, no iPhone SE em EN, a frase de privacidade encosta na barra de abas. Dê folga embaixo (margem segura acima da barra), para ela ficar inteira e sem encostar com a tela parada.
-4. Os textos provisórios da 4e (aviso do teste, linha sem lembretes, "Termina em", "Salvo" / "Sem acesso", a instrução da tela de bloqueio, o passo a passo do atalho e a ação "Mural do dia") **não mudam nesta rodada**: vão para o Redator depois.
+- O Pesquisador está baixando as 84 fotos aprovadas (3 áreas: `health_body`, `spirituality`, `finances`) para `App/Lumea/Resources/Imagens/`, com `manifest.json`:
+  - formato de cada item: `id`, `area`, `subtema`, `arquivo`, `fonte`, `autor`, `pagina`, `licenca`, `numeroNoPiloto`;
+  - as fotos são JPEG de 1600 px, sem metadados.
+  - Comece pelo código. Se a pasta ainda estiver incompleta, use o que houver. **Não faça commit das imagens nem do manifest**: o Gerente confere e sobe.
+- **Ligar as fotos aos murais.**
+  - O motor que escolhe as fotos por subtema e peso passa a usar as fotos do pacote.
+  - Subtema sem foto no pacote (as outras 7 áreas, até chegarem) continua com o gradiente de hoje, sem erro e sem tela vazia.
+  - O manifest é a única lista: área nova é só acrescentar fotos e itens, sem mexer no código.
+  - A regra que lê o manifest e escolhe as fotos fica no `LumeaCore`, com teste.
+- **Desempenho:**
+  - mural e lista de murais carregam miniaturas do tamanho da tela, nunca a foto de 1600 px inteira em cada célula;
+  - o widget recebe imagem pequena (o limite de memória do widget é baixo);
+  - o álbum da tela de bloqueio usa o mural montado, como hoje.
+- **Fé (`spirituality.faith`):** a regra atual continua (só quando a meta fala de fé).
+- **Créditos:**
+  - em Você, uma linha "Créditos das imagens" / "Image credits" abre a lista (autor, fonte e link) a partir do manifest;
+  - texto provisório até o Redator (R11);
+  - as pinturas mostram "Domínio público" / "Public domain".
+- **A foto nunca sai sozinha do app:** o Baixar e o Compartilhar continuam entregando o **mural montado**, nunca uma foto do pacote solta. Isso segue a licença do Pexels.
 
-### Item 33 · Widget discreto na tela bloqueada (decisão 41; achado 9 do Auditor)
+### Item 35 · Fotos da própria pessoa
 
-- Com o iPhone bloqueado, nenhum widget mostra o apelido, o texto de meta, a afirmação ou a frase do dia. Aparece só o que não identifica a pessoa (o nome do app, o enfeite, a contagem de ações, se houver).
-- Use `.privacySensitive()` nesses textos em todos os tamanhos: tela de bloqueio (`LockViews.swift`) e tela inicial (`WidgetViews.swift`). Desbloqueado, tudo segue igual.
-- Prova em foto: cada widget também em modo escondido (`.redacted(reason: .privacy)`), nos dois idiomas. Se o simulador não deixar fotografar assim, monte as fotos pela prévia com o `redacted` e explique no relato.
-- O achado 8 do Auditor (o widget ler só o `WidgetDay`) **continua na rodada 5**: não mexa no formato do App Group agora.
+- **Entrada:** na aba Murais, uma ação "Adicionar suas fotos" / "Add your photos". Em Você, uma linha "Suas fotos" / "Your photos" para ver e tirar fotos.
+- **Seletor:** o do próprio iPhone (`PhotosPicker`), com várias fotos de uma vez.
+  - **Sem pedir permissão da galeria** (a pessoa escolhe e o app só recebe essas).
+  - A pessoa chega no álbum dela pelo próprio seletor (aba Álbuns).
+- **Cópia guardada no aparelho:**
+  - o app guarda uma cópia redimensionada (1600 px), **sem metadados de localização**;
+  - a cópia vai junto com o resto dos dados do app (o iCloud entra na rodada 5);
+  - apagar a foto no app não mexe na galeria.
+- **Sugestão de área no aparelho:**
+  - use o reconhecimento de imagem do próprio iPhone (framework Vision, classificação de imagem, sem internet e sem custo; decisão 36);
+  - a tabela que liga os rótulos do Vision às 10 áreas e aos subtemas fica no `LumeaCore`, com teste. O que não casar fica "Sem área" e a pessoa escolhe.
+- **Tela de conferência** depois da escolha:
+  - as fotos em grade, cada uma com a área sugerida num rótulo;
+  - um toque troca a área (lista das 10 áreas e "Sem área");
+  - um botão "Usar nos murais" / "Use in my boards".
+  - Sem texto de instrução fixo além de uma linha curta (feedback da Vanessa: telas enxutas).
+- **Nos murais:**
+  - as fotos da pessoa têm **prioridade** nos murais da área dela, misturadas com as do pacote quando faltarem;
+  - "Gerar novos" passa a usar as fotos dela;
+  - foto "Sem área" não entra em mural automático.
+- **Privacidade:**
+  - nada sai do aparelho;
+  - confira se o `PrivacyInfo.xcprivacy` e o rótulo da loja (`docs/copy/PRIVACIDADE_LOJA.md`, só leitura) continuam verdadeiros e diga no relato;
+  - a permissão de galeria que já existe continua só para o álbum dos murais.
 
-### Fotos e prova da rodada 4f
+### Item 36 · Guia "Como montar sua pasta Vision Board"
 
-- Fotos: o fim da revisão da semana, a assinatura (com e sem lembretes), Você, e os widgets normais e escondidos, nos dois iPhones, PT-BR e EN.
+- Link na tela do item 35 ("Como escolher suas imagens" / "How to choose your images") e em Você.
+- Uma tela simples de passos, rolável. Texto provisório agora; o definitivo vem do Redator (R11), em `docs/copy/GUIA_FOTOS.md`. Use o arquivo se ele já existir quando você chegar neste item.
+- Ideia dos passos (decisão 44):
+  1. quanto mais pessoal e acolhedora a imagem, melhor;
+  2. salvar as imagens num painel "Vision Board" no Pinterest;
+  3. baixar cada imagem para o iPhone (o "Baixar imagem" do Pinterest);
+  4. criar no app Fotos um álbum "Vision Board" e juntar ali também fotos suas, da família e de viagens;
+  5. no Lumea, "Adicionar suas fotos", aba Álbuns, escolher o álbum.
+- **Não cite nem coloque link de site que baixa painel inteiro do Pinterest** (decisão 44).
+
+### Fotos e prova da rodada 5a
+
+- Fotos, nos dois iPhones, em PT-BR e EN:
+  - mural do dia e lista de murais com as fotos do pacote;
+  - tela de conferência das fotos da pessoa, com fotos de exemplo do próprio pacote no modo de demonstração;
+  - guia;
+  - créditos;
+  - Você.
 - O passo "montar para iPhone de verdade" verde na mesma execução.
 - `swift test` do Core no Windows, com o resumo colado, e o link da execução verde.
-- **Grave o relato em `C:\apps\vision-board\.relatos\programador-rodada4f.md`** e diga o caminho completo.
+- **Grave o relato em `C:\apps\vision-board\.relatos\programador-rodada5a.md`** e diga o caminho completo.
 - Resposta ao Gerente: "feito" / "travado em X" / "parei em N%: falta X".
 
 ## Teto desta rodada
 
-Itens 32 e 33, **no máximo 1 execução de Mac** (uma 2ª só se a 1ª cair por falha do próprio GitHub). Restam cerca de 50 minutos de Mac no mês, e cada execução leva uns 12. Confira no Windows tudo o que der antes de enviar.
+Itens 34 a 36, **no máximo 2 execuções de Mac** (uma 3ª só se uma cair por falha do próprio GitHub). Restam cerca de 40 minutos de Mac no mês, e cada execução leva uns 12. Confira no Windows tudo o que der antes de enviar.
 
 ## Próxima rodada (não fazer agora)
 
@@ -89,7 +141,7 @@ Itens 32 e 33, **no máximo 1 execução de Mac** (uma 2ª só se a 1ª cair por
   - endereço real da privacidade;
   - 2ª passagem do Auditor antes do envio à Apple;
   - achado 8 do Auditor: o widget lê só o `WidgetDay`.
-- **Depois:** som do Ouvir (voz escolhida) e o pacote próprio de imagens (decisão 42).
+- **Depois:** som do Ouvir (voz escolhida, decisão 44) e as fotos das outras 7 áreas.
 
 ## Não mexer
 
@@ -103,7 +155,7 @@ Itens 32 e 33, **no máximo 1 execução de Mac** (uma 2ª só se a 1ª cair por
 
 1. O namorado da Vanessa com o Mac dele e a conta paga, para a 1ª instalação no iPhone dela (item 27), e depois o App Store Connect e o TestFlight (rodada 5).
 2. Voz das visualizações (Kokoro × ElevenLabs): o som do Ouvir espera essa escolha.
-3. Pacote próprio de imagens (decisão 42): até lá, os gradientes de demonstração continuam.
+3. As fotos das outras 7 áreas: o Pesquisador está pré-selecionando e a Vanessa aprova (decisão 44). Até lá, essas áreas seguem com os gradientes.
 
 ## Vale sempre
 
