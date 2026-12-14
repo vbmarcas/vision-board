@@ -175,7 +175,7 @@ A numeração nunca reinicia. Decisão que muda é riscada e aponta para a nova.
     - As imagens do material da aula não entram: é produto pago, para imprimir, e várias imagens dele parecem vir do Pinterest ou de IA. Aproveita-se só o estilo e as categorias.
     - Fonte principal: fotos reais do Pexels e do Unsplash (licenças lidas em 14/12/2026: uso comercial e em app permitidos; proibido vender a foto sem alteração, repassar em plataforma de papel de parede e, no Unsplash, montar serviço parecido). O app só usa a foto dentro de um mural montado (várias fotos + frase), nunca a foto solta.
     - Fé cristã: pinturas clássicas de museu em domínio público. IA só onde não existe foto real (aura, energia), e só se ela aprovar.
-    - Sem rosto reconhecível, sem marca, sem texto. Cerca de 8 a 10 fotos por subtema (lista em docs/IA_CONTRATO.md).
+    - Sem rosto reconhecível, sem marca, sem texto. Em 14/12/2026 Vanessa reforçou: nenhum rosto visível, nem de perfil nem ao fundo, principalmente de criança; só pessoas de costas, em silhueta, contra a luz ou só mãos. Criança sempre vestida. Cerca de 8 a 10 fotos por subtema (lista em docs/IA_CONTRATO.md).
     - Caminho: o Pesquisador pré-seleciona e monta uma página de opções; a Vanessa aprova foto por foto antes de qualquer imagem entrar no app. Começa por um piloto de 3 áreas para ela validar o estilo.
     - Continua de pé: a pessoa pode pôr as fotos dela no mural, pelo seletor do iPhone (sem permissão ampla da galeria), com o iPhone sugerindo a área. Tela a esboçar e aprovar antes.
 
