@@ -338,6 +338,40 @@ TRADUCOES = {
     'Entendi': 'Got it',
     'A imagem do mural de hoje, do tamanho da tela, para usar como fundo.': "The image of today's board, sized for your screen, to use as a wallpaper.",
     'Abra o Lumea uma vez para criar o mural de hoje.': "Open Lumea once to create today's board.",
+    # Rodada 5a: pacote de imagens, fotos da pessoa e guia da pasta. PROVISÓRIOS, para o Redator (R11).
+    'Adicionar suas fotos': 'Add your photos',
+    'Suas fotos': 'Your photos',
+    'Usar nos murais': 'Use in boards',
+    'Como escolher suas imagens': 'How to choose your images',
+    'Sem área': 'No area',
+    'Área da foto': 'Photo area',
+    'Tirar do app': 'Remove from the app',
+    'A foto continua na galeria do iPhone.': 'The photo stays in your iPhone library.',
+    'Escolha no %@': 'Pick them in %@',
+    # Textos do Redator (docs/copy/GUIA_FOTOS.md, R11). PROVISÓRIOS até a Vanessa aprovar.
+    'Quanto mais a imagem toca você, mais o mural inspira.': 'The more an image moves you, the more your board inspires.',
+    'Escolha imagens que acolhem você e que fazem você se sentir bem. Elas são para o seu mural, só para o seu uso.': "Choose images that welcome you and make you feel good. They're for your own board, just for your own use.",
+    'Reúna no Pinterest': 'Gather on Pinterest',
+    'Salve as imagens que tocam você num painel só seu, chamado “Vision Board”.': 'Save the images that move you to a board of your own, called “Vision Board”.',
+    'Baixe uma por vez': 'Download one at a time',
+    'Abra a imagem, toque em ⋯ e depois em “Baixar imagem”. Ela vai para o app Fotos.': 'Open the image, tap ⋯ and then “Download image”. It goes to the Photos app.',
+    'Crie um álbum': 'Create an album',
+    'No app Fotos, toque em Álbuns, depois em + e em “Novo Álbum”. Dê o nome “Vision Board”.': 'In the Photos app, tap Albums, then + and “New Album”. Name it “Vision Board”.',
+    'Para pôr uma foto no álbum, toque e segure nela e escolha “Adicionar ao Álbum”.': 'To put a photo in the album, touch and hold it and choose “Add to Album”.',
+    'Junte suas fotos': 'Add your own photos',
+    'Coloque no álbum também fotos suas, da sua família e das suas viagens.': 'Put photos of you, your family and your trips in the album too.',
+    'Toque em “Adicionar suas fotos” e escolha o álbum “Vision Board”.': 'Tap “Add your photos” and choose the “Vision Board” album.',
+    'Seu mural é pessoal: use imagens suas ou que você tem o direito de guardar para você.': "Your board is personal: use your own images, or ones you're allowed to keep for yourself.",
+    'Agora não': 'Not now',
+    'Conferimos onde cada foto combina. Mude se preferir.': 'We matched each photo to an area. Change it if you like.',
+    'Esta foto já está nos seus murais.': 'This photo is already in your boards.',
+    'Suas fotos ainda não chegaram': "Your photos aren't here yet",
+    'Adicione fotos suas, da família e de viagens. Elas aparecem primeiro nos seus murais.': 'Add photos of you, your family and your trips. They show up first in your boards.',
+    'Fotos de quem as fez, com a licença de cada uma.': 'Photos by the people who made them, with each license.',
+    'Licença do Pexels': 'Pexels License',
+    'Créditos das imagens': 'Image credits',
+    'Domínio público': 'Public domain',
+    'Abrir a página da imagem': "Open the image's page",
 }
 
 # Literais que não são texto para a pessoa (motivo ao lado).
@@ -383,10 +417,14 @@ IGNORAR['murais'] = 'nome do espaço de coordenadas da rolagem; parte dos links 
 # Rodada 4c: links do app (widgets e notificações) e a chave da aba na notificação.
 for _nome in ('lumea', 'metas', 'lumea://murais', 'lumea://metas', 'aba', 'voce'):
     IGNORAR[_nome] = 'link interno do app'
+# Rodada 5a: nomes de arquivos e pastas das imagens, e o id fixo das fotos de exemplo.
+for _nome in ('manifest', 'json', 'Imagens', '%@|%@', 'SuasFotos', '%@.jpg', 'p', 'm', '%@%@-%@.jpg', ' · ',
+              '00000000-0000-4000-8000-0000000C%04d', 'mural-', 'Pexels'):
+    IGNORAR[_nome] = 'nome interno (arquivo, pasta ou id)'
 
 # Gradientes de demonstração e símbolos do sistema.
 for _nome in ('linen sage forest mist sand olive lake sea stone rose sky dawn '
-              'checkmark target waveform person sparkles sparkle lock pin plus xmark circle bell star pencil mic icloud').split():
+              'checkmark target waveform person sparkles sparkle lock pin plus xmark circle bell star pencil mic icloud book').split():
     IGNORAR[_nome] = 'nome interno'
 
 # Expressões que são números inteiros (viram %lld).

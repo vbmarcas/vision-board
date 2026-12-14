@@ -24,7 +24,10 @@ final class AppModel {
     /// Dia de hoje (fixo em 11/12/2026 no modo de demonstração, igual aos esboços).
     private(set) var today: DayKey
     let language: AILanguage
-    let catalog: SubthemeCatalog
+    /// Fotos por subtema: as do pacote embutido onde houver, os gradientes no resto (rodada 5a).
+    let baseCatalog: SubthemeCatalog
+    /// O catálogo do motor, com as fotos da pessoa na frente nas áreas delas.
+    var catalog: SubthemeCatalog { baseCatalog.withUserPhotos(snapshot.userPhotos) }
     let blockCatalog: BlockCatalog
     let isDemo: Bool
     private let store: SnapshotStore?
@@ -37,12 +40,15 @@ final class AppModel {
     private(set) var photosStatus: PHAuthorizationStatus?
 
     init(snapshot: AppSnapshot, today: DayKey, language: AILanguage, isDemo: Bool, store: SnapshotStore?) {
+        // Murais guardados com gradientes ganham as fotos do pacote (mesmo subtema; sempre a mesma troca).
+        var snapshot = snapshot
+        snapshot.boards = PhotoLibrary.pack.replacingPlaceholders(in: snapshot.boards)
         self.snapshot = snapshot
         self.today = today
         self.language = language
         self.isDemo = isDemo
         self.store = store
-        self.catalog = DemoContent.subthemeCatalog
+        self.baseCatalog = PhotoLibrary.pack.catalog(fallback: DemoContent.subthemeCatalog)
         self.blockCatalog = DemoContent.blockCatalog
     }
 
@@ -104,6 +110,7 @@ final class AppModel {
     private func publishForWidgets() {
         guard !isDemo else { return }
         SharedStore.write(snapshot)
+        WidgetBoardImages.write(snapshot.boards.filter { !$0.isHidden })
         WidgetCenter.shared.reloadAllTimelines()
     }
 
@@ -338,11 +345,59 @@ final class AppModel {
         guard let goal = goal(goalID) else { return }
         let others = snapshot.goals.filter { $0.id != goalID }
         let outcome = NewGoalBoardsPlanner.apply(choice, newGoal: goal, existingGoals: others, boards: snapshot.boards,
-                                                 focusArea: focusArea, catalog: catalog.fullCatalog, today: today,
+                                                 focusArea: focusArea,
+                                                 catalog: catalog.fullCatalog(includingFaith: SubthemeCatalog.faithAllowed(for: snapshot.goals)),
+                                                 today: today,
                                                  affirmations: AffirmationLibrary.affirmations(for: goal.area, language: language))
         snapshot.boards = outcome.boards
         save()
         Task { await refreshReminders() }
+    }
+
+    // MARK: - Fotos da própria pessoa (rodada 5a, item 35)
+
+    /// "Usar nos murais": guarda as fotos com a área escolhida e já põe nos murais da área (fora dos fixados).
+    func addUserPhotos(_ drafts: [PhotoDraft]) {
+        guard !isDemo, !drafts.isEmpty else { return }
+        let photos = drafts.map { UserPhoto(id: $0.id, area: $0.area, addedOn: today, sourceHash: $0.sourceHash) }
+        snapshot.userPhotos += photos
+        snapshot.boards = UserPhotoBoards.place(photos, in: snapshot.boards)
+        save()
+        Task { await saveBoardToAlbum() }
+    }
+
+    /// Troca a área de uma foto: sai dos murais da área antiga e entra nos da nova.
+    func setArea(_ area: LifeArea?, ofUserPhoto id: UUID) {
+        guard !isDemo, let index = snapshot.userPhotos.firstIndex(where: { $0.id == id }),
+              snapshot.userPhotos[index].area != area else { return }
+        let photoID = PhotoSource.userPhotoID(id)
+        snapshot.userPhotos[index].area = area
+        let fallback = catalog.fullCatalog(includingFaith: SubthemeCatalog.faithAllowed(for: snapshot.goals))
+        snapshot.boards = UserPhotoBoards.remove(photoID, from: snapshot.boards, catalog: fallback)
+        snapshot.boards = UserPhotoBoards.place([snapshot.userPhotos[index]], in: snapshot.boards)
+        save()
+    }
+
+    /// Tira a foto do app (a galeria do iPhone não muda) e dos murais.
+    func removeUserPhoto(_ id: UUID) {
+        guard !isDemo else { return }
+        snapshot.userPhotos.removeAll { $0.id == id }
+        let fallback = catalog.fullCatalog(includingFaith: SubthemeCatalog.faithAllowed(for: snapshot.goals))
+        snapshot.boards = UserPhotoBoards.remove(PhotoSource.userPhotoID(id), from: snapshot.boards, catalog: fallback)
+        UserPhotoFiles.delete(id)
+        save()
+    }
+
+    /// Fotos de exemplo para as fotos das telas (modo de demonstração): fotos do próprio pacote.
+    var demoUserPhotos: [PhotoDraft] {
+        let picks = ["finances.freedom-02", "health_body.food-03", "spirituality.nature-01", "finances.savings-04",
+                     "health_body.movement-05", "spirituality.meditation-02"]
+        let items = picks.compactMap { PhotoLibrary.pack.item(photoID: PhotoSource.packPhotoID($0)) }
+        return items.enumerated().map { i, item in
+            PhotoDraft(id: UUID(uuidString: String(format: "00000000-0000-4000-8000-0000000C%04d", i))!,
+                       photoID: item.photoID,
+                       area: i == 3 ? nil : LifeArea(rawValue: item.area))
+        }
     }
 
     // MARK: - Revisão da semana (rodada 4b, item 24)

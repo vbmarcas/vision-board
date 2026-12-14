@@ -1,0 +1,235 @@
+import Foundation
+
+/// De onde vem uma foto do mural, pelo id guardado no mural (rodada 5a, decisões 43 e 44).
+/// - `pack:<id do manifest>`: foto do pacote embutido no app (`Resources/Imagens/manifest.json`);
+/// - `user:<uuid>`: foto que a própria pessoa escolheu no seletor do iPhone;
+/// - o resto: gradiente desenhado no app (`DemoContent`), usado onde o pacote ainda não tem foto.
+public enum PhotoSource: Equatable, Sendable {
+    case pack(String)
+    case user(UUID)
+    case placeholder
+
+    public static let packPrefix = "pack:"
+    public static let userPrefix = "user:"
+
+    public init(photoID: String) {
+        if photoID.hasPrefix(Self.packPrefix) {
+            self = .pack(String(photoID.dropFirst(Self.packPrefix.count)))
+        } else if photoID.hasPrefix(Self.userPrefix), let id = UUID(uuidString: String(photoID.dropFirst(Self.userPrefix.count))) {
+            self = .user(id)
+        } else {
+            self = .placeholder
+        }
+    }
+
+    public static func packPhotoID(_ manifestID: String) -> String { packPrefix + manifestID }
+    public static func userPhotoID(_ id: UUID) -> String { userPrefix + id.uuidString }
+
+    public var isUser: Bool { if case .user = self { true } else { false } }
+}
+
+/// Um item do `manifest.json` do pacote de imagens (pedidos/PESQUISADOR.md, P3a).
+public struct ImagePackItem: Codable, Sendable, Equatable, Identifiable {
+    public var id: String
+    public var area: String
+    public var subtema: String
+    public var arquivo: String
+    public var fonte: String?
+    public var autor: String?
+    public var pagina: String?
+    public var licenca: String?
+    public var numeroNoPiloto: String?
+
+    public init(id: String, area: String, subtema: String, arquivo: String, fonte: String? = nil, autor: String? = nil,
+                pagina: String? = nil, licenca: String? = nil, numeroNoPiloto: String? = nil) {
+        self.id = id
+        self.area = area
+        self.subtema = subtema
+        self.arquivo = arquivo
+        self.fonte = fonte
+        self.autor = autor
+        self.pagina = pagina
+        self.licenca = licenca
+        self.numeroNoPiloto = numeroNoPiloto
+    }
+
+    /// Id completo do subtema (`health_body.food`). Aceita o subtema curto ou já completo.
+    public var subthemeID: String { subtema.contains(".") ? subtema : "\(area).\(subtema)" }
+
+    /// O id da foto como ele fica guardado no mural.
+    public var photoID: String { PhotoSource.packPhotoID(id) }
+
+    /// Pinturas de museu (Fé): a licença diz domínio público.
+    public var isPublicDomain: Bool {
+        let folded = (licenca ?? "").folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil)
+        return folded.contains("dominio publico") || folded.contains("public domain") || folded.contains("cc0")
+            || folded.contains("pdm")
+    }
+}
+
+/// O pacote de imagens embutido. O manifest é a única lista: área nova é só acrescentar fotos e itens.
+public struct ImagePack: Sendable, Equatable {
+    /// Só os itens válidos (subtema da lista do contrato, área igual à do subtema, id e arquivo sem repetir).
+    public private(set) var items: [ImagePackItem]
+    private var byPhotoID: [String: ImagePackItem]
+
+    public static let empty = ImagePack(items: [])
+
+    public init(items: [ImagePackItem]) {
+        var seenIDs = Set<String>(), seenFiles = Set<String>()
+        var valid: [ImagePackItem] = []
+        for item in items {
+            guard let sub = ImageSubthemes.subtheme(id: item.subthemeID), sub.area.rawValue == item.area,
+                  !item.id.isEmpty, !item.arquivo.isEmpty,
+                  seenIDs.insert(item.id).inserted, seenFiles.insert(item.arquivo).inserted
+            else { continue }
+            valid.append(item)
+        }
+        self.items = valid
+        self.byPhotoID = Dictionary(uniqueKeysWithValues: valid.map { ($0.photoID, $0) })
+    }
+
+    /// Lê o manifest: uma lista de itens, ou um objeto com a lista em `itens`, `fotos` ou `items`.
+    /// Manifest ausente ou ilegível vira pacote vazio (os murais seguem com os gradientes, sem erro).
+    public static func decode(_ data: Data) -> ImagePack {
+        let decoder = JSONDecoder()
+        if let list = try? decoder.decode([ImagePackItem].self, from: data) { return ImagePack(items: list) }
+        struct Wrapped: Decodable {
+            var itens: [ImagePackItem]?
+            var fotos: [ImagePackItem]?
+            var items: [ImagePackItem]?
+        }
+        if let wrapped = try? decoder.decode(Wrapped.self, from: data) {
+            return ImagePack(items: wrapped.itens ?? wrapped.fotos ?? wrapped.items ?? [])
+        }
+        return .empty
+    }
+
+    public var isEmpty: Bool { items.isEmpty }
+
+    public func item(photoID: String) -> ImagePackItem? { byPhotoID[photoID] }
+
+    /// Ids das fotos do subtema, na ordem do manifest.
+    public func photoIDs(subtheme: String) -> [String] {
+        items.filter { $0.subthemeID == subtheme }.map(\.photoID)
+    }
+
+    /// O catálogo por subtema que o motor usa: as fotos do pacote onde houver; onde não houver,
+    /// as do `fallback` (os gradientes de hoje).
+    public func catalog(fallback: SubthemeCatalog) -> SubthemeCatalog {
+        var map: [String: [String]] = [:]
+        for sub in ImageSubthemes.all {
+            let pack = photoIDs(subtheme: sub.id)
+            map[sub.id] = pack.isEmpty ? (fallback.photosBySubtheme[sub.id] ?? []) : pack
+        }
+        return SubthemeCatalog(map, userPhotosByArea: fallback.userPhotosByArea)
+    }
+
+    /// A lista dos créditos: na ordem das áreas, dos subtemas e do manifest.
+    public var credits: [ImagePackItem] {
+        let areaOrder = Dictionary(uniqueKeysWithValues: LifeArea.allCases.enumerated().map { ($1.rawValue, $0) })
+        let subOrder = Dictionary(uniqueKeysWithValues: ImageSubthemes.all.enumerated().map { ($1.id, $0) })
+        return items.enumerated().sorted { a, b in
+            let ka = (areaOrder[a.element.area] ?? 99, subOrder[a.element.subthemeID] ?? 999, a.offset)
+            let kb = (areaOrder[b.element.area] ?? 99, subOrder[b.element.subthemeID] ?? 999, b.offset)
+            return ka < kb
+        }.map(\.element)
+    }
+
+    /// Troca os gradientes dos murais já guardados pelas fotos do pacote (mesmo subtema; senão, mesma área).
+    /// Sempre a mesma troca para o mesmo mural, sem foto repetida no mural. Foto da pessoa e foto do
+    /// pacote não mudam. Onde o pacote ainda não tem foto, o gradiente fica.
+    public func replacingPlaceholders(in boards: [Board], catalog: SubthemeCatalog = DemoContent.subthemeCatalog) -> [Board] {
+        guard !isEmpty else { return boards }
+        var subthemeOfPlaceholder: [String: String] = [:]
+        for (sub, ids) in catalog.photosBySubtheme { for id in ids { subthemeOfPlaceholder[id] = sub } }
+        return boards.map { board in
+            var board = board
+            var inBoard = Set(board.photos.map(\.id))
+            for index in board.photos.indices {
+                let photo = board.photos[index]
+                guard case .placeholder = PhotoSource(photoID: photo.id) else { continue }
+                var candidates = subthemeOfPlaceholder[photo.id].map { photoIDs(subtheme: $0) } ?? []
+                candidates.removeAll { inBoard.contains($0) }
+                if candidates.isEmpty {
+                    // Mesma área, sem Fé (a regra da Fé vale para o mural todo).
+                    candidates = items.filter { $0.area == photo.area.rawValue && $0.subthemeID != "spirituality.faith" }
+                        .map(\.photoID).filter { !inBoard.contains($0) }
+                }
+                guard !candidates.isEmpty else { continue }
+                let pick = candidates[Int(StableHash.fnv1a("\(board.id.uuidString)|\(index)|\(photo.id)") % UInt64(candidates.count))]
+                inBoard.insert(pick)
+                board.photos[index] = PhotoRef(id: pick, area: photo.area)
+            }
+            return board
+        }
+    }
+}
+
+/// Uma foto da própria pessoa (item 35). A imagem fica num arquivo do app; aqui só o id e a área.
+public struct UserPhoto: Codable, Sendable, Equatable, Identifiable {
+    public var id: UUID
+    /// `nil` = "Sem área": não entra em mural automático.
+    public var area: LifeArea?
+    public var addedOn: DayKey
+    /// Marca do arquivo original escolhido, para avisar quando a mesma foto é escolhida de novo.
+    public var sourceHash: String?
+
+    public init(id: UUID = UUID(), area: LifeArea?, addedOn: DayKey, sourceHash: String? = nil) {
+        self.id = id
+        self.area = area
+        self.addedOn = addedOn
+        self.sourceHash = sourceHash
+    }
+
+    public var photoID: String { PhotoSource.userPhotoID(id) }
+}
+
+extension SubthemeCatalog {
+    /// O mesmo catálogo com as fotos da pessoa por área (as "Sem área" ficam de fora).
+    public func withUserPhotos(_ photos: [UserPhoto]) -> SubthemeCatalog {
+        var byArea: [LifeArea: [String]] = [:]
+        for photo in photos { if let area = photo.area { byArea[area, default: []].append(photo.photoID) } }
+        return SubthemeCatalog(photosBySubtheme, userPhotosByArea: byArea)
+    }
+}
+
+/// As fotos da pessoa nos murais que já existem (item 35): "Usar nos murais" põe as fotos novas na hora,
+/// e tirar uma foto do app troca o quadro dela por outra foto da mesma área.
+public enum UserPhotoBoards {
+    /// Põe cada foto nova da pessoa nos murais não fixados da área dela, no lugar de uma foto que não é dela.
+    /// Mural fixado não muda (é escolha da pessoa). Foto "Sem área" não entra. Sempre a mesma troca.
+    public static func place(_ photos: [UserPhoto], in boards: [Board]) -> [Board] {
+        boards.map { board in
+            guard !board.isPinned else { return board }
+            var board = board
+            for photo in photos {
+                guard let area = photo.area, !board.photos.contains(where: { $0.id == photo.photoID }) else { continue }
+                let slots = board.photos.indices.filter {
+                    board.photos[$0].area == area && !PhotoSource(photoID: board.photos[$0].id).isUser
+                }
+                guard !slots.isEmpty else { continue }
+                let slot = slots[Int(StableHash.fnv1a("\(board.id.uuidString)|\(photo.photoID)") % UInt64(slots.count))]
+                board.photos[slot] = PhotoRef(id: photo.photoID, area: area)
+            }
+            return board
+        }
+    }
+
+    /// Tira a foto de todos os murais (inclusive os fixados: a imagem deixou de existir). O quadro recebe
+    /// outra foto da mesma área do catálogo, que ainda não esteja no mural.
+    public static func remove(_ photoID: String, from boards: [Board], catalog: PhotoCatalog) -> [Board] {
+        boards.map { board in
+            var board = board
+            for index in board.photos.indices where board.photos[index].id == photoID {
+                let area = board.photos[index].area
+                let inBoard = Set(board.photos.map(\.id))
+                let candidates = catalog.photos(in: area).map(\.id).filter { !inBoard.contains($0) && $0 != photoID }
+                guard !candidates.isEmpty else { continue }
+                let pick = candidates[Int(StableHash.fnv1a("\(board.id.uuidString)|\(index)|\(photoID)") % UInt64(candidates.count))]
+                board.photos[index] = PhotoRef(id: pick, area: area)
+            }
+            return board
+        }
+    }
+}

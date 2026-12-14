@@ -14,11 +14,7 @@ struct BoardWidgetView: View {
 
     var body: some View {
         ZStack(alignment: .bottomLeading) {
-            if let board = day.board {
-                Collage(layout: .four, photoIDs: board.photos.prefix(4).map(\.id), gap: 2, cornerRadius: 0, padding: 0)
-            } else {
-                DemoPicture(key: "dawn")
-            }
+            WidgetBoardPicture(board: day.board, small: true)
             Text("Mural do dia").capsLabel(10, color: .white, tracking: 0.12)
                 .shadow(color: .black.opacity(0.4), radius: 3).padding(10)
         }
@@ -55,13 +51,7 @@ struct FocusWidgetView: View {
 
     var body: some View {
         HStack(spacing: 0) {
-            Group {
-                if let board = day.board {
-                    Collage(board: board, gap: 2, cornerRadius: 0, padding: 0)
-                } else {
-                    DemoPicture(key: "dawn")
-                }
-            }
+            WidgetBoardPicture(board: day.board, small: false)
             .frame(width: 150)
             .clipped()
             VStack(alignment: .leading, spacing: 8) {
@@ -86,6 +76,28 @@ struct FocusWidgetView: View {
             }
             .padding(14)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        }
+    }
+}
+
+/// O mural no widget. No app (prévia), a colagem com as fotos; no widget, a imagem pequena que o app deixou no
+/// App Group (rodada 5a); sem ela, a colagem com os gradientes.
+struct WidgetBoardPicture: View {
+    let board: Board?
+    let small: Bool
+    @Environment(\.photoImage) private var provider
+
+    var body: some View {
+        if let board {
+            if provider == nil, let image = SharedStore.readBoardImage(board, small: small) {
+                Image(uiImage: image).resizable().scaledToFill()
+            } else if small {
+                Collage(layout: .four, photoIDs: board.photos.prefix(4).map(\.id), gap: 2, cornerRadius: 0, padding: 0)
+            } else {
+                Collage(board: board, gap: 2, cornerRadius: 0, padding: 0)
+            }
+        } else {
+            DemoPicture(key: "dawn")
         }
     }
 }

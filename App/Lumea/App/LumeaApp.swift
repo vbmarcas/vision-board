@@ -13,6 +13,8 @@ struct LumeaApp: App {
         WindowGroup {
             RootView()
                 .environment(model)
+                // Miniaturas das fotos do pacote e da pessoa nos murais (rodada 5a).
+                .environment(\.photoImage, { PhotoLibrary.image($0, maxPixel: $1) })
                 .onOpenURL { model.open($0) }
                 .task {
                     NotificationRouter.shared.onTab = { model.requestedTab = $0 }

@@ -1,4 +1,5 @@
 import Foundation
+import UIKit
 import LumeaCore
 
 /// Retrato do app no App Group (item 18): o app grava, o widget lê.
@@ -18,6 +19,27 @@ enum SharedStore {
     }
 
     static var fileURL: URL? { containerURL?.appendingPathComponent(fileName) }
+
+    // MARK: - Imagem pequena do mural para o widget (rodada 5a)
+    // O widget tem pouca memória e não lê o pacote de fotos do app: o app deixa aqui o mural já montado,
+    // pequeno (uns 340 px), um arquivo por mural. O nome sai das fotos do mural: mudou a foto, muda o arquivo.
+
+    static let boardImagePrefix = "mural-"
+
+    static func boardImageName(_ board: Board, small: Bool) -> String {
+        let hash = String(StableHash.fnv1a(board.compositionKey), radix: 16)
+        let size = small ? "p" : "m"
+        return "\(boardImagePrefix)\(hash)-\(size).jpg"
+    }
+
+    static func boardImageURL(_ board: Board, small: Bool) -> URL? {
+        containerURL?.appendingPathComponent(boardImageName(board, small: small))
+    }
+
+    static func readBoardImage(_ board: Board, small: Bool) -> UIImage? {
+        guard let url = boardImageURL(board, small: small) else { return nil }
+        return UIImage(contentsOfFile: url.path)
+    }
 
     /// Grava o retrato. Devolve `false` se não deu (sem App Group ou erro de disco).
     @discardableResult

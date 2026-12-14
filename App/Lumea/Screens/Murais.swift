@@ -13,6 +13,8 @@ struct MuraisView: View {
     @State private var playing = false
     @State private var showGuide = false
     @State private var showPaywall = false
+    /// "Adicionar suas fotos" (rodada 5a): o seletor do iPhone e a conferência.
+    @State private var picking = false
     /// A tela rolou até a data passar por baixo da barra de status: aparece o fundo dela, como no iOS.
     @State private var scrolled = false
 
@@ -78,6 +80,7 @@ struct MuraisView: View {
                        title: String(localized: "Ritual da manhã"), length: .seven, photoKey: "dawn")
         }
         .fullScreenCover(isPresented: $showGuide) { LockGuideView() }
+        .addPhotosFlow(isPresented: $picking)
         .fullScreenCover(isPresented: $showPaywall) {
             PaywallScreen(onClose: { showPaywall = false }, onFree: { showPaywall = false }, onStartTrial: {
                 showPaywall = false
@@ -174,6 +177,19 @@ struct MuraisView: View {
                     }
                 }
             }
+            Button { picking = true } label: {
+                HStack(spacing: 8) {
+                    Image(systemName: "photo.badge.plus").font(.system(size: 13, weight: .regular)).foregroundStyle(Palette.accent)
+                    Text("Adicionar suas fotos")
+                        .font(Typo.sans(13.5)).foregroundStyle(Palette.muted)
+                    Spacer(minLength: 0)
+                    Image(systemName: "chevron.right").font(.system(size: 12, weight: .light)).foregroundStyle(Palette.handle)
+                }
+                .frame(minHeight: 44)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(PressStyle())
+            .accessibilityIdentifier("murais.fotos")
             Button { showGuide = true } label: {
                 HStack(spacing: 8) {
                     Image(systemName: "lock").font(.system(size: 13, weight: .regular)).foregroundStyle(Palette.accent)

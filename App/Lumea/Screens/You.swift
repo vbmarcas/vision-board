@@ -9,6 +9,10 @@ struct YouView: View {
     @State private var showGuide = false
     @State private var showPaywall = false
     @State private var choosingReviewDay = false
+    @State private var showPhotos = false
+    @State private var showPhotoGuide = false
+    @State private var showCredits = false
+    @State private var pickingFromGuide = false
     @Environment(\.openURL) private var openURL
 
     var body: some View {
@@ -36,6 +40,12 @@ struct YouView: View {
                         .buttonStyle(.plain)
                     Button { showWidgets = true } label: { row("square.grid.2x2", "Widgets", short: short) }
                         .buttonStyle(.plain)
+                    // Rodada 5a: as fotos da própria pessoa (item 35).
+                    Button { showPhotos = true } label: {
+                        row("photo.on.rectangle", "Suas fotos", value: photosValue, short: short)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("voce.fotos")
                     row("mic", "Minha voz", value: String(localized: "3 gravações"), last: true, short: short)
                 }
                 .padding(.horizontal, 16)
@@ -48,6 +58,13 @@ struct YouView: View {
                     .accessibilityIdentifier("voce.revisoes")
                     row("icloud", "iCloud", value: CloudSync.isAvailable ? String(localized: "Sincronizado")
                                                                          : String(localized: "Em breve"), short: short)
+                    Button { showPhotoGuide = true } label: {
+                        row("book", "Como escolher suas imagens", short: short)
+                    }
+                    .buttonStyle(.plain)
+                    Button { showCredits = true } label: { row("text.quote", "Créditos das imagens", short: short) }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("voce.creditos")
                     privacyRow
                 }
                 .padding(.horizontal, 16)
@@ -68,6 +85,10 @@ struct YouView: View {
         }
         .fullScreenCover(isPresented: $showWidgets) { HomeWidgetsPreview(showsClose: true) }
         .fullScreenCover(isPresented: $showGuide) { LockGuideView() }
+        .fullScreenCover(isPresented: $showPhotos) { UserPhotosView() }
+        .sheet(isPresented: $showPhotoGuide) { PhotoGuideView(onAdd: { pickingFromGuide = true }) }
+        .addPhotosFlow(isPresented: $pickingFromGuide)
+        .fullScreenCover(isPresented: $showCredits) { ImageCreditsView() }
         .fullScreenCover(isPresented: $showPaywall) {
             PaywallScreen(onClose: { showPaywall = false }, onFree: { showPaywall = false },
                           onStartTrial: { showPaywall = false })
@@ -158,6 +179,12 @@ struct YouView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+    }
+
+    /// Quantas fotos dela o app guarda ("" sem nenhuma).
+    private var photosValue: String? {
+        let count = model.isDemo ? model.demoUserPhotos.count : model.snapshot.userPhotos.count
+        return count == 0 ? nil : String(count)
     }
 
     /// Privacidade (decisão 36): versão A de docs/copy/FRASE_PRIVACIDADE.md (app sem sincronização).

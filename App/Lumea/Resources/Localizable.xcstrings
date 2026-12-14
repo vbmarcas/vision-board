@@ -261,6 +261,16 @@
         }
       }
     },
+    "A foto continua na galeria do iPhone.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The photo stays in your iPhone library."
+          }
+        }
+      }
+    },
     "A imagem do mural de hoje, do tamanho da tela, para usar como fundo.": {
       "localizations": {
         "en": {
@@ -277,6 +287,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "The trip of my dreams"
+          }
+        }
+      }
+    },
+    "Abra a imagem, toque em ⋯ e depois em “Baixar imagem”. Ela vai para o app Fotos.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open the image, tap ⋯ and then “Download image”. It goes to the Photos app."
           }
         }
       }
@@ -307,6 +327,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Open the app to see today's board."
+          }
+        }
+      }
+    },
+    "Abrir a página da imagem": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open the image's page"
           }
         }
       }
@@ -371,6 +401,16 @@
         }
       }
     },
+    "Adicionar suas fotos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add your photos"
+          }
+        }
+      }
+    },
     "Adicionar tarefa": {
       "localizations": {
         "en": {
@@ -387,6 +427,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Add the “Today's board” action"
+          }
+        }
+      }
+    },
+    "Adicione fotos suas, da família e de viagens. Elas aparecem primeiro nos seus murais.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add photos of you, your family and your trips. They show up first in your boards."
           }
         }
       }
@@ -591,6 +641,16 @@
         }
       }
     },
+    "Baixe uma por vez": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download one at a time"
+          }
+        }
+      }
+    },
     "Cancele quando quiser, nos Ajustes do iPhone": {
       "localizations": {
         "en": {
@@ -631,6 +691,16 @@
         }
       }
     },
+    "Coloque no álbum também fotos suas, da sua família e das suas viagens.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Put photos of you, your family and your trips in the album too."
+          }
+        }
+      }
+    },
     "Comer bem": {
       "localizations": {
         "en": {
@@ -657,6 +727,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Start 7 days free"
+          }
+        }
+      }
+    },
+    "Como escolher suas imagens": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How to choose your images"
           }
         }
       }
@@ -697,6 +777,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Finish"
+          }
+        }
+      }
+    },
+    "Conferimos onde cada foto combina. Mude se preferir.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We matched each photo to an area. Change it if you like."
           }
         }
       }
@@ -757,6 +847,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Run 5 km"
+          }
+        }
+      }
+    },
+    "Crie um álbum": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create an album"
+          }
+        }
+      }
+    },
+    "Créditos das imagens": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Image credits"
           }
         }
       }
@@ -881,6 +991,16 @@
         }
       }
     },
+    "Domínio público": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Public domain"
+          }
+        }
+      }
+    },
     "Dormir melhor": {
       "localizations": {
         "en": {
@@ -971,6 +1091,26 @@
         }
       }
     },
+    "Escolha imagens que acolhem você e que fazem você se sentir bem. Elas são para o seu mural, só para o seu uso.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose images that welcome you and make you feel good. They're for your own board, just for your own use."
+          }
+        }
+      }
+    },
+    "Escolha no %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pick them in %@"
+          }
+        }
+      }
+    },
     "Escolha seu primeiro mural": {
       "localizations": {
         "en": {
@@ -1037,6 +1177,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "I forgot"
+          }
+        }
+      }
+    },
+    "Esta foto já está nos seus murais.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This photo is already in your boards."
           }
         }
       }
@@ -1127,6 +1277,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Focus: %@"
+          }
+        }
+      }
+    },
+    "Fotos de quem as fez, com a licença de cada uma.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photos by the people who made them, with each license."
           }
         }
       }
@@ -1251,6 +1411,16 @@
         }
       }
     },
+    "Junte suas fotos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add your own photos"
+          }
+        }
+      }
+    },
     "Já uso o %@: restaurar": {
       "localizations": {
         "en": {
@@ -1287,6 +1457,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Read more"
+          }
+        }
+      }
+    },
+    "Licença do Pexels": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pexels License"
           }
         }
       }
@@ -1681,6 +1861,16 @@
         }
       }
     },
+    "No app Fotos, toque em Álbuns, depois em + e em “Novo Álbum”. Dê o nome “Vision Board”.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In the Photos app, tap Albums, then + and “New Album”. Name it “Vision Board”."
+          }
+        }
+      }
+    },
     "No caminho": {
       "localizations": {
         "en": {
@@ -1891,6 +2081,16 @@
         }
       }
     },
+    "Para pôr uma foto no álbum, toque e segure nela e escolha “Adicionar ao Álbum”.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To put a photo in the album, touch and hold it and choose “Add to Album”."
+          }
+        }
+      }
+    },
     "Para qualquer dia": {
       "localizations": {
         "en": {
@@ -2041,6 +2241,16 @@
         }
       }
     },
+    "Quanto mais a imagem toca você, mais o mural inspira.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The more an image moves you, the more your board inspires."
+          }
+        }
+      }
+    },
     "Quem estou me tornando": {
       "localizations": {
         "en": {
@@ -2131,6 +2341,16 @@
         }
       }
     },
+    "Reúna no Pinterest": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gather on Pinterest"
+          }
+        }
+      }
+    },
     "Ritual da manhã": {
       "localizations": {
         "en": {
@@ -2157,6 +2377,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Save goal"
+          }
+        }
+      }
+    },
+    "Salve as imagens que tocam você num painel só seu, chamado “Vision Board”.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save the images that move you to a board of your own, called “Vision Board”."
           }
         }
       }
@@ -2221,6 +2451,16 @@
         }
       }
     },
+    "Sem área": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No area"
+          }
+        }
+      }
+    },
     "Semana forte": {
       "localizations": {
         "en": {
@@ -2267,6 +2507,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Your new board, right when you want it"
+          }
+        }
+      }
+    },
+    "Seu mural é pessoal: use imagens suas ou que você tem o direito de guardar para você.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your board is personal: use your own images, or ones you're allowed to keep for yourself."
           }
         }
       }
@@ -2367,6 +2617,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Your first affirmation"
+          }
+        }
+      }
+    },
+    "Suas fotos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your photos"
+          }
+        }
+      }
+    },
+    "Suas fotos ainda não chegaram": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your photos aren't here yet"
           }
         }
       }
@@ -2521,6 +2791,16 @@
         }
       }
     },
+    "Tirar do app": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove from the app"
+          }
+        }
+      }
+    },
     "Tocar": {
       "localizations": {
         "en": {
@@ -2587,6 +2867,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tap Automation, then New Automation."
+          }
+        }
+      }
+    },
+    "Toque em “Adicionar suas fotos” e escolha o álbum “Vision Board”.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap “Add your photos” and choose the “Vision Board” album."
           }
         }
       }
@@ -2737,6 +3027,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Use this board"
+          }
+        }
+      }
+    },
+    "Usar nos murais": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use in boards"
           }
         }
       }
@@ -2937,6 +3237,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "every month"
+          }
+        }
+      }
+    },
+    "Área da foto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photo area"
           }
         }
       }

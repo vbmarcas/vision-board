@@ -31,6 +31,12 @@ targets:
         excludes:
           - "Store/Lumea.storekit"
           - "PrivacyInfo.xcprivacy"
+          - "Resources/Imagens"
+      # Pacote de imagens (rodada 5a, decisões 43 e 44): a pasta inteira, com o manifest, vai para o app
+      # como "Imagens/" (o PhotoLibrary lê Imagens/manifest.json).
+      - path: Lumea/Resources/Imagens
+        type: folder
+        buildPhase: resources
       # Manifesto de privacidade da Apple (auditor-1, achado 1).
       - path: Lumea/PrivacyInfo.xcprivacy
         buildPhase: resources

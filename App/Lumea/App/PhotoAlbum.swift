@@ -89,9 +89,11 @@ enum PhotoAlbum {
     /// "Mural do dia" do app Atalhos (`TodayBoardIntent`).
     @MainActor
     static func render(_ board: Board) -> UIImage? {
+        // O mural montado, com as fotos de verdade: a foto do pacote nunca sai sozinha do app (licença do Pexels).
         let view = Collage(board: board, gap: 4, cornerRadius: 0, padding: 0,
                            affirmation: board.affirmation, affirmationSize: 19)
             .frame(width: 393, height: 852)
+            .environment(\.photoImage, { PhotoLibrary.image($0, maxPixel: $1) })
         let renderer = ImageRenderer(content: view)
         renderer.scale = 3
         return renderer.uiImage

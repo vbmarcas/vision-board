@@ -58,7 +58,7 @@ struct Collage: View {
                 ForEach(Array(grid.frames.enumerated()), id: \.offset) { index, f in
                     let width = cw * CGFloat(f.2) + gap * CGFloat(f.2 - 1)
                     let height = ch * CGFloat(f.3) + gap * CGFloat(f.3 - 1)
-                    picture(at: index)
+                    picture(at: index, size: CGSize(width: max(0, width), height: max(0, height)))
                         .frame(width: max(0, width), height: max(0, height))
                         .clipShape(RoundedRectangle(cornerRadius: cellRadius, style: .continuous))
                         .offset(x: inset + CGFloat(f.0) * (cw + gap), y: inset + CGFloat(f.1) * (ch + gap))
@@ -80,11 +80,47 @@ struct Collage: View {
     }
 
     @ViewBuilder
-    private func picture(at index: Int) -> some View {
+    private func picture(at index: Int, size: CGSize) -> some View {
         if photoIDs.isEmpty {
             Palette.line
         } else {
-            DemoPicture(photoID: photoIDs[index % photoIDs.count])
+            PhotoTile(photoID: photoIDs[index % photoIDs.count], size: size)
+        }
+    }
+}
+
+/// Quem entrega a imagem de uma foto do mural no tamanho pedido (rodada 5a). O app põe o leitor dele
+/// (PhotoLibrary: miniatura do pacote ou da foto da pessoa); o widget não tem leitor e usa a imagem
+/// pequena que o app deixa no App Group. Sem leitor, ou foto sem imagem, fica o gradiente de hoje.
+typealias PhotoImageProvider = (_ photoID: String, _ maxPixel: CGFloat) -> UIImage?
+
+private struct PhotoImageProviderKey: EnvironmentKey {
+    static let defaultValue: PhotoImageProvider? = nil
+}
+
+extension EnvironmentValues {
+    var photoImage: PhotoImageProvider? {
+        get { self[PhotoImageProviderKey.self] }
+        set { self[PhotoImageProviderKey.self] = newValue }
+    }
+}
+
+/// Uma foto do mural no tamanho do quadro: a miniatura do tamanho da tela, nunca a foto de 1600 px inteira.
+struct PhotoTile: View {
+    let photoID: String
+    let size: CGSize
+    @Environment(\.photoImage) private var provider
+    @Environment(\.displayScale) private var scale
+
+    var body: some View {
+        if let provider, let image = provider(photoID, max(size.width, size.height) * scale) {
+            Image(uiImage: image)
+                .resizable()
+                .scaledToFill()
+                .frame(width: size.width, height: size.height)
+                .clipped()
+        } else {
+            DemoPicture(photoID: photoID)
         }
     }
 }

@@ -65,9 +65,12 @@ public struct AppSnapshot: Codable, Sendable, Equatable {
     public var settings: AppSettings
     /// Última vez que murais foram gerados (para a regra de renovação).
     public var lastGeneration: DayKey?
+    /// Fotos da própria pessoa (rodada 5a). As imagens ficam em arquivos do app; aqui só id e área.
+    public var userPhotos: [UserPhoto]
 
     public init(dreams: [Dream] = [], goals: [Goal] = [], boards: [Board] = [], log: DailyBoardLog = DailyBoardLog(),
-                focus: FocusSchedule = FocusSchedule(), settings: AppSettings = AppSettings(), lastGeneration: DayKey? = nil) {
+                focus: FocusSchedule = FocusSchedule(), settings: AppSettings = AppSettings(), lastGeneration: DayKey? = nil,
+                userPhotos: [UserPhoto] = []) {
         self.schemaVersion = Self.schemaVersion
         self.dreams = dreams
         self.goals = goals
@@ -76,10 +79,11 @@ public struct AppSnapshot: Codable, Sendable, Equatable {
         self.focus = focus
         self.settings = settings
         self.lastGeneration = lastGeneration
+        self.userPhotos = userPhotos
     }
 
     private enum CodingKeys: String, CodingKey {
-        case schemaVersion, dreams, goals, boards, log, focus, settings, lastGeneration
+        case schemaVersion, dreams, goals, boards, log, focus, settings, lastGeneration, userPhotos
     }
 
     public init(from decoder: Decoder) throws {
@@ -92,6 +96,7 @@ public struct AppSnapshot: Codable, Sendable, Equatable {
         focus = try c.decodeIfPresent(FocusSchedule.self, forKey: .focus) ?? FocusSchedule()
         settings = try c.decodeIfPresent(AppSettings.self, forKey: .settings) ?? AppSettings()
         lastGeneration = try c.decodeIfPresent(DayKey.self, forKey: .lastGeneration)
+        userPhotos = try c.decodeIfPresent([UserPhoto].self, forKey: .userPhotos) ?? []
     }
 
     /// Lê o pacote salvo. Dado ilegível nunca falha calado: devolve `.unreadable` e o app começa limpo

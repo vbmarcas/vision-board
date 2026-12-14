@@ -62,6 +62,7 @@ public enum BoardAssemblyFailure: Error, Sendable, Equatable {
 /// - O resto vai para as outras áreas das metas, sorteadas pelo peso do ranking, uma de cada
 ///   antes de repetir área.
 /// - Se faltar foto numa área, o quadro vai para outra área envolvida.
+/// - Na área, as fotos da própria pessoa (`user:`) vêm primeiro; as do pacote completam.
 /// - Se as áreas envolvidas não têm fotos para o layout, o mural sai no maior layout que cabe
 ///   (9 → 6 → 4). Abaixo de 4 fotos, falha com o motivo.
 /// - As metas do mural são as que têm ao menos uma foto da sua área no mural.
@@ -78,9 +79,15 @@ public enum BoardAssembler {
         var available: [LifeArea: [PhotoRef]] = [:]
         for area in involved.sorted() {
             let photos = request.catalog.photos(in: area)
-            let fresh = photos.filter { !request.avoidPhotoIDs.contains($0.id) }
-            let used = photos.filter { request.avoidPhotoIDs.contains($0.id) }
-            let ordered = rng.shuffled(fresh) + rng.shuffled(used)
+            // As fotos da própria pessoa vêm antes de todas as outras na área dela (rodada 5a), mesmo já
+            // usadas em outro mural; as do pacote só completam o que faltar.
+            let mine = photos.filter { PhotoSource(photoID: $0.id).isUser }
+            let others = photos.filter { !PhotoSource(photoID: $0.id).isUser }
+            let fresh = others.filter { !request.avoidPhotoIDs.contains($0.id) }
+            let used = others.filter { request.avoidPhotoIDs.contains($0.id) }
+            let mineFresh = mine.filter { !request.avoidPhotoIDs.contains($0.id) }
+            let mineUsed = mine.filter { request.avoidPhotoIDs.contains($0.id) }
+            let ordered = rng.shuffled(mineFresh) + rng.shuffled(mineUsed) + rng.shuffled(fresh) + rng.shuffled(used)
             if !ordered.isEmpty { available[area] = ordered }
         }
         let capacity = available.values.reduce(0) { $0 + $1.count }

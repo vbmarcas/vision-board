@@ -34,6 +34,10 @@ enum DemoScreen: String, CaseIterable {
     case review = "23-revisao"
     case reviewAdjust = "24-revisao-ajustes"
     case reviewDone = "25-revisao-fim"
+    case photoReview = "26-suas-fotos-conferencia"
+    case photoGuide = "27-guia-fotos"
+    case credits = "28-creditos"
+    case userPhotos = "29-suas-fotos"
 }
 
 enum DemoLaunch {

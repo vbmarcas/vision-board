@@ -90,9 +90,12 @@ public enum ImageSubthemes {
 public struct SubthemeCatalog: Sendable, Equatable {
     /// id do subtema → ids das fotos, em ordem estável.
     public var photosBySubtheme: [String: [String]]
+    /// Fotos da própria pessoa por área (rodada 5a). Entram antes das do pacote nas áreas delas.
+    public var userPhotosByArea: [LifeArea: [String]]
 
-    public init(_ photosBySubtheme: [String: [String]]) {
+    public init(_ photosBySubtheme: [String: [String]], userPhotosByArea: [LifeArea: [String]] = [:]) {
         self.photosBySubtheme = photosBySubtheme
+        self.userPhotosByArea = userPhotosByArea
     }
 
     /// Catálogo por área com as fotos dos subtemas escolhidos.
@@ -100,6 +103,10 @@ public struct SubthemeCatalog: Sendable, Equatable {
     /// `words` reordena as fotos do subtema: as que têm uma das palavras no id vêm primeiro.
     public func catalog(for picks: [(id: String, weight: Int, words: [String])], photosPerWeight: Int = 3) -> PhotoCatalog {
         var byArea: [LifeArea: [String]] = [:]
+        // As fotos da pessoa vêm primeiro nas áreas dos subtemas escolhidos.
+        for area in LifeArea.allCases where picks.contains(where: { ImageSubthemes.subtheme(id: $0.id)?.area == area }) {
+            byArea[area, default: []] += userPhotosByArea[area] ?? []
+        }
         for pick in picks {
             guard let sub = ImageSubthemes.subtheme(id: pick.id) else { continue }
             let photos = photosBySubtheme[pick.id] ?? []
@@ -115,12 +122,21 @@ public struct SubthemeCatalog: Sendable, Equatable {
         return PhotoCatalog(byArea)
     }
 
-    /// Catálogo por área com todas as fotos (para o montador sem IA).
-    public var fullCatalog: PhotoCatalog {
-        var byArea: [LifeArea: [String]] = [:]
-        for sub in ImageSubthemes.all {
+    /// Catálogo por área com todas as fotos (para o montador sem IA), sem as de Fé.
+    public var fullCatalog: PhotoCatalog { fullCatalog(includingFaith: false) }
+
+    /// Catálogo por área com todas as fotos: as da pessoa primeiro, depois as dos subtemas.
+    /// As de Fé (`spirituality.faith`) só entram com `includingFaith` (a meta fala de fé; regra da decisão 26).
+    public func fullCatalog(includingFaith: Bool) -> PhotoCatalog {
+        var byArea: [LifeArea: [String]] = userPhotosByArea
+        for sub in ImageSubthemes.all where includingFaith || !sub.needsFaithMention {
             byArea[sub.area, default: []] += photosBySubtheme[sub.id] ?? []
         }
         return PhotoCatalog(byArea)
+    }
+
+    /// `true` quando alguma meta fala de fé, oração ou religião.
+    public static func faithAllowed(for goals: [Goal]) -> Bool {
+        goals.contains { ImageSubthemes.mentionsFaith($0.text) }
     }
 }

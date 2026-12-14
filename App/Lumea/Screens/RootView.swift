@@ -109,6 +109,10 @@ struct DemoScreenView: View {
         case .review: WeeklyReviewFlow()
         case .reviewAdjust: WeeklyReviewFlow(start: .adjust, motive: "tempo")
         case .reviewDone: WeeklyReviewFlow(start: .done)
+        case .photoReview: PhotoReviewView(drafts: model.demoUserPhotos)
+        case .photoGuide: PhotoGuideView(onAdd: {})  // botoes.py: só a foto 27
+        case .credits: ImageCreditsView()
+        case .userPhotos: UserPhotosView()
         }
     }
 }

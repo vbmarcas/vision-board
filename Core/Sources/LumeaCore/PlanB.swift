@@ -230,7 +230,8 @@ public enum BoardsMapper {
             var random = SeededRandom(seed: seed &+ UInt64(100 + i))
             let affirmation = texts.isEmpty ? nil : texts[random.weightedIndex(texts.map { _ in 1.0 }) ?? 0]
             let request = BoardAssemblyRequest(
-                goals: goals, focusArea: focus ?? main, layout: layouts[i % layouts.count], catalog: catalog.fullCatalog,
+                goals: goals, focusArea: focus ?? main, layout: layouts[i % layouts.count],
+                catalog: catalog.fullCatalog(includingFaith: SubthemeCatalog.faithAllowed(for: goals)),
                 createdOn: today, affirmation: affirmation, avoidPhotoIDs: used, seed: seed &+ UInt64(i))
             guard case .success(let assembly) = BoardAssembler.assemble(request) else { continue }
             var board = assembly.board
