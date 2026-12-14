@@ -161,3 +161,6 @@ Revisada e na main (Mac verde 48981150453; 187 testes). "Voltar às metas" no fi
 
 ## 13/12/2026 · Testes grátis cancelados
 Vanessa: "Ja cancelei os testes grátis". Nenhuma cobrança dos concorrentes pendente.
+
+## 14/12/2026 · App no iPhone; imagens prontas (decisão 43)
+O app está instalado no iPhone dela pelo perfil dela no Mac do namorado. Os murais aparecem vazios: não existe nenhuma imagem de verdade no app ainda. Ela mandou prints do material de uma aula (painel por áreas) como referência de estilo. Decisão 43: fotos reais do Pexels e do Unsplash, pinturas de museu em domínio público para a fé, aprovação dela foto por foto. Pedido P1 ao Pesquisador (pedidos/PESQUISADOR.md): piloto de 3 áreas, 78 candidatas.

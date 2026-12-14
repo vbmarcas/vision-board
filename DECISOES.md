@@ -171,6 +171,14 @@ A numeração nunca reinicia. Decisão que muda é riscada e aponta para a nova.
     - E-mail ao Unsplash enviado em 12/12/2026, da conta da Vanessa para api@unsplash.com, com o rascunho de docs/IMAGENS_LICENCAS.md. Se responderem que sim, a busca no Unsplash entra numa versão seguinte, como extra.
     - Tamanho e custo do pacote maior (por subtema): a definir. A estimativa do Gerente, não pesquisada, é de algumas centenas de dólares para cerca de 1.500 imagens.
 
+43. **Imagens prontas: fotos reais de bancos grátis, no estilo da aula dela** (Vanessa, 14/12/2026; ajusta a 42). Ela mandou prints de um material pago de uma aula (painel de visualização separado por áreas) e pediu "algo já pré-pronto, similar a isso [...] o mais próximo de ficar algo real e não realmente de IA". Respondeu "Pode sim" à proposta do Gerente.
+    - As imagens do material da aula não entram: é produto pago, para imprimir, e várias imagens dele parecem vir do Pinterest ou de IA. Aproveita-se só o estilo e as categorias.
+    - Fonte principal: fotos reais do Pexels e do Unsplash (licenças lidas em 14/12/2026: uso comercial e em app permitidos; proibido vender a foto sem alteração, repassar em plataforma de papel de parede e, no Unsplash, montar serviço parecido). O app só usa a foto dentro de um mural montado (várias fotos + frase), nunca a foto solta.
+    - Fé cristã: pinturas clássicas de museu em domínio público. IA só onde não existe foto real (aura, energia), e só se ela aprovar.
+    - Sem rosto reconhecível, sem marca, sem texto. Cerca de 8 a 10 fotos por subtema (lista em docs/IA_CONTRATO.md).
+    - Caminho: o Pesquisador pré-seleciona e monta uma página de opções; a Vanessa aprova foto por foto antes de qualquer imagem entrar no app. Começa por um piloto de 3 áreas para ela validar o estilo.
+    - Continua de pé: a pessoa pode pôr as fotos dela no mural, pelo seletor do iPhone (sem permissão ampla da galeria), com o iPhone sugerindo a área. Tela a esboçar e aprovar antes.
+
 ## Em aberto
 - Verificação em duas etapas no GitHub da Vanessa e na conta da Apple do namorado (ela adiou em 12/12/2026).
 - Ícone do app (hoje vazio): esboços para a Vanessa aprovar antes da loja.
@@ -178,4 +186,5 @@ A numeração nunca reinicia. Decisão que muda é riscada e aponta para a nova.
 - Voz dos blocos: Kokoro × ElevenLabs (por amostra).
 - Imagens de fé só quando a meta pede (leitura da 26; confirmar).
 - Nome definitivo (Lumea é de trabalho; busca no USPTO e em Singapura com a Vanessa).
-- Pacote próprio de imagens (por IA, sem rostos) e curadoria por subtema (lista em docs/IA_CONTRATO.md).
+- Pacote de imagens (decisão 43): piloto do Pesquisador em andamento; depois, as outras 7 áreas.
+- Confirmação por escrito do Pexels e do Unsplash para o uso em murais (opcional; a oferecer à Vanessa).
