@@ -167,3 +167,6 @@ O app está instalado no iPhone dela pelo perfil dela no Mac do namorado. Os mur
 
 ## 14/12/2026 · Fotos aprovadas e rodada 5a (decisão 44)
 Vanessa aprovou as 84 fotos do piloto (Saúde e corpo, Espiritualidade, Finanças), depois da troca de Reserva e Fé (P2). Login do Pinterest descartado (regras da API). Pedidos: Pesquisador P3 (baixar as 84 para o app; candidatas das outras 7 áreas), Programador rodada 5a (itens 34 a 36: pacote de imagens, fotos da própria pessoa com sugestão de área, guia da pasta Vision Board), Redator rodada 3 (R11 guia e textos das fotos, R12 roteiro-piloto de 7 minutos, R13 textos da 4e). A amostra de voz com o Kokoro espera o sim dela para instalar.
+
+## 14/12/2026 · Rodada 5a revisada
+Fotos de verdade nos murais, fotos da própria pessoa (seletor sem permissão, área sugerida no aparelho, conferência), guia da pasta Vision Board e créditos. 1 execução de Mac verde (49253594544); 202 testes no Windows; commit `efb3111` na main. Redator entregou R11 a R13; o roteiro-piloto foi para a Vanessa aprovar. Telas da 5a mandadas a ela. Falta: as outras 7 áreas (Pesquisador P3b), a resposta dela sobre as telas e o roteiro, e o sim para instalar o Kokoro.
