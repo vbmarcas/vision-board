@@ -43,4 +43,5 @@ Proposta da pesquisa (PESQUISA_MERCADO.md §8), com as decisões de 10/12. **A l
 - Plano semanal → fora: queima confiança; a receita da categoria vem do anual.
 
 - Busca de fotos do Unsplash dentro do app: depende da resposta do Unsplash ao e-mail de 12/12/2026 e de um servidor pequeno para guardar a chave (decisão 42).
+- Login do Pinterest para puxar as fotos dos painéis da pessoa: fora. As regras para desenvolvedores do Pinterest (lidas em 14/12/2026) proíbem guardar o que vem da API ("you may not store any information accessed through [...] the API") e criar conteúdo novo a partir dos Pins ("Not create new content from Pins"), que é justamente o mural. Caminho: a pessoa baixa a imagem no Pinterest e escolhe no Lumea pela galeria.
 - Editor de mural (trocar imagem, frase e ordem dentro de um mural): o botão "Editar" saiu na rodada 4e porque não havia editor (12/12/2026).
