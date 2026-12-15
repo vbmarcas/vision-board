@@ -25,7 +25,7 @@ Respondendo "Não", o resto da seção de tipos de dados fica fechado. Mesmo ass
 | Localização | Não | Sem Core Location. Lugares das metas são só texto. |
 | Informações sensíveis | Não | Nada enviado. |
 | Contatos | Não | Sem acesso. |
-| Conteúdo do usuário: fotos ou vídeos | Não | O app grava os murais num álbum "Lumea" **dentro do aparelho**. Nada é enviado. |
+| Conteúdo do usuário: fotos ou vídeos | Não | O app grava os murais num álbum "Lumea" **dentro do aparelho**. Também guarda, dentro do app e no aparelho, uma **cópia reduzida (até 1600 px, sem localização nem outros metadados)** das fotos que a pessoa escolhe no seletor do iPhone (`PhotosPicker`, sem acesso à galeria inteira), com a proteção de arquivo do iPhone. Nada é enviado: o app não tem rede para isso e o tipo de dado só é "coletado" se sair do aparelho. A pessoa apaga em Você → Suas fotos, ou apagando o app. |
 | Conteúdo do usuário: áudio, mensagens, outro | Não | Sem microfone no Info.plist e sem gravação no código hoje. |
 | Histórico de navegação e de pesquisa | Não | Sem navegador nem busca. |
 | Identificadores (ID de usuário, ID do aparelho) | Não | Sem conta, sem IDFA, sem ID próprio enviado. |
@@ -47,7 +47,17 @@ Respondendo "Não", o resto da seção de tipos de dados fica fechado. Mesmo ass
 3. **Manifesto de privacidade do app (`PrivacyInfo.xcprivacy`).** Não achei nenhum no projeto. O app usa `UserDefaults` (em `PhotoAlbum.swift`), que a Apple trata como API que exige motivo declarado (categoria *UserDefaults*, motivo `CA92.1`). Sem isso o envio pode ser recusado. O manifesto também deve dizer: sem rastreamento e sem dados coletados. Quem cria é o Programador.
 4. **Microfone.** O código não usa microfone e o Info.plist não pede. Se a gravação de voz entrar na 1.0 (hoje a linha "Minha voz" é um exemplo), é preciso o texto de uso do microfone (`docs/copy/TEXTOS_ACESSOS.md`) e rever a tabela e a política.
 5. **Criptografia (exportação).** `ITSAppUsesNonExemptEncryption: false` está no projeto. Coerente: o app só usa a criptografia do sistema.
+7. **Cópia das fotos da pessoa (rodada 5a).** Pasta `Application Support/SuasFotos`, JPEG regravado só com os pixels (sem EXIF/GPS), proteção `completeUntilFirstUserAuthentication`, entra no backup do iPhone como o resto. A sugestão de área roda no aparelho (Vision), sem internet. Conferir que nenhuma rota envia essa pasta, e que a frase "nunca sai do aparelho" não aparece nos textos (o backup do iOS pode levá-la). A resposta do rótulo continua **"Dados não coletados"**.
 6. **Fotos.** O app pede leitura e gravação (`.readWrite`) porque o álbum precisa ser criado e achado. Pelo código, só procura e mexe no álbum "Lumea". O texto do aviso diz o mesmo. Conferir que nenhuma consulta lê a biblioteca inteira.
+
+## 4b. Fotos da pessoa: o que dizer, em PT-BR e EN
+
+| | Texto |
+|---|---|
+| PT-BR | O app guarda no seu iPhone uma cópia reduzida das fotos que você escolhe, sem localização, protegida pelo iPhone. Ela não é enviada a ninguém. Para apagar: Você → Suas fotos, ou apague o app. |
+| EN | The app keeps a reduced copy of the photos you choose on your iPhone, without location, protected by your iPhone. It is not sent to anyone. To delete it: You → Your photos, or delete the app. |
+
+Esse texto não vai para o rótulo (o rótulo da loja não pede), mas serve de apoio para o Auditor conferir contra a política.
 
 ## 5. Como preencher no site, em ordem
 

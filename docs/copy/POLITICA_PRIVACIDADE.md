@@ -29,6 +29,11 @@ O Lumea é oferecido por `[PREENCHER: nome da pessoa ou empresa titular da conta
 
 Se você aceitar, o Lumea cria no seu app Fotos um álbum chamado "Lumea" e guarda ali os murais que ele cria, para que o iPhone possa trocar a imagem da tela de bloqueio. O app só usa esse álbum e não lê as suas outras fotos. Você pode negar ou retirar a permissão a qualquer momento, em Ajustes. O app segue funcionando sem ela. Se você usa Fotos do iCloud, o álbum segue as regras do seu iCloud.
 
+## Fotos que você escolhe
+
+Quando você toca em "Adicionar suas fotos", o app abre o seletor do próprio iPhone, e você escolhe as fotos. O Lumea só recebe as que você escolhe, e não pede acesso à sua galeria inteira. Ele guarda, dentro do app, no seu iPhone, uma cópia reduzida de cada foto escolhida, para usá-la nos murais. A cópia não leva a localização nem os outros dados de bastidores da foto original, e fica protegida pela proteção de arquivos do iPhone. As fotos originais na sua galeria não mudam. O app descobre a área de cada foto no próprio aparelho, sem internet, e não envia as fotos a ninguém. Como o resto dos dados do app, a cópia pode ir para o backup do iPhone, se você o mantiver ligado.
+Para apagar uma cópia, abra Você, toque em Suas fotos e tire a foto do app. Para apagar todas, desinstale o app.
+
 ## Lembretes
 
 Os lembretes são notificações locais: o iPhone os agenda e os mostra. Eles não passam por nenhum servidor. Você pode negá-los ou desligá-los nos Ajustes.
@@ -82,6 +87,11 @@ Lumea is offered by `[FILL IN: name of the person or company that holds the Appl
 ## Photos
 
 If you allow it, Lumea creates an album called "Lumea" in your Photos app and saves the boards it creates there, so your iPhone can rotate your Lock Screen image. The app only uses that album and does not read your other photos. You can deny or withdraw this permission at any time in Settings. The app keeps working without it. If you use iCloud Photos, the album follows your iCloud rules.
+
+## Photos you choose
+
+When you tap "Add your photos", the app opens your iPhone's own picker, and you choose the photos. Lumea only receives the ones you choose, and does not ask for access to your whole library. It keeps a reduced copy of each chosen photo inside the app, on your iPhone, to use in your boards. The copy does not carry the location or the other behind-the-scenes data of the original photo, and it is protected by your iPhone's file protection. The original photos in your library do not change. The app works out each photo's area on the device, without internet, and does not send the photos to anyone. Like the rest of the app's data, the copy may go into your iPhone backup if you keep backups on.
+To delete a copy, open You, tap Your photos and remove the photo from the app. To delete them all, delete the app.
 
 ## Reminders
 
