@@ -1,35 +1,42 @@
-# Roteiro-piloto de 7 minutos, em blocos (R12)
+# Roteiro-piloto de 7 minutos, em blocos (R12, R15, R16)
 
-Redator, 14/12/2026. **PROVISÓRIO até a Vanessa aprovar.** Só em PT-BR; o EN vem depois da aprovação (pedido R12).
-Base: decisões 17 (blocos), 19 (voz por IA), 26 (linguagem neutra e espiritualista, sem religião); `docs/GUIA_ESTILO_VISUALIZACOES.md` (só os padrões: nada foi copiado das vivências); `docs/copy/FRASE_ESSENCIA.md`.
+Redator, 15/12/2026. **PROVISÓRIO até a Vanessa ouvir a amostra de voz.** PT-BR. A versão em inglês está em `ROTEIRO_PILOTO_7MIN_EN.md`.
+Base: decisões 17 (blocos), 19 (voz por IA), 26 (linguagem neutra e espiritualista, sem religião) e 45; `docs/GUIA_ESTILO_VISUALIZACOES.md` (só os padrões: nada foi copiado das vivências); `docs/copy/FRASE_ESSENCIA.md`.
 
 ## Como ler
 
-- **Visualização genérica de manhã**, que serve para qualquer meta. Cada bloco é um arquivo de áudio gravado **uma só vez**.
-- Os blocos 4 e 5 existem em **variantes por área** (decisão 17, pedido R12). Neste piloto escrevi 3 versões de cada: **saúde e corpo**, **finanças** e uma **geral** para as outras 8 áreas, até as variantes delas existirem. A variante **não lê o texto da pessoa e não usa o nome dela**: a voz é gravada uma vez.
-- **Pausas** estão marcadas como `[pausa N s]` e já contam no tempo. Mira: cerca de 75 palavras por minuto contando as pausas (o guia tem ~80 de média).
-- A "duração" abaixo é uma **estimativa**: fala a ~150 palavras por minuto, mais as pausas. A medida de verdade vem da gravação.
-- Linguagem: "você", sem gênero ("quando sentir que é a hora"), imperativo suave, aqui e agora, sem religião. Sem promessa de cura, de resultado ou de dinheiro (Apple 1.4.1).
-- Usei os verbos e a ordem do arco do guia (respiração com contagem, lugar com opções, encontro, afirmações em 1ª pessoa, gratidão, aterramento, passo prático), mas as frases e as imagens são minhas.
+- **Visualização genérica de manhã**, que serve para qualquer meta. Cada bloco é um áudio gravado **uma só vez**.
+- Os blocos 4 e 5 existem em **variantes por área**. Cada variante **não lê o texto da pessoa e não usa o nome dela**: a voz é gravada uma vez.
+- **Pausas** marcadas como `[pausa N s]`; já contam no tempo. Mira: cerca de 75 palavras por minuto contando as pausas.
+- A "duração" é uma **estimativa**: fala a ~150 palavras por minuto, mais as pausas. A medida de verdade vem da gravação.
+- Linguagem: "você", sem gênero, imperativo suave, aqui e agora, sem religião. Sem promessa de cura, de resultado ou de dinheiro (Apple 1.4.1). Sem culpa.
+- Só a variante de fé (4ef e 5ef) fala de fé e de oração, e só aparece quando a meta da pessoa fala disso (regra da Fé do app).
+
+## Decidido (decisão 45)
+
+- O tom fica como está: acolhedor, de "você", sem religião.
+- O B3 ("futuro eu") fica, com uma saída gentil no começo para quem não estiver bem no dia.
+- Bastam 5 afirmações curtas por variante.
+- A amostra de voz sai com o Kokoro, grátis, no computador; fica a voz que passar no teste de ouvido.
 
 ## Resumo dos blocos
 
 | Bloco | Nome | Alvo | Estimado | Tipo |
 |---|---|---|---|---|
-| B1 | Chegada e respiração | 1:20 | 1:10 | fixo |
-| B2 | Lugar seguro | 0:50 | 0:48 | fixo |
-| B3 | Encontro com o futuro eu | 1:10 | 1:06 | fixo |
-| B4g | Sentir a meta realizada, versão geral | 1:10 | 1:08 | variante: qualquer área sem versão própria |
-| B4s | Sentir a meta realizada, saúde e corpo | 1:10 | 1:13 | variante: health_body |
-| B4f | Sentir a meta realizada, finanças | 1:10 | 1:15 | variante: finances |
-| B5g | Afirmações, versão geral | 0:50 | 0:56 | variante: qualquer área sem versão própria |
-| B5s | Afirmações, saúde e corpo | 0:50 | 0:54 | variante: health_body |
-| B5f | Afirmações, finanças | 0:50 | 0:57 | variante: finances |
+| B1 | Chegada e respiração | 1:20 | 1:11 | fixo |
+| B2 | Lugar seguro | 0:50 | 0:49 | fixo |
+| B3 | Encontro com o futuro eu | 1:25 | 1:30 | fixo |
 | B6 | Gratidão | 0:40 | 0:38 | fixo |
-| B7 | Aterramento e retorno | 0:40 | 0:39 | fixo |
-| B8 | Passo do dia | 0:40 | 0:33 | fixo |
+| B7 | Aterramento e retorno | 0:40 | 0:40 | fixo |
+| B8 | Passo do dia | 0:40 | 0:34 | fixo |
+| B4s | Sentir a meta realizada: Saúde e corpo | 1:10 | 1:13 | variante |
+| B5s | Afirmações: Saúde e corpo | 0:55 | 0:56 | variante |
+| B4f | Sentir a meta realizada: Finanças | 1:10 | 1:16 | variante |
+| B5f | Afirmações: Finanças | 0:55 | 0:57 | variante |
+| B4g | Sentir a meta realizada: Geral (qualquer área sem versão própria) | 1:10 | 1:08 | variante |
+| B5g | Afirmações: Geral (qualquer área sem versão própria) | 0:55 | 0:56 | variante |
 
-Sessão montada (fixos + 1 variante de cada): saúde e corpo **7:05**, finanças **7:10**, geral **7:02**. As emendas entre blocos (cerca de 1 s) e a música de 15 a 30 s no final ficam por conta do app.
+Sessão montada (blocos fixos + B4 + B5 de uma variante): de **7:25** a **7:34**, conforme a variante. As emendas (cerca de 1 s) e a música de 15 a 30 s no final ficam por conta do app.
 
 ---
 
@@ -37,7 +44,7 @@ Sessão montada (fixos + 1 variante de cada): saúde e corpo **7:05**, finanças
 
 ### Bloco 1 · Chegada e respiração
 
-**Duração alvo:** 1:20. **Medida:** 94 palavras, 33 s de pausa, cerca de 1:10. **Tipo:** fixo.
+**Duração alvo:** 1:20. **Medida:** 94 palavras, 33 s de pausa, cerca de 1:11.
 
 > Fique numa posição em que o seu corpo possa descansar. [pausa 3 s]
 > Vá deixando os olhos se fecharem, no seu ritmo. [pausa 4 s]
@@ -50,7 +57,7 @@ Sessão montada (fixos + 1 variante de cada): saúde e corpo **7:05**, finanças
 
 ### Bloco 2 · Lugar seguro
 
-**Duração alvo:** 0:50. **Medida:** 67 palavras, 22 s de pausa, cerca de 0:48. **Tipo:** fixo.
+**Duração alvo:** 0:50. **Medida:** 67 palavras, 22 s de pausa, cerca de 0:49.
 
 > Agora imagine um lugar onde você se sente em paz. [pausa 3 s]
 > Pode ser um jardim, uma praia, um alto de serra, uma varanda com vista. Pode ser um lugar que existe ou um que você inventa agora. [pausa 5 s]
@@ -59,8 +66,10 @@ Sessão montada (fixos + 1 variante de cada): saúde e corpo **7:05**, finanças
 
 ### Bloco 3 · Encontro com o futuro eu
 
-**Duração alvo:** 1:10. **Medida:** 92 palavras, 30 s de pausa, cerca de 1:06. **Tipo:** fixo.
+**Duração alvo:** 1:25. **Medida:** 128 palavras, 39 s de pausa, cerca de 1:30.
 
+> Se o dia de hoje estiver pesado, não tem problema. Você pode ficar só com a respiração e deixar esta parte passar. Está tudo bem do jeito que está. [pausa 6 s]
+> Se estiver bem para seguir, venha comigo. [pausa 3 s]
 > Neste lugar, repare em uma pessoa que se aproxima devagar. É você, num tempo à frente, depois de ter percorrido o caminho que escolheu. [pausa 5 s]
 > Veja o jeito dela de andar. Perceba a calma no rosto, a firmeza no olhar. [pausa 5 s]
 > Ela já conhece as curvas da estrada que você ainda está atravessando, e olha para você com carinho. [pausa 4 s]
@@ -69,11 +78,11 @@ Sessão montada (fixos + 1 variante de cada): saúde e corpo **7:05**, finanças
 
 ### Bloco 4 · Sentir a meta realizada (variantes)
 
-O app escolhe **uma** conforme a área da meta de foco da pessoa. Nenhuma cita a meta, o prazo, o valor ou o nome dela.
+O app escolhe **uma**, pela área da meta de foco. Nenhuma cita a meta, o prazo, o valor ou o nome.
 
-#### 4s · Saúde e corpo (`health_body`)
+#### 4s · Saúde e corpo
 
-**Duração alvo:** 1:10. **Medida:** 93 palavras, 36 s de pausa, cerca de 1:13. **Tipo:** variante: health_body.
+**Duração alvo:** 1:10. **Medida:** 93 palavras, 36 s de pausa, cerca de 1:13.
 
 > Agora, deixe que a imagem do seu corpo bem cuidado ganhe forma. Não precisa ser nítida. [pausa 4 s]
 > Imagine-se num dia comum, daqui a um tempo. Você se levanta e o corpo responde com disposição. [pausa 6 s]
@@ -81,9 +90,9 @@ O app escolhe **uma** conforme a área da meta de foco da pessoa. Nenhuma cita a
 > Fique um instante com essa sensação de estar em casa dentro do seu corpo, com gentileza e com gratidão por ele. [pausa 15 s]
 > Guarde esse sentimento. Ele mostra a direção em que você quer cuidar de si. [pausa 5 s]
 
-#### 4f · Finanças (`finances`)
+#### 4f · Finanças
 
-**Duração alvo:** 1:10. **Medida:** 99 palavras, 36 s de pausa, cerca de 1:15. **Tipo:** variante: finances.
+**Duração alvo:** 1:10. **Medida:** 99 palavras, 36 s de pausa, cerca de 1:16.
 
 > Agora, deixe que a imagem da sua vida financeira organizada ganhe forma. Não precisa ser nítida. [pausa 4 s]
 > Imagine um dia tranquilo, daqui a um tempo. Você olha para os seus planos e sente clareza, como quem acende a luz num cômodo conhecido. [pausa 6 s]
@@ -91,9 +100,9 @@ O app escolhe **uma** conforme a área da meta de foco da pessoa. Nenhuma cita a
 > Fique um instante com essa sensação de segurança e de escolha, a de decidir com calma o que é importante para você. [pausa 15 s]
 > Guarde esse sentimento. Ele mostra o jeito de cuidar do que é seu. [pausa 5 s]
 
-#### 4g · Geral (as outras 8 áreas, por enquanto)
+#### 4g · Geral (qualquer área sem versão própria)
 
-**Duração alvo:** 1:10. **Medida:** 81 palavras, 36 s de pausa, cerca de 1:08. **Tipo:** variante: qualquer área sem versão própria.
+**Duração alvo:** 1:10. **Medida:** 81 palavras, 36 s de pausa, cerca de 1:08.
 
 > Agora, deixe que a imagem do que você deseja ganhe forma. Não precisa ser nítida. [pausa 4 s]
 > Imagine que já aconteceu. Veja onde você está, o que está ao seu redor, quem está por perto. [pausa 6 s]
@@ -103,11 +112,11 @@ O app escolhe **uma** conforme a área da meta de foco da pessoa. Nenhuma cita a
 
 ### Bloco 5 · Afirmações (variantes)
 
-Afirmações curtas, em 1ª pessoa, no presente, sem promessa. Cada linha é uma pausa para a pessoa repetir.
+Cinco afirmações curtas, em 1ª pessoa, no presente, sem promessa. Cada linha é uma pausa para a pessoa repetir.
 
-#### 5s · Saúde e corpo (`health_body`)
+#### 5s · Saúde e corpo
 
-**Duração alvo:** 0:50. **Medida:** 57 palavras, 32 s de pausa, cerca de 0:54. **Tipo:** variante: health_body.
+**Duração alvo:** 0:55. **Medida:** 60 palavras, 32 s de pausa, cerca de 0:56.
 
 > Coloque uma mão sobre o coração. Sinta o calor da mão e o ritmo do peito. [pausa 4 s]
 > Repita comigo, em voz alta ou por dentro. [pausa 2 s]
@@ -115,11 +124,11 @@ Afirmações curtas, em 1ª pessoa, no presente, sem promessa. Cada linha é uma
 > Eu me movo do jeito que me faz bem. [pausa 5 s]
 > Eu descanso sem culpa. [pausa 5 s]
 > Eu escolho o que me nutre. [pausa 5 s]
-> Eu sou gentil comigo a cada dia. [pausa 6 s]
+> Eu trato a mim mesmo com gentileza, a cada dia. [pausa 6 s]
 
-#### 5f · Finanças (`finances`)
+#### 5f · Finanças
 
-**Duração alvo:** 0:50. **Medida:** 63 palavras, 32 s de pausa, cerca de 0:57. **Tipo:** variante: finances.
+**Duração alvo:** 0:55. **Medida:** 63 palavras, 32 s de pausa, cerca de 0:57.
 
 > Coloque uma mão sobre o coração. Sinta o calor da mão e o ritmo do peito. [pausa 4 s]
 > Repita comigo, em voz alta ou por dentro. [pausa 2 s]
@@ -129,9 +138,9 @@ Afirmações curtas, em 1ª pessoa, no presente, sem promessa. Cada linha é uma
 > Eu mereço ter tranquilidade. [pausa 5 s]
 > Eu dou um passo de cada vez, e isso já conta. [pausa 6 s]
 
-#### 5g · Geral (as outras 8 áreas)
+#### 5g · Geral (qualquer área sem versão própria)
 
-**Duração alvo:** 0:50. **Medida:** 60 palavras, 32 s de pausa, cerca de 0:56. **Tipo:** variante: qualquer área sem versão própria.
+**Duração alvo:** 0:55. **Medida:** 60 palavras, 32 s de pausa, cerca de 0:56.
 
 > Coloque uma mão sobre o coração. Sinta o calor da mão e o ritmo do peito. [pausa 4 s]
 > Repita comigo, em voz alta ou por dentro. [pausa 2 s]
@@ -143,7 +152,7 @@ Afirmações curtas, em 1ª pessoa, no presente, sem promessa. Cada linha é uma
 
 ### Bloco 6 · Gratidão
 
-**Duração alvo:** 0:40. **Medida:** 45 palavras, 20 s de pausa, cerca de 0:38. **Tipo:** fixo.
+**Duração alvo:** 0:40. **Medida:** 45 palavras, 20 s de pausa, cerca de 0:38.
 
 > Agora traga a gratidão para perto. [pausa 3 s]
 > Agradeça a você por ter chegado até aqui, por ter reservado este tempo. [pausa 5 s]
@@ -152,7 +161,7 @@ Afirmações curtas, em 1ª pessoa, no presente, sem promessa. Cada linha é uma
 
 ### Bloco 7 · Aterramento e retorno
 
-**Duração alvo:** 0:40. **Medida:** 57 palavras, 17 s de pausa, cerca de 0:39. **Tipo:** fixo.
+**Duração alvo:** 0:40. **Medida:** 57 palavras, 17 s de pausa, cerca de 0:40.
 
 > Sinta o peso do corpo e o apoio sob você, como raízes que descem e dão firmeza. [pausa 4 s]
 > Imagine uma esfera de luz suave ao seu redor, que acompanha você pelo dia. [pausa 4 s]
@@ -161,7 +170,7 @@ Afirmações curtas, em 1ª pessoa, no presente, sem promessa. Cada linha é uma
 
 ### Bloco 8 · Passo do dia
 
-**Duração alvo:** 0:40. **Medida:** 44 palavras, 16 s de pausa, cerca de 0:33. **Tipo:** fixo.
+**Duração alvo:** 0:40. **Medida:** 44 palavras, 16 s de pausa, cerca de 0:34.
 
 > Antes de seguir, escolha um passo pequeno para hoje, algo que dê para fazer em poucos minutos. [pausa 5 s]
 > Pode ser o primeiro que vier à sua mente. [pausa 4 s]
@@ -172,32 +181,25 @@ Afirmações curtas, em 1ª pessoa, no presente, sem promessa. Cada linha é uma
 
 ## Como o app monta a sessão
 
-| Ordem | Bloco | De onde vem | Depende da pessoa? |
-|---|---|---|---|
-| 1 | B1 Chegada e respiração | fixo | não |
-| 2 | B2 Lugar seguro | fixo | não |
-| 3 | B3 Encontro com o futuro eu | fixo | não |
-| 4 | B4 Sentir a meta realizada | variante da **área** da meta de foco: `health_body` → B4s, `finances` → B4f, as outras → B4g | só a área |
-| 5 | B5 Afirmações | variante da **mesma área**: B5s, B5f ou B5g | só a área |
-| 6 | B6 Gratidão | fixo | não |
-| 7 | B7 Aterramento e retorno | fixo | não |
-| 8 | B8 Passo do dia | fixo | não |
+| Ordem | Bloco | De onde vem |
+|---|---|---|
+| 1 | B1 Chegada e respiração | fixo |
+| 2 | B2 Lugar seguro | fixo |
+| 3 | B3 Encontro com o futuro eu | fixo |
+| 4 | B4 Sentir a meta realizada | variante da área da meta de foco (tabela abaixo) |
+| 5 | B5 Afirmações | a mesma variante |
+| 6 | B6 Gratidão | fixo |
+| 7 | B7 Aterramento e retorno | fixo |
+| 8 | B8 Passo do dia | fixo |
 
-- Se a pessoa tiver várias metas, a área é a da **meta de foco do mês**. Se não houver, B4g e B5g.
-- Total gravado neste piloto: 12 arquivos de áudio (6 fixos + 3 + 3). Com as 10 áreas, seriam 6 fixos + 10 + 10.
-- Música: cama contínua por baixo (decisões 19 e guia de estilo), 8 a 25 dB abaixo da voz, com fade-in de 2 s e 15 a 30 s de música sozinha depois do B8.
-- Para a **tela de aviso antes de começar** e o **botão de pausar**, quando existirem, os textos vêm no pedido de telas (aqui só o roteiro).
+**Área da meta de foco → variante de B4 e B5:**
 
-## Para a Vanessa aprovar
+| Área da meta de foco | Variante |
+|---|---|
+| `health_body` | s |
+| `finances` | f |
+| qualquer outra área, ou sem meta de foco | g |
 
-1. O tom: acolhedor, de "você", sem religião. Dá para ficar mais espiritualista (energia, universo, luz) sem virar religião?
-2. O B3 (o "futuro eu") fica ou sai da 1.0? Ele é o bloco mais íntimo e pode pesar para quem está num dia difícil.
-3. As afirmações curtas (5 por variante) bastam, ou quer mais longas?
-4. Voz: o piloto de amostra sai com o Kokoro, depois do seu sim (decisão 44).
-
-## Conferência do que não pode entrar
-
-- Nada de "cura", "trauma resolvido", "vai ganhar dinheiro", dieta, medicação, diagnóstico, culpa ou medo.
-- Nenhum nome de pessoa, de marca, de música, de personagem ou de texto das vivências do guia.
-- Nenhuma pergunta direta à pessoa: os convites (como "se quiser, deixe que ela diga uma palavra") são suaves e não pedem resposta.
-- Aviso de bem-estar: uma nota de que a visualização não substitui acompanhamento profissional entra na **tela antes de começar**, não no áudio.
+- Variantes: 3. Áudios a gravar: 6 fixos + 3 de B4 + 3 de B5 = 12.
+- Música: cama contínua por baixo, 8 a 25 dB abaixo da voz, fade-in de 2 s e 15 a 30 s de música sozinha depois do B8.
+- A nota de que a visualização não substitui acompanhamento profissional vai na tela antes de começar, não no áudio.
