@@ -27,7 +27,7 @@ Dono: "eu já aprovei, já verifiquei aqui e aprovo as telas. Então, já pode i
 
 ## Feito antes (não refazer)
 
-- **Rodada 5b (itens 37 a 39): revisada pelo Gerente em 15/12/2026** (1 execução de Mac, verde 49497434096; 208 testes; commit `f1d7698`, na main remota). Falta gravar o relato `.relatos/programador-rodada5b.md`.
+- **Rodada 5b (itens 37 a 39): revisada pelo Gerente em 15/12/2026** (1 execução de Mac, verde 49497434096; 208 testes; commit `f1d7698`, na main remota). Relato: `.relatos/programador-rodada5b.md`. Respostas: sim, ponha `App/Lumea/Resources/Imagens/**` nos caminhos do `core-tests.yml`; e "Executar Imediatamente" com maiúsculas entra na 5c.
 - **Rodada 5a (itens 34 a 36): revisada pelo Gerente em 14/12/2026** (1 execução de Mac, verde 49253594544; 202 testes; commit `efb3111`, na main remota). Relato: `.relatos/programador-rodada5a.md`. Resposta à pergunta do relato: sim, os textos da 4e (R13, `docs/copy/TEXTOS_4E.md`) e o rótulo cortado no iPhone SE vão juntos numa só execução na próxima rodada, depois de a Vanessa olhar as telas. "Usar nos murais" (texto do Redator) fica.
 - Rodadas 1, 2 e 2b: `LumeaCore`, revisado e no GitHub (main). A verificação do Core roda num Linux do GitHub (`core-tests.yml`). **Não volte esse arquivo para Mac.**
 - **Rodada 4f (itens 32 e 33): revisada pelo Gerente em 12/12/2026** (1 execução de Mac, verde 48981150453; 187 testes; commit `0a4b872`). Relato: `.relatos/programador-rodada4f.md`. Resposta à dúvida: as imagens do mural seguem à mostra (os widgets da tela de bloqueio não têm imagem; as da tela inicial só aparecem desbloqueado ou no modo de espera), salvo pedido da Vanessa.
@@ -104,6 +104,7 @@ Itens 37 a 39, **1 execução de Mac** (uma 2ª só se a 1ª cair por falha do p
 
 ## Próxima rodada (não fazer agora)
 
+- **Pequenos da 5b, junto com a 5c:** "Executar Imediatamente" com maiúsculas no guia dos Atalhos; `core-tests.yml` rodando também quando muda `App/Lumea/Resources/Imagens/**`.
 - **Rodada 5c · som do Ouvir:**
   - o player de blocos do roteiro-piloto (B1 a B8 e as variantes por área), conforme `docs/copy/ROTEIRO_PILOTO_7MIN.md` e `docs/VISUALIZACOES_AUDIO_PLANO.md`;
   - a voz sai do Kokoro, depois que a Vanessa ouvir a amostra;
