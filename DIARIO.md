@@ -170,3 +170,17 @@ Vanessa aprovou as 84 fotos do piloto (Saúde e corpo, Espiritualidade, Finança
 
 ## 14/12/2026 · Rodada 5a revisada
 Fotos de verdade nos murais, fotos da própria pessoa (seletor sem permissão, área sugerida no aparelho, conferência), guia da pasta Vision Board e créditos. 1 execução de Mac verde (49253594544); 202 testes no Windows; commit `efb3111` na main. Redator entregou R11 a R13; o roteiro-piloto foi para a Vanessa aprovar. Telas da 5a mandadas a ela. Falta: as outras 7 áreas (Pesquisador P3b), a resposta dela sobre as telas e o roteiro, e o sim para instalar o Kokoro.
+
+## 15/12/2026 · Fotos das 7 áreas aprovadas; tudo pendente em andamento
+
+- **Fotos:** nenhuma foto mostra rosto. As 26 que mostravam saíram (P3c). Música e ar livre ganharam variedade (P3d). A Vanessa aprovou todas: "Pode seguir com essas imagens mesmo" (decisão 45).
+- **Pedido dela:** seguir com tudo o que está pendente e só perguntar o essencial. O Gerente decidiu pela decisão 45:
+  - o tom do roteiro e o B3;
+  - os textos da 4e;
+  - a E31 e as pinturas;
+  - o sim para o Kokoro.
+- **Em andamento:**
+  - o Pesquisador baixa as 168 fotos em alta qualidade para o app (P3e);
+  - o Programador está na rodada 5b (pacote das 10 áreas, textos da 4e, iPhone SE);
+  - o Redator está na rodada 4 (R14 a R17);
+  - o Produtor de áudio gera a amostra de voz no Kokoro.
