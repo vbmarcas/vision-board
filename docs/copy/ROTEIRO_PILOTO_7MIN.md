@@ -33,6 +33,24 @@ Base: decisões 17 (blocos), 19 (voz por IA), 26 (linguagem neutra e espirituali
 | B5s | Afirmações: Saúde e corpo | 0:55 | 0:56 | variante |
 | B4f | Sentir a meta realizada: Finanças | 1:10 | 1:16 | variante |
 | B5f | Afirmações: Finanças | 0:55 | 0:57 | variante |
+| B4c | Sentir a meta realizada: Carreira | 1:10 | 1:15 | variante |
+| B5c | Afirmações: Carreira | 0:55 | 0:55 | variante |
+| B4l | Sentir a meta realizada: Amor | 1:10 | 1:15 | variante |
+| B5l | Afirmações: Amor | 0:55 | 0:56 | variante |
+| B4fa | Sentir a meta realizada: Família | 1:10 | 1:12 | variante |
+| B5fa | Afirmações: Família | 0:55 | 0:56 | variante |
+| B4h | Sentir a meta realizada: Casa | 1:10 | 1:14 | variante |
+| B5h | Afirmações: Casa | 0:55 | 0:57 | variante |
+| B4v | Sentir a meta realizada: Viagens | 1:10 | 1:10 | variante |
+| B5v | Afirmações: Viagens | 0:55 | 0:55 | variante |
+| B4d | Sentir a meta realizada: Desenvolvimento pessoal | 1:10 | 1:13 | variante |
+| B5d | Afirmações: Desenvolvimento pessoal | 0:55 | 0:53 | variante |
+| B4z | Sentir a meta realizada: Lazer | 1:10 | 1:12 | variante |
+| B5z | Afirmações: Lazer | 0:55 | 0:55 | variante |
+| B4e | Sentir a meta realizada: Espiritualidade, versão neutra | 1:10 | 1:13 | variante |
+| B5e | Afirmações: Espiritualidade, versão neutra | 0:55 | 0:54 | variante |
+| B4ef | Sentir a meta realizada: Espiritualidade, versão de fé (só quando a meta fala de fé) | 1:10 | 1:10 | variante |
+| B5ef | Afirmações: Espiritualidade, versão de fé (só quando a meta fala de fé) | 0:55 | 0:56 | variante |
 | B4g | Sentir a meta realizada: Geral (qualquer área sem versão própria) | 1:10 | 1:08 | variante |
 | B5g | Afirmações: Geral (qualquer área sem versão própria) | 0:55 | 0:56 | variante |
 
@@ -100,6 +118,96 @@ O app escolhe **uma**, pela área da meta de foco. Nenhuma cita a meta, o prazo,
 > Fique um instante com essa sensação de segurança e de escolha, a de decidir com calma o que é importante para você. [pausa 15 s]
 > Guarde esse sentimento. Ele mostra o jeito de cuidar do que é seu. [pausa 5 s]
 
+#### 4c · Carreira
+
+**Duração alvo:** 1:10. **Medida:** 98 palavras, 36 s de pausa, cerca de 1:15.
+
+> Agora, deixe que a imagem do seu trabalho, do jeito que você deseja, ganhe forma. Não precisa ser nítida. [pausa 4 s]
+> Imagine um dia de trabalho, daqui a um tempo. Você começa a tarefa e sente que o que faz tem sentido e usa o que você tem de melhor. [pausa 6 s]
+> Perceba o que o corpo sente: a postura firme, a respiração tranquila, a confiança de quem conhece o próprio valor. [pausa 6 s]
+> Fique um instante com essa sensação de fazer o que importa, com calma e com respeito pelo caminho que percorreu. [pausa 15 s]
+> Guarde esse sentimento. Ele mostra para onde você quer crescer. [pausa 5 s]
+
+#### 4l · Amor
+
+**Duração alvo:** 1:10. **Medida:** 98 palavras, 36 s de pausa, cerca de 1:15.
+
+> Agora, deixe que a imagem do amor na sua vida ganhe forma. Não precisa ser nítida. [pausa 4 s]
+> Imagine um momento simples, daqui a um tempo: uma conversa leve, uma risada, um silêncio bom. Pode ser com alguém que você já conhece, com alguém que ainda vai chegar, ou com o seu próprio carinho por você. [pausa 6 s]
+> Perceba o que o corpo sente: o peito aquecido, o rosto relaxado, a sensação de poder ser você por inteiro. [pausa 6 s]
+> Fique um instante com essa sensação de afeto e de pertencimento. [pausa 15 s]
+> Guarde esse sentimento. Ele lembra o tipo de laço que você quer cultivar. [pausa 5 s]
+
+#### 4fa · Família
+
+**Duração alvo:** 1:10. **Medida:** 90 palavras, 36 s de pausa, cerca de 1:12.
+
+> Agora, deixe que a imagem da sua família, do jeito que você deseja, ganhe forma. Não precisa ser nítida. [pausa 4 s]
+> Imagine um encontro simples, daqui a um tempo: uma mesa, vozes conhecidas, alguém rindo. São as pessoas que você considera família, de sangue ou de escolha. [pausa 6 s]
+> Perceba o que o corpo sente: os ombros leves, o sorriso que vem sozinho, a sensação de estar entre os seus. [pausa 6 s]
+> Fique um instante com essa sensação de acolhimento, de dar e de receber. [pausa 15 s]
+> Guarde esse sentimento. Ele mostra a presença que você quer oferecer. [pausa 5 s]
+
+#### 4h · Casa
+
+**Duração alvo:** 1:10. **Medida:** 95 palavras, 36 s de pausa, cerca de 1:14.
+
+> Agora, deixe que a imagem do seu lar, do jeito que você deseja, ganhe forma. Não precisa ser nítida. [pausa 4 s]
+> Imagine que você chega em casa, daqui a um tempo. Repare na luz que entra, no cheiro do ambiente, em cada coisa no seu lugar. [pausa 6 s]
+> Perceba o que o corpo sente: a respiração que se alarga, os ombros que descem, a sensação de finalmente chegar. [pausa 6 s]
+> Fique um instante com essa sensação de abrigo, de que este lugar é seu e cuida de você. [pausa 15 s]
+> Guarde esse sentimento. Ele mostra o tipo de espaço que você quer construir. [pausa 5 s]
+
+#### 4v · Viagens
+
+**Duração alvo:** 1:10. **Medida:** 84 palavras, 36 s de pausa, cerca de 1:10.
+
+> Agora, deixe que a imagem da sua viagem, do jeito que você deseja, ganhe forma. Não precisa ser nítida. [pausa 4 s]
+> Imagine que você chegou, daqui a um tempo. Caminhe devagar por esse lugar, repare nas cores, nos sons, no cheiro que vem do ar. [pausa 6 s]
+> Perceba o que o corpo sente: a curiosidade acordada, os passos leves, a sensação de que o mundo é largo. [pausa 6 s]
+> Fique um instante com essa sensação de liberdade e de descoberta. [pausa 15 s]
+> Guarde esse sentimento. Ele ajuda a dar o próximo passo. [pausa 5 s]
+
+#### 4d · Desenvolvimento pessoal
+
+**Duração alvo:** 1:10. **Medida:** 92 palavras, 36 s de pausa, cerca de 1:13.
+
+> Agora, deixe que a imagem da pessoa que você está se tornando ganhe forma. Não precisa ser nítida. [pausa 4 s]
+> Imagine um dia comum, daqui a um tempo. Surge um desafio e você o encara com calma, usando o que aprendeu pelo caminho. [pausa 6 s]
+> Perceba o que o corpo sente: a coluna alinhada, a respiração larga, a confiança tranquila de quem conhece a si mesmo. [pausa 6 s]
+> Fique um instante com essa sensação de ser a sua melhor versão de hoje, sem pressa de chegar. [pausa 15 s]
+> Guarde esse sentimento. Ele mostra a direção em que você quer crescer. [pausa 5 s]
+
+#### 4z · Lazer
+
+**Duração alvo:** 1:10. **Medida:** 90 palavras, 36 s de pausa, cerca de 1:12.
+
+> Agora, deixe que a imagem do seu tempo livre, do jeito que você deseja, ganhe forma. Não precisa ser nítida. [pausa 4 s]
+> Imagine um momento só seu, daqui a um tempo. Você faz o que gosta, sem olhar o relógio, sem nada para provar. [pausa 6 s]
+> Perceba o que o corpo sente: os músculos soltos, o riso fácil, a leveza de quem brinca sem pressa. [pausa 6 s]
+> Fique um instante com essa sensação de prazer simples, de tempo bem gasto. [pausa 15 s]
+> Guarde esse sentimento. Ele lembra que o descanso e a alegria também fazem parte do caminho. [pausa 5 s]
+
+#### 4e · Espiritualidade, versão neutra
+
+**Duração alvo:** 1:10. **Medida:** 93 palavras, 36 s de pausa, cerca de 1:13.
+
+> Agora, deixe que a imagem da sua paz interior ganhe forma. Não precisa ser nítida. [pausa 4 s]
+> Imagine um momento de silêncio, daqui a um tempo. Nada para resolver, nada para provar. Só você e a sensação de estar em sintonia com a vida ao redor. [pausa 6 s]
+> Perceba o que o corpo sente: a quietude, o coração em calma, a respiração que parece vir de longe. [pausa 6 s]
+> Fique um instante com essa sensação de presença, de pertencer a algo maior que as preocupações do dia. [pausa 15 s]
+> Guarde esse sentimento. Ele é um lugar para onde você pode voltar. [pausa 5 s]
+
+#### 4ef · Espiritualidade, versão de fé (só quando a meta fala de fé)
+
+**Duração alvo:** 1:10. **Medida:** 86 palavras, 36 s de pausa, cerca de 1:10.
+
+> Agora, deixe que a imagem da sua fé ganhe forma. Não precisa ser nítida. [pausa 4 s]
+> Imagine um momento de oração ou de silêncio, daqui a um tempo, em que você sente apoio e cuidado. Algo maior que você, do jeito que você o reconhece. [pausa 6 s]
+> Perceba o que o corpo sente: a paz que desce pelos ombros, o coração aquecido, a respiração tranquila. [pausa 6 s]
+> Fique um instante com essa sensação de confiança e de entrega, sem precisar entender tudo. [pausa 15 s]
+> Guarde esse sentimento. Ele lembra aquilo em que você acredita. [pausa 5 s]
+
 #### 4g · Geral (qualquer área sem versão própria)
 
 **Duração alvo:** 1:10. **Medida:** 81 palavras, 36 s de pausa, cerca de 1:08.
@@ -137,6 +245,114 @@ Cinco afirmações curtas, em 1ª pessoa, no presente, sem promessa. Cada linha 
 > Eu aprendo a organizar o que é meu. [pausa 5 s]
 > Eu mereço ter tranquilidade. [pausa 5 s]
 > Eu dou um passo de cada vez, e isso já conta. [pausa 6 s]
+
+#### 5c · Carreira
+
+**Duração alvo:** 0:55. **Medida:** 57 palavras, 32 s de pausa, cerca de 0:55.
+
+> Coloque uma mão sobre o coração. Sinta o calor da mão e o ritmo do peito. [pausa 4 s]
+> Repita comigo, em voz alta ou por dentro. [pausa 2 s]
+> Eu reconheço o meu valor. [pausa 5 s]
+> Eu aprendo com cada desafio. [pausa 5 s]
+> Eu faço o meu trabalho com atenção e com calma. [pausa 5 s]
+> Eu me abro para novas oportunidades. [pausa 5 s]
+> Eu avanço no meu ritmo, com constância. [pausa 6 s]
+
+#### 5l · Amor
+
+**Duração alvo:** 0:55. **Medida:** 59 palavras, 32 s de pausa, cerca de 0:56.
+
+> Coloque uma mão sobre o coração. Sinta o calor da mão e o ritmo do peito. [pausa 4 s]
+> Repita comigo, em voz alta ou por dentro. [pausa 2 s]
+> Eu mereço dar e receber carinho. [pausa 5 s]
+> Eu me mostro como sou, com calma. [pausa 5 s]
+> Eu cuido dos meus laços com atenção. [pausa 5 s]
+> Eu escuto e também falo, com respeito. [pausa 5 s]
+> Eu amo e me abro, no meu tempo. [pausa 6 s]
+
+#### 5fa · Família
+
+**Duração alvo:** 0:55. **Medida:** 59 palavras, 32 s de pausa, cerca de 0:56.
+
+> Coloque uma mão sobre o coração. Sinta o calor da mão e o ritmo do peito. [pausa 4 s]
+> Repita comigo, em voz alta ou por dentro. [pausa 2 s]
+> Eu cuido das pessoas que amo. [pausa 5 s]
+> Eu escuto com paciência. [pausa 5 s]
+> Eu peço e ofereço ajuda com carinho. [pausa 5 s]
+> Eu crio momentos bons com a minha família. [pausa 5 s]
+> Eu faço a minha parte com amor, no meu ritmo. [pausa 6 s]
+
+#### 5h · Casa
+
+**Duração alvo:** 0:55. **Medida:** 62 palavras, 32 s de pausa, cerca de 0:57.
+
+> Coloque uma mão sobre o coração. Sinta o calor da mão e o ritmo do peito. [pausa 4 s]
+> Repita comigo, em voz alta ou por dentro. [pausa 2 s]
+> Eu mereço um lar que me acolhe. [pausa 5 s]
+> Eu cuido do meu espaço com carinho. [pausa 5 s]
+> Eu crio ordem e conforto, aos poucos. [pausa 5 s]
+> Eu me sinto em casa onde estou. [pausa 5 s]
+> Eu construo o meu lugar, um passo de cada vez. [pausa 6 s]
+
+#### 5v · Viagens
+
+**Duração alvo:** 0:55. **Medida:** 57 palavras, 32 s de pausa, cerca de 0:55.
+
+> Coloque uma mão sobre o coração. Sinta o calor da mão e o ritmo do peito. [pausa 4 s]
+> Repita comigo, em voz alta ou por dentro. [pausa 2 s]
+> Eu me permito explorar. [pausa 5 s]
+> Eu planejo com leveza. [pausa 5 s]
+> Eu abro espaço para o que é novo. [pausa 5 s]
+> Eu mereço descobrir o mundo. [pausa 5 s]
+> Eu vou me aproximando do meu destino, um passo de cada vez. [pausa 6 s]
+
+#### 5d · Desenvolvimento pessoal
+
+**Duração alvo:** 0:55. **Medida:** 53 palavras, 32 s de pausa, cerca de 0:53.
+
+> Coloque uma mão sobre o coração. Sinta o calor da mão e o ritmo do peito. [pausa 4 s]
+> Repita comigo, em voz alta ou por dentro. [pausa 2 s]
+> Eu aprendo com cada experiência. [pausa 5 s]
+> Eu me trato com paciência. [pausa 5 s]
+> Eu escolho crescer, mesmo aos poucos. [pausa 5 s]
+> Eu confio em quem estou me tornando. [pausa 5 s]
+> Eu celebro cada passo que dou. [pausa 6 s]
+
+#### 5z · Lazer
+
+**Duração alvo:** 0:55. **Medida:** 57 palavras, 32 s de pausa, cerca de 0:55.
+
+> Coloque uma mão sobre o coração. Sinta o calor da mão e o ritmo do peito. [pausa 4 s]
+> Repita comigo, em voz alta ou por dentro. [pausa 2 s]
+> Eu mereço momentos de alegria. [pausa 5 s]
+> Eu reservo tempo para o que me faz bem. [pausa 5 s]
+> Eu brinco e descanso sem culpa. [pausa 5 s]
+> Eu aproveito o presente. [pausa 5 s]
+> Eu abro espaço para o prazer na minha rotina. [pausa 6 s]
+
+#### 5e · Espiritualidade, versão neutra
+
+**Duração alvo:** 0:55. **Medida:** 55 palavras, 32 s de pausa, cerca de 0:54.
+
+> Coloque uma mão sobre o coração. Sinta o calor da mão e o ritmo do peito. [pausa 4 s]
+> Repita comigo, em voz alta ou por dentro. [pausa 2 s]
+> Eu estou presente. [pausa 5 s]
+> Eu escuto o meu silêncio interior. [pausa 5 s]
+> Eu respiro e deixo ir o que não preciso carregar. [pausa 5 s]
+> Eu me sinto parte de algo maior. [pausa 5 s]
+> Eu agradeço por este momento. [pausa 6 s]
+
+#### 5ef · Espiritualidade, versão de fé (só quando a meta fala de fé)
+
+**Duração alvo:** 0:55. **Medida:** 61 palavras, 32 s de pausa, cerca de 0:56.
+
+> Coloque uma mão sobre o coração. Sinta o calor da mão e o ritmo do peito. [pausa 4 s]
+> Repita comigo, em voz alta ou por dentro. [pausa 2 s]
+> Eu confio no caminho que me guia. [pausa 5 s]
+> Eu entrego o que não está nas minhas mãos. [pausa 5 s]
+> Eu sinto apoio, um dia de cada vez. [pausa 5 s]
+> Eu agradeço por tudo o que recebo. [pausa 5 s]
+> Eu sigo em paz, com fé. [pausa 6 s]
 
 #### 5g · Geral (qualquer área sem versão própria)
 
@@ -198,8 +414,17 @@ Cinco afirmações curtas, em 1ª pessoa, no presente, sem promessa. Cada linha 
 |---|---|
 | `health_body` | s |
 | `finances` | f |
+| `career` | c |
+| `love` | l |
+| `family` | fa |
+| `home` | h |
+| `travel` | v |
+| `personal_growth` | d |
+| `leisure` | z |
+| `spirituality` | e |
+| `spirituality (subtema faith)` | ef |
 | qualquer outra área, ou sem meta de foco | g |
 
-- Variantes: 3. Áudios a gravar: 6 fixos + 3 de B4 + 3 de B5 = 12.
+- Variantes: 12. Áudios a gravar: 6 fixos + 12 de B4 + 12 de B5 = 30.
 - Música: cama contínua por baixo, 8 a 25 dB abaixo da voz, fade-in de 2 s e 15 a 30 s de música sozinha depois do B8.
 - A nota de que a visualização não substitui acompanhamento profissional vai na tela antes de começar, não no áudio.
