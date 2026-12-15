@@ -113,6 +113,14 @@ struct DemoScreenView: View {
         case .photoGuide: PhotoGuideView(onAdd: {})  // botoes.py: só a foto 27
         case .credits: ImageCreditsView()
         case .userPhotos: UserPhotosView()
+        case .boardOpenNoAccess:
+            if let board = model.todayBoard { BoardFullView(board: board, download: .refused) }
+        case .areaHealth, .areaFinances, .areaCareer, .areaLove, .areaFamily, .areaSpirituality, .areaHome,
+             .areaTravel, .areaGrowth, .areaLeisure:
+            if let area = screen.area,
+               let board = DemoContent.areaBoard(area, language: model.language, catalog: model.catalog) {
+                BoardFullView(board: board)
+            }
         }
     }
 }

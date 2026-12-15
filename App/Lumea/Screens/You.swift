@@ -10,9 +10,7 @@ struct YouView: View {
     @State private var showPaywall = false
     @State private var choosingReviewDay = false
     @State private var showPhotos = false
-    @State private var showPhotoGuide = false
     @State private var showCredits = false
-    @State private var pickingFromGuide = false
     @Environment(\.openURL) private var openURL
 
     var body: some View {
@@ -58,17 +56,20 @@ struct YouView: View {
                     .accessibilityIdentifier("voce.revisoes")
                     row("icloud", "iCloud", value: CloudSync.isAvailable ? String(localized: "Sincronizado")
                                                                          : String(localized: "Em breve"), short: short)
-                    Button { showPhotoGuide = true } label: {
-                        row("book", "Como escolher suas imagens", short: short)
-                    }
-                    .buttonStyle(.plain)
-                    Button { showCredits = true } label: { row("text.quote", "Créditos das imagens", short: short) }
-                        .buttonStyle(.plain)
-                        .accessibilityIdentifier("voce.creditos")
                     privacyRow
                 }
                 .padding(.horizontal, 16)
                 .card()
+                // Rodada 5b (item 39): o guia fica em "Suas fotos" e os créditos, aqui embaixo, para a Privacidade
+                // caber sem rolar no iPhone SE.
+                Button { showCredits = true } label: {
+                    Text("Créditos das imagens").font(Typo.sans(13, .medium)).foregroundStyle(Palette.muted)
+                        .underline(color: Palette.line)
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("voce.creditos")
             }
             .padding(.horizontal, 18)
             .padding(.top, short ? 4 : 10)
@@ -86,8 +87,6 @@ struct YouView: View {
         .fullScreenCover(isPresented: $showWidgets) { HomeWidgetsPreview(showsClose: true) }
         .fullScreenCover(isPresented: $showGuide) { LockGuideView() }
         .fullScreenCover(isPresented: $showPhotos) { UserPhotosView() }
-        .sheet(isPresented: $showPhotoGuide) { PhotoGuideView(onAdd: { pickingFromGuide = true }) }
-        .addPhotosFlow(isPresented: $pickingFromGuide)
         .fullScreenCover(isPresented: $showCredits) { ImageCreditsView() }
         .fullScreenCover(isPresented: $showPaywall) {
             PaywallScreen(onClose: { showPaywall = false }, onFree: { showPaywall = false },
@@ -165,7 +164,7 @@ struct YouView: View {
                             if renews {
                                 Text("Renova em \(Formats.dayMonth(end, l))")
                             } else {
-                                Text("Termina em \(Formats.dayMonth(end, l))")
+                                Text("Vale até \(Formats.dayMonth(end, l))")
                             }
                         }
                         .font(Typo.sans(12.5)).foregroundStyle(.white.opacity(0.9))

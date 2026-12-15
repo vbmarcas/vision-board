@@ -9,9 +9,15 @@ struct BoardFullView: View {
     let board: Board
     /// A imagem do mural (a mesma do álbum), para enviar.
     @State private var image: UIImage?
-    @State private var download: DownloadState = .idle
+    @State private var download: DownloadState
 
     enum DownloadState { case idle, saving, saved, refused }
+
+    /// `download` só muda na foto 11-mural-aberto-sem-acesso (o estado sem acesso às Fotos).
+    init(board: Board, download: DownloadState = .idle) {
+        self.board = board
+        _download = State(initialValue: download)
+    }
 
     var body: some View {
         let current = model.snapshot.boards.first { $0.id == board.id } ?? board
@@ -36,6 +42,15 @@ struct BoardFullView: View {
                     Spacer()
                 }
                 Spacer()
+                // Sem acesso às Fotos: diz o que fazer (texto do Redator, R13).
+                if download == .refused {
+                    Text("Para salvar, permita o acesso às Fotos em Ajustes.")
+                        .font(Typo.sans(12.5, .medium)).foregroundStyle(Palette.ink)
+                        .multilineTextAlignment(.center)
+                        .padding(.vertical, 8).padding(.horizontal, 14)
+                        .glass(Capsule())
+                        .padding(.bottom, 6)
+                }
                 HStack {
                     downloadButton(current)
                     if let image {

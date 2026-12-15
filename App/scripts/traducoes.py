@@ -249,7 +249,7 @@ TRADUCOES = {
     'Não deu para falar com a App Store agora. Tente de novo em instantes.': "We couldn't reach the App Store right now. Try again in a moment.",
     'Compra aguardando aprovação. O app libera assim que a Apple confirmar.': 'Purchase awaiting approval. The app unlocks as soon as Apple confirms.',
     'Não deu certo agora. Tente de novo em instantes.': "That didn't work right now. Try again in a moment.",
-    'Nenhuma assinatura encontrada nesta conta.': 'No subscription found on this account.',
+    'Não encontramos uma assinatura nesta conta da Apple.': "We couldn't find a subscription on this Apple account.",
     'Sem lembretes, tudo bem: seu mural do dia continua te esperando na aba Murais. Se quiser avisos depois, ligue em Você.': "No reminders, no problem: today's board is always waiting for you in Boards. If you want reminders later, turn them on in You.",
     'Abrir os Ajustes': 'Open Settings',
     'Teste grátis ativo': 'Free trial active',
@@ -315,28 +315,28 @@ TRADUCOES = {
     # Rodada 4d: o foco do mês no título de "Suas metas" (esboço Tela9).
     'Foco de %@: %@': '%@ focus: %@',
     # Rodada 4e: correções do Auditor (auditor-1). PROVISÓRIOS, para o Redator.
-    'Cancele quando quiser, nos Ajustes do iPhone': 'Cancel anytime in your iPhone Settings',
-    'Termina em %@': 'Ends on %@',
+    'Para parar, cancele antes do fim do teste, nos Ajustes do iPhone': 'To stop, cancel before the trial ends, in your iPhone Settings',
+    'Vale até %@': 'Active until %@',
     'Suas metas ficam no seu iPhone. O app não as envia para lugar nenhum.': "Your goals stay on your iPhone. The app doesn't send them anywhere.",
-    'Assinatura restaurada. Agora é só montar suas metas.': 'Subscription restored. Now just set up your goals.',
+    'Assinatura restaurada. Agora é só montar suas metas.': "Subscription restored. Now it's time to set up your goals.",
     'Salvo': 'Saved',
     'Sem acesso': 'No access',
-    'Toque e segure a tela de bloqueio para trocar o fundo.': 'Touch and hold the Lock Screen to change the wallpaper.',
+    'Com o iPhone desbloqueado, toque e segure a tela de bloqueio e escolha “Personalizar”.': 'With your iPhone unlocked, touch and hold the Lock Screen and tap “Customize”.',
     'Atalho automático': 'Automatic shortcut',
-    'O app Atalhos pode trocar o fundo pelo mural do dia, todo dia, sozinho. Você monta uma vez.': 'The Shortcuts app can set the board of the day as your wallpaper, every day, on its own. You set it up once.',
+    'O app Atalhos, da Apple, pode trocar o fundo pelo mural do dia, todo dia, sozinho. Você monta uma vez.': "Apple's Shortcuts app can set today's board as your wallpaper, every day, on its own. You set it up once.",
     'Abra o app Atalhos': 'Open the Shortcuts app',
-    'Toque em Automação e depois em Nova automação.': 'Tap Automation, then New Automation.',
-    'Escolha “Horário do Dia”': 'Choose “Time of Day”',
-    'Por exemplo, 6h, Diariamente. Marque “Executar Imediatamente”.': 'For example, 6 AM, Daily. Select “Run Immediately”.',
+    'Toque em Automação e depois em Nova Automação (ou em +).': 'Tap Automation, then New Automation (or +).',
+    'Escolha “Hora do Dia”': 'Choose “Time of Day”',
+    'Por exemplo, 6h, Diariamente. Marque “Executar imediatamente”.': 'For example, 6 AM, Daily. Choose “Run Immediately”.',
     'Adicione a ação “Mural do dia”': "Add the “Today's board” action",
-    'Ela é do %@ e entrega a imagem do mural de hoje.': "It comes from %@ and gives you the image of today's board.",
+    'Ela é do %@ e entrega a imagem do mural de hoje.': "It comes from %@ and gives you today's board image.",
     'Adicione “Definir Foto do Papel de Parede”': 'Add “Set Wallpaper Photo”',
     'Escolha a tela de bloqueio, a tela inicial ou as duas.': 'Choose the Lock Screen, the Home Screen, or both.',
-    'Desligue “Mostrar Pré-Visualização”': 'Turn off “Show Preview”',
+    'Desligue “Mostrar Pré-visualização”': 'Turn off “Show Preview”',
     'Assim a troca acontece sem pedir nada. Toque em OK.': "That way the change happens without asking. Tap Done.",
     'Se o seu iPhone não fizer a troca, use o passo a passo da tela anterior: ele não depende do Atalhos.': "If your iPhone doesn't make the change, use the steps on the previous screen: they don't depend on Shortcuts.",
     'Entendi': 'Got it',
-    'A imagem do mural de hoje, do tamanho da tela, para usar como fundo.': "The image of today's board, sized for your screen, to use as a wallpaper.",
+    'A imagem do mural de hoje, do tamanho da tela, para usar como fundo.': "Today's board as an image, the size of your screen, to use as a wallpaper.",
     'Abra o Lumea uma vez para criar o mural de hoje.': "Open Lumea once to create today's board.",
     # Rodada 5a: pacote de imagens, fotos da pessoa e guia da pasta. PROVISÓRIOS, para o Redator (R11).
     'Adicionar suas fotos': 'Add your photos',
@@ -369,6 +369,10 @@ TRADUCOES = {
     'Adicione fotos suas, da família e de viagens. Elas aparecem primeiro nos seus murais.': 'Add photos of you, your family and your trips. They show up first in your boards.',
     'Fotos de quem as fez, com a licença de cada uma.': 'Photos by the people who made them, with each license.',
     'Licença do Pexels': 'Pexels License',
+    'Licença do Unsplash': 'Unsplash License',
+    'Licença do Pixabay': 'Pixabay License',
+    # Rodada 5b: textos da 4e (R13) que faltavam.
+    'Para salvar, permita o acesso às Fotos em Ajustes.': 'To save, allow access to Photos in Settings.',
     'Créditos das imagens': 'Image credits',
     'Domínio público': 'Public domain',
     'Abrir a página da imagem': "Open the image's page",
@@ -419,7 +423,7 @@ for _nome in ('lumea', 'metas', 'lumea://murais', 'lumea://metas', 'aba', 'voce'
     IGNORAR[_nome] = 'link interno do app'
 # Rodada 5a: nomes de arquivos e pastas das imagens, e o id fixo das fotos de exemplo.
 for _nome in ('manifest', 'json', 'Imagens', '%@|%@', 'SuasFotos', '%@.jpg', 'p', 'm', '%@%@-%@.jpg', ' · ',
-              '00000000-0000-4000-8000-0000000C%04d', 'mural-', 'Pexels'):
+              '00000000-0000-4000-8000-0000000C%04d', 'mural-', 'Pexels', 'Unsplash', 'Pixabay'):
     IGNORAR[_nome] = 'nome interno (arquivo, pasta ou id)'
 
 # Gradientes de demonstração e símbolos do sistema.

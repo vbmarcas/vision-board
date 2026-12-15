@@ -95,15 +95,15 @@ public enum NotificationTexts {
         en: "Take a few minutes to picture the life you are creating."
     )
 
-    // PROVISÓRIO: aviso do fim do teste (dia 5 de 7). Informa, sem pressão: continuar não pede nada.
+    // PROVISÓRIO (texto do Redator, R13): aviso do fim do teste (dia 5 de 7). Informa, sem pressão: continuar não pede nada.
     public static func trialEndingTitle(daysLeft: Int) -> LocalizedText {
-        LocalizedText(ptBR: "Seu teste grátis acaba em \(daysLeft) dias", en: "Your free trial ends in \(daysLeft) days")
+        LocalizedText(ptBR: "Seu teste grátis termina em \(daysLeft) dias", en: "Your free trial ends in \(daysLeft) days")
     }
 
     // PROVISÓRIO
     public static let trialEndingBody = LocalizedText(
-        ptBR: "Se o Lumea faz bem para você, não precisa fazer nada. Se preferir não continuar, cancele nos Ajustes do iPhone antes do fim do teste.",
-        en: "If Lumea is good for you, there's nothing to do. If you'd rather not continue, cancel in your iPhone Settings before the trial ends."
+        ptBR: "Se quiser continuar, não precisa fazer nada. Se preferir parar, cancele nos Ajustes do iPhone antes do fim do teste.",
+        en: "If you'd like to continue, there's nothing to do. If you'd rather stop, cancel in your iPhone Settings before the trial ends."
     )
 
     // PROVISÓRIO

@@ -10,10 +10,15 @@ import LumeaCore
 enum PhotoLibrary {
     /// O pacote: o manifest é a única lista. Sem a pasta (ou com o manifest ilegível), pacote vazio:
     /// os murais seguem com os gradientes, sem erro.
+    /// Item cujo arquivo falta no app fica de fora: aí o subtema usa o gradiente (a reserva, rodada 5b).
     static let pack: ImagePack = {
         guard let url = Bundle.main.url(forResource: "manifest", withExtension: "json", subdirectory: "Imagens"),
               let data = try? Data(contentsOf: url) else { return .empty }
-        return ImagePack.decode(data)
+        let folder = url.deletingLastPathComponent()
+        let items = ImagePack.decode(data).items.filter {
+            FileManager.default.fileExists(atPath: folder.appendingPathComponent($0.arquivo).path)
+        }
+        return ImagePack(items: items)
     }()
 
     /// O arquivo da foto: a do pacote no app, a da pessoa na pasta dela.

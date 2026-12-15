@@ -1,4 +1,5 @@
 import Foundation
+import LumeaCore
 
 /// Telas que abrem direto por argumento de abertura (`-demo -tela <id>`), para as fotos do LumeaUITests.
 /// Só funciona nos builds Debug e Personal (LUMEA_DEMO); no Release o app ignora os argumentos.
@@ -38,6 +39,24 @@ enum DemoScreen: String, CaseIterable {
     case photoGuide = "27-guia-fotos"
     case credits = "28-creditos"
     case userPhotos = "29-suas-fotos"
+    // Rodada 5b: o mural aberto sem acesso às Fotos (texto da 4e) e o mural do dia de cada área.
+    case boardOpenNoAccess = "11-mural-aberto-sem-acesso"
+    case areaHealth = "30-mural-health_body"
+    case areaFinances = "30-mural-finances"
+    case areaCareer = "30-mural-career"
+    case areaLove = "30-mural-love"
+    case areaFamily = "30-mural-family"
+    case areaSpirituality = "30-mural-spirituality"
+    case areaHome = "30-mural-home"
+    case areaTravel = "30-mural-travel"
+    case areaGrowth = "30-mural-personal_growth"
+    case areaLeisure = "30-mural-leisure"
+
+    /// A área das fotos 30-mural-<área>.
+    var area: LifeArea? {
+        guard rawValue.hasPrefix("30-mural-") else { return nil }
+        return LifeArea(rawValue: String(rawValue.dropFirst("30-mural-".count)))
+    }
 }
 
 enum DemoLaunch {

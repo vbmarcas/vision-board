@@ -126,6 +126,35 @@ public enum DemoContent {
                            lastGeneration: d.adding(days: -5))
     }
 
+    // MARK: - Mural do dia de cada área (rodada 5b, fotos 30-mural-<área>)
+
+    /// Uma meta de exemplo por área, para as fotos do mural do dia de cada área.
+    public static func areaGoal(_ area: LifeArea, language: AILanguage) -> Goal {
+        let texts: [LifeArea: (String, String)] = [
+            .healthAndBody: ("Correr 5 km", "Run 5 km"),
+            .finances: ("Guardar dinheiro todo mês", "Save money every month"),
+            .career: ("Crescer no meu trabalho", "Grow in my work"),
+            .love: ("Viver um amor leve", "Live a light-hearted love"),
+            .family: ("Ter mais tempo com a família", "Spend more time with my family"),
+            .spirituality: ("Meditar todo dia", "Meditate every day"),
+            .home: ("Deixar minha casa aconchegante", "Make my home cozy"),
+            .travel: ("Conhecer o Japão", "Visit Japan"),
+            .personalGrowth: ("Ler um livro por mês", "Read a book a month"),
+            .leisure: ("Voltar a tocar violão", "Play the guitar again"),
+        ]
+        let text = texts[area] ?? ("", "")
+        let index = LifeArea.allCases.firstIndex(of: area) ?? 0
+        return Goal(id: UUID(uuidString: String(format: "00000000-0000-4000-8000-0000000AA%03d", index))!, area: area,
+                    text: t(text.0, text.1, language), priorityRank: 1)
+    }
+
+    /// O mural do dia de uma área, pelo mesmo motor do app (plano B), com o catálogo dado.
+    public static func areaBoard(_ area: LifeArea, language: AILanguage, catalog: SubthemeCatalog) -> Board? {
+        let goal = areaGoal(area, language: language)
+        return BoardsMapper.planB(goals: [goal], focus: area, quantity: 1, catalog: catalog, today: today,
+                                  seed: StableHash.fnv1a(area.rawValue), language: language).first
+    }
+
     // MARK: - Visualizações (áudio provisório: os arquivos ainda não existem)
 
     /// Catálogo de blocos de demonstração, em PT-BR e EN, para o Ouvir e o player.

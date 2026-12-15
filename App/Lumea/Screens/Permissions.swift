@@ -212,7 +212,7 @@ struct PaywallScreen: View {
                     if TrialReminder.willRemind(remindersAllowed: model.remindersAllowed) {
                         timelineRow("bell", "Dia 5", "Lembramos que o teste acaba")
                     } else {
-                        timelineRow("bell", "Dia 5", "Cancele quando quiser, nos Ajustes do iPhone")
+                        timelineRow("bell", "Dia 5", "Para parar, cancele antes do fim do teste, nos Ajustes do iPhone")
                     }
                     timelineRow("star", "Dia 7", "Cobrança de \(prices.annual ?? dash). Cancele antes, se quiser")
                 }
@@ -289,7 +289,7 @@ struct PaywallScreen: View {
         Task {
             await model.subscriptions.restore()
             busy = false
-            if model.plan == .paid { onStartTrial() } else { message = "Nenhuma assinatura encontrada nesta conta." }
+            if model.plan == .paid { onStartTrial() } else { message = "Não encontramos uma assinatura nesta conta da Apple." }
         }
     }
 

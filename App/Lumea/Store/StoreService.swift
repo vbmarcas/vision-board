@@ -20,7 +20,7 @@ final class StoreService {
     /// Começo do teste grátis (o aviso do dia 5 conta daqui). `nil` fora do teste.
     private(set) var trialStart: Date?
     /// Renovação ligada? `nil` = a loja não disse (sem assinatura, ou sem resposta).
-    /// Desligada: o cartão diz "Termina em" e o aviso do fim do teste não é agendado.
+    /// Desligada: o cartão diz "Vale até" e o aviso do fim do teste não é agendado.
     private(set) var willAutoRenew: Bool?
     private(set) var isEligibleForTrial = true
     private(set) var loadFailed = false

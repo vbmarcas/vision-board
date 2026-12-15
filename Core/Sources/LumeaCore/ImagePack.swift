@@ -136,6 +136,15 @@ public struct ImagePack: Sendable, Equatable {
         }.map(\.element)
     }
 
+    /// Os créditos por área (a tela "Créditos das imagens"): só as áreas que têm foto, na ordem das áreas.
+    public var creditSections: [ImageCreditSection] {
+        let all = credits
+        return LifeArea.allCases.compactMap { area in
+            let items = all.filter { $0.area == area.rawValue }
+            return items.isEmpty ? nil : ImageCreditSection(area: area, items: items)
+        }
+    }
+
     /// Troca os gradientes dos murais já guardados pelas fotos do pacote (mesmo subtema; senão, mesma área).
     /// Sempre a mesma troca para o mesmo mural, sem foto repetida no mural. Foto da pessoa e foto do
     /// pacote não mudam. Onde o pacote ainda não tem foto, o gradiente fica.
@@ -164,6 +173,13 @@ public struct ImagePack: Sendable, Equatable {
             return board
         }
     }
+}
+
+/// Os créditos de uma área, na ordem do manifest.
+public struct ImageCreditSection: Sendable, Equatable, Identifiable {
+    public var area: LifeArea
+    public var items: [ImagePackItem]
+    public var id: String { area.rawValue }
 }
 
 /// Uma foto da própria pessoa (item 35). A imagem fica num arquivo do app; aqui só o id e a área.

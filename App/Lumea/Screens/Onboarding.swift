@@ -163,7 +163,7 @@ struct WelcomeScreen: View {
             if model.plan == .paid {
                 restoreMessage = "Assinatura restaurada. Agora é só montar suas metas."
             } else {
-                restoreMessage = "Nenhuma assinatura encontrada nesta conta."
+                restoreMessage = "Não encontramos uma assinatura nesta conta da Apple."
             }
         }
     }

@@ -158,12 +158,14 @@ struct PhotoGrid: View {
         LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 3), spacing: 8) {
             ForEach(photos) { photo in
                 Button { onTap(photo) } label: {
-                    GeometryReader { geo in
-                        PhotoTile(photoID: photo.photoID, size: geo.size)
+                    VStack(alignment: .leading, spacing: 5) {
+                        GeometryReader { geo in
+                            PhotoTile(photoID: photo.photoID, size: geo.size)
+                        }
+                        .aspectRatio(1, contentMode: .fit)
+                        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                        areaLabel(photo.area)
                     }
-                    .aspectRatio(1, contentMode: .fit)
-                    .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                    .overlay(alignment: .bottomLeading) { areaChip(photo.area).padding(6) }
                 }
                 .buttonStyle(PressStyle())
                 .accessibilityLabel(Text(areaName(photo.area)))
@@ -171,14 +173,18 @@ struct PhotoGrid: View {
         }
     }
 
-    private func areaChip(_ area: LifeArea?) -> some View {
+    /// A área embaixo da foto, na largura toda do quadro e em até 2 linhas: o nome cabe inteiro mesmo no
+    /// iPhone SE ("Desenvolvimento pessoal"), sem letra menor (rodada 5b, item 39).
+    private func areaLabel(_ area: LifeArea?) -> some View {
+        // 10,5 pt, o mesmo tamanho do rótulo antigo; "Desenvolvimento" (a palavra mais longa) tem ~95 pt e o
+        // quadro do SE tem ~105 pt.
         Text(areaName(area))
-            .font(Typo.sans(10.5, .semibold))
+            .font(Typo.sans(10.5, .semibold, relativeTo: .caption))
             .foregroundStyle(area == nil ? Palette.muted : Palette.ink)
-            .lineLimit(1)
-            .padding(.vertical, 4)
-            .padding(.horizontal, 8)
-            .background(Palette.background.opacity(0.92), in: Capsule())
+            .lineLimit(2)
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(.horizontal, 2)
+            .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private func areaName(_ area: LifeArea?) -> String {
@@ -361,6 +367,7 @@ struct GuideStep: View {
 /// "Créditos das imagens": autor, fonte e link de cada foto do pacote, pelo manifest.
 /// As pinturas mostram "Domínio público". Texto PROVISÓRIO até o Redator (R11).
 struct ImageCreditsView: View {
+    @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
@@ -374,13 +381,22 @@ struct ImageCreditsView: View {
             Text("Fotos de quem as fez, com a licença de cada uma.")
                 .font(Typo.sans(13.5)).foregroundStyle(Palette.muted)
                 .padding(.top, 4)
+            // Por área, lidos do manifest (rodada 5b): nenhuma lista escrita à mão.
             ScrollView(showsIndicators: false) {
-                LazyVStack(spacing: 0) {
-                    ForEach(PhotoLibrary.pack.credits) { item in row(item) }
+                LazyVStack(alignment: .leading, spacing: 0) {
+                    ForEach(PhotoLibrary.pack.creditSections) { section in
+                        Text(verbatim: model.language.pick(section.area.name))
+                            .capsLabel(11.5, color: Palette.muted, tracking: 0.12)
+                            .padding(.horizontal, 4)
+                            .padding(.top, 18)
+                            .padding(.bottom, 8)
+                        VStack(spacing: 0) {
+                            ForEach(section.items) { item in row(item, last: item.id == section.items.last?.id) }
+                        }
+                        .padding(.horizontal, 16)
+                        .card()
+                    }
                 }
-                .padding(.horizontal, 16)
-                .card()
-                .padding(.top, 16)
                 .padding(.bottom, 24)
             }
         }
@@ -388,11 +404,13 @@ struct ImageCreditsView: View {
         .background(Palette.background.ignoresSafeArea())
     }
 
-    private func row(_ item: ImagePackItem) -> some View {
+    private func row(_ item: ImagePackItem, last: Bool) -> some View {
         let source = item.fonte ?? ""
-        // As pinturas: "Domínio público"; as fotos do Pexels: a licença do Pexels.
-        let license = item.isPublicDomain ? String(localized: "Domínio público")
-            : source == "Pexels" ? String(localized: "Licença do Pexels") : ""
+        // As pinturas: "Domínio público"; as fotos dos bancos: a licença de cada banco.
+        let license: String = item.isPublicDomain ? String(localized: "Domínio público")
+            : source == "Pexels" ? String(localized: "Licença do Pexels")
+            : source == "Unsplash" ? String(localized: "Licença do Unsplash")
+            : source == "Pixabay" ? String(localized: "Licença do Pixabay") : ""
         let line = [source, license].filter { !$0.isEmpty }.joined(separator: " · ")
         return HStack(spacing: 12) {
             VStack(alignment: .leading, spacing: 2) {
@@ -412,6 +430,6 @@ struct ImageCreditsView: View {
             }
         }
         .frame(minHeight: 52)
-        .overlay(alignment: .bottom) { Rectangle().fill(Palette.line).frame(height: 1) }
+        .overlay(alignment: .bottom) { if !last { Rectangle().fill(Palette.line).frame(height: 1) } }
     }
 }

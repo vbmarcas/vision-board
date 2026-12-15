@@ -10,8 +10,18 @@ final class TelasTests: XCTestCase {
         "13-meta", "14-folha-gerar-murais", "15-murais-fim", "16-guia-bloqueio", "16-guia-atalho", "17-ouvir", "18-player",
         "19-voce", "20-widgets", "20-widgets-escondidos", "21-tela-de-bloqueio", "21-widgets-bloqueio",
         "21-widgets-bloqueio-escondidos", "22-meta-nova-plano", "23-revisao", "24-revisao-ajustes", "25-revisao-fim",
-        "26-suas-fotos-conferencia", "27-guia-fotos", "28-creditos", "29-suas-fotos",
+        "26-suas-fotos-conferencia", "27-guia-fotos", "28-creditos", "29-suas-fotos", "11-mural-aberto-sem-acesso",
     ]
+
+    /// Rodada 5b: as telas da 4e com texto novo também em EN (o resto só em PT-BR, para poupar minutos de Mac).
+    static let telasTambemEmIngles: Set<String> = [
+        "09-assinatura-sem-lembretes", "11-mural-aberto-sem-acesso", "16-guia-bloqueio", "16-guia-atalho", "19-voce",
+        "26-suas-fotos-conferencia", "28-creditos",
+    ]
+
+    /// O mural do dia de cada uma das 10 áreas: só no iPhone grande e em EN (decisão 45, rodada 5b).
+    static let muraisDasAreas = ["health_body", "finances", "career", "love", "family", "spirituality", "home",
+                                 "travel", "personal_growth", "leisure"].map { "30-mural-\($0)" }
 
     override func setUp() {
         continueAfterFailure = true
@@ -19,8 +29,12 @@ final class TelasTests: XCTestCase {
 
     func testFotosDasTelas() {
         var naoAbriram: [String] = []
-        for idioma in Idioma.todos {
-            for tela in Self.telas {
+        let grande = !Fotos.aparelho.contains("-se")
+        var fila: [(String, Idioma)] = Self.telas.map { ($0, Idioma.ptBR) }
+        fila += Self.telas.filter(Self.telasTambemEmIngles.contains).map { ($0, Idioma.en) }
+        if grande { fila += Self.muraisDasAreas.map { ($0, Idioma.en) } }
+        for (tela, idioma) in fila {
+            do {
                 let app = XCUIApplication()
                 app.launchArguments = ["-demo", "-tela", tela] + idioma.argumentos
                 app.launch()
