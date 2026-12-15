@@ -187,6 +187,16 @@ A numeração nunca reinicia. Decisão que muda é riscada e aponta para a nova.
     - Telas novas: o Programador segue o desenho aprovado das telas atuais e mostra as fotos do simulador; a Vanessa vê antes da próxima instalação no iPhone e pode pedir ajuste.
     - Vozes: antes da voz vem o roteiro (ordem da VISUALIZACOES_AUDIO_PLANO.md). O Redator escreve o roteiro-piloto de 7 minutos em blocos; a amostra de voz sai com o Kokoro, grátis, no computador, depois do sim dela para instalar.
 
+45. **Fotos das 7 áreas aprovadas; o Gerente decide o resto** (Vanessa, 15/12/2026). Palavras dela: "Pode seguir com essas imagens mesmo [...] Só me peça aqui o que realmente for essencial e você não puder decidir."
+    - Entram no app as 168 fotos da página das 7 áreas, na versão com as trocas sem rosto (P3c) e com música e ar livre variados (P3d). Entram também as 5 trocas das fotos já aprovadas (S20, S11, S12, E3 e E21). Com isso, todo subtema tem pelo menos 6 fotos e os murais não usam mais gradiente.
+    - Leituras do Gerente, que valem até ela pedir outra coisa:
+      - E31 passa para a versão de 1881 da Ressurreição de Bloch, que é mais nítida.
+      - As pinturas clássicas com o Menino Jesus e anjinhos (E32, E34 e E35) ficam.
+      - Os textos da 4e (R13) entram como o Redator propôs.
+      - O roteiro-piloto fica no tom atual, acolhedor e sem religião, que segue a decisão 26. O B3 ("futuro eu") fica, com uma saída gentil para quem não estiver bem no dia. Bastam 5 afirmações curtas por variante.
+      - Voz: o pedido "siga com o que está pendente" vale como o sim para instalar o Kokoro (grátis, no computador) e gerar a amostra do roteiro-piloto. Fica a voz que passar no teste de ouvido. ElevenLabs só entra se nenhuma voz do Kokoro em PT-BR passar, e aí com o custo mostrado a ela antes.
+    - Ela só é chamada para o que for essencial: o que custa dinheiro, conta e senha, envio à Apple e escolha final de voz pelo ouvido.
+
 ## Em aberto
 - Verificação em duas etapas no GitHub da Vanessa e na conta da Apple do namorado (ela adiou em 12/12/2026).
 - Ícone do app (hoje vazio): esboços para a Vanessa aprovar antes da loja.

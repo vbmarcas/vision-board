@@ -5,13 +5,13 @@ Este arquivo é a verdade do momento.
 - Releia este arquivo antes de começar cada item, antes de cada commit e antes de relatar.
 - Se uma mensagem antiga divergir deste arquivo, vale este arquivo.
 
-Atualizado: 14/12/2026 (rodada 5a). **Fotos de verdade nos murais, as fotos da própria pessoa e o guia da pasta Vision Board (decisões 43 e 44).** Valem a 38 (Metas primeiro), a 36 (a 1.0 não chama IA) e a 44.
+Atualizado: 15/12/2026 (rodada 5b). **Pacote de fotos das 10 áreas, textos da 4e e ajustes do iPhone SE (decisão 45).** Valem a 38 (Metas primeiro), a 36 (a 1.0 não chama IA), a 44 e a 45.
 
 ## Contexto
 
 - **App:** Lumea, nome de trabalho (decisão 28). É um app iOS nativo em Swift/SwiftUI com vision board, metas e visualizações em áudio.
 - **Ler antes:**
-  - `DECISOES.md`, sobretudo da 26 à 44 (a 36 manda na IA; a 38, nas abas; a 41, no widget; a 43 e a 44, nas imagens) (as mais novas mandam);
+  - `DECISOES.md`, sobretudo da 26 à 44 (a 36 manda na IA; a 38, nas abas; a 41, no widget; a 43, a 44 e a 45, nas imagens) (as mais novas mandam);
   - `docs/ESTRUTURA_DO_APP.md` e `docs/PRODUTO_OBJETIVO_E_MECANICA.md`;
   - `docs/PERSONALIZACAO.md`, o motor de personalização sem IA (item 21);
   - `docs/IA_CONTRATO.md`, agora só pelo formato das respostas e pela lista de subtemas;
@@ -48,102 +48,74 @@ Dono: "eu já aprovei, já verifiquei aqui e aprovo as telas. Então, já pode i
   - Na última execução do teto, pare e relate.
   - Push que só muda imagem ou texto de `docs/` não deve disparar o Mac: ajuste o `app-mac.yml` para ignorar esses caminhos (`paths-ignore`).
 
-## Rodada 5a · Fotos de verdade nos murais e as fotos da própria pessoa (decisões 43 e 44)
+## Rodada 5b · Pacote completo das 10 áreas, textos da 4e e ajustes do iPhone SE (decisão 45)
 
-O app já está no iPhone da Vanessa (pelo perfil dela no Mac do namorado). Os murais aparecem com os gradientes porque não existe imagem real no app. Ela aprovou as primeiras fotos e pediu: "já pegue essas ideias e já comece a programar tudo aquilo que está faltando".
+Dono (15/12/2026): "Pode seguir com essas imagens mesmo [...] dividindo por áreas e desenvolvendo tudo aquilo que está pendente."
 
-### Item 34 · Pacote de imagens embutido
+### Item 37 · Pacote com as 10 áreas
 
-- O Pesquisador está baixando as 84 fotos aprovadas (3 áreas: `health_body`, `spirituality`, `finances`) para `App/Lumea/Resources/Imagens/`, com `manifest.json`:
-  - formato de cada item: `id`, `area`, `subtema`, `arquivo`, `fonte`, `autor`, `pagina`, `licenca`, `numeroNoPiloto`;
-  - as fotos são JPEG de 1600 px, sem metadados.
-  - Comece pelo código. Se a pasta ainda estiver incompleta, use o que houver. **Não faça commit das imagens nem do manifest**: o Gerente confere e sobe.
-- **Ligar as fotos aos murais.**
-  - O motor que escolhe as fotos por subtema e peso passa a usar as fotos do pacote.
-  - Subtema sem foto no pacote (as outras 7 áreas, até chegarem) continua com o gradiente de hoje, sem erro e sem tela vazia.
-  - O manifest é a única lista: área nova é só acrescentar fotos e itens, sem mexer no código.
-  - A regra que lê o manifest e escolhe as fotos fica no `LumeaCore`, com teste.
-- **Desempenho:**
-  - mural e lista de murais carregam miniaturas do tamanho da tela, nunca a foto de 1600 px inteira em cada célula;
-  - o widget recebe imagem pequena (o limite de memória do widget é baixo);
-  - o álbum da tela de bloqueio usa o mural montado, como hoje.
-- **Fé (`spirituality.faith`):** a regra atual continua (só quando a meta fala de fé).
-- **Créditos:**
-  - em Você, uma linha "Créditos das imagens" / "Image credits" abre a lista (autor, fonte e link) a partir do manifest;
-  - texto provisório até o Redator (R11);
-  - as pinturas mostram "Domínio público" / "Public domain".
-- **A foto nunca sai sozinha do app:** o Baixar e o Compartilhar continuam entregando o **mural montado**, nunca uma foto do pacote solta. Isso segue a licença do Pexels.
+- O Pesquisador está pondo em `App/Lumea/Resources/Imagens/` mais 168 fotos das 7 áreas: carreira, amor, família, casa, viagens, desenvolvimento pessoal e lazer.
+  - Os nomes seguem o mesmo padrão, `<area>.<subtema>-NN.jpg`, e as fotos entram no mesmo `manifest.json`.
+  - Fica com 252 fotos, cerca de 45 MB.
+  - Ele troca também 5 fotos antigas (as que mostravam rosto) e a E31.
+  - **O manifesto e as fotos são dele: não edite.**
+- **Antes de enviar ao Mac, confira se o pacote chegou.** O `manifest.json` precisa ter 252 itens. Se tiver menos, faça o resto, teste no Windows e relate "pronto, esperando o pacote", sem gastar Mac.
+- **Teste novo no Core:** ler o `manifest.json` de verdade pelo caminho do repositório (`#filePath`) e conferir:
+  - todo subtema da lista de `ImageSubthemes` das 10 áreas tem pelo menos 6 fotos;
+  - nenhum id se repete;
+  - todo `arquivo` existe na pasta;
+  - `area` e `subtema` batem com a lista.
+- **Murais:** com foto em todas as áreas, o gradiente vira só reserva para o caso de faltar arquivo.
+  - Confira que nenhum mural do modo de demonstração cai no gradiente.
+  - Confira que as fotos da pessoa continuam na frente das do pacote, que a regra da Fé continua e que a mesma foto não se repete no mesmo mural.
+- **Créditos:** listar todos os autores do pacote por área, lidos do manifesto. Nada de lista escrita à mão.
+- **Tamanho:** diga no relato quanto o app ficou maior. Se passar de 60 MB só de imagens, relate antes de comprimir mais.
 
-### Item 35 · Fotos da própria pessoa
+### Item 38 · Textos da 4e (R13)
 
-- **Entrada:** na aba Murais, uma ação "Adicionar suas fotos" / "Add your photos". Em Você, uma linha "Suas fotos" / "Your photos" para ver e tirar fotos.
-- **Seletor:** o do próprio iPhone (`PhotosPicker`), com várias fotos de uma vez.
-  - **Sem pedir permissão da galeria** (a pessoa escolhe e o app só recebe essas).
-  - A pessoa chega no álbum dela pelo próprio seletor (aba Álbuns).
-- **Cópia guardada no aparelho:**
-  - o app guarda uma cópia redimensionada (1600 px), **sem metadados de localização**;
-  - a cópia vai junto com o resto dos dados do app (o iCloud entra na rodada 5);
-  - apagar a foto no app não mexe na galeria.
-- **Sugestão de área no aparelho:**
-  - use o reconhecimento de imagem do próprio iPhone (framework Vision, classificação de imagem, sem internet e sem custo; decisão 36);
-  - a tabela que liga os rótulos do Vision às 10 áreas e aos subtemas fica no `LumeaCore`, com teste. O que não casar fica "Sem área" e a pessoa escolhe.
-- **Tela de conferência** depois da escolha:
-  - as fotos em grade, cada uma com a área sugerida num rótulo;
-  - um toque troca a área (lista das 10 áreas e "Sem área");
-  - um botão "Usar nos murais" / "Use in my boards".
-  - Sem texto de instrução fixo além de uma linha curta (feedback da Vanessa: telas enxutas).
-- **Nos murais:**
-  - as fotos da pessoa têm **prioridade** nos murais da área dela, misturadas com as do pacote quando faltarem;
-  - "Gerar novos" passa a usar as fotos dela;
-  - foto "Sem área" não entra em mural automático.
-- **Privacidade:**
-  - nada sai do aparelho;
-  - confira se o `PrivacyInfo.xcprivacy` e o rótulo da loja (`docs/copy/PRIVACIDADE_LOJA.md`, só leitura) continuam verdadeiros e diga no relato;
-  - a permissão de galeria que já existe continua só para o álbum dos murais.
+- Aplicar `docs/copy/TEXTOS_4E.md` em PT-BR e EN, como o Redator propôs. O Gerente aprovou pela decisão 45.
+- Itens marcados **[conferir]** são nomes de botão do próprio iPhone. Use o nome que o iPhone mostra no simulador, em PT-BR e em EN, e diga no relato qual ficou.
 
-### Item 36 · Guia "Como montar sua pasta Vision Board"
+### Item 39 · iPhone SE
 
-- Link na tela do item 35 ("Como escolher suas imagens" / "How to choose your images") e em Você.
-- Uma tela simples de passos, rolável. Texto provisório agora; o definitivo vem do Redator (R11), em `docs/copy/GUIA_FOTOS.md`. Use o arquivo se ele já existir quando você chegar neste item.
-- Ideia dos passos (decisão 44):
-  1. quanto mais pessoal e acolhedora a imagem, melhor;
-  2. salvar as imagens num painel "Vision Board" no Pinterest;
-  3. baixar cada imagem para o iPhone (o "Baixar imagem" do Pinterest);
-  4. criar no app Fotos um álbum "Vision Board" e juntar ali também fotos suas, da família e de viagens;
-  5. no Lumea, "Adicionar suas fotos", aba Álbuns, escolher o álbum.
-- **Não cite nem coloque link de site que baixa painel inteiro do Pinterest** (decisão 44).
+- O rótulo "Saúde e corpo" aparece cortado. Ele precisa caber inteiro no SE, sem diminuir a letra abaixo do mínimo do Dynamic Type do app.
+- Em Você, "Privacidade" precisa aparecer sem rolar no SE.
+  - Pode agrupar as linhas novas da 5a (Suas fotos, Guia e Créditos) numa seção mais compacta ou mover Créditos para dentro de Privacidade.
+  - O desenho continua o aprovado.
 
-### Fotos e prova da rodada 5a
+### Fotos e prova da rodada 5b
 
-- Fotos, nos dois iPhones, em PT-BR e EN:
-  - mural do dia e lista de murais com as fotos do pacote;
-  - tela de conferência das fotos da pessoa, com fotos de exemplo do próprio pacote no modo de demonstração;
-  - guia;
+- Fotos no SE e no iPhone grande, em PT-BR, e o mural do dia de cada uma das 10 áreas em EN:
+  - mural do dia de cada uma das 10 áreas, só no iPhone grande;
+  - lista de murais;
+  - Você no SE, mostrando Privacidade;
+  - o rótulo "Saúde e corpo" no SE;
   - créditos;
-  - Você.
-- O passo "montar para iPhone de verdade" verde na mesma execução.
-- `swift test` do Core no Windows, com o resumo colado, e o link da execução verde.
-- **Grave o relato em `C:\apps\vision-board\.relatos\programador-rodada5a.md`** e diga o caminho completo.
-- Resposta ao Gerente: "feito" / "travado em X" / "parei em N%: falta X".
+  - as telas da 4e com texto novo.
+- O passo "montar para iPhone de verdade" precisa ficar verde na mesma execução.
+- Cole o resumo do `swift test` do Core no Windows e o link da execução verde.
+- **Grave o relato em `C:\apps\vision-board\.relatos\programador-rodada5b.md`** e diga o caminho completo.
+- Resposta ao Gerente: "feito", "travado em X" ou "parei em N%: falta X".
 
 ## Teto desta rodada
 
-Itens 34 a 36, **no máximo 2 execuções de Mac** (uma 3ª só se uma cair por falha do próprio GitHub). Restam cerca de 40 minutos de Mac no mês, e cada execução leva uns 12. Confira no Windows tudo o que der antes de enviar.
+Itens 37 a 39, **1 execução de Mac** (uma 2ª só se a 1ª cair por falha do próprio GitHub). Restam cerca de 28 minutos de Mac no mês.
 
 ## Próxima rodada (não fazer agora)
 
-- **Rodada 5b:** os textos da 4e (R13), o rótulo "Saúde e corpo" cortado no iPhone SE e o que a Vanessa pedir ao ver as telas da 5a. Uma só execução de Mac.
-- **Textos do Redator para a 4e:** quando chegarem, aplicar em PT-BR e EN.
-- **O que a Vanessa achar no 1º teste no iPhone.**
-
+- **Rodada 5c · som do Ouvir:**
+  - o player de blocos do roteiro-piloto (B1 a B8 e as variantes por área), conforme `docs/copy/ROTEIRO_PILOTO_7MIN.md` e `docs/VISUALIZACOES_AUDIO_PLANO.md`;
+  - a voz sai do Kokoro, depois que a Vanessa ouvir a amostra;
+  - a música de fundo é tocada pelo próprio iPhone.
+  - Começa quando os arquivos de áudio estiverem no repositório.
+- **O que a Vanessa achar no iPhone.**
 - **Rodada 5, com a conta da Apple do namorado:**
-  - registro do app no App Store Connect;
-  - Archive e envio ao TestFlight pelo Xcode do Mac dele, sem gastar o Mac do GitHub;
+  - App Store Connect;
+  - TestFlight pelo Xcode do Mac dele;
   - iCloud;
   - endereço real da privacidade;
-  - 2ª passagem do Auditor antes do envio à Apple;
-  - achado 8 do Auditor: o widget lê só o `WidgetDay`.
-- **Depois:** som do Ouvir (voz escolhida, decisão 44) e as fotos das outras 7 áreas.
+  - 2ª passagem do Auditor;
+  - achado 8 do Auditor.
 
 ## Não mexer
 
@@ -156,8 +128,7 @@ Itens 34 a 36, **no máximo 2 execuções de Mac** (uma 3ª só se uma cair por 
 ## Esperando o dono
 
 1. O namorado da Vanessa com o Mac dele e a conta paga, para a 1ª instalação no iPhone dela (item 27), e depois o App Store Connect e o TestFlight (rodada 5).
-2. Voz das visualizações (Kokoro × ElevenLabs): o som do Ouvir espera essa escolha.
-3. As fotos das outras 7 áreas: o Pesquisador está pré-selecionando e a Vanessa aprova (decisão 44). Até lá, essas áreas seguem com os gradientes.
+2. A amostra de voz do Kokoro: a Vanessa ouve e escolhe (decisão 45). O som do Ouvir espera essa escolha.
 
 ## Vale sempre
 
