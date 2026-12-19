@@ -79,6 +79,21 @@ Ela instalou a rodada 6 no iPhone pelo Mac e testou. Os textos estão em `docs/c
   - A folha precisa deixar claro quantos murais ficaram e mostrar a linha do limite.
   - Não esconda nada sem avisar.
 
+### Item 46 · Tela de bloqueio em passo a passo visual
+
+- **Achado dela:** em Murais, a parte "Tela de bloqueio" e "Atalho" não ficou clara. Ela quer que o app prepare o que der e que ela só toque.
+- **O que o iOS permite:**
+  - o app não cria automação nem muda o papel de parede sozinho;
+  - o app não abre a tela certa do Atalhos nem dos Ajustes, e link privado dos Ajustes faz a Apple recusar o app.
+- **Caminho principal: "Embaralhar fotos" com o álbum "Lumea".** Troque o guia (16) por telas visuais, no mesmo molde do passo a passo das fotos (item 42).
+  - Os textos virão do Redator em `docs/copy/GUIA_BLOQUEIO_VISUAL.md`.
+  - Antes de mostrar o guia, garanta que o álbum "Lumea" existe e tem murais. É o único "Permitir" do caminho: o acesso às fotos.
+- **Caminho avançado (atalho), opcional:**
+  - Confira se "Mural do dia" já é um App Shortcut (`AppShortcutsProvider`), que aparece sozinho no Atalhos. Se não for, faça.
+  - Ponha um botão "Abrir Atalhos" (`shortcuts://`).
+  - Mantenha o guia com o mínimo de passos.
+- **Atalho completo por link do iCloud:** fica para depois, porque alguém precisa criá-lo uma vez no iPhone. Anote no relato.
+
 ### Prova da rodada 6b
 
 - Sem o Mac do GitHub, que a cobrança da conta bloqueou. Teste tudo o que der no Windows e cole o resumo do `swift test`.
