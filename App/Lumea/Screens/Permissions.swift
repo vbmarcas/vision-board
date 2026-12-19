@@ -178,6 +178,38 @@ struct PriceTexts {
     }
 }
 
+/// Rodada 6b, item 49: a folha curta antes da assinatura, quando o grátis chega ao limite. Uma linha e
+/// dois botões (seção 6 do AJUSTES_FOTOS_E_MURAIS.md); a assinatura não abre de repente.
+struct FreeLimitSheet: View {
+    enum Kind { case goals, boards }
+    @Environment(\.dismiss) private var dismiss
+    let kind: Kind
+    let onPlans: () -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Group {
+                switch kind {
+                case .goals: Text("Seu plano grátis chegou a 3 metas.")
+                case .boards: Text("Seu plano grátis tem 1 mural.")
+                }
+            }
+            .font(Typo.serif(23)).foregroundStyle(Palette.ink)
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(.top, 30)
+            WideButton(title: "Ver planos", action: onPlans)
+                .accessibilityIdentifier("limite.planos")
+            TextLink(title: "Agora não") { dismiss() }
+        }
+        .padding(.horizontal, 22)
+        .frame(maxHeight: .infinity, alignment: .top)
+        .presentationDetents([.height(250)])
+        .presentationDragIndicator(.visible)
+        .presentationCornerRadius(30)
+        .presentationBackground(Palette.background)
+    }
+}
+
 struct PaywallScreen: View {
     @Environment(AppModel.self) private var model
     let onClose: () -> Void
@@ -186,12 +218,17 @@ struct PaywallScreen: View {
     @State private var annual = true
     @State private var busy = false
     @State private var message: LocalizedStringKey?
+    /// Rodada 6b, item 49: os preços da loja ainda carregando, e quantas vezes não vieram.
+    @State private var loadingPrices = false
+    @State private var priceFailures = 0
 
     private var trial: Bool { model.isDemo || model.subscriptions.isEligibleForTrial }
 
     var body: some View {
         let prices = PriceTexts(model: model)
-        let dash = "—"
+        // Sem preço, nunca um traço: o aviso com "Tentar de novo" e o botão de assinar desligado.
+        let missing = prices.annual == nil || prices.monthly == nil
+        let dash = ""
         ZStack(alignment: .top) {
             Palette.background.ignoresSafeArea()
             DemoPicture(key: "sage")
@@ -222,16 +259,22 @@ struct PaywallScreen: View {
                     } else {
                         timelineRow("bell", "Dia 5", "Para parar, cancele antes do fim do teste, nos Ajustes do iPhone")
                     }
-                    timelineRow("star", "Dia 7", "Cobrança de \(prices.annual ?? dash). Cancele antes, se quiser")
+                    if let annualPrice = prices.annual {
+                        timelineRow("star", "Dia 7", "Cobrança de \(annualPrice). Cancele antes, se quiser")
+                    }
                 }
                 Spacer(minLength: 18) // o selo "Mais escolhido" sobe uns 10 pontos acima do cartão
-                VStack(spacing: 12) {
-                    planOption(title: "Anual", price: prices.annual ?? dash,
-                               detail: trial ? "7 dias grátis · \(prices.annualPerMonth ?? dash) por mês"
-                                             : "\(prices.annualPerMonth ?? dash) por mês",
-                               selected: annual, tag: "Mais escolhido") { annual = true }
-                    planOption(title: "Mensal", price: prices.monthly ?? dash, detail: "sem teste grátis",
-                               selected: !annual, tag: nil) { annual = false }
+                if missing {
+                    pricesUnavailable
+                } else {
+                    VStack(spacing: 12) {
+                        planOption(title: "Anual", price: prices.annual ?? dash,
+                                   detail: trial ? "7 dias grátis · \(prices.annualPerMonth ?? dash) por mês"
+                                                 : "\(prices.annualPerMonth ?? dash) por mês",
+                                   selected: annual, tag: "Mais escolhido") { annual = true }
+                        planOption(title: "Mensal", price: prices.monthly ?? dash, detail: "sem teste grátis",
+                                   selected: !annual, tag: nil) { annual = false }
+                    }
                 }
                 Spacer(minLength: 12)
                 VStack(spacing: 6) {
@@ -241,8 +284,8 @@ struct PaywallScreen: View {
                     }
                     WideButton(title: !annual ? "Assinar o mensal" : trial ? "Começar 7 dias grátis" : "Assinar o anual",
                                action: buy)
-                        .disabled(busy)
-                        .opacity(busy ? 0.6 : 1)
+                        .disabled(busy || missing)
+                        .opacity(busy || missing ? 0.5 : 1)
                     TextLink(title: "Continuar com o grátis", action: onFree)
                     HStack(spacing: 4) {
                         Button("Restaurar compras", action: restore)
@@ -262,8 +305,42 @@ struct PaywallScreen: View {
             .padding(.horizontal, 22)
         }
         .task {
-            if !model.isDemo && model.subscriptions.products.isEmpty { await model.subscriptions.loadProducts() }
+            if !model.isDemo && model.subscriptions.products.isEmpty { await loadPrices() }
         }
+    }
+
+    /// Os preços que não vieram da loja: o aviso, "Tentar de novo" e, se continuar falhando, o apoio.
+    private var pricesUnavailable: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            if loadingPrices {
+                ProgressView().tint(Palette.accent).frame(maxWidth: .infinity, minHeight: 60)
+            } else {
+                Text("Não foi possível carregar os preços agora.")
+                    .font(Typo.sans(14.5, .medium)).foregroundStyle(Palette.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+                if priceFailures > 1 {
+                    Text("Confira sua conexão. Você pode continuar no plano grátis.")
+                        .font(Typo.sans(12.5)).foregroundStyle(Palette.muted)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                Button { Task { await loadPrices() } } label: {
+                    Text("Tentar de novo").font(Typo.sans(14, .semibold)).foregroundStyle(Palette.accent)
+                        .frame(minHeight: 44)
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("assinatura.tentar")
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(16)
+        .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(Palette.card))
+    }
+
+    private func loadPrices() async {
+        loadingPrices = true
+        await model.subscriptions.loadProducts()
+        loadingPrices = false
+        if model.subscriptions.annual == nil || model.subscriptions.monthly == nil { priceFailures += 1 }
     }
 
     /// Compra pela App Store. Só segue quando a Apple confirma; cancelar não mostra erro.

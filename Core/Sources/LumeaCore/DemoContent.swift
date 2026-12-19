@@ -36,6 +36,11 @@ public enum DemoContent {
     public static let runGoalID = UUID(uuidString: "00000000-0000-4000-8000-00000000A004")!
     public static let boardIDs = (1...4).map { UUID(uuidString: "00000000-0000-4000-8000-00000000B00\($0)")! }
 
+    /// Os ids fixos das metas e murais de exemplo começam assim; um id de verdade (`UUID()`) nunca.
+    public static func isExampleID(_ id: UUID) -> Bool {
+        id.uuidString.hasPrefix("00000000-0000-4000-8000-0000000")
+    }
+
     private static func t(_ pt: String, _ en: String, _ language: AILanguage) -> String { language == .ptBR ? pt : en }
 
     /// Estado de demonstração igual aos esboços: 3 metas, foco de dezembro em Finanças e 4 murais.

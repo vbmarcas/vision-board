@@ -9,6 +9,8 @@ struct GoalsView: View {
     @State private var openGoal: Goal?
     @State private var sheetGoal: Goal?
     @State private var paywall: PaywallFor?
+    /// Rodada 6b, item 49: a folha curta do limite vem antes da assinatura.
+    @State private var goalLimit = false
     @State private var showNewGoal: Bool
     @State private var showReview = false
     private let newGoalStart: NewGoalStep
@@ -93,6 +95,13 @@ struct GoalsView: View {
             .environment(model)
         }
         .fullScreenCover(isPresented: $showReview) { WeeklyReviewFlow().environment(model) }
+        .sheet(isPresented: $goalLimit) {
+            FreeLimitSheet(kind: .goals, onPlans: {
+                goalLimit = false
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { paywall = .newGoal }
+            })
+            .environment(model)
+        }
         .fullScreenCover(item: $paywall) { reason in
             PaywallScreen(onClose: { paywall = nil }, onFree: { paywall = nil }, onStartTrial: {
                 paywall = nil
@@ -109,7 +118,7 @@ struct GoalsView: View {
 
     /// "+" e "Planejar algo novo" abrem o mesmo formulário. No limite do grátis (Entitlements), a assinatura.
     private func planNew() {
-        if model.canCreateGoal { showNewGoal = true } else { paywall = .newGoal }
+        if model.canCreateGoal { showNewGoal = true } else { goalLimit = true }
     }
 
     /// Revisão guiada: do pago (decisão 29). No grátis, a assinatura.

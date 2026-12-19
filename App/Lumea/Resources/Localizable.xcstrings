@@ -881,6 +881,16 @@
         }
       }
     },
+    "Confira sua conexão. Você pode continuar no plano grátis.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check your connection. You can continue on the free plan."
+          }
+        }
+      }
+    },
     "Conhecer o completo": {
       "localizations": {
         "en": {
@@ -2201,6 +2211,16 @@
         }
       }
     },
+    "Não foi possível carregar os preços agora.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We couldn't load the prices right now."
+          }
+        }
+      }
+    },
     "Não foi possível organizar as fotos agora. Elas continuam salvas. Tente de novo ao abrir o app.": {
       "localizations": {
         "en": {
@@ -3011,6 +3031,26 @@
         }
       }
     },
+    "Seu plano grátis chegou a 3 metas.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your free plan has reached 3 goals."
+          }
+        }
+      }
+    },
+    "Seu plano grátis tem 1 mural.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your free plan has 1 board."
+          }
+        }
+      }
+    },
     "Seu plano grátis tem 1 mural. Os outros ficam no plano completo.": {
       "localizations": {
         "en": {
@@ -3217,6 +3257,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Time for me"
+          }
+        }
+      }
+    },
+    "Tentar de novo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try again"
           }
         }
       }
@@ -3587,6 +3637,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "See the Lock Screen steps"
+          }
+        }
+      }
+    },
+    "Ver planos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See plans"
           }
         }
       }

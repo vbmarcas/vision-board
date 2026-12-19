@@ -78,7 +78,13 @@ public enum Entitlements {
 
     /// Pode criar mais uma meta? No grátis, só abaixo de 3.
     public static func canCreateGoal(plan: Plan, goals: [Goal]) -> Bool {
-        plan == .paid || goals.count < freeGoalLimit
+        plan == .paid || ownGoals(goals).count < freeGoalLimit
+    }
+
+    /// As metas que contam para o limite: as de exemplo (ids fixos do `DemoContent`) nunca contam
+    /// (rodada 6b, item 49).
+    public static func ownGoals(_ goals: [Goal]) -> [Goal] {
+        goals.filter { !DemoContent.isExampleID($0.id) }
     }
 
     /// Ver e editar meta que já existe é sempre permitido, em qualquer plano.

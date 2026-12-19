@@ -125,4 +125,15 @@ final class EntitlementsTests: XCTestCase {
         XCTAssertThrowsError(try JSONDecoder().decode(VisualizationTopic.self, from: Data(#""planeta:x""#.utf8)))
         for theme in GeneralTheme.allCases { XCTAssertFalse(theme.name.ptBR.isEmpty || theme.name.en.isEmpty) }
     }
+
+    /// Rodada 6b, item 49: as metas de exemplo nunca contam para o limite de 3 do grátis.
+    func testMetasDeExemploNaoContamNoLimite() {
+        let examples = DemoContent.snapshot(language: .ptBR).goals
+        XCTAssertGreaterThanOrEqual(examples.count, 3)
+        XCTAssertTrue(Entitlements.canCreateGoal(plan: .free, goals: examples))
+        let mine = (0..<2).map { Goal(area: .travel, text: "Meta \($0)", priorityRank: $0 + 1) }
+        XCTAssertTrue(Entitlements.canCreateGoal(plan: .free, goals: examples + mine))
+        XCTAssertFalse(Entitlements.canCreateGoal(plan: .free, goals: examples + mine + [mine[0]]))
+        XCTAssertFalse(DemoContent.isExampleID(UUID()))
+    }
 }

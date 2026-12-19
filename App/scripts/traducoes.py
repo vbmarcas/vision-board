@@ -436,6 +436,13 @@ TRADUCOES = {
     'Poucas fotos de %@. Completei com fotos do %@.': 'Few photos for %@. I filled in with %@ photos.',
     'Poucas fotos de %@. O mural repete as que você tem.': 'Few photos for %@. The board repeats the ones you have.',
     'Você ainda não tem fotos de %@. Importe um álbum para montar este mural.': "You don't have photos for %@ yet. Import an album to build this board.",
+    # Rodada 6b, item 49 (AJUSTES_FOTOS_E_MURAIS.md, seção 6).
+    'Seu plano grátis chegou a 3 metas.': 'Your free plan has reached 3 goals.',
+    'Seu plano grátis tem 1 mural.': 'Your free plan has 1 board.',
+    'Ver planos': 'See plans',
+    'Não foi possível carregar os preços agora.': "We couldn't load the prices right now.",
+    'Confira sua conexão. Você pode continuar no plano grátis.': 'Check your connection. You can continue on the free plan.',
+    'Tentar de novo': 'Try again',
 }
 
 # Literais que não são texto para a pessoa (motivo ao lado).
