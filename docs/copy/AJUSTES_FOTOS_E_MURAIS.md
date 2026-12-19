@@ -154,3 +154,69 @@ Notas:
 - "Gerar novos" some da tela; o "+" no topo leva ao mesmo fluxo de "Gerar murais" (seção 2).
 - O aviso de poucas fotos da área (seção 3) aparece sob o mural afetado, em letra pequena.
 - Textos "Trocar frase" usam as frases da biblioteca da área (já escritas); a frase própria não passa por sugestão.
+
+## 6. Assinatura: preços e limite do plano grátis (item 49)
+
+| Situação | PT-BR | EN |
+|---|---|---|
+| Preços não carregaram | Não foi possível carregar os preços agora. | We couldn't load the prices right now. |
+| Botão | Tentar de novo | Try again |
+| Apoio (se continuar falhando) | Confira sua conexão. Você pode continuar no plano grátis. | Check your connection. You can continue on the free plan. |
+| Limite, folha antes da assinatura (meta) | Seu plano grátis chegou a 3 metas. | Your free plan has reached 3 goals. |
+| Limite, folha (mural) | Seu plano grátis tem 1 mural. | Your free plan has 1 board. |
+| Botão principal | Ver planos | See plans |
+| Botão de saída | Agora não | Not now |
+
+Notas: a folha tem uma linha só, com os dois botões. No lugar de "—" nunca aparece traço: se o preço faltar, mostrar o aviso e o botão "Tentar de novo", e deixar "Começar 7 dias grátis" desligado até carregar.
+
+## 7. Aba Metas organizada (item 50)
+
+Ordem, de cima para baixo: Hoje (aberta), Esta semana (aberta), Suas metas (fechada), Concluídas (fechada, só se existir). Sem pergunta na tela.
+
+### Títulos com contagem
+
+| Seção | PT-BR | EN |
+|---|---|---|
+| Hoje, 0 | Hoje | Today |
+| Hoje, 1 | Hoje · 1 passo | Today · 1 step |
+| Hoje, N | Hoje · {N} passos | Today · {N} steps |
+| Esta semana, 0 | Esta semana | This week |
+| Esta semana, 1 | Esta semana · 1 passo | This week · 1 step |
+| Esta semana, N | Esta semana · {N} passos | This week · {N} steps |
+| Suas metas, 1 | Suas metas · 1 | Your goals · 1 |
+| Suas metas, N | Suas metas · {N} | Your goals · {N} |
+| Concluídas, 1 | Concluída · 1 | Done · 1 |
+| Concluídas, N | Concluídas · {N} | Done · {N} |
+
+### Linhas
+
+| Item | PT-BR | EN |
+|---|---|---|
+| Contagem na linha da meta | {N} de {M} passos | {N} of {M} steps |
+| Meta sem passos | Sem passos ainda | No steps yet |
+| Ver todos (Esta semana, após 5) | Ver todos | See all |
+| Recolher | Ver menos | See less |
+
+### Dias relativos (Esta semana)
+
+| Dia | PT-BR | EN |
+|---|---|---|
+| Amanhã | Amanhã | Tomorrow |
+| 2 a 6 dias à frente | Nome do dia: Quinta, Sexta, Sábado… (com a data, ex.: "Quinta · 24") | Day name: Thursday, Friday… (with date, e.g. "Thursday · 24") |
+| 7 dias à frente ou mais | Data: {dia} de {mês} | Date: {month} {day} |
+
+(Hoje não aparece em "Esta semana", porque já está na primeira seção. Nome do dia pelo calendário do sistema, na língua do app.)
+
+### Estados vazios
+
+| Seção | PT-BR | EN |
+|---|---|---|
+| Hoje, sem passos | Nada para hoje. Aproveite o dia. | Nothing for today. Enjoy your day. |
+| Hoje, tudo feito | Tudo feito por hoje. | All done for today. |
+| Esta semana, vazia | Nenhum passo marcado para os próximos dias. | No steps planned for the coming days. |
+| Suas metas, nenhuma | **Nenhuma meta ainda**<br>Crie sua primeira meta e o app monta o plano.<br>Botão: Criar uma meta | **No goals yet**<br>Create your first goal and the app builds the plan.<br>Button: Create a goal |
+| Concluídas | (a seção não aparece se estiver vazia) | (section hidden when empty) |
+
+Notas:
+- "Aproveite o dia" é pedido leve, sem cobrança. Não usar "Parabéns" nem pontuação.
+- A linha de meta, ao tocar, abre a meta; "{N} de {M} passos" não mostra porcentagem, para não pesar.
