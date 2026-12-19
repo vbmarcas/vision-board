@@ -27,12 +27,12 @@ O Lumea é oferecido por `[PREENCHER: nome da pessoa ou empresa titular da conta
 
 ## Fotos
 
-Se você aceitar, o Lumea cria no seu app Fotos um álbum chamado "Lumea" e guarda ali os murais que ele cria, para que o iPhone possa trocar a imagem da tela de bloqueio. O app só usa esse álbum e não lê as suas outras fotos. Você pode negar ou retirar a permissão a qualquer momento, em Ajustes. O app segue funcionando sem ela. Se você usa Fotos do iCloud, o álbum segue as regras do seu iCloud.
+Se você aceitar, o Lumea lê o álbum do app Fotos que você escolher, para usar essas fotos nos seus murais, e cria um álbum chamado "Lumea" onde guarda os murais, para que o iPhone possa trocar a imagem da tela de bloqueio. O app só lê o álbum que você escolhe e as fotos que você escolhe no seletor, e não usa o resto da sua galeria. Você pode negar ou retirar a permissão a qualquer momento, em Ajustes. O app segue funcionando sem ela. Se você usa Fotos do iCloud, o álbum segue as regras do seu iCloud.
 
 ## Fotos que você escolhe
 
 Quando você toca em "Adicionar suas fotos", o app abre o seletor do próprio iPhone, e você escolhe as fotos. O Lumea só recebe as que você escolhe, e não pede acesso à sua galeria inteira. Ele guarda, dentro do app, no seu iPhone, uma cópia reduzida de cada foto escolhida, para usá-la nos murais. A cópia não leva a localização nem os outros dados de bastidores da foto original, e fica protegida pela proteção de arquivos do iPhone. As fotos originais na sua galeria não mudam. O app descobre a área de cada foto no próprio aparelho, sem internet, e não envia as fotos a ninguém. Como o resto dos dados do app, a cópia pode ir para o backup do iPhone, se você o mantiver ligado.
-Para apagar uma cópia, abra Você, toque em Suas fotos e tire a foto do app. Para apagar todas, desinstale o app.
+Quando você importa um álbum, o app faz o mesmo com as fotos dele e deixa o álbum ligado: fotos novas que você puser nele entram quando você abre o app, até você tocar em Desligar. Desligar não apaga as fotos já importadas. Para apagar uma cópia, abra Você, toque em Suas fotos e tire a foto do app. Para apagar todas, desinstale o app.
 
 ## Lembretes
 
@@ -48,7 +48,6 @@ A assinatura é vendida e cobrada pela Apple (App Store). **O app não vê o seu
 - Não usa publicidade, medição de uso nem rastreamento.
 - Não usa inteligência artificial online. O conteúdo é montado no próprio aparelho.
 - Não pede cadastro, nome, e-mail ou telefone.
-- Não usa o microfone `[CONFIRMAR: vale só enquanto não existir gravação de voz na versão enviada; ver nota]`.
 
 ## Crianças
 
@@ -86,12 +85,12 @@ Lumea is offered by `[FILL IN: name of the person or company that holds the Appl
 
 ## Photos
 
-If you allow it, Lumea creates an album called "Lumea" in your Photos app and saves the boards it creates there, so your iPhone can rotate your Lock Screen image. The app only uses that album and does not read your other photos. You can deny or withdraw this permission at any time in Settings. The app keeps working without it. If you use iCloud Photos, the album follows your iCloud rules.
+If you allow it, Lumea reads the album in your Photos app that you choose, to use those photos in your boards, and creates an album called "Lumea" where it saves your boards, so your iPhone can rotate your Lock Screen image. The app only reads the album you choose and the photos you pick, and does not use the rest of your library. You can deny or withdraw this permission at any time in Settings. The app keeps working without it. If you use iCloud Photos, the album follows your iCloud rules.
 
 ## Photos you choose
 
 When you tap "Add your photos", the app opens your iPhone's own picker, and you choose the photos. Lumea only receives the ones you choose, and does not ask for access to your whole library. It keeps a reduced copy of each chosen photo inside the app, on your iPhone, to use in your boards. The copy does not carry the location or the other behind-the-scenes data of the original photo, and it is protected by your iPhone's file protection. The original photos in your library do not change. The app works out each photo's area on the device, without internet, and does not send the photos to anyone. Like the rest of the app's data, the copy may go into your iPhone backup if you keep backups on.
-To delete a copy, open You, tap Your photos and remove the photo from the app. To delete them all, delete the app.
+When you import an album, the app does the same with its photos and keeps the album linked: new photos you put in it join when you open the app, until you tap Turn off. Turning off does not delete the photos already imported. To delete a copy, open You, tap Your photos and remove the photo from the app. To delete them all, delete the app.
 
 ## Reminders
 
@@ -107,7 +106,6 @@ The subscription is sold and charged by Apple (App Store). **The app does not se
 - It does not use ads, usage analytics or tracking.
 - It does not use online artificial intelligence. Content is put together on your device.
 - It does not ask you to sign up or give a name, email or phone number.
-- It does not use the microphone `[CONFIRM: true only while the shipped version has no voice recording; see note]`.
 
 ## Children
 
@@ -126,11 +124,10 @@ If the app starts handling data differently (for example, iCloud sync), this pol
 ## Notas para a Vanessa (não publicar)
 
 1. **Quem é o "responsável":** pela decisão 35 o vendedor na loja é o titular da conta do namorado (nome dele ou da empresa). Esse nome tem de ser o mesmo da loja. Só ele sabe o que usar.
-2. **Microfone:** a linha "Minha voz · 3 gravações" na aba Você é um exemplo sem função, e o Info.plist não pede microfone. Se a 1.0 tiver gravação de voz, esta política muda (onde o áudio fica, se sai do aparelho).
-3. **iCloud:** hoje desligado. Se ligar, trocar o item do backup por um parágrafo de sincronização (os dados vão para o iCloud pessoal da pessoa, sem acesso nosso).
-4. **LGPD:** como não há coleta pelo responsável, o texto diz isso e não cita bases legais. Julgue se quer um parágrafo formal (controlador, encarregado). Também ver se vale citar GDPR/CCPA por vender no exterior. Não mexi nisso porque é decisão jurídica sua.
-5. **Endereço público:** o app aponta para `https://example.com/lumea/privacidade` (provisório, em `StoreConfig.swift`). Falta decidir onde publicar.
-6. **Idade e crianças:** depende da classificação etária que você escolher na loja.
+2. **iCloud:** hoje desligado. Se ligar, trocar o item do backup por um parágrafo de sincronização (os dados vão para o iCloud pessoal da pessoa, sem acesso nosso).
+3. **LGPD:** como não há coleta pelo responsável, o texto diz isso e não cita bases legais. Julgue se quer um parágrafo formal (controlador, encarregado). Também ver se vale citar GDPR/CCPA por vender no exterior. Não mexi nisso porque é decisão jurídica sua.
+4. **Endereço público:** o app aponta para `https://example.com/lumea/privacidade` (provisório, em `StoreConfig.swift`). Falta decidir onde publicar.
+5. **Idade e crianças:** depende da classificação etária que você escolher na loja.
 
 ## Termos de uso: basta o contrato padrão da Apple (EULA)?
 
