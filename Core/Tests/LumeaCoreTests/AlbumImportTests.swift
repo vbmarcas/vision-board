@@ -89,3 +89,39 @@ final class AlbumImportTests: XCTestCase {
         XCTAssertTrue(without.ptBR.contains("Viagens") && without.en.contains("Travel"))
     }
 }
+
+/// Rodada 6: o "Passo de hoje" do widget, sem as visualizações.
+final class PassoDeHojeTests: XCTestCase {
+    func testPassoDeHojeEAAcaoQueFaltaHoje() {
+        let today = DayKey(year: 2026, month: 12, day: 19)!
+        var feita = RecurringAction(title: "Meditar 10 min", frequency: .daily)
+        _ = feita.markDone(on: today)
+        let falta = RecurringAction(title: "Caminhar 20 min", frequency: .daily)
+        let goal = Goal(area: .healthAndBody, text: "Mais energia", priorityRank: 1,
+                        plan: ActionPlan(oneTimeActions: [OneTimeAction(title: "Marcar o check-up")],
+                                         recurringActions: [feita, falta]))
+        XCTAssertEqual(WidgetDay.nextStep(of: goal, today: today), "Caminhar 20 min")
+    }
+
+    func testSemAcaoRepetidaVemAUnicaDeDataMaisProxima() {
+        let today = DayKey(year: 2026, month: 12, day: 19)!
+        var feita = RecurringAction(title: "Guardar R$ 500", frequency: .monthly)
+        _ = feita.markDone(on: today)
+        let goal = Goal(area: .finances, text: "Japão", priorityRank: 1,
+                        plan: ActionPlan(oneTimeActions: [
+                            OneTimeAction(title: "Sem data"),
+                            OneTimeAction(title: "Passaporte", date: DayKey(year: 2027, month: 2, day: 1)!),
+                            OneTimeAction(title: "Pesquisar voos", date: DayKey(year: 2027, month: 1, day: 10)!),
+                            OneTimeAction(title: "Já feita", date: DayKey(year: 2026, month: 12, day: 1)!, isDone: true),
+                        ], recurringActions: [feita]))
+        XCTAssertEqual(WidgetDay.nextStep(of: goal, today: today), "Pesquisar voos")
+        XCTAssertNil(WidgetDay.nextStep(of: nil, today: today))
+    }
+
+    func testOWidgetDaDemonstracaoTemPasso() {
+        let snapshot = DemoContent.snapshot(language: .ptBR, onboardingDone: true)
+        let day = WidgetDay.make(snapshot: snapshot, today: DemoContent.today)
+        XCTAssertEqual(day.nextStep, WidgetDay.nextStep(of: day.focusGoal, today: DemoContent.today))
+        XCTAssertNotNil(day.nextStep, "a meta do foco da demonstração tem passo por fazer")
+    }
+}

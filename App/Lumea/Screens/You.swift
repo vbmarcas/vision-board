@@ -354,7 +354,12 @@ struct LockScreenPreview: View {
                     if let goal, let p = model.progress(of: goal) {
                         pill(Text(verbatim: "\(goal.shortName(model.language)) · \(Int((p * 100).rounded()))%"))
                     }
-                    if Recursos.visualizacoes { pill(Text("Visualizar · 3 min")) }
+                    if Recursos.visualizacoes {
+                        pill(Text("Visualizar · 3 min"))
+                    } else if let step = WidgetDay.nextStep(of: goal, today: model.today) {
+                        // 1.0 sem visualizações: o passo de hoje da meta do foco.
+                        pill(Text("Passo de hoje: \(step)")).lineLimit(1)
+                    }
                 }
                 .padding(.top, 10)
                 Spacer()

@@ -14,6 +14,8 @@ public struct WidgetDay: Sendable, Equatable {
     /// Ações de hoje, com a mesma regra da aba Hoje.
     public var actionsDone: Int
     public var actionsTotal: Int
+    /// "Passo de hoje" (rodada 6, 1.0 sem visualizações): o próximo passo da meta do foco.
+    public var nextStep: String?
 
     public static func make(snapshot: AppSnapshot, today: DayKey) -> WidgetDay {
         let plan = Plan.resolve(current: nil, lastKnown: snapshot.settings.lastKnownSubscription)
@@ -35,6 +37,21 @@ public struct WidgetDay: Sendable, Equatable {
             }
         }
         return WidgetDay(day: today, board: board, affirmation: board?.affirmation, focusArea: focus, focusGoal: goal,
-                         focusProgress: goal?.progress, actionsDone: done, actionsTotal: total)
+                         focusProgress: goal?.progress, actionsDone: done, actionsTotal: total,
+                         nextStep: nextStep(of: goal, today: today))
+    }
+
+    /// O próximo passo da meta: a 1ª ação repetida que ainda falta no período de hoje; sem ela, a ação única
+    /// por fazer de data mais próxima (as sem data depois). `nil` quando não falta nada.
+    public static func nextStep(of goal: Goal?, today: DayKey) -> String? {
+        guard let goal else { return nil }
+        if let action = goal.plan.recurringActions.first(where: {
+            !$0.completions.contains(today) && !$0.isDone(inPeriodOf: today)
+        }) {
+            return action.title
+        }
+        let pending = goal.plan.oneTimeActions.filter { !$0.isDone }
+        let dated = pending.compactMap { action in action.date.map { (date: $0, title: action.title) } }
+        return dated.min { $0.date < $1.date }?.title ?? pending.first?.title
     }
 }

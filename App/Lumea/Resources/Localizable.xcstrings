@@ -2301,6 +2301,16 @@
         }
       }
     },
+    "Passo de hoje: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today's step: %@"
+          }
+        }
+      }
+    },
     "Pasta no Pinterest": {
       "localizations": {
         "en": {

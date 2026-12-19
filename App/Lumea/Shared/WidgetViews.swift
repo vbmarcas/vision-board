@@ -71,13 +71,17 @@ struct FocusWidgetView: View {
                     OpenAppHint()
                 }
                 Spacer(minLength: 0)
-                // Sem as visualizações (1.0, R19): "Passo de hoje", que abre Metas.
+                // Sem as visualizações (1.0, R19): "Passo de hoje", com o próximo passo da meta do foco.
                 if Recursos.visualizacoes {
                     Label { Text("Visualizar 3 min") } icon: { Image(systemName: "play.fill") }
                         .font(Typo.sans(11.5, .semibold)).foregroundStyle(Palette.accent)
-                } else {
-                    Label { Text("Passo de hoje") } icon: { Image(systemName: "checkmark.circle") }
-                        .font(Typo.sans(11.5, .semibold)).foregroundStyle(Palette.accent)
+                } else if let step = day.nextStep {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Label { Text("Passo de hoje") } icon: { Image(systemName: "checkmark.circle") }
+                            .font(Typo.sans(11, .semibold)).foregroundStyle(Palette.accent)
+                        Text(verbatim: step).font(Typo.sans(11.5)).foregroundStyle(Palette.ink).lineLimit(1)
+                            .privacySensitive()
+                    }
                 }
             }
             .padding(14)

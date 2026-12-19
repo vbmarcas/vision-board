@@ -384,6 +384,7 @@ TRADUCOES = {
     'Um lembrete por dia com o seu mural e o seu passo de hoje.': "One reminder a day with your board and today's step.",
     'Mural novo e passo do dia': "New board and today's step",
     'Passo de hoje': "Today's step",
+    'Passo de hoje: %@': "Today's step: %@",
     'Seguinte': 'Next',
     'Passo %lld de 5': 'Step %lld of 5',
     'Ver o passo a passo da tela de bloqueio': 'See the Lock Screen steps',
