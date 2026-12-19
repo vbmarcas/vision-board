@@ -81,10 +81,10 @@ public enum Entitlements {
         plan == .paid || ownGoals(goals).count < freeGoalLimit
     }
 
-    /// As metas que contam para o limite: as de exemplo (ids fixos do `DemoContent`) nunca contam
-    /// (rodada 6b, item 49).
+    /// As metas que contam para o limite: só as ativas dela. As de exemplo (ids fixos do `DemoContent`,
+    /// rodada 6b, item 49) e as concluídas (`GoalAgenda.isConcluded`, decisão 47) nunca contam.
     public static func ownGoals(_ goals: [Goal]) -> [Goal] {
-        goals.filter { !DemoContent.isExampleID($0.id) }
+        goals.filter { !DemoContent.isExampleID($0.id) && !GoalAgenda.isConcluded($0) }
     }
 
     /// Ver e editar meta que já existe é sempre permitido, em qualquer plano.

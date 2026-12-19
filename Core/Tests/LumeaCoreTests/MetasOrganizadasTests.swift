@@ -42,14 +42,16 @@ final class MetasOrganizadasTests: XCTestCase {
         XCTAssertEqual(week.map(\.day), [today.adding(days: 1), today.adding(days: 3), today.adding(days: 7)])
         XCTAssertEqual(week.map { $0.steps.map(\.title) }, [["D1"], ["D3a", "D3b"], ["D7"]])
         XCTAssertFalse(week.flatMap(\.steps).contains { $0.kind == .recurring }, "hábito fica em Hoje")
-        XCTAssertEqual(GoalAgenda.later([g], today: today).map(\.title), ["D8"])
+        XCTAssertFalse(week.flatMap(\.steps).contains { $0.title == "D8" }, "além de 7 dias fica só na meta")
     }
 
-    func testSemDataVaiParaDepois() {
-        let g = goal([OneTimeAction(title: "Sem data"), OneTimeAction(title: "Longe", date: today.adding(days: 40))])
-        XCTAssertEqual(GoalAgenda.later([g], today: today).map(\.title), ["Sem data", "Longe"])
-        XCTAssertTrue(GoalAgenda.today([g], today: today).isEmpty)
+    /// Decisão 47: passo sem data fica só dentro da própria meta (nem em Hoje, nem em Esta semana).
+    func testSemDataFicaSoNaMeta() {
+        let g = goal([OneTimeAction(title: "Sem data"), OneTimeAction(title: "Longe", date: today.adding(days: 40))],
+                     habits: [RecurringAction(title: "Meditar", frequency: .daily)])
+        XCTAssertEqual(GoalAgenda.today([g], today: today).map(\.title), ["Meditar"], "só o hábito")
         XCTAssertTrue(GoalAgenda.week([g], today: today).isEmpty)
+        XCTAssertTrue(GoalAgenda.stepCount(g) == (0, 2), "na meta, os dois continuam contando")
     }
 
     func testContagemEConcluida() {

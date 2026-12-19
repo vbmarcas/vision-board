@@ -7,8 +7,9 @@ import Foundation
 ///   pontuais com data até hoje, inclusive os atrasados.
 /// - Esta semana: os passos pontuais com data de amanhã até 7 dias à frente, por dia. Os hábitos não
 ///   entram: eles se repetem e já estão em Hoje todo dia (senão, um hábito diário ocuparia os 7 dias).
-/// - Depois: os passos pontuais sem data ou com data mais à frente.
-/// - Os feitos não entram em Esta semana nem em Depois.
+/// - Passos sem data (ou com data além de 7 dias) ficam só dentro da própria meta: não há seção para eles
+///   (decisão 47). Hoje e Esta semana mostram só passos com data e hábitos.
+/// - Os feitos não entram em Esta semana.
 public enum GoalAgenda {
     public enum StepKind: Sendable, Equatable { case recurring, oneTime }
 
@@ -60,19 +61,6 @@ public enum GoalAgenda {
             }
         }
         return byDay.keys.sorted().map { Day(day: $0, steps: byDay[$0]!) }
-    }
-
-    public static func later(_ goals: [Goal], today: DayKey) -> [Step] {
-        let last = today.adding(days: weekDays)
-        var rows: [Step] = []
-        for goal in goals {
-            for action in goal.plan.oneTimeActions where !action.isDone {
-                if let date = action.date, date <= last { continue }
-                rows.append(Step(id: action.id, goalID: goal.id, area: goal.area, kind: .oneTime,
-                                 title: action.title, date: action.date, isDone: false))
-            }
-        }
-        return rows
     }
 
     /// "3 de 8 passos": os passos pontuais e os marcos da meta (os hábitos se repetem e não contam aqui).

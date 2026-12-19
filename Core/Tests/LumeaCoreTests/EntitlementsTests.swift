@@ -136,4 +136,18 @@ final class EntitlementsTests: XCTestCase {
         XCTAssertFalse(Entitlements.canCreateGoal(plan: .free, goals: examples + mine + [mine[0]]))
         XCTAssertFalse(DemoContent.isExampleID(UUID()))
     }
+
+    /// Decisão 47: as metas concluídas não contam no limite de 3 do grátis; só as ativas.
+    func testMetasConcluidasNaoContamNoLimite() {
+        let active = (0..<2).map { Goal(area: .travel, text: "Ativa \($0)", priorityRank: $0 + 1,
+                                        plan: ActionPlan(oneTimeActions: [OneTimeAction(title: "Passo")])) }
+        let done = (0..<3).map { Goal(area: .home, text: "Feita \($0)", priorityRank: 5 + $0,
+                                      plan: ActionPlan(oneTimeActions: [OneTimeAction(title: "Passo", isDone: true)])) }
+        XCTAssertTrue(done.allSatisfy(GoalAgenda.isConcluded))
+        XCTAssertTrue(Entitlements.canCreateGoal(plan: .free, goals: active + done), "2 ativas: ainda pode")
+        XCTAssertFalse(Entitlements.canCreateGoal(plan: .free, goals: active + [active[0]] + done), "3 ativas: limite")
+        // Meta sem passos não é concluída: conta.
+        let empty = (0..<3).map { Goal(area: .love, text: "Vazia \($0)", priorityRank: $0 + 1) }
+        XCTAssertFalse(Entitlements.canCreateGoal(plan: .free, goals: empty))
+    }
 }
