@@ -25,9 +25,13 @@ public struct PhotoRef: Codable, Sendable, Hashable {
 /// Catálogo de fotos por área (identificadores). Vem do pacote embutido e das coleções curadas.
 public struct PhotoCatalog: Sendable, Equatable {
     public var photosByArea: [LifeArea: [String]]
+    /// "Só as minhas fotos" (rodada 6b): com poucas fotos, o mural repete as que há em vez de sair menor
+    /// ou de não sair.
+    public var repeatsToFill: Bool
 
-    public init(_ photosByArea: [LifeArea: [String]]) {
+    public init(_ photosByArea: [LifeArea: [String]], repeatsToFill: Bool = false) {
         self.photosByArea = photosByArea
+        self.repeatsToFill = repeatsToFill
     }
 
     /// Fotos da área, sem repetição e em ordem estável.

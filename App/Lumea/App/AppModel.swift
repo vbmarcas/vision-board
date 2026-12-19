@@ -26,8 +26,9 @@ final class AppModel {
     let language: AILanguage
     /// Fotos por subtema: as do pacote embutido onde houver, os gradientes no resto (rodada 5a).
     let baseCatalog: SubthemeCatalog
-    /// O catálogo do motor, com as fotos da pessoa na frente nas áreas delas.
-    var catalog: SubthemeCatalog { baseCatalog.withUserPhotos(snapshot.userPhotos) }
+    /// O catálogo do motor, com as fotos da pessoa na frente nas áreas delas; com "Só as minhas fotos"
+    /// (rodada 6b), só as dela ou, sem nenhuma, os gradientes.
+    var catalog: SubthemeCatalog { baseCatalog.withUserPhotos(snapshot.userPhotos, choice: snapshot.settings.boardPhotos) }
     let blockCatalog: BlockCatalog
     let isDemo: Bool
     private let store: SnapshotStore?
@@ -42,7 +43,10 @@ final class AppModel {
     init(snapshot: AppSnapshot, today: DayKey, language: AILanguage, isDemo: Bool, store: SnapshotStore?) {
         // Murais guardados com gradientes ganham as fotos do pacote (mesmo subtema; sempre a mesma troca).
         var snapshot = snapshot
-        snapshot.boards = PhotoLibrary.pack.replacingPlaceholders(in: snapshot.boards)
+        // Com "Só as minhas fotos" (rodada 6b), o pacote nunca entra.
+        if snapshot.settings.boardPhotos != .onlyMine {
+            snapshot.boards = PhotoLibrary.pack.replacingPlaceholders(in: snapshot.boards)
+        }
         self.snapshot = snapshot
         self.today = today
         self.language = language
@@ -96,6 +100,7 @@ final class AppModel {
     func becameActive() async {
         guard !isDemo else { return }
         today = DayKey(date: Date(), calendar: Calendar.current)
+        if remountForMyPhotos() { save() }
         recordTodayBoard()
         publishForWidgets()
         await refreshPermissions()
@@ -342,18 +347,88 @@ final class AppModel {
         }
     }
 
-    /// Folha "Gerar murais com esta meta?" (NewGoalBoardsPlanner).
-    func applyNewGoal(_ goalID: UUID, choice: NewGoalBoardsChoice) {
-        guard let goal = goal(goalID) else { return }
+    /// Folha "Gerar murais com esta meta?" (NewGoalBoardsPlanner). Devolve o resultado para a folha mostrar
+    /// os murais criados (rodada 6b, item 45). A variação pelo número de murais faz "Gerar outros" no mesmo
+    /// dia dar murais novos, com outros ids.
+    @discardableResult
+    func applyNewGoal(_ goalID: UUID, choice: NewGoalBoardsChoice) -> NewGoalBoardsOutcome? {
+        guard let goal = goal(goalID) else { return nil }
         let others = snapshot.goals.filter { $0.id != goalID }
-        let outcome = NewGoalBoardsPlanner.apply(choice, newGoal: goal, existingGoals: others, boards: snapshot.boards,
+        let before = Set(snapshot.boards.map(\.id))
+        var outcome = NewGoalBoardsPlanner.apply(choice, newGoal: goal, existingGoals: others, boards: snapshot.boards,
                                                  focusArea: focusArea,
-                                                 catalog: catalog.fullCatalog(includingFaith: SubthemeCatalog.faithAllowed(for: snapshot.goals)),
+                                                 catalog: boardCatalog,
                                                  today: today,
-                                                 affirmations: AffirmationLibrary.affirmations(for: goal.area, language: language))
+                                                 affirmations: AffirmationLibrary.affirmations(for: goal.area, language: language),
+                                                 variant: snapshot.boards.count)
+        // Nunca dois murais com o mesmo id.
+        var seen = Set<UUID>()
+        outcome.boards = outcome.boards.filter { seen.insert($0.id).inserted }
+        outcome.addedBoardIDs = outcome.addedBoardIDs.filter { !before.contains($0) }
         snapshot.boards = outcome.boards
         save()
+        publishForWidgets()
         Task { await refreshReminders() }
+        return outcome
+    }
+
+    /// O catálogo de fotos dos murais pela escolha da pessoa (fotos do pacote ou só as dela).
+    var boardCatalog: PhotoCatalog {
+        catalog.fullCatalog(includingFaith: SubthemeCatalog.faithAllowed(for: snapshot.goals))
+    }
+
+    // MARK: - Fotos dos murais (rodada 6b, item 44)
+
+    var boardPhotos: BoardPhotoChoice { snapshot.settings.boardPhotos }
+
+    /// "Só as minhas fotos" só liga com foto importada (com área); devolve `false` quando não ligou.
+    @discardableResult
+    func setBoardPhotos(_ choice: BoardPhotoChoice) -> Bool {
+        guard !isDemo else { return false }
+        if choice == .onlyMine && !MyPhotosOnly.canTurnOn(snapshot.userPhotos) { return false }
+        guard snapshot.settings.boardPhotos != choice else { return true }
+        snapshot.settings.boardPhotos = choice
+        remountForMyPhotos()
+        save()
+        publishForWidgets()
+        Task { await saveBoardToAlbum() }
+        return true
+    }
+
+    /// Com "Só as minhas fotos", os murais que já existem trocam as fotos do pacote pelas da pessoa.
+    /// Devolve `true` quando algum mural mudou.
+    @discardableResult
+    private func remountForMyPhotos() -> Bool {
+        guard snapshot.settings.boardPhotos == .onlyMine else { return false }
+        let remounted = MyPhotosOnly.remount(snapshot.boards, catalog: boardCatalog)
+        guard remounted != snapshot.boards else { return false }
+        snapshot.boards = remounted
+        return true
+    }
+
+    // MARK: - Editar um mural (rodada 6b, item 45)
+
+    /// As fotos que podem ir para um quadro da área (as do pacote e as da pessoa, ou só as dela).
+    func editChoices(for area: LifeArea) -> [String] { boardCatalog.photos(in: area).map(\.id) }
+
+    func replacePhoto(inBoard id: UUID, at index: Int, with photoID: String) {
+        guard !isDemo, let b = snapshot.boards.firstIndex(where: { $0.id == id }),
+              snapshot.boards[b].photos.indices.contains(index) else { return }
+        let area = snapshot.boards[b].photos[index].area
+        snapshot.boards[b].photos[index] = PhotoRef(id: photoID, area: area)
+        save()
+        publishForWidgets()
+    }
+
+    /// A frase do mural; vazia tira a frase.
+    func setAffirmation(_ text: String, ofBoard id: UUID) {
+        guard !isDemo, let b = snapshot.boards.firstIndex(where: { $0.id == id }) else { return }
+        let clean = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        let value = clean.isEmpty ? nil : clean
+        guard snapshot.boards[b].affirmation != value else { return }
+        snapshot.boards[b].affirmation = value
+        save()
+        publishForWidgets()
     }
 
     // MARK: - Fotos da própria pessoa (rodada 5a, item 35)
@@ -365,6 +440,7 @@ final class AppModel {
                                             assetID: $0.assetID) }
         snapshot.userPhotos += photos
         snapshot.boards = UserPhotoBoards.place(photos, in: snapshot.boards)
+        remountForMyPhotos()
         save()
         Task { await saveBoardToAlbum() }
     }

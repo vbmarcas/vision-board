@@ -161,6 +161,16 @@
         }
       }
     },
+    "%lld murais prontos para %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld boards ready for %@"
+          }
+        }
+      }
+    },
     "%lld por dia · %@": {
       "localizations": {
         "en": {
@@ -217,6 +227,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "1 year"
+          }
+        }
+      }
+    },
+    "1 mural pronto para %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 board ready for %@"
           }
         }
       }
@@ -891,6 +911,16 @@
         }
       }
     },
+    "Criando seus murais…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Creating your boards…"
+          }
+        }
+      }
+    },
     "Crie o álbum Vision Board e junte fotos suas, da família e de viagens.": {
       "localizations": {
         "en": {
@@ -1061,6 +1091,26 @@
         }
       }
     },
+    "Editar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit"
+          }
+        }
+      }
+    },
+    "Editar mural": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit board"
+          }
+        }
+      }
+    },
     "Ela é do %@ e entrega a imagem do mural de hoje.": {
       "localizations": {
         "en": {
@@ -1141,6 +1191,16 @@
         }
       }
     },
+    "Escolha uma foto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a photo"
+          }
+        }
+      }
+    },
     "Escolha uma opção. Ela ajuda a sugerir o próximo passo.": {
       "localizations": {
         "en": {
@@ -1187,6 +1247,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Choose more photos"
+          }
+        }
+      }
+    },
+    "Escreva a frase do mural": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write the phrase for your board"
           }
         }
       }
@@ -1321,6 +1391,26 @@
         }
       }
     },
+    "Fotos do %@ e as minhas": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ photos and mine"
+          }
+        }
+      }
+    },
+    "Fotos dos murais": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photos in your boards"
+          }
+        }
+      }
+    },
     "Fotos novas no álbum entram sozinhas quando você abre o app.": {
       "localizations": {
         "en": {
@@ -1337,6 +1427,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Photos you add to the album later join on their own when the app opens."
+          }
+        }
+      }
+    },
+    "Frase": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phrase"
           }
         }
       }
@@ -1387,6 +1487,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Make new"
+          }
+        }
+      }
+    },
+    "Gerar outros": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Generate others"
           }
         }
       }
@@ -2151,6 +2261,26 @@
         }
       }
     },
+    "Os murais misturam as fotos do app com as suas.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Boards mix the app's photos with yours."
+          }
+        }
+      }
+    },
+    "Os murais usam apenas as fotos que você importou.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Boards use only the photos you imported."
+          }
+        }
+      }
+    },
     "Os outros ficam guardados e entram na troca do dia.": {
       "localizations": {
         "en": {
@@ -2271,6 +2401,16 @@
         }
       }
     },
+    "Para usar só as suas, mude em Você → Suas fotos.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To use only yours, change it in You → Your photos."
+          }
+        }
+      }
+    },
     "Passo %lld de %lld": {
       "localizations": {
         "en": {
@@ -2381,6 +2521,16 @@
         }
       }
     },
+    "Poucas fotos por enquanto. Os murais vão repetir as que você tem.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Few photos so far. Boards will repeat the ones you have."
+          }
+        }
+      }
+    },
     "Pouco tempo": {
       "localizations": {
         "en": {
@@ -2417,6 +2567,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Privacy"
+          }
+        }
+      }
+    },
+    "Pronto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
           }
         }
       }
@@ -2751,6 +2911,16 @@
         }
       }
     },
+    "Seu plano grátis tem 1 mural. Os outros ficam no plano completo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your free plan has 1 board. The others come with the full plan."
+          }
+        }
+      }
+    },
     "Seu sonho": {
       "localizations": {
         "en": {
@@ -2887,6 +3057,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Suggestion: %@"
+          }
+        }
+      }
+    },
+    "Só as minhas fotos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only my photos"
           }
         }
       }
@@ -3071,6 +3251,26 @@
         }
       }
     },
+    "Toque em um mural para ajustar fotos e frases.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap a board to adjust photos and phrases."
+          }
+        }
+      }
+    },
+    "Toque em uma foto para trocar.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap a photo to change it."
+          }
+        }
+      }
+    },
     "Toque em “Importar um álbum”, escolha o Vision Board e confira as áreas.": {
       "localizations": {
         "en": {
@@ -3107,6 +3307,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Swap this action"
+          }
+        }
+      }
+    },
+    "Trocar a foto %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change photo %lld"
           }
         }
       }
@@ -3261,6 +3471,16 @@
         }
       }
     },
+    "Ver em Murais": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See in Boards"
+          }
+        }
+      }
+    },
     "Ver o passo a passo da tela de bloqueio": {
       "localizations": {
         "en": {
@@ -3327,6 +3547,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "You"
+          }
+        }
+      }
+    },
+    "Você ainda não importou fotos. Importe um álbum para usar só as suas.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You haven't imported photos yet. Import an album to use only yours."
           }
         }
       }

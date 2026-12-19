@@ -105,6 +105,11 @@ struct AlbumImportView: View {
                 Text("Fotos novas no álbum entram sozinhas quando você abre o app.")
                     .font(Typo.sans(13)).foregroundStyle(Palette.muted)
                     .fixedSize(horizontal: false, vertical: true)
+                if model.boardPhotos == .mixed {
+                    Text("Para usar só as suas, mude em Você → Suas fotos.")
+                        .font(Typo.sans(13)).foregroundStyle(Palette.muted)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
                 WideButton(title: "Entendi") { dismiss() }.padding(.top, 8)
             }
             .padding(.top, 16)

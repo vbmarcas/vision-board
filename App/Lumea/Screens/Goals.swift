@@ -78,11 +78,11 @@ struct GoalsView: View {
         .background(Palette.background)
         .fullScreenCover(item: $openGoal) { GoalDetailView(goalID: $0.id) }
         .sheet(item: $sheetGoal) { goal in
-            NewGoalBoardsSheet(goal: goal)
-                .presentationDetents([.height(480)])
-                .presentationDragIndicator(.visible)
-                .presentationCornerRadius(30)
-                .presentationBackground(Palette.background)
+            // Tamanho e fundo da folha ficam na própria folha (ela cresce para mostrar os murais criados).
+            NewGoalBoardsSheet(goal: goal, onSeeBoards: {
+                sheetGoal = nil
+                model.requestedTab = .boards
+            })
         }
         .fullScreenCover(isPresented: $showNewGoal) {
             NewGoalFlow(start: newGoalStart, onSaved: { goal in
@@ -262,10 +262,12 @@ struct GoalDetailView: View {
                 PlayerView(topic: .area(goal.area), title: goal.text, length: .seven, photoKey: GoalArt.key(for: goal))
             }
             .sheet(isPresented: $generating) {
-                NewGoalBoardsSheet(goal: goal)
-                    .presentationDetents([.height(480)])
-                    .presentationCornerRadius(30)
-                    .presentationBackground(Palette.background)
+                NewGoalBoardsSheet(goal: goal, onSeeBoards: {
+                    generating = false
+                    model.requestedTab = .boards
+                    // A meta aberta fecha depois da folha, para as duas não fecharem ao mesmo tempo.
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) { dismiss() }
+                })
             }
         }
     }
@@ -328,12 +330,37 @@ struct GoalDetailView: View {
 }
 
 /// Folha "Gerar murais com esta meta?" (decisão 22, NewGoalBoardsPlanner).
+/// Rodada 6b (item 45): enquanto gera, "Criando seus murais…"; ao terminar, a mesma folha mostra os murais
+/// criados, com "Editar" em cada um, "Ver em Murais" e "Gerar outros". Textos do Redator em
+/// docs/copy/AJUSTES_FOTOS_E_MURAIS.md.
 struct NewGoalBoardsSheet: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     let goal: Goal
+    /// "Ver em Murais": quem abriu a folha fecha o que precisar (a meta aberta) e vai para a aba Murais.
+    var onSeeBoards: (() -> Void)? = nil
+    @State private var creating = false
+    @State private var created: [UUID] = []
+    @State private var editing: Board?
 
     var body: some View {
+        Group {
+            if creating {
+                creatingView
+            } else if !created.isEmpty {
+                resultView
+            } else {
+                askView
+            }
+        }
+        .presentationDetents(created.isEmpty ? [.height(480)] : [.large])
+        .presentationDragIndicator(.visible)
+        .presentationCornerRadius(30)
+        .presentationBackground(Palette.background)
+        .fullScreenCover(item: $editing) { board in BoardEditView(boardID: board.id).environment(model) }
+    }
+
+    private var askView: some View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(spacing: 6) {
                 ForEach(["sage", "forest", "olive", "sky"], id: \.self) { key in
@@ -365,8 +392,113 @@ struct NewGoalBoardsSheet: View {
         }
     }
 
+    private var creatingView: some View {
+        VStack(spacing: 16) {
+            ProgressView().controlSize(.large).tint(Palette.accent)
+            Text("Criando seus murais…").font(Typo.sans(15, .medium)).foregroundStyle(Palette.ink)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Palette.background)
+        .accessibilityElement(children: .combine)
+    }
+
+    private var resultView: some View {
+        let boards = created.compactMap { id in model.snapshot.boards.first { $0.id == id } }
+        let area = model.areaName(goal.area)
+        let free = model.plan != .paid
+        let inRotation = Set(model.rotationPool.map(\.id))
+        return ScrollView(showsIndicators: false) {
+            VStack(alignment: .leading, spacing: 14) {
+                Group {
+                    if boards.count == 1 {
+                        Text("1 mural pronto para \(area)")
+                    } else {
+                        Text("\(boards.count) murais prontos para \(area)")
+                    }
+                }
+                .font(Typo.serif(25)).foregroundStyle(Palette.ink)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.top, 28)
+                Text("Toque em um mural para ajustar fotos e frases.")
+                    .font(Typo.sans(14)).foregroundStyle(Palette.muted)
+                    .fixedSize(horizontal: false, vertical: true)
+                HStack(alignment: .top, spacing: 10) {
+                    ForEach(boards) { board in
+                        VStack(spacing: 4) {
+                            Button { editing = board } label: {
+                                Collage(board: board, gap: 2, cornerRadius: 12, padding: 0)
+                                    .frame(maxWidth: .infinity)
+                                    .frame(height: 170)
+                                    .overlay(alignment: .topTrailing) {
+                                        // No grátis, só 1 mural fica na troca do dia: os outros com o cadeado.
+                                        if free && !inRotation.contains(board.id) {
+                                            Image(systemName: "lock.fill")
+                                                .font(.system(size: 10, weight: .semibold)).foregroundStyle(Palette.ink)
+                                                .frame(width: 24, height: 24).glass(Circle()).padding(6)
+                                        }
+                                    }
+                            }
+                            .buttonStyle(PressStyle())
+                            .accessibilityLabel(Text("Editar"))
+                            Button { editing = board } label: {
+                                Text("Editar").font(Typo.sans(13, .semibold)).foregroundStyle(Palette.accent)
+                                    .frame(maxWidth: .infinity, minHeight: 44)
+                                    .contentShape(Rectangle())
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityIdentifier("murais-criados.editar")
+                        }
+                    }
+                }
+                if free {
+                    Text("Seu plano grátis tem 1 mural. Os outros ficam no plano completo.")
+                        .font(Typo.sans(13)).foregroundStyle(Palette.muted)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                VStack(spacing: 8) {
+                    WideButton(title: "Ver em Murais") { seeBoards() }
+                        .accessibilityIdentifier("murais-criados.ver")
+                    WideButton(title: "Gerar outros", style: .outline) { generate() }
+                        .accessibilityIdentifier("murais-criados.gerar-outros")
+                }
+                .padding(.top, 6)
+                .padding(.bottom, 24)
+            }
+            .padding(.horizontal, 22)
+        }
+        .background(Palette.background)
+    }
+
     private func apply(_ choice: NewGoalBoardsChoice) {
-        if !model.isDemo, choice != .notNow { model.applyNewGoal(goal.id, choice: choice) }
-        dismiss()
+        guard !model.isDemo, choice != .notNow else { return dismiss() }
+        guard choice == .generateThree else {
+            model.applyNewGoal(goal.id, choice: choice)
+            return dismiss()
+        }
+        generate()
+    }
+
+    /// Gera e mostra os murais criados. A espera curta deixa a pessoa ver que algo aconteceu (a conta é rápida).
+    private func generate() {
+        creating = true
+        Task {
+            try? await Task.sleep(for: .milliseconds(700))
+            let ids = model.applyNewGoal(goal.id, choice: .generateThree)?.addedBoardIDs ?? []
+            creating = false
+            if ids.isEmpty {
+                dismiss() // nada pôde ser montado (não acontece com o catálogo do app, que sempre tem gradientes)
+            } else {
+                created = ids
+            }
+        }
+    }
+
+    private func seeBoards() {
+        if let onSeeBoards {
+            onSeeBoards()
+        } else {
+            model.requestedTab = .boards
+            dismiss()
+        }
     }
 }

@@ -92,10 +92,14 @@ public struct SubthemeCatalog: Sendable, Equatable {
     public var photosBySubtheme: [String: [String]]
     /// Fotos da própria pessoa por área (rodada 5a). Entram antes das do pacote nas áreas delas.
     public var userPhotosByArea: [LifeArea: [String]]
+    /// "Só as minhas fotos" (rodada 6b): os catálogos montados daqui repetem fotos para completar o mural.
+    public var repeatsToFill: Bool
 
-    public init(_ photosBySubtheme: [String: [String]], userPhotosByArea: [LifeArea: [String]] = [:]) {
+    public init(_ photosBySubtheme: [String: [String]], userPhotosByArea: [LifeArea: [String]] = [:],
+                repeatsToFill: Bool = false) {
         self.photosBySubtheme = photosBySubtheme
         self.userPhotosByArea = userPhotosByArea
+        self.repeatsToFill = repeatsToFill
     }
 
     /// Catálogo por área com as fotos dos subtemas escolhidos.
@@ -119,7 +123,7 @@ public struct SubthemeCatalog: Sendable, Equatable {
             let weight = min(3, max(1, pick.weight))
             byArea[sub.area, default: []] += ordered.prefix(weight * photosPerWeight)
         }
-        return PhotoCatalog(byArea)
+        return PhotoCatalog(byArea, repeatsToFill: repeatsToFill)
     }
 
     /// Catálogo por área com todas as fotos (para o montador sem IA), sem as de Fé.
@@ -132,7 +136,7 @@ public struct SubthemeCatalog: Sendable, Equatable {
         for sub in ImageSubthemes.all where includingFaith || !sub.needsFaithMention {
             byArea[sub.area, default: []] += photosBySubtheme[sub.id] ?? []
         }
-        return PhotoCatalog(byArea)
+        return PhotoCatalog(byArea, repeatsToFill: repeatsToFill)
     }
 
     /// `true` quando alguma meta fala de fé, oração ou religião.

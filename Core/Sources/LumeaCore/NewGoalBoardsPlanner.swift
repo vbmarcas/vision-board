@@ -52,14 +52,16 @@ public enum NewGoalBoardsPlanner {
         focusArea: LifeArea?,
         catalog: PhotoCatalog,
         today: DayKey,
-        affirmations: [String] = []
+        affirmations: [String] = [],
+        variant: Int = 0
     ) -> NewGoalBoardsOutcome {
         switch choice {
         case .notNow:
             return NewGoalBoardsOutcome(boards: boards, addedBoardIDs: [], changedBoardIDs: [], issues: [])
         case .generateThree:
             return generateThree(newGoal: newGoal, existingGoals: existingGoals, boards: boards,
-                                 focusArea: focusArea, catalog: catalog, today: today, affirmations: affirmations)
+                                 focusArea: focusArea, catalog: catalog, today: today, affirmations: affirmations,
+                                 variant: variant)
         case .includeInCurrent:
             return includeInCurrent(newGoal: newGoal, existingGoals: existingGoals, boards: boards,
                                     focusArea: focusArea, catalog: catalog)
@@ -70,7 +72,7 @@ public enum NewGoalBoardsPlanner {
 
     private static func generateThree(
         newGoal: Goal, existingGoals: [Goal], boards: [Board], focusArea: LifeArea?,
-        catalog: PhotoCatalog, today: DayKey, affirmations: [String]
+        catalog: PhotoCatalog, today: DayKey, affirmations: [String], variant: Int
     ) -> NewGoalBoardsOutcome {
         var result = boards
         var added: [UUID] = []
@@ -81,7 +83,9 @@ public enum NewGoalBoardsPlanner {
         var avoid = Set(boards.flatMap { $0.photos.map(\.id) })
         let goals = existingGoals + [newGoal]
         for (i, layout) in generatedLayouts.enumerated() {
-            let seed = StableHash.fnv1a("lumea.novameta.\(newGoal.id.uuidString).\(today.dayNumber).\(i)")
+            // `variant` (rodada 6b, "Gerar outros"): outra rodada no mesmo dia dá outros murais, com outros ids.
+            let salt = variant == 0 ? "" : ".v\(variant)"
+            let seed = StableHash.fnv1a("lumea.novameta.\(newGoal.id.uuidString).\(today.dayNumber).\(i)\(salt)")
             let request = BoardAssemblyRequest(
                 goals: goals, focusArea: focusArea, layout: layout, catalog: catalog, createdOn: today,
                 affirmation: affirmations.isEmpty ? nil : affirmations[i % affirmations.count],

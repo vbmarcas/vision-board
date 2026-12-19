@@ -148,6 +148,13 @@ struct PhotoReviewView: View {
                     .font(Typo.sans(12.5)).foregroundStyle(Palette.muted)
                     .padding(.top, 2)
             }
+            // Rodada 6b: depois de importar um álbum, a linha que leva à escolha "Só as minhas fotos".
+            if album != nil && model.boardPhotos == .mixed {
+                Text("Para usar só as suas, mude em Você → Suas fotos.")
+                    .font(Typo.sans(12.5)).foregroundStyle(Palette.muted)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.top, 2)
+            }
             if overCap > 0 {
                 Text("O limite é de 300 fotos por álbum. As mais antigas ficaram de fora.")
                     .font(Typo.sans(12.5)).foregroundStyle(Palette.muted)
@@ -313,6 +320,8 @@ struct UserPhotosView: View {
     @State private var importing = false
     @State private var showGuide = false
     @State private var confirmingUnlink = false
+    /// "Só as minhas fotos" tocada sem nenhuma foto importada: o aviso com "Importar um álbum".
+    @State private var noPhotosYet = false
 
     private var photos: [PhotoDraft] {
         if model.isDemo { return model.demoUserPhotos }
@@ -329,6 +338,7 @@ struct UserPhotosView: View {
             Text("Suas fotos").font(Typo.serif(30)).foregroundStyle(Palette.ink)
             if let linked = model.shownLinkedAlbum { linkedRow(linked).padding(.top, 12) }
             ScrollView(showsIndicators: false) {
+                boardPhotosSection.padding(.top, 12)
                 if photos.isEmpty {
                     VStack(alignment: .leading, spacing: 6) {
                         Text("Suas fotos ainda não chegaram").font(Typo.sans(16, .semibold)).foregroundStyle(Palette.ink)
@@ -365,6 +375,80 @@ struct UserPhotosView: View {
         } message: {
             Text("As fotos já importadas continuam no app. Tire cada uma em Suas fotos.")
         }
+    }
+
+    // MARK: Fotos dos murais (rodada 6b, item 44)
+
+    private var choice: BoardPhotoChoice { model.boardPhotos }
+
+    /// "Fotos dos murais": as do Lumea e as da pessoa (padrão) ou só as dela. Textos do Redator
+    /// (docs/copy/AJUSTES_FOTOS_E_MURAIS.md).
+    private var boardPhotosSection: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text("Fotos dos murais").capsLabel(11, color: Palette.muted, tracking: 0.12)
+                .padding(.top, 14)
+                .padding(.bottom, 4)
+            choiceRow(.mixed, last: false) { Text("Fotos do \(AppIdentity.name) e as minhas") }
+            choiceRow(.onlyMine, last: true) { Text("Só as minhas fotos") }
+            Group {
+                if choice == .onlyMine {
+                    Text("Os murais usam apenas as fotos que você importou.")
+                } else {
+                    Text("Os murais misturam as fotos do app com as suas.")
+                }
+            }
+            .font(Typo.sans(12.5)).foregroundStyle(Palette.muted)
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(.top, 8)
+            if choice == .onlyMine && MyPhotosOnly.fewPhotos(model.snapshot.userPhotos) {
+                Text("Poucas fotos por enquanto. Os murais vão repetir as que você tem.")
+                    .font(Typo.sans(12.5)).foregroundStyle(Palette.muted)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.top, 4)
+            }
+            if noPhotosYet {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Você ainda não importou fotos. Importe um álbum para usar só as suas.")
+                        .font(Typo.sans(12.5)).foregroundStyle(Palette.ink)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Button { importing = true } label: {
+                        Text("Importar um álbum").font(Typo.sans(13, .semibold)).foregroundStyle(Palette.accent)
+                            .frame(minHeight: 44)
+                    }
+                    .buttonStyle(.plain)
+                }
+                .padding(.top, 8)
+            }
+            Color.clear.frame(height: 12)
+        }
+        .padding(.horizontal, 14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .card()
+    }
+
+    private func choiceRow(_ option: BoardPhotoChoice, last: Bool, @ViewBuilder title: () -> Text) -> some View {
+        Button { pick(option) } label: {
+            HStack(spacing: 12) {
+                title().font(Typo.sans(15)).foregroundStyle(Palette.ink)
+                Spacer(minLength: 0)
+                Image(systemName: choice == option ? "checkmark.circle.fill" : "circle")
+                    .font(.system(size: 20, weight: .regular))
+                    .foregroundStyle(choice == option ? Palette.accent : Palette.handle)
+            }
+            .frame(minHeight: 48)
+            .contentShape(Rectangle())
+            .overlay(alignment: .bottom) { if !last { Rectangle().fill(Palette.line).frame(height: 1) } }
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(choice == option ? .isSelected : [])
+        .accessibilityIdentifier("fotos.origem." + option.rawValue)
+    }
+
+    private func pick(_ option: BoardPhotoChoice) {
+        // Sem foto importada, "Só as minhas fotos" não liga: fica o aviso com o botão.
+        noPhotosYet = option == .onlyMine && !MyPhotosOnly.canTurnOn(model.snapshot.userPhotos)
+        guard !noPhotosYet else { return }
+        withAnimation(.easeOut(duration: 0.2)) { model.setBoardPhotos(option) }
     }
 
     /// "Álbum ligado: Vision Board · 42 fotos", com "Desligar" (R19).

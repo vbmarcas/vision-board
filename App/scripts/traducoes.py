@@ -400,6 +400,30 @@ TRADUCOES = {
     'Seus murais trocam sozinhos. Veja o passo a passo da tela de bloqueio.': 'Your boards change on their own. See the Lock Screen steps.',
     'Já tem as imagens num .zip? No app Arquivos, toque no .zip, selecione tudo e escolha “Salvar imagens”.': 'Already have the images in a .zip? In the Files app, tap the .zip, select all and choose “Save Images”.',
     'Fotos que você puser no álbum depois entram sozinhas quando o app abre.': 'Photos you add to the album later join on their own when the app opens.',
+    # Rodada 6b: fotos dos murais, os murais criados e o editor (AJUSTES_FOTOS_E_MURAIS.md).
+    'Para usar só as suas, mude em Você → Suas fotos.': 'To use only yours, change it in You → Your photos.',
+    'Editar mural': 'Edit board',
+    'Toque em uma foto para trocar.': 'Tap a photo to change it.',
+    'Trocar a foto %lld': 'Change photo %lld',
+    'Frase': 'Phrase',
+    'Escreva a frase do mural': 'Write the phrase for your board',
+    'Pronto': 'Done',
+    'Escolha uma foto': 'Choose a photo',
+    'Criando seus murais…': 'Creating your boards…',
+    '1 mural pronto para %@': '1 board ready for %@',
+    '%lld murais prontos para %@': '%lld boards ready for %@',
+    'Toque em um mural para ajustar fotos e frases.': 'Tap a board to adjust photos and phrases.',
+    'Editar': 'Edit',
+    'Seu plano grátis tem 1 mural. Os outros ficam no plano completo.': 'Your free plan has 1 board. The others come with the full plan.',
+    'Ver em Murais': 'See in Boards',
+    'Gerar outros': 'Generate others',
+    'Fotos dos murais': 'Photos in your boards',
+    'Fotos do %@ e as minhas': '%@ photos and mine',
+    'Só as minhas fotos': 'Only my photos',
+    'Os murais usam apenas as fotos que você importou.': 'Boards use only the photos you imported.',
+    'Os murais misturam as fotos do app com as suas.': "Boards mix the app's photos with yours.",
+    'Poucas fotos por enquanto. Os murais vão repetir as que você tem.': 'Few photos so far. Boards will repeat the ones you have.',
+    'Você ainda não importou fotos. Importe um álbum para usar só as suas.': "You haven't imported photos yet. Import an album to use only yours.",
 }
 
 # Literais que não são texto para a pessoa (motivo ao lado).
@@ -469,5 +493,5 @@ INTEIROS = {
     r'rows.filter(\.isDone).count', 'snapshot.boards.count', 'streak', 'times.count', 'today.dayNumber', 'total',
     'day.actionsDone', 'day.actionsTotal',
     'WeeklyReview.minutes', 'habit.done', 'habit.expected', 'times',
-    'album.count', 'page + 1', 'linked.photoCount', 'selected.count',
+    'album.count', 'page + 1', 'linked.photoCount', 'selected.count', 'index + 1', 'boards.count',
 }

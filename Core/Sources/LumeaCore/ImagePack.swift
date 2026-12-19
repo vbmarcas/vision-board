@@ -243,7 +243,11 @@ public enum UserPhotoBoards {
             for index in board.photos.indices where board.photos[index].id == photoID {
                 let area = board.photos[index].area
                 let inBoard = Set(board.photos.map(\.id))
-                let candidates = catalog.photos(in: area).map(\.id).filter { !inBoard.contains($0) && $0 != photoID }
+                var candidates = catalog.photos(in: area).map(\.id).filter { !inBoard.contains($0) && $0 != photoID }
+                // "Só as minhas fotos": sem foto nova para o quadro, repete uma das que já estão no mural.
+                if candidates.isEmpty && catalog.repeatsToFill {
+                    candidates = catalog.photos(in: area).map(\.id).filter { $0 != photoID }
+                }
                 guard !candidates.isEmpty else { continue }
                 let pick = candidates[Int(StableHash.fnv1a("\(board.id.uuidString)|\(index)|\(photoID)") % UInt64(candidates.count))]
                 board.photos[index] = PhotoRef(id: pick, area: area)
