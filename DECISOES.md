@@ -221,6 +221,21 @@ A numeração nunca reinicia. Decisão que muda é riscada e aponta para a nova.
       - O guia ensina o "Baixar imagem" do próprio Pinterest. Para quem já tem um .zip, mostra como abrir no app Arquivos e salvar todas as imagens no Fotos, sem dizer de onde o .zip veio.
     - **iCloud:** a linha "Em breve" sai da 1.0. O backup do próprio iPhone já guarda os dados do app.
 
+47. **Achados da Vanessa no iPhone viram a rodada 6b; três escolhas do Gerente** (19/12/2026, pela delegação da decisão 45).
+    - **Os achados dela:**
+      - fotos sem relação com a meta nos murais, com as 228 fotos do álbum "Sem área";
+      - "Só as minhas fotos";
+      - os murais criados aparecem logo depois de gerar;
+      - aba Murais com um mural por vez;
+      - aba Metas com seções que abrem e fecham;
+      - tela de bloqueio em passo a passo visual;
+      - assinatura que dá para testar, sem "—" nos preços.
+    - **Regra dos murais:** cada mural usa uma área só, preferindo o subtema da meta. Foto "Sem área" nunca entra. No modo "Só as minhas", área sem foto não gera mural.
+    - **Metas concluídas não contam no limite de 3 do plano grátis.** O limite vale para as metas ativas, para não castigar quem chega lá.
+    - **Murais fixados com fotos de outra área:** são consertados uma vez, porque o erro foi do app. Continuam fixados e mantêm a frase.
+    - **Passos sem data:** ficam só dentro da própria meta, em "Suas metas". Hoje e Esta semana mostram só passos com data e hábitos. Não entra seção nova.
+    - **Tela de bloqueio:** o caminho principal é "Embaralhar fotos" com o álbum "Lumea". O atalho é opcional. O iOS não deixa app criar automação nem trocar o papel de parede sozinho.
+
 ## Em aberto
 - Verificação em duas etapas no GitHub da Vanessa e na conta da Apple do namorado (ela adiou em 12/12/2026).
 - Ícone do app (hoje vazio): esboços para a Vanessa aprovar antes da loja.
