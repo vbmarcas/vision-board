@@ -50,16 +50,10 @@ struct GoalsView: View {
                     .padding(.horizontal, 4)
                     .padding(.bottom, 4)
 
-                    TodayActionsSection().padding(.horizontal, 2)
-                    WeekCards(onReview: review, onPlan: planNew).padding(.top, 14)
-
-                    goalsTitle
-                        .padding(.top, 18)
-                        .padding(.horizontal, 2)
-                    ForEach(Array(model.goals.enumerated()), id: \.element.id) { i, goal in
-                        Button { openGoal = goal } label: { GoalRow(rank: i + 1, goal: goal) }
-                            .buttonStyle(PressStyle())
-                    }
+                    // Rodada 6b, item 50: seções que abrem e fecham (Hoje, Esta semana, Suas metas, Concluídas).
+                    GoalSections(onOpen: { openGoal = $0 }, onNewGoal: planNew).padding(.horizontal, 2)
+                    // A revisão da semana continua aqui, no fim (era o cartão de "Esta semana").
+                    WeekCards(onReview: review, onPlan: planNew).padding(.top, 18)
                 }
                 .padding(.horizontal, 18)
                 .padding(.top, 10)

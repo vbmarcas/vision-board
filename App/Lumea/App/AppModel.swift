@@ -317,6 +317,12 @@ final class AppModel {
         save()
     }
 
+    /// Marca ou desmarca um passo das seções de Metas (rodada 6b, item 50).
+    func toggle(step: GoalAgenda.Step) {
+        toggle(TodayAction(id: step.id, goalID: step.goalID, kind: step.kind == .recurring ? .recurring : .oneTime,
+                           title: step.title, subtitle: "", isDone: step.isDone))
+    }
+
     func toggleOneTime(goalID: UUID, actionID: UUID) {
         guard let gi = snapshot.goals.firstIndex(where: { $0.id == goalID }),
               let oi = snapshot.goals[gi].plan.oneTimeActions.firstIndex(where: { $0.id == actionID }) else { return }

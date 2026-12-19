@@ -465,6 +465,26 @@ TRADUCOES = {
     'Ele sai da sua lista de murais. Suas fotos continuam salvas.': 'It leaves your list of boards. Your photos stay saved.',
     'A tela de bloqueio deixa de trocar até você gerar outro mural.': 'The Lock Screen stops changing until you generate another board.',
     'Excluir': 'Delete',
+    # Rodada 6b, item 50 (AJUSTES_FOTOS_E_MURAIS.md, seção 7).
+    'Hoje · 1 passo': 'Today · 1 step',
+    'Hoje · %lld passos': 'Today · %lld steps',
+    'Esta semana · 1 passo': 'This week · 1 step',
+    'Esta semana · %lld passos': 'This week · %lld steps',
+    'Suas metas · 1': 'Your goals · 1',
+    'Suas metas · %lld': 'Your goals · %lld',
+    'Concluída · 1': 'Done · 1',
+    'Concluídas · %lld': 'Done · %lld',
+    '%lld de %lld passos': '%lld of %lld steps',
+    'Sem passos ainda': 'No steps yet',
+    'Ver todos': 'See all',
+    'Ver menos': 'See less',
+    'Amanhã': 'Tomorrow',
+    'Tudo feito por hoje.': 'All done for today.',
+    'Nenhum passo marcado para os próximos dias.': 'No steps planned for the coming days.',
+    'Nenhuma meta ainda': 'No goals yet',
+    'Crie sua primeira meta e o app monta o plano.': 'Create your first goal and the app builds the plan.',
+    'Aberta': 'Open',
+    'Fechada': 'Closed',
 }
 
 # Literais que não são texto para a pessoa (motivo ao lado).
@@ -535,5 +555,9 @@ INTEIROS = {
     'day.actionsDone', 'day.actionsTotal',
     'WeeklyReview.minutes', 'habit.done', 'habit.expected', 'times',
     'album.count', 'page + 1', 'linked.photoCount', 'selected.count', 'index + 1', 'boards.count',
-    'sorted', 'left', 'model.photosWithoutArea',
+    'sorted', 'left', 'model.photosWithoutArea', 'count.done', 'count.total',
 }
+
+# Rodada 6b, item 50: modelos de data e ids das seções de Metas.
+for _nome in ('EEEE', 'dMMMM', 'hoje', 'semana', 'metas', 'concluidas'):
+    IGNORAR[_nome] = 'nome interno (modelo de data ou id de seção)'

@@ -131,6 +131,16 @@
         }
       }
     },
+    "%lld de %lld passos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld of %lld steps"
+          }
+        }
+      }
+    },
     "%lld dias seguidos": {
       "localizations": {
         "en": {
@@ -391,6 +401,16 @@
         }
       }
     },
+    "Aberta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open"
+          }
+        }
+      }
+    },
     "Abra cada imagem, toque em ⋯ e em “Baixar imagem”.": {
       "localizations": {
         "en": {
@@ -587,6 +607,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Adjustments for next week"
+          }
+        }
+      }
+    },
+    "Amanhã": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tomorrow"
           }
         }
       }
@@ -901,6 +931,26 @@
         }
       }
     },
+    "Concluída · 1": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done · 1"
+          }
+        }
+      }
+    },
+    "Concluídas · %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done · %lld"
+          }
+        }
+      }
+    },
     "Conferimos onde cada foto combina. Mude se preferir.": {
       "localizations": {
         "en": {
@@ -1007,6 +1057,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Create a Vision Board album and add photos of you, your family and your trips."
+          }
+        }
+      }
+    },
+    "Crie sua primeira meta e o app monta o plano.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create your first goal and the app builds the plan."
           }
         }
       }
@@ -1421,6 +1481,26 @@
         }
       }
     },
+    "Esta semana · %lld passos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This week · %lld steps"
+          }
+        }
+      }
+    },
+    "Esta semana · 1 passo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This week · 1 step"
+          }
+        }
+      }
+    },
     "Está ótimo": {
       "localizations": {
         "en": {
@@ -1457,6 +1537,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Example of the Lock Screen with your board"
+          }
+        }
+      }
+    },
+    "Fechada": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Closed"
           }
         }
       }
@@ -1667,6 +1757,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Today"
+          }
+        }
+      }
+    },
+    "Hoje · %lld passos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today · %lld steps"
+          }
+        }
+      }
+    },
+    "Hoje · 1 passo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today · 1 step"
           }
         }
       }
@@ -2261,12 +2371,32 @@
         }
       }
     },
+    "Nenhum passo marcado para os próximos dias.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No steps planned for the coming days."
+          }
+        }
+      }
+    },
     "Nenhum álbum com fotos neste iPhone.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "No albums with photos on this iPhone."
+          }
+        }
+      }
+    },
+    "Nenhuma meta ainda": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No goals yet"
           }
         }
       }
@@ -3061,6 +3191,16 @@
         }
       }
     },
+    "Sem passos ainda": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No steps yet"
+          }
+        }
+      }
+    },
     "Sem área ainda": {
       "localizations": {
         "en": {
@@ -3307,6 +3447,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Your goals stay on your iPhone. The app doesn't send them anywhere."
+          }
+        }
+      }
+    },
+    "Suas metas · %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your goals · %lld"
+          }
+        }
+      }
+    },
+    "Suas metas · 1": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your goals · 1"
           }
         }
       }
@@ -3651,6 +3811,16 @@
         }
       }
     },
+    "Tudo feito por hoje.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All done for today."
+          }
+        }
+      }
+    },
     "Tudo liberado": {
       "localizations": {
         "en": {
@@ -3811,6 +3981,16 @@
         }
       }
     },
+    "Ver menos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See less"
+          }
+        }
+      }
+    },
     "Ver o passo a passo da tela de bloqueio": {
       "localizations": {
         "en": {
@@ -3827,6 +4007,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "See plans"
+          }
+        }
+      }
+    },
+    "Ver todos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See all"
           }
         }
       }

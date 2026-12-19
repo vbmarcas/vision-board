@@ -1,4 +1,5 @@
 import SwiftUI
+import LumeaCore
 
 /// Cores dos esboços aprovados (decisões 23 e 32; medidas em docs/esbocos/gerador_esbocos.py).
 enum Palette {
@@ -14,6 +15,22 @@ enum Palette {
     static let stepOff = Color(hex: 0xD3D9CF)
     static let circleOff = Color(hex: 0xB9C2B6)
     static let handle = Color(hex: 0xA9B2A6)
+
+    /// A cor de cada área, suave como o resto (rodada 6b, item 50: a faixa à esquerda dos passos e das metas).
+    static func area(_ area: LifeArea) -> Color {
+        switch area {
+        case .healthAndBody: Color(hex: 0x7FA37A)
+        case .finances: Color(hex: 0x5E8C9A)
+        case .career: Color(hex: 0x8A8478)
+        case .love: Color(hex: 0xC58B8B)
+        case .family: Color(hex: 0xC9A774)
+        case .spirituality: Color(hex: 0x9A93B8)
+        case .home: Color(hex: 0x8C9A6A)
+        case .travel: Color(hex: 0x6E9FB8)
+        case .personalGrowth: Color(hex: 0xD19A6A)
+        case .leisure: Color(hex: 0x7CB0A6)
+        }
+    }
 }
 
 extension Color {

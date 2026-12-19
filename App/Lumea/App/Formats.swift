@@ -53,6 +53,17 @@ enum Formats {
         return f.string(from: date(day)).replacingOccurrences(of: ".", with: "")
     }
 
+    /// "Quinta · 24" / "Thursday · 24" (rodada 6b, item 50: Esta semana).
+    static func weekdayAndDay(_ day: DayKey, _ language: AILanguage) -> String {
+        let name = formatter("EEEE", language).string(from: date(day)).replacingOccurrences(of: "-feira", with: "")
+        return name.prefix(1).uppercased() + name.dropFirst() + " · " + String(day.day)
+    }
+
+    /// "24 de dezembro" / "December 24".
+    static func dayAndMonth(_ day: DayKey, _ language: AILanguage) -> String {
+        formatter("dMMMM", language).string(from: date(day))
+    }
+
     /// "02/12" / "12/02".
     static func dayMonth(_ day: DayKey, _ language: AILanguage) -> String {
         formatter("ddMM", language).string(from: date(day))
