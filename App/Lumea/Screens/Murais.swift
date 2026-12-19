@@ -1,89 +1,93 @@
 import SwiftUI
+import UniformTypeIdentifiers
 import LumeaCore
 
-/// Aba Murais (decisões 37 e 38, esboço Tela9MetasPrimeiro): a inspiração.
-/// De cima para baixo: o mural do dia com a afirmação e o ritual, e "Seus murais".
-/// As ações de hoje e "Esta semana" ficam em Metas (decisão 38).
+/// Aba Murais (rodada 6b, item 48, desenho do Gerente): um mural por vez.
+/// De cima para baixo: "Murais" e o "+" (gerar novos); o carrossel, com o mural de hoje primeiro; a contagem
+/// "3 de 11"; sob o mural, a área e a frase, "Editar" e "Compartilhar"; no fim, a linha da tela de bloqueio.
+/// Saíram a grade de miniaturas e "Adicionar suas fotos" (que fica em Você). Textos: seção 5 do
+/// AJUSTES_FOTOS_E_MURAIS.md.
 struct MuraisView: View {
     @Environment(AppModel.self) private var model
-    /// Foto do fim da tela (modo de demonstração): rola até "Seus murais" ao abrir.
+    /// Foto do fim da tela (modo de demonstração): sem rolagem agora, fica para a compatibilidade.
     var scrollToEnd = false
 
+    @State private var selection: UUID?
     @State private var openBoard: Board?
-    @State private var playing = false
+    @State private var editing: Board?
     @State private var showGuide = false
     @State private var showPaywall = false
-    /// "Adicionar suas fotos" (rodada 5a): o seletor do iPhone e a conferência.
-    @State private var picking = false
-    /// A tela rolou até a data passar por baixo da barra de status: aparece o fundo dela, como no iOS.
-    @State private var scrolled = false
+    @State private var boardLimit = false
+    @State private var deletedToast = false
+    @State private var saved: UUID?
 
     var body: some View {
-        // A altura da barra de status vem de fora da área que ignora o topo (lá dentro ela é zero).
+        let boards = model.carouselBoards
         GeometryReader { geo in
-            page(statusBar: geo.safeAreaInsets.top > 0 ? geo.safeAreaInsets.top : Self.windowTopInset)
-        }
-    }
-
-    @ViewBuilder
-    private func page(statusBar: CGFloat) -> some View {
-        let board = model.todayBoard
-        ScrollViewReader { proxy in
-            ScrollView(showsIndicators: false) {
-                VStack(spacing: 0) {
-                    header(board)
-                        .background {
-                            GeometryReader { geo in
-                                Color.clear.preference(key: HeaderOffsetKey.self,
-                                                       value: geo.frame(in: .named("murais")).minY)
-                            }
-                        }
-                    VStack(spacing: 14) {
-                        // O ritual só volta com as visualizações (decisão 46).
-                        if Recursos.visualizacoes {
-                            WideButton(title: "Ritual da manhã · 5 min", icon: "play.fill") { playing = true }
-                        }
-                        boardsSection.padding(.top, 10)
+            VStack(alignment: .leading, spacing: 0) {
+                HStack(alignment: .firstTextBaseline) {
+                    Text("Murais").font(Typo.serif(32)).foregroundStyle(Palette.ink)
+                    Spacer()
+                    Button(action: generate) {
+                        Image(systemName: "plus").font(.system(size: 18, weight: .regular)).foregroundStyle(Palette.ink)
+                            .frame(width: 44, height: 44).glass(Circle())
                     }
-                    .padding(.horizontal, 20)
-                    .padding(.top, 16)
-                    .padding(.bottom, Metrics.tabBarClearance)
-                    // Âncora abaixo do espaço da barra de abas: rolar até ela mostra o fim inteiro.
-                    Color.clear.frame(height: 1).id("fim")
+                    .buttonStyle(PressStyle())
+                    .accessibilityLabel(Text("Gerar novos murais"))
+                    .accessibilityIdentifier("murais.gerar")
                 }
+                .padding(.horizontal, 20)
+                .padding(.top, 8)
+                if boards.isEmpty {
+                    emptyState.padding(.horizontal, 20).padding(.top, 24)
+                    Spacer(minLength: 0)
+                } else {
+                    TabView(selection: $selection) {
+                        ForEach(boards) { board in
+                            page(board, height: max(260, geo.size.height * 0.56))
+                                .tag(Optional(board.id))
+                        }
+                    }
+                    .tabViewStyle(.page(indexDisplayMode: .never))
+                    let index = boards.firstIndex { $0.id == selection } ?? 0
+                    Text("\(index + 1) de \(boards.count)")
+                        .font(Typo.sans(12)).foregroundStyle(Palette.muted).monospacedDigit()
+                        .frame(maxWidth: .infinity)
+                        .accessibilityIdentifier("murais.contagem")
+                }
+                lockLine
+                    .padding(.horizontal, 20)
+                    .padding(.bottom, Metrics.tabBarClearance)
             }
-            .modifier(ScrollWatch(scrolled: $scrolled))
-            .coordinateSpace(name: "murais")
-            .onPreferenceChange(HeaderOffsetKey.self) { minY in
-                // A data fica a ~110 pt do fim do mural (470): some sob a barra de status perto de -330.
-                let now = minY < -300
-                if now != scrolled { withAnimation(.easeOut(duration: 0.15)) { scrolled = now } }
-            }
-            .task {
-                guard scrollToEnd else { return }
-                try? await Task.sleep(for: .milliseconds(200))
-                proxy.scrollTo("fim", anchor: .bottom)
-            }
-        }
-        .ignoresSafeArea(edges: .top)
-        .overlay(alignment: .top) {
-            // Fundo da barra de status só com a tela rolada (o mural do dia continua até o topo).
-            // Fundo sólido (um material ainda deixaria o texto aparecer, borrado).
-            Rectangle().fill(Palette.background)
-                .frame(height: statusBar)
-                .ignoresSafeArea(edges: .top)
-                .opacity(scrolled ? 1 : 0)
-                .allowsHitTesting(false)
         }
         .background(Palette.background)
-        .onAppear { model.recordTodayBoard() }
-        .fullScreenCover(item: $openBoard) { BoardFullView(board: $0) }
-        .fullScreenCover(isPresented: $playing) {
-            PlayerView(topic: .area(model.focusArea ?? .healthAndBody),
-                       title: String(localized: "Ritual da manhã"), length: .seven, photoKey: "dawn")
+        .overlay(alignment: .bottom) {
+            if deletedToast {
+                Text("Mural excluído.").font(Typo.sans(13, .medium)).foregroundStyle(Palette.ink)
+                    .padding(.vertical, 10).padding(.horizontal, 16).glass(Capsule())
+                    .padding(.bottom, Metrics.tabBarClearance + 40)
+                    .transition(.opacity)
+            }
         }
-        .fullScreenCover(isPresented: $showGuide) { LockGuideView() }
-        .addPhotosFlow(isPresented: $picking)
+        .onAppear {
+            model.recordTodayBoard()
+            if selection == nil || !boards.contains(where: { $0.id == selection }) { selection = boards.first?.id }
+        }
+        .onChange(of: boards.map(\.id)) { _, ids in
+            if selection == nil || !ids.contains(where: { $0 == selection }) { selection = ids.first }
+        }
+        .fullScreenCover(item: $openBoard) { BoardFullView(board: $0).environment(model) }
+        .fullScreenCover(item: $editing) { board in
+            BoardEditView(boardID: board.id, onDeleted: { showDeleted() }).environment(model)
+        }
+        .fullScreenCover(isPresented: $showGuide) { LockGuideView().environment(model) }
+        .sheet(isPresented: $boardLimit) {
+            FreeLimitSheet(kind: .boards, onPlans: {
+                boardLimit = false
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { showPaywall = true }
+            })
+            .environment(model)
+        }
         .fullScreenCover(isPresented: $showPaywall) {
             PaywallScreen(onClose: { showPaywall = false }, onFree: { showPaywall = false }, onStartTrial: {
                 showPaywall = false
@@ -93,168 +97,165 @@ struct MuraisView: View {
         }
     }
 
-    /// Altura da barra de status pela janela (reserva, se a leitura do GeometryReader vier zero).
-    private static var windowTopInset: CGFloat {
-        let window = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
-            .flatMap(\.windows).first { $0.isKeyWindow }
-        return window?.safeAreaInsets.top ?? 0
-    }
+    // MARK: - Um mural do carrossel
 
-    // MARK: - 1 · Mural do dia
-
-    private func header(_ board: Board?) -> some View {
-        ZStack(alignment: .bottom) {
-            Group {
-                if let board {
-                    Button { openBoard = board } label: {
-                        Collage(board: board, gap: 3, cornerRadius: 0, padding: 0)
+    private func page(_ board: Board, height: CGFloat) -> some View {
+        let isToday = board.id == model.todayBoard?.id
+        let area = BoardEditing.area(of: board)
+        return VStack(alignment: .leading, spacing: 10) {
+            Button { openBoard = board } label: {
+                Collage(board: board, gap: 3, cornerRadius: 0, padding: 0)
+                    .frame(maxWidth: .infinity)
+                    .frame(height: height)
+                    .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+                    .overlay(alignment: .topLeading) {
+                        if isToday {
+                            Text("Mural de hoje").font(Typo.sans(11.5, .semibold)).foregroundStyle(Palette.ink)
+                                .padding(.vertical, 6).padding(.horizontal, 12).glass(Capsule())
+                                .padding(12)
+                        }
                     }
-                    .buttonStyle(.plain)
-                    .accessibilityIdentifier("hoje.mural")
-                    .accessibilityLabel(Text("Abrir o mural do dia"))
-                } else {
-                    DemoPicture(key: "mist")
+            }
+            .buttonStyle(PressStyle())
+            .accessibilityIdentifier(isToday ? "hoje.mural" : "murais.mural")
+            .accessibilityLabel(Text("Abrir o mural do dia"))
+            Group {
+                if let area, let text = board.affirmation {
+                    Text(verbatim: model.areaName(area) + " · " + text)
+                } else if let text = board.affirmation {
+                    Text(verbatim: text)
+                } else if let area {
+                    Text(verbatim: model.areaName(area))
                 }
             }
-            .frame(height: 470)
-            LinearGradient(stops: [
-                .init(color: Palette.background.opacity(0), location: 0.40),
-                .init(color: Palette.background.opacity(0.92), location: 0.74),
-                .init(color: Palette.background, location: 0.86),
-            ], startPoint: .top, endPoint: .bottom)
-            .allowsHitTesting(false)
-            VStack(spacing: 4) {
-                Text(verbatim: Formats.weekdayDayMonth(model.today, model.language).uppercased()
-                     + " · " + String(localized: "Mural de hoje").uppercased())
-                    .font(Typo.sans(11.5, .semibold))
-                    .tracking(2)
-                    .foregroundStyle(Palette.accent)
-                    .multilineTextAlignment(.center)
-                    .lineLimit(2)
-                    .minimumScaleFactor(0.85)
-                if let text = board?.affirmation {
-                    Text(text)
-                        .font(Typo.serifItalic(25))
-                        .foregroundStyle(Palette.ink)
-                        .multilineTextAlignment(.center)
-                        .lineSpacing(3)
-                }
+            .font(Typo.sans(14)).foregroundStyle(Palette.ink)
+            .lineLimit(2)
+            .fixedSize(horizontal: false, vertical: true)
+            if let area, let notice = model.photoNotice(area: area, layout: board.layout) {
+                BoardPhotoNoticeText(notice: notice, size: 12)
             }
-            .padding(.horizontal, 24)
-            .padding(.bottom, 6)
-        }
-        .frame(height: 470)
-    }
-
-    // MARK: - 2 · Seus murais
-
-    private var otherBoards: [Board] {
-        let todayID = model.todayBoard?.id
-        return model.boardsNewestFirst.filter { $0.id != todayID }
-    }
-
-    private var boardsSection: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack(alignment: .firstTextBaseline) {
-                SectionTitle(title: "Seus murais")
-                Button(action: generate) {
-                    Text("Gerar novos").capsLabel(12.5, color: Palette.accent)
-                        .frame(minHeight: 44)
-                        .contentShape(Rectangle())
+            HStack(spacing: 10) {
+                Button { editing = board } label: {
+                    actionLabel("Editar", icon: "pencil")
                 }
                 .buttonStyle(PressStyle())
-                .fixedSize()
-                .accessibilityIdentifier("murais.gerar")
+                .accessibilityIdentifier("murais.editar")
+                shareMenu(board)
             }
-            .padding(.bottom, -10)
-            let boards = otherBoards
-            if boards.isEmpty {
-                Text("Seus outros murais aparecem aqui.")
-                    .font(Typo.sans(13.5)).foregroundStyle(Palette.muted)
+        }
+        .padding(.horizontal, 20)
+        .padding(.top, 14)
+        .frame(maxHeight: .infinity, alignment: .top)
+    }
+
+    /// "Compartilhar": o mesmo de antes, Baixar (no app Fotos) e Enviar.
+    private func shareMenu(_ board: Board) -> some View {
+        Menu {
+            Button {
+                guard !model.isDemo else { return }
+                Task { if await PhotoAlbum.saveToLibrary(board) { saved = board.id } }
+            } label: {
+                if saved == board.id {
+                    Label("Salvo", systemImage: "checkmark")
+                } else {
+                    Label("Baixar", systemImage: "arrow.down.to.line")
+                }
+            }
+            ShareLink(item: BoardImage(board: board), preview: SharePreview(Text("Mural do dia"))) {
+                Label("Enviar", systemImage: "square.and.arrow.up")
+            }
+        } label: {
+            actionLabel("Compartilhar", icon: "square.and.arrow.up")
+        }
+        .accessibilityIdentifier("murais.compartilhar")
+    }
+
+    private func actionLabel(_ title: LocalizedStringKey, icon: String) -> some View {
+        HStack(spacing: 6) {
+            Image(systemName: icon).font(.system(size: 13, weight: .regular))
+            Text(title).font(Typo.sans(14, .semibold))
+        }
+        .foregroundStyle(Palette.accent)
+        .frame(maxWidth: .infinity, minHeight: 44)
+        .card()
+    }
+
+    // MARK: - Vazio e tela de bloqueio
+
+    private var emptyState: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Nenhum mural ainda").font(Typo.sans(17, .semibold)).foregroundStyle(Palette.ink)
+            if model.snapshot.goals.isEmpty {
+                Text("Crie uma meta e gere murais com as suas fotos.")
+                    .font(Typo.sans(14)).foregroundStyle(Palette.muted)
+                    .fixedSize(horizontal: false, vertical: true)
+                WideButton(title: "Criar uma meta") { model.requestedTab = .goals }
+                    .padding(.top, 8)
             } else {
-                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 4), spacing: 8) {
-                    ForEach(boards) { board in
-                        Button { openBoard = board } label: { thumbnail(board) }
-                            .buttonStyle(PressStyle())
-                            .accessibilityLabel(Text(verbatim: board.title ?? String(localized: "Mural")))
-                    }
-                }
+                Text("Gere murais a partir das suas metas.")
+                    .font(Typo.sans(14)).foregroundStyle(Palette.muted)
+                    .fixedSize(horizontal: false, vertical: true)
+                WideButton(title: "Gerar murais", icon: "sparkles") { generate() }
+                    .padding(.top, 8)
             }
-            Button { picking = true } label: {
-                HStack(spacing: 8) {
-                    Image(systemName: "photo.badge.plus").font(.system(size: 13, weight: .regular)).foregroundStyle(Palette.accent)
-                    Text("Adicionar suas fotos")
-                        .font(Typo.sans(13.5)).foregroundStyle(Palette.muted)
-                    Spacer(minLength: 0)
-                    Image(systemName: "chevron.right").font(.system(size: 12, weight: .light)).foregroundStyle(Palette.handle)
-                }
-                .frame(minHeight: 44)
-                .contentShape(Rectangle())
-            }
-            .buttonStyle(PressStyle())
-            .accessibilityIdentifier("murais.fotos")
-            Button { showGuide = true } label: {
-                HStack(spacing: 8) {
-                    Image(systemName: "lock").font(.system(size: 13, weight: .regular)).foregroundStyle(Palette.accent)
-                    Text("Tela de bloqueio ativa · \(model.rotationPool.count) murais")
-                        .font(Typo.sans(13.5)).foregroundStyle(Palette.muted)
-                    Spacer(minLength: 0)
-                    Image(systemName: "chevron.right").font(.system(size: 12, weight: .light)).foregroundStyle(Palette.handle)
-                }
-                .frame(minHeight: 44)
-                .contentShape(Rectangle())
-            }
-            .buttonStyle(PressStyle())
-            .accessibilityIdentifier("murais.bloqueio")
         }
     }
 
-    private func thumbnail(_ board: Board) -> some View {
-        Collage(board: board, gap: 2, cornerRadius: 12, padding: 0)
-            .frame(height: 92)
-            .overlay(alignment: .topTrailing) {
-                if board.isPinned {
-                    Image(systemName: "pin")
-                        .font(.system(size: 10, weight: .regular))
-                        .foregroundStyle(Palette.ink)
-                        .frame(width: 22, height: 22)
-                        .glass(Circle())
-                        .padding(5)
-                        .accessibilityLabel(Text("Fixado"))
+    /// A linha pequena do fim, com o plural certo (1 mural / N murais).
+    private var lockLine: some View {
+        let count = model.rotationPool.count
+        return Button { showGuide = true } label: {
+            HStack(spacing: 8) {
+                Image(systemName: "lock").font(.system(size: 12, weight: .regular)).foregroundStyle(Palette.accent)
+                Group {
+                    if count == 0 {
+                        Text("Tela de bloqueio: nenhum mural ainda")
+                    } else if count == 1 {
+                        Text("Tela de bloqueio ativa · 1 mural")
+                    } else {
+                        Text("Tela de bloqueio ativa · \(count) murais")
+                    }
                 }
+                .font(Typo.sans(12.5)).foregroundStyle(Palette.muted)
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.right").font(.system(size: 11, weight: .light)).foregroundStyle(Palette.handle)
             }
+            .frame(minHeight: 44)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(PressStyle())
+        .accessibilityIdentifier("murais.bloqueio")
     }
 
     // MARK: - Ações
 
+    /// "+": gerar novos. No grátis, a folha do limite antes da assinatura (item 49).
     private func generate() {
         guard model.canGenerateBoards else {
-            showPaywall = true
+            boardLimit = true
             return
         }
+        let before = Set(model.snapshot.boards.map(\.id))
         withAnimation(.easeOut(duration: 0.2)) { model.generateBoards() }
+        if let first = model.carouselBoards.first(where: { !before.contains($0.id) }) { selection = first.id }
+    }
+
+    private func showDeleted() {
+        withAnimation(.easeOut(duration: 0.2)) { deletedToast = true }
+        Task {
+            try? await Task.sleep(for: .seconds(1.8))
+            withAnimation(.easeIn(duration: 0.2)) { deletedToast = false }
+        }
     }
 }
 
-/// Posição do mural do dia dentro da rolagem (para o fundo da barra de status).
-private struct HeaderOffsetKey: PreferenceKey {
-    static let defaultValue: CGFloat = 0
-    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) { value = nextValue() }
-}
+/// A imagem do mural para "Enviar", feita só quando ela escolhe enviar.
+private struct BoardImage: Transferable {
+    let board: Board
 
-/// No iOS 18, a rolagem também diz direto quanto rolou (reforço da leitura pela posição do mural).
-private struct ScrollWatch: ViewModifier {
-    @Binding var scrolled: Bool
-
-    func body(content: Content) -> some View {
-        if #available(iOS 18.0, *) {
-            content.onScrollGeometryChange(for: Bool.self) { geo in
-                geo.contentOffset.y + geo.contentInsets.top > 300
-            } action: { _, now in
-                if now != scrolled { scrolled = now }
-            }
-        } else {
-            content
+    static var transferRepresentation: some TransferRepresentation {
+        DataRepresentation(exportedContentType: .jpeg) { item in
+            await MainActor.run { PhotoAlbum.render(item.board)?.jpegData(compressionQuality: 0.9) } ?? Data()
         }
     }
 }

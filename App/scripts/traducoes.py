@@ -136,7 +136,6 @@ TRADUCOES = {
     # PROVISÓRIO (decisão 36), para o Redator revisar
 
     # Hoje e mural aberto
-    'Ritual da manhã · 5 min': 'Morning ritual · 5 min',
     'Ritual da manhã': 'Morning ritual',
     'Nada para hoje. Aproveite o dia.': 'Nothing for today. Enjoy your day.',
     'Abrir o mural do dia': "Open today's board",
@@ -165,7 +164,6 @@ TRADUCOES = {
     'Correr 5 km': 'Run 5 km',
 
     # Murais e guia da tela de bloqueio
-    'Gerar novos': 'Make new',
     'Foco: %@': 'Focus: %@',
     'Seus murais trocando na tela de bloqueio': 'Your boards rotating on your Lock Screen',
     'Segure o dedo na tela de bloqueio': 'Touch and hold your Lock Screen',
@@ -267,8 +265,6 @@ TRADUCOES = {
     'meta ou ação': 'goal or action',
     'feita nesta semana': 'done this week',
     '%@ · %lld min': '%@ · %lld min',
-    'Seus murais': 'Your boards',
-    'Seus outros murais aparecem aqui.': 'Your other boards show up here.',
     'Tela de bloqueio ativa · %lld murais': 'Lock Screen on · %lld boards',
     'Como foi a sua semana': 'How your week went',
     'Pelo que você marcou em cada meta.': 'Based on what you checked off for each goal.',
@@ -402,9 +398,7 @@ TRADUCOES = {
     'Para usar só as suas, mude em Você → Suas fotos.': 'To use only yours, change it in You → Your photos.',
     'Editar mural': 'Edit board',
     'Toque em uma foto para trocar.': 'Tap a photo to change it.',
-    'Trocar a foto %lld': 'Change photo %lld',
     'Frase': 'Phrase',
-    'Escreva a frase do mural': 'Write the phrase for your board',
     'Pronto': 'Done',
     'Escolha uma foto': 'Choose a photo',
     'Criando seus murais…': 'Creating your boards…',
@@ -438,11 +432,39 @@ TRADUCOES = {
     'Você ainda não tem fotos de %@. Importe um álbum para montar este mural.': "You don't have photos for %@ yet. Import an album to build this board.",
     # Rodada 6b, item 49 (AJUSTES_FOTOS_E_MURAIS.md, seção 6).
     'Seu plano grátis chegou a 3 metas.': 'Your free plan has reached 3 goals.',
-    'Seu plano grátis tem 1 mural.': 'Your free plan has 1 board.',
     'Ver planos': 'See plans',
     'Não foi possível carregar os preços agora.': "We couldn't load the prices right now.",
     'Confira sua conexão. Você pode continuar no plano grátis.': 'Check your connection. You can continue on the free plan.',
     'Tentar de novo': 'Try again',
+    # Rodada 6b, item 48 (AJUSTES_FOTOS_E_MURAIS.md, seção 5).
+    'Seu plano grátis tem 1 mural': 'Your free plan has 1 board',
+    'Para criar mais murais, assine o plano completo. Teste grátis por 7 dias.': 'To create more boards, get the full plan. Free for 7 days.',
+    'Murais': 'Boards',
+    'Gerar novos murais': 'Generate new boards',
+    '%lld de %lld': '%lld of %lld',
+    'Compartilhar': 'Share',
+    'Nenhum mural ainda': 'No boards yet',
+    'Crie uma meta e gere murais com as suas fotos.': 'Create a goal and generate boards with your photos.',
+    'Criar uma meta': 'Create a goal',
+    'Gere murais a partir das suas metas.': 'Generate boards from your goals.',
+    'Gerar murais': 'Generate boards',
+    'Tela de bloqueio: nenhum mural ainda': 'Lock Screen: no boards yet',
+    'Tela de bloqueio ativa · 1 mural': 'Lock Screen on · 1 board',
+    'Tela de bloqueio ativa · %lld murais': 'Lock Screen on · %lld boards',
+    'Mural excluído.': 'Board deleted.',
+    'Mural atualizado.': 'Board updated.',
+    'Trocar esta foto': 'Change this photo',
+    'Trocar frase': 'Change phrase',
+    'Sugestões para %@': 'Suggestions for %@',
+    'Escrever a minha': 'Write my own',
+    'Sua frase': 'Your phrase',
+    'Usar esta frase': 'Use this phrase',
+    'Trocar todas as fotos': 'Change all photos',
+    'Escolhemos outras fotos da área %@.': 'We pick other photos from %@.',
+    'Excluir este mural': 'Delete this board',
+    'Ele sai da sua lista de murais. Suas fotos continuam salvas.': 'It leaves your list of boards. Your photos stay saved.',
+    'A tela de bloqueio deixa de trocar até você gerar outro mural.': 'The Lock Screen stops changing until you generate another board.',
+    'Excluir': 'Delete',
 }
 
 # Literais que não são texto para a pessoa (motivo ao lado).

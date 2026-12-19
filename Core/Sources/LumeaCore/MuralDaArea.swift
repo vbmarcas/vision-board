@@ -122,3 +122,88 @@ public enum BoardPhotoNotice: Sendable, Equatable {
     /// "Você ainda não tem fotos de {área}. Importe um álbum para montar este mural." (o mural não é criado)
     case noPhotos(LifeArea)
 }
+
+/// Editar um mural (rodada 6b, item 48): trocar uma foto, a frase, todas as fotos e excluir.
+/// As fotos que podem entrar seguem a regra do item 47: só da área do mural, pelo catálogo da escolha dela
+/// ("Só as minhas fotos" não tem as do pacote). "Sem área" nunca.
+public enum BoardEditing {
+    /// A área do mural (a salva ou, em mural antigo, a deduzida).
+    public static func area(of board: Board, library: PersonalizationLibrary = .bundled) -> LifeArea? {
+        board.area ?? AreaBoards.inferArea(of: board, library: library)
+    }
+
+    /// As fotos que podem ir para o quadro `index`: da área do mural, fora as que já estão nele (com
+    /// "Só as minhas" e poucas fotos, as do mural também valem, para poder repetir).
+    public static func choices(for board: Board, at index: Int, catalog: PhotoCatalog) -> [String] {
+        guard board.photos.indices.contains(index), let area = area(of: board) else { return [] }
+        let all = catalog.photos(in: area).map(\.id)
+        let inBoard = Set(board.photos.map(\.id))
+        let fresh = all.filter { !inBoard.contains($0) }
+        if fresh.isEmpty && catalog.repeatsToFill { return all.filter { $0 != board.photos[index].id } }
+        return fresh
+    }
+
+    /// Troca a foto do quadro; uma foto que não pode entrar (outra área, fora do catálogo) não muda nada.
+    public static func replacingPhoto(_ board: Board, at index: Int, with photoID: String, catalog: PhotoCatalog) -> Board {
+        guard let area = area(of: board), choices(for: board, at: index, catalog: catalog).contains(photoID) else { return board }
+        var board = board
+        board.area = area
+        board.photos[index] = PhotoRef(id: photoID, area: area)
+        return board
+    }
+
+    /// A frase do mural, sem espaços nas pontas; vazia tira a frase.
+    public static func settingAffirmation(_ board: Board, _ text: String) -> Board {
+        var board = board
+        let clean = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        board.affirmation = clean.isEmpty ? nil : clean
+        return board
+    }
+
+    /// "Trocar frase": as frases da biblioteca da área (as das receitas das metas dela primeiro), sem a atual.
+    public static func phraseSuggestions(for board: Board, goals: [Goal], language: AILanguage,
+                                         library: PersonalizationLibrary = .bundled) -> [String] {
+        guard let area = area(of: board, library: library) else { return [] }
+        let lib = library.area(area)
+        var texts: [LocalizedText] = []
+        for goal in GoalRanking.ordered(goals.filter { $0.area == area }) {
+            texts += Personalization.chooseRecipe(tokens: TextMatch.tokens(goal.text), in: lib).recipe.affirmations
+        }
+        texts += library.generalAffirmations[area] ?? []
+        texts += AffirmationLibrary.affirmations(for: area)
+        var result: [String] = []
+        for text in texts.map(language.pick) where text != board.affirmation && !result.contains(text) {
+            result.append(text)
+        }
+        return result
+    }
+
+    /// "Trocar todas as fotos": outras fotos da área, as que não estavam no mural primeiro. `nil` quando a
+    /// área não tem fotos para encher o mural.
+    public static func remountingAll(_ board: Board, catalog: PhotoCatalog, seed: UInt64) -> Board? {
+        guard let area = area(of: board) else { return nil }
+        let n = board.layout.photoCount
+        let current = Set(board.photos.map(\.id))
+        var random = SeededRandom(seed: seed)
+        var fresh = catalog.photos(in: area).map(\.id).filter { !current.contains($0) }
+        var old = catalog.photos(in: area).map(\.id).filter { current.contains($0) }
+        fresh.shuffle(using: &random)
+        old.shuffle(using: &random)
+        var picks = Array((fresh + old).prefix(n))
+        if picks.count < n && catalog.repeatsToFill && !picks.isEmpty {
+            let base = picks
+            while picks.count < n { picks.append(base[picks.count % base.count]) }
+        }
+        guard picks.count == n else { return nil }
+        var board = board
+        board.area = area
+        board.photos = picks.map { PhotoRef(id: $0, area: area) }
+        return board
+    }
+
+    /// "Excluir este mural". Pode ser o único: aí a tela de bloqueio para de trocar até ela gerar outro.
+    /// As fotos dela não saem do app.
+    public static func deleting(_ id: UUID, from boards: [Board]) -> [Board] {
+        boards.filter { $0.id != id }
+    }
+}

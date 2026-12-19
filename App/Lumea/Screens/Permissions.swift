@@ -191,19 +191,25 @@ struct FreeLimitSheet: View {
             Group {
                 switch kind {
                 case .goals: Text("Seu plano grátis chegou a 3 metas.")
-                case .boards: Text("Seu plano grátis tem 1 mural.")
+                case .boards: Text("Seu plano grátis tem 1 mural")
                 }
             }
             .font(Typo.serif(23)).foregroundStyle(Palette.ink)
             .fixedSize(horizontal: false, vertical: true)
             .padding(.top, 30)
+            if kind == .boards {
+                // Seção 5 do AJUSTES_FOTOS_E_MURAIS.md (o "+" da aba Murais).
+                Text("Para criar mais murais, assine o plano completo. Teste grátis por 7 dias.")
+                    .font(Typo.sans(14)).foregroundStyle(Palette.muted)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
             WideButton(title: "Ver planos", action: onPlans)
                 .accessibilityIdentifier("limite.planos")
             TextLink(title: "Agora não") { dismiss() }
         }
         .padding(.horizontal, 22)
         .frame(maxHeight: .infinity, alignment: .top)
-        .presentationDetents([.height(250)])
+        .presentationDetents([.height(kind == .boards ? 300 : 250)])
         .presentationDragIndicator(.visible)
         .presentationCornerRadius(30)
         .presentationBackground(Palette.background)

@@ -257,7 +257,9 @@ final class AppModel {
 
     // MARK: - Mural do dia (DailyBoardEngine)
 
-    var rotationPool: [Board] { Entitlements.boardsInDailyRotation(plan: plan, boards: snapshot.boards) }
+    var rotationPool: [Board] {
+        Entitlements.boardsInDailyRotation(plan: plan, boards: snapshot.boards, choice: snapshot.settings.boardPhotos)
+    }
 
     var todayBoard: Board? {
         DailyBoardEngine.resolve(on: today, pool: rotationPool, goals: snapshot.goals, log: snapshot.log).result.board
@@ -481,27 +483,75 @@ final class AppModel {
 
     // MARK: - Editar um mural (rodada 6b, item 45)
 
-    /// As fotos que podem ir para um quadro da área (as do pacote e as da pessoa, ou só as dela).
-    func editChoices(for area: LifeArea) -> [String] { boardCatalog.photos(in: area).map(\.id) }
+    // Rodada 6b, item 48: as regras ficam no Core (`BoardEditing`); aqui, salvar sozinho e avisar o widget.
+
+    /// As fotos que podem ir para o quadro `index` do mural (só da área dele, pela escolha "Fotos dos murais").
+    func editChoices(forBoard id: UUID, at index: Int) -> [String] {
+        guard let board = snapshot.boards.first(where: { $0.id == id }) else { return [] }
+        let catalog = BoardEditing.area(of: board).map {
+            AreaBoards.catalog(area: $0, goals: snapshot.goals, source: catalog)
+        } ?? boardCatalog
+        return BoardEditing.choices(for: board, at: index, catalog: catalog)
+    }
 
     func replacePhoto(inBoard id: UUID, at index: Int, with photoID: String) {
-        guard !isDemo, let b = snapshot.boards.firstIndex(where: { $0.id == id }),
-              snapshot.boards[b].photos.indices.contains(index) else { return }
-        let area = snapshot.boards[b].photos[index].area
-        snapshot.boards[b].photos[index] = PhotoRef(id: photoID, area: area)
-        save()
-        publishForWidgets()
+        guard let board = snapshot.boards.first(where: { $0.id == id }) else { return }
+        let catalog = BoardEditing.area(of: board).map {
+            AreaBoards.catalog(area: $0, goals: snapshot.goals, source: catalog)
+        } ?? boardCatalog
+        updateBoard(BoardEditing.replacingPhoto(board, at: index, with: photoID, catalog: catalog))
     }
 
     /// A frase do mural; vazia tira a frase.
     func setAffirmation(_ text: String, ofBoard id: UUID) {
-        guard !isDemo, let b = snapshot.boards.firstIndex(where: { $0.id == id }) else { return }
-        let clean = text.trimmingCharacters(in: .whitespacesAndNewlines)
-        let value = clean.isEmpty ? nil : clean
-        guard snapshot.boards[b].affirmation != value else { return }
-        snapshot.boards[b].affirmation = value
+        guard let board = snapshot.boards.first(where: { $0.id == id }) else { return }
+        updateBoard(BoardEditing.settingAffirmation(board, text))
+    }
+
+    /// "Trocar frase": as frases da área do mural.
+    func phraseSuggestions(forBoard id: UUID) -> [String] {
+        guard let board = snapshot.boards.first(where: { $0.id == id }) else { return [] }
+        return BoardEditing.phraseSuggestions(for: board, goals: snapshot.goals, language: language)
+    }
+
+    /// "Trocar todas as fotos". Devolve `false` quando a área não tem fotos para o mural.
+    @discardableResult
+    func remountBoard(_ id: UUID) -> Bool {
+        guard let board = snapshot.boards.first(where: { $0.id == id }), let area = BoardEditing.area(of: board) else { return false }
+        let catalog = AreaBoards.catalog(area: area, goals: snapshot.goals, source: catalog)
+        let seed = StableHash.fnv1a(id.uuidString + String(Date().timeIntervalSince1970))
+        guard let remounted = BoardEditing.remountingAll(board, catalog: catalog, seed: seed) else { return false }
+        updateBoard(remounted)
+        return true
+    }
+
+    /// "Excluir este mural", inclusive o único. As fotos dela continuam no app; o álbum "Lumea" não recebe
+    /// mural novo até ela gerar outro.
+    func deleteBoard(_ id: UUID) {
+        guard !isDemo, snapshot.boards.contains(where: { $0.id == id }) else { return }
+        snapshot.boards = BoardEditing.deleting(id, from: snapshot.boards)
+        recordTodayBoard()
         save()
         publishForWidgets()
+        Task { await refreshReminders() }
+    }
+
+    /// Salva o mural editado; a troca de hoje e o widget passam a usar esta versão.
+    private func updateBoard(_ board: Board) {
+        guard !isDemo, let b = snapshot.boards.firstIndex(where: { $0.id == board.id }), snapshot.boards[b] != board else { return }
+        snapshot.boards[b] = board
+        save()
+        publishForWidgets()
+    }
+
+    /// A aba Murais: o mural de hoje primeiro, depois os outros (fixados primeiro). No grátis, só os liberados.
+    var carouselBoards: [Board] {
+        let open = Set(rotationPool.map(\.id))
+        let list = boardsNewestFirst.filter { plan == .paid || open.contains($0.id) }
+        guard let today = todayBoard, let index = list.firstIndex(where: { $0.id == today.id }) else { return list }
+        var ordered = list
+        ordered.remove(at: index)
+        return [today] + ordered
     }
 
     // MARK: - Fotos da própria pessoa (rodada 5a, item 35)

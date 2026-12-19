@@ -61,6 +61,16 @@
         }
       }
     },
+    "%lld de %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld of %lld"
+          }
+        }
+      }
+    },
     "%lld de %lld ações": {
       "localizations": {
         "en": {
@@ -357,6 +367,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Today's board as an image, the size of your screen, to use as a wallpaper."
+          }
+        }
+      }
+    },
+    "A tela de bloqueio deixa de trocar até você gerar outro mural.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Lock Screen stops changing until you generate another board."
           }
         }
       }
@@ -851,6 +871,16 @@
         }
       }
     },
+    "Compartilhar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share"
+          }
+        }
+      }
+    },
     "Compra aguardando aprovação. O app libera assim que a Apple confirmar.": {
       "localizations": {
         "en": {
@@ -961,12 +991,32 @@
         }
       }
     },
+    "Criar uma meta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create a goal"
+          }
+        }
+      }
+    },
     "Crie o álbum Vision Board e junte fotos suas, da família e de viagens.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Create a Vision Board album and add photos of you, your family and your trips."
+          }
+        }
+      }
+    },
+    "Crie uma meta e gere murais com as suas fotos.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create a goal and generate boards with your photos."
           }
         }
       }
@@ -1161,6 +1211,16 @@
         }
       }
     },
+    "Ele sai da sua lista de murais. Suas fotos continuam salvas.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It leaves your list of boards. Your photos stay saved."
+          }
+        }
+      }
+    },
     "Em quanto tempo?": {
       "localizations": {
         "en": {
@@ -1291,6 +1351,16 @@
         }
       }
     },
+    "Escolhemos outras fotos da área %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We pick other photos from %@."
+          }
+        }
+      }
+    },
     "Escolher mais fotos": {
       "localizations": {
         "en": {
@@ -1301,22 +1371,22 @@
         }
       }
     },
-    "Escreva a frase do mural": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Write the phrase for your board"
-          }
-        }
-      }
-    },
     "Escreva do seu jeito. Uma frase basta.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Write it your way. One sentence is enough."
+          }
+        }
+      }
+    },
+    "Escrever a minha": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write my own"
           }
         }
       }
@@ -1357,6 +1427,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Looks great"
+          }
+        }
+      }
+    },
+    "Excluir": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete"
+          }
+        }
+      }
+    },
+    "Excluir este mural": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete this board"
           }
         }
       }
@@ -1516,7 +1606,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Make boards"
+            "value": "Generate boards"
           }
         }
       }
@@ -1531,12 +1621,12 @@
         }
       }
     },
-    "Gerar novos": {
+    "Gerar novos murais": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Make new"
+            "value": "Generate new boards"
           }
         }
       }
@@ -1547,6 +1637,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Generate others"
+          }
+        }
+      }
+    },
+    "Gere murais a partir das suas metas.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Generate boards from your goals."
           }
         }
       }
@@ -2031,6 +2131,16 @@
         }
       }
     },
+    "Mural atualizado.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Board updated."
+          }
+        }
+      }
+    },
     "Mural de hoje": {
       "localizations": {
         "en": {
@@ -2047,6 +2157,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Today's board"
+          }
+        }
+      }
+    },
+    "Mural excluído.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Board deleted."
           }
         }
       }
@@ -2127,6 +2247,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nothing for today. Enjoy your day."
+          }
+        }
+      }
+    },
+    "Nenhum mural ainda": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No boards yet"
           }
         }
       }
@@ -2417,6 +2547,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Play visualization · 3 min"
+          }
+        }
+      }
+    },
+    "Para criar mais murais, assine o plano completo. Teste grátis por 7 dias.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To create more boards, get the full plan. Free for 7 days."
           }
         }
       }
@@ -2811,16 +2951,6 @@
         }
       }
     },
-    "Ritual da manhã · 5 min": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Morning ritual · 5 min"
-          }
-        }
-      }
-    },
     "Salvar meta": {
       "localizations": {
         "en": {
@@ -3041,12 +3171,12 @@
         }
       }
     },
-    "Seu plano grátis tem 1 mural.": {
+    "Seu plano grátis tem 1 mural": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your free plan has 1 board."
+            "value": "Your free plan has 1 board"
           }
         }
       }
@@ -3071,16 +3201,6 @@
         }
       }
     },
-    "Seus murais": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your boards"
-          }
-        }
-      }
-    },
     "Seus murais trocam sozinhos. Veja o passo a passo da tela de bloqueio.": {
       "localizations": {
         "en": {
@@ -3101,16 +3221,6 @@
         }
       }
     },
-    "Seus outros murais aparecem aqui.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your other boards show up here."
-          }
-        }
-      }
-    },
     "Silêncio interior": {
       "localizations": {
         "en": {
@@ -3127,6 +3237,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Synced"
+          }
+        }
+      }
+    },
+    "Sua frase": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your phrase"
           }
         }
       }
@@ -3201,6 +3321,16 @@
         }
       }
     },
+    "Sugestões para %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suggestions for %@"
+          }
+        }
+      }
+    },
     "Só as minhas fotos": {
       "localizations": {
         "en": {
@@ -3237,6 +3367,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lock Screen on · %lld boards"
+          }
+        }
+      }
+    },
+    "Tela de bloqueio ativa · 1 mural": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lock Screen on · 1 board"
+          }
+        }
+      }
+    },
+    "Tela de bloqueio: nenhum mural ainda": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lock Screen: no boards yet"
           }
         }
       }
@@ -3461,12 +3611,32 @@
         }
       }
     },
-    "Trocar a foto %lld": {
+    "Trocar esta foto": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change photo %lld"
+            "value": "Change this photo"
+          }
+        }
+      }
+    },
+    "Trocar frase": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change phrase"
+          }
+        }
+      }
+    },
+    "Trocar todas as fotos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change all photos"
           }
         }
       }
@@ -3587,6 +3757,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "A trip just for me"
+          }
+        }
+      }
+    },
+    "Usar esta frase": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use this phrase"
           }
         }
       }

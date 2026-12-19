@@ -146,4 +146,64 @@ final class MuralDaAreaTests: XCTestCase {
         let decoded = try JSONDecoder().decode(Board.self, from: JSONSerialization.data(withJSONObject: json))
         XCTAssertNil(decoded.area)
     }
+
+    // MARK: - Editar um mural (item 48)
+
+    private func careerBoard() -> Board {
+        Board(layout: .four,
+              photos: (1...4).map { PhotoRef(id: "pack:career.study-0\($0)", area: .career) },
+              goalIDs: [], affirmation: "Eu estudo com calma.", createdOn: today, area: .career)
+    }
+
+    func testTrocarUmaFotoSoComFotoDaArea() {
+        let mine = [photo(1, .career), photo(2, .healthAndBody)]
+        let catalog = packCatalog.withUserPhotos(mine, choice: .mixed).fullCatalog(includingFaith: false)
+        let board = careerBoard()
+        let choices = BoardEditing.choices(for: board, at: 0, catalog: catalog)
+        XCTAssertEqual(choices.first, mine[0].photoID, "as dela primeiro")
+        XCTAssertFalse(choices.contains(mine[1].photoID), "nunca outra área")
+        XCTAssertFalse(choices.contains { board.photos.map(\.id).contains($0) }, "nem as que já estão no mural")
+        let edited = BoardEditing.replacingPhoto(board, at: 2, with: mine[0].photoID, catalog: catalog)
+        XCTAssertEqual(edited.photos[2], PhotoRef(id: mine[0].photoID, area: .career))
+        XCTAssertEqual(BoardEditing.replacingPhoto(board, at: 2, with: mine[1].photoID, catalog: catalog), board)
+        XCTAssertEqual(BoardEditing.replacingPhoto(board, at: 2, with: "pack:health_body.food-01", catalog: catalog), board)
+        // Só as minhas: as do pacote não são escolha.
+        let onlyMine = packCatalog.withUserPhotos(mine, choice: .onlyMine).fullCatalog(includingFaith: false)
+        XCTAssertEqual(BoardEditing.choices(for: board, at: 0, catalog: onlyMine), [mine[0].photoID])
+    }
+
+    func testTrocarAFrase() {
+        let board = careerBoard()
+        XCTAssertEqual(BoardEditing.settingAffirmation(board, "  Eu aprendo todo dia.\n").affirmation, "Eu aprendo todo dia.")
+        XCTAssertNil(BoardEditing.settingAffirmation(board, "   ").affirmation)
+        let study = Goal(area: .career, text: "Estudar para o concurso", priorityRank: 1)
+        let suggestions = BoardEditing.phraseSuggestions(for: board, goals: [study], language: .ptBR)
+        XCTAssertFalse(suggestions.isEmpty)
+        XCTAssertFalse(suggestions.contains("Eu estudo com calma."), "sem a atual")
+        XCTAssertEqual(Set(suggestions).count, suggestions.count)
+        let health = AffirmationLibrary.affirmations(for: .healthAndBody, language: .ptBR)
+        XCTAssertTrue(Set(suggestions).isDisjoint(with: health.filter {
+            !AffirmationLibrary.affirmations(for: .career, language: .ptBR).contains($0)
+        }), "só frases da área do mural")
+    }
+
+    func testTrocarTodasAsFotosEExcluir() {
+        let catalog = packCatalog.fullCatalog(includingFaith: false)
+        let board = careerBoard()
+        let remounted = try! XCTUnwrap(BoardEditing.remountingAll(board, catalog: catalog, seed: 9))
+        XCTAssertEqual(remounted.photos.count, 4)
+        XCTAssertTrue(remounted.photos.allSatisfy { $0.area == .career && $0.id.hasPrefix("pack:career.") })
+        XCTAssertTrue(Set(remounted.photos.map(\.id)).isDisjoint(with: board.photos.map(\.id)), "outras fotos")
+        XCTAssertEqual(remounted.id, board.id)
+        XCTAssertEqual(remounted.affirmation, board.affirmation)
+        // Só as minhas, com 1 foto da área: repete.
+        let one = packCatalog.withUserPhotos([photo(1, .career)], choice: .onlyMine).fullCatalog(includingFaith: false)
+        XCTAssertEqual(BoardEditing.remountingAll(board, catalog: one, seed: 1)?.photos.map(\.id),
+                       Array(repeating: photo(1, .career).photoID, count: 4))
+        let none = packCatalog.withUserPhotos([], choice: .onlyMine).fullCatalog(includingFaith: false)
+        XCTAssertNil(BoardEditing.remountingAll(board, catalog: none, seed: 1))
+        // Excluir, inclusive o único.
+        XCTAssertEqual(BoardEditing.deleting(board.id, from: [board]), [])
+        XCTAssertEqual(BoardEditing.deleting(UUID(), from: [board]), [board])
+    }
 }
