@@ -151,6 +151,32 @@ Ela instalou a rodada 6 no iPhone pelo Mac e testou. Os textos estão em `docs/c
 - **Core:** editar uma foto ou a frase, e a regra de quais fotos podem entrar, com testes.
 - **Textos:** do Redator, em `AJUSTES_FOTOS_E_MURAIS.md`, seção 5. Siga o estilo visual atual (cores, letras, cantos): só muda a organização.
 
+### Item 49 · Assinatura testável e sem "—" nos preços
+
+- **Achado dela:** ao planejar uma meta nova, abriu a tela "Começar 7 dias grátis" e ela não conseguiu ver o fluxo. Os preços apareceram como "—" ("Cobrança de —", "— por mês"): os produtos da loja não carregaram.
+- **Arquivo de teste do StoreKit:** crie `App/Lumea/Lumea.storekit`, com os mesmos ids de produto do código (anual com 7 dias grátis e mensal).
+  - Ligue o arquivo ao esquema de execução pelo Xcode (Run). Assim, quem instala pelo Mac pode "assinar" de teste, sem dinheiro e sem App Store Connect.
+  - O build de envio à Apple não usa o arquivo.
+  - Diga no relato como o Claude do Mac liga e desliga isso.
+- **Preços que não carregam:** nunca mostre "—".
+  - Mostre "Não foi possível carregar os preços agora." com "Tentar de novo", e desative o botão de assinar.
+  - Os textos são do Redator, seção 6 do `AJUSTES_FOTOS_E_MURAIS.md`.
+- **Limite do plano grátis (3 metas):** antes de abrir a assinatura, mostre uma folha curta com a linha do limite, "Ver planos" e "Agora não". Hoje a tela de assinatura abre de repente.
+  - Confira por que ela bateu no limite. Se as metas de demonstração contam como metas dela, isso é bug: elas não podem contar.
+
+### Item 50 · Aba Metas mais limpa, com seções que abrem e fecham (desenho do Gerente)
+
+- **Achado dela:** a aba entra com todas as metas de uma vez e fica poluída. Ela quer seções que abrem e fecham, mais limpas e visuais.
+- **Desenho novo, de cima para baixo:**
+  1. **Hoje (aberta):** os passos de hoje de todas as metas, numa lista de marcar, com a cor da área à esquerda. Sem passos, uma linha só do estado vazio.
+  2. **Esta semana (aberta):** os passos dos próximos 7 dias, agrupados por dia, com no máximo 5 visíveis e "Ver todos".
+  3. **Suas metas (fechada por padrão):** uma linha compacta por meta, com cor da área, título, barra de progresso e a contagem "3 de 8 passos". Tocar abre a meta, como hoje.
+  4. **Concluídas (fechada):** aparece só se existir.
+- Cada seção tem o título com a contagem (plural certo) e uma seta. O app lembra o que a pessoa deixou aberto ou fechado.
+- O botão de nova meta continua onde está. Siga o estilo visual atual.
+- **Core:** quais passos são de hoje, da semana e de depois, com testes, incluindo passos repetidos e sem data.
+- **Textos:** do Redator, seção 7 do `AJUSTES_FOTOS_E_MURAIS.md`.
+
 ### Prova da rodada 6b
 
 - Sem o Mac do GitHub, que a cobrança da conta bloqueou. Teste tudo o que der no Windows e cole o resumo do `swift test`.
