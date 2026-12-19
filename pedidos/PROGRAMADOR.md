@@ -60,7 +60,7 @@ Ela instalou a rodada 6 no iPhone pelo Mac e testou. Os textos estão em `docs/c
   - "Só as minhas fotos".
   - Ao fim da importação do álbum, mostre a linha que leva a essa troca. Ela não pode ser uma pergunta.
 - **Com "Só as minhas fotos":** os murais usam só as fotos importadas, por área.
-  - Se a área não tiver foto da pessoa, **não use foto de outra área** (achado do item 47). Mostre o aviso de poucas fotos com o botão "Importar um álbum" e, por último, o gradiente. **Nunca use as do pacote.**
+  - Se a área não tiver foto da pessoa, **não use foto de outra área** (achado do item 47). O mural da área não é criado. Mostre o aviso com o botão "Importar um álbum". **Nunca use as do pacote.**
   - Sem nenhuma foto importada, mostre o aviso e o botão "Importar um álbum". A opção não liga.
   - Com poucas fotos, o mural repete as que há, com o aviso. Use o mínimo real do mural no lugar do [conferir].
 - A escolha vale para os murais novos e para a troca do dia. Os murais que já existem são remontados na próxima troca.
@@ -95,11 +95,11 @@ Ela instalou a rodada 6 no iPhone pelo Mac e testou. Os textos estão em `docs/c
   1. O mural de uma meta só usa fotos da **área da meta**. Dentro da área, prefira o **subtema** da meta (estudo, finanças etc.).
   2. Fotos "Sem área" **nunca** entram em mural. Elas ficam em Suas fotos até a pessoa dar uma área.
   3. Com "Fotos do Lumea e as minhas": primeiro as dela da área, depois o pacote da mesma área e subtema. Nunca outra área.
-  4. Com "Só as minhas fotos": só as dela da área. Com poucas, repete. Com zero, aviso e gradiente.
+  4. Com "Só as minhas fotos": só as dela da área. Com poucas, repete. Com zero, o mural dessa área **não é criado** (nada de mural vazio ou só de gradiente). Mostre o aviso com "Importar um álbum".
   5. A Fé continua com a regra dela.
 - **Aviso:**
   - Quando o pacote completar o mural: "Poucas fotos de {área}. Completei com fotos do Lumea."
-  - No modo só as minhas: o aviso de poucas fotos que o Redator vai mandar. Ele escreve as duas versões no `AJUSTES_FOTOS_E_MURAIS.md`.
+  - No modo só as minhas: os avisos da seção 3 do `AJUSTES_FOTOS_E_MURAIS.md` (com algumas fotos e sem nenhuma).
 - **Murais que já existem:** remonte os que ficaram errados na próxima troca, ou ao abrir o app depois da atualização.
 - **Conferência:** depois de importar, a sugestão de área continua sendo só sugestão. A pessoa confirma em lote, e o "Mudar área" já existe.
 
