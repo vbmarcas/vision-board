@@ -67,6 +67,7 @@ Achado: no álbum ligado, todas as fotos apareciam como "Sem área". O app preci
 | Organizando, apoio | Pode sair desta tela. Continuamos em segundo plano. [conferir] | You can leave this screen. We keep going in the background. [conferir] |
 | Terminou | {N} fotos organizadas por área. | {N} photos sorted by area. |
 | Terminou, com sobras | {N} organizadas. {K} ficaram sem área. | {N} sorted. {K} have no area. |
+| Foto sem área, em uma só linha (pedido do Gerente) | Sem área ainda. Toque para escolher a área. | No area yet. Tap to choose one. |
 | Rótulo da foto sem área | Sem área ainda | No area yet |
 | Linha de ajuda (ao tocar na foto) | Escolha a área para ela entrar nos murais. | Choose an area so it can join your boards. |
 | Botão na foto | Mudar área | Change area |
