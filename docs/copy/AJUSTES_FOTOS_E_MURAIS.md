@@ -78,3 +78,79 @@ Achado: no álbum ligado, todas as fotos apareciam como "Sem área". O app preci
 Notas:
 - "Sem área ainda" substitui "Sem área": o "ainda" diz que é passageiro.
 - O aviso de topo e a regra "foto sem área nunca entra em mural" precisam andar juntos: sem o aviso, a pessoa não entende por que o mural ficou com poucas fotos.
+
+## 5. Aba Murais redesenhada (item 48 do Programador)
+
+Desenho: carrossel com um mural por vez (o primeiro é o "Mural de hoje"); sob cada mural, área, frase, "Editar" e "Compartilhar"; "+" no topo para gerar novos; folha de edição; a linha da tela de bloqueio vai para o fim. Sem pergunta na tela.
+
+### Carrossel e contagem
+
+| Item | PT-BR | EN |
+|---|---|---|
+| Rótulo do primeiro | Mural de hoje | Today's board |
+| Contagem | {N} de {M} | {N} of {M} |
+| Botão sob o mural | Editar | Edit |
+| Botão sob o mural | Compartilhar | Share |
+| Botão do topo (acessibilidade) | Gerar novos murais | Generate new boards |
+| Área e frase | {área} · (frase do mural) | {area} · (board phrase) |
+
+### Linha da tela de bloqueio (fim da aba, com plural)
+
+| Quantos | PT-BR | EN |
+|---|---|---|
+| 0 | Tela de bloqueio: nenhum mural ainda | Lock Screen: no boards yet |
+| 1 | Tela de bloqueio ativa · 1 mural | Lock Screen on · 1 board |
+| N | Tela de bloqueio ativa · {N} murais | Lock Screen on · {N} boards |
+
+(Usar a regra de plural do sistema; no EN, "1 board" e "{N} boards".)
+
+### Folha de edição
+
+| Item | PT-BR | EN |
+|---|---|---|
+| Título da folha | Editar mural | Edit board |
+| Dica, sob o título | Toque em uma foto para trocar. | Tap a photo to change it. |
+| Botão da foto (acessibilidade) | Trocar esta foto | Change this photo |
+| Seção da frase | Frase | Phrase |
+| Botão | Trocar frase | Change phrase |
+| Subtítulo das sugestões | Sugestões para {área} | Suggestions for {area} |
+| Opção própria | Escrever a minha | Write my own |
+| Campo (texto de exemplo) | Sua frase | Your phrase |
+| Botão do campo | Usar esta frase | Use this phrase |
+| Botão | Trocar todas as fotos | Change all photos |
+| Apoio do botão | Escolhemos outras fotos da área {área}. | We pick other photos from {area}. |
+| Botão (vermelho, fim) | Excluir este mural | Delete this board |
+| Fechar | Pronto | Done |
+| Aviso rápido após trocar | Mural atualizado. | Board updated. |
+
+### Confirmação de excluir
+
+| Item | PT-BR | EN |
+|---|---|---|
+| Título | Excluir este mural | Delete this board |
+| Texto | Ele sai da sua lista de murais. Suas fotos continuam salvas. | It leaves your list of boards. Your photos stay saved. |
+| Botão destrutivo | Excluir | Delete |
+| Botão de saída | Cancelar | Cancel |
+| Aviso rápido depois | Mural excluído. | Board deleted. |
+| Se era o único na tela de bloqueio | Este era o único mural da tela de bloqueio. Ela vai usar as fotos do álbum Lumea. [conferir] | This was the only Lock Screen board. It will use the Lumea album photos. [conferir] |
+
+### Estado vazio
+
+| Situação | PT-BR | EN |
+|---|---|---|
+| Sem murais, com metas | **Nenhum mural ainda**<br>Gere murais a partir das suas metas.<br>Botão: Gerar murais | **No boards yet**<br>Generate boards from your goals.<br>Button: Generate boards |
+| Sem murais e sem metas | **Nenhum mural ainda**<br>Crie uma meta e gere murais com as suas fotos.<br>Botão: Criar uma meta | **No boards yet**<br>Create a goal and generate boards with your photos.<br>Button: Create a goal |
+
+### Linha do plano grátis (ao tocar no "+")
+
+| Item | PT-BR | EN |
+|---|---|---|
+| Título | Seu plano grátis tem 1 mural | Your free plan has 1 board |
+| Texto | Para criar mais murais, assine o plano completo. Teste grátis por 7 dias. | To create more boards, get the full plan. Free for 7 days. |
+| Botão principal | Ver planos | See plans |
+| Botão de saída | Agora não | Not now |
+
+Notas:
+- "Gerar novos" some da tela; o "+" no topo leva ao mesmo fluxo de "Gerar murais" (seção 2).
+- O aviso de poucas fotos da área (seção 3) aparece sob o mural afetado, em letra pequena.
+- Textos "Trocar frase" usam as frases da biblioteca da área (já escritas); a frase própria não passa por sugestão.
