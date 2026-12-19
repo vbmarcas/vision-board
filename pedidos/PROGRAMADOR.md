@@ -126,6 +126,31 @@ Ela instalou a rodada 6 no iPhone pelo Mac e testou. Os textos estão em `docs/c
   - Mantenha o guia com o mínimo de passos.
 - **Atalho completo por link do iCloud:** fica para depois, porque alguém precisa criá-lo uma vez no iPhone. Anote no relato.
 
+### Item 48 · Aba Murais mais limpa, um mural por vez (desenho do Gerente)
+
+- **Achado dela:** a aba está poluída e confusa: o mural do dia, depois "Seus murais" com "Gerar novos", e uma grade de 11 miniaturas iguais.
+  - Ela quer tocar num mural e passar para o lado entre eles, editar cada um (fotos e frase) e ter a tela limpa, com um mural por vez.
+- **Desenho novo:**
+  - **Topo:** o título "Murais" e, à direita, um botão "+" para "Gerar novos".
+  - **Meio:** um carrossel de página inteira com um mural por vez, grande (perto de 70% da altura) e com cantos arredondados. A pessoa passa com o dedo para o lado.
+    - O mural de hoje vem primeiro, marcado "Mural de hoje".
+    - Embaixo do carrossel, a contagem "3 de 11", discreta.
+  - **Embaixo do mural:** a área e a frase, e duas ações: **Editar** e **Compartilhar**. Compartilhar é o mesmo menu que já existe, com Baixar e Enviar.
+  - Tocar no mural abre em tela cheia, como hoje.
+  - **Sai da aba:**
+    - a grade de miniaturas;
+    - a linha "Adicionar suas fotos", que já existe em Você;
+    - a pílula "Tela de bloqueio ativa", que vira uma linha pequena no fim da aba, com o plural certo: "1 mural" / "3 murais" (`stringsdict` ou String Catalog com plural).
+- **Editar um mural (folha):**
+  - Tocar numa foto do mural troca essa foto. A escolha vem das fotos da mesma área: as dela primeiro e o pacote, se o modo permitir (item 47).
+  - **Trocar frase:** mostra as sugestões da mesma área e uma opção de escrever a própria frase.
+  - **Trocar todas as fotos:** remonta o mural.
+  - **Excluir este mural:** pede confirmação.
+  - Salva sozinho. A troca de hoje usa a versão editada.
+- **Plano grátis (1 mural):** o carrossel mostra só o mural liberado. O "+" leva à assinatura com a linha do limite que já existe.
+- **Core:** editar uma foto ou a frase, e a regra de quais fotos podem entrar, com testes.
+- **Textos:** do Redator, em `AJUSTES_FOTOS_E_MURAIS.md`, seção 5. Siga o estilo visual atual (cores, letras, cantos): só muda a organização.
+
 ### Prova da rodada 6b
 
 - Sem o Mac do GitHub, que a cobrança da conta bloqueou. Teste tudo o que der no Windows e cole o resumo do `swift test`.
