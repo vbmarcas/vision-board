@@ -132,7 +132,7 @@ Desenho: carrossel com um mural por vez (o primeiro é o "Mural de hoje"); sob c
 | Botão destrutivo | Excluir | Delete |
 | Botão de saída | Cancelar | Cancel |
 | Aviso rápido depois | Mural excluído. | Board deleted. |
-| Se era o único na tela de bloqueio | Este era o único mural da tela de bloqueio. Ela vai usar as fotos do álbum Lumea. [conferir] | This was the only Lock Screen board. It will use the Lumea album photos. [conferir] |
+| Linha a mais, se era o único mural | A tela de bloqueio deixa de trocar até você gerar outro mural. | The Lock Screen stops changing until you generate another board. |
 
 ### Estado vazio
 
