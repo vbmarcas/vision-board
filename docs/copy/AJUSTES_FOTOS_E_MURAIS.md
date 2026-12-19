@@ -56,3 +56,24 @@ Notas:
 - Os avisos ficam em letra pequena, sob o mural ou no resultado do "Gerar murais" (seção 2).
 - No caso sem nenhuma foto, o mural não é criado vazio: o aviso e o botão ocupam o lugar dele. [conferir] com o Programador.
 - Quem quiser mais fotos da área também pode usar "Mudar área" numa foto já importada (texto em `TEXTOS_1_0_SEM_AUDIO.md`).
+
+## 4. Estados da classificação por área (fotos importadas)
+
+Achado: no álbum ligado, todas as fotos apareciam como "Sem área". O app precisa mostrar que está organizando e o que fazer com a que ficar sem área. Sem pergunta na tela.
+
+| Situação | PT-BR | EN |
+|---|---|---|
+| Organizando (durante a importação) | Organizando as fotos por área… {N} de {M} | Sorting photos by area… {N} of {M} |
+| Organizando, apoio | Pode sair desta tela. Continuamos em segundo plano. [conferir] | You can leave this screen. We keep going in the background. [conferir] |
+| Terminou | {N} fotos organizadas por área. | {N} photos sorted by area. |
+| Terminou, com sobras | {N} organizadas. {K} ficaram sem área. | {N} sorted. {K} have no area. |
+| Rótulo da foto sem área | Sem área ainda | No area yet |
+| Linha de ajuda (ao tocar na foto) | Escolha a área para ela entrar nos murais. | Choose an area so it can join your boards. |
+| Botão na foto | Mudar área | Change area |
+| Aviso no topo da lista (há fotos sem área) | {K} fotos sem área não entram nos murais. Toque em uma para escolher. | {K} photos with no area stay out of your boards. Tap one to choose. |
+| Falha na classificação | Não foi possível organizar as fotos agora. Elas continuam salvas. Tente de novo ao abrir o app. [conferir] | We couldn't sort the photos right now. They're still saved. Try again next time you open the app. [conferir] |
+| Botão da falha | Organizar de novo | Sort again |
+
+Notas:
+- "Sem área ainda" substitui "Sem área": o "ainda" diz que é passageiro.
+- O aviso de topo e a regra "foto sem área nunca entra em mural" precisam andar juntos: sem o aviso, a pessoa não entende por que o mural ficou com poucas fotos.
