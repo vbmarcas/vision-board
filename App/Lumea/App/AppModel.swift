@@ -104,6 +104,8 @@ final class AppModel {
         if subscriptions.status != nil { await subscriptions.refresh() }
         await refreshReminders()
         await saveBoardToAlbum()
+        // Por último: as fotos novas do álbum ligado podem levar alguns segundos e não atrasam o resto.
+        await syncLinkedAlbum()
     }
 
     /// Retrato do dia no App Group para o widget, e o pedido para ele se redesenhar.
@@ -359,7 +361,8 @@ final class AppModel {
     /// "Usar nos murais": guarda as fotos com a área escolhida e já põe nos murais da área (fora dos fixados).
     func addUserPhotos(_ drafts: [PhotoDraft]) {
         guard !isDemo, !drafts.isEmpty else { return }
-        let photos = drafts.map { UserPhoto(id: $0.id, area: $0.area, addedOn: today, sourceHash: $0.sourceHash) }
+        let photos = drafts.map { UserPhoto(id: $0.id, area: $0.area, addedOn: today, sourceHash: $0.sourceHash,
+                                            assetID: $0.assetID) }
         snapshot.userPhotos += photos
         snapshot.boards = UserPhotoBoards.place(photos, in: snapshot.boards)
         save()
@@ -387,6 +390,56 @@ final class AppModel {
         UserPhotoFiles.delete(id)
         save()
     }
+
+    // MARK: - Álbum ligado (rodada 6, item 41)
+
+    /// "Usar nos murais" depois de importar um álbum: o álbum fica ligado.
+    func linkAlbum(_ album: DeviceAlbum) {
+        guard !isDemo else { return }
+        snapshot.linkedAlbum = LinkedAlbum(id: album.id, title: album.title, photoCount: album.count)
+        save()
+    }
+
+    /// "Desligar": as fotos já importadas continuam no app.
+    func unlinkAlbum() {
+        guard !isDemo else { return }
+        snapshot.linkedAlbum = nil
+        save()
+    }
+
+    /// O álbum ligado (na demonstração, o de exemplo).
+    var shownLinkedAlbum: LinkedAlbum? {
+        isDemo ? (DemoLaunch.screen == .albumLinked ? LinkedAlbum(id: "demo", title: "Vision Board", photoCount: 42) : nil)
+               : snapshot.linkedAlbum
+    }
+
+    private var syncingAlbum = false
+
+    /// Ao abrir ou voltar para o app: as fotos novas do álbum ligado entram sozinhas, com a área sugerida,
+    /// sem pedir nada (só com o acesso já dado). Foto apagada do álbum não sai do app.
+    func syncLinkedAlbum() async {
+        guard !isDemo, !syncingAlbum, let linked = snapshot.linkedAlbum,
+              AlbumLibrary.access == .full || AlbumLibrary.access == .limited else { return }
+        syncingAlbum = true
+        defer { syncingAlbum = false }
+        guard let result = await AlbumImporter.importNew(albumID: linked.id, existing: snapshot.userPhotos) else { return }
+        if !result.drafts.isEmpty { addUserPhotos(result.drafts) }
+        if snapshot.linkedAlbum?.photoCount != result.album.count || snapshot.linkedAlbum?.title != result.album.title {
+            snapshot.linkedAlbum = LinkedAlbum(id: linked.id, title: result.album.title, photoCount: result.album.count)
+            save()
+        }
+    }
+
+    /// Álbuns de exemplo para as fotos das telas: capas do próprio pacote.
+    var demoAlbums: [DeviceAlbum] {
+        [DeviceAlbum(id: "demo-vb", title: "Vision Board", count: 42, coverPhotoID: PhotoSource.packPhotoID("spirituality.nature-01")),
+         DeviceAlbum(id: "demo-fam", title: demoText("Família", "Family"), count: 64,
+                     coverPhotoID: PhotoSource.packPhotoID("health_body.food-03")),
+         DeviceAlbum(id: "demo-trip", title: demoText("Viagens 2025", "Trips 2025"), count: 18,
+                     coverPhotoID: PhotoSource.packPhotoID("finances.freedom-02"))]
+    }
+
+    private func demoText(_ pt: String, _ en: String) -> String { language == .ptBR ? pt : en }
 
     /// Fotos de exemplo para as fotos das telas (modo de demonstração): fotos do próprio pacote.
     var demoUserPhotos: [PhotoDraft] {

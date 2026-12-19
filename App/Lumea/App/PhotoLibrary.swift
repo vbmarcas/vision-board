@@ -142,7 +142,12 @@ struct PhotoDraft: Identifiable, Equatable {
     let photoID: String
     var area: LifeArea?
     var sourceHash: String? = nil
+    /// O id da foto no álbum do iPhone, quando veio de "Importar um álbum" (rodada 6).
+    var assetID: String? = nil
 }
+
+/// Uma área só por foto; a conferência muda em lote (LumeaCore, rodada 6).
+extension PhotoDraft: AreaAssignable {}
 
 /// As fotos que a pessoa acabou de escolher (a tela de conferência abre com elas).
 struct PhotoDraftBatch: Identifiable {

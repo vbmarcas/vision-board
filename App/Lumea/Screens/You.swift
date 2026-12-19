@@ -11,6 +11,8 @@ struct YouView: View {
     @State private var choosingReviewDay = false
     @State private var showPhotos = false
     @State private var showCredits = false
+    @State private var showPhotoSteps = false
+    @State private var importingAlbum = false
     @Environment(\.openURL) private var openURL
 
     var body: some View {
@@ -40,11 +42,14 @@ struct YouView: View {
                         .buttonStyle(.plain)
                     // Rodada 5a: as fotos da própria pessoa (item 35).
                     Button { showPhotos = true } label: {
-                        row("photo.on.rectangle", "Suas fotos", value: photosValue, short: short)
+                        row("photo.on.rectangle", "Suas fotos", value: photosValue, last: !Recursos.visualizacoes, short: short)
                     }
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("voce.fotos")
-                    row("mic", "Minha voz", value: String(localized: "3 gravações"), last: true, short: short)
+                    // "Minha voz" volta com as visualizações (decisão 46).
+                    if Recursos.visualizacoes {
+                        row("mic", "Minha voz", value: String(localized: "3 gravações"), last: true, short: short)
+                    }
                 }
                 .padding(.horizontal, 16)
                 .card()
@@ -54,8 +59,16 @@ struct YouView: View {
                     }
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("voce.revisoes")
-                    row("icloud", "iCloud", value: CloudSync.isAvailable ? String(localized: "Sincronizado")
-                                                                         : String(localized: "Em breve"), short: short)
+                    // "iCloud · Em breve" saiu da 1.0 (decisão 46): a linha só volta quando a sincronização existir.
+                    if CloudSync.isAvailable {
+                        row("icloud", "iCloud", value: String(localized: "Sincronizado"), short: short)
+                    }
+                    // Rodada 6 (item 42): o passo a passo visual das fotos.
+                    Button { showPhotoSteps = true } label: {
+                        row("book", "Como escolher suas imagens", short: short)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("voce.passo-a-passo")
                     privacyRow
                 }
                 .padding(.horizontal, 16)
@@ -86,8 +99,10 @@ struct YouView: View {
         }
         .fullScreenCover(isPresented: $showWidgets) { HomeWidgetsPreview(showsClose: true) }
         .fullScreenCover(isPresented: $showGuide) { LockGuideView() }
-        .fullScreenCover(isPresented: $showPhotos) { UserPhotosView() }
+        .fullScreenCover(isPresented: $showPhotos) { UserPhotosView().environment(model) }
         .fullScreenCover(isPresented: $showCredits) { ImageCreditsView() }
+        .sheet(isPresented: $showPhotoSteps) { PhotoStepsView(onImport: { importingAlbum = true }).environment(model) }
+        .albumImportFlow(isPresented: $importingAlbum)
         .fullScreenCover(isPresented: $showPaywall) {
             PaywallScreen(onClose: { showPaywall = false }, onFree: { showPaywall = false },
                           onStartTrial: { showPaywall = false })
@@ -339,7 +354,7 @@ struct LockScreenPreview: View {
                     if let goal, let p = model.progress(of: goal) {
                         pill(Text(verbatim: "\(goal.shortName(model.language)) · \(Int((p * 100).rounded()))%"))
                     }
-                    pill(Text("Visualizar · 3 min"))
+                    if Recursos.visualizacoes { pill(Text("Visualizar · 3 min")) }
                 }
                 .padding(.top, 10)
                 Spacer()

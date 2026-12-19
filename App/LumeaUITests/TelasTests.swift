@@ -11,7 +11,19 @@ final class TelasTests: XCTestCase {
         "19-voce", "20-widgets", "20-widgets-escondidos", "21-tela-de-bloqueio", "21-widgets-bloqueio",
         "21-widgets-bloqueio-escondidos", "22-meta-nova-plano", "23-revisao", "24-revisao-ajustes", "25-revisao-fim",
         "26-suas-fotos-conferencia", "27-guia-fotos", "28-creditos", "29-suas-fotos", "11-mural-aberto-sem-acesso",
+        "31-albuns", "32-importando", "33-album-ligado", "34-conferencia-lote",
+        "35-passo-1", "35-passo-2", "35-passo-3", "35-passo-4", "35-passo-5",
     ]
+
+    /// Rodada 6 (uma execução de Mac, ~15 minutos no mês): só as telas que mudaram, em PT-BR nos dois aparelhos.
+    static let rodada6 = [
+        "06-afirmacao", "07-acesso-fotos", "08-lembrete", "10-murais", "12-metas", "19-voce", "20-widgets",
+        "21-tela-de-bloqueio", "21-widgets-bloqueio", "29-suas-fotos", "31-albuns", "32-importando", "33-album-ligado", "34-conferencia-lote",
+        "35-passo-1", "35-passo-2", "35-passo-3", "35-passo-4", "35-passo-5",
+    ]
+
+    /// As telas do álbum também em EN, só no iPhone grande.
+    static let rodada6EmIngles = ["31-albuns", "32-importando", "33-album-ligado", "34-conferencia-lote"]
 
     /// Rodada 5b: as telas da 4e com texto novo também em EN (o resto só em PT-BR, para poupar minutos de Mac).
     static let telasTambemEmIngles: Set<String> = [
@@ -30,9 +42,10 @@ final class TelasTests: XCTestCase {
     func testFotosDasTelas() {
         var naoAbriram: [String] = []
         let grande = !Fotos.aparelho.contains("-se")
-        var fila: [(String, Idioma)] = Self.telas.map { ($0, Idioma.ptBR) }
-        fila += Self.telas.filter(Self.telasTambemEmIngles.contains).map { ($0, Idioma.en) }
-        if grande { fila += Self.muraisDasAreas.map { ($0, Idioma.en) } }
+        // Rodada 6: a fila curta. A lista inteira (`telas`, `telasTambemEmIngles`, `muraisDasAreas`) fica para
+        // quando houver minutos de Mac.
+        var fila: [(String, Idioma)] = Self.rodada6.map { ($0, Idioma.ptBR) }
+        if grande { fila += Self.rodada6EmIngles.map { ($0, Idioma.en) } }
         for (tela, idioma) in fila {
             do {
                 let app = XCUIApplication()

@@ -237,8 +237,10 @@ struct GoalDetailView: View {
                             .card()
                         }
                         HStack(spacing: 10) {
-                            WideButton(title: "Ouvir 7 min", icon: "play.fill", style: .outline, height: 48, fontSize: 12.5) {
-                                playing = true
+                            if Recursos.visualizacoes {
+                                WideButton(title: "Ouvir 7 min", icon: "play.fill", style: .outline, height: 48, fontSize: 12.5) {
+                                    playing = true
+                                }
                             }
                             WideButton(title: "Gerar murais", icon: "sparkles", style: .outline, height: 48, fontSize: 12.5) {
                                 generating = true

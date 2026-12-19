@@ -67,10 +67,12 @@ public struct AppSnapshot: Codable, Sendable, Equatable {
     public var lastGeneration: DayKey?
     /// Fotos da própria pessoa (rodada 5a). As imagens ficam em arquivos do app; aqui só id e área.
     public var userPhotos: [UserPhoto]
+    /// O álbum do iPhone ligado ao app (rodada 6): as fotos novas dele entram sozinhas.
+    public var linkedAlbum: LinkedAlbum?
 
     public init(dreams: [Dream] = [], goals: [Goal] = [], boards: [Board] = [], log: DailyBoardLog = DailyBoardLog(),
                 focus: FocusSchedule = FocusSchedule(), settings: AppSettings = AppSettings(), lastGeneration: DayKey? = nil,
-                userPhotos: [UserPhoto] = []) {
+                userPhotos: [UserPhoto] = [], linkedAlbum: LinkedAlbum? = nil) {
         self.schemaVersion = Self.schemaVersion
         self.dreams = dreams
         self.goals = goals
@@ -80,10 +82,11 @@ public struct AppSnapshot: Codable, Sendable, Equatable {
         self.settings = settings
         self.lastGeneration = lastGeneration
         self.userPhotos = userPhotos
+        self.linkedAlbum = linkedAlbum
     }
 
     private enum CodingKeys: String, CodingKey {
-        case schemaVersion, dreams, goals, boards, log, focus, settings, lastGeneration, userPhotos
+        case schemaVersion, dreams, goals, boards, log, focus, settings, lastGeneration, userPhotos, linkedAlbum
     }
 
     public init(from decoder: Decoder) throws {
@@ -97,6 +100,7 @@ public struct AppSnapshot: Codable, Sendable, Equatable {
         settings = try c.decodeIfPresent(AppSettings.self, forKey: .settings) ?? AppSettings()
         lastGeneration = try c.decodeIfPresent(DayKey.self, forKey: .lastGeneration)
         userPhotos = try c.decodeIfPresent([UserPhoto].self, forKey: .userPhotos) ?? []
+        linkedAlbum = try c.decodeIfPresent(LinkedAlbum.self, forKey: .linkedAlbum)
     }
 
     /// Lê o pacote salvo. Dado ilegível nunca falha calado: devolve `.unreadable` e o app começa limpo

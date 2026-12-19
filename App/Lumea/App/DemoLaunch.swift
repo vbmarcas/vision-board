@@ -52,6 +52,23 @@ enum DemoScreen: String, CaseIterable {
     case areaGrowth = "30-mural-personal_growth"
     case areaLeisure = "30-mural-leisure"
 
+    // Rodada 6: importar um álbum e o passo a passo visual.
+    case albums = "31-albuns"
+    case albumImporting = "32-importando"
+    case albumLinked = "33-album-ligado"
+    case batchReview = "34-conferencia-lote"
+    case step1 = "35-passo-1"
+    case step2 = "35-passo-2"
+    case step3 = "35-passo-3"
+    case step4 = "35-passo-4"
+    case step5 = "35-passo-5"
+
+    /// A tela do passo a passo das fotos 35-passo-N (0 a 4).
+    var stepIndex: Int? {
+        guard rawValue.hasPrefix("35-passo-"), let n = Int(rawValue.dropFirst("35-passo-".count)) else { return nil }
+        return n - 1
+    }
+
     /// A área das fotos 30-mural-<área>.
     var area: LifeArea? {
         guard rawValue.hasPrefix("30-mural-") else { return nil }

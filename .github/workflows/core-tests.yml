@@ -11,6 +11,8 @@ on:
     paths:
       - "Core/**"
       - ".github/**"
+      # O teste do pacote de imagens (PacoteRealTests) lê o manifest e a pasta das fotos do app.
+      - "App/Lumea/Resources/Imagens/**"
   workflow_dispatch:
 
 concurrency:

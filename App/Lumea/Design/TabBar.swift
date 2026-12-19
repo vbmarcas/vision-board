@@ -1,4 +1,5 @@
 import SwiftUI
+import LumeaCore
 
 /// As 4 abas (decisão 38): Metas · Murais · Ouvir · Você. O app abre em Metas.
 enum AppTab: String, CaseIterable, Identifiable {
@@ -21,6 +22,9 @@ enum AppTab: String, CaseIterable, Identifiable {
     }
 
     var id: String { rawValue }
+
+    /// As abas que aparecem: sem as visualizações (1.0, decisão 46), Metas · Murais · Você.
+    static var visible: [AppTab] { allCases.filter { $0 != .listen || Recursos.visualizacoes } }
 
     var title: LocalizedStringKey {
         switch self {
@@ -47,7 +51,7 @@ struct FloatingTabBar: View {
 
     var body: some View {
         HStack(spacing: 0) {
-            ForEach(AppTab.allCases) { tab in
+            ForEach(AppTab.visible) { tab in
                 let active = tab == selection
                 Button {
                     selection = tab

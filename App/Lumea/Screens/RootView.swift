@@ -41,6 +41,11 @@ struct MainView: View {
         self.scrollToEnd = scrollToEnd
     }
 
+    /// O passo a passo das fotos aparece sozinho uma vez, depois do primeiro mural (rodada 6, item 42).
+    @AppStorage("lumea.passoAPassoFotosSugerido") private var stepsSuggested = false
+    @State private var showSteps = false
+    @State private var importingAlbum = false
+
     var body: some View {
         ZStack(alignment: .bottom) {
             Group {
@@ -59,6 +64,16 @@ struct MainView: View {
         .onChange(of: model.requestedTab) { _, _ in takeRequestedTab() }
         .background(Palette.background.ignoresSafeArea())
         .ignoresSafeArea(.keyboard)
+        .task {
+            guard !model.isDemo, !stepsSuggested, !model.snapshot.boards.isEmpty else { return }
+            stepsSuggested = true
+            try? await Task.sleep(nanoseconds: 800_000_000)
+            showSteps = true
+        }
+        .sheet(isPresented: $showSteps) {
+            PhotoStepsView(onImport: { importingAlbum = true }, suggestion: true).environment(model)
+        }
+        .albumImportFlow(isPresented: $importingAlbum)
     }
 
     private func takeRequestedTab() {
@@ -110,9 +125,18 @@ struct DemoScreenView: View {
         case .reviewAdjust: WeeklyReviewFlow(start: .adjust, motive: "tempo")
         case .reviewDone: WeeklyReviewFlow(start: .done)
         case .photoReview: PhotoReviewView(drafts: model.demoUserPhotos)
-        case .photoGuide: PhotoGuideView(onAdd: {})  // botoes.py: só a foto 27
+        case .photoGuide: PhotoStepsView(onImport: {})  // botoes.py: só a foto 27
         case .credits: ImageCreditsView()
         case .userPhotos: UserPhotosView()
+        case .albums: AlbumImportView(demo: .list)
+        case .albumImporting: AlbumImportView(demo: .importing(done: 12, total: 42))
+        case .albumLinked: UserPhotosView()
+        case .batchReview:
+            let drafts = model.demoUserPhotos
+            PhotoReviewView(drafts: drafts, album: model.demoAlbums.first, selecting: true,
+                            selected: Set([drafts[0].id, drafts[2].id]))
+        case .step1, .step2, .step3, .step4, .step5:
+            PhotoStepsView(onImport: {}, start: screen.stepIndex ?? 0)  // botoes.py: só as fotos 35
         case .boardOpenNoAccess:
             if let board = model.todayBoard { BoardFullView(board: board, download: .refused) }
         case .areaHealth, .areaFinances, .areaCareer, .areaLove, .areaFamily, .areaSpirituality, .areaHome,

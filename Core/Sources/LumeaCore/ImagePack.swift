@@ -190,12 +190,15 @@ public struct UserPhoto: Codable, Sendable, Equatable, Identifiable {
     public var addedOn: DayKey
     /// Marca do arquivo original escolhido, para avisar quando a mesma foto é escolhida de novo.
     public var sourceHash: String?
+    /// O id da foto no álbum do iPhone, quando veio de um álbum importado (rodada 6).
+    public var assetID: String?
 
-    public init(id: UUID = UUID(), area: LifeArea?, addedOn: DayKey, sourceHash: String? = nil) {
+    public init(id: UUID = UUID(), area: LifeArea?, addedOn: DayKey, sourceHash: String? = nil, assetID: String? = nil) {
         self.id = id
         self.area = area
         self.addedOn = addedOn
         self.sourceHash = sourceHash
+        self.assetID = assetID
     }
 
     public var photoID: String { PhotoSource.userPhotoID(id) }

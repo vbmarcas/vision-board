@@ -74,9 +74,9 @@ targets:
         CFBundleURLTypes:
           - CFBundleURLName: $(PRODUCT_BUNDLE_IDENTIFIER)
             CFBundleURLSchemes: [lumea]
-        # Textos dos avisos do sistema (docs/copy/TEXTOS_ACESSOS.md; o inglês fica em InfoPlist.xcstrings).
-        NSPhotoLibraryUsageDescription: "O Lumea cria um álbum com os seus murais para que o iPhone troque a imagem da tela de bloqueio. O app só mexe nesse álbum."
-        NSPhotoLibraryAddUsageDescription: "O Lumea cria um álbum com os seus murais para que o iPhone troque a imagem da tela de bloqueio. O app só mexe nesse álbum."
+        # Textos dos avisos do sistema (docs/copy/TEXTOS_1_0_SEM_AUDIO.md, R19; o inglês fica em InfoPlist.xcstrings).
+        NSPhotoLibraryUsageDescription: "O Lumea lê o álbum que você escolher, para usar essas fotos nos seus murais, e cria o álbum “Lumea” com os murais para a tela de bloqueio. O app não envia nada para fora do iPhone."
+        NSPhotoLibraryAddUsageDescription: "O Lumea lê o álbum que você escolher, para usar essas fotos nos seus murais, e cria o álbum “Lumea” com os murais para a tela de bloqueio. O app não envia nada para fora do iPhone."
 
   LumeaWidget:
     type: app-extension

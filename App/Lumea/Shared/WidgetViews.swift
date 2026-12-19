@@ -71,8 +71,14 @@ struct FocusWidgetView: View {
                     OpenAppHint()
                 }
                 Spacer(minLength: 0)
-                Label { Text("Visualizar 3 min") } icon: { Image(systemName: "play.fill") }
-                    .font(Typo.sans(11.5, .semibold)).foregroundStyle(Palette.accent)
+                // Sem as visualizações (1.0, R19): "Passo de hoje", que abre Metas.
+                if Recursos.visualizacoes {
+                    Label { Text("Visualizar 3 min") } icon: { Image(systemName: "play.fill") }
+                        .font(Typo.sans(11.5, .semibold)).foregroundStyle(Palette.accent)
+                } else {
+                    Label { Text("Passo de hoje") } icon: { Image(systemName: "checkmark.circle") }
+                        .font(Typo.sans(11.5, .semibold)).foregroundStyle(Palette.accent)
+                }
             }
             .padding(14)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)

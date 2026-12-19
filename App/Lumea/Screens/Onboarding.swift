@@ -501,8 +501,13 @@ struct FirstAffirmationScreen: View {
                 .padding(.horizontal, 30)
                 Spacer(minLength: 0)
                 VStack(spacing: 6) {
-                    WideButton(title: "Ouvir visualização · 3 min", icon: "play.fill") { showPlayer = true }
-                    TextLink(title: "Ouvir depois", color: .white, action: onContinue)
+                    if Recursos.visualizacoes {
+                        WideButton(title: "Ouvir visualização · 3 min", icon: "play.fill") { showPlayer = true }
+                        TextLink(title: "Ouvir depois", color: .white, action: onContinue)
+                    } else {
+                        // 1.0 sem visualizações (R19): um botão só.
+                        WideButton(title: "Continuar", action: onContinue)
+                    }
                 }
                 .padding(.horizontal, Metrics.screenPadding)
                 .padding(.bottom, Metrics.bottomExtra)

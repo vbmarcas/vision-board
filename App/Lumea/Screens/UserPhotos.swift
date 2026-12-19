@@ -2,7 +2,8 @@ import SwiftUI
 import PhotosUI
 import LumeaCore
 
-/// Fotos da própria pessoa nos murais (rodada 5a, item 35; decisão 44) e o guia da pasta (item 36).
+/// Fotos da própria pessoa nos murais (rodada 5a, item 35; decisão 44). A importação de um álbum inteiro e o
+/// passo a passo visual (rodada 6) ficam em AlbumImport.swift e PhotoSteps.swift.
 ///
 /// - O seletor é o do próprio iPhone (`PhotosPicker`): a pessoa escolhe e o app recebe só essas fotos.
 ///   Não pede a permissão da galeria (a que já existe continua só para o álbum dos murais).
@@ -87,19 +88,51 @@ extension View {
 // MARK: - Conferência
 
 /// Depois da escolha: as fotos em grade, cada uma com a área sugerida; um toque troca a área.
+/// Rodada 6: "Sem área" vem primeiro, e "Selecionar" muda a área de várias fotos de uma vez (uma área por foto).
 struct PhotoReviewView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
-    @State var drafts: [PhotoDraft]
+    @State private var drafts: [PhotoDraft]
     /// Quantas das escolhidas já estavam no app (aviso de uma linha).
-    var repeated = 0
+    private let repeated: Int
+    /// O álbum importado: "Usar nos murais" deixa ele ligado.
+    private let album: DeviceAlbum?
+    /// Fotos que passaram do teto de 300 por álbum.
+    private let overCap: Int
     @State private var choosing: PhotoDraft.ID?
+    @State private var selecting: Bool
+    @State private var selected: Set<UUID>
+    @State private var changingBatch = false
     @State private var showGuide = false
     @State private var saved = false
+
+    init(drafts: [PhotoDraft], repeated: Int = 0, album: DeviceAlbum? = nil, overCap: Int = 0,
+         selecting: Bool = false, selected: Set<UUID> = []) {
+        _drafts = State(initialValue: drafts.noAreaFirst)
+        self.repeated = repeated
+        self.album = album
+        self.overCap = overCap
+        _selecting = State(initialValue: selecting)
+        _selected = State(initialValue: selected)
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             HStack {
+                if drafts.count > 1 {
+                    Button {
+                        selecting.toggle()
+                        selected = []
+                    } label: {
+                        Group {
+                            if selecting { Text("Cancelar") } else { Text("Selecionar") }
+                        }
+                        .font(Typo.sans(14, .semibold)).foregroundStyle(Palette.accent)
+                        .frame(minWidth: 44, minHeight: 44)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("fotos.selecionar")
+                }
                 Spacer()
                 GlassCircleButton(systemImage: "xmark", label: "Fechar", plain: true) { discard() }
             }
@@ -115,15 +148,36 @@ struct PhotoReviewView: View {
                     .font(Typo.sans(12.5)).foregroundStyle(Palette.muted)
                     .padding(.top, 2)
             }
+            if overCap > 0 {
+                Text("O limite é de 300 fotos por álbum. As mais antigas ficaram de fora.")
+                    .font(Typo.sans(12.5)).foregroundStyle(Palette.muted)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.top, 2)
+            }
             ScrollView(showsIndicators: false) {
-                PhotoGrid(photos: drafts) { choosing = $0.id }
-                    .padding(.top, 16)
-                    .padding(.bottom, 12)
+                PhotoGrid(photos: drafts, selected: selecting ? selected : nil) { photo in
+                    if selecting {
+                        if selected.contains(photo.id) { selected.remove(photo.id) } else { selected.insert(photo.id) }
+                    } else {
+                        choosing = photo.id
+                    }
+                }
+                .padding(.top, 16)
+                .padding(.bottom, 12)
             }
             VStack(spacing: 6) {
-                WideButton(title: "Usar nos murais") { use() }
-                    .accessibilityIdentifier("fotos.usar")
-                TextLink(title: "Como escolher suas imagens") { showGuide = true }
+                if selecting {
+                    WideButton(title: "Mudar área") { changingBatch = true }
+                        .disabled(selected.isEmpty)
+                        .opacity(selected.isEmpty ? 0.45 : 1)
+                        .accessibilityIdentifier("fotos.mudar-area")
+                    Text("\(selected.count) selecionadas").font(Typo.sans(12.5)).foregroundStyle(Palette.muted)
+                        .frame(minHeight: 44)
+                } else {
+                    WideButton(title: "Usar nos murais") { use() }
+                        .accessibilityIdentifier("fotos.usar")
+                    TextLink(title: "Como escolher suas imagens") { showGuide = true }
+                }
             }
             .padding(.bottom, Metrics.bottomExtra)
         }
@@ -132,12 +186,25 @@ struct PhotoReviewView: View {
         .areaDialog(choosing: $choosing) { id, area in
             if let i = drafts.firstIndex(where: { $0.id == id }) { drafts[i].area = area }
         }
-        .sheet(isPresented: $showGuide) { PhotoGuideView(onAdd: nil) }
+        .confirmationDialog(Text("Mudar área"), isPresented: $changingBatch, titleVisibility: .visible) {
+            ForEach(LifeArea.allCases, id: \.self) { area in
+                Button(model.language.pick(area.name)) { changeSelected(to: area) }
+            }
+            Button("Sem área") { changeSelected(to: nil) }
+        }
+        .sheet(isPresented: $showGuide) { PhotoStepsView().environment(model) }
+    }
+
+    private func changeSelected(to area: LifeArea?) {
+        drafts = drafts.settingArea(area, for: selected)
+        selected = []
+        selecting = false
     }
 
     private func use() {
         saved = true
         model.addUserPhotos(drafts)
+        if let album { model.linkAlbum(album) }
         dismiss()
     }
 
@@ -152,6 +219,8 @@ struct PhotoReviewView: View {
 struct PhotoGrid: View {
     @Environment(AppModel.self) private var model
     let photos: [PhotoDraft]
+    /// Na seleção em lote, as fotos marcadas (`nil`: fora da seleção).
+    var selected: Set<UUID>? = nil
     let onTap: (PhotoDraft) -> Void
 
     var body: some View {
@@ -164,6 +233,15 @@ struct PhotoGrid: View {
                         }
                         .aspectRatio(1, contentMode: .fit)
                         .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                        .overlay(alignment: .topTrailing) {
+                            if let selected {
+                                Image(systemName: selected.contains(photo.id) ? "checkmark.circle.fill" : "circle")
+                                    .font(.system(size: 22, weight: .regular))
+                                    .foregroundStyle(selected.contains(photo.id) ? Palette.accent : Color.white)
+                                    .background(Circle().fill(Color.black.opacity(selected.contains(photo.id) ? 0 : 0.15)))
+                                    .padding(6)
+                            }
+                        }
                         areaLabel(photo.area)
                     }
                 }
@@ -226,17 +304,19 @@ private struct AreaDialog: ViewModifier {
 
 // MARK: - Suas fotos (Você)
 
-/// Em Você, "Suas fotos": ver as fotos, trocar a área, tirar do app e escolher mais.
+/// Em Você, "Suas fotos": ver as fotos, trocar a área, tirar do app, importar um álbum e escolher mais.
 struct UserPhotosView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @State private var choosing: UUID?
     @State private var picking = false
+    @State private var importing = false
     @State private var showGuide = false
+    @State private var confirmingUnlink = false
 
     private var photos: [PhotoDraft] {
         if model.isDemo { return model.demoUserPhotos }
-        return model.snapshot.userPhotos.map { PhotoDraft(id: $0.id, photoID: $0.photoID, area: $0.area) }
+        return model.snapshot.userPhotos.map { PhotoDraft(id: $0.id, photoID: $0.photoID, area: $0.area, assetID: $0.assetID) }
     }
 
     var body: some View {
@@ -247,6 +327,7 @@ struct UserPhotosView: View {
             }
             .padding(.top, 6)
             Text("Suas fotos").font(Typo.serif(30)).foregroundStyle(Palette.ink)
+            if let linked = model.shownLinkedAlbum { linkedRow(linked).padding(.top, 12) }
             ScrollView(showsIndicators: false) {
                 if photos.isEmpty {
                     VStack(alignment: .leading, spacing: 6) {
@@ -263,8 +344,10 @@ struct UserPhotosView: View {
                         .padding(.bottom, 12)
                 }
             }
-            VStack(spacing: 6) {
-                WideButton(title: "Adicionar suas fotos", icon: "plus") { picking = true }
+            VStack(spacing: 8) {
+                WideButton(title: "Importar um álbum", icon: "rectangle.stack.badge.plus") { importing = true }
+                    .accessibilityIdentifier("fotos.importar")
+                WideButton(title: "Adicionar suas fotos", icon: "plus", style: .outline) { picking = true }
                 TextLink(title: "Como escolher suas imagens") { showGuide = true }
             }
             .padding(.bottom, Metrics.bottomExtra)
@@ -275,90 +358,39 @@ struct UserPhotosView: View {
             model.setArea(area, ofUserPhoto: id)
         }
         .addPhotosFlow(isPresented: $picking)
-        .sheet(isPresented: $showGuide) { PhotoGuideView(onAdd: { picking = true }) }
+        .albumImportFlow(isPresented: $importing)
+        .sheet(isPresented: $showGuide) { PhotoStepsView(onImport: { importing = true }).environment(model) }
+        .confirmationDialog(Text("Desligar"), isPresented: $confirmingUnlink, titleVisibility: .hidden) {
+            Button("Desligar", role: .destructive) { model.unlinkAlbum() }
+        } message: {
+            Text("As fotos já importadas continuam no app. Tire cada uma em Suas fotos.")
+        }
     }
-}
 
-// MARK: - Guia (item 36)
-
-/// "Como escolher suas imagens" (decisão 44). Texto do Redator em docs/copy/GUIA_FOTOS.md (R11), PROVISÓRIO
-/// até a Vanessa aprovar. Ensina só o "Baixar imagem" do próprio Pinterest, uma imagem por vez; nenhum site
-/// ou app que baixe um painel inteiro (decisão 44).
-struct PhotoGuideView: View {
-    @Environment(\.dismiss) private var dismiss
-    /// "Adicionar suas fotos" no fim do guia; `nil` quando o guia abre da própria tela de conferência.
-    var onAdd: (() -> Void)?
-
-    var body: some View {
-        ScrollView(showsIndicators: false) {
-            VStack(alignment: .leading, spacing: 16) {
-                ScreenHeading(title: "Como escolher suas imagens",
-                              subtitle: "Quanto mais a imagem toca você, mais o mural inspira.", size: 26)
-                    .padding(.top, 28)
-                Text("Escolha imagens que acolhem você e que fazem você se sentir bem. Elas são para o seu mural, só para o seu uso.")
-                    .font(Typo.sans(14)).foregroundStyle(Palette.ink)
+    /// "Álbum ligado: Vision Board · 42 fotos", com "Desligar" (R19).
+    private func linkedRow(_ linked: LinkedAlbum) -> some View {
+        HStack(alignment: .top, spacing: 12) {
+            Image(systemName: "link").font(.system(size: 16, weight: .regular)).foregroundStyle(Palette.accent)
+                .frame(width: 22).padding(.top, 2)
+            VStack(alignment: .leading, spacing: 3) {
+                Text("Álbum ligado: \(linked.title) · \(linked.photoCount) fotos")
+                    .font(Typo.sans(14, .semibold)).foregroundStyle(Palette.ink)
                     .fixedSize(horizontal: false, vertical: true)
-                GuideStep(n: 1, title: "Reúna no Pinterest",
-                          detail: "Salve as imagens que tocam você num painel só seu, chamado “Vision Board”.")
-                GuideStep(n: 2, title: "Baixe uma por vez",
-                          detail: "Abra a imagem, toque em ⋯ e depois em “Baixar imagem”. Ela vai para o app Fotos.")
-                VStack(alignment: .leading, spacing: 6) {
-                    GuideStep(n: 3, title: "Crie um álbum",
-                              detail: "No app Fotos, toque em Álbuns, depois em + e em “Novo Álbum”. Dê o nome “Vision Board”.")
-                    Text("Para pôr uma foto no álbum, toque e segure nela e escolha “Adicionar ao Álbum”.")
-                        .font(Typo.sans(12)).foregroundStyle(Palette.muted)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .padding(.leading, 44)
-                }
-                GuideStep(n: 4, title: "Junte suas fotos",
-                          detail: "Coloque no álbum também fotos suas, da sua família e das suas viagens.")
-                GuideStep(n: 5, title: "Escolha no \(AppIdentity.name)",
-                          detail: "Toque em “Adicionar suas fotos” e escolha o álbum “Vision Board”.")
-                Text("Seu mural é pessoal: use imagens suas ou que você tem o direito de guardar para você.")
+                Text("Fotos novas no álbum entram sozinhas quando você abre o app.")
                     .font(Typo.sans(12.5)).foregroundStyle(Palette.muted)
                     .fixedSize(horizontal: false, vertical: true)
-                    .padding(.top, 4)
-                VStack(spacing: 6) {
-                    if let onAdd {
-                        WideButton(title: "Adicionar suas fotos", icon: "plus") {
-                            dismiss()
-                            DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { onAdd() }
-                        }
-                        TextLink(title: "Agora não") { dismiss() }
-                    } else {
-                        WideButton(title: "Entendi") { dismiss() }
-                    }
-                }
-                .padding(.top, 8)
             }
-            .padding(.horizontal, 24)
-            .padding(.bottom, 24)
-        }
-        .background(Palette.background.ignoresSafeArea())
-    }
-}
-
-/// Um passo numerado (o mesmo desenho do guia do atalho).
-struct GuideStep: View {
-    let n: Int
-    let title: LocalizedStringKey
-    let detail: LocalizedStringKey
-
-    var body: some View {
-        HStack(alignment: .top, spacing: 14) {
-            Text(verbatim: "\(n)")
-                .font(Typo.sans(14, .semibold))
-                .foregroundStyle(.white)
-                .frame(width: 30, height: 30)
-                .background(Palette.accent, in: Circle())
-            VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(Typo.sans(15, .semibold)).foregroundStyle(Palette.ink)
-                    .fixedSize(horizontal: false, vertical: true)
-                Text(detail).font(Typo.sans(13)).foregroundStyle(Palette.muted).lineSpacing(2)
-                    .fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 0)
+            Button { confirmingUnlink = true } label: {
+                Text("Desligar").font(Typo.sans(13, .semibold)).foregroundStyle(Palette.accent)
+                    .frame(minWidth: 44, minHeight: 44)
             }
-            .padding(.top, 4)
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("fotos.desligar")
         }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 6)
+        .card()
     }
 }
 

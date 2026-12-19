@@ -7,13 +7,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lumea creates an album with your boards so your iPhone can rotate your Lock Screen image. The app only works with that album."
+            "value": "Lumea reads the album you choose, to use those photos in your boards, and creates a “Lumea” album with your boards for your Lock Screen. The app doesn't send anything off your iPhone."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Lumea cria um álbum com os seus murais para que o iPhone troque a imagem da tela de bloqueio. O app só mexe nesse álbum."
+            "value": "O Lumea lê o álbum que você escolher, para usar essas fotos nos seus murais, e cria o álbum “Lumea” com os murais para a tela de bloqueio. O app não envia nada para fora do iPhone."
           }
         }
       }
@@ -24,13 +24,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lumea creates an album with your boards so your iPhone can rotate your Lock Screen image. The app only works with that album."
+            "value": "Lumea reads the album you choose, to use those photos in your boards, and creates a “Lumea” album with your boards for your Lock Screen. The app doesn't send anything off your iPhone."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Lumea cria um álbum com os seus murais para que o iPhone troque a imagem da tela de bloqueio. O app só mexe nesse álbum."
+            "value": "O Lumea lê o álbum que você escolher, para usar essas fotos nos seus murais, e cria o álbum “Lumea” com os murais para a tela de bloqueio. O app não envia nada para fora do iPhone."
           }
         }
       }

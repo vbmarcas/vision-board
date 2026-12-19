@@ -103,7 +103,7 @@ struct ShortcutGuideSheet: View {
                     .font(Typo.sans(14)).foregroundStyle(Palette.muted)
                     .fixedSize(horizontal: false, vertical: true)
                 step(1, "Abra o app Atalhos", "Toque em Automação e depois em Nova Automação (ou em +).")
-                step(2, "Escolha “Hora do Dia”", "Por exemplo, 6h, Diariamente. Marque “Executar imediatamente”.")
+                step(2, "Escolha “Hora do Dia”", "Por exemplo, 6h, Diariamente. Marque “Executar Imediatamente”.")
                 step(3, "Adicione a ação “Mural do dia”", "Ela é do \(AppIdentity.name) e entrega a imagem do mural de hoje.")
                 step(4, "Adicione “Definir Foto do Papel de Parede”", "Escolha a tela de bloqueio, a tela inicial ou as duas.")
                 step(5, "Desligue “Mostrar Pré-visualização”", "Assim a troca acontece sem pedir nada. Toque em OK.")

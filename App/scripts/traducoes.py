@@ -106,9 +106,6 @@ TRADUCOES = {
     'Ouvir depois': 'Listen later',
 
     # 7 e 8 · Telas antes dos acessos (docs/copy/TEXTOS_ACESSOS.md)
-    'Seu mural na tela de bloqueio': 'Your board on your Lock Screen',
-    'Para trocar a imagem sozinha, guardamos seus murais em um álbum só do %@.':
-        'To rotate your images for you, we keep your boards in an album just for %@.',
     'Seu mural novo, na hora que você escolher': 'Your new board, right when you want it',
     'Um lembrete por dia com o mural, o seu passo de hoje e a visualização.':
         "One reminder a day with your board, today's step and your visualization.",
@@ -210,7 +207,6 @@ TRADUCOES = {
     'Revisões': 'Reviews',
     'iCloud': 'iCloud',
     'Sincronizado': 'Synced',
-    'Em breve': 'Coming soon',
     'Desligados': 'Off',
     '%lld por dia · %@': '%lld a day · %@',
     '%@ completo': '%@ Complete',
@@ -327,7 +323,7 @@ TRADUCOES = {
     'Abra o app Atalhos': 'Open the Shortcuts app',
     'Toque em Automação e depois em Nova Automação (ou em +).': 'Tap Automation, then New Automation (or +).',
     'Escolha “Hora do Dia”': 'Choose “Time of Day”',
-    'Por exemplo, 6h, Diariamente. Marque “Executar imediatamente”.': 'For example, 6 AM, Daily. Choose “Run Immediately”.',
+    'Por exemplo, 6h, Diariamente. Marque “Executar Imediatamente”.': 'For example, 6 AM, Daily. Choose “Run Immediately”.',
     'Adicione a ação “Mural do dia”': "Add the “Today's board” action",
     'Ela é do %@ e entrega a imagem do mural de hoje.': "It comes from %@ and gives you today's board image.",
     'Adicione “Definir Foto do Papel de Parede”': 'Add “Set Wallpaper Photo”',
@@ -347,20 +343,7 @@ TRADUCOES = {
     'Área da foto': 'Photo area',
     'Tirar do app': 'Remove from the app',
     'A foto continua na galeria do iPhone.': 'The photo stays in your iPhone library.',
-    'Escolha no %@': 'Pick them in %@',
     # Textos do Redator (docs/copy/GUIA_FOTOS.md, R11). PROVISÓRIOS até a Vanessa aprovar.
-    'Quanto mais a imagem toca você, mais o mural inspira.': 'The more an image moves you, the more your board inspires.',
-    'Escolha imagens que acolhem você e que fazem você se sentir bem. Elas são para o seu mural, só para o seu uso.': "Choose images that welcome you and make you feel good. They're for your own board, just for your own use.",
-    'Reúna no Pinterest': 'Gather on Pinterest',
-    'Salve as imagens que tocam você num painel só seu, chamado “Vision Board”.': 'Save the images that move you to a board of your own, called “Vision Board”.',
-    'Baixe uma por vez': 'Download one at a time',
-    'Abra a imagem, toque em ⋯ e depois em “Baixar imagem”. Ela vai para o app Fotos.': 'Open the image, tap ⋯ and then “Download image”. It goes to the Photos app.',
-    'Crie um álbum': 'Create an album',
-    'No app Fotos, toque em Álbuns, depois em + e em “Novo Álbum”. Dê o nome “Vision Board”.': 'In the Photos app, tap Albums, then + and “New Album”. Name it “Vision Board”.',
-    'Para pôr uma foto no álbum, toque e segure nela e escolha “Adicionar ao Álbum”.': 'To put a photo in the album, touch and hold it and choose “Add to Album”.',
-    'Junte suas fotos': 'Add your own photos',
-    'Coloque no álbum também fotos suas, da sua família e das suas viagens.': 'Put photos of you, your family and your trips in the album too.',
-    'Toque em “Adicionar suas fotos” e escolha o álbum “Vision Board”.': 'Tap “Add your photos” and choose the “Vision Board” album.',
     'Seu mural é pessoal: use imagens suas ou que você tem o direito de guardar para você.': "Your board is personal: use your own images, or ones you're allowed to keep for yourself.",
     'Agora não': 'Not now',
     'Conferimos onde cada foto combina. Mude se preferir.': 'We matched each photo to an area. Change it if you like.',
@@ -376,6 +359,46 @@ TRADUCOES = {
     'Créditos das imagens': 'Image credits',
     'Domínio público': 'Public domain',
     'Abrir a página da imagem': "Open the image's page",
+    # Rodada 6: importar um álbum, o passo a passo visual e a 1.0 sem visualizações (R18, R19).
+    'Importar um álbum': 'Import an album',
+    'Nenhum álbum com fotos neste iPhone.': 'No albums with photos on this iPhone.',
+    'Sem acesso às fotos, não dá para importar um álbum. Você ainda pode escolher fotos avulsas.': "Without photo access, an album can't be imported. You can still pick single photos.",
+    'Abrir Ajustes': 'Open Settings',
+    'Importando %lld de %lld': 'Importing %lld of %lld',
+    '%lld fotos importadas': '%lld photos imported',
+    'Álbum ligado: %@': 'Album linked: %@',
+    'Álbum ligado: %@ · %lld fotos': 'Album linked: %@ · %lld photos',
+    'Fotos novas no álbum entram sozinhas quando você abre o app.': 'New photos in the album join on their own when you open the app.',
+    'Você permitiu só algumas fotos. Para importar o álbum inteiro, permita todas em Ajustes.': "You've allowed only some photos. To import the whole album, allow all photos in Settings.",
+    'Escolher mais fotos': 'Choose more photos',
+    '%lld fotos': '%lld photos',
+    'O limite é de 300 fotos por álbum. As mais antigas ficaram de fora.': 'The limit is 300 photos per album. The oldest ones were left out.',
+    'Mudar área': 'Change area',
+    '%lld selecionadas': '%lld selected',
+    'Cancelar': 'Cancel',
+    'Selecionar': 'Select',
+    'Desligar': 'Turn off',
+    'As fotos já importadas continuam no app. Tire cada uma em Suas fotos.': 'Photos already imported stay in the app. Remove each one in Your photos.',
+    'Suas fotos nos murais': 'Your photos in your boards',
+    'Para usar o seu álbum e trocar a tela de bloqueio, o %@ precisa de acesso às suas fotos.': 'To use your album and rotate your Lock Screen, %@ needs access to your photos.',
+    'Um lembrete por dia com o seu mural e o seu passo de hoje.': "One reminder a day with your board and today's step.",
+    'Mural novo e passo do dia': "New board and today's step",
+    'Passo de hoje': "Today's step",
+    'Seguinte': 'Next',
+    'Passo %lld de 5': 'Step %lld of 5',
+    'Ver o passo a passo da tela de bloqueio': 'See the Lock Screen steps',
+    'Pasta no Pinterest': 'Folder on Pinterest',
+    'Para o seu iPhone': 'To your iPhone',
+    'Álbum no Fotos': 'Album in Photos',
+    'Importe no %@': 'Import into %@',
+    'Na tela de bloqueio': 'On your Lock Screen',
+    'Salve as imagens que tocam você numa pasta chamada Vision Board.': 'Save the images that move you in a folder called Vision Board.',
+    'Abra cada imagem, toque em ⋯ e em “Baixar imagem”.': 'Open each image, tap ⋯ and “Download image”.',
+    'Crie o álbum Vision Board e junte fotos suas, da família e de viagens.': 'Create a Vision Board album and add photos of you, your family and your trips.',
+    'Toque em “Importar um álbum”, escolha o Vision Board e confira as áreas.': 'Tap “Import an album”, choose Vision Board and check the areas.',
+    'Seus murais trocam sozinhos. Veja o passo a passo da tela de bloqueio.': 'Your boards change on their own. See the Lock Screen steps.',
+    'Já tem as imagens num .zip? No app Arquivos, toque no .zip, selecione tudo e escolha “Salvar imagens”.': 'Already have the images in a .zip? In the Files app, tap the .zip, select all and choose “Save Images”.',
+    'Fotos que você puser no álbum depois entram sozinhas quando o app abre.': 'Photos you add to the album later join on their own when the app opens.',
 }
 
 # Literais que não são texto para a pessoa (motivo ao lado).
@@ -417,6 +440,13 @@ IGNORAR = {
 for _nome in 'nada tempo cansaco esqueci motivacao saude dinheiro outro'.split():
     IGNORAR[_nome] = 'id do motivo da revisão'
 IGNORAR['fim'] = 'âncora de rolagem'
+for _nome in ('ellipsis', 'iphone', 'link'):
+    IGNORAR[_nome] = 'nome de símbolo do sistema'
+for _nome in ('Vision Board', 'Família', 'Family', 'Viagens 2025', 'Trips 2025', 'Viagens', 'Trips'):
+    IGNORAR[_nome] = 'nome de álbum de exemplo, já escolhido pelo idioma (demonstração e desenho do passo a passo)'
+IGNORAR['lumea.passoAPassoFotosSugerido'] = 'chave interna (UserDefaults)'
+IGNORAR['mediaType == %d'] = 'filtro da biblioteca de fotos'
+IGNORAR['demo'] = 'id do álbum de exemplo da demonstração'
 IGNORAR['murais'] = 'nome do espaço de coordenadas da rolagem; parte dos links do app'
 # Rodada 4c: links do app (widgets e notificações) e a chave da aba na notificação.
 for _nome in ('lumea', 'metas', 'lumea://murais', 'lumea://metas', 'aba', 'voce'):
@@ -438,4 +468,5 @@ INTEIROS = {
     r'rows.filter(\.isDone).count', 'snapshot.boards.count', 'streak', 'times.count', 'today.dayNumber', 'total',
     'day.actionsDone', 'day.actionsTotal',
     'WeeklyReview.minutes', 'habit.done', 'habit.expected', 'times',
+    'album.count', 'page + 1', 'linked.photoCount', 'selected.count',
 }

@@ -19,9 +19,10 @@ struct PrePermissionScreen: View {
                 case .photos:
                     LockScreenMock(width: 190, height: 300)
                     VStack(spacing: 12) {
-                        Text("Seu mural na tela de bloqueio")
+                        // Rodada 6 (R19): o mesmo acesso serve para importar o álbum dela e para o álbum dos murais.
+                        Text("Suas fotos nos murais")
                             .font(Typo.serif(29)).multilineTextAlignment(.center)
-                        Text("Para trocar a imagem sozinha, guardamos seus murais em um álbum só do \(AppIdentity.name).")
+                        Text("Para usar o seu álbum e trocar a tela de bloqueio, o \(AppIdentity.name) precisa de acesso às suas fotos.")
                             .font(Typo.sans(15)).foregroundStyle(Palette.muted).multilineTextAlignment(.center).lineSpacing(4)
                     }
                     .padding(.top, 42)
@@ -30,7 +31,13 @@ struct PrePermissionScreen: View {
                     VStack(spacing: 14) {
                         Text("Seu mural novo, na hora que você escolher")
                             .font(Typo.serif(29)).multilineTextAlignment(.center)
-                        Text("Um lembrete por dia com o mural, o seu passo de hoje e a visualização.")
+                        Group {
+                            if Recursos.visualizacoes {
+                                Text("Um lembrete por dia com o mural, o seu passo de hoje e a visualização.")
+                            } else {
+                                Text("Um lembrete por dia com o seu mural e o seu passo de hoje.")
+                            }
+                        }
                             .font(Typo.sans(15)).foregroundStyle(Palette.muted).multilineTextAlignment(.center).lineSpacing(4)
                     }
                     .padding(.top, 14)
@@ -53,7 +60,8 @@ struct PrePermissionScreen: View {
     private var reminderTimes: some View {
         let morning = model.snapshot.settings.notifications.times.first ?? NotificationSettings.defaultTime
         return VStack(spacing: 0) {
-            timeRow(title: "Manhã", subtitle: "Mural novo + visualização", value: Formats.time(morning, model.language))
+            timeRow(title: "Manhã", subtitle: Recursos.visualizacoes ? "Mural novo + visualização" : "Mural novo e passo do dia",
+                    value: Formats.time(morning, model.language))
                 .overlay(alignment: .trailing) { MorningTimePicker(time: morning).padding(.trailing, 16) }
             Rectangle().fill(Palette.line).frame(height: 1)
             timeRow(title: "Noite", subtitle: "Desligado", value: "—")

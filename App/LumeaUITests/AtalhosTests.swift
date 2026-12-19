@@ -7,7 +7,9 @@ import XCTest
 /// Nada aqui reprova a execução: o Atalhos é do sistema e pode faltar ou mudar no simulador; aí ficam só as
 /// fotos que deu para tirar. Só no iPhone grande, para poupar minutos de Mac.
 final class AtalhosTests: XCTestCase {
-    func testNomesDoAppAtalhos() {
+    func testNomesDoAppAtalhos() throws {
+        // Rodada 6: pulado para poupar o minuto de Mac; os nomes já foram vistos na 5b (relato da 5b).
+        try XCTSkipIf(true, "Rodada 6: sem a sonda do Atalhos (uma execução de Mac só)")
         guard !Fotos.aparelho.contains("-se") else { return }
         let options = XCTExpectedFailure.Options()
         options.isStrict = false

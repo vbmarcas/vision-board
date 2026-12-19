@@ -39,7 +39,10 @@ struct MuraisView: View {
                             }
                         }
                     VStack(spacing: 14) {
-                        WideButton(title: "Ritual da manhã · 5 min", icon: "play.fill") { playing = true }
+                        // O ritual só volta com as visualizações (decisão 46).
+                        if Recursos.visualizacoes {
+                            WideButton(title: "Ritual da manhã · 5 min", icon: "play.fill") { playing = true }
+                        }
                         boardsSection.padding(.top, 10)
                     }
                     .padding(.horizontal, 20)

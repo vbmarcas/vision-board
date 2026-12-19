@@ -79,21 +79,39 @@ public enum NotificationTexts {
         LocalizedText(ptBR: "Seu mural de hoje", en: "Today's board")
     }
 
-    // PROVISÓRIO
+    // PROVISÓRIO. Sem as visualizações (1.0, decisão 46), sem o convite para ouvir.
     public static func dailyBoardBody(area: LifeArea) -> LocalizedText {
-        LocalizedText(
-            ptBR: "Uma imagem nova do seu mural de \(area.name.ptBR) está na sua tela. Quer viver isso numa visualização?",
-            en: "A new image from your \(area.name.en) board is on your screen. Want to live it in a visualization?"
-        )
+        dailyBoardBody(area: area, visualizations: Recursos.visualizacoes)
+    }
+
+    public static func dailyBoardBody(area: LifeArea, visualizations: Bool) -> LocalizedText {
+        visualizations
+            ? LocalizedText(
+                ptBR: "Uma imagem nova do seu mural de \(area.name.ptBR) está na sua tela. Quer viver isso numa visualização?",
+                en: "A new image from your \(area.name.en) board is on your screen. Want to live it in a visualization?")
+            // Texto do Redator (R19): sem pergunta e sem visualização.
+            : LocalizedText(
+                ptBR: "Seu mural de \(area.name.ptBR) tem uma imagem nova. Veja e escolha o seu passo de hoje.",
+                en: "Your \(area.name.en) board has a new image. Take a look and pick today's step.")
     }
 
     // PROVISÓRIO
-    public static let generalInviteTitle = LocalizedText(ptBR: "Seu momento de visualização", en: "Your visualization moment")
+    public static var generalInviteTitle: LocalizedText { generalInviteTitle(visualizations: Recursos.visualizacoes) }
+
+    public static func generalInviteTitle(visualizations: Bool) -> LocalizedText {
+        visualizations ? LocalizedText(ptBR: "Seu momento de visualização", en: "Your visualization moment")
+                       : LocalizedText(ptBR: "Um minuto para o seu mural", en: "A minute for your board")
+    }
     // PROVISÓRIO
-    public static let generalInviteBody = LocalizedText(
-        ptBR: "Reserve alguns minutos para imaginar a vida que você está criando.",
-        en: "Take a few minutes to picture the life you are creating."
-    )
+    public static var generalInviteBody: LocalizedText { generalInviteBody(visualizations: Recursos.visualizacoes) }
+
+    public static func generalInviteBody(visualizations: Bool) -> LocalizedText {
+        visualizations
+            ? LocalizedText(ptBR: "Reserve alguns minutos para imaginar a vida que você está criando.",
+                            en: "Take a few minutes to picture the life you are creating.")
+            : LocalizedText(ptBR: "Veja o seu mural e escolha um passo pequeno para hoje.",
+                            en: "Look at your board and pick one small step for today.")
+    }
 
     // PROVISÓRIO (texto do Redator, R13): aviso do fim do teste (dia 5 de 7). Informa, sem pressão: continuar não pede nada.
     public static func trialEndingTitle(daysLeft: Int) -> LocalizedText {
