@@ -54,7 +54,7 @@ O Lumea é grátis para começar, com até 3 metas, 1 mural, widgets e a troca n
 O pagamento é cobrado na sua conta da Apple na confirmação da compra. A assinatura renova sozinha, a menos que seja cancelada pelo menos 24 horas antes do fim do período. Você gerencia e cancela nos Ajustes do iPhone, em Assinaturas.
 
 Termos de uso: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-Política de privacidade: [PREENCHER: endereço publicado]
+Política de privacidade: [pendente: endereço publicado, rodada 7]
 ```
 
 ### EN (1874 letras)
@@ -83,7 +83,7 @@ Lumea is free to start, with up to 3 goals, 1 board, widgets and Lock Screen rot
 Payment is charged to your Apple account at confirmation of purchase. The subscription renews automatically unless cancelled at least 24 hours before the end of the period. You can manage and cancel it in your iPhone Settings, under Subscriptions.
 
 Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
-Privacy Policy: [FILL IN: published address]
+Privacy Policy: [pending: published address, round 7]
 ```
 
 ## 4. Palavras-chave (até 100, separadas por vírgula, sem espaço depois)
@@ -114,12 +114,12 @@ Título até 30 letras, linha até 60.
 - **Só o que a 1.0 tem.** Metas com plano, murais diários, fotos próprias e do app, importar álbum, tela de bloqueio, widget, revisão da semana, lembretes e assinatura. Sem visualização, áudio, voz, iCloud nem "em breve".
 - **Fotos do app:** descrevi como "reais e escolhidas com cuidado", sem dizer de onde vêm.
 - **Nada de outro app ou marca:** nem o Pinterest nem o app Fotos pelo nome de marca de rede social. "App Fotos" é o app da própria Apple, citado para a pessoa saber onde importar.
-- **Assinatura:** a descrição traz as frases exigidas pela Apple (cobrança na conta, renovação automática, como cancelar) e o link do contrato padrão (EULA). **Falta o endereço da política de privacidade** (`example.com` no app).
+- **Assinatura:** a descrição traz as frases exigidas pela Apple (cobrança na conta, renovação automática, como cancelar) e o link do contrato padrão (EULA). **[pendente] o endereço da política de privacidade** (`example.com` no app), para a rodada 7.
 - **Preço:** não está escrito na descrição, porque a loja mostra o preço de cada país. O Brasil é R$ 129,90 por ano com 7 dias grátis, ou R$ 24,90 por mês (decisão 29).
 - **Classificação etária e categoria:** não decidi. Sugestão: categoria principal Estilo de vida (Lifestyle), secundária Produtividade.
 
 ## Dúvidas
 
-1. A descrição diz "grátis para começar, com até 3 metas, 1 mural, widgets e troca na tela de bloqueio". Isso segue a decisão 29. **Conferir** se o limite do app ainda é esse.
+1. A descrição diz "grátis para começar, com até 3 metas, 1 mural, widgets e troca na tela de bloqueio". **Confirmado no código** pelo Gerente: `freeGoalLimit = 3` e `freeBoardLimit = 1`.
 2. Os textos das 6 fotos supõem as telas de hoje. O Programador conferir quando fotografar.
-3. O nome e o subtítulo dependem do nome definitivo.
+3. O nome e o subtítulo dependem do nome definitivo: **[pendente]** (rodada 7).

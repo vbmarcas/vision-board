@@ -18,7 +18,7 @@ Redator, 19/12/2026. **Tudo PROVISÓRIO até a Vanessa aprovar.** Base: decisão
 | 8 | Aviso diário, corpo (`Notifications.swift`) | Uma imagem nova do seu mural de {área} está na sua tela. Quer viver isso numa visualização? / A new image from your {area} board is on your screen. Want to live it in a visualization? | **Seu mural de {área} tem uma imagem nova. Veja e escolha o seu passo de hoje.** / **Your {area} board has a new image. Take a look and pick today's step.** |
 | 9 | Aviso geral, título (`Notifications.swift`) | Seu momento de visualização / Your visualization moment | **Um minuto para o seu mural** / **A minute for your board** |
 | 10 | Aviso geral, corpo (`Notifications.swift`) | Reserve alguns minutos para imaginar a vida que você está criando. / Take a few minutes to picture the life you are creating. | **Veja o seu mural e escolha um passo pequeno para hoje.** / **Look at your board and pick one small step for today.** |
-| 11 | Widget da tela de bloqueio (`WidgetViews.swift`) | Visualizar 3 min / Visualize 3 min | **sai.** Se o espaço ficar vazio: **Passo de hoje** / **Today's step** |
+| 11 | Widget da tela de bloqueio (`WidgetViews.swift`) | Visualizar 3 min / Visualize 3 min | **Passo de hoje** / **Today's step**, com o próximo passo da meta de foco (decidido pelo Gerente) |
 | 12 | Tela de bloqueio de exemplo, em Você e no guia (`You.swift`) | Visualizar · 3 min / Visualize · 3 min | **sai** (fica só a pílula da meta) |
 | 13 | Você: linha da voz (`You.swift`) | Minha voz · 3 gravações / My voice · 3 recordings | **sai** |
 | 14 | Você: linha do iCloud (`You.swift`) | iCloud · Em breve / Coming soon | **sai** (decisão 46) |
@@ -59,7 +59,7 @@ Vale para `NSPhotoLibraryUsageDescription` **e** `NSPhotoLibraryAddUsageDescript
 | Linha de apoio do álbum ligado | Fotos novas no álbum entram sozinhas quando você abre o app. | New photos in the album join on their own when you open the app. |
 | Botão para soltar | Desligar | Turn off |
 | Linha de apoio do "Desligar" | As fotos já importadas continuam no app. Tire cada uma em Suas fotos. | Photos already imported stay in the app. Remove each one in Your photos. |
-| Teto de 300 fotos | O limite é de 300 fotos por álbum. As demais ficaram de fora. | The limit is 300 photos per album. The rest were left out. |
+| Teto de 300 fotos | O limite é de 300 fotos por álbum. Entraram as 300 mais recentes. | The limit is 300 photos per album. The 300 most recent were imported. |
 | Acesso limitado | Você permitiu só algumas fotos. Para importar o álbum inteiro, permita todas em Ajustes. | You've allowed only some photos. To import the whole album, allow all photos in Settings. |
 | Botão do acesso limitado ou negado | Abrir Ajustes | Open Settings |
 | Acesso negado | Sem acesso às fotos, não dá para importar um álbum. Você ainda pode escolher fotos avulsas. | Without photo access, an album can't be imported. You can still pick single photos. |
@@ -68,7 +68,7 @@ Vale para `NSPhotoLibraryUsageDescription` **e** `NSPhotoLibraryAddUsageDescript
 
 Observações:
 - "Turn off" e não "Unlink": igual ao PT, curto, e o botão do iOS tem o mesmo padrão.
-- O teto de 300 não diz quais ficam de fora. **Programador:** se o app importa as 300 mais recentes, a frase pode dizer "as mais antigas ficaram de fora".
+- O teto de 300 diz quais entram: as 300 mais recentes (decisão do Gerente, 19/12/2026).
 - Nenhuma frase é pergunta.
 - "Mudar área" serve para as duas telas: foto avulsa e lote.
 
@@ -80,6 +80,6 @@ Feito nos arquivos, neste mesmo commit:
 
 ## Dúvidas para o Gerente
 
-1. Quais 300 ficam, se o álbum tiver mais? (frase do teto)
-2. O widget da tela de bloqueio fica sem o botão: aceita o espaço vazio, ou usa "Passo de hoje"?
-3. Na tela de bloqueio de exemplo, tire o "Visualizar · 3 min" de todas as fotos de demonstração.
+Respondidas pelo Gerente em 19/12/2026 (teto: as 300 mais recentes; widget: "Passo de hoje"). Resta:
+
+1. Na tela de bloqueio de exemplo, tire o "Visualizar · 3 min" de todas as fotos de demonstração.
