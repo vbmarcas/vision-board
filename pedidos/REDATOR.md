@@ -5,7 +5,7 @@ Este arquivo é a verdade do momento.
 - Releia este arquivo antes de começar cada item, antes de cada commit e antes de relatar.
 - Se uma mensagem antiga divergir deste arquivo, vale este arquivo.
 
-Atualizado: 15/12/2026. Novo agora: **R14 a R17: a privacidade da cópia das fotos, os ajustes do roteiro-piloto, as variantes das 10 áreas e o roteiro em inglês.**
+Atualizado: 19/12/2026. Novo agora: **R18 a R20: o passo a passo visual das fotos, a 1.0 sem áudio e os textos da loja (decisão 46).**
 
 ## Contexto
 
@@ -22,43 +22,62 @@ Atualizado: 15/12/2026. Novo agora: **R14 a R17: a privacidade da cópia das fot
 
 ## Feito antes (não refazer)
 
+- **R14 a R17 (rodada 4):** entregues em 15/12/2026 (privacidade da cópia das fotos, roteiro ajustado, variantes das 10 áreas, roteiro em EN). Ficam guardados para a 1.1.
 - **R11 a R13 (rodada 3):** entregues em 14/12/2026 (guia das fotos, roteiro-piloto e textos da 4e). Relato: `.relatos/redator-rodada3.md`. Os textos da 4e foram aprovados pela decisão 45 e o Programador os aplica na rodada 5b.
 - **R7 a R10 (rodada 2):** entregues em 12/12/2026 (frase de privacidade, textos da revisão da semana, rascunho da política e do rótulo da loja).
 - **R1 a R6, a biblioteca de personalização:** entregues e em uso no app (rodada 4 do Programador: 40 de 40 sonhos certos). A amostra `docs/copy/AMOSTRA_PERSONALIZACAO.md` está com a Vanessa para aprovar o tom. Se ela pedir mudança, vem num pedido novo.
 
-## Itens (rodada 4 do Redator, 15/12/2026)
+## Itens (rodada 5 do Redator, 19/12/2026)
 
-A Vanessa aprovou as fotos e pediu para seguir com tudo o que está pendente. Ela disse: "Só me peça aqui o que realmente for essencial e você não puder decidir" (decisão 45). O Gerente respondeu por ela as perguntas do R12. As respostas estão na decisão 45.
+A Vanessa decidiu que a 1.0 sai **sem visualizações** (decisão 46). O app serve para metas, vision board e as fotos dela trocando na tela de bloqueio. Entram na 1.0 a importação de um álbum inteiro do iPhone e um passo a passo visual. O roteiro e as variantes ficam guardados para a 1.1. Leia a decisão 46 inteira.
 
-### R14 · Privacidade: a cópia das fotos da pessoa
+### R18 · Passo a passo visual das fotos (`docs/copy/GUIA_FOTOS_VISUAL.md`)
 
-- Desde a rodada 5a, o app guarda no próprio iPhone uma cópia das fotos que a pessoa escolhe.
-  - A cópia não tem localização nem outros metadados.
-  - Fica protegida pelo iPhone e nunca sai do aparelho.
-  - A galeria dela não é alterada.
-- Ponha isso, em PT-BR e EN, em `docs/copy/PRIVACIDADE_LOJA.md` (o rótulo da loja continua "Não coleta") e em `docs/copy/POLITICA_PRIVACIDADE.md`. Diga também como apagar: tirar a foto em Você → Suas fotos ou apagar o app.
+- São 5 telas que a pessoa passa com o dedo. Cada uma tem uma ilustração, um título de até 5 palavras e uma linha de até 120 caracteres, em PT-BR e EN.
+- Para cada tela, descreva também em 1 linha o que a ilustração mostra, para o Programador desenhar. Exemplo: "tela genérica de pasta com 6 imagens e o nome Vision Board".
+- Os passos:
+  1. **Pasta no Pinterest:** salvar as imagens que tocam você numa pasta chamada Vision Board.
+  2. **Para o iPhone:** "Baixar imagem" em cada uma. Para quem já tem as imagens num arquivo .zip: abrir no app Arquivos, tocar para descompactar, selecionar todas e "Salvar imagens".
+  3. **Álbum no Fotos:** criar o álbum "Vision Board" e juntar fotos suas, da família e de viagens.
+  4. **No Lumea:** "Importar um álbum", escolher o Vision Board e conferir as áreas. Fotos novas no álbum entram sozinhas.
+  5. **Na tela de bloqueio:** os murais trocando sozinhos. Aqui o passo leva ao guia que já existe.
+- **Nunca cite site, app ou serviço que baixa pasta inteira do Pinterest**, nem diga de onde veio o .zip (decisões 44 e 46).
+- Marque **[conferir]** nos nomes de botão do iPhone e do Pinterest que você não pôde ver.
+- Feche com uma frase sobre usar imagens suas ou que a pessoa tem o direito de guardar para si. Pode ser a do `GUIA_FOTOS.md`.
 
-### R15 · Roteiro-piloto: ajustes da decisão 45
+### R19 · A 1.0 sem áudio (`docs/copy/TEXTOS_1_0_SEM_AUDIO.md`)
 
-- O tom fica como está: acolhedor, de "você", sem religião.
-- O B3 ("futuro eu") fica. Acrescente, no começo dele, uma saída gentil de 1 ou 2 frases para quem não estiver bem no dia, sem culpa. Por exemplo: se hoje pesar, só ficar com a respiração.
-- Bastam 5 afirmações curtas por variante.
-- Troque a seção "Para a Vanessa aprovar" por "Decidido (decisão 45)".
+- Ache, no app e nos documentos, todo texto que fala de visualização, áudio, "ouvir", ritual ou voz, e proponha a troca em PT-BR e EN.
+  - Fontes: `App/Lumea/Resources/Localizable.xcstrings`; os textos de onboarding, assinatura, lembrete e widget; `docs/copy/PRIVACIDADE_LOJA.md`; `docs/copy/POLITICA_PRIVACIDADE.md`.
+  - Na política, tire o microfone e a gravação de voz da 1.0.
+  - Monte uma tabela com onde fica, o texto atual e o texto novo.
+- **Novo texto do pedido de acesso às fotos** (`NSPhotoLibraryUsageDescription` e `NSPhotoLibraryAddUsageDescription`), em PT-BR e EN. Ele precisa dizer:
+  - que o app lê o álbum que a pessoa escolher para usar as fotos nos murais;
+  - que o app cria o álbum "Lumea" para a tela de bloqueio;
+  - que nada sai do aparelho.
+- **Textos da importação**, em PT-BR e EN, curtos e sem pergunta na tela:
+  - "Importar um álbum";
+  - importando N de M;
+  - "Álbum ligado: …";
+  - "Desligar";
+  - o aviso do teto de 300 fotos;
+  - acesso limitado e acesso negado;
+  - "Mudar área".
+- **Política e rótulo da loja:** acrescente a leitura do álbum escolhido. O rótulo continua "Dados não coletados".
 
-### R16 · Variantes de B4 e B5 para as 10 áreas
+### R20 · Textos da loja da 1.0 (`docs/copy/LOJA_1_0.md`)
 
-- Hoje existem as variantes s (saúde), f (finanças) e g (geral). Escreva B4 e B5 também para:
-  - carreira, amor, família, casa, viagens, desenvolvimento pessoal, lazer e espiritualidade;
-  - espiritualidade numa versão neutra (sem religião) e numa versão de fé para quem marcou fé, seguindo a regra da Fé do app.
-- Mesma duração (cerca de 1:10 cada), mesmo tom, mesmas proibições (sem cura, sem promessa de dinheiro, sem culpa).
-- Atualize a tabela de montagem: área da meta de foco → variante.
+- Nome e subtítulo, de até 30 caracteres cada. Proponha 3 opções de subtítulo.
+- Texto promocional de até 170 caracteres.
+- Descrição completa, em PT-BR e EN, sobre a 1.0 real: metas com plano, murais que mudam todo dia, suas fotos e as do app, troca na tela de bloqueio, widget, privacidade, e assinatura com teste grátis de 7 dias.
+- Palavras-chave de até 100 caracteres, sem marca de terceiros.
+- Textos curtos para 6 fotos da loja.
+- Regras da Apple (guideline 2.3):
+  - nada de prometer resultado;
+  - nada que a 1.0 não tenha, nem visualizações, nem "em breve";
+  - não citar outros apps.
 
-### R17 · Versão em inglês do roteiro
-
-- O roteiro inteiro em EN natural, com os blocos fixos e todas as variantes: `docs/copy/ROTEIRO_PILOTO_7MIN_EN.md`. Não é tradução palavra por palavra: é o mesmo efeito em inglês.
-- Mantenha a duração de cada bloco perto da versão em PT e marque a estimativa.
-
-Faça na ordem R15 → R16 → R17 → R14. O Gerente vai gravar a amostra de voz a partir do R15.
+Ordem: R18, depois R19, depois R20. O Programador espera pelos R18 e R19.
 
 ## Como conferir
 
@@ -71,7 +90,7 @@ Faça na ordem R15 → R16 → R17 → R14. O Gerente vai gravar a amostra de vo
 
 - Commits pequenos em português na `main` local, só dos seus caminhos (`git commit -- conteudo/ docs/copy/`). Use `git -c user.name=Vanessa -c user.email=noreply@users.noreply.github.com commit ...`. **Não faça push.**
 - O Programador trabalha na mesma pasta: nunca use `git add -A`, `git stash` ou `git checkout` de arquivos que não são seus.
-- Relato curto ao Gerente no fim de R14 a R17, gravado em `C:\apps\vision-board\.relatos\redator-rodada4.md`. Diga "feito" ou "travado em X", e as dúvidas.
+- Relato curto ao Gerente no fim de R18 a R20, gravado em `C:\apps\vision-board\.relatos\redator-rodada5.md`. Diga "feito" ou "travado em X", e as dúvidas.
 
 ## Vale sempre
 

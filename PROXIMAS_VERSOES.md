@@ -45,3 +45,10 @@ Proposta da pesquisa (PESQUISA_MERCADO.md §8), com as decisões de 10/12. **A l
 - Busca de fotos do Unsplash dentro do app: depende da resposta do Unsplash ao e-mail de 12/12/2026 e de um servidor pequeno para guardar a chave (decisão 42).
 - Login do Pinterest para puxar as fotos dos painéis da pessoa: fora. As regras para desenvolvedores do Pinterest (lidas em 14/12/2026) proíbem guardar o que vem da API ("you may not store any information accessed through [...] the API") e criar conteúdo novo a partir dos Pins ("Not create new content from Pins"), que é justamente o mural. Caminho: a pessoa baixa a imagem no Pinterest e escolhe no Lumea pela galeria.
 - Editor de mural (trocar imagem, frase e ordem dentro de um mural): o botão "Editar" saiu na rodada 4e porque não havia editor (12/12/2026).
+
+## 1.1 · Visualizações em áudio (decisão 46, 19/12/2026)
+
+- A 1.0 sai sem a aba Ouvir. O código fica escondido atrás de uma chave, e os roteiros ficam guardados: `docs/copy/ROTEIRO_PILOTO_7MIN.md` e `_EN.md`, com as variantes das 10 áreas.
+- **Voz:** já foram testados Kokoro, Qwen3-TTS (vozes descritas) e Chatterbox. Nenhum passou no ouvido da Vanessa: ela quer "a voz mais humana possível", sem custo.
+  - Caminhos a retomar: as vozes neurais da Azure na cota grátis, que exige conta com cartão; uma locutora; a voz da própria Vanessa.
+  - As amostras ficam em `.tmp/voz/`, fora do git.

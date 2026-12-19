@@ -5,7 +5,7 @@ Este arquivo é a verdade do momento.
 - Releia este arquivo antes de começar cada item, antes de cada commit e antes de relatar.
 - Se uma mensagem antiga divergir deste arquivo, vale este arquivo.
 
-Atualizado: 15/12/2026 (rodada 5b). **Pacote de fotos das 10 áreas, textos da 4e e ajustes do iPhone SE (decisão 45).** Valem a 38 (Metas primeiro), a 36 (a 1.0 não chama IA), a 44 e a 45.
+Atualizado: 19/12/2026 (rodada 6). **A 1.0 sem visualizações, o álbum inteiro e o passo a passo visual (decisão 46).** Valem a 38 (Metas primeiro), a 36 (a 1.0 não chama IA), a 44, a 45 e a 46.
 
 ## Contexto
 
@@ -49,75 +49,114 @@ Dono: "eu já aprovei, já verifiquei aqui e aprovo as telas. Então, já pode i
   - Na última execução do teto, pare e relate.
   - Push que só muda imagem ou texto de `docs/` não deve disparar o Mac: ajuste o `app-mac.yml` para ignorar esses caminhos (`paths-ignore`).
 
-## Rodada 5b · Pacote completo das 10 áreas, textos da 4e e ajustes do iPhone SE (decisão 45)
+## Rodada 6 · A 1.0 sem visualizações, o álbum inteiro e o passo a passo visual (decisão 46)
 
-Dono (15/12/2026): "Pode seguir com essas imagens mesmo [...] dividindo por áreas e desenvolvendo tudo aquilo que está pendente."
+Dono (19/12/2026): "O objetivo é que a pessoa faça ali as metas, crie o Vision Board, que ela importe as imagens, que essas imagens fiquem trocando ali no início [...] do celular."
 
-### Item 37 · Pacote com as 10 áreas
+### Item 40 · Esconder as visualizações na 1.0
 
-- O Pesquisador está pondo em `App/Lumea/Resources/Imagens/` mais 168 fotos das 7 áreas: carreira, amor, família, casa, viagens, desenvolvimento pessoal e lazer.
-  - Os nomes seguem o mesmo padrão, `<area>.<subtema>-NN.jpg`, e as fotos entram no mesmo `manifest.json`.
-  - Fica com 252 fotos, cerca de 45 MB.
-  - Ele troca também 5 fotos antigas (as que mostravam rosto) e a E31.
-  - **O manifesto e as fotos são dele: não edite.**
-- **Antes de enviar ao Mac, confira se o pacote chegou.** O `manifest.json` precisa ter 252 itens. Se tiver menos, faça o resto, teste no Windows e relate "pronto, esperando o pacote", sem gastar Mac.
-- **Teste novo no Core:** ler o `manifest.json` de verdade pelo caminho do repositório (`#filePath`) e conferir:
-  - todo subtema da lista de `ImageSubthemes` das 10 áreas tem pelo menos 6 fotos;
-  - nenhum id se repete;
-  - todo `arquivo` existe na pasta;
-  - `area` e `subtema` batem com a lista.
-- **Murais:** com foto em todas as áreas, o gradiente vira só reserva para o caso de faltar arquivo.
-  - Confira que nenhum mural do modo de demonstração cai no gradiente.
-  - Confira que as fotos da pessoa continuam na frente das do pacote, que a regra da Fé continua e que a mesma foto não se repete no mesmo mural.
-- **Créditos:** listar todos os autores do pacote por área, lidos do manifesto. Nada de lista escrita à mão.
-- **Tamanho:** diga no relato quanto o app ficou maior. Se passar de 60 MB só de imagens, relate antes de comprimir mais.
+- **Use uma chave só no código** (por exemplo, `Recursos.visualizacoes = false`) para esconder tudo:
+  - a aba Ouvir: as abas ficam Metas · Murais · Você;
+  - o botão "Ritual da manhã" do mural de hoje;
+  - "Minha voz" em Você;
+  - o "Visualizar · 3 min" do widget da tela de bloqueio;
+  - o "+ visualização" do lembrete;
+  - qualquer passo do onboarding ou linha da assinatura que fale de visualização ou áudio.
+- **Não apague o código nem os testes:** a 1.1 liga a chave de volta.
+- **Tire do `project.yml` a permissão de microfone** e qualquer outra que só o Ouvir use, para a 1.0 não pedir o que não usa. Diga no relato quais saíram.
+- **Tire a linha "iCloud · Em breve"** de Você.
+- **Os textos de troca vêm do Redator (R19, `docs/copy/TEXTOS_1_0_SEM_AUDIO.md`):**
+  - se chegarem antes do envio ao Mac, aplique-os;
+  - se não, use os textos atuais sem a parte de áudio e marque no relato.
 
-### Item 38 · Textos da 4e (R13)
+### Item 41 · Importar um álbum inteiro
 
-- Aplicar `docs/copy/TEXTOS_4E.md` em PT-BR e EN, como o Redator propôs. O Gerente aprovou pela decisão 45.
-- Itens marcados **[conferir]** são nomes de botão do próprio iPhone. Use o nome que o iPhone mostra no simulador, em PT-BR e em EN, e diga no relato qual ficou.
+- **Em "Suas fotos", acrescente a ação "Importar um álbum"** ("Import an album").
+  - Ela lista os álbuns do próprio iPhone, com capa e número de fotos.
+  - A pessoa escolhe um, por exemplo "Vision Board", e o app traz todas as fotos dele de uma vez.
+- **Acesso:**
+  - Peça leitura das fotos só nessa hora, nunca na abertura do app.
+  - Com acesso **limitado**, mostre só o que o iPhone liberou e uma linha com o botão do próprio iOS para escolher mais.
+  - Com acesso **negado**, mostre o caminho para os Ajustes e ofereça o seletor de fotos avulsas, que continua como está.
+  - Reescreva os textos `NSPhotoLibraryUsageDescription` e `NSPhotoLibraryAddUsageDescription` em PT-BR e EN. Eles precisam dizer que o app lê o álbum que a pessoa escolher para usar as fotos nos murais, e que nada sai do aparelho. Se o Redator mandar texto (R19), use o dele.
+- **Cópia:**
+  - Mesma regra da 5a: JPEG regravado sem metadado, lado maior de até 1600 px, com a mesma proteção de arquivo.
+  - Não duplique a mesma foto (use o `sourceHash` ou o id do asset).
+  - Ponha um teto: 300 fotos por álbum. Acima disso, avise e traga as 300 mais recentes.
+  - Mostre o progresso, sem travar a tela.
+- **Álbum ligado:**
+  - Guarde o id do álbum escolhido.
+  - Quando o app abre ou volta para a frente, traga as fotos novas desse álbum, sem pedir nada.
+  - Em "Suas fotos", mostre "Álbum ligado: Vision Board · 42 fotos" com a opção "Desligar".
+  - Foto apagada do álbum não é apagada do app sem a pessoa pedir.
+- **Conferência das áreas:**
+  - Depois de importar, a tela de conferência da 5a mostra as fotos novas com a área sugerida no aparelho.
+  - Acrescente seleção em lote: tocar em várias fotos e "Mudar área" de uma vez.
+  - "Sem área" aparece primeiro, para ela resolver.
+  - Uma foto pode ter só uma área.
+- **Core:** leve para o `LumeaCore`, com testes, a lógica que não depende do iPhone:
+  - deduplicação;
+  - teto;
+  - diferença entre o álbum e o que já foi importado;
+  - mudança de área em lote.
+- **Murais e tela de bloqueio:**
+  - As fotos importadas entram nos murais da área com prioridade, como já fazem as da 5a.
+  - Os murais continuam indo para o álbum "Lumea", que o iPhone embaralha na tela de bloqueio. Não mude isso.
 
-### Item 39 · iPhone SE
+### Item 42 · Passo a passo visual
 
-- O rótulo "Saúde e corpo" aparece cortado. Ele precisa caber inteiro no SE, sem diminuir a letra abaixo do mínimo do Dynamic Type do app.
-- Em Você, "Privacidade" precisa aparecer sem rolar no SE.
-  - Pode agrupar as linhas novas da 5a (Suas fotos, Guia e Créditos) numa seção mais compacta ou mover Créditos para dentro de Privacidade.
-  - O desenho continua o aprovado.
+- **Troque o guia de texto (27) por um passo a passo de telas**, uma por passo, que a pessoa passa com o dedo.
+  - Cada tela tem uma ilustração simples desenhada em SwiftUI, no estilo do app, imitando a tela do iPhone de forma genérica.
+  - **Nada de logotipo do Pinterest nem da Apple.** O nome "Pinterest" pode aparecer em texto.
+  - Por baixo, um título curto e uma linha.
+- **Os passos (decisão 46):**
+  1. pasta no Pinterest;
+  2. baixar as imagens: o "Baixar imagem" de cada uma e, para quem já tem um .zip, abrir no app Arquivos e salvar todas no Fotos;
+  3. criar o álbum "Vision Board" no Fotos e juntar fotos suas, da família e de viagens;
+  4. "Importar um álbum" no Lumea e conferir as áreas;
+  5. pôr os murais trocando na tela de bloqueio, levando ao guia que já existe (16).
+- **Textos:** os do Redator, em `docs/copy/GUIA_FOTOS_VISUAL.md` (R18). Se não chegarem a tempo, use os do `GUIA_FOTOS.md` atual e marque no relato.
+- **Nunca cite nem ponha link para site que baixa pasta inteira do Pinterest.**
+- **Onde abre:**
+  - em "Suas fotos";
+  - depois do primeiro mural, uma vez, como sugestão que se pode pular;
+  - em Você.
 
-### Fotos e prova da rodada 5b
+### Item 43 · Pequenos da 5b
 
-- Fotos no SE e no iPhone grande, em PT-BR, e o mural do dia de cada uma das 10 áreas em EN:
-  - mural do dia de cada uma das 10 áreas, só no iPhone grande;
-  - lista de murais;
-  - Você no SE, mostrando Privacidade;
-  - o rótulo "Saúde e corpo" no SE;
-  - créditos;
-  - as telas da 4e com texto novo.
+- "Executar Imediatamente" com maiúsculas no guia dos Atalhos.
+- O `core-tests.yml` também roda quando muda `App/Lumea/Resources/Imagens/**`.
+
+### Fotos e prova da rodada 6
+
+- Fotos no SE e no iPhone grande, em PT-BR, e as do álbum também em EN:
+  - abas sem Ouvir;
+  - mural de hoje sem o ritual;
+  - Você;
+  - lista de álbuns, importando, álbum ligado e conferência com seleção em lote;
+  - as 5 telas do passo a passo;
+  - widget da tela de bloqueio.
+- No modo de demonstração, use um álbum de exemplo feito com fotos do próprio pacote.
 - O passo "montar para iPhone de verdade" precisa ficar verde na mesma execução.
 - Cole o resumo do `swift test` do Core no Windows e o link da execução verde.
-- **Grave o relato em `C:\apps\vision-board\.relatos\programador-rodada5b.md`** e diga o caminho completo.
+- **Grave o relato em `C:\apps\vision-board\.relatos\programador-rodada6.md`** e diga o caminho completo.
 - Resposta ao Gerente: "feito", "travado em X" ou "parei em N%: falta X".
 
 ## Teto desta rodada
 
-Itens 37 a 39, **1 execução de Mac** (uma 2ª só se a 1ª cair por falha do próprio GitHub). Restam cerca de 28 minutos de Mac no mês.
+Itens 40 a 43, **1 execução de Mac**. Restam cerca de 15 minutos de Mac até 1º/01, quando o mês vira. Confira no Windows tudo o que der antes de enviar. Se a execução falhar por erro seu, pare, corrija no Windows e relate. A 2ª execução fica para depois de 1º/01, ou para o Mac do namorado, que o Gerente combina.
 
 ## Próxima rodada (não fazer agora)
 
-- **Pequenos da 5b, junto com a 5c:** "Executar Imediatamente" com maiúsculas no guia dos Atalhos; `core-tests.yml` rodando também quando muda `App/Lumea/Resources/Imagens/**`.
-- **Rodada 5c · som do Ouvir:**
-  - o player de blocos do roteiro-piloto (B1 a B8 e as variantes por área), conforme `docs/copy/ROTEIRO_PILOTO_7MIN.md` e `docs/VISUALIZACOES_AUDIO_PLANO.md`;
-  - a voz sai do Kokoro, depois que a Vanessa ouvir a amostra;
-  - a música de fundo é tocada pelo próprio iPhone.
-  - Começa quando os arquivos de áudio estiverem no repositório.
 - **O que a Vanessa achar no iPhone.**
-- **Rodada 5, com a conta da Apple do namorado:**
+- **Rodada 7, com a conta da Apple do namorado:**
   - App Store Connect;
+  - assinaturas no StoreKit;
   - TestFlight pelo Xcode do Mac dele;
-  - iCloud;
   - endereço real da privacidade;
   - 2ª passagem do Auditor;
   - achado 8 do Auditor.
+- **1.1:** religar as visualizações (chave do item 40) quando houver voz aprovada.
 
 ## Não mexer
 
@@ -130,7 +169,7 @@ Itens 37 a 39, **1 execução de Mac** (uma 2ª só se a 1ª cair por falha do p
 ## Esperando o dono
 
 1. O namorado da Vanessa com o Mac dele e a conta paga, para a 1ª instalação no iPhone dela (item 27), e depois o App Store Connect e o TestFlight (rodada 5).
-2. A amostra de voz do Kokoro: a Vanessa ouve e escolhe (decisão 45). O som do Ouvir espera essa escolha.
+2. Voz das visualizações: fica para a 1.1 (decisão 46).
 
 ## Vale sempre
 

@@ -197,6 +197,30 @@ A numeração nunca reinicia. Decisão que muda é riscada e aponta para a nova.
       - Voz: o pedido "siga com o que está pendente" vale como o sim para instalar o Kokoro (grátis, no computador) e gerar a amostra do roteiro-piloto. Fica a voz que passar no teste de ouvido. ElevenLabs só entra se nenhuma voz do Kokoro em PT-BR passar, e aí com o custo mostrado a ela antes.
     - Ela só é chamada para o que for essencial: o que custa dinheiro, conta e senha, envio à Apple e escolha final de voz pelo ouvido.
 
+46. **A 1.0 sai sem visualizações: metas, vision board e fotos dela trocando na tela** (Vanessa, 19/12/2026). Palavras dela: "Eu decidi lançar o aplicativo sem essa função de visualizações inicialmente, na primeira versão [...] O objetivo é que a pessoa faça ali as metas, crie o Vision Board, que ela importe as imagens, que essas imagens fiquem trocando ali no início [...] do celular".
+    - **Sai da 1.0, escondido e não apagado:**
+      - a aba Ouvir, o "Ritual da manhã" e "Minha voz", com a permissão de microfone;
+      - o "Visualizar · 3 min" do widget da tela de bloqueio;
+      - toda menção a visualização ou áudio no app, no aviso de lembrete, na assinatura e nos textos da loja.
+      - O código e os roteiros ficam guardados para a 1.1. O trabalho de voz para: Kokoro, Qwen3-TTS e Chatterbox foram testados, e nenhum passou no ouvido dela até agora.
+    - **Entra na 1.0: importar o álbum inteiro.**
+      - A pessoa escolhe um álbum do iPhone (por exemplo, "Vision Board") e o app traz todas as fotos dele de uma vez.
+      - O app sugere a área de cada foto no aparelho. Ela confere e corrige em lote.
+      - O álbum fica ligado: fotos novas postas nele depois entram sozinhas quando o app abre.
+      - Para listar os álbuns, o app pede acesso às fotos. O texto do pedido passa a dizer isso. Nada sai do aparelho.
+      - O seletor de fotos avulsas continua.
+    - **Entra na 1.0: passo a passo visual, dentro do app**, com uma imagem simples por passo:
+      1. criar a pasta no Pinterest;
+      2. baixar as imagens para o iPhone;
+      3. juntar tudo num álbum do Fotos;
+      4. importar o álbum no Lumea e conferir as áreas;
+      5. pôr os murais trocando na tela de bloqueio.
+    - **Leitura do Gerente sobre os sites que baixam uma pasta inteira do Pinterest:**
+      - Vanessa usou um desses sites para baixar a pasta dela num .zip.
+      - O app continua sem citar nem pôr link para esses sites (decisão 44): eles copiam o Pinterest em massa, o que as regras do Pinterest proíbem, e a Apple pode recusar um app que leve a isso.
+      - O guia ensina o "Baixar imagem" do próprio Pinterest. Para quem já tem um .zip, mostra como abrir no app Arquivos e salvar todas as imagens no Fotos, sem dizer de onde o .zip veio.
+    - **iCloud:** a linha "Em breve" sai da 1.0. O backup do próprio iPhone já guarda os dados do app.
+
 ## Em aberto
 - Verificação em duas etapas no GitHub da Vanessa e na conta da Apple do namorado (ela adiou em 12/12/2026).
 - Ícone do app (hoje vazio): esboços para a Vanessa aprovar antes da loja.

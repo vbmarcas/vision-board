@@ -184,3 +184,11 @@ Fotos de verdade nos murais, fotos da própria pessoa (seletor sem permissão, �
   - o Programador está na rodada 5b (pacote das 10 áreas, textos da 4e, iPhone SE);
   - o Redator está na rodada 4 (R14 a R17);
   - o Produtor de áudio gera a amostra de voz no Kokoro.
+
+## 19/12/2026 · A 1.0 sai sem visualizações
+
+- **Vozes:** a Vanessa não gostou das vozes do Kokoro e pediu a mais humana possível, sem custo. Começamos a testar o Qwen3-TTS (4 vozes prontas) e o Chatterbox.
+- **Decisão 46:** depois disso, ela decidiu lançar sem visualizações. A 1.0 fica com metas, vision board, as fotos dela e os murais trocando na tela de bloqueio.
+- **Entra:** importar um álbum inteiro do iPhone, com o álbum ligado, e o passo a passo visual.
+- **Pinterest:** o app continua sem citar sites que baixam pasta inteira do Pinterest.
+- **Pedidos:** rodada 6 do Programador (itens 40 a 43) e rodada 5 do Redator (R18 a R20).
