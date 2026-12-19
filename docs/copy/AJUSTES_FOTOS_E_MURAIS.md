@@ -40,3 +40,19 @@ Proposta: ao terminar, abrir uma tela (ou folha) com os murais criados, cada um 
 | Limite do plano grátis atingido | Seu plano grátis tem 1 mural. Os outros ficam no plano completo. | Your free plan has 1 board. The others come with the full plan. |
 
 Observação: o limite grátis é 1 mural (`freeBoardLimit = 1`). Se "Gerar murais" cria 3 para quem está no grátis, a tela de resultado precisa dizer isso, senão a pessoa fica sem entender. A última linha cobre esse caso. [conferir] com o Programador como o app trata hoje.
+
+## 3. Poucas fotos da área do mural (item 47 do Programador)
+
+Achado: os murais traziam fotos que não combinavam com a meta. Regra nova do app: o mural usa fotos da área da meta; foto "Sem área" nunca entra; dentro da área, prefere o subtema da meta. Quando faltam fotos, a tela avisa, sem culpa e sem pergunta.
+
+| Situação | PT-BR | EN |
+|---|---|---|
+| Modo misto (fotos do Lumea e as minhas), faltam fotos da área | Poucas fotos de {área}. Completei com fotos do Lumea. | Few photos for {area}. I filled in with Lumea photos. |
+| Modo "Só as minhas fotos", há algumas da área | Poucas fotos de {área}. O mural repete as que você tem. | Few photos for {area}. The board repeats the ones you have. |
+| Modo "Só as minhas fotos", nenhuma da área | Você ainda não tem fotos de {área}. Importe um álbum para montar este mural. | You don't have photos for {area} yet. Import an album to build this board. |
+| Botão (nos dois últimos casos) | Importar um álbum | Import an album |
+
+Notas:
+- Os avisos ficam em letra pequena, sob o mural ou no resultado do "Gerar murais" (seção 2).
+- No caso sem nenhuma foto, o mural não é criado vazio: o aviso e o botão ocupam o lugar dele. [conferir] com o Programador.
+- Quem quiser mais fotos da área também pode usar "Mudar área" numa foto já importada (texto em `TEXTOS_1_0_SEM_AUDIO.md`).
