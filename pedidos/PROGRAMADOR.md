@@ -5,7 +5,7 @@ Este arquivo é a verdade do momento.
 - Releia este arquivo antes de começar cada item, antes de cada commit e antes de relatar.
 - Se uma mensagem antiga divergir deste arquivo, vale este arquivo.
 
-Atualizado: 19/12/2026 (rodada 6). **A 1.0 sem visualizações, o álbum inteiro e o passo a passo visual (decisão 46).** Valem a 38 (Metas primeiro), a 36 (a 1.0 não chama IA), a 44, a 45 e a 46.
+Atualizado: 19/12/2026 (rodada 6b, depois da 6). **A 1.0 sem visualizações, o álbum inteiro e o passo a passo visual (decisão 46).** Valem a 38 (Metas primeiro), a 36 (a 1.0 não chama IA), a 44, a 45 e a 46.
 
 ## Contexto
 
@@ -48,6 +48,42 @@ Dono: "eu já aprovei, já verifiquei aqui e aprovo as telas. Então, já pode i
   - Antes de enviar, confira no Windows o que der: o Core, a sintaxe e a lista de arquivos do `project.yml`.
   - Na última execução do teto, pare e relate.
   - Push que só muda imagem ou texto de `docs/` não deve disparar o Mac: ajuste o `app-mac.yml` para ignorar esses caminhos (`paths-ignore`).
+
+## Rodada 6b · Achados da Vanessa no iPhone (19/12/2026)
+
+Ela instalou a rodada 6 no iPhone pelo Mac e testou. Os textos estão em `docs/copy/AJUSTES_FOTOS_E_MURAIS.md`, do Redator.
+
+### Item 44 · Escolher de onde vêm as fotos dos murais
+
+- Em Você → Suas fotos, acrescente a seção "Fotos dos murais", com duas opções:
+  - "Fotos do Lumea e as minhas", o padrão;
+  - "Só as minhas fotos".
+  - Ao fim da importação do álbum, mostre a linha que leva a essa troca. Ela não pode ser uma pergunta.
+- **Com "Só as minhas fotos":** os murais usam só as fotos importadas, por área.
+  - Se a área não tiver foto da pessoa, o mural da área usa as dela de outras áreas e, por último, o gradiente. **Nunca as do pacote.** Diga no relato a regra que ficou.
+  - Sem nenhuma foto importada, mostre o aviso e o botão "Importar um álbum". A opção não liga.
+  - Com poucas fotos, o mural repete as que há, com o aviso. Use o mínimo real do mural no lugar do [conferir].
+- A escolha vale para os murais novos e para a troca do dia. Os murais que já existem são remontados na próxima troca.
+- **Core:** a regra de escolha de fotos com essa opção, com testes.
+- **Créditos:** com "Só as minhas fotos", nada muda. A lista continua a do pacote.
+
+### Item 45 · Mostrar os murais gerados
+
+- Em Metas → Gerar murais, mostre "Criando seus murais…" enquanto gera.
+- Ao terminar, abra uma folha com os murais criados e os textos do arquivo do Redator:
+  - um "Editar" por mural, que leva à edição que já existe (trocar foto e frase);
+  - "Ver em Murais";
+  - "Gerar outros".
+- **Plano grátis (1 mural):**
+  - Confira como o app trata hoje quem está no grátis e toca em Gerar.
+  - A folha precisa deixar claro quantos murais ficaram e mostrar a linha do limite.
+  - Não esconda nada sem avisar.
+
+### Prova da rodada 6b
+
+- Sem o Mac do GitHub, que a cobrança da conta bloqueou. Teste tudo o que der no Windows e cole o resumo do `swift test`.
+- **Envie ao ramo `app` sem disparar o Mac:** o run vai falhar pela cobrança, e tudo bem. O Gerente compila e instala pelo Mac do namorado, pela conversa "Instalar Lumea no iPhone".
+- **Grave o relato em `C:\apps\vision-board\.relatos\programador-rodada6b.md`.**
 
 ## Rodada 6 · A 1.0 sem visualizações, o álbum inteiro e o passo a passo visual (decisão 46)
 
