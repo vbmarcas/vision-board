@@ -60,6 +60,28 @@ enum PhotoAlbum {
     }
 
     /// O álbum do app: o guardado, senão um com o nome do app, senão um novo.
+    /// Rodada 6b, item 46: antes do guia da tela de bloqueio, o álbum existe e tem murais. Pede o acesso às
+    /// fotos (o único "Permitir" do caminho) se ainda não pediu; com o álbum vazio, grava os murais da troca
+    /// do dia (até 7). Devolve quantas fotos o álbum tem (`nil`: sem acesso).
+    @MainActor
+    static func prepareForLockScreen(boards: [Board]) async -> Int? {
+        if status == .notDetermined { _ = await requestAccess() }
+        guard canWrite, let album = try? await albumCollection() else { return nil }
+        let count = PHAsset.fetchAssets(in: album, options: nil).count
+        guard count == 0, !boards.isEmpty else { return count }
+        let images = boards.prefix(7).compactMap { render($0) }
+        do {
+            try await PHPhotoLibrary.shared().performChanges {
+                guard let change = PHAssetCollectionChangeRequest(for: album) else { return }
+                let placeholders = images.compactMap {
+                    PHAssetChangeRequest.creationRequestForAsset(from: $0).placeholderForCreatedAsset
+                }
+                change.addAssets(placeholders as NSArray)
+            }
+        } catch { return 0 }
+        return PHAsset.fetchAssets(in: album, options: nil).count
+    }
+
     private static func albumCollection() async throws -> PHAssetCollection {
         let defaults = UserDefaults.standard
         if let id = defaults.string(forKey: albumKey),

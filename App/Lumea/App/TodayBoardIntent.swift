@@ -31,3 +31,14 @@ enum TodayBoardIntentError: Error, CustomLocalizedStringResourceConvertible {
         "Abra o Lumea uma vez para criar o mural de hoje."
     }
 }
+
+/// Rodada 6b, item 46: "Mural do dia" como App Shortcut. Aparece sozinho no app Atalhos (e na busca), sem a
+/// pessoa procurar a ação; o guia avançado só pede para abrir o Atalhos.
+struct LumeaShortcuts: AppShortcutsProvider {
+    static var appShortcuts: [AppShortcut] {
+        AppShortcut(intent: TodayBoardIntent(),
+                    phrases: ["Mural do dia no \(.applicationName)", "\(.applicationName) mural do dia"],
+                    shortTitle: "Mural do dia",
+                    systemImageName: "photo.on.rectangle")
+    }
+}

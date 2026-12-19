@@ -1,138 +1,330 @@
 import SwiftUI
 import LumeaCore
 
-/// Passo a passo único para a tela de bloqueio trocar sozinha (decisão 27, Photo Shuffle por álbum).
+/// A tela de bloqueio em passo a passo visual (rodada 6b, item 46; decisão 27): 5 telas que a pessoa passa
+/// com o dedo, no molde do passo a passo das fotos (item 42). Caminho principal: "Embaralhar Fotos" com o
+/// álbum do app, sem Atalhos. Antes, o app deixa o álbum pronto (o único "Permitir" é o acesso às fotos).
+/// O iOS não deixa o app abrir a edição da tela de bloqueio nem os Ajustes certos: fica a instrução.
+/// Textos do Redator, PROVISÓRIOS (docs/copy/GUIA_BLOQUEIO_VISUAL.md).
 struct LockGuideView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(AppModel.self) private var model
+    @State private var page = 0
     @State private var showShortcut = false
+    /// Fotos no álbum do app depois de preparar; `nil` enquanto prepara ou sem acesso.
+    @State private var albumCount: Int?
+    @State private var preparing = true
 
     var body: some View {
-        GeometryReader { geo in
-            content(small: geo.size.height < 700)
+        VStack(spacing: 0) {
+            HStack {
+                Spacer()
+                GlassCircleButton(systemImage: "xmark", label: "Fechar", plain: true) { dismiss() }
+            }
+            .padding(.horizontal, Metrics.screenPadding)
+            .padding(.top, 10)
+            TabView(selection: $page) {
+                ForEach(0..<5, id: \.self) { index in
+                    GuidePage(illustration: LockIllustration(index: index), title: mainTitle(index), line: mainLine(index))
+                        .tag(index)
+                }
+            }
+            .tabViewStyle(.page(indexDisplayMode: .never))
+            GuideDots(page: page, count: 5).padding(.vertical, 12)
+            VStack(spacing: 6) {
+                albumNotice
+                if page == 4 {
+                    WideButton(title: "Entendi") { dismiss() }
+                    TextLink(title: "Ver o caminho com Atalhos") { showShortcut = true }
+                        .accessibilityIdentifier("guia.atalho")
+                } else {
+                    WideButton(title: "Seguinte") { withAnimation { page += 1 } }
+                }
+            }
+            .padding(.horizontal, Metrics.screenPadding)
+            .padding(.bottom, Metrics.bottomExtra)
         }
         .background(Palette.background.ignoresSafeArea())
-        .sheet(isPresented: $showShortcut) {
-            ShortcutGuideSheet()
-                .presentationDetents([.large])
-                .presentationDragIndicator(.visible)
-                .presentationCornerRadius(30)
-                .presentationBackground(Palette.background)
+        .task { await prepare() }
+        .fullScreenCover(isPresented: $showShortcut) { ShortcutGuideSheet() }
+    }
+
+    /// O álbum pronto antes do guia; sem acesso ou vazio, uma linha diz o que fazer.
+    @ViewBuilder private var albumNotice: some View {
+        if !preparing && !model.isDemo {
+            Group {
+                if albumCount == nil {
+                    Text("Tudo bem. Você ainda pode baixar ou compartilhar cada mural e usar como fundo de tela quando quiser. Se mudar de ideia, é só ligar em Ajustes.")
+                } else if albumCount == 0 {
+                    Text("Gere seus murais antes: o álbum \(AppIdentity.name) ainda está vazio.")
+                }
+            }
+            .font(Typo.sans(12.5)).foregroundStyle(Palette.muted)
+            .multilineTextAlignment(.center)
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(.bottom, 4)
         }
     }
 
-    private func content(small: Bool) -> some View {
+    private func prepare() async {
+        guard !model.isDemo else { preparing = false; return }
+        albumCount = await PhotoAlbum.prepareForLockScreen(boards: model.rotationPool)
+        preparing = false
+        await model.refreshPermissions()
+    }
+
+    private func mainTitle(_ index: Int) -> Text {
+        switch index {
+        case 0: Text("Segure a tela de bloqueio")
+        case 1: Text("Crie uma nova tela")
+        case 2: Text("Escolha o álbum \(AppIdentity.name)")
+        case 3: Text("Troca todo dia")
+        default: Text("Pronto, sem Atalhos")
+        }
+    }
+
+    private func mainLine(_ index: Int) -> Text {
+        switch index {
+        case 0: Text("Com o iPhone desbloqueado, toque e segure a tela de bloqueio.")
+        case 1: Text("Toque no “+” e escolha “Embaralhar Fotos”.")
+        case 2: Text("Em “Álbuns”, toque em “\(AppIdentity.name)”. Seus murais entram aqui.")
+        case 3: Text("Em “Frequência”, escolha “Diariamente”.")
+        default: Text("Toque em “Adicionar”. Seus murais trocam sozinhos na tela de bloqueio.")
+        }
+    }
+}
+
+/// O caminho avançado, opcional: uma automação do app Atalhos com a ação "Mural do dia" (App Shortcut do
+/// app, `LumeaShortcuts`) e a "Definir Foto do Papel de Parede" do iPhone. 5 telas, com "Abrir Atalhos".
+/// O atalho pronto por link do iCloud fica para depois (alguém precisa criá-lo uma vez no iPhone).
+struct ShortcutGuideSheet: View {
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.openURL) private var openURL
+    @State private var page = 0
+
+    var body: some View {
         VStack(spacing: 0) {
             HStack {
                 GlassCircleButton(systemImage: "chevron.left", label: "Voltar", plain: true) { dismiss() }
                 Spacer()
             }
-            .padding(.horizontal, 18)
-            .padding(.top, 8)
-            LockScreenMock(width: small ? 140 : 190, height: small ? 184 : 250).padding(.top, small ? 0 : 8)
-            VStack(alignment: .leading, spacing: 16) {
-                Text("Seus murais trocando na tela de bloqueio")
-                    .font(Typo.serif(25)).foregroundStyle(Palette.ink)
-                    .fixedSize(horizontal: false, vertical: true)
-                step(1, "Segure o dedo na tela de bloqueio", "Toque em + para criar uma nova.")
-                step(2, "Escolha “Embaralhar fotos”", "Depois, “Álbum” e o álbum \(AppIdentity.name).")
-                step(3, "Frequência: “Diariamente”", "O iPhone troca o mural sozinho todo dia.")
-            }
-            .padding(.horizontal, 24)
-            .padding(.top, small ? 18 : 32)
-            Spacer(minLength: 0)
-            if model.photosRefused {
-                // Recusou o acesso às fotos: o resto do app segue igual (TEXTOS_ACESSOS).
-                Text("Tudo bem. Você ainda pode baixar ou compartilhar cada mural e usar como fundo de tela quando quiser. Se mudar de ideia, é só ligar em Ajustes.")
-                    .font(Typo.sans(12.5)).foregroundStyle(Palette.muted)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .padding(.horizontal, 24)
-                    .padding(.bottom, 10)
-            }
-            VStack(spacing: 6) {
-                // Nenhum app pode abrir a edição da tela de bloqueio (regra da Apple): fica a instrução,
-                // não um botão (auditor-1, achado 4).
-                HStack(spacing: 10) {
-                    Image(systemName: "hand.tap").font(.system(size: 16, weight: .light)).foregroundStyle(Palette.accent)
-                    Text("Com o iPhone desbloqueado, toque e segure a tela de bloqueio e escolha “Personalizar”.")
-                        .font(Typo.sans(14, .medium)).foregroundStyle(Palette.ink)
-                        .fixedSize(horizontal: false, vertical: true)
-                    Spacer(minLength: 0)
+            .padding(.horizontal, Metrics.screenPadding)
+            .padding(.top, 10)
+            TabView(selection: $page) {
+                ForEach(0..<5, id: \.self) { index in
+                    GuidePage(illustration: ShortcutIllustration(index: index), title: title(index), line: line(index))
+                        .tag(index)
                 }
-                .padding(.vertical, 14)
-                .padding(.horizontal, 16)
-                .card(16)
-                TextLink(title: "Prefiro o atalho automático (avançado)") { showShortcut = true }
-                    .accessibilityIdentifier("guia.atalho")
+            }
+            .tabViewStyle(.page(indexDisplayMode: .never))
+            GuideDots(page: page, count: 5).padding(.vertical, 12)
+            VStack(spacing: 6) {
+                if page == 0 {
+                    // Abre o app Atalhos (link público da Apple); nunca um link privado dos Ajustes.
+                    WideButton(title: "Abrir Atalhos", icon: "square.stack.3d.up") {
+                        if let url = URL(string: "shortcuts://") { openURL(url) }
+                    }
+                    .accessibilityIdentifier("guia.abrir-atalhos")
+                }
+                if page == 4 {
+                    WideButton(title: "Entendi") { dismiss() }
+                } else {
+                    WideButton(title: "Seguinte", style: page == 0 ? .outline : .filled) { withAnimation { page += 1 } }
+                }
             }
             .padding(.horizontal, Metrics.screenPadding)
             .padding(.bottom, Metrics.bottomExtra)
         }
+        .background(Palette.background.ignoresSafeArea())
     }
 
-    private func step(_ n: Int, _ title: LocalizedStringKey, _ detail: LocalizedStringKey) -> some View {
-        HStack(alignment: .top, spacing: 14) {
-            Text(verbatim: "\(n)")
-                .font(Typo.sans(14, .semibold))
-                .foregroundStyle(.white)
-                .frame(width: 30, height: 30)
-                .background(Palette.accent, in: Circle())
-            VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(Typo.sans(15, .semibold)).foregroundStyle(Palette.ink)
-                Text(detail).font(Typo.sans(13)).foregroundStyle(Palette.muted).lineSpacing(2)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            .padding(.top, 4)
+    private func title(_ index: Int) -> Text {
+        switch index {
+        case 0: Text("Abra o app Atalhos")
+        case 1: Text("Nova automação")
+        case 2: Text("Todo dia, sem aviso")
+        case 3: Text("Duas ações")
+        default: Text("Sem pré-visualização")
+        }
+    }
+
+    private func line(_ index: Int) -> Text {
+        switch index {
+        case 0: Text("Toque em “Abrir Atalhos”. A ação “Mural do dia” já está lá.")
+        case 1: Text("Na aba Automação, toque em “Nova Automação” e em “Hora do Dia”.")
+        case 2: Text("Escolha “Diariamente” e “Executar Imediatamente”.")
+        case 3: Text("Adicione “Mural do dia” e, depois dela, “Definir Foto do Papel de Parede”.")
+        default: Text("Em “Definir Foto…”, desligue “Mostrar Pré-visualização” e toque em “OK”.")
         }
     }
 }
 
-/// Caminho 2 de docs/TROCAR_PAPEL_DE_PAREDE.md: uma automação do app Atalhos que põe o mural do dia como fundo.
-/// Usa a ação "Mural do dia" do Lumea (`TodayBoardIntent`) e a "Definir foto do papel de parede" do próprio iPhone.
-/// Textos PROVISÓRIOS, para o Redator.
-struct ShortcutGuideSheet: View {
-    @Environment(\.dismiss) private var dismiss
+// MARK: - Peças do guia
+
+/// Uma tela do guia: a ilustração, o título e a linha.
+private struct GuidePage<Illustration: View>: View {
+    let illustration: Illustration
+    let title: Text
+    let line: Text
 
     var body: some View {
         ScrollView(showsIndicators: false) {
-            VStack(alignment: .leading, spacing: 16) {
-                Text("Atalho automático")
-                    .font(Typo.serif(26)).foregroundStyle(Palette.ink)
-                    .padding(.top, 28)
-                Text("O app Atalhos, da Apple, pode trocar o fundo pelo mural do dia, todo dia, sozinho. Você monta uma vez.")
-                    .font(Typo.sans(14)).foregroundStyle(Palette.muted)
-                    .fixedSize(horizontal: false, vertical: true)
-                step(1, "Abra o app Atalhos", "Toque em Automação e depois em Nova Automação (ou em +).")
-                step(2, "Escolha “Hora do Dia”", "Por exemplo, 6h, Diariamente. Marque “Executar Imediatamente”.")
-                step(3, "Adicione a ação “Mural do dia”", "Ela é do \(AppIdentity.name) e entrega a imagem do mural de hoje.")
-                step(4, "Adicione “Definir Foto do Papel de Parede”", "Escolha a tela de bloqueio, a tela inicial ou as duas.")
-                step(5, "Desligue “Mostrar Pré-visualização”", "Assim a troca acontece sem pedir nada. Toque em OK.")
-                Text("Se o seu iPhone não fizer a troca, use o passo a passo da tela anterior: ele não depende do Atalhos.")
-                    .font(Typo.sans(12.5)).foregroundStyle(Palette.muted)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .padding(.top, 4)
-                WideButton(title: "Entendi") { dismiss() }
-                    .padding(.top, 8)
+            VStack(spacing: 18) {
+                illustration.frame(height: 300).padding(.top, 8).accessibilityHidden(true)
+                VStack(spacing: 8) {
+                    title.font(Typo.serif(26)).foregroundStyle(Palette.ink)
+                    line.font(Typo.sans(14.5)).foregroundStyle(Palette.muted)
+                }
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.horizontal, 30)
             }
-            .padding(.horizontal, 24)
-            .padding(.bottom, 24)
+        }
+    }
+}
+
+private struct GuideDots: View {
+    let page: Int
+    let count: Int
+
+    var body: some View {
+        HStack(spacing: 8) {
+            ForEach(0..<count, id: \.self) { index in
+                Circle().fill(index == page ? Palette.accent : Palette.line).frame(width: 7, height: 7)
+            }
+        }
+        .accessibilityElement()
+        .accessibilityLabel(Text("Passo \(page + 1) de \(count)"))
+    }
+}
+
+/// O contorno de um celular genérico, como no passo a passo das fotos (sem marca e sem rostos).
+private func guidePhone<Content: View>(@ViewBuilder _ content: () -> Content) -> some View {
+    content()
+        .padding(10)
+        .frame(width: 180, height: 300, alignment: .top)
+        .background(Palette.background)
+        .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 28, style: .continuous).stroke(Palette.ink.opacity(0.75), lineWidth: 5))
+        .shadow(color: Palette.ink.opacity(0.12), radius: 12, y: 8)
+}
+
+private func guideTile(_ id: String, _ side: CGFloat, radius: CGFloat = 6) -> some View {
+    PhotoTile(photoID: PhotoSource.packPhotoID(id), size: CGSize(width: side, height: side))
+        .frame(width: side, height: side)
+        .clipShape(RoundedRectangle(cornerRadius: radius, style: .continuous))
+}
+
+private let guidePicks = ["spirituality.nature-01", "health_body.food-03", "finances.freedom-02", "spirituality.meditation-02"]
+
+private struct LockIllustration: View {
+    let index: Int
+
+    var body: some View {
+        switch index {
+        case 0:
+            guidePhone {
+                VStack(spacing: 6) {
+                    Text(verbatim: "9:41").font(.system(size: 38, weight: .semibold, design: .rounded))
+                        .foregroundStyle(Palette.ink).padding(.top, 30)
+                    Spacer()
+                    Image(systemName: "hand.point.up.left.fill").font(.system(size: 40)).foregroundStyle(Palette.accent)
+                    Spacer()
+                }
+            }
+        case 1:
+            HStack(spacing: 14) {
+                VStack(spacing: 6) {
+                    Image(systemName: "plus.circle.fill").font(.system(size: 44)).foregroundStyle(Palette.accent)
+                }
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("Embaralhar Fotos").font(Typo.sans(12, .semibold)).foregroundStyle(Palette.ink)
+                    LazyVGrid(columns: [GridItem(.fixed(52), spacing: 6), GridItem(.fixed(52), spacing: 6)], spacing: 6) {
+                        ForEach(guidePicks, id: \.self) { guideTile($0, 52) }
+                    }
+                }
+                .padding(12)
+                .card(16)
+            }
+        case 2:
+            guidePhone {
+                VStack(alignment: .leading, spacing: 10) {
+                    Text("Álbuns").font(Typo.sans(13, .semibold)).foregroundStyle(Palette.ink).padding(.top, 14)
+                    ForEach(Array(["Vision Board", AppIdentity.name, String(localized: "Recentes")].enumerated()), id: \.offset) { i, name in
+                        HStack(spacing: 8) {
+                            guideTile(guidePicks[i], 34)
+                            Text(verbatim: name).font(Typo.sans(12, i == 1 ? .semibold : .regular)).foregroundStyle(Palette.ink)
+                            Spacer(minLength: 0)
+                            if i == 1 { Image(systemName: "checkmark").font(.system(size: 12, weight: .bold)).foregroundStyle(Palette.accent) }
+                        }
+                    }
+                }
+            }
+        case 3:
+            HStack(spacing: 18) {
+                VStack(alignment: .leading, spacing: 10) {
+                    ForEach(0..<4, id: \.self) { i in
+                        HStack(spacing: 8) {
+                            Image(systemName: i == 1 ? "largecircle.fill.circle" : "circle")
+                                .foregroundStyle(i == 1 ? Palette.accent : Palette.circleOff)
+                            RoundedRectangle(cornerRadius: 3).fill(i == 1 ? Palette.ink.opacity(0.7) : Palette.line)
+                                .frame(width: 70, height: 8)
+                        }
+                    }
+                }
+                .padding(16)
+                .card(16)
+                Image(systemName: "calendar.circle").font(.system(size: 54, weight: .light)).foregroundStyle(Palette.accent)
+            }
+        default:
+            HStack(spacing: 10) {
+                guidePhone { guideTile(guidePicks[0], 160, radius: 20) }.scaleEffect(0.7).frame(width: 130)
+                Image(systemName: "arrow.right").font(.system(size: 22, weight: .light)).foregroundStyle(Palette.accent)
+                guidePhone { guideTile(guidePicks[2], 160, radius: 20) }.scaleEffect(0.7).frame(width: 130)
+            }
+        }
+    }
+}
+
+private struct ShortcutIllustration: View {
+    let index: Int
+
+    var body: some View {
+        switch index {
+        case 0:
+            VStack(spacing: 16) {
+                Image(systemName: "square.stack.3d.up.fill").font(.system(size: 60)).foregroundStyle(Palette.accent)
+                box("Mural do dia")
+            }
+        case 1:
+            HStack(spacing: 16) {
+                Image(systemName: "plus.circle.fill").font(.system(size: 40)).foregroundStyle(Palette.accent)
+                Image(systemName: "clock").font(.system(size: 54, weight: .light)).foregroundStyle(Palette.ink)
+            }
+        case 2:
+            VStack(spacing: 12) {
+                Image(systemName: "clock.badge.checkmark").font(.system(size: 54, weight: .light)).foregroundStyle(Palette.ink)
+                Toggle(isOn: .constant(true)) { Text("Executar Imediatamente").font(Typo.sans(12.5)) }
+                    .tint(Palette.accent).frame(width: 230).allowsHitTesting(false)
+            }
+        case 3:
+            VStack(spacing: 8) {
+                box("Mural do dia")
+                Image(systemName: "arrow.down").foregroundStyle(Palette.accent)
+                box("Definir Foto do Papel de Parede")
+            }
+        default:
+            VStack(spacing: 12) {
+                box("Definir Foto do Papel de Parede")
+                Toggle(isOn: .constant(false)) { Text("Mostrar Pré-visualização").font(Typo.sans(12.5)) }
+                    .tint(Palette.accent).frame(width: 230).allowsHitTesting(false)
+            }
         }
     }
 
-    private func step(_ n: Int, _ title: LocalizedStringKey, _ detail: LocalizedStringKey) -> some View {
-        HStack(alignment: .top, spacing: 14) {
-            Text(verbatim: "\(n)")
-                .font(Typo.sans(14, .semibold))
-                .foregroundStyle(.white)
-                .frame(width: 30, height: 30)
-                .background(Palette.accent, in: Circle())
-            VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(Typo.sans(15, .semibold)).foregroundStyle(Palette.ink)
-                    .fixedSize(horizontal: false, vertical: true)
-                Text(detail).font(Typo.sans(13)).foregroundStyle(Palette.muted).lineSpacing(2)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            .padding(.top, 4)
-        }
+    private func box(_ title: LocalizedStringKey) -> some View {
+        Text(title).font(Typo.sans(13, .semibold)).foregroundStyle(Palette.ink)
+            .padding(.vertical, 12).padding(.horizontal, 18)
+            .card(14)
     }
 }

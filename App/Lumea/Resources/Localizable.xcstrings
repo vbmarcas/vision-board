@@ -31,6 +31,16 @@
         }
       }
     },
+    "%@ mural do dia": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ today's board"
+          }
+        }
+      }
+    },
     "%@ por mês": {
       "localizations": {
         "en": {
@@ -461,6 +471,16 @@
         }
       }
     },
+    "Abrir Atalhos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Shortcuts"
+          }
+        }
+      }
+    },
     "Abrir a página da imagem": {
       "localizations": {
         "en": {
@@ -551,16 +571,6 @@
         }
       }
     },
-    "Adicione a ação “Mural do dia”": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Add the “Today's board” action"
-          }
-        }
-      }
-    },
     "Adicione fotos suas, da família e de viagens. Elas aparecem primeiro nos seus murais.": {
       "localizations": {
         "en": {
@@ -571,12 +581,12 @@
         }
       }
     },
-    "Adicione “Definir Foto do Papel de Parede”": {
+    "Adicione “Mural do dia” e, depois dela, “Definir Foto do Papel de Parede”.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Add “Set Wallpaper Photo”"
+            "value": "Add “Today's board”, then “Set Wallpaper Photo” after it."
           }
         }
       }
@@ -691,16 +701,6 @@
         }
       }
     },
-    "Assim a troca acontece sem pedir nada. Toque em OK.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "That way the change happens without asking. Tap Done."
-          }
-        }
-      }
-    },
     "Assinar o anual": {
       "localizations": {
         "en": {
@@ -737,16 +737,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Subscription restored. Now it's time to set up your goals."
-          }
-        }
-      }
-    },
-    "Atalho automático": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Automatic shortcut"
           }
         }
       }
@@ -831,12 +821,12 @@
         }
       }
     },
-    "Com o iPhone desbloqueado, toque e segure a tela de bloqueio e escolha “Personalizar”.": {
+    "Com o iPhone desbloqueado, toque e segure a tela de bloqueio.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "With your iPhone unlocked, touch and hold the Lock Screen and tap “Customize”."
+            "value": "With your iPhone unlocked, touch and hold the Lock Screen."
           }
         }
       }
@@ -1081,6 +1071,16 @@
         }
       }
     },
+    "Crie uma nova tela": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create a new screen"
+          }
+        }
+      }
+    },
     "Créditos das imagens": {
       "localizations": {
         "en": {
@@ -1121,22 +1121,22 @@
         }
       }
     },
+    "Definir Foto do Papel de Parede": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set Wallpaper Photo"
+          }
+        }
+      }
+    },
     "Depois, %@ por ano": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Then %@ per year"
-          }
-        }
-      }
-    },
-    "Depois, “Álbum” e o álbum %@.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Then “Album” and the %@ album."
           }
         }
       }
@@ -1167,16 +1167,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Turn off"
-          }
-        }
-      }
-    },
-    "Desligue “Mostrar Pré-visualização”": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Turn off “Show Preview”"
           }
         }
       }
@@ -1241,6 +1231,16 @@
         }
       }
     },
+    "Duas ações": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Two actions"
+          }
+        }
+      }
+    },
     "Editar": {
       "localizations": {
         "en": {
@@ -1257,16 +1257,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Edit board"
-          }
-        }
-      }
-    },
-    "Ela é do %@ e entrega a imagem do mural de hoje.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "It comes from %@ and gives you today's board image."
           }
         }
       }
@@ -1301,6 +1291,46 @@
         }
       }
     },
+    "Em “Definir Foto…”, desligue “Mostrar Pré-visualização” e toque em “OK”.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In “Set Photo…”, turn off “Show Preview” and tap “Done”."
+          }
+        }
+      }
+    },
+    "Em “Frequência”, escolha “Diariamente”.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Under “Frequency”, choose “Daily”."
+          }
+        }
+      }
+    },
+    "Em “Álbuns”, toque em “%@”. Seus murais entram aqui.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Under “Albums”, tap “%@”. Your boards come in here."
+          }
+        }
+      }
+    },
+    "Embaralhar Fotos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photo Shuffle"
+          }
+        }
+      }
+    },
     "Entendi": {
       "localizations": {
         "en": {
@@ -1321,16 +1351,6 @@
         }
       }
     },
-    "Escolha a tela de bloqueio, a tela inicial ou as duas.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choose the Lock Screen, the Home Screen, or both."
-          }
-        }
-      }
-    },
     "Escolha a área para ela entrar nos murais.": {
       "localizations": {
         "en": {
@@ -1347,6 +1367,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Choose up to 3 areas. You can change them later."
+          }
+        }
+      }
+    },
+    "Escolha o álbum %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pick the %@ album"
           }
         }
       }
@@ -1391,22 +1421,12 @@
         }
       }
     },
-    "Escolha “Embaralhar fotos”": {
+    "Escolha “Diariamente” e “Executar Imediatamente”.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Choose “Photo Shuffle”"
-          }
-        }
-      }
-    },
-    "Escolha “Hora do Dia”": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choose “Time of Day”"
+            "value": "Choose “Daily” and “Run Immediately”."
           }
         }
       }
@@ -1527,6 +1547,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Delete this board"
+          }
+        }
+      }
+    },
+    "Executar Imediatamente": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Run Immediately"
           }
         }
       }
@@ -1671,16 +1701,6 @@
         }
       }
     },
-    "Frequência: “Diariamente”": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Frequency: “Daily”"
-          }
-        }
-      }
-    },
     "Gerar 3 murais": {
       "localizations": {
         "en": {
@@ -1737,6 +1757,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Generate boards from your goals."
+          }
+        }
+      }
+    },
+    "Gere seus murais antes: o álbum %@ ainda está vazio.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Generate your boards first: the %@ album is empty."
           }
         }
       }
@@ -2161,6 +2191,16 @@
         }
       }
     },
+    "Mostrar Pré-visualização": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show Preview"
+          }
+        }
+      }
+    },
     "Mudar de área": {
       "localizations": {
         "en": {
@@ -2271,6 +2311,16 @@
         }
       }
     },
+    "Mural do dia no %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today's board in %@"
+          }
+        }
+      }
+    },
     "Mural excluído.": {
       "localizations": {
         "en": {
@@ -2317,6 +2367,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Month on track"
+          }
+        }
+      }
+    },
+    "Na aba Automação, toque em “Nova Automação” e em “Hora do Dia”.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In the Automation tab, tap “New Automation” and “Time of Day”."
           }
         }
       }
@@ -2421,6 +2481,16 @@
         }
       }
     },
+    "Nova automação": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New automation"
+          }
+        }
+      }
+    },
     "Nova ação": {
       "localizations": {
         "en": {
@@ -2501,32 +2571,12 @@
         }
       }
     },
-    "O app Atalhos, da Apple, pode trocar o fundo pelo mural do dia, todo dia, sozinho. Você monta uma vez.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apple's Shortcuts app can set today's board as your wallpaper, every day, on its own. You set it up once."
-          }
-        }
-      }
-    },
     "O dia da conquista": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "The day it comes true"
-          }
-        }
-      }
-    },
-    "O iPhone troca o mural sozinho todo dia.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your iPhone changes the board for you every day."
           }
         }
       }
@@ -2861,16 +2911,6 @@
         }
       }
     },
-    "Por exemplo, 6h, Diariamente. Marque “Executar Imediatamente”.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "For example, 6 AM, Daily. Choose “Run Immediately”."
-          }
-        }
-      }
-    },
     "Pouca motivação": {
       "localizations": {
         "en": {
@@ -2921,16 +2961,6 @@
         }
       }
     },
-    "Prefiro o atalho automático (avançado)": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "I prefer the automatic shortcut (advanced)"
-          }
-        }
-      }
-    },
     "Primeiro imóvel": {
       "localizations": {
         "en": {
@@ -2957,6 +2987,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Done"
+          }
+        }
+      }
+    },
+    "Pronto, sem Atalhos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done, no Shortcuts"
           }
         }
       }
@@ -2997,6 +3037,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pay off debt"
+          }
+        }
+      }
+    },
+    "Recentes": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recents"
           }
         }
       }
@@ -3121,16 +3171,6 @@
         }
       }
     },
-    "Se o seu iPhone não fizer a troca, use o passo a passo da tela anterior: ele não depende do Atalhos.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "If your iPhone doesn't make the change, use the steps on the previous screen: they don't depend on Shortcuts."
-          }
-        }
-      }
-    },
     "Seguinte": {
       "localizations": {
         "en": {
@@ -3141,12 +3181,12 @@
         }
       }
     },
-    "Segure o dedo na tela de bloqueio": {
+    "Segure a tela de bloqueio": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Touch and hold your Lock Screen"
+            "value": "Hold the Lock Screen"
           }
         }
       }
@@ -3197,6 +3237,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "No steps yet"
+          }
+        }
+      }
+    },
+    "Sem pré-visualização": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No preview"
           }
         }
       }
@@ -3347,16 +3397,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Your boards change on their own. See the Lock Screen steps."
-          }
-        }
-      }
-    },
-    "Seus murais trocando na tela de bloqueio": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your boards rotating on your Lock Screen"
           }
         }
       }
@@ -3681,32 +3721,22 @@
         }
       }
     },
+    "Todo dia, sem aviso": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daily, no prompt"
+          }
+        }
+      }
+    },
     "Todo mês": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Every month"
-          }
-        }
-      }
-    },
-    "Toque em + para criar uma nova.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tap + to create a new one."
-          }
-        }
-      }
-    },
-    "Toque em Automação e depois em Nova Automação (ou em +).": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tap Automation, then New Automation (or +)."
           }
         }
       }
@@ -3731,12 +3761,42 @@
         }
       }
     },
+    "Toque em “Abrir Atalhos”. A ação “Mural do dia” já está lá.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap “Open Shortcuts”. The “Today's board” action is already there."
+          }
+        }
+      }
+    },
+    "Toque em “Adicionar”. Seus murais trocam sozinhos na tela de bloqueio.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap “Add”. Your boards change by themselves on the Lock Screen."
+          }
+        }
+      }
+    },
     "Toque em “Importar um álbum”, escolha o Vision Board e confira as áreas.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Tap “Import an album”, choose Vision Board and check the areas."
+          }
+        }
+      }
+    },
+    "Toque no “+” e escolha “Embaralhar Fotos”.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap “+” and choose “Photo Shuffle”."
           }
         }
       }
@@ -3757,6 +3817,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Train consistently"
+          }
+        }
+      }
+    },
+    "Troca todo dia": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Changes every day"
           }
         }
       }
@@ -3987,6 +4057,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "See less"
+          }
+        }
+      }
+    },
+    "Ver o caminho com Atalhos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See the Shortcuts way"
           }
         }
       }
@@ -4277,6 +4357,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Album in Photos"
+          }
+        }
+      }
+    },
+    "Álbuns": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Albums"
           }
         }
       }

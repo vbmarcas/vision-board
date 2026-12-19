@@ -165,14 +165,6 @@ TRADUCOES = {
 
     # Murais e guia da tela de bloqueio
     'Foco: %@': 'Focus: %@',
-    'Seus murais trocando na tela de bloqueio': 'Your boards rotating on your Lock Screen',
-    'Segure o dedo na tela de bloqueio': 'Touch and hold your Lock Screen',
-    'Toque em + para criar uma nova.': 'Tap + to create a new one.',
-    'Escolha “Embaralhar fotos”': 'Choose “Photo Shuffle”',
-    'Depois, “Álbum” e o álbum %@.': 'Then “Album” and the %@ album.',
-    'Frequência: “Diariamente”': 'Frequency: “Daily”',
-    'O iPhone troca o mural sozinho todo dia.': 'Your iPhone changes the board for you every day.',
-    'Prefiro o atalho automático (avançado)': 'I prefer the automatic shortcut (advanced)',
 
     # Ouvir e player (nomes PROVISÓRIOS)
     'Corpo forte e leve': 'Strong, light body',
@@ -313,20 +305,7 @@ TRADUCOES = {
     'Assinatura restaurada. Agora é só montar suas metas.': "Subscription restored. Now it's time to set up your goals.",
     'Salvo': 'Saved',
     'Sem acesso': 'No access',
-    'Com o iPhone desbloqueado, toque e segure a tela de bloqueio e escolha “Personalizar”.': 'With your iPhone unlocked, touch and hold the Lock Screen and tap “Customize”.',
-    'Atalho automático': 'Automatic shortcut',
-    'O app Atalhos, da Apple, pode trocar o fundo pelo mural do dia, todo dia, sozinho. Você monta uma vez.': "Apple's Shortcuts app can set today's board as your wallpaper, every day, on its own. You set it up once.",
     'Abra o app Atalhos': 'Open the Shortcuts app',
-    'Toque em Automação e depois em Nova Automação (ou em +).': 'Tap Automation, then New Automation (or +).',
-    'Escolha “Hora do Dia”': 'Choose “Time of Day”',
-    'Por exemplo, 6h, Diariamente. Marque “Executar Imediatamente”.': 'For example, 6 AM, Daily. Choose “Run Immediately”.',
-    'Adicione a ação “Mural do dia”': "Add the “Today's board” action",
-    'Ela é do %@ e entrega a imagem do mural de hoje.': "It comes from %@ and gives you today's board image.",
-    'Adicione “Definir Foto do Papel de Parede”': 'Add “Set Wallpaper Photo”',
-    'Escolha a tela de bloqueio, a tela inicial ou as duas.': 'Choose the Lock Screen, the Home Screen, or both.',
-    'Desligue “Mostrar Pré-visualização”': 'Turn off “Show Preview”',
-    'Assim a troca acontece sem pedir nada. Toque em OK.': "That way the change happens without asking. Tap Done.",
-    'Se o seu iPhone não fizer a troca, use o passo a passo da tela anterior: ele não depende do Atalhos.': "If your iPhone doesn't make the change, use the steps on the previous screen: they don't depend on Shortcuts.",
     'Entendi': 'Got it',
     'A imagem do mural de hoje, do tamanho da tela, para usar como fundo.': "Today's board as an image, the size of your screen, to use as a wallpaper.",
     'Abra o Lumea uma vez para criar o mural de hoje.': "Open Lumea once to create today's board.",
@@ -485,6 +464,37 @@ TRADUCOES = {
     'Crie sua primeira meta e o app monta o plano.': 'Create your first goal and the app builds the plan.',
     'Aberta': 'Open',
     'Fechada': 'Closed',
+    # Rodada 6b, item 46 (docs/copy/GUIA_BLOQUEIO_VISUAL.md).
+    'Ver o caminho com Atalhos': 'See the Shortcuts way',
+    'Gere seus murais antes: o álbum %@ ainda está vazio.': 'Generate your boards first: the %@ album is empty.',
+    'Segure a tela de bloqueio': 'Hold the Lock Screen',
+    'Crie uma nova tela': 'Create a new screen',
+    'Escolha o álbum %@': 'Pick the %@ album',
+    'Troca todo dia': 'Changes every day',
+    'Pronto, sem Atalhos': 'Done, no Shortcuts',
+    'Com o iPhone desbloqueado, toque e segure a tela de bloqueio.': 'With your iPhone unlocked, touch and hold the Lock Screen.',
+    'Toque no “+” e escolha “Embaralhar Fotos”.': 'Tap “+” and choose “Photo Shuffle”.',
+    'Em “Álbuns”, toque em “%@”. Seus murais entram aqui.': 'Under “Albums”, tap “%@”. Your boards come in here.',
+    'Em “Frequência”, escolha “Diariamente”.': 'Under “Frequency”, choose “Daily”.',
+    'Toque em “Adicionar”. Seus murais trocam sozinhos na tela de bloqueio.': 'Tap “Add”. Your boards change by themselves on the Lock Screen.',
+    'Abrir Atalhos': 'Open Shortcuts',
+    'Nova automação': 'New automation',
+    'Todo dia, sem aviso': 'Daily, no prompt',
+    'Duas ações': 'Two actions',
+    'Sem pré-visualização': 'No preview',
+    'Toque em “Abrir Atalhos”. A ação “Mural do dia” já está lá.': "Tap “Open Shortcuts”. The “Today's board” action is already there.",
+    'Na aba Automação, toque em “Nova Automação” e em “Hora do Dia”.': 'In the Automation tab, tap “New Automation” and “Time of Day”.',
+    'Escolha “Diariamente” e “Executar Imediatamente”.': 'Choose “Daily” and “Run Immediately”.',
+    'Adicione “Mural do dia” e, depois dela, “Definir Foto do Papel de Parede”.': "Add “Today's board”, then “Set Wallpaper Photo” after it.",
+    'Em “Definir Foto…”, desligue “Mostrar Pré-visualização” e toque em “OK”.': 'In “Set Photo…”, turn off “Show Preview” and tap “Done”.',
+    'Embaralhar Fotos': 'Photo Shuffle',
+    'Álbuns': 'Albums',
+    'Recentes': 'Recents',
+    'Executar Imediatamente': 'Run Immediately',
+    'Definir Foto do Papel de Parede': 'Set Wallpaper Photo',
+    'Mostrar Pré-visualização': 'Show Preview',
+    'Mural do dia no %@': "Today's board in %@",
+    '%@ mural do dia': "%@ today's board",
 }
 
 # Literais que não são texto para a pessoa (motivo ao lado).
@@ -561,3 +571,7 @@ INTEIROS = {
 # Rodada 6b, item 50: modelos de data e ids das seções de Metas.
 for _nome in ('EEEE', 'dMMMM', 'hoje', 'semana', 'metas', 'concluidas'):
     IGNORAR[_nome] = 'nome interno (modelo de data ou id de seção)'
+
+# Rodada 6b, item 46: símbolo do sistema e link público do app Atalhos.
+for _nome in ('clock', 'shortcuts://'):
+    IGNORAR[_nome] = 'nome interno'
