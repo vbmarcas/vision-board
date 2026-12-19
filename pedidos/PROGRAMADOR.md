@@ -91,6 +91,14 @@ Ela instalou a rodada 6 no iPhone pelo Mac e testou. Os textos estão em `docs/c
   - foto de outra área completando o mural;
   - subtema ignorado.
   - Escreva um teste no Core que reproduza o caso: meta de estudo, fotos importadas de saúde e sem área, e o mural não pode trazê-las.
+- **Causa confirmada pela Vanessa:** em Você → Suas fotos aparece "Vision Board · 228 fotos", e **todas** estão "Sem área".
+  - A sugestão de área (Vision, no aparelho) não roda ou falha na importação do álbum. Confira se ela é chamada no caminho do álbum, e não só no seletor avulso.
+  - Confira também o limite de confiança e a tabela de rótulo para área. Imagens no estilo Pinterest (decoração, comida, paisagem, mesa de estudo, dinheiro) precisam cair em alguma área.
+  - Rode a classificação sem travar a tela, com o progresso "Organizando as fotos por área… {N} de {M}".
+  - Classifique também as 228 já importadas, sem pedir nada.
+  - Meta: a maior parte fica com área sugerida. O que sobrar mostra "Sem área ainda. Toque para escolher a área." Os textos estão no `AJUSTES_FOTOS_E_MURAIS.md`, seção 4.
+  - Diga no relato quantas de 252 fotos do pacote o classificador acerta, usando a área do manifesto como gabarito. É um teste do Core, se a Vision rodar só no iPhone, um teste de UI.
+  - **Ordem:** a classificação vem antes da regra de "Sem área fora do mural". Senão, os murais saem vazios.
 - **Regra nova, no Core e com testes:**
   1. O mural de uma meta só usa fotos da **área da meta**. Dentro da área, prefira o **subtema** da meta (estudo, finanças etc.).
   2. Fotos "Sem área" **nunca** entram em mural. Elas ficam em Suas fotos até a pessoa dar uma área.
