@@ -124,14 +124,40 @@ enum UserPhotoFiles {
 
 /// A sugestão de área (item 35): o reconhecimento de imagem do próprio iPhone (Vision), no aparelho,
 /// sem internet e sem custo (decisão 36). A tabela dos rótulos fica no LumeaCore (PhotoAreaSuggester).
+/// Rodada 6b, item 47: a Vision que falha (erro, sem resultado) não vira mais "Sem área" calada; o app
+/// sabe que não organizou e tenta de novo ao abrir.
 enum PhotoClassifier {
+    enum Outcome: Equatable {
+        case area(LifeArea)
+        /// A Vision respondeu, mas nenhum rótulo casou com a tabela: "Sem área ainda".
+        case noMatch
+        /// A Vision não rodou (erro, imagem ilegível): tentar de novo depois.
+        case failed
+    }
+
     static func suggestArea(_ image: CGImage) -> LifeArea? {
+        if case .area(let area) = classify(image) { return area }
+        return nil
+    }
+
+    static func classify(_ image: CGImage) -> Outcome {
         let request = VNClassifyImageRequest()
+        #if targetEnvironment(simulator)
+        // No simulador a Vision falha sem a CPU (sem o motor neural): nenhuma foto ganhava área nos testes.
+        request.usesCPUOnly = true
+        #endif
         let handler = VNImageRequestHandler(cgImage: image, options: [:])
-        guard (try? handler.perform([request])) != nil, let results = request.results else { return nil }
+        do { try handler.perform([request]) } catch { return .failed }
+        guard let results = request.results, !results.isEmpty else { return .failed }
         let labels = results.filter { $0.confidence >= PhotoAreaSuggester.minimumLabelConfidence }
             .map { (identifier: $0.identifier, confidence: $0.confidence) }
-        return PhotoAreaSuggester.suggest(labels)?.area
+        return PhotoAreaSuggester.suggest(labels).map { .area($0.area) } ?? .noMatch
+    }
+
+    /// A foto já salva no app (Suas fotos), lida do arquivo em tamanho de classificação.
+    static func classify(savedPhoto id: UUID) -> Outcome {
+        guard let image = PhotoLibrary.thumbnail(url: UserPhotoFiles.url(id), maxPixel: 600) else { return .failed }
+        return classify(image)
     }
 }
 

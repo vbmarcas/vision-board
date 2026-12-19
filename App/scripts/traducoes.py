@@ -339,7 +339,6 @@ TRADUCOES = {
     'Suas fotos': 'Your photos',
     'Usar nos murais': 'Use in boards',
     'Como escolher suas imagens': 'How to choose your images',
-    'Sem área': 'No area',
     'Área da foto': 'Photo area',
     'Tirar do app': 'Remove from the app',
     'A foto continua na galeria do iPhone.': 'The photo stays in your iPhone library.',
@@ -364,7 +363,6 @@ TRADUCOES = {
     'Nenhum álbum com fotos neste iPhone.': 'No albums with photos on this iPhone.',
     'Sem acesso às fotos, não dá para importar um álbum. Você ainda pode escolher fotos avulsas.': "Without photo access, an album can't be imported. You can still pick single photos.",
     'Abrir Ajustes': 'Open Settings',
-    'Importando %lld de %lld': 'Importing %lld of %lld',
     '%lld fotos importadas': '%lld photos imported',
     'Álbum ligado: %@': 'Album linked: %@',
     'Álbum ligado: %@ · %lld fotos': 'Album linked: %@ · %lld photos',
@@ -424,6 +422,20 @@ TRADUCOES = {
     'Os murais misturam as fotos do app com as suas.': "Boards mix the app's photos with yours.",
     'Poucas fotos por enquanto. Os murais vão repetir as que você tem.': 'Few photos so far. Boards will repeat the ones you have.',
     'Você ainda não importou fotos. Importe um álbum para usar só as suas.': "You haven't imported photos yet. Import an album to use only yours.",
+    # Rodada 6b, item 47 (AJUSTES_FOTOS_E_MURAIS.md, seções 3 e 4).
+    'Organizando as fotos por área… %lld de %lld': 'Sorting photos by area… %lld of %lld',
+    'Pode sair desta tela. Continuamos em segundo plano.': 'You can leave this screen. We keep going in the background.',
+    '%lld fotos organizadas por área.': '%lld photos sorted by area.',
+    '%lld organizadas. %lld ficaram sem área.': '%lld sorted. %lld have no area.',
+    'Sem área ainda. Toque para escolher a área.': 'No area yet. Tap to choose one.',
+    'Sem área ainda': 'No area yet',
+    'Escolha a área para ela entrar nos murais.': 'Choose an area so it can join your boards.',
+    '%lld fotos sem área não entram nos murais. Toque em uma para escolher.': '%lld photos with no area stay out of your boards. Tap one to choose.',
+    'Não foi possível organizar as fotos agora. Elas continuam salvas. Tente de novo ao abrir o app.': "We couldn't sort the photos right now. They're still saved. Try again next time you open the app.",
+    'Organizar de novo': 'Sort again',
+    'Poucas fotos de %@. Completei com fotos do %@.': 'Few photos for %@. I filled in with %@ photos.',
+    'Poucas fotos de %@. O mural repete as que você tem.': 'Few photos for %@. The board repeats the ones you have.',
+    'Você ainda não tem fotos de %@. Importe um álbum para montar este mural.': "You don't have photos for %@ yet. Import an album to build this board.",
 }
 
 # Literais que não são texto para a pessoa (motivo ao lado).
@@ -494,4 +506,5 @@ INTEIROS = {
     'day.actionsDone', 'day.actionsTotal',
     'WeeklyReview.minutes', 'habit.done', 'habit.expected', 'times',
     'album.count', 'page + 1', 'linked.photoCount', 'selected.count', 'index + 1', 'boards.count',
+    'sorted', 'left', 'model.photosWithoutArea',
 }

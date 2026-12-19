@@ -143,6 +143,13 @@ struct PhotoReviewView: View {
                 .font(Typo.sans(13.5)).foregroundStyle(Palette.muted)
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.top, 4)
+            if drafts.contains(where: { $0.area == nil }) {
+                // Rodada 6b, item 47: as sem área vêm primeiro; uma linha diz o que fazer com elas.
+                Text("Sem área ainda. Toque para escolher a área.")
+                    .font(Typo.sans(12.5)).foregroundStyle(Palette.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.top, 4)
+            }
             if repeated > 0 {
                 Text("Esta foto já está nos seus murais.")
                     .font(Typo.sans(12.5)).foregroundStyle(Palette.muted)
@@ -197,7 +204,7 @@ struct PhotoReviewView: View {
             ForEach(LifeArea.allCases, id: \.self) { area in
                 Button(model.language.pick(area.name)) { changeSelected(to: area) }
             }
-            Button("Sem área") { changeSelected(to: nil) }
+            Button("Sem área ainda") { changeSelected(to: nil) }
         }
         .sheet(isPresented: $showGuide) { PhotoStepsView().environment(model) }
     }
@@ -273,7 +280,7 @@ struct PhotoGrid: View {
     }
 
     private func areaName(_ area: LifeArea?) -> String {
-        area.map { model.language.pick($0.name) } ?? String(localized: "Sem área")
+        area.map { model.language.pick($0.name) } ?? String(localized: "Sem área ainda")
     }
 }
 
@@ -299,12 +306,17 @@ private struct AreaDialog: ViewModifier {
             ForEach(LifeArea.allCases, id: \.self) { area in
                 Button(model.language.pick(area.name)) { onPick(id, area) }
             }
-            Button("Sem área") { onPick(id, nil) }
+            Button("Sem área ainda") { onPick(id, nil) }
             if removable {
                 Button("Tirar do app", role: .destructive) { onRemove(id) }
             }
-        } message: { _ in
-            if removable { Text("A foto continua na galeria do iPhone.") }
+        } message: { id in
+            // Rodada 6b, item 47: a foto sem área não entra nos murais; a linha diz o que fazer.
+            if model.snapshot.userPhotos.first(where: { $0.id == id })?.area == nil && !model.isDemo {
+                Text("Escolha a área para ela entrar nos murais.")
+            } else if removable {
+                Text("A foto continua na galeria do iPhone.")
+            }
         }
     }
 }
@@ -338,6 +350,7 @@ struct UserPhotosView: View {
             Text("Suas fotos").font(Typo.serif(30)).foregroundStyle(Palette.ink)
             if let linked = model.shownLinkedAlbum { linkedRow(linked).padding(.top, 12) }
             ScrollView(showsIndicators: false) {
+                sortingSection
                 boardPhotosSection.padding(.top, 12)
                 if photos.isEmpty {
                     VStack(alignment: .leading, spacing: 6) {
@@ -375,6 +388,52 @@ struct UserPhotosView: View {
         } message: {
             Text("As fotos já importadas continuam no app. Tire cada uma em Suas fotos.")
         }
+    }
+
+    // MARK: Organizar por área (rodada 6b, item 47)
+
+    /// O progresso da Vision, o resultado e o aviso das fotos sem área (seção 4 do AJUSTES_FOTOS_E_MURAIS.md).
+    @ViewBuilder private var sortingSection: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            switch model.photoSorting {
+            case .running(let done, let total):
+                ProgressView(value: Double(done), total: Double(max(total, 1))).tint(Palette.accent)
+                Text("Organizando as fotos por área… \(done) de \(total)")
+                    .font(Typo.sans(14, .medium)).foregroundStyle(Palette.ink).monospacedDigit()
+                Text("Pode sair desta tela. Continuamos em segundo plano.")
+                    .font(Typo.sans(12.5)).foregroundStyle(Palette.muted)
+            case .finished(let sorted, let left):
+                if left == 0 {
+                    Text("\(sorted) fotos organizadas por área.").font(Typo.sans(14, .medium)).foregroundStyle(Palette.ink)
+                } else {
+                    Text("\(sorted) organizadas. \(left) ficaram sem área.")
+                        .font(Typo.sans(14, .medium)).foregroundStyle(Palette.ink)
+                }
+            case .failed:
+                Text("Não foi possível organizar as fotos agora. Elas continuam salvas. Tente de novo ao abrir o app.")
+                    .font(Typo.sans(13.5)).foregroundStyle(Palette.ink)
+                Button { Task { await model.retryPhotoSorting() } } label: {
+                    Text("Organizar de novo").font(Typo.sans(13, .semibold)).foregroundStyle(Palette.accent)
+                        .frame(minHeight: 44)
+                }
+                .buttonStyle(.plain)
+            case nil:
+                EmptyView()
+            }
+            if model.photoSorting != .failed, !isRunning, model.photosWithoutArea > 0 {
+                Text("\(model.photosWithoutArea) fotos sem área não entram nos murais. Toque em uma para escolher.")
+                    .font(Typo.sans(12.5)).foregroundStyle(Palette.muted)
+            }
+        }
+        .fixedSize(horizontal: false, vertical: true)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.top, 12)
+        .accessibilityElement(children: .combine)
+    }
+
+    private var isRunning: Bool {
+        if case .running = model.photoSorting { return true }
+        return false
     }
 
     // MARK: Fotos dos murais (rodada 6b, item 44)

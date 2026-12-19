@@ -34,18 +34,21 @@ final class MinhasFotosTests: XCTestCase {
         XCTAssertFalse(mixed.repeatsToFill)
     }
 
-    func testAreaSemFotoDelaUsaAsDasOutrasAreas() {
+    /// Item 47 mudou o item 44: área sem foto dela não usa as das outras áreas; o mural dela não é criado.
+    func testAreaSemFotoDelaNaoUsaOutraArea() {
         let photos = [photo(1, .travel), photo(2, .finances), photo(3, nil)]
-        let catalog = packCatalog.withUserPhotos(photos, choice: .onlyMine).fullCatalog
-        XCTAssertEqual(Set(catalog.photos(in: .love).map(\.id)), [photos[0].photoID, photos[1].photoID],
-                       "a área sem foto dela usa as dela das outras áreas; a Sem área fica de fora")
+        let source = packCatalog.withUserPhotos(photos, choice: .onlyMine)
+        XCTAssertTrue(source.fullCatalog.photos(in: .love).isEmpty)
+        let love = Goal(area: .love, text: "Casar", priorityRank: 1)
+        let boards = BoardsMapper.planB(goals: [love], focus: .love, quantity: 3, catalog: source, today: today,
+                                        seed: 1, language: .ptBR)
+        XCTAssertTrue(boards.isEmpty, "nada de mural vazio nem de gradiente")
+        XCTAssertEqual(AreaBoards.notice(area: .love, layout: .six, choice: .onlyMine, userPhotos: photos), .noPhotos(.love))
     }
 
-    func testSemNenhumaFotoDelaFicamOsGradientes() {
+    func testSemNenhumaFotoDelaNaoHaCatalogo() {
         let catalog = packCatalog.withUserPhotos([photo(1, nil)], choice: .onlyMine).fullCatalog
-        let all = ids(catalog)
-        XCTAssertFalse(all.isEmpty)
-        XCTAssertTrue(all.allSatisfy { PhotoSource(photoID: $0) == .placeholder }, "nunca as do pacote")
+        XCTAssertTrue(ids(catalog).isEmpty, "nem pacote nem gradiente; a Sem área fica de fora")
         XCTAssertFalse(MyPhotosOnly.canTurnOn([photo(1, nil)]))
         XCTAssertFalse(MyPhotosOnly.canTurnOn([]))
         XCTAssertTrue(MyPhotosOnly.canTurnOn([photo(1, .home)]))
@@ -69,7 +72,7 @@ final class MinhasFotosTests: XCTestCase {
     }
 
     func testOsMuraisQueJaExistemSaoRemontados() {
-        let photos = [photo(1, .travel), photo(2, .finances)]
+        let photos = [photo(1, .travel), photo(2, .finances), photo(4, .love)]
         let catalog = packCatalog.withUserPhotos(photos, choice: .onlyMine).fullCatalog
         let refs = [PhotoRef(id: "pack:travel.japan-01", area: .travel), PhotoRef(id: photos[1].photoID, area: .finances),
                     PhotoRef(id: "pack:finances.savings-02", area: .finances), PhotoRef(id: "sage-3", area: .love)]
@@ -84,10 +87,13 @@ final class MinhasFotosTests: XCTestCase {
         XCTAssertEqual(result[0].photos.map(\.area), refs.map(\.area), "cada quadro fica na mesma área")
         XCTAssertEqual(result[1], pinned, "mural fixado não muda")
         XCTAssertEqual(MyPhotosOnly.remount([loose, pinned], catalog: catalog), result, "sempre a mesma troca")
-        // Sem fotos dela: as do pacote viram gradiente e o gradiente fica.
+        // Sem fotos dela: nada muda, e o mural sai da troca do dia (só murais só com fotos dela).
         let plain = MyPhotosOnly.remount([loose], catalog: packCatalog.withUserPhotos([], choice: .onlyMine).fullCatalog)
-        XCTAssertTrue(plain[0].photos.allSatisfy { !$0.id.hasPrefix("pack:") })
-        XCTAssertEqual(plain[0].photos[3], refs[3])
+        XCTAssertEqual(plain, [loose])
+        XCTAssertFalse(AreaBoards.eligible(loose, choice: .onlyMine))
+        XCTAssertTrue(AreaBoards.eligible(result[0], choice: .onlyMine))
+        XCTAssertEqual(Entitlements.boardsInDailyRotation(plan: .paid, boards: [loose, result[0]], choice: .onlyMine),
+                       [result[0]])
     }
 
     func testTirarAFotoComSoAsMinhasRepeteOutraDela() {

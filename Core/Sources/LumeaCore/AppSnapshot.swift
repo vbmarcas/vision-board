@@ -18,11 +18,15 @@ public struct AppSettings: Codable, Sendable, Equatable {
     public var lastReviewWeek: Int?
     /// De onde vêm as fotos dos murais (rodada 6b, item 44). Padrão: as do Lumea e as da pessoa.
     public var boardPhotos: BoardPhotoChoice
+    /// O conserto do item 47 (rodada 6b) já rodou: fotos sem área organizadas e murais da área remontados.
+    /// 0: ainda não. Sobe quando a regra mudar de novo.
+    public var areaFixVersion: Int
 
     public init(aiConsent: Bool = false, installationID: UUID = UUID(), onboardingDone: Bool = false,
                 notifications: NotificationSettings = .default, iCloudSync: Bool = false,
                 lastKnownSubscription: SubscriptionStatus? = nil, reviewWeekday: Int? = nil,
-                lastReviewWeek: Int? = nil, boardPhotos: BoardPhotoChoice = .mixed) {
+                lastReviewWeek: Int? = nil, boardPhotos: BoardPhotoChoice = .mixed,
+                areaFixVersion: Int = 0) {
         self.aiConsent = aiConsent
         self.installationID = installationID
         self.onboardingDone = onboardingDone
@@ -32,11 +36,12 @@ public struct AppSettings: Codable, Sendable, Equatable {
         self.reviewWeekday = reviewWeekday.flatMap { (1...7).contains($0) ? $0 : nil }
         self.lastReviewWeek = lastReviewWeek
         self.boardPhotos = boardPhotos
+        self.areaFixVersion = areaFixVersion
     }
 
     private enum CodingKeys: String, CodingKey {
         case aiConsent, installationID, onboardingDone, notifications, iCloudSync, lastKnownSubscription
-        case reviewWeekday, lastReviewWeek, boardPhotos
+        case reviewWeekday, lastReviewWeek, boardPhotos, areaFixVersion
     }
 
     /// Campo ausente (dado antigo) usa o padrão. Sem id salvo, cria um novo.
@@ -51,7 +56,8 @@ public struct AppSettings: Codable, Sendable, Equatable {
             lastKnownSubscription: try c.decodeIfPresent(SubscriptionStatus.self, forKey: .lastKnownSubscription),
             reviewWeekday: try c.decodeIfPresent(Int.self, forKey: .reviewWeekday),
             lastReviewWeek: try c.decodeIfPresent(Int.self, forKey: .lastReviewWeek),
-            boardPhotos: (try? c.decodeIfPresent(BoardPhotoChoice.self, forKey: .boardPhotos)) ?? .mixed
+            boardPhotos: (try? c.decodeIfPresent(BoardPhotoChoice.self, forKey: .boardPhotos)) ?? .mixed,
+            areaFixVersion: (try? c.decodeIfPresent(Int.self, forKey: .areaFixVersion)) ?? 0
         )
     }
 }

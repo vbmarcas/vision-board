@@ -151,6 +151,26 @@
         }
       }
     },
+    "%lld fotos organizadas por área.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld photos sorted by area."
+          }
+        }
+      }
+    },
+    "%lld fotos sem área não entram nos murais. Toque em uma para escolher.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld photos with no area stay out of your boards. Tap one to choose."
+          }
+        }
+      }
+    },
     "%lld min": {
       "localizations": {
         "en": {
@@ -167,6 +187,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld boards ready for %@"
+          }
+        }
+      }
+    },
+    "%lld organizadas. %lld ficaram sem área.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld sorted. %lld have no area."
           }
         }
       }
@@ -1171,6 +1201,16 @@
         }
       }
     },
+    "Escolha a área para ela entrar nos murais.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose an area so it can join your boards."
+          }
+        }
+      }
+    },
     "Escolha até 3 áreas. Dá para mudar depois.": {
       "localizations": {
         "en": {
@@ -1547,16 +1587,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ideas to tap"
-          }
-        }
-      }
-    },
-    "Importando %lld de %lld": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Importing %lld of %lld"
           }
         }
       }
@@ -2171,6 +2201,16 @@
         }
       }
     },
+    "Não foi possível organizar as fotos agora. Elas continuam salvas. Tente de novo ao abrir o app.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We couldn't sort the photos right now. They're still saved. Try again next time you open the app."
+          }
+        }
+      }
+    },
     "O apelido e o progresso da meta do foco do mês.": {
       "localizations": {
         "en": {
@@ -2257,6 +2297,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "What do you want to change this year?"
+          }
+        }
+      }
+    },
+    "Organizando as fotos por área… %lld de %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sorting photos by area… %lld of %lld"
+          }
+        }
+      }
+    },
+    "Organizar de novo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sort again"
           }
         }
       }
@@ -2501,6 +2561,16 @@
         }
       }
     },
+    "Pode sair desta tela. Continuamos em segundo plano.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can leave this screen. We keep going in the background."
+          }
+        }
+      }
+    },
     "Por exemplo, 6h, Diariamente. Marque “Executar Imediatamente”.": {
       "localizations": {
         "en": {
@@ -2517,6 +2587,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Low motivation"
+          }
+        }
+      }
+    },
+    "Poucas fotos de %@. Completei com fotos do %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Few photos for %@. I filled in with %@ photos."
+          }
+        }
+      }
+    },
+    "Poucas fotos de %@. O mural repete as que você tem.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Few photos for %@. The board repeats the ones you have."
           }
         }
       }
@@ -2821,12 +2911,22 @@
         }
       }
     },
-    "Sem área": {
+    "Sem área ainda": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No area"
+            "value": "No area yet"
+          }
+        }
+      }
+    },
+    "Sem área ainda. Toque para escolher a área.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No area yet. Tap to choose one."
           }
         }
       }
@@ -3557,6 +3657,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "You haven't imported photos yet. Import an album to use only yours."
+          }
+        }
+      }
+    },
+    "Você ainda não tem fotos de %@. Importe um álbum para montar este mural.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You don't have photos for %@ yet. Import an album to build this board."
           }
         }
       }

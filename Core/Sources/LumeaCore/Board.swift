@@ -59,6 +59,9 @@ public struct Board: Codable, Sendable, Equatable, Identifiable {
     public var isHidden: Bool
     /// Nome do mural ("Japão e corpo forte"). Opcional: murais antigos não têm.
     public var title: String?
+    /// A área do mural (rodada 6b, item 47): todas as fotos são dela. `nil` em murais antigos, que o app
+    /// conserta uma vez ao abrir (`AreaBoards.repair`).
+    public var area: LifeArea?
 
     public init(
         id: UUID = UUID(),
@@ -69,7 +72,8 @@ public struct Board: Codable, Sendable, Equatable, Identifiable {
         createdOn: DayKey,
         isPinned: Bool = false,
         isHidden: Bool = false,
-        title: String? = nil
+        title: String? = nil,
+        area: LifeArea? = nil
     ) {
         self.id = id
         self.layout = layout
@@ -80,6 +84,7 @@ public struct Board: Codable, Sendable, Equatable, Identifiable {
         self.isPinned = isPinned
         self.isHidden = isHidden
         self.title = title
+        self.area = area
     }
 
     /// A "composição" do mural: layout, fotos (sem importar a ordem) e afirmação.

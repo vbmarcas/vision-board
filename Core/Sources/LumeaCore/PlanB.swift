@@ -229,12 +229,17 @@ public enum BoardsMapper {
             let texts = general.isEmpty ? (main.map { AffirmationLibrary.affirmations(for: $0, language: language) } ?? []) : general
             var random = SeededRandom(seed: seed &+ UInt64(100 + i))
             let affirmation = texts.isEmpty ? nil : texts[random.weightedIndex(texts.map { _ in 1.0 }) ?? 0]
+            // Rodada 6b, item 47: o mural é da área da frase e só usa fotos dela (antes, metade das fotos
+            // vinha do foco do mês e o resto das outras metas, e a frase de estudo saía com comida).
+            let areaGoals = goals.filter { $0.area == main }
             let request = BoardAssemblyRequest(
-                goals: goals, focusArea: focus ?? main, layout: layouts[i % layouts.count],
-                catalog: catalog.fullCatalog(includingFaith: SubthemeCatalog.faithAllowed(for: goals)),
+                goals: areaGoals, focusArea: main, layout: layouts[i % layouts.count],
+                catalog: main.map { AreaBoards.catalog(area: $0, goals: goals, source: catalog, library: library) }
+                    ?? catalog.fullCatalog(includingFaith: SubthemeCatalog.faithAllowed(for: goals)),
                 createdOn: today, affirmation: affirmation, avoidPhotoIDs: used, seed: seed &+ UInt64(i))
             guard case .success(let assembly) = BoardAssembler.assemble(request) else { continue }
             var board = assembly.board
+            board.area = main
             let boardGoals = goals.filter { board.goalIDs.contains($0.id) }
             board.title = Personalization.boardTitle(index: i, goals: boardGoals, focus: focus, today: today,
                                                      language: language, seed: seed, library: library)

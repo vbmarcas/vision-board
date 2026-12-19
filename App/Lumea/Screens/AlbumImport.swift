@@ -91,8 +91,9 @@ struct AlbumImportView: View {
             VStack(spacing: 16) {
                 ProgressView(value: Double(done), total: Double(max(total, 1)))
                     .tint(Palette.accent)
-                Text("Importando \(done) de \(total)").font(Typo.sans(14, .medium)).foregroundStyle(Palette.ink)
-                    .monospacedDigit()
+                // Rodada 6b, item 47: a cópia e a sugestão de área (Vision) andam juntas, uma foto por vez.
+                Text("Organizando as fotos por área… \(done) de \(total)").font(Typo.sans(14, .medium))
+                    .foregroundStyle(Palette.ink).monospacedDigit()
             }
             .padding(.top, 60)
             .accessibilityElement(children: .combine)

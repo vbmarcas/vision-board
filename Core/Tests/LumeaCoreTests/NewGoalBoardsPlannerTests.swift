@@ -45,13 +45,12 @@ final class NewGoalBoardsPlannerTests: XCTestCase {
         let added = outcome.boards.filter { outcome.addedBoardIDs.contains($0.id) }
         XCTAssertEqual(added.map(\.layout), NewGoalBoardsPlanner.generatedLayouts)
         XCTAssertEqual(Set(added.map(\.id)).count, 3)
+        // Rodada 6b, item 47: os murais da meta nova são só da área dela (antes, o foco ficava com metade).
         for board in added {
             XCTAssertEqual(board.createdOn, today)
-            XCTAssertTrue(board.goalIDs.contains(travel.id), "Inclui a meta nova")
-            XCTAssertTrue(board.goalIDs.contains(health.id), "Inclui as atuais")
-            XCTAssertGreaterThanOrEqual(board.photoCountByArea[.travel] ?? 0,
-                                        NewGoalBoardsPlanner.newGoalSlots(for: board.layout))
-            XCTAssertEqual(board.photoCountByArea[.healthAndBody], (board.layout.photoCount + 1) / 2, "Foco segue com metade")
+            XCTAssertEqual(board.goalIDs, [travel.id], "só a meta nova, que é a da área")
+            XCTAssertEqual(board.area, .travel)
+            XCTAssertEqual(board.photoCountByArea, [.travel: board.layout.photoCount], "todas as fotos da área da meta")
         }
         XCTAssertEqual(added.compactMap(\.affirmation), ["Eu viajo com leveza.", "Eu vivo o Japão.", "Eu viajo com leveza."])
         // Os três murais não repetem composição entre si.
@@ -68,7 +67,8 @@ final class NewGoalBoardsPlannerTests: XCTestCase {
         dict[.travel] = nil
         let outcome = apply(.generateThree, boards: currentBoards(), catalog: PhotoCatalog(dict))
         XCTAssertTrue(outcome.issues.contains(.noPhotosForArea(.travel)))
-        XCTAssertEqual(outcome.addedBoardIDs.count, 3, "Os murais saem mesmo assim, com as outras metas")
+        // Rodada 6b, item 47: sem foto da área, nenhum mural sai (antes saíam com fotos das outras metas).
+        XCTAssertEqual(outcome.addedBoardIDs.count, 0, "nunca foto de outra área")
     }
 
     // MARK: - Incluir nos murais atuais

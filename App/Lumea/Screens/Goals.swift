@@ -342,6 +342,9 @@ struct NewGoalBoardsSheet: View {
     @State private var creating = false
     @State private var created: [UUID] = []
     @State private var editing: Board?
+    /// "Só as minhas fotos" sem foto dela da área (rodada 6b, item 47): nenhum mural, o aviso no lugar.
+    @State private var noPhotos = false
+    @State private var importing = false
 
     var body: some View {
         Group {
@@ -349,11 +352,14 @@ struct NewGoalBoardsSheet: View {
                 creatingView
             } else if !created.isEmpty {
                 resultView
+            } else if noPhotos {
+                noPhotosView
             } else {
                 askView
             }
         }
         .presentationDetents(created.isEmpty ? [.height(480)] : [.large])
+        .albumImportFlow(isPresented: $importing)
         .presentationDragIndicator(.visible)
         .presentationCornerRadius(30)
         .presentationBackground(Palette.background)
@@ -422,6 +428,9 @@ struct NewGoalBoardsSheet: View {
                 Text("Toque em um mural para ajustar fotos e frases.")
                     .font(Typo.sans(14)).foregroundStyle(Palette.muted)
                     .fixedSize(horizontal: false, vertical: true)
+                if let notice = model.photoNotice(area: goal.area) {
+                    BoardPhotoNoticeText(notice: notice)
+                }
                 HStack(alignment: .top, spacing: 10) {
                     ForEach(boards) { board in
                         VStack(spacing: 4) {
@@ -469,6 +478,19 @@ struct NewGoalBoardsSheet: View {
         .background(Palette.background)
     }
 
+    /// Nenhuma foto dela da área, no modo "Só as minhas fotos": o mural não é criado.
+    private var noPhotosView: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            BoardPhotoNoticeText(notice: .noPhotos(goal.area), size: 16)
+                .padding(.top, 34)
+            WideButton(title: "Importar um álbum", icon: "rectangle.stack.badge.plus") { importing = true }
+            TextLink(title: "Agora não") { dismiss() }
+        }
+        .padding(.horizontal, 22)
+        .frame(maxHeight: .infinity, alignment: .top)
+        .background(Palette.background)
+    }
+
     private func apply(_ choice: NewGoalBoardsChoice) {
         guard !model.isDemo, choice != .notNow else { return dismiss() }
         guard choice == .generateThree else {
@@ -486,7 +508,8 @@ struct NewGoalBoardsSheet: View {
             let ids = model.applyNewGoal(goal.id, choice: .generateThree)?.addedBoardIDs ?? []
             creating = false
             if ids.isEmpty {
-                dismiss() // nada pôde ser montado (não acontece com o catálogo do app, que sempre tem gradientes)
+                // Só acontece com "Só as minhas fotos" sem foto dela da área: o aviso com "Importar um álbum".
+                if model.photoNotice(area: goal.area) == .noPhotos(goal.area) { noPhotos = true } else { dismiss() }
             } else {
                 created = ids
             }

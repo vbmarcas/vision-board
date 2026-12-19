@@ -111,6 +111,8 @@ final class AppModel {
         await saveBoardToAlbum()
         // Por último: as fotos novas do álbum ligado podem levar alguns segundos e não atrasam o resto.
         await syncLinkedAlbum()
+        // Rodada 6b, item 47: uma vez depois da atualização, organiza as fotos sem área e conserta os murais.
+        if snapshot.settings.areaFixVersion < AreaBoards.fixVersion { await applyAreaFix() }
     }
 
     /// Retrato do dia no App Group para o widget, e o pedido para ele se redesenhar.
@@ -404,6 +406,77 @@ final class AppModel {
         guard remounted != snapshot.boards else { return false }
         snapshot.boards = remounted
         return true
+    }
+
+    // MARK: - Organizar as fotos por área (rodada 6b, item 47)
+
+    enum PhotoSorting: Equatable {
+        case running(done: Int, total: Int)
+        case finished(sorted: Int, left: Int)
+        case failed
+    }
+    /// O estado que a tela Suas fotos mostra (`nil`: nada a dizer).
+    private(set) var photoSorting: PhotoSorting?
+    private var sortingPhotos = false
+
+    /// As fotos dela ainda sem área passam pela Vision, uma por vez, fora da tela principal (a tela segue
+    /// respondendo). A área dada vira sugestão, como na importação: ela muda em Suas fotos.
+    func sortPhotosByArea() async {
+        guard !isDemo, !sortingPhotos else { return }
+        let pending = snapshot.userPhotos.filter { $0.area == nil }.map(\.id)
+        guard !pending.isEmpty else { return }
+        sortingPhotos = true
+        defer { sortingPhotos = false }
+        photoSorting = .running(done: 0, total: pending.count)
+        var sorted: [UUID] = []
+        var failed = 0
+        for (i, id) in pending.enumerated() {
+            let outcome = await Task.detached(priority: .utility) { PhotoClassifier.classify(savedPhoto: id) }.value
+            switch outcome {
+            case .area(let area):
+                // Ela pode ter escolhido a área enquanto isso: a escolha dela vale.
+                if let index = snapshot.userPhotos.firstIndex(where: { $0.id == id && $0.area == nil }) {
+                    snapshot.userPhotos[index].area = area
+                    sorted.append(id)
+                }
+            case .noMatch: break
+            case .failed: failed += 1
+            }
+            photoSorting = .running(done: i + 1, total: pending.count)
+        }
+        if failed == pending.count {
+            photoSorting = .failed
+            return
+        }
+        snapshot.boards = UserPhotoBoards.place(snapshot.userPhotos.filter { sorted.contains($0.id) }, in: snapshot.boards)
+        photoSorting = .finished(sorted: sorted.count, left: snapshot.userPhotos.filter { $0.area == nil }.count)
+        save()
+    }
+
+    /// O conserto do item 47: primeiro as fotos ganham área, depois os murais voltam a ter fotos só da área deles.
+    /// Se a Vision falhou em todas, os murais são consertados assim mesmo e o app tenta de novo ao abrir.
+    private func applyAreaFix() async {
+        await sortPhotosByArea()
+        let goals = snapshot.goals
+        let source = catalog
+        let repaired = AreaBoards.repair(snapshot.boards, goals: goals) {
+            AreaBoards.catalog(area: $0, goals: goals, source: source)
+        }
+        if repaired != snapshot.boards { snapshot.boards = repaired }
+        if photoSorting != .failed { snapshot.settings.areaFixVersion = AreaBoards.fixVersion }
+        save()
+        publishForWidgets()
+    }
+
+    /// "Organizar de novo", depois da falha.
+    func retryPhotoSorting() async { await applyAreaFix() }
+
+    /// As fotos dela que ainda não têm área (não entram nos murais).
+    var photosWithoutArea: Int { snapshot.userPhotos.filter { $0.area == nil }.count }
+
+    /// O aviso do mural da área (seção 3 do AJUSTES_FOTOS_E_MURAIS.md).
+    func photoNotice(area: LifeArea, layout: BoardLayout = .six) -> BoardPhotoNotice? {
+        AreaBoards.notice(area: area, layout: layout, choice: snapshot.settings.boardPhotos, userPhotos: snapshot.userPhotos)
     }
 
     // MARK: - Editar um mural (rodada 6b, item 45)

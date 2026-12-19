@@ -47,13 +47,38 @@ public enum PhotoAreaSuggester {
         add("leisure.music", "guitar piano musical_instrument concert headphones violin drum music")
         add("leisure.friends", "party celebration friends")
         add("leisure.outdoors", "picnic park campfire")
+        // Rodada 6b, item 47: imagens no estilo Pinterest (doces, café, decoração, plantas, frases, carro,
+        // beleza, bichos) também caem numa área. A sugestão é só sugestão: a pessoa confere e muda em lote.
+        add("health_body.food", "dessert baked_goods cake bread pastry cookie coffee tea beverage drink cup mug bowl sushi pizza pasta cooking oatmeal yogurt honey lemon cherry peach kiwi mango pineapple tomato nut vegetable_dish granola")
+        add("health_body.movement", "sportswear sneaker athlete marathon stretching treadmill")
+        add("health_body.energy", "cosmetics makeup lipstick nail_polish perfume skincare lotion towel bath")
+        add("finances.savings", "credit_card cash gold jewelry")
+        add("finances.freedom", "car automobile sports_car convertible luxury yacht")
+        add("career.workspace", "tablet_computer office_supplies stationery")
+        add("home.decor", "lamp rug vase mirror chair table window curtain dining_room bathroom interior_design decoration")
+        add("home.garden", "succulent cactus leaf bonsai")
+        add("travel.cities", "hotel castle palace lighthouse harbor pier")
+        add("travel.beach", "resort tropical")
+        add("travel.mountains", "desert canyon cliff")
+        add("leisure.friends", "wine cocktail champagne")
+        add("leisure.creativity", "camera photography dance dancing")
+        add("personal_growth.reading", "books reading magazine journal text document paper")
+        add("love.couple", "hug kiss")
+        add("family.play", "dog cat puppy kitten pet")
+        add("spirituality.meditation", "moon star night_sky crystal lotus")
         return map
     }()
 
-    /// Confiança mínima de um rótulo para contar.
-    public static let minimumLabelConfidence: Float = 0.1
-    /// Soma mínima de confiança da área vencedora; abaixo disso, "Sem área".
-    public static let minimumAreaScore: Float = 0.3
+    /// O rótulo como a tabela guarda: minúsculo, com "_" no lugar de espaço e hífen.
+    public static func normalize(_ identifier: String) -> String {
+        identifier.lowercased().replacingOccurrences(of: " ", with: "_").replacingOccurrences(of: "-", with: "_")
+    }
+
+    /// Confiança mínima de um rótulo para contar. Rodada 6b, item 47: era 0,1 e a área precisava de 0,3;
+    /// as imagens do álbum dela ficavam todas "Sem área". Como é só sugestão, o limite ficou mais baixo.
+    public static let minimumLabelConfidence: Float = 0.05
+    /// Soma mínima de confiança da área vencedora; abaixo disso, "Sem área ainda".
+    public static let minimumAreaScore: Float = 0.15
 
     public struct Suggestion: Sendable, Equatable {
         public var area: LifeArea
@@ -66,7 +91,7 @@ public enum PhotoAreaSuggester {
         var areaScore: [LifeArea: Float] = [:]
         var subthemeScore: [String: Float] = [:]
         for label in labels where label.confidence >= minimumLabelConfidence {
-            guard let subID = table[label.identifier.lowercased()], let sub = ImageSubthemes.subtheme(id: subID) else { continue }
+            guard let subID = table[normalize(label.identifier)], let sub = ImageSubthemes.subtheme(id: subID) else { continue }
             areaScore[sub.area, default: 0] += label.confidence
             subthemeScore[subID, default: 0] += label.confidence
         }

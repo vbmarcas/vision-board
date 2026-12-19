@@ -19,7 +19,8 @@ public struct WidgetDay: Sendable, Equatable {
 
     public static func make(snapshot: AppSnapshot, today: DayKey) -> WidgetDay {
         let plan = Plan.resolve(current: nil, lastKnown: snapshot.settings.lastKnownSubscription)
-        let pool = Entitlements.boardsInDailyRotation(plan: plan, boards: snapshot.boards)
+        let pool = Entitlements.boardsInDailyRotation(plan: plan, boards: snapshot.boards,
+                                                      choice: snapshot.settings.boardPhotos)
         let board = DailyBoardEngine.resolve(on: today, pool: pool, goals: snapshot.goals, log: snapshot.log).result.board
         let ordered = GoalRanking.ordered(snapshot.goals)
         let focus = snapshot.focus.focus(on: today)

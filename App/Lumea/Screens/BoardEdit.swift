@@ -120,3 +120,27 @@ private struct PhotoChoiceSheet: View {
         .padding(.horizontal, Metrics.screenPadding)
     }
 }
+
+/// O aviso de poucas fotos da área (rodada 6b, item 47; seção 3 do AJUSTES_FOTOS_E_MURAIS.md), em letra
+/// pequena, sob o mural ou no resultado do "Gerar murais". Sem pergunta e sem culpa.
+struct BoardPhotoNoticeText: View {
+    @Environment(AppModel.self) private var model
+    let notice: BoardPhotoNotice
+    var size: CGFloat = 13
+
+    var body: some View {
+        Group {
+            switch notice {
+            case .filledWithPack(let area):
+                Text("Poucas fotos de \(model.areaName(area)). Completei com fotos do \(AppIdentity.name).")
+            case .repeatsMine(let area):
+                Text("Poucas fotos de \(model.areaName(area)). O mural repete as que você tem.")
+            case .noPhotos(let area):
+                Text("Você ainda não tem fotos de \(model.areaName(area)). Importe um álbum para montar este mural.")
+            }
+        }
+        .font(Typo.sans(size)).foregroundStyle(size > 13 ? Palette.ink : Palette.muted)
+        .fixedSize(horizontal: false, vertical: true)
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}

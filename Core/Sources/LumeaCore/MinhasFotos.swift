@@ -9,12 +9,12 @@ public enum BoardPhotoChoice: String, Codable, Sendable, CaseIterable {
     case onlyMine
 }
 
-/// A regra de "Só as minhas fotos":
-/// 1. Cada área usa as fotos da pessoa dessa área.
-/// 2. Área sem foto da pessoa usa as fotos dela das outras áreas.
-/// 3. Sem nenhuma foto da pessoa com área, os gradientes. Nunca as fotos do pacote.
-/// 4. Com poucas fotos, o mural repete as que há (`repeatsToFill`), sem sair menor e sem falhar.
-/// As fotos "Sem área" não entram em mural automático, como na 5a.
+/// A regra de "Só as minhas fotos" (item 44, com a mudança do item 47):
+/// 1. Cada área usa só as fotos da pessoa dessa área. Nunca foto de outra área, nunca do pacote,
+///    nunca gradiente.
+/// 2. Área sem foto dela: o mural dessa área não é criado (o aviso com "Importar um álbum" fica no lugar).
+/// 3. Com poucas fotos, o mural repete as que há (`repeatsToFill`), sem sair menor e sem falhar.
+/// As fotos "Sem área" nunca entram em mural.
 public enum MyPhotosOnly {
     /// O menor mural tem 4 fotos (BoardLayout.four). Abaixo disso, o aviso "Poucas fotos por enquanto".
     public static var fewPhotosThreshold: Int { BoardLayout.four.photoCount }
@@ -31,21 +31,16 @@ public enum MyPhotosOnly {
         return count > 0 && count < fewPhotosThreshold
     }
 
-    /// As fotos de cada área pela regra (itens 1 e 2). Vazio quando a pessoa não tem foto com área.
+    /// As fotos de cada área, só as da própria área. A área sem foto dela fica de fora.
     public static func photosByArea(_ photos: [UserPhoto]) -> [LifeArea: [String]] {
-        let mine = usable(photos)
-        guard !mine.isEmpty else { return [:] }
-        let all = mine.map(\.photoID)
         var result: [LifeArea: [String]] = [:]
-        for area in LifeArea.allCases {
-            let own = mine.filter { $0.area == area }.map(\.photoID)
-            result[area] = own.isEmpty ? all : own
-        }
+        for photo in usable(photos) { if let area = photo.area { result[area, default: []].append(photo.photoID) } }
         return result
     }
 
     /// Remonta os murais que já existem (não fixados): cada quadro com foto do pacote ganha uma foto da
-    /// pessoa pela regra; sem foto da pessoa, um gradiente da área. Quadro que já é dela não muda.
+    /// pessoa da mesma área; sem foto dela na área, o quadro fica como está e o mural sai da troca do dia
+    /// (`AreaBoards.eligible`). Quadro que já é dela não muda.
     /// Sempre a mesma troca para o mesmo mural.
     public static func remount(_ boards: [Board], catalog: PhotoCatalog) -> [Board] {
         let hasUserPhotos = LifeArea.allCases.contains { area in
@@ -75,17 +70,10 @@ public enum MyPhotosOnly {
 }
 
 extension SubthemeCatalog {
-    /// O catálogo do motor pela escolha da pessoa. Com "Só as minhas fotos", só as fotos dela pela regra
-    /// de `MyPhotosOnly` ou, sem nenhuma, os gradientes (`gradients`); as do pacote nunca entram.
-    public func withUserPhotos(_ photos: [UserPhoto], choice: BoardPhotoChoice,
-                               gradients: SubthemeCatalog = DemoContent.subthemeCatalog) -> SubthemeCatalog {
+    /// O catálogo do motor pela escolha da pessoa. Com "Só as minhas fotos", só as fotos dela, cada uma
+    /// na sua área; as do pacote e os gradientes nunca entram.
+    public func withUserPhotos(_ photos: [UserPhoto], choice: BoardPhotoChoice) -> SubthemeCatalog {
         guard choice == .onlyMine else { return withUserPhotos(photos) }
-        let mine = MyPhotosOnly.photosByArea(photos)
-        guard !mine.isEmpty else {
-            var plain = gradients
-            plain.userPhotosByArea = [:]
-            return plain
-        }
-        return SubthemeCatalog([:], userPhotosByArea: mine, repeatsToFill: true)
+        return SubthemeCatalog([:], userPhotosByArea: MyPhotosOnly.photosByArea(photos), repeatsToFill: true)
     }
 }

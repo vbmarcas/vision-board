@@ -95,7 +95,9 @@ public enum Entitlements {
 
     /// Os murais que entram na troca do dia. Pago: todos. Grátis: 1 só (o fixado mais recente
     /// ou, sem fixado, o mais recente), fora os escondidos. Os outros continuam guardados.
-    public static func boardsInDailyRotation(plan: Plan, boards: [Board]) -> [Board] {
+    public static func boardsInDailyRotation(plan: Plan, boards: [Board], choice: BoardPhotoChoice = .mixed) -> [Board] {
+        // "Só as minhas fotos" (rodada 6b): mural com foto do pacote ou gradiente fica fora da troca.
+        let boards = boards.filter { AreaBoards.eligible($0, choice: choice) }
         if plan == .paid { return boards }
         let visible = boards.filter { !$0.isHidden }
         let pinned = visible.filter(\.isPinned)

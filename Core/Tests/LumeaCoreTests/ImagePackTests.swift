@@ -185,8 +185,19 @@ final class ImagePackTests: XCTestCase {
     func testSemRotuloConhecidoOuFracoFicaSemArea() {
         XCTAssertNil(PhotoAreaSuggester.suggest([]))
         XCTAssertNil(PhotoAreaSuggester.suggest([("sky", 0.9), ("outdoor", 0.9)]))
-        XCTAssertNil(PhotoAreaSuggester.suggest([("beach", 0.2)]), "abaixo de 0,3")
-        XCTAssertNil(PhotoAreaSuggester.suggest([("beach", 0.05), ("sea", 0.05), ("ocean", 0.05)]), "rótulos abaixo de 0,1")
+        XCTAssertNil(PhotoAreaSuggester.suggest([("beach", 0.1)]), "abaixo de 0,15")
+        XCTAssertNil(PhotoAreaSuggester.suggest([("beach", 0.04), ("sea", 0.04), ("ocean", 0.04)]), "rótulos abaixo de 0,05")
+    }
+
+    /// Rodada 6b, item 47: imagens no estilo Pinterest caem numa área, e o rótulo vem em qualquer grafia.
+    func testImagensDeVisionBoardCaemNumaArea() {
+        XCTAssertEqual(PhotoAreaSuggester.suggest([("dessert", 0.4), ("structure", 0.6)])?.area, .healthAndBody)
+        XCTAssertEqual(PhotoAreaSuggester.suggest([("interior_room", 0.5), ("furniture", 0.3)])?.area, .home)
+        XCTAssertEqual(PhotoAreaSuggester.suggest([("Potted Plant", 0.2)])?.area, .home)
+        XCTAssertEqual(PhotoAreaSuggester.suggest([("desk", 0.3), ("laptop", 0.2)])?.area, .career)
+        XCTAssertEqual(PhotoAreaSuggester.suggest([("currency", 0.25)])?.area, .finances)
+        XCTAssertEqual(PhotoAreaSuggester.suggest([("text", 0.6), ("document", 0.4)])?.area, .personalGrowth)
+        XCTAssertEqual(PhotoAreaSuggester.suggest([("sports_car", 0.3)])?.area, .finances)
     }
 
     // MARK: - Fotos da pessoa nos murais que já existem

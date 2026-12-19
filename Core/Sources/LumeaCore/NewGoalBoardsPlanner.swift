@@ -81,20 +81,27 @@ public enum NewGoalBoardsPlanner {
             issues.append(.noPhotosForArea(newGoal.area))
         }
         var avoid = Set(boards.flatMap { $0.photos.map(\.id) })
-        let goals = existingGoals + [newGoal]
+        // Rodada 6b, item 47: os 3 murais são da área da meta nova e só usam fotos dela (antes, metade vinha
+        // do foco do mês e o resto das outras metas, com a frase da meta nova).
+        let area = newGoal.area
+        let goals = (existingGoals + [newGoal]).filter { $0.area == area }
+        let areaCatalog = PhotoCatalog(catalog.photos(in: area).isEmpty ? [:] : [area: catalog.photos(in: area).map(\.id)],
+                                       repeatsToFill: catalog.repeatsToFill)
         for (i, layout) in generatedLayouts.enumerated() {
             // `variant` (rodada 6b, "Gerar outros"): outra rodada no mesmo dia dá outros murais, com outros ids.
             let salt = variant == 0 ? "" : ".v\(variant)"
             let seed = StableHash.fnv1a("lumea.novameta.\(newGoal.id.uuidString).\(today.dayNumber).\(i)\(salt)")
             let request = BoardAssemblyRequest(
-                goals: goals, focusArea: focusArea, layout: layout, catalog: catalog, createdOn: today,
+                goals: goals, focusArea: area, layout: layout, catalog: areaCatalog, createdOn: today,
                 affirmation: affirmations.isEmpty ? nil : affirmations[i % affirmations.count],
-                avoidPhotoIDs: avoid, requiredArea: newGoal.area, seed: seed
+                avoidPhotoIDs: avoid, seed: seed
             )
             switch BoardAssembler.assemble(request) {
             case .success(let assembly):
-                result.append(assembly.board)
-                added.append(assembly.board.id)
+                var board = assembly.board
+                board.area = area
+                result.append(board)
+                added.append(board.id)
                 avoid.formUnion(assembly.board.photos.map(\.id))
             case .failure(let failure):
                 issues.append(.assemblyFailed(failure))
