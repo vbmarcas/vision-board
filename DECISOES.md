@@ -240,8 +240,9 @@ A numeração nunca reinicia. Decisão que muda é riscada e aponta para a nova.
 - Verificação em duas etapas no GitHub da Vanessa e na conta da Apple do namorado (ela adiou em 12/12/2026).
 - Ícone do app (hoje vazio): esboços para a Vanessa aprovar antes da loja.
 - Política de privacidade (rodada 5): endereço de verdade (hoje `example.com`), responsável, e-mail de contato e parágrafo da LGPD.
-- Voz dos blocos: Kokoro × ElevenLabs (por amostra).
+- Voz e visualizações: ficam para a 1.1 (decisão 46).
 - Imagens de fé só quando a meta pede (leitura da 26; confirmar).
 - Nome definitivo (Lumea é de trabalho; busca no USPTO e em Singapura com a Vanessa).
-- Pacote de imagens: 3 áreas aprovadas (decisão 44); faltam as outras 7 áreas e completar 8 a 10 fotos por subtema.
+- Pacote de imagens: pronto, com 252 fotos nas 10 áreas (decisão 45).
+- Onboarding novo no molde do Do It For: falta a análise, que só roda no Mac (ramo `mac-onboarding`). Depois, Redator e Programador fazem o do Lumea.
 - Confirmação por escrito do Pexels e do Unsplash para o uso em murais (opcional; a oferecer à Vanessa).
