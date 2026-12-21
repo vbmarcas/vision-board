@@ -55,3 +55,19 @@ O Programador escreve o Swift. Você prepara o modelo, as frases, os vetores e o
 - Não ponha no repositório os pesos do modelo nem as imagens de teste. O `.mlpackage` só nasce no Mac.
 - Nada de IA paga nem de serviço na nuvem (decisão 36). Nada de rosto nas imagens de teste.
 - Não mexa em Swift: é do Programador. Se precisar combinar o formato do JSON, mande a proposta ao Gerente.
+
+## Rodada 2 · Área Estudos (decisão 51, 21/12/2026)
+
+- **Por quê:** o app ganha a 11ª área, **Estudos** (chave `studies`): idiomas, leitura, cursos, faculdade, provas e concursos. A Vanessa quer que fotos de livro, leitura, leitor digital (Kindle) e idiomas caiam nessa área. Desenvolvimento pessoal fica com disciplina, hábitos, autoconhecimento e mente.
+- **Antes:** atualize o seu ramo com a `main` (`git fetch` e `merge origin/main`).
+- **O que entregar:**
+  1. em `ferramentas/siglip/frases.json`, umas 22 frases de Estudos (pilha de livros na mesa, leitor digital na cama, caderno e notebook de estudo, cartões de vocabulário, livro de inglês, biblioteca, aula online, anotações etc.), sem rosto e sem marca no texto. Tire de `personal_growth` as frases de livro e leitura que passam para Estudos;
+  2. `App/Lumea/Resources/Classificador/areas_siglip.json` gerado de novo, com as 11 áreas, no mesmo formato;
+  3. a calibração de novo:
+     - reclassifique como Estudos as fotos da calibração que mostram livro ou estudo, e liste quais no relato;
+     - mantenha a reserva de 1/3;
+     - informe acerto, "sem área" e o pior par de áreas que se confundem;
+  4. o teste no estilo Pinterest refeito, com algumas fotos de estudo.
+- **Downloads:** use só o que já está em `.tmp/siglip`. Se precisar baixar algo novo, pare e relate.
+- **Entrega:** commit num ramo `classificador-estudos`, sem push na `main`. Avise o Gerente com os números.
+

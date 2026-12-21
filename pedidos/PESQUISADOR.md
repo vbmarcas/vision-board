@@ -6,7 +6,7 @@ Este arquivo é a verdade do momento.
 - Se uma mensagem antiga divergir deste arquivo, vale este arquivo.
 - Não faça perguntas na tela: a dona não acompanha esta conversa. Dúvida vai para o relato, com a sua escolha provisória.
 
-Atualizado: 14/12/2026. **Piloto das imagens prontas dos murais (decisão 43).**
+Atualizado: 21/12/2026, noite. **Novo agora: P4, pesquisa dos passos práticos por área (decisão 51).** P1 a P3 (fotos) estão entregues.
 
 ## Contexto
 
@@ -149,6 +149,26 @@ A Vanessa aprovou todas as 84 fotos da página do piloto ("pode usar essas fotos
 - **Casamento:** alianças, flores, mãos, véu, sem rosto.
 
 **Relato:** acrescente uma seção "P3" ao mesmo relato.
+
+## Item P4: passos práticos que funcionam, por área (21/12/2026)
+
+- **Pedido da Vanessa** (palavras dela): "Verifique em aplicativos de hábitos, faça uma pesquisa de livros focados nessa questão de desenvolver hábitos de aprendizado, de idiomas, por exemplo, ou de leitura. Quais são as atividades práticas ali essenciais para colocar nessas metas... porque eu acho que está muito aleatório ali."
+- **Por quê:** o app sugere passos para cada meta (todo dia, toda semana, todo mês, uma vez), e hoje eles são genéricos ("Praticar 20 minutos", "Revisar o que aprendi"). O Redator vai reescrever as sugestões com base no que você achar.
+- **O que pesquisar:**
+  - livros de hábito e de aprendizagem. Pontos de partida: Hábitos Atômicos (James Clear), Micro-hábitos/Tiny Habits (BJ Fogg), O Poder do Hábito (Charles Duhigg), Make It Stick (Brown, Roediger e McDaniel), Ultralearning (Scott Young), Fluent Forever (Gabriel Wyner), Peak (Ericsson e Pool) e How to Read a Book (Adler e Van Doren). Acrescente o que for melhor;
+  - apps de hábito e de estudo: como sugerem hábitos por objetivo, a quantidade e a frequência. Pontos de partida: Duolingo, Anki, Habitica, Streaks, Fabulous e Goodreads (desafio de leitura);
+  - em especial **Estudos** (idiomas, leitura, curso ou faculdade, provas e concursos). Depois, as outras 10 áreas: Saúde e corpo, Finanças, Carreira, Amor, Família, Espiritualidade, Casa, Viagens, Desenvolvimento pessoal e Lazer.
+- **Entrega:** `docs/pesquisa/ATIVIDADES_PRATICAS.md`, com:
+  - os princípios que valem para todos os passos (começar pequeno, horário e lugar fixos, juntar a um hábito que já existe, revisão espaçada, prática ativa e outros que a pesquisa trouxer), cada um com a fonte;
+  - para cada área e cada tema principal, de 8 a 15 passos concretos: o que fazer, quanto e quando, já separados em todo dia, toda semana, todo mês e uma vez, cada um com a fonte ou o princípio;
+  - exemplos de uma vez: "Tirar ou renovar o passaporte", "Fazer o teste de nível do idioma";
+  - o que os apps fazem bem na hora de sugerir hábitos e o que dá para trazer para o Lumea sem copiar.
+- **Regras desta pesquisa:**
+  - escreva com as suas palavras; não copie trecho de livro, site ou app;
+  - nenhum número sem fonte;
+  - nada de conselho que precise de profissional (dieta, remédio, investimento específico);
+  - não baixe nem instale nada. Só leitura na web.
+- **Relato:** avise o Gerente quando o arquivo estiver pronto. Commit só desse arquivo, sem push.
 
 ## Relato
 

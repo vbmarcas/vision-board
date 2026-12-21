@@ -5,7 +5,7 @@ Este arquivo é a verdade do momento.
 - Releia este arquivo antes de começar cada item, antes de cada commit e antes de relatar.
 - Se uma mensagem antiga divergir deste arquivo, vale este arquivo.
 
-Atualizado: 21/12/2026, noite. Novo agora: **R21: textos dos achados do 1º teste no iPhone (rodada 7c, decisão 50).**
+Atualizado: 21/12/2026, noite. Novo agora: **R21 e R22: textos e conteúdo dos achados do 1º teste no iPhone (rodada 7c, decisões 50 e 51).**
 
 ## Contexto
 
@@ -30,6 +30,30 @@ Atualizado: 21/12/2026, noite. Novo agora: **R21: textos dos achados do 1º test
 ## Itens (rodada 5 do Redator, 19/12/2026)
 
 A Vanessa decidiu que a 1.0 sai **sem visualizações** (decisão 46). O app serve para metas, vision board e as fotos dela trocando na tela de bloqueio. Entram na 1.0 a importação de um álbum inteiro do iPhone e um passo a passo visual. O roteiro e as variantes ficam guardados para a 1.1. Leia a decisão 46 inteira.
+
+### R22 · Estudos, passos que funcionam e os guias mais claros (decisão 51)
+
+- **Ordem:** faça primeiro a parte de R21 que não é sugestão de passos. As sugestões (R21 tela 10 e R22.2) esperam a pesquisa `docs/pesquisa/ATIVIDADES_PRATICAS.md` (P4 do Pesquisador); o Gerente avisa quando ela chegar.
+- **R22.1 · Área Estudos** (item 72):
+  - `conteudo/biblioteca/studies.json` completo, no formato das outras áreas: palavras, subtemas (idiomas, leitura, curso ou faculdade, provas e concursos), receitas, afirmações, apelido e ideias do sonho;
+  - em `personal_growth.json`, tire o que passou para Estudos e reforce disciplina, hábitos, autoconhecimento e mente;
+  - em `App/Lumea/Photos/PalavrasDasAreas.swift` (ou onde a lista estiver), as palavras de Estudos em PT e EN: inglês, idioma, livro, leitura, estudar, curso, faculdade, prova, concurso, vocabulário, aula etc. Mexa só na lista;
+  - nomes PT/EN da área e textos das telas que citam as áreas.
+- **R22.2 · Passos que funcionam** (item 73): com base na pesquisa, as sugestões de cada área e de cada tema, separadas em todo dia, toda semana, todo mês e uma vez. Exemplo de Viagens: "Tirar ou renovar o passaporte" é de uma vez; "Guardar R$ X por semana para a viagem" é de toda semana.
+  - Cada passo diz o que fazer e quanto (minutos, páginas, vezes). Nada de "praticar" ou "revisar" solto.
+  - Ao menos 8 por tema principal, sem promessa de resultado e sem conselho que precise de profissional.
+- **R22.3 · Guia das fotos** (`docs/copy/GUIA_FOTOS_VISUAL.md`). Ela achou confuso o trecho do Pinterest e sentiu falta de saber como trazer as fotos. Reescreva em 4 passos curtos:
+  1. **Junte suas inspirações:** no app do Pinterest, abra o Pin, toque em ••• e em "Baixar imagem" [conferir o nome]. Ou faça um print, ou use fotos que você já tem.
+  2. **Crie um álbum no Fotos:** "Novo Álbum"; para escolher várias de uma vez, arraste o dedo sobre elas.
+  3. **No Lumea, "Escolher um álbum".**
+  4. **Escolha "Só as minhas fotos" ou "As minhas e as do Lumea".**
+  - **Nunca cite site ou app que baixa a pasta inteira em zip.** Eles copiam o conteúdo do Pinterest de forma automática, o que os termos do Pinterest não permitem, e a Apple pode recusar um app que leve a pessoa a baixar conteúdo de outro serviço sem autorização dele (regra 5.2.3). O "Baixar imagem" é do próprio Pinterest, então pode.
+- **R22.4 · Guia da tela de bloqueio** (`docs/copy/GUIA_BLOQUEIO_VISUAL.md`):
+  - o 1º passo vira "Criar o álbum Lumea no Fotos" (item 70);
+  - no iOS 27 em PT-BR a opção é **"Fotos Aleatórias"** (print dela de 21/12). Os nomes das telas seguintes continuam [conferir] até o Gerente mandar o próximo print;
+  - inclua o caminho sem acesso total: "Salvar os murais no Fotos" e escolher as fotos à mão.
+- **R22.5 · Textos dos itens 70, 71 e 73:** linha da aba Murais, pergunta "Nos seus murais", aviso de fotos de menos, "+ Escrever o meu", "Escolher depois", "Não achou o seu? Escreva do seu jeito.".
+- **Entrega:** commit só dos seus arquivos, sem push. Avise o Gerente.
 
 ### R21 · Achados do 1º teste no iPhone (`docs/copy/AJUSTES_TESTE_IPHONE.md`)
 

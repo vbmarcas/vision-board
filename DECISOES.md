@@ -297,6 +297,15 @@ A numeração nunca reinicia. Decisão que muda é riscada e aponta para a nova.
 - **Áreas sem teto de 3:** no onboarding e em "Gerar murais". Cada mural continua com até 3 áreas, repartidas entre os murais. O grátis continua com 3 metas.
 - **Pergunta aberta à Vanessa:** se o grátis pode gerar um mural novo no lugar do que tem.
 
+## Decisão 51 · Álbum de verdade, só as minhas fotos, área Estudos e passos para escolher (21/12/2026)
+
+- **Álbum "Lumea":** o app cria o álbum por um botão claro, no guia da tela de bloqueio e no fim do onboarding. O álbum espelha os murais da troca do dia: tira as imagens velhas do álbum, sem apagar do Fotos. A aba Murais nunca diz "ativa". No iOS 27 a opção chama "Fotos Aleatórias".
+- **"Só as minhas fotos":** a pergunta aparece na hora de trazer fotos. Vem marcada quando a pessoa traz 9 fotos ou mais.
+- **Murais:** nunca repetem a mesma foto; com fotos de menos, usam um formato menor.
+- **Área nova, Estudos:** idiomas, leitura, cursos, faculdade, provas. Desenvolvimento pessoal fica com disciplina, hábitos e mente. Fotos novas de Estudos para o pacote dependem do OK da Vanessa para baixar; até lá, usa as do pacote que mostram livro e estudo.
+- **Passos:** sugestões para marcar, nada pré-marcado, "+ Escrever o meu" em cada frequência; "uma vez" é tarefa, não hábito. As sugestões vêm de pesquisa em livros e apps de hábito (P4, `docs/pesquisa/ATIVIDADES_PRATICAS.md`).
+- **Guia das fotos:** ensina o "Baixar imagem" do próprio Pinterest e a criar o álbum no Fotos. Não cita site que baixa a pasta em zip: esses sites copiam o conteúdo de forma automática, o que os termos do Pinterest não permitem, e a Apple pode recusar o app (regra 5.2.3).
+
 ## Em aberto
 - Verificação em duas etapas no GitHub da Vanessa e na conta da Apple do namorado (ela adiou em 12/12/2026).
 - Ícone do app (hoje vazio): esboços para a Vanessa aprovar antes da loja.

@@ -56,7 +56,7 @@ Dono: "eu já aprovei, já verifiquei aqui e aprovo as telas. Então, já pode i
   - `eb5e010`: na versão de teste tudo vem liberado. A chave em Você virou "Tudo liberado (teste)", começa ligada e usa a chave nova `lumea.teste.tudoLiberado`.
   - `App/Lumea/Design/Keyboard.swift` (novo, ainda não estava no git quando escrevi isto; faça o commit junto): `Keyboard.hide()`, `.returnClosesKeyboard($texto)` e `.keyboardOKBar()`. Ficou em `Design/` de propósito: `Shared/` também entra no widget, onde `UIApplication.shared` não existe.
 - **Textos novos:** do Redator (R21, em `docs/copy/AJUSTES_TESTE_IPHONE.md`). Enquanto ele não entrega, use os provisórios abaixo e marque `// PROVISÓRIO R21`.
-- **Ordem:** 62, 63, 66, 64, 65, 67, 68, 69.
+- **Ordem:** 62, 63, 66, 64, 65, 67 junto com o 73, 68, 71, 70, 72, 69 (a revisão geral por último). Os itens 70 a 73 entraram depois, com a decisão 51.
 
 ### Item 62 · O teclado não fecha (bug, o mais grave)
 
@@ -136,6 +136,71 @@ Dono: "eu já aprovei, já verifiquei aqui e aprovo as telas. Então, já pode i
   - resposta do onboarding que se perde ao voltar e seguir;
   - trava de plano que ainda bloqueia com "Tudo liberado (teste)" ligado (algo que leia `subscriptions.status` direto em vez de `model.plan`).
 - Corrija o que achar e liste no relato: tela, o que a pessoa via e o que mudou.
+
+### Item 70 · O álbum "Lumea" de verdade e a tela de bloqueio sem mentir (decisão 51)
+
+- **O que ela viu:** o guia manda usar o álbum "Lumea", mas esse álbum não existe no Fotos dela. A aba Murais mostra "Tela de bloqueio ativa · 3 murais" assim mesmo. No iOS 27 dela (print de 21/12), a opção da galeria de fundos se chama **"Fotos Aleatórias"**, e não "Embaralhar fotos".
+- **Causa:**
+  - o álbum só nasce em `PhotoAlbum.prepareForLockScreen`, quando ela abre o guia da tela de bloqueio e dá acesso total às fotos;
+  - no onboarding novo, ela escolhe as fotos pelo seletor do iOS, que não pede acesso, então o álbum nunca é criado;
+  - `saveBoardOfTheDay` acrescenta 1 imagem por dia e nunca tira as antigas.
+- **Correção:**
+  1. **Botão "Criar o álbum Lumea no Fotos"** no guia da tela de bloqueio e na tela 16 do onboarding. Antes do aviso do iOS, uma linha diz para que serve. Depois, a tela mostra "Álbum Lumea criado no Fotos, com N murais.". Nenhum texto diz o que tocar no aviso do iOS.
+  2. **O álbum espelha os murais da troca do dia:**
+     - mural novo, editado ou excluído atualiza o álbum;
+     - as imagens velhas saem do álbum com `removeAssets` e não são apagadas do Fotos, para não abrir o aviso de apagar do iOS;
+     - junte as mudanças: no máximo uma atualização a cada vez que o app vai para o segundo plano.
+  3. **A linha da aba Murais diz a verdade:** sem álbum, "Tela de bloqueio · Configurar"; com álbum, "Álbum Lumea · N murais". Nunca "ativa": o app não sabe se ela trocou o fundo.
+  4. **Sem acesso total** (limitado, negado ou falha ao criar o álbum): explica e oferece "Salvar os murais no Fotos" (o `saveToLibrary`, todos de uma vez). O guia ensina a escolher essas fotos à mão em "Fotos Aleatórias".
+  5. **Teste no Core** da regra de espelho (o que entra e o que sai) com murais novos, editados e excluídos.
+- **Nomes do iOS:** "Fotos Aleatórias" está confirmado. Os outros ficam [conferir] até ela mandar o print da tela seguinte; o Redator ajusta o guia (R22).
+
+### Item 71 · "Só as minhas fotos" na hora de escolher, e nunca foto repetida (decisão 51)
+
+- **O que ela viu:** um mural com a mesma foto duas vezes (a rede com o livro) e com fotos do pacote, quando ela queria só as dela, as do álbum que trouxe do Pinterest.
+- **Correção:**
+  1. **Pergunta "Nos seus murais"** depois que ela escolhe fotos: na tela 7 do onboarding, em "Importar um álbum" e em "Adicionar do iPhone".
+     - Opções: "Só as minhas fotos" · "As minhas e as do Lumea".
+     - Com 9 fotos ou mais dela, vem marcada "Só as minhas". Com menos, vem "As minhas e as do Lumea", com a linha "Com poucas fotos, os murais ficam com menos quadros.".
+     - A escolha grava `settings.boardPhotos` e continua editável em Suas fotos.
+  2. **Nunca a mesma foto duas vezes no mesmo mural** (nem o mesmo ID, nem o mesmo `sourceHash`). Nos murais gerados juntos, também não repete enquanto houver foto diferente.
+  3. **Fotos de menos:** o mural usa um formato menor (9, depois 6, depois 4). Com "Só as minhas" e menos de 4 fotos para as áreas, o mural não é criado e a tela diz quantas fotos faltam (regra da decisão 47).
+  4. **Trocou para "Só as minhas":** os murais com foto do pacote são refeitos, com o reparo da decisão 47.
+  5. **Investigue por que a foto repetiu** e conte no relato: foto em 2 áreas, foto importada 2 vezes com IDs diferentes ou sorteio por área sem tirar as já usadas.
+  6. **Testes no Core:**
+     - mural de 9 com 7 fotos diferentes vira 6 quadros, sem repetir;
+     - 3 murais de 3 áreas, sem repetição entre eles;
+     - com "Só as minhas", nunca entra foto do pacote.
+
+### Item 72 · Área nova: Estudos (decisão 51)
+
+- **O que ela viu:** criou a meta "aprender inglês" e nenhuma área serve. Ela quer que fotos de livro, leitura, Kindle e idiomas caiam nessa área e apareçam nos murais dessas metas.
+- **Decisão:**
+  - a 11ª área é **Estudos** (EN "Studies"), chave `studies`. Cobre idiomas, leitura, cursos, faculdade, provas e concursos;
+  - **Desenvolvimento pessoal** fica com disciplina, hábitos, autoconhecimento e mente.
+- **Código:**
+  - `LifeArea.studies` (valor `"studies"`), com nome, cor e ícone (sugestão: `book.closed`). Na lista de áreas, entra logo depois de Carreira;
+  - todos os `switch`, o widget e as traduções;
+  - `DreamIdeas`, provisórias:
+    - Estudos: "Aprender um idioma" · "Ler mais livros" · "Terminar um curso" · "Passar numa prova";
+    - Desenvolvimento pessoal: "Ter mais disciplina" · "Cuidar da mente" · "Um hábito novo".
+- **Conteúdo:** `conteudo/biblioteca/studies.json` e as palavras da área em `PalavrasDasAreas.swift` vêm do Redator (R22). Até lá, a área funciona com a receita genérica e sem quebrar o validador.
+- **Fotos:**
+  - os vetores do SigLIP para Estudos vêm do Programador do servidor da IA, num ramo (`pedidos/CLASSIFICADOR.md`, rodada 2). O app precisa funcionar com e sem a área nos vetores; área sem vetor usa só OCR e Vision;
+  - suba a versão do motor de fotos, para que fotos de livro e estudo já guardadas passem para Estudos na próxima reorganização. Metas antigas não mudam de área sozinhas.
+- **Pacote:** até chegarem fotos novas (dependem do OK dela para baixar), Estudos usa as fotos do pacote de Desenvolvimento pessoal que mostram livro, leitura ou estudo, pelos subtemas.
+- **Testes:** snapshot antigo decodifica; a lista tem 11 áreas; gerar um mural de Estudos funciona; "Meu ano" inclui Estudos.
+
+### Item 73 · Sugestões de passos para marcar, não prontas (decisão 51; ajusta o item 67)
+
+- **O que ela viu** (print do "Revise e salve" no "+"): a meta já vem com hábitos e tarefas genéricos ("Praticar 20 minutos", "Revisar o que aprendi", "Mostrar o que aprendi para alguém"…), e ela só consegue tirar.
+  - Palavras dela: "ter como sugestão para a pessoa selecionar... de práticas diárias, de práticas semanais, e não já definido... ou ela mesma escrever ali em diário, em semanal, ou uma única vez... emitir o passaporte, é uma única vez... não precisaria aparecer sempre".
+- **Correção, no "Seu plano" do onboarding e no "Revise e salve" do "+":**
+  - **nada vem marcado:** ela marca. Continuar e Salvar ligam com 1 passo ou mais; "Escolher depois" salva a meta sem passos;
+  - **cada grupo tem seu "+ Escrever o meu"** (Todo dia · Toda semana · Todo mês · Uma vez), já na frequência do grupo;
+  - **"Uma vez" é tarefa:** fica no plano até ela concluir e nunca aparece entre os hábitos de todo dia ou de toda semana;
+  - **o motor escolhe pelo tema do sonho, não pela área genérica:** "aprender inglês" usa a receita de idiomas. Se não reconhecer o tema, mostra as sugestões da área, com a linha "Não achou o seu? Escreva do seu jeito.";
+  - **conteúdo:** R22 do Redator, baseado na pesquisa `docs/pesquisa/ATIVIDADES_PRATICAS.md` (P4 do Pesquisador).
 
 ### Prova da rodada 7c
 
