@@ -613,14 +613,16 @@
         "praia vista de cima",
         "chapéu de palha na areia",
         "ondas do mar e o horizonte",
-        "pessoas pequenas na praia ao pôr do sol"
+        "pessoas pequenas na praia ao pôr do sol",
+        "mulher de chapéu de palha olhando o mar"
       ],
       "en": [
         "waves on a sandy beach",
         "an aerial view of a beach",
         "a straw hat on the sand",
         "ocean waves and the horizon",
-        "tiny people on a beach at sunset"
+        "tiny people on a beach at sunset",
+        "a woman in a straw hat looking at the sea"
       ]
     },
     "travel.mountains": {
@@ -771,6 +773,18 @@
         "a woman in a field of yellow flowers"
       ]
     },
+    "studies.languages": {
+      "pt": [
+        "cartões de vocabulário",
+        "livro de inglês aberto",
+        "dicionário e anotações de idioma"
+      ],
+      "en": [
+        "vocabulary flashcards",
+        "an open English textbook",
+        "a dictionary and language notes"
+      ]
+    },
     "studies.reading": {
       "pt": [
         "livro aberto com café",
@@ -785,40 +799,36 @@
         "an e-reader on the bed"
       ]
     },
-    "studies.languages": {
-      "pt": [
-        "cartões de vocabulário",
-        "livro de inglês aberto",
-        "dicionário e anotações de idioma"
-      ],
-      "en": [
-        "vocabulary flashcards",
-        "an open English textbook",
-        "a dictionary and language notes"
-      ]
-    },
-    "studies.courses": {
+    "studies.course": {
       "pt": [
         "anotações coloridas de estudo",
         "marca-texto e caderno",
-        "fazer um curso pelo computador"
-      ],
-      "en": [
-        "colorful study notes",
-        "highlighters and a notebook",
-        "taking a course on the computer"
-      ]
-    },
-    "studies.degree": {
-      "pt": [
+        "fazer um curso pelo computador",
         "capelo de formatura e diploma",
         "formanda com beca",
         "estudar para um curso"
       ],
       "en": [
+        "colorful study notes",
+        "highlighters and a notebook",
+        "taking a course on the computer",
         "a graduation cap and diploma",
         "a graduate in an academic gown",
         "studying for a degree"
+      ]
+    },
+    "studies.exams": {
+      "pt": [
+        "mesa de estudo com apostilas para o concurso",
+        "fazer um simulado de prova",
+        "cronômetro na mesa de estudo",
+        "lápis, borracha e folha de prova"
+      ],
+      "en": [
+        "a study desk with exam prep books",
+        "taking a practice test",
+        "a timer on a study desk",
+        "pencils, an eraser and an exam sheet"
       ]
     }
   }

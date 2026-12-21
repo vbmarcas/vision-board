@@ -1,0 +1,246 @@
+{
+  "versao": 1,
+  "nota": "Fotos do pacote que mudam de área (decisões 51 e 52). O resto segue o manifest.json. Gerado por ferramentas/siglip/retag.py a partir de gabarito_ajustes.json.",
+  "fotos": [
+    {
+      "id": "career.study-01",
+      "arquivo": "career.study-01.jpg",
+      "de": "career.study",
+      "area": "studies",
+      "subtema": "studies.course",
+      "escolhaDoSubtema": "regra"
+    },
+    {
+      "id": "career.study-02",
+      "arquivo": "career.study-02.jpg",
+      "de": "career.study",
+      "area": "studies",
+      "subtema": "studies.course",
+      "escolhaDoSubtema": "regra"
+    },
+    {
+      "id": "career.study-03",
+      "arquivo": "career.study-03.jpg",
+      "de": "career.study",
+      "area": "studies",
+      "subtema": "studies.course",
+      "escolhaDoSubtema": "regra"
+    },
+    {
+      "id": "career.study-04",
+      "arquivo": "career.study-04.jpg",
+      "de": "career.study",
+      "area": "studies",
+      "subtema": "studies.course",
+      "escolhaDoSubtema": "regra"
+    },
+    {
+      "id": "career.study-05",
+      "arquivo": "career.study-05.jpg",
+      "de": "career.study",
+      "area": "studies",
+      "subtema": "studies.course",
+      "escolhaDoSubtema": "regra"
+    },
+    {
+      "id": "career.study-06",
+      "arquivo": "career.study-06.jpg",
+      "de": "career.study",
+      "area": "studies",
+      "subtema": "studies.course",
+      "escolhaDoSubtema": "regra"
+    },
+    {
+      "id": "career.workspace-05",
+      "arquivo": "career.workspace-05.jpg",
+      "de": "career.workspace",
+      "area": "studies",
+      "subtema": "studies.reading",
+      "escolhaDoSubtema": "regra"
+    },
+    {
+      "id": "career.workspace-06",
+      "arquivo": "career.workspace-06.jpg",
+      "de": "career.workspace",
+      "area": "studies",
+      "subtema": "studies.reading",
+      "escolhaDoSubtema": "regra"
+    },
+    {
+      "id": "personal_growth.reading-02",
+      "arquivo": "personal_growth.reading-02.jpg",
+      "de": "personal_growth.reading",
+      "area": "studies",
+      "subtema": "studies.reading",
+      "escolhaDoSubtema": "modelo"
+    },
+    {
+      "id": "personal_growth.reading-04",
+      "arquivo": "personal_growth.reading-04.jpg",
+      "de": "personal_growth.reading",
+      "area": "studies",
+      "subtema": "studies.reading",
+      "escolhaDoSubtema": "modelo"
+    },
+    {
+      "id": "personal_growth.reading-05",
+      "arquivo": "personal_growth.reading-05.jpg",
+      "de": "personal_growth.reading",
+      "area": "studies",
+      "subtema": "studies.reading",
+      "escolhaDoSubtema": "modelo"
+    },
+    {
+      "id": "personal_growth.reading-06",
+      "arquivo": "personal_growth.reading-06.jpg",
+      "de": "personal_growth.reading",
+      "area": "studies",
+      "subtema": "studies.reading",
+      "escolhaDoSubtema": "modelo"
+    },
+    {
+      "id": "personal_growth.reading-01",
+      "arquivo": "personal_growth.reading-01.jpg",
+      "de": "personal_growth.reading",
+      "area": "studies",
+      "subtema": "studies.reading",
+      "escolhaDoSubtema": "modelo"
+    },
+    {
+      "id": "personal_growth.reading-03",
+      "arquivo": "personal_growth.reading-03.jpg",
+      "de": "personal_growth.reading",
+      "area": "studies",
+      "subtema": "studies.reading",
+      "escolhaDoSubtema": "modelo"
+    },
+    {
+      "id": "spirituality.nature-01",
+      "arquivo": "spirituality.nature-01.jpg",
+      "de": "spirituality.nature",
+      "area": "travel",
+      "subtema": "travel.beach",
+      "escolhaDoSubtema": "modelo"
+    },
+    {
+      "id": "spirituality.nature-03",
+      "arquivo": "spirituality.nature-03.jpg",
+      "de": "spirituality.nature",
+      "area": "travel",
+      "subtema": "travel.mountains",
+      "escolhaDoSubtema": "modelo"
+    },
+    {
+      "id": "spirituality.nature-04",
+      "arquivo": "spirituality.nature-04.jpg",
+      "de": "spirituality.nature",
+      "area": "travel",
+      "subtema": "travel.mountains",
+      "escolhaDoSubtema": "modelo"
+    },
+    {
+      "id": "spirituality.nature-06",
+      "arquivo": "spirituality.nature-06.jpg",
+      "de": "spirituality.nature",
+      "area": "travel",
+      "subtema": "travel.beach",
+      "escolhaDoSubtema": "modelo"
+    },
+    {
+      "id": "spirituality.meditation-02",
+      "arquivo": "spirituality.meditation-02.jpg",
+      "de": "spirituality.meditation",
+      "area": "travel",
+      "subtema": "travel.beach",
+      "escolhaDoSubtema": "modelo"
+    },
+    {
+      "id": "health_body.movement-02",
+      "arquivo": "health_body.movement-02.jpg",
+      "de": "health_body.movement",
+      "area": "travel",
+      "subtema": "travel.beach",
+      "escolhaDoSubtema": "modelo"
+    },
+    {
+      "id": "health_body.movement-04",
+      "arquivo": "health_body.movement-04.jpg",
+      "de": "health_body.movement",
+      "area": "travel",
+      "subtema": "travel.adventure",
+      "escolhaDoSubtema": "modelo"
+    },
+    {
+      "id": "health_body.energy-04",
+      "arquivo": "health_body.energy-04.jpg",
+      "de": "health_body.energy",
+      "area": "travel",
+      "subtema": "travel.beach",
+      "escolhaDoSubtema": "regra"
+    },
+    {
+      "id": "finances.freedom-04",
+      "arquivo": "finances.freedom-04.jpg",
+      "de": "finances.freedom",
+      "area": "travel",
+      "subtema": "travel.adventure",
+      "escolhaDoSubtema": "modelo"
+    },
+    {
+      "id": "finances.investing-06",
+      "arquivo": "finances.investing-06.jpg",
+      "de": "finances.investing",
+      "area": "travel",
+      "subtema": "travel.adventure",
+      "escolhaDoSubtema": "modelo"
+    },
+    {
+      "id": "love.couple-03",
+      "arquivo": "love.couple-03.jpg",
+      "de": "love.couple",
+      "area": "travel",
+      "subtema": "travel.beach",
+      "escolhaDoSubtema": "modelo"
+    },
+    {
+      "id": "leisure.friends-06",
+      "arquivo": "leisure.friends-06.jpg",
+      "de": "leisure.friends",
+      "area": "travel",
+      "subtema": "travel.beach",
+      "escolhaDoSubtema": "modelo"
+    },
+    {
+      "id": "leisure.outdoors-06",
+      "arquivo": "leisure.outdoors-06.jpg",
+      "de": "leisure.outdoors",
+      "area": "travel",
+      "subtema": "travel.beach",
+      "escolhaDoSubtema": "modelo"
+    },
+    {
+      "id": "finances.freedom-01",
+      "arquivo": "finances.freedom-01.jpg",
+      "de": "finances.freedom",
+      "area": "travel",
+      "subtema": "travel.beach",
+      "escolhaDoSubtema": "modelo"
+    },
+    {
+      "id": "finances.freedom-02",
+      "arquivo": "finances.freedom-02.jpg",
+      "de": "finances.freedom",
+      "area": "travel",
+      "subtema": "travel.beach",
+      "escolhaDoSubtema": "modelo"
+    },
+    {
+      "id": "finances.freedom-03",
+      "arquivo": "finances.freedom-03.jpg",
+      "de": "finances.freedom",
+      "area": "travel",
+      "subtema": "travel.beach",
+      "escolhaDoSubtema": "modelo"
+    }
+  ]
+}

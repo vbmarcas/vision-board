@@ -105,7 +105,9 @@ def nota(ml, cfg: dict) -> float:
     n1 = notas[np.arange(len(notas)), ordem[:, 0]]
     n2 = notas[np.arange(len(notas)), ordem[:, 1]]
     pred = np.where((n1 >= cfg["limites"]["nota"]) & (n1 - n2 >= cfg["limites"]["folga"]), ordem[:, 0], -1)
-    ajustes = json.loads((PASTA / "gabarito_ajustes.json").read_text(encoding="utf-8"))
+    # Gabarito: a área do manifest, com os ajustes da rodada 2 (Estudos, paisagens) se o arquivo existir.
+    arq = PASTA / "gabarito_ajustes.json"
+    ajustes = json.loads(arq.read_text(encoding="utf-8")) if arq.exists() else {}
     novo = {f: a for a, d in ajustes.items() if isinstance(d, dict) for f in d["fotos"]}
     gabarito = np.array([AREAS.index(novo.get(x["id"], x["area"])) for x in itens])
     return float((pred == gabarito).mean())

@@ -20,7 +20,7 @@
     ]
   },
   "travel": {
-    "motivo": "Paisagem de verdade, com ninguém ou só uma pessoa bem pequena (decisão 52: rio, cachoeira, montanha, praia, lago, cidade, mata). Ficam fora as fotos em que a pessoa é o assunto (yoga, casal de perto, família na praia) e os detalhes de natureza (flor, planta, céu sozinho).",
+    "motivo": "Paisagem de verdade, com ninguém ou só uma pessoa bem pequena (decisão 52: rio, cachoeira, montanha, praia, lago, cidade, mata). Ficam fora as fotos em que a pessoa é o assunto (yoga, casal de perto, família na praia) e os detalhes de natureza (flor, planta, céu sozinho). finances.freedom-01 a -03 (mulher de chapéu olhando o mar) entram por decisão do Gerente (decisão 52).",
     "fotos": [
       "spirituality.nature-01",
       "spirituality.nature-03",
@@ -34,7 +34,10 @@
       "finances.investing-06",
       "love.couple-03",
       "leisure.friends-06",
-      "leisure.outdoors-06"
+      "leisure.outdoors-06",
+      "finances.freedom-01",
+      "finances.freedom-02",
+      "finances.freedom-03"
     ]
   }
 }
