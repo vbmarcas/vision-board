@@ -59,9 +59,33 @@ public struct Board: Codable, Sendable, Equatable, Identifiable {
     public var isHidden: Bool
     /// Nome do mural ("Japão e corpo forte"). Opcional: murais antigos não têm.
     public var title: String?
-    /// A área do mural (rodada 6b, item 47): todas as fotos são dela. `nil` em murais antigos, que o app
-    /// conserta uma vez ao abrir (`AreaBoards.repair`).
-    public var area: LifeArea?
+    /// As áreas do mural (rodada 7a, item 53, decisão 48): de 1 a 3. Todas as fotos são dessas áreas; nunca de
+    /// outra, nunca "Sem área". Vazia em murais antigos, que o app conserta uma vez ao abrir (`AreaBoards.repair`).
+    /// Murais da 6b guardavam uma só (`area`) e passam a ter `[area]` (`init(from:)`).
+    public var areas: [LifeArea]
+
+    /// A área principal (a 1ª). Pôr uma área que o mural já tem não muda nada (o misturado continua
+    /// misturado); outra área faz o mural ser só dela; `nil` tira as áreas.
+    public var area: LifeArea? {
+        get { areas.first }
+        set {
+            guard let newValue else { areas = []; return }
+            if !areas.contains(newValue) { areas = [newValue] }
+        }
+    }
+
+    /// Misturado: mais de uma área (filtro "Misturados" da aba Murais).
+    public var isMixed: Bool { areas.count > 1 }
+
+    /// Favorito (rodada 7a, item 52): é o mesmo "fixar" de antes. O coração e o alfinete são a mesma coisa:
+    /// as regras automáticas não mexem no mural, e ele vem primeiro na lista.
+    public var isFavorite: Bool {
+        get { isPinned }
+        set { isPinned = newValue }
+    }
+
+    /// O máximo de áreas num mural misturado.
+    public static let maxAreas = 3
 
     public init(
         id: UUID = UUID(),
@@ -73,7 +97,8 @@ public struct Board: Codable, Sendable, Equatable, Identifiable {
         isPinned: Bool = false,
         isHidden: Bool = false,
         title: String? = nil,
-        area: LifeArea? = nil
+        area: LifeArea? = nil,
+        areas: [LifeArea] = []
     ) {
         self.id = id
         self.layout = layout
@@ -84,7 +109,52 @@ public struct Board: Codable, Sendable, Equatable, Identifiable {
         self.isPinned = isPinned
         self.isHidden = isHidden
         self.title = title
-        self.area = area
+        self.areas = Board.cleanAreas(areas.isEmpty ? (area.map { [$0] } ?? []) : areas)
+    }
+
+    /// Sem repetir e no máximo 3, na ordem dada.
+    public static func cleanAreas(_ areas: [LifeArea]) -> [LifeArea] {
+        var seen = Set<LifeArea>()
+        return Array(areas.filter { seen.insert($0).inserted }.prefix(maxAreas))
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case id, layout, photos, goalIDs, affirmation, createdOn, isPinned, isHidden, title, areas
+        /// O nome antigo (rodada 6b): uma área só.
+        case area
+    }
+
+    /// Migração (rodada 7a): mural com `area` vira `areas: [area]`; mural sem nenhuma fica com `[]`.
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        let old = try c.decodeIfPresent(LifeArea.self, forKey: .area)
+        let areas = try c.decodeIfPresent([LifeArea].self, forKey: .areas)
+        self.init(id: try c.decode(UUID.self, forKey: .id),
+                  layout: try c.decode(BoardLayout.self, forKey: .layout),
+                  photos: try c.decode([PhotoRef].self, forKey: .photos),
+                  goalIDs: try c.decodeIfPresent([UUID].self, forKey: .goalIDs) ?? [],
+                  affirmation: try c.decodeIfPresent(String.self, forKey: .affirmation),
+                  createdOn: try c.decode(DayKey.self, forKey: .createdOn),
+                  isPinned: try c.decodeIfPresent(Bool.self, forKey: .isPinned) ?? false,
+                  isHidden: try c.decodeIfPresent(Bool.self, forKey: .isHidden) ?? false,
+                  title: try c.decodeIfPresent(String.self, forKey: .title),
+                  areas: areas ?? old.map { [$0] } ?? [])
+    }
+
+    public func encode(to encoder: Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKeys.self)
+        try c.encode(id, forKey: .id)
+        try c.encode(layout, forKey: .layout)
+        try c.encode(photos, forKey: .photos)
+        try c.encode(goalIDs, forKey: .goalIDs)
+        try c.encodeIfPresent(affirmation, forKey: .affirmation)
+        try c.encode(createdOn, forKey: .createdOn)
+        try c.encode(isPinned, forKey: .isPinned)
+        try c.encode(isHidden, forKey: .isHidden)
+        try c.encodeIfPresent(title, forKey: .title)
+        try c.encode(areas, forKey: .areas)
+        // A principal também com o nome antigo: um widget ainda na versão anterior continua lendo.
+        try c.encodeIfPresent(areas.first, forKey: .area)
     }
 
     /// A "composição" do mural: layout, fotos (sem importar a ordem) e afirmação.

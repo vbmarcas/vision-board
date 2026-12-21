@@ -169,7 +169,8 @@ struct AlbumImportView: View {
     private func importAlbum(_ album: DeviceAlbum) async {
         guard !demo else { return }
         phase = .importing(done: 0, total: album.count)
-        let imported = await AlbumImporter.importNew(albumID: album.id, existing: model.snapshot.userPhotos) { done, total in
+        let imported = await AlbumImporter.importNew(albumID: album.id, existing: model.snapshot.userPhotos,
+                                                   examples: model.learnedExamples) { done, total in
             phase = .importing(done: done, total: total)
         }
         guard let imported else {

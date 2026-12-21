@@ -3,6 +3,7 @@ import UIKit
 import ImageIO
 import UniformTypeIdentifiers
 import Vision
+import CoreML
 import LumeaCore
 
 /// As imagens dos murais (rodada 5a): o pacote embutido (Resources/Imagens, decisões 43 e 44) e as fotos
@@ -122,10 +123,14 @@ enum UserPhotoFiles {
     }
 }
 
-/// A sugestão de área (item 35): o reconhecimento de imagem do próprio iPhone (Vision), no aparelho,
-/// sem internet e sem custo (decisão 36). A tabela dos rótulos fica no LumeaCore (PhotoAreaSuggester).
-/// Rodada 6b, item 47: a Vision que falha (erro, sem resultado) não vira mais "Sem área" calada; o app
-/// sabe que não organizou e tenta de novo ao abrir.
+/// A separação das fotos por área (item 35; rodada 7a, item 54): o iPhone lê a foto, no aparelho, sem internet
+/// e sem custo (decisões 36 e 48), e o LumeaCore decide (`PhotoAreaEngine`). O que se lê de cada foto:
+/// - o texto escrito nela (`VNRecognizeTextRequest`, pt-BR e en-US): as frases de Pinterest;
+/// - o vetor do SigLIP 2, se o modelo estiver no app (`SigLIPModel`); sem ele, o motor segue sem essa camada;
+/// - a "impressão" da Vision (`VNGenerateImageFeaturePrintRequest`), para aprender com ela quando não há SigLIP;
+/// - as etiquetas da Vision (`VNClassifyImageRequest`), a reserva.
+/// Rodada 6b, item 47: a Vision que falha (erro, sem resultado) não vira "Sem área" calada; o app sabe que não
+/// organizou e tenta de novo ao abrir.
 enum PhotoClassifier {
     enum Outcome: Equatable {
         case area(LifeArea)
@@ -135,29 +140,181 @@ enum PhotoClassifier {
         case failed
     }
 
-    static func suggestArea(_ image: CGImage) -> LifeArea? {
-        if case .area(let area) = classify(image) { return area }
-        return nil
+    /// O que o iPhone leu de uma foto (quem decide é o Core).
+    struct Reading: Sendable {
+        var labels: [VisionLabel] = []
+        var text = ""
+        var siglip: PhotoVector?
+        var featurePrint: PhotoVector?
+        /// Nenhuma leitura funcionou (imagem ilegível, Vision com erro).
+        var failed = false
+
+        /// O vetor que se guarda para aprender com ela: o do SigLIP, ou o da Vision.
+        var vector: PhotoVector? { siglip ?? featurePrint }
     }
 
-    static func classify(_ image: CGImage) -> Outcome {
-        let request = VNClassifyImageRequest()
+    struct VisionLabel: Sendable {
+        var identifier: String
+        var confidence: Float
+    }
+
+    /// As frases das áreas com os vetores e os limites (`areas_siglip.json`), se o arquivo e o modelo estiverem no app.
+    static let areaVectors: AreaVectors? = {
+        guard SigLIPModel.isAvailable else { return nil }
+        let url = Bundle.main.url(forResource: "areas_siglip", withExtension: "json", subdirectory: "Classificador")
+            ?? Bundle.main.url(forResource: "areas_siglip", withExtension: "json")
+        guard let url, let data = try? Data(contentsOf: url) else { return nil }
+        return AreaVectors(data: data)
+    }()
+
+    /// Lê a foto (fora da tela principal: chame dentro de `Task.detached`).
+    static func read(_ image: CGImage) -> Reading {
+        var reading = Reading()
+        var worked = false
+        let handler = VNImageRequestHandler(cgImage: image, options: [:])
+
+        let labels = VNClassifyImageRequest()
+        cpuOnlyInSimulator(labels)
+        if (try? handler.perform([labels])) != nil, let results = labels.results, !results.isEmpty {
+            worked = true
+            reading.labels = results.filter { $0.confidence >= PhotoAreaSuggester.minimumLabelConfidence }
+                .map { VisionLabel(identifier: $0.identifier, confidence: $0.confidence) }
+        }
+
+        let text = VNRecognizeTextRequest()
+        text.recognitionLevel = .accurate
+        text.recognitionLanguages = ["pt-BR", "en-US"]
+        text.usesLanguageCorrection = true
+        cpuOnlyInSimulator(text)
+        if (try? handler.perform([text])) != nil {
+            worked = true
+            reading.text = (text.results ?? []).compactMap { $0.topCandidates(1).first?.string }.joined(separator: " ")
+        }
+
+        let print = VNGenerateImageFeaturePrintRequest()
+        cpuOnlyInSimulator(print)
+        if (try? handler.perform([print])) != nil, let observation = print.results?.first {
+            worked = true
+            reading.featurePrint = floats(observation).map { PhotoVector(kind: .featurePrint, values: $0) }
+        }
+
+        if let vector = SigLIPModel.vector(image) {
+            worked = true
+            reading.siglip = vector
+        }
+        reading.failed = !worked
+        return reading
+    }
+
+    /// A foto já salva no app (Suas fotos), lida do arquivo em tamanho de classificação.
+    static func read(savedPhoto id: UUID) -> Reading {
+        guard let image = PhotoLibrary.thumbnail(url: UserPhotoFiles.url(id), maxPixel: 600) else {
+            return Reading(failed: true)
+        }
+        return read(image)
+    }
+
+    /// O motor do Core com as camadas que o iPhone leu.
+    static func classify(_ reading: Reading, examples: [LearnedExample], photoID: UUID? = nil) -> PhotoClassification {
+        var verdicts: [LayerVerdict] = []
+        if let text = PhotoTextAreas.bundled.verdict(for: reading.text) { verdicts.append(text) }
+        if let vector = reading.vector,
+           let learned = PhotoAreaMemory.verdict(for: vector, examples: examples, excluding: photoID) {
+            verdicts.append(learned)
+        }
+        if let vector = reading.siglip, let siglip = areaVectors?.verdict(for: vector) { verdicts.append(siglip) }
+        if !reading.labels.isEmpty {
+            verdicts.append(PhotoAreaSuggester.verdict(reading.labels.map { (identifier: $0.identifier, confidence: $0.confidence) }))
+        }
+        return PhotoAreaEngine.combine(verdicts)
+    }
+
+    /// A sugestão de antes (só a área), para quem ainda usa.
+    static func suggestArea(_ image: CGImage) -> LifeArea? {
+        classify(read(image), examples: []).area
+    }
+
+    private static func cpuOnlyInSimulator(_ request: VNRequest) {
         #if targetEnvironment(simulator)
         // No simulador a Vision falha sem a CPU (sem o motor neural): nenhuma foto ganhava área nos testes.
         request.usesCPUOnly = true
         #endif
-        let handler = VNImageRequestHandler(cgImage: image, options: [:])
-        do { try handler.perform([request]) } catch { return .failed }
-        guard let results = request.results, !results.isEmpty else { return .failed }
-        let labels = results.filter { $0.confidence >= PhotoAreaSuggester.minimumLabelConfidence }
-            .map { (identifier: $0.identifier, confidence: $0.confidence) }
-        return PhotoAreaSuggester.suggest(labels).map { .area($0.area) } ?? .noMatch
     }
 
-    /// A foto já salva no app (Suas fotos), lida do arquivo em tamanho de classificação.
-    static func classify(savedPhoto id: UUID) -> Outcome {
-        guard let image = PhotoLibrary.thumbnail(url: UserPhotoFiles.url(id), maxPixel: 600) else { return .failed }
-        return classify(image)
+    /// Os números da "impressão" da Vision.
+    private static func floats(_ observation: VNFeaturePrintObservation) -> [Float]? {
+        let count = observation.elementCount
+        guard count > 0 else { return nil }
+        switch observation.elementType {
+        case .float:
+            return observation.data.withUnsafeBytes { Array($0.bindMemory(to: Float.self).prefix(count)) }
+        case .double:
+            return observation.data.withUnsafeBytes { Array($0.bindMemory(to: Double.self).prefix(count)).map(Float.init) }
+        default:
+            return nil
+        }
+    }
+}
+
+/// O SigLIP 2 (Google, Apache 2.0) no iPhone, se o `SigLIPImagem.mlpackage` estiver no app (ele nasce no Mac,
+/// pelo script `ferramentas/siglip/converter_coreml.py`). Carregado pelo caminho, sem a classe que o Xcode gera:
+/// assim o app compila e funciona com e sem o modelo.
+enum SigLIPModel {
+    private final class Box: @unchecked Sendable {
+        let model: VNCoreMLModel?
+        init() {
+            guard let url = Bundle.main.url(forResource: "SigLIPImagem", withExtension: "mlmodelc") else {
+                model = nil
+                return
+            }
+            let configuration = MLModelConfiguration()
+            #if targetEnvironment(simulator)
+            configuration.computeUnits = .cpuOnly
+            #endif
+            model = (try? MLModel(contentsOf: url, configuration: configuration)).flatMap { try? VNCoreMLModel(for: $0) }
+        }
+    }
+
+    private static let box = Box()
+
+    static var isAvailable: Bool { box.model != nil }
+
+    /// O vetor da foto (já normalizado pelo modelo; o Core normaliza de novo). `nil` sem o modelo ou com erro.
+    static func vector(_ image: CGImage) -> PhotoVector? {
+        guard let model = box.model else { return nil }
+        let request = VNCoreMLRequest(model: model)
+        // "entrada" do areas_siglip.json: esticada para 256×256, sem cortar; a normalização vem dentro do modelo.
+        request.imageCropAndScaleOption = .scaleFill
+        let handler = VNImageRequestHandler(cgImage: image, options: [:])
+        guard (try? handler.perform([request])) != nil,
+              let observation = request.results?.first as? VNCoreMLFeatureValueObservation,
+              let array = observation.featureValue.multiArrayValue, array.count > 0 else { return nil }
+        let values = (0..<array.count).map { array[$0].floatValue }
+        return PhotoVector(kind: .siglip, values: values)
+    }
+}
+
+/// Os vetores das fotos dela (para aprender com as escolhas, item 54.3), num arquivo do app, fora do pacote
+/// de dados (o widget não precisa deles). Tudo no aparelho.
+enum PhotoVectorStore {
+    private static var url: URL {
+        FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+            .appendingPathComponent("VetoresDasFotos.json")
+    }
+
+    static func load() -> [UUID: PhotoVector] {
+        guard let data = try? Data(contentsOf: url),
+              let decoded = try? JSONDecoder().decode([String: PhotoVector].self, from: data) else { return [:] }
+        var result: [UUID: PhotoVector] = [:]
+        for (key, value) in decoded { if let id = UUID(uuidString: key) { result[id] = value } }
+        return result
+    }
+
+    static func save(_ vectors: [UUID: PhotoVector]) {
+        let plain = Dictionary(uniqueKeysWithValues: vectors.map { ($0.key.uuidString, $0.value) })
+        guard let data = try? JSONEncoder().encode(plain) else { return }
+        try? FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try? data.write(to: url, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
     }
 }
 
@@ -170,6 +327,12 @@ struct PhotoDraft: Identifiable, Equatable {
     var sourceHash: String? = nil
     /// O id da foto no álbum do iPhone, quando veio de "Importar um álbum" (rodada 6).
     var assetID: String? = nil
+    /// O que o motor achou (rodada 7a, item 54): 2ª área, subtema, as 3 mais prováveis e a camada.
+    var classification: PhotoClassification? = nil
+    /// O vetor da foto, para aprender com ela se ela mudar a área.
+    var vector: PhotoVector? = nil
+    /// Ela mudou a área na conferência.
+    var changedByHand = false
 }
 
 /// Uma área só por foto; a conferência muda em lote (LumeaCore, rodada 6).

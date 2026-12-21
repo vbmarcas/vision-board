@@ -31,8 +31,9 @@ struct AddPhotosFlow: ViewModifier {
                 picked = []
                 working = true
                 let known = Set(model.snapshot.userPhotos.compactMap(\.sourceHash))
+                let examples = model.learnedExamples
                 Task {
-                    let result = await Self.prepare(items, known: known)
+                    let result = await Self.prepare(items, known: known, examples: examples)
                     working = false
                     if !result.drafts.isEmpty {
                         batch = PhotoDraftBatch(drafts: result.drafts, repeated: result.repeated)
@@ -59,7 +60,8 @@ struct AddPhotosFlow: ViewModifier {
 
     /// Cópia sem metadados e sugestão de área, uma foto por vez, fora da tela principal.
     /// A mesma foto escolhida de novo (mesmo arquivo) não entra outra vez.
-    private static func prepare(_ items: [PhotosPickerItem], known: Set<String>) async
+    /// Rodada 7a, item 54: a área vem do motor em camadas (texto, o que ela já ensinou, SigLIP, Vision).
+    static func prepare(_ items: [PhotosPickerItem], known: Set<String>, examples: [LearnedExample] = []) async
         -> (drafts: [PhotoDraft], repeated: Int)
     {
         var drafts: [PhotoDraft] = []
@@ -70,12 +72,14 @@ struct AddPhotosFlow: ViewModifier {
             let hash = UserPhotoFiles.contentHash(data)
             guard seen.insert(hash).inserted else { repeated += 1; continue }
             let id = UUID()
-            let area: LifeArea?? = await Task.detached(priority: .userInitiated) { () -> LifeArea?? in
-                guard let image = UserPhotoFiles.save(data, id: id) else { return LifeArea??.none }
-                return .some(PhotoClassifier.suggestArea(image))
+            let read = await Task.detached(priority: .userInitiated) { () -> (PhotoClassification, PhotoVector?)? in
+                guard let image = UserPhotoFiles.save(data, id: id) else { return nil }
+                let reading = PhotoClassifier.read(image)
+                return (PhotoClassifier.classify(reading, examples: examples, photoID: id), reading.vector)
             }.value
-            guard let area else { continue } // a imagem não abriu
-            drafts.append(PhotoDraft(id: id, photoID: PhotoSource.userPhotoID(id), area: area, sourceHash: hash))
+            guard let read else { continue } // a imagem não abriu
+            drafts.append(PhotoDraft(id: id, photoID: PhotoSource.userPhotoID(id), area: read.0.area, sourceHash: hash,
+                                     classification: read.0, vector: read.1))
         }
         return (drafts, repeated)
     }
@@ -198,7 +202,10 @@ struct PhotoReviewView: View {
         .padding(.horizontal, Metrics.screenPadding)
         .background(Palette.background.ignoresSafeArea())
         .areaDialog(choosing: $choosing) { id, area in
-            if let i = drafts.firstIndex(where: { $0.id == id }) { drafts[i].area = area }
+            if let i = drafts.firstIndex(where: { $0.id == id }) {
+                drafts[i].area = area
+                drafts[i].changedByHand = true
+            }
         }
         .confirmationDialog(Text("Mudar área"), isPresented: $changingBatch, titleVisibility: .visible) {
             ForEach(LifeArea.allCases, id: \.self) { area in
@@ -210,7 +217,11 @@ struct PhotoReviewView: View {
     }
 
     private func changeSelected(to area: LifeArea?) {
-        drafts = drafts.settingArea(area, for: selected)
+        drafts = drafts.settingArea(area, for: selected).map { draft in
+            var draft = draft
+            if selected.contains(draft.id) { draft.changedByHand = true }
+            return draft
+        }
         selected = []
         selecting = false
     }
@@ -334,15 +345,53 @@ struct UserPhotosView: View {
     @State private var confirmingUnlink = false
     /// "Só as minhas fotos" tocada sem nenhuma foto importada: o aviso com "Importar um álbum".
     @State private var noPhotosYet = false
+    /// Rodada 7a, item 55: o filtro da grade, a seleção em lote e "Organizar fotos".
+    @State private var photoFilter: UserPhotoFilter = .all
+    @State private var selecting = false
+    @State private var selected: Set<UUID> = []
+    @State private var changingBatch = false
+    @State private var organizing = false
 
-    private var photos: [PhotoDraft] {
+    private var allPhotos: [PhotoDraft] {
         if model.isDemo { return model.demoUserPhotos }
         return model.snapshot.userPhotos.map { PhotoDraft(id: $0.id, photoID: $0.photoID, area: $0.area, assetID: $0.assetID) }
     }
 
+    /// As fotos do filtro (a 2ª área também conta).
+    private var photos: [PhotoDraft] {
+        guard photoFilter != .all else { return allPhotos }
+        if model.isDemo {
+            return allPhotos.filter { draft in
+                switch photoFilter {
+                case .all: true
+                case .area(let area): draft.area == area
+                case .withoutArea: draft.area == nil
+                }
+            }
+        }
+        let ids = Set(model.snapshot.userPhotos.filter { photoFilter.matches($0) }.map(\.id))
+        return allPhotos.filter { ids.contains($0.id) }
+    }
+
+    private var filters: [UserPhotoFilter] { UserPhotoFilter.available(model.snapshot.userPhotos) }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             HStack {
+                if allPhotos.count > 1 {
+                    Button {
+                        selecting.toggle()
+                        selected = []
+                    } label: {
+                        Group {
+                            if selecting { Text("Cancelar") } else { Text("Selecionar") }
+                        }
+                        .font(Typo.sans(14, .semibold)).foregroundStyle(Palette.accent)
+                        .frame(minWidth: 44, minHeight: 44)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("suas-fotos.selecionar")
+                }
                 Spacer()
                 GlassCircleButton(systemImage: "xmark", label: "Fechar", plain: true) { dismiss() }
             }
@@ -351,8 +400,9 @@ struct UserPhotosView: View {
             if let linked = model.shownLinkedAlbum { linkedRow(linked).padding(.top, 12) }
             ScrollView(showsIndicators: false) {
                 sortingSection
+                organizeNotice
                 boardPhotosSection.padding(.top, 12)
-                if photos.isEmpty {
+                if allPhotos.isEmpty {
                     VStack(alignment: .leading, spacing: 6) {
                         Text("Suas fotos ainda não chegaram").font(Typo.sans(16, .semibold)).foregroundStyle(Palette.ink)
                         Text("Adicione fotos suas, da família e de viagens. Elas aparecem primeiro nos seus murais.")
@@ -362,16 +412,32 @@ struct UserPhotosView: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.top, 12)
                 } else {
-                    PhotoGrid(photos: photos) { choosing = $0.id }
-                        .padding(.top, 16)
-                        .padding(.bottom, 12)
+                    if filters.count > 1 { filterRow.padding(.top, 16) }
+                    PhotoGrid(photos: photos, selected: selecting ? selected : nil) { photo in
+                        if selecting {
+                            if selected.contains(photo.id) { selected.remove(photo.id) } else { selected.insert(photo.id) }
+                        } else {
+                            choosing = photo.id
+                        }
+                    }
+                    .padding(.top, 12)
+                    .padding(.bottom, 12)
                 }
             }
             VStack(spacing: 8) {
-                WideButton(title: "Importar um álbum", icon: "rectangle.stack.badge.plus") { importing = true }
-                    .accessibilityIdentifier("fotos.importar")
-                WideButton(title: "Adicionar suas fotos", icon: "plus", style: .outline) { picking = true }
-                TextLink(title: "Como escolher suas imagens") { showGuide = true }
+                if selecting {
+                    WideButton(title: "Mudar área") { changingBatch = true }
+                        .disabled(selected.isEmpty)
+                        .opacity(selected.isEmpty ? 0.45 : 1)
+                        .accessibilityIdentifier("suas-fotos.mudar-area")
+                    Text("\(selected.count) selecionadas").font(Typo.sans(12.5)).foregroundStyle(Palette.muted)
+                        .frame(minHeight: 44)
+                } else {
+                    WideButton(title: "Importar um álbum", icon: "rectangle.stack.badge.plus") { importing = true }
+                        .accessibilityIdentifier("fotos.importar")
+                    WideButton(title: "Adicionar suas fotos", icon: "plus", style: .outline) { picking = true }
+                    TextLink(title: "Como escolher suas imagens") { showGuide = true }
+                }
             }
             .padding(.bottom, Metrics.bottomExtra)
         }
@@ -380,6 +446,14 @@ struct UserPhotosView: View {
         .areaDialog(choosing: $choosing, removable: true, onRemove: { model.removeUserPhoto($0) }) { id, area in
             model.setArea(area, ofUserPhoto: id)
         }
+        .confirmationDialog(Text("Mudar área"), isPresented: $changingBatch, titleVisibility: .visible) {
+            ForEach(LifeArea.allCases, id: \.self) { area in
+                Button(model.language.pick(area.name)) { changeSelected(to: area) }
+            }
+            Button("Sem área ainda") { changeSelected(to: nil) }
+        }
+        .fullScreenCover(isPresented: $organizing) { OrganizePhotosView().environment(model) }
+        .onChange(of: filters) { _, list in if !list.contains(photoFilter) { photoFilter = .all } }
         .addPhotosFlow(isPresented: $picking)
         .albumImportFlow(isPresented: $importing)
         .sheet(isPresented: $showGuide) { PhotoStepsView(onImport: { importing = true }).environment(model) }
@@ -434,6 +508,78 @@ struct UserPhotosView: View {
     private var isRunning: Bool {
         if case .running = model.photoSorting { return true }
         return false
+    }
+
+    // MARK: Organizar fotos e filtros (rodada 7a, item 55; seção 8.4 do AJUSTES_FOTOS_E_MURAIS.md)
+
+    /// "{N} fotos sem área" com "Organizar agora" (só depois que o motor terminou).
+    @ViewBuilder private var organizeNotice: some View {
+        let count = model.photosWithoutArea
+        if count > 0, !isRunning, !model.isDemo {
+            HStack(spacing: 12) {
+                Image(systemName: "square.stack.3d.up").font(.system(size: 16, weight: .regular))
+                    .foregroundStyle(Palette.accent).frame(width: 22)
+                Group {
+                    if count == 1 { Text("1 foto sem área") } else { Text("\(count) fotos sem área") }
+                }
+                .font(Typo.sans(14, .semibold)).foregroundStyle(Palette.ink)
+                Spacer(minLength: 0)
+                Button { organizing = true } label: {
+                    Text("Organizar agora").font(Typo.sans(13, .semibold)).foregroundStyle(Palette.accent)
+                        .frame(minHeight: 44)
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("suas-fotos.organizar")
+            }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 4)
+            .card()
+            .padding(.top, 12)
+        }
+    }
+
+    /// "Todas · {área} · Sem área".
+    private var filterRow: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                ForEach(filters, id: \.self) { option in
+                    let on = option == photoFilter
+                    Button { withAnimation(.easeOut(duration: 0.15)) { photoFilter = option } } label: {
+                        HStack(spacing: 6) {
+                            if case .area(let area) = option {
+                                Circle().fill(Palette.area(area)).frame(width: 8, height: 8)
+                            }
+                            filterTitle(option)
+                                .font(Typo.sans(13, on ? .semibold : .regular))
+                                .foregroundStyle(on ? Color.white : Palette.ink)
+                                .lineLimit(1)
+                        }
+                        .padding(.horizontal, 14)
+                        .frame(minHeight: 36)
+                        .background(on ? Palette.accent : Color.clear, in: Capsule())
+                        .overlay(Capsule().stroke(on ? Palette.accent : Palette.line, lineWidth: 1))
+                        .frame(minHeight: 44)
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(PressStyle())
+                    .accessibilityAddTraits(on ? .isSelected : [])
+                }
+            }
+        }
+    }
+
+    private func filterTitle(_ option: UserPhotoFilter) -> Text {
+        switch option {
+        case .all: return Text("Todas")
+        case .area(let area): return Text(verbatim: model.areaName(area))
+        case .withoutArea: return Text("Sem área")
+        }
+    }
+
+    private func changeSelected(to area: LifeArea?) {
+        for id in selected { model.setArea(area, ofUserPhoto: id) }
+        selected = []
+        selecting = false
     }
 
     // MARK: Fotos dos murais (rodada 6b, item 44)
@@ -544,6 +690,7 @@ struct UserPhotosView: View {
 struct ImageCreditsView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
+    @State private var showLicenses = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -556,6 +703,21 @@ struct ImageCreditsView: View {
             Text("Fotos de quem as fez, com a licença de cada uma.")
                 .font(Typo.sans(13.5)).foregroundStyle(Palette.muted)
                 .padding(.top, 4)
+            // Rodada 7a, item 57b: a linha "Licenças", com os textos completos.
+            Button { showLicenses = true } label: {
+                HStack {
+                    Text("Licenças").font(Typo.sans(15, .medium)).foregroundStyle(Palette.ink)
+                    Spacer()
+                    Image(systemName: "chevron.right").font(.system(size: 13, weight: .light)).foregroundStyle(Palette.handle)
+                }
+                .padding(.horizontal, 16)
+                .frame(minHeight: 50)
+                .contentShape(Rectangle())
+                .card()
+            }
+            .buttonStyle(.plain)
+            .padding(.top, 12)
+            .accessibilityIdentifier("creditos.licencas")
             // Por área, lidos do manifest (rodada 5b): nenhuma lista escrita à mão.
             ScrollView(showsIndicators: false) {
                 LazyVStack(alignment: .leading, spacing: 0) {
@@ -577,6 +739,7 @@ struct ImageCreditsView: View {
         }
         .padding(.horizontal, 18)
         .background(Palette.background.ignoresSafeArea())
+        .fullScreenCover(isPresented: $showLicenses) { LicensesView() }
     }
 
     private func row(_ item: ImagePackItem, last: Bool) -> some View {
@@ -606,5 +769,119 @@ struct ImageCreditsView: View {
         }
         .frame(minHeight: 52)
         .overlay(alignment: .bottom) { if !last { Rectangle().fill(Palette.line).frame(height: 1) } }
+    }
+}
+
+// MARK: - Licenças (rodada 7a, item 57b)
+
+/// "Licenças": uma tela que rola com as licenças do que vem dentro do app.
+/// - O SigLIP 2 (Google), que separa as fotos por área, com licença Apache 2.0: a linha da seção 8.7 do
+///   AJUSTES_FOTOS_E_MURAIS.md, o NOTICE se vier com o modelo e o texto completo da licença
+///   (Resources/Licencas/Apache-2.0.txt). Só aparece quando o modelo está no app (sem ele, o app não usa o SigLIP).
+/// - As fotos do pacote: a licença de cada banco, com o link, e "Domínio público" das pinturas.
+struct LicensesView: View {
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            HStack {
+                Spacer()
+                GlassCircleButton(systemImage: "xmark", label: "Fechar", plain: true) { dismiss() }
+            }
+            .padding(.top, 6)
+            Text("Licenças").font(Typo.serif(28)).foregroundStyle(Palette.ink)
+            ScrollView(showsIndicators: false) {
+                VStack(alignment: .leading, spacing: 0) {
+                    if SigLIPModel.isAvailable {
+                        Text(verbatim: "SigLIP 2 · Google").capsLabel(11.5, color: Palette.muted, tracking: 0.12)
+                            .padding(.top, 18).padding(.bottom, 8)
+                        VStack(alignment: .leading, spacing: 12) {
+                            Text("A separação das fotos por área usa o modelo SigLIP 2, do Google, com licença Apache 2.0. Ele roda no seu iPhone.")
+                                .font(Typo.sans(14)).foregroundStyle(Palette.ink)
+                                .fixedSize(horizontal: false, vertical: true)
+                            if let notice = Self.text("SigLIP-NOTICE") {
+                                Text(verbatim: notice).font(.system(size: 11, design: .monospaced)).foregroundStyle(Palette.muted)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
+                            if let license = Self.text("Apache-2.0") {
+                                Text(verbatim: license).font(.system(size: 10.5, design: .monospaced)).foregroundStyle(Palette.muted)
+                                    .fixedSize(horizontal: false, vertical: true)
+                                    .textSelection(.enabled)
+                            }
+                        }
+                        .padding(16)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .card()
+                    }
+                    Text("Créditos das imagens").capsLabel(11.5, color: Palette.muted, tracking: 0.12)
+                        .padding(.top, 18).padding(.bottom, 8)
+                    VStack(spacing: 0) {
+                        ForEach(Array(Self.sources.enumerated()), id: \.offset) { index, source in
+                            licenseRow(source, last: index == Self.sources.count - 1 && !Self.hasPaintings)
+                        }
+                        if Self.hasPaintings {
+                            HStack {
+                                Text("Domínio público").font(Typo.sans(14, .medium)).foregroundStyle(Palette.ink)
+                                Spacer(minLength: 0)
+                            }
+                            .frame(minHeight: 52)
+                        }
+                    }
+                    .padding(.horizontal, 16)
+                    .card()
+                }
+                .padding(.bottom, 24)
+            }
+        }
+        .padding(.horizontal, 18)
+        .background(Palette.background.ignoresSafeArea())
+    }
+
+    private func licenseRow(_ source: String, last: Bool) -> some View {
+        HStack(spacing: 12) {
+            Group {
+                if source == "Pexels" {
+                    Text("Licença do Pexels")
+                } else if source == "Unsplash" {
+                    Text("Licença do Unsplash")
+                } else {
+                    Text("Licença do Pixabay")
+                }
+            }
+            .font(Typo.sans(14, .medium)).foregroundStyle(Palette.ink)
+            Spacer(minLength: 0)
+            if let page = Self.licensePages[source].flatMap(URL.init(string:)) {
+                Link(destination: page) {
+                    Image(systemName: "arrow.up.right").font(.system(size: 13, weight: .regular))
+                        .foregroundStyle(Palette.accent)
+                        .frame(width: 44, height: 44)
+                        .contentShape(Rectangle())
+                }
+                .accessibilityLabel(Text("Abrir a página da imagem"))
+            }
+        }
+        .frame(minHeight: 52)
+        .overlay(alignment: .bottom) { if !last { Rectangle().fill(Palette.line).frame(height: 1) } }
+    }
+
+    /// Os bancos de fotos do pacote (lidos do manifest).
+    private static let sources: [String] = {
+        let all = Set(PhotoLibrary.pack.creditSections.flatMap(\.items).compactMap(\.fonte))
+        return ["Pexels", "Unsplash", "Pixabay"].filter { all.contains($0) }
+    }()
+
+    private static let hasPaintings = PhotoLibrary.pack.creditSections.flatMap(\.items).contains { $0.isPublicDomain }
+
+    private static let licensePages = [
+        "Pexels": "https://www.pexels.com/license/",
+        "Unsplash": "https://unsplash.com/license",
+        "Pixabay": "https://pixabay.com/service/license-summary/",
+    ]
+
+    /// Um texto de Resources/Licencas (o XcodeGen põe na raiz do pacote; a pasta fica de reserva).
+    private static func text(_ name: String) -> String? {
+        let url = Bundle.main.url(forResource: name, withExtension: "txt", subdirectory: "Licencas")
+            ?? Bundle.main.url(forResource: name, withExtension: "txt")
+        return url.flatMap { try? String(contentsOf: $0, encoding: .utf8) }
     }
 }

@@ -20,6 +20,14 @@ public struct NewGoalBoardsOutcome: Sendable, Equatable {
     public var changedBoardIDs: [UUID]
     /// Por que algo esperado não aconteceu (ex.: sem fotos da área da meta nova).
     public var issues: [NewGoalBoardsIssue]
+
+    /// Rodada 7a: o app monta o resultado do "Gerar 3 murais" pelo gerador novo (BoardGeneration).
+    public init(boards: [Board], addedBoardIDs: [UUID], changedBoardIDs: [UUID], issues: [NewGoalBoardsIssue]) {
+        self.boards = boards
+        self.addedBoardIDs = addedBoardIDs
+        self.changedBoardIDs = changedBoardIDs
+        self.issues = issues
+    }
 }
 
 public enum NewGoalBoardsIssue: Sendable, Equatable {

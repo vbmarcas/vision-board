@@ -32,10 +32,9 @@ public enum MyPhotosOnly {
     }
 
     /// As fotos de cada área, só as da própria área. A área sem foto dela fica de fora.
+    /// Rodada 7a: a foto com 2ª área (item 54) também vale nela, depois das que são só dela.
     public static func photosByArea(_ photos: [UserPhoto]) -> [LifeArea: [String]] {
-        var result: [LifeArea: [String]] = [:]
-        for photo in usable(photos) { if let area = photo.area { result[area, default: []].append(photo.photoID) } }
-        return result
+        usable(photos).photoIDsByArea()
     }
 
     /// Remonta os murais que já existem (não fixados): cada quadro com foto do pacote ganha uma foto da

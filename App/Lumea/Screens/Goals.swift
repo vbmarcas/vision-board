@@ -193,6 +193,8 @@ struct GoalDetailView: View {
     let goalID: UUID
     @State private var playing = false
     @State private var generating = false
+    @State private var boardLimit = false
+    @State private var showPaywall = false
 
     var body: some View {
         if let goal = model.goal(goalID) {
@@ -239,6 +241,7 @@ struct GoalDetailView: View {
                             .padding(.vertical, 4)
                             .card()
                         }
+                        goalBoards(goal)
                         HStack(spacing: 10) {
                             if Recursos.visualizacoes {
                                 WideButton(title: "Ouvir 7 min", icon: "play.fill", style: .outline, height: 48, fontSize: 12.5) {
@@ -246,7 +249,7 @@ struct GoalDetailView: View {
                                 }
                             }
                             WideButton(title: "Gerar murais", icon: "sparkles", style: .outline, height: 48, fontSize: 12.5) {
-                                generating = true
+                                if model.canGenerateBoards { generating = true } else { boardLimit = true }
                             }
                         }
                     }
@@ -265,14 +268,77 @@ struct GoalDetailView: View {
                 PlayerView(topic: .area(goal.area), title: goal.text, length: .seven, photoKey: GoalArt.key(for: goal))
             }
             .sheet(isPresented: $generating) {
-                NewGoalBoardsSheet(goal: goal, onSeeBoards: {
-                    generating = false
-                    model.requestedTab = .boards
-                    // A meta aberta fecha depois da folha, para as duas não fecharem ao mesmo tempo.
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) { dismiss() }
+                // Rodada 7a, item 57: a mesma folha "Gerar murais" da aba Murais, com a área da meta marcada.
+                GenerateBoardsSheet(areas: [goal.area], onSeeBoards: { ids in seeInBoards(ids) })
+                    .environment(model)
+            }
+            .sheet(isPresented: $boardLimit) {
+                FreeLimitSheet(kind: .boards, onPlans: {
+                    boardLimit = false
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { showPaywall = true }
                 })
+                .environment(model)
+            }
+            .fullScreenCover(isPresented: $showPaywall) {
+                PaywallScreen(onClose: { showPaywall = false }, onFree: { showPaywall = false },
+                              onStartTrial: { showPaywall = false })
+                    .environment(model)
             }
         }
+    }
+
+    // MARK: Murais desta meta (rodada 7a, item 57; seção 8.6 do AJUSTES_FOTOS_E_MURAIS.md)
+
+    /// As miniaturas dos murais da meta; tocar abre o mural no carrossel da aba Murais.
+    private func goalBoards(_ goal: Goal) -> some View {
+        let boards = BoardLibrary.boards(for: goal, in: BoardLibrary.ordered(model.snapshot.boards))
+        return VStack(alignment: .leading, spacing: 10) {
+            Text("Murais desta meta").capsLabel(11, color: Palette.muted, tracking: 0.12)
+            if boards.isEmpty {
+                Text("Esta meta ainda não tem murais.").font(Typo.sans(14)).foregroundStyle(Palette.muted)
+                    .fixedSize(horizontal: false, vertical: true)
+            } else {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 10) {
+                        ForEach(boards) { board in
+                            let locked = model.isLocked(board)
+                            Button {
+                                if locked { boardLimit = true } else { seeInBoards([board.id]) }
+                            } label: {
+                                Collage(board: board, gap: 2, cornerRadius: 12, padding: 0)
+                                    .frame(width: 92, height: 124)
+                                    .overlay(alignment: .topTrailing) {
+                                        if locked {
+                                            Image(systemName: "lock.fill")
+                                                .font(.system(size: 10, weight: .semibold)).foregroundStyle(Palette.ink)
+                                                .frame(width: 24, height: 24).glass(Circle()).padding(5)
+                                        } else if board.isFavorite {
+                                            Image(systemName: "heart.fill")
+                                                .font(.system(size: 10, weight: .semibold))
+                                                .foregroundStyle(Color(hex: 0xC5596B))
+                                                .frame(width: 24, height: 24).glass(Circle()).padding(5)
+                                        }
+                                    }
+                            }
+                            .buttonStyle(PressStyle())
+                            .accessibilityLabel(Text("Ver em Murais"))
+                        }
+                    }
+                    .padding(.vertical, 2)
+                }
+                .scrollClipDisabled()
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.top, 6)
+        .accessibilityIdentifier("meta.murais")
+    }
+
+    /// Vai para a aba Murais, no mural pedido; a meta aberta fecha depois da folha (as duas juntas travam).
+    private func seeInBoards(_ ids: [UUID]) {
+        model.showInBoards(ids)
+        generating = false
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) { dismiss() }
     }
 
     private func taskSubtitle(_ task: OneTimeAction) -> String {
@@ -344,7 +410,6 @@ struct NewGoalBoardsSheet: View {
     var onSeeBoards: (() -> Void)? = nil
     @State private var creating = false
     @State private var created: [UUID] = []
-    @State private var editing: Board?
     /// "Só as minhas fotos" sem foto dela da área (rodada 6b, item 47): nenhum mural, o aviso no lugar.
     @State private var noPhotos = false
     @State private var importing = false
@@ -366,7 +431,6 @@ struct NewGoalBoardsSheet: View {
         .presentationDragIndicator(.visible)
         .presentationCornerRadius(30)
         .presentationBackground(Palette.background)
-        .fullScreenCover(item: $editing) { board in BoardEditView(boardID: board.id).environment(model) }
     }
 
     private var askView: some View {
@@ -411,72 +475,39 @@ struct NewGoalBoardsSheet: View {
         .accessibilityElement(children: .combine)
     }
 
+    /// Rodada 7a, item 51.1: os murais criados num carrossel de página inteira, com "1 de N" e, em cada um,
+    /// Editar, Trocar fotos e Excluir.
     private var resultView: some View {
-        let boards = created.compactMap { id in model.snapshot.boards.first { $0.id == id } }
         let area = model.areaName(goal.area)
-        let free = model.plan != .paid
-        let inRotation = Set(model.rotationPool.map(\.id))
-        return ScrollView(showsIndicators: false) {
-            VStack(alignment: .leading, spacing: 14) {
-                Group {
-                    if boards.count == 1 {
-                        Text("1 mural pronto para \(area)")
-                    } else {
-                        Text("\(boards.count) murais prontos para \(area)")
-                    }
-                }
-                .font(Typo.serif(25)).foregroundStyle(Palette.ink)
-                .fixedSize(horizontal: false, vertical: true)
-                .padding(.top, 28)
-                Text("Toque em um mural para ajustar fotos e frases.")
-                    .font(Typo.sans(14)).foregroundStyle(Palette.muted)
-                    .fixedSize(horizontal: false, vertical: true)
-                if let notice = model.photoNotice(area: goal.area) {
-                    BoardPhotoNoticeText(notice: notice)
-                }
-                HStack(alignment: .top, spacing: 10) {
-                    ForEach(boards) { board in
-                        VStack(spacing: 4) {
-                            Button { editing = board } label: {
-                                Collage(board: board, gap: 2, cornerRadius: 12, padding: 0)
-                                    .frame(maxWidth: .infinity)
-                                    .frame(height: 170)
-                                    .overlay(alignment: .topTrailing) {
-                                        // No grátis, só 1 mural fica na troca do dia: os outros com o cadeado.
-                                        if free && !inRotation.contains(board.id) {
-                                            Image(systemName: "lock.fill")
-                                                .font(.system(size: 10, weight: .semibold)).foregroundStyle(Palette.ink)
-                                                .frame(width: 24, height: 24).glass(Circle()).padding(6)
-                                        }
-                                    }
-                            }
-                            .buttonStyle(PressStyle())
-                            .accessibilityLabel(Text("Editar"))
-                            Button { editing = board } label: {
-                                Text("Editar").font(Typo.sans(13, .semibold)).foregroundStyle(Palette.accent)
-                                    .frame(maxWidth: .infinity, minHeight: 44)
-                                    .contentShape(Rectangle())
-                            }
-                            .buttonStyle(.plain)
-                            .accessibilityIdentifier("murais-criados.editar")
+        let boards = created.filter { id in model.snapshot.boards.contains { $0.id == id } }
+        return GeometryReader { geo in
+            ScrollView(showsIndicators: false) {
+                VStack(alignment: .leading, spacing: 12) {
+                    Group {
+                        if boards.count == 1 {
+                            Text("1 mural pronto para \(area)")
+                        } else {
+                            Text("\(boards.count) murais prontos para \(area)")
                         }
                     }
+                    .font(Typo.serif(25)).foregroundStyle(Palette.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.top, 28)
+                    if let notice = model.photoNotice(area: goal.area) {
+                        BoardPhotoNoticeText(notice: notice)
+                    }
+                    GeneratedBoardsCarousel(ids: created, pageHeight: max(280, geo.size.height * 0.52), showsTitle: false)
+                    VStack(spacing: 8) {
+                        WideButton(title: "Ver em Murais") { seeBoards() }
+                            .accessibilityIdentifier("murais-criados.ver")
+                        WideButton(title: "Gerar outros", style: .outline) { generate() }
+                            .accessibilityIdentifier("murais-criados.gerar-outros")
+                    }
+                    .padding(.top, 4)
+                    .padding(.bottom, 24)
                 }
-                if free {
-                    Text("Seu plano grátis tem 1 mural. Os outros ficam no plano completo.")
-                        .font(Typo.sans(13)).foregroundStyle(Palette.muted)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                VStack(spacing: 8) {
-                    WideButton(title: "Ver em Murais") { seeBoards() }
-                        .accessibilityIdentifier("murais-criados.ver")
-                    WideButton(title: "Gerar outros", style: .outline) { generate() }
-                        .accessibilityIdentifier("murais-criados.gerar-outros")
-                }
-                .padding(.top, 6)
-                .padding(.bottom, 24)
+                .padding(.horizontal, 22)
             }
-            .padding(.horizontal, 22)
         }
         .background(Palette.background)
     }
@@ -520,10 +551,11 @@ struct NewGoalBoardsSheet: View {
     }
 
     private func seeBoards() {
+        // A aba Murais abre no 1º mural criado, com o filtro da área (item 51.2).
+        model.showInBoards(created.filter { id in model.snapshot.boards.contains { $0.id == id } })
         if let onSeeBoards {
             onSeeBoards()
         } else {
-            model.requestedTab = .boards
             dismiss()
         }
     }

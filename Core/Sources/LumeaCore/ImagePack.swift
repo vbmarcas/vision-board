@@ -192,24 +192,77 @@ public struct UserPhoto: Codable, Sendable, Equatable, Identifiable {
     public var sourceHash: String?
     /// O id da foto no álbum do iPhone, quando veio de um álbum importado (rodada 6).
     public var assetID: String?
+    /// Rodada 7a, item 54: a 2ª área, quando duas ficaram perto (casal viajando: Amor e Viagens). A foto
+    /// entra também nos murais dela, depois das fotos que são só dessa área.
+    public var secondaryArea: LifeArea?
+    /// O subtema mais provável (`career.study`), quando o motor soube dizer.
+    public var subthemeID: String?
+    /// As 3 áreas mais prováveis, para "Organizar fotos" (item 55) quando o motor ficou sem certeza.
+    public var likelyAreas: [LifeArea]?
+    /// Quem deu a área: `.manual` é escolha dela e nunca muda sozinha; `nil` em fotos de antes da rodada 7a.
+    public var areaSource: PhotoAreaLayer?
 
-    public init(id: UUID = UUID(), area: LifeArea?, addedOn: DayKey, sourceHash: String? = nil, assetID: String? = nil) {
+    public init(id: UUID = UUID(), area: LifeArea?, addedOn: DayKey, sourceHash: String? = nil, assetID: String? = nil,
+                secondaryArea: LifeArea? = nil, subthemeID: String? = nil, likelyAreas: [LifeArea]? = nil,
+                areaSource: PhotoAreaLayer? = nil) {
         self.id = id
         self.area = area
         self.addedOn = addedOn
         self.sourceHash = sourceHash
         self.assetID = assetID
+        self.secondaryArea = secondaryArea
+        self.subthemeID = subthemeID
+        self.likelyAreas = likelyAreas
+        self.areaSource = areaSource
     }
 
     public var photoID: String { PhotoSource.userPhotoID(id) }
+
+    /// A área foi escolhida por ela (no "Organizar fotos", na conferência ou em "Mudar área").
+    public var isChosenByHand: Bool { areaSource == .manual }
+
+    /// A foto pode entrar num mural da área: a principal ou a 2ª. "Sem área" nunca.
+    public func belongs(to area: LifeArea) -> Bool {
+        guard let main = self.area else { return false }
+        return main == area || secondaryArea == area
+    }
+
+    /// Aplica o que o motor decidiu (item 54). Área escolhida por ela não muda.
+    public mutating func apply(_ result: PhotoClassification) {
+        guard !isChosenByHand else { return }
+        area = result.area
+        secondaryArea = result.area == nil ? nil : result.secondaryArea
+        subthemeID = result.subthemeID
+        likelyAreas = result.likelyAreas.isEmpty ? nil : result.likelyAreas
+        areaSource = result.layer
+    }
+
+    /// Ela escolheu a área: vale para sempre (o motor não mexe mais), e a foto ensina o motor (item 54.3).
+    public mutating func chooseByHand(_ area: LifeArea?) {
+        self.area = area
+        if secondaryArea == area { secondaryArea = nil }
+        if area == nil { secondaryArea = nil }
+        if let sub = subthemeID, ImageSubthemes.subtheme(id: sub)?.area != area { subthemeID = nil }
+        areaSource = .manual
+    }
+}
+
+extension Array where Element == UserPhoto {
+    /// Os ids das fotos dela por área: primeiro as que são da área, depois as que têm a área como 2ª.
+    public func photoIDsByArea() -> [LifeArea: [String]] {
+        var result: [LifeArea: [String]] = [:]
+        for photo in self { if let area = photo.area { result[area, default: []].append(photo.photoID) } }
+        for photo in self where photo.area != nil {
+            if let second = photo.secondaryArea, second != photo.area { result[second, default: []].append(photo.photoID) }
+        }
+        return result
+    }
 }
 
 extension SubthemeCatalog {
     /// O mesmo catálogo com as fotos da pessoa por área (as "Sem área" ficam de fora).
     public func withUserPhotos(_ photos: [UserPhoto]) -> SubthemeCatalog {
-        var byArea: [LifeArea: [String]] = [:]
-        for photo in photos { if let area = photo.area { byArea[area, default: []].append(photo.photoID) } }
-        return SubthemeCatalog(photosBySubtheme, userPhotosByArea: byArea)
+        SubthemeCatalog(photosBySubtheme, userPhotosByArea: photos.photoIDsByArea())
     }
 }
 

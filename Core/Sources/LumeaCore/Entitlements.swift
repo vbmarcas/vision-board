@@ -101,9 +101,15 @@ public enum Entitlements {
 
     /// Os murais que entram na troca do dia. Pago: todos. Grátis: 1 só (o fixado mais recente
     /// ou, sem fixado, o mais recente), fora os escondidos. Os outros continuam guardados.
-    public static func boardsInDailyRotation(plan: Plan, boards: [Board], choice: BoardPhotoChoice = .mixed) -> [Board] {
+    /// `onlyFavorites` (rodada 7a, item 52, "Trocar só entre os favoritos" em Você → Tela de bloqueio): só os
+    /// favoritos trocam; sem nenhum favorito, valem todos (a tela de bloqueio nunca fica sem mural por isso).
+    public static func boardsInDailyRotation(plan: Plan, boards: [Board], choice: BoardPhotoChoice = .mixed,
+                                             onlyFavorites: Bool = false) -> [Board] {
         // "Só as minhas fotos" (rodada 6b): mural com foto do pacote ou gradiente fica fora da troca.
-        let boards = boards.filter { AreaBoards.eligible($0, choice: choice) }
+        var boards = boards.filter { AreaBoards.eligible($0, choice: choice) }
+        if onlyFavorites, boards.contains(where: { $0.isFavorite && !$0.isHidden }) {
+            boards = boards.filter(\.isFavorite)
+        }
         if plan == .paid { return boards }
         let visible = boards.filter { !$0.isHidden }
         let pinned = visible.filter(\.isPinned)

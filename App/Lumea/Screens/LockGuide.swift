@@ -34,6 +34,7 @@ struct LockGuideView: View {
             VStack(spacing: 6) {
                 albumNotice
                 if page == 4 {
+                    favoritesToggle
                     WideButton(title: "Entendi") { dismiss() }
                     TextLink(title: "Ver o caminho com Atalhos") { showShortcut = true }
                         .accessibilityIdentifier("guia.atalho")
@@ -47,6 +48,27 @@ struct LockGuideView: View {
         .background(Palette.background.ignoresSafeArea())
         .task { await prepare() }
         .fullScreenCover(isPresented: $showShortcut) { ShortcutGuideSheet() }
+    }
+
+    /// Rodada 7a, item 52: "Trocar só entre os favoritos" (seção 8.1 do AJUSTES_FOTOS_E_MURAIS.md). Sem nenhum
+    /// favorito, a troca segue com todos (Entitlements.boardsInDailyRotation).
+    @ViewBuilder private var favoritesToggle: some View {
+        if !model.isDemo && !model.snapshot.boards.isEmpty {
+            Toggle(isOn: Binding(get: { model.rotateOnlyFavorites }, set: { model.setRotateOnlyFavorites($0) })) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Trocar só entre os favoritos").font(Typo.sans(14.5, .medium)).foregroundStyle(Palette.ink)
+                    Text("A tela de bloqueio usa só os murais com coração.")
+                        .font(Typo.sans(12)).foregroundStyle(Palette.muted)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            .tint(Palette.accent)
+            .padding(.horizontal, 14)
+            .padding(.vertical, 8)
+            .card()
+            .padding(.bottom, 6)
+            .accessibilityIdentifier("guia.favoritos")
+        }
     }
 
     /// O álbum pronto antes do guia; sem acesso ou vazio, uma linha diz o que fazer.

@@ -1,7 +1,7 @@
 import SwiftUI
 import LumeaCore
 
-/// Mural do dia aberto, em tela cheia (Baixar, Enviar, Fixar).
+/// Mural do dia aberto, em tela cheia (Baixar, Enviar, Favoritar).
 /// "Editar" saiu na rodada 4e: não havia editor, e botão que não faz nada é recusado pela Apple (auditor-1, achado 4).
 struct BoardFullView: View {
     @Environment(AppModel.self) private var model
@@ -62,8 +62,12 @@ struct BoardFullView: View {
                     } else {
                         actionLabel("square.and.arrow.up", "Enviar").opacity(0.4)
                     }
-                    actionButton(current.isPinned ? "pin.fill" : "pin", current.isPinned ? "Fixado" : "Fixar") {
-                        model.togglePin(current.id)
+                    // Rodada 7a, item 52: o "Fixar" virou o coração de favorito (é o mesmo campo).
+                    if current.isFavorite {
+                        actionButton("heart.fill", "Favorito") { model.toggleFavorite(current.id) }
+                            .accessibilityLabel(Text("Remover dos favoritos"))
+                    } else {
+                        actionButton("heart", "Favoritar") { model.toggleFavorite(current.id) }
                     }
                 }
                 .frame(height: 66)

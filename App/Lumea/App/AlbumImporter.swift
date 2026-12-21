@@ -125,7 +125,7 @@ enum AlbumImporter {
     /// Copia as fotos novas do álbum, uma por vez, fora da tela principal (a tela segue respondendo).
     /// `progress` recebe (feitas, total) a cada foto.
     @MainActor
-    static func importNew(albumID: String, existing: [UserPhoto],
+    static func importNew(albumID: String, existing: [UserPhoto], examples: [LearnedExample] = [],
                           progress: @escaping (Int, Int) -> Void = { _, _ in }) async -> AlbumImportResult? {
         guard let found = AlbumLibrary.assets(inAlbum: albumID) else { return nil }
         let plan = AlbumImport.plan(album: found.assets, imported: existing)
@@ -141,13 +141,15 @@ enum AlbumImporter {
             let hash = await Task.detached(priority: .userInitiated) { UserPhotoFiles.contentHash(data) }.value
             guard dedup.accept(assetID: assetID, hash: hash) else { skipped += 1; continue }
             let id = UUID()
-            let area: LifeArea?? = await Task.detached(priority: .userInitiated) { () -> LifeArea?? in
-                guard let image = UserPhotoFiles.save(data, id: id) else { return LifeArea??.none }
-                return .some(PhotoClassifier.suggestArea(image))
+            // Rodada 7a, item 54: o motor em camadas (texto, o que ela já escolheu, SigLIP, Vision).
+            let read = await Task.detached(priority: .userInitiated) { () -> (PhotoClassification, PhotoVector?)? in
+                guard let image = UserPhotoFiles.save(data, id: id) else { return nil }
+                let reading = PhotoClassifier.read(image)
+                return (PhotoClassifier.classify(reading, examples: examples), reading.vector)
             }.value
-            guard let area else { skipped += 1; continue } // a imagem não abriu
-            drafts.append(PhotoDraft(id: id, photoID: PhotoSource.userPhotoID(id), area: area, sourceHash: hash,
-                                     assetID: assetID))
+            guard let read else { skipped += 1; continue } // a imagem não abriu
+            drafts.append(PhotoDraft(id: id, photoID: PhotoSource.userPhotoID(id), area: read.0.area, sourceHash: hash,
+                                     assetID: assetID, classification: read.0, vector: read.1))
         }
         return AlbumImportResult(drafts: drafts, album: album, overCap: plan.overCap, skipped: skipped)
     }

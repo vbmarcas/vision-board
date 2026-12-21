@@ -49,7 +49,7 @@ public enum PhotoAreaSuggester {
         add("leisure.outdoors", "picnic park campfire")
         // Rodada 6b, item 47: imagens no estilo Pinterest (doces, café, decoração, plantas, frases, carro,
         // beleza, bichos) também caem numa área. A sugestão é só sugestão: a pessoa confere e muda em lote.
-        add("health_body.food", "dessert baked_goods cake bread pastry cookie coffee tea beverage drink cup mug bowl sushi pizza pasta cooking oatmeal yogurt honey lemon cherry peach kiwi mango pineapple tomato nut vegetable_dish granola")
+        add("health_body.food", "dessert baked_goods cake bread pastry cookie bowl sushi pizza pasta cooking oatmeal yogurt honey lemon cherry peach kiwi mango pineapple tomato nut vegetable_dish granola")
         add("health_body.movement", "sportswear sneaker athlete marathon stretching treadmill")
         add("health_body.energy", "cosmetics makeup lipstick nail_polish perfume skincare lotion towel bath")
         add("finances.savings", "credit_card cash gold jewelry")
@@ -62,10 +62,14 @@ public enum PhotoAreaSuggester {
         add("travel.mountains", "desert canyon cliff")
         add("leisure.friends", "wine cocktail champagne")
         add("leisure.creativity", "camera photography dance dancing")
-        add("personal_growth.reading", "books reading magazine journal text document paper")
+        add("personal_growth.reading", "books reading magazine journal")
         add("love.couple", "hug kiss")
         add("family.play", "dog cat puppy kitten pet")
         add("spirituality.meditation", "moon star night_sky crystal lotus")
+        // Rodada 7a, item 54: saíram da tabela os rótulos que mandavam para a área errada (achado da Vanessa):
+        // café, chá, xícara e bebida iam para Saúde; texto, documento e papel (as frases) iam para
+        // Desenvolvimento. Agora a frase é lida pela camada de texto, e a xícara fica para o SigLIP, para o
+        // que ela já ensinou ou, sem certeza, para "Organizar fotos" (com as 3 áreas mais prováveis).
         return map
     }()
 

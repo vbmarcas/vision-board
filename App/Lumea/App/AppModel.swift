@@ -39,6 +39,32 @@ final class AppModel {
     /// Permissões de verdade (rodada 4). `nil` = ainda não perguntou ao sistema.
     private(set) var remindersStatus: UNAuthorizationStatus?
     private(set) var photosStatus: PHAuthorizationStatus?
+    /// "Ver em Murais" (rodada 7a, item 51): o mural que a aba Murais abre e o filtro que ela mostra.
+    var requestedBoardID: UUID?
+    var requestedBoardFilter: BoardFilter?
+    /// Os vetores das fotos dela (item 54.3), num arquivo do app; carregados na primeira vez que precisa.
+    @ObservationIgnored private var photoVectorsCache: [UUID: PhotoVector]?
+    /// Sobe quando a chave de teste muda, para as telas lerem de novo (fica fora do `#if`: o `@Observable` só
+    /// acompanha propriedades guardadas, e a chave é calculada).
+    private var testPlanTick = 0
+
+    #if DEBUG || PERSONAL
+    /// Rodada 7a, item 51: "Plano completo (teste)", só nos builds de desenvolvimento (Debug pelo Xcode e Personal,
+    /// o do iPhone dela). O Archive (Release, o envio à Apple) não define DEBUG nem PERSONAL: a chave nem existe lá.
+    static let testPlanKey = "lumea.teste.planoCompleto"
+    var fullPlanForTesting: Bool {
+        get {
+            _ = testPlanTick
+            return UserDefaults.standard.bool(forKey: AppModel.testPlanKey)
+        }
+        set {
+            UserDefaults.standard.set(newValue, forKey: AppModel.testPlanKey)
+            testPlanTick += 1
+            recordTodayBoard()
+            publishForWidgets()
+        }
+    }
+    #endif
 
     init(snapshot: AppSnapshot, today: DayKey, language: AILanguage, isDemo: Bool, store: SnapshotStore?) {
         // Murais guardados com gradientes ganham as fotos do pacote (mesmo subtema; sempre a mesma troca).
@@ -113,6 +139,8 @@ final class AppModel {
         await syncLinkedAlbum()
         // Rodada 6b, item 47: uma vez depois da atualização, organiza as fotos sem área e conserta os murais.
         if snapshot.settings.areaFixVersion < AreaBoards.fixVersion { await applyAreaFix() }
+        // Rodada 7a, item 54: uma vez, as fotos já importadas passam pelo motor novo (nunca as escolhidas à mão).
+        if snapshot.settings.photoEngineVersion < PhotoAreaEngine.version { await reclassifyPhotos() }
     }
 
     /// Retrato do dia no App Group para o widget, e o pedido para ele se redesenhar.
@@ -219,7 +247,10 @@ final class AppModel {
 
     /// Da loja agora; sem resposta dela (ou na demonstração), o último status guardado.
     var plan: Plan {
-        Plan.resolve(current: isDemo ? nil : subscriptions.status, lastKnown: snapshot.settings.lastKnownSubscription)
+        #if DEBUG || PERSONAL
+        if fullPlanForTesting && !isDemo { return .paid }
+        #endif
+        return Plan.resolve(current: isDemo ? nil : subscriptions.status, lastKnown: snapshot.settings.lastKnownSubscription)
     }
 
     var canCreateGoal: Bool { Entitlements.canCreateGoal(plan: plan, goals: snapshot.goals) }
@@ -258,7 +289,8 @@ final class AppModel {
     // MARK: - Mural do dia (DailyBoardEngine)
 
     var rotationPool: [Board] {
-        Entitlements.boardsInDailyRotation(plan: plan, boards: snapshot.boards, choice: snapshot.settings.boardPhotos)
+        Entitlements.boardsInDailyRotation(plan: plan, boards: snapshot.boards, choice: snapshot.settings.boardPhotos,
+                                           onlyFavorites: snapshot.settings.rotateOnlyFavorites)
     }
 
     var todayBoard: Board? {
@@ -330,32 +362,98 @@ final class AppModel {
         save()
     }
 
-    // MARK: - Murais
+    // MARK: - Murais (biblioteca, rodada 7a, item 52)
 
-    /// Fixados primeiro; o resto na ordem em que entrou.
-    var boardsNewestFirst: [Board] {
-        snapshot.boards.filter(\.isPinned) + snapshot.boards.filter { !$0.isPinned }
+    /// Favoritos primeiro, depois os mais novos (rodada 7a, item 51: antes os novos iam para o fim).
+    var boardsNewestFirst: [Board] { BoardLibrary.ordered(snapshot.boards) }
+
+    /// Os murais do filtro; em "Todos", o de hoje primeiro. No grátis, os bloqueados aparecem (com cadeado).
+    func boards(_ filter: BoardFilter) -> [Board] {
+        BoardLibrary.boards(snapshot.boards, filter: filter, todayID: todayBoard?.id)
     }
 
-    func togglePin(_ id: UUID) {
-        guard let i = snapshot.boards.firstIndex(where: { $0.id == id }) else { return }
-        snapshot.boards[i].isPinned.toggle()
+    var boardChips: [BoardFilterChip] { BoardLibrary.chips(snapshot.boards) }
+
+    /// No grátis, o mural fora da troca do dia fica com cadeado.
+    func isLocked(_ board: Board) -> Bool { BoardLibrary.isLocked(board, plan: plan, rotation: rotationPool) }
+
+    /// O coração: favorito é o mesmo "fixar" de antes.
+    func toggleFavorite(_ id: UUID) {
+        guard !isDemo, let board = snapshot.boards.first(where: { $0.id == id }) else { return }
+        updateBoard(BoardEditing.togglingFavorite(board))
+        recordTodayBoard()
+    }
+
+    /// O alfinete da tela cheia é o mesmo coração.
+    func togglePin(_ id: UUID) { toggleFavorite(id) }
+
+    /// "Trocar só entre os favoritos" (Você → Tela de bloqueio).
+    var rotateOnlyFavorites: Bool { snapshot.settings.rotateOnlyFavorites }
+
+    func setRotateOnlyFavorites(_ on: Bool) {
+        guard !isDemo, snapshot.settings.rotateOnlyFavorites != on else { return }
+        snapshot.settings.rotateOnlyFavorites = on
+        recordTodayBoard()
         save()
+        publishForWidgets()
+        Task { await saveBoardToAlbum() }
+    }
+
+    /// O nome das áreas do mural ("Viagens + Carreira").
+    func areasLabel(_ board: Board) -> String? {
+        let areas = BoardLibrary.areas(of: board)
+        return areas.isEmpty ? nil : areas.map(areaName).joined(separator: " + ")
+    }
+
+    /// "Ver em Murais": a aba abre no 1º mural criado, com o filtro da área gerada.
+    func showInBoards(_ ids: [UUID]) {
+        let created = snapshot.boards.filter { ids.contains($0.id) }
+        requestedBoardFilter = created.isEmpty ? nil : BoardGeneration.filterAfterGenerating(created)
+        requestedBoardID = ids.first
+        requestedTab = .boards
     }
 
     var canGenerateBoards: Bool { Entitlements.canUse(.readyMadeBoards, plan: plan) }
 
-    /// GERAR NOVOS pelo motor. Murais novos entram na reserva do dia.
-    func generateBoards() {
-        let boards = makeBoards(goals: snapshot.goals, focus: focusArea, quantity: 3,
-                                seed: StableHash.fnv1a("lumea.gerar.\(today.dayNumber).\(snapshot.boards.count)"))
-        if !boards.isEmpty {
-            snapshot.boards.append(contentsOf: boards)
+    /// O que a folha "Gerar murais" mostra depois de gerar.
+    struct GenerationResult: Equatable {
+        var ids: [UUID]
+        /// As áreas pedidas sem nenhuma foto (com "Só as minhas fotos").
+        var areasWithoutPhotos: [LifeArea]
+    }
+
+    /// "Gerar murais" (rodada 7a, item 53): de 1 a 3 áreas (ou "Meu ano"), "3 murais" ou "Usar todas as minhas
+    /// fotos", e o formato. Os murais novos entram na reserva do dia e vêm primeiro na aba Murais.
+    @discardableResult
+    func generateBoards(areas: [LifeArea], count: BoardGeneration.Count = .three,
+                        layout: BoardGeneration.LayoutChoice = .automatic) -> GenerationResult {
+        guard !isDemo, !areas.isEmpty else { return GenerationResult(ids: [], areasWithoutPhotos: []) }
+        var phrases: [LifeArea: [String]] = [:]
+        for area in areas {
+            // As frases das metas da área primeiro; a cada geração começa por outra, para não repetir.
+            let list = BoardEditing.phraseSuggestions(for: Board(layout: .four, photos: [], goalIDs: [], createdOn: today, area: area),
+                                                      goals: snapshot.goals, language: language)
+            let shift = list.isEmpty ? 0 : snapshot.boards.filter { $0.areas.contains(area) }.count % list.count
+            phrases[area] = Array(list[shift...] + list[..<shift])
+        }
+        let seed = StableHash.fnv1a("lumea.gerar.\(today.dayNumber).\(snapshot.boards.count).\(Date().timeIntervalSince1970)")
+        let outcome = BoardGeneration.generate(BoardGeneration.Request(
+            areas: areas, count: count, layout: layout, goals: snapshot.goals, source: catalog,
+            existingBoards: snapshot.boards, today: today, affirmations: phrases, seed: seed))
+        let existing = Set(snapshot.boards.map(\.id))
+        let added = outcome.boards.filter { !existing.contains($0.id) }
+        if !added.isEmpty {
+            snapshot.boards.append(contentsOf: added)
             snapshot.lastGeneration = today
+            recordTodayBoard()
             save()
             Task { await refreshReminders() }
         }
+        return GenerationResult(ids: added.map(\.id), areasWithoutPhotos: outcome.areasWithoutPhotos)
     }
+
+    /// "Meu ano": as áreas com meta ativa.
+    var myYearAreas: [LifeArea] { BoardGeneration.myYearAreas(snapshot.goals) }
 
     /// Folha "Gerar murais com esta meta?" (NewGoalBoardsPlanner). Devolve o resultado para a folha mostrar
     /// os murais criados (rodada 6b, item 45). A variação pelo número de murais faz "Gerar outros" no mesmo
@@ -363,6 +461,14 @@ final class AppModel {
     @discardableResult
     func applyNewGoal(_ goalID: UUID, choice: NewGoalBoardsChoice) -> NewGoalBoardsOutcome? {
         guard let goal = goal(goalID) else { return nil }
+        // Rodada 7a, item 53: "Gerar 3 murais" usa o mesmo gerador da folha "Gerar murais", com a área da meta
+        // (e o subtema dela, que o `generateThree` antigo não usava).
+        if choice == .generateThree {
+            let result = generateBoards(areas: [goal.area])
+            publishForWidgets()
+            return NewGoalBoardsOutcome(boards: snapshot.boards, addedBoardIDs: result.ids, changedBoardIDs: [],
+                                        issues: result.ids.isEmpty ? [.noPhotosForArea(goal.area)] : [])
+        }
         let others = snapshot.goals.filter { $0.id != goalID }
         let before = Set(snapshot.boards.map(\.id))
         var outcome = NewGoalBoardsPlanner.apply(choice, newGoal: goal, existingGoals: others, boards: snapshot.boards,
@@ -427,38 +533,125 @@ final class AppModel {
     private(set) var photoSorting: PhotoSorting?
     private var sortingPhotos = false
 
-    /// As fotos dela ainda sem área passam pela Vision, uma por vez, fora da tela principal (a tela segue
-    /// respondendo). A área dada vira sugestão, como na importação: ela muda em Suas fotos.
+    /// As fotos dela ainda sem área passam pelo motor (rodada 7a, item 54), uma por vez, fora da tela principal
+    /// (a tela segue respondendo). A área dada vira sugestão, como na importação: ela muda em Suas fotos.
     func sortPhotosByArea() async {
+        await classifyPhotos(snapshot.userPhotos.filter { $0.area == nil && !$0.isChosenByHand }.map(\.id))
+    }
+
+    /// Rodada 7a, item 54: ao atualizar o app, todas as fotos já importadas passam pelo motor novo, com o
+    /// progresso em Suas fotos. As que ela escolheu à mão nunca mudam; as de antes da 7a só mudam com certeza.
+    private func reclassifyPhotos() async {
+        // Já rodando (ou demonstração): fica para a próxima abertura, sem marcar a versão como feita.
         guard !isDemo, !sortingPhotos else { return }
-        let pending = snapshot.userPhotos.filter { $0.area == nil }.map(\.id)
-        guard !pending.isEmpty else { return }
+        let failed = await classifyPhotos(snapshot.userPhotos.filter(PhotoAreaEngine.needsReclassifying).map(\.id))
+        if !failed { snapshot.settings.photoEngineVersion = PhotoAreaEngine.version }
+        save()
+        publishForWidgets()
+    }
+
+    /// Passa as fotos pelo motor. Foto que mudou de área sai dos murais da área antiga e entra nos da nova.
+    /// Devolve `true` quando a Vision falhou em todas (o app tenta de novo ao abrir).
+    @discardableResult
+    private func classifyPhotos(_ pending: [UUID]) async -> Bool {
+        guard !isDemo, !sortingPhotos else { return false }
+        guard !pending.isEmpty else { return false }
         sortingPhotos = true
         defer { sortingPhotos = false }
         photoSorting = .running(done: 0, total: pending.count)
-        var sorted: [UUID] = []
+        var vectors = photoVectors
+        var changed: [UUID] = []
         var failed = 0
         for (i, id) in pending.enumerated() {
-            let outcome = await Task.detached(priority: .utility) { PhotoClassifier.classify(savedPhoto: id) }.value
-            switch outcome {
-            case .area(let area):
-                // Ela pode ter escolhido a área enquanto isso: a escolha dela vale.
-                if let index = snapshot.userPhotos.firstIndex(where: { $0.id == id && $0.area == nil }) {
-                    snapshot.userPhotos[index].area = area
-                    sorted.append(id)
-                }
-            case .noMatch: break
-            case .failed: failed += 1
-            }
+            let known = examples(from: vectors)
+            let read = await Task.detached(priority: .utility) { () -> (PhotoClassification, PhotoVector?)? in
+                let reading = PhotoClassifier.read(savedPhoto: id)
+                guard !reading.failed else { return nil }
+                return (PhotoClassifier.classify(reading, examples: known, photoID: id), reading.vector)
+            }.value
             photoSorting = .running(done: i + 1, total: pending.count)
+            guard let read else { failed += 1; continue }
+            if let vector = read.1 { vectors[id] = vector }
+            // Ela pode ter escolhido a área enquanto isso: a escolha dela vale.
+            guard let index = snapshot.userPhotos.firstIndex(where: { $0.id == id }),
+                  !snapshot.userPhotos[index].isChosenByHand else { continue }
+            let before = snapshot.userPhotos[index]
+            let after = PhotoAreaEngine.merge(read.0, into: before)
+            snapshot.userPhotos[index] = after
+            if after.area != before.area || after.secondaryArea != before.secondaryArea { changed.append(id) }
         }
+        photoVectors = vectors
         if failed == pending.count {
             photoSorting = .failed
-            return
+            return true
         }
-        snapshot.boards = UserPhotoBoards.place(snapshot.userPhotos.filter { sorted.contains($0.id) }, in: snapshot.boards)
-        photoSorting = .finished(sorted: sorted.count, left: snapshot.userPhotos.filter { $0.area == nil }.count)
+        let fallback = boardCatalog
+        for id in changed {
+            guard let photo = snapshot.userPhotos.first(where: { $0.id == id }) else { continue }
+            snapshot.boards = UserPhotoBoards.remove(photo.photoID, from: snapshot.boards, catalog: fallback)
+            snapshot.boards = UserPhotoBoards.place([photo], in: snapshot.boards)
+        }
+        let sortedCount = pending.filter { id in snapshot.userPhotos.first { $0.id == id }?.area != nil }.count
+        photoSorting = .finished(sorted: sortedCount, left: snapshot.userPhotos.filter { $0.area == nil }.count)
         save()
+        return false
+    }
+
+    /// Os vetores das fotos dela (para aprender com as escolhas).
+    private var photoVectors: [UUID: PhotoVector] {
+        get {
+            if let photoVectorsCache { return photoVectorsCache }
+            let loaded = isDemo ? [:] : PhotoVectorStore.load()
+            photoVectorsCache = loaded
+            return loaded
+        }
+        set {
+            photoVectorsCache = newValue
+            if !isDemo { PhotoVectorStore.save(newValue) }
+        }
+    }
+
+    private func examples(from vectors: [UUID: PhotoVector]) -> [LearnedExample] {
+        PhotoAreaMemory.examples(photos: snapshot.userPhotos, vectors: vectors)
+    }
+
+    /// Os exemplos para a importação (o que ela já organizou à mão).
+    var learnedExamples: [LearnedExample] { examples(from: photoVectors) }
+
+    /// Guarda o vetor de uma foto que ela organizou e que ainda não tinha (a importação de antes da 7a).
+    private func rememberVector(of id: UUID) {
+        guard !isDemo, photoVectors[id] == nil else { return }
+        Task {
+            let vector = await Task.detached(priority: .utility) { PhotoClassifier.read(savedPhoto: id).vector }.value
+            if let vector { photoVectors[id] = vector }
+        }
+    }
+
+    // MARK: - Organizar fotos (rodada 7a, item 55)
+
+    /// Ela escolheu a área da foto da vez. Os murais que já existem não mudam: a foto vale na próxima geração.
+    func choose(_ area: LifeArea, in queue: inout PhotoSortingQueue) {
+        guard !isDemo else { return queue.skip() }
+        let id = queue.current
+        var photos = snapshot.userPhotos
+        queue.choose(area, photos: &photos)
+        snapshot.userPhotos = photos
+        save()
+        if let id { rememberVector(of: id) }
+    }
+
+    func undo(in queue: inout PhotoSortingQueue) {
+        var photos = snapshot.userPhotos
+        queue.undo(photos: &photos)
+        guard !isDemo else { return }
+        snapshot.userPhotos = photos
+        save()
+    }
+
+    /// As 3 áreas dos botões grandes.
+    func sortingSuggestions(for id: UUID) -> [LifeArea] {
+        guard let photo = snapshot.userPhotos.first(where: { $0.id == id }) else { return Array(LifeArea.allCases.prefix(3)) }
+        return PhotoSortingQueue.suggestions(for: photo, goalAreas: myYearAreas)
     }
 
     /// O conserto do item 47: primeiro as fotos ganham área, depois os murais voltam a ter fotos só da área deles.
@@ -477,7 +670,10 @@ final class AppModel {
     }
 
     /// "Organizar de novo", depois da falha.
-    func retryPhotoSorting() async { await applyAreaFix() }
+    func retryPhotoSorting() async {
+        if snapshot.settings.areaFixVersion < AreaBoards.fixVersion { await applyAreaFix() }
+        if snapshot.settings.photoEngineVersion < PhotoAreaEngine.version { await reclassifyPhotos() } else { await sortPhotosByArea() }
+    }
 
     /// As fotos dela que ainda não têm área (não entram nos murais).
     var photosWithoutArea: Int { snapshot.userPhotos.filter { $0.area == nil }.count }
@@ -491,21 +687,21 @@ final class AppModel {
 
     // Rodada 6b, item 48: as regras ficam no Core (`BoardEditing`); aqui, salvar sozinho e avisar o widget.
 
-    /// As fotos que podem ir para o quadro `index` do mural (só da área dele, pela escolha "Fotos dos murais").
+    /// O catálogo do mural: só as áreas dele (decisões 47 e 48), pela escolha "Fotos dos murais".
+    private func editCatalog(_ board: Board) -> PhotoCatalog {
+        let areas = BoardEditing.areas(of: board)
+        return areas.isEmpty ? boardCatalog : AreaBoards.catalog(areas: areas, goals: snapshot.goals, source: catalog)
+    }
+
+    /// As fotos que podem ir para o quadro `index` do mural (só das áreas dele).
     func editChoices(forBoard id: UUID, at index: Int) -> [String] {
         guard let board = snapshot.boards.first(where: { $0.id == id }) else { return [] }
-        let catalog = BoardEditing.area(of: board).map {
-            AreaBoards.catalog(area: $0, goals: snapshot.goals, source: catalog)
-        } ?? boardCatalog
-        return BoardEditing.choices(for: board, at: index, catalog: catalog)
+        return BoardEditing.choices(for: board, at: index, catalog: editCatalog(board))
     }
 
     func replacePhoto(inBoard id: UUID, at index: Int, with photoID: String) {
         guard let board = snapshot.boards.first(where: { $0.id == id }) else { return }
-        let catalog = BoardEditing.area(of: board).map {
-            AreaBoards.catalog(area: $0, goals: snapshot.goals, source: catalog)
-        } ?? boardCatalog
-        updateBoard(BoardEditing.replacingPhoto(board, at: index, with: photoID, catalog: catalog))
+        updateBoard(BoardEditing.replacingPhoto(board, at: index, with: photoID, catalog: editCatalog(board)))
     }
 
     /// A frase do mural; vazia tira a frase.
@@ -514,21 +710,62 @@ final class AppModel {
         updateBoard(BoardEditing.settingAffirmation(board, text))
     }
 
-    /// "Trocar frase": as frases da área do mural.
+    /// O título do mural (item 56); vazio tira o título.
+    func setTitle(_ text: String, ofBoard id: UUID) {
+        guard let board = snapshot.boards.first(where: { $0.id == id }) else { return }
+        updateBoard(BoardEditing.settingTitle(board, text))
+    }
+
+    /// "Trocar de lugar" (item 56).
+    func swapPhotos(inBoard id: UUID, _ a: Int, _ b: Int) {
+        guard let board = snapshot.boards.first(where: { $0.id == id }) else { return }
+        updateBoard(BoardEditing.swapping(board, a, b))
+    }
+
+    /// O formato (item 56). Devolve `false` quando as áreas não têm fotos para o formato maior.
+    @discardableResult
+    func changeLayout(_ layout: BoardLayout, ofBoard id: UUID) -> Bool {
+        guard let board = snapshot.boards.first(where: { $0.id == id }) else { return false }
+        let seed = StableHash.fnv1a(id.uuidString + "|formato|" + String(Date().timeIntervalSince1970))
+        guard let changed = BoardEditing.changingLayout(board, to: layout, catalog: editCatalog(board), seed: seed) else { return false }
+        updateBoard(changed)
+        return true
+    }
+
+    /// "Trocar frase": as frases das áreas do mural.
     func phraseSuggestions(forBoard id: UUID) -> [String] {
         guard let board = snapshot.boards.first(where: { $0.id == id }) else { return [] }
         return BoardEditing.phraseSuggestions(for: board, goals: snapshot.goals, language: language)
     }
 
-    /// "Trocar todas as fotos". Devolve `false` quando a área não tem fotos para o mural.
+    /// "Trocar todas as fotos". Devolve `false` quando as áreas não têm fotos para o mural.
     @discardableResult
     func remountBoard(_ id: UUID) -> Bool {
-        guard let board = snapshot.boards.first(where: { $0.id == id }), let area = BoardEditing.area(of: board) else { return false }
-        let catalog = AreaBoards.catalog(area: area, goals: snapshot.goals, source: catalog)
+        guard let board = snapshot.boards.first(where: { $0.id == id }) else { return false }
         let seed = StableHash.fnv1a(id.uuidString + String(Date().timeIntervalSince1970))
-        guard let remounted = BoardEditing.remountingAll(board, catalog: catalog, seed: seed) else { return false }
+        guard let remounted = BoardEditing.remountingAll(board, catalog: editCatalog(board), seed: seed) else { return false }
         updateBoard(remounted)
         return true
+    }
+
+    /// "Adicionar do iPhone" (item 55): a foto entra no app com a área do mural (escolha dela) e no quadro
+    /// `slot` (sem quadro: no 1º que não é foto dela).
+    func addPhoto(_ draft: PhotoDraft, toBoard id: UUID, slot: Int?) {
+        guard !isDemo, let board = snapshot.boards.first(where: { $0.id == id }) else { return }
+        let area = slot.flatMap { board.photos.indices.contains($0) ? board.photos[$0].area : nil } ?? BoardEditing.area(of: board)
+        var photo = UserPhoto(id: draft.id, area: area, addedOn: today, sourceHash: draft.sourceHash, assetID: draft.assetID)
+        photo.chooseByHand(area)
+        snapshot.userPhotos.append(photo)
+        if let vector = draft.vector { photoVectors[draft.id] = vector }
+        var edited = board
+        let target = slot ?? board.photos.indices.first { !PhotoSource(photoID: board.photos[$0].id).isUser } ?? board.photos.indices.last
+        if let target, let area {
+            if edited.areas.isEmpty { edited.areas = BoardEditing.areas(of: board) }
+            edited.photos[target] = PhotoRef(id: photo.photoID, area: area)
+        }
+        snapshot.boards = snapshot.boards.map { $0.id == id ? edited : $0 }
+        save()
+        publishForWidgets()
     }
 
     /// "Excluir este mural", inclusive o único. As fotos dela continuam no app; o álbum "Lumea" não recebe
@@ -550,23 +787,28 @@ final class AppModel {
         publishForWidgets()
     }
 
-    /// A aba Murais: o mural de hoje primeiro, depois os outros (fixados primeiro). No grátis, só os liberados.
-    var carouselBoards: [Board] {
-        let open = Set(rotationPool.map(\.id))
-        let list = boardsNewestFirst.filter { plan == .paid || open.contains($0.id) }
-        guard let today = todayBoard, let index = list.firstIndex(where: { $0.id == today.id }) else { return list }
-        var ordered = list
-        ordered.remove(at: index)
-        return [today] + ordered
-    }
-
     // MARK: - Fotos da própria pessoa (rodada 5a, item 35)
 
     /// "Usar nos murais": guarda as fotos com a área escolhida e já põe nos murais da área (fora dos fixados).
     func addUserPhotos(_ drafts: [PhotoDraft]) {
         guard !isDemo, !drafts.isEmpty else { return }
-        let photos = drafts.map { UserPhoto(id: $0.id, area: $0.area, addedOn: today, sourceHash: $0.sourceHash,
-                                            assetID: $0.assetID) }
+        // Rodada 7a, item 54: o que o motor achou fica guardado (2ª área, subtema, as 3 mais prováveis); a área
+        // que ela mudou na conferência é escolha dela.
+        let photos = drafts.map { draft -> UserPhoto in
+            var photo = UserPhoto(id: draft.id, area: nil, addedOn: today, sourceHash: draft.sourceHash, assetID: draft.assetID)
+            if draft.changedByHand {
+                photo.chooseByHand(draft.area)
+            } else if let result = draft.classification {
+                photo.apply(result)
+                photo.area = draft.area
+            } else {
+                photo.area = draft.area
+            }
+            return photo
+        }
+        var vectors = photoVectors
+        for draft in drafts { if let vector = draft.vector { vectors[draft.id] = vector } }
+        if drafts.contains(where: { $0.vector != nil }) { photoVectors = vectors }
         snapshot.userPhotos += photos
         snapshot.boards = UserPhotoBoards.place(photos, in: snapshot.boards)
         remountForMyPhotos()
@@ -579,7 +821,9 @@ final class AppModel {
         guard !isDemo, let index = snapshot.userPhotos.firstIndex(where: { $0.id == id }),
               snapshot.userPhotos[index].area != area else { return }
         let photoID = PhotoSource.userPhotoID(id)
-        snapshot.userPhotos[index].area = area
+        // A escolha dela vale para sempre e ensina o motor (rodada 7a, item 54.3).
+        snapshot.userPhotos[index].chooseByHand(area)
+        rememberVector(of: id)
         let fallback = catalog.fullCatalog(includingFaith: SubthemeCatalog.faithAllowed(for: snapshot.goals))
         snapshot.boards = UserPhotoBoards.remove(photoID, from: snapshot.boards, catalog: fallback)
         snapshot.boards = UserPhotoBoards.place([snapshot.userPhotos[index]], in: snapshot.boards)
@@ -590,6 +834,7 @@ final class AppModel {
     func removeUserPhoto(_ id: UUID) {
         guard !isDemo else { return }
         snapshot.userPhotos.removeAll { $0.id == id }
+        if photoVectors[id] != nil { photoVectors[id] = nil }
         let fallback = catalog.fullCatalog(includingFaith: SubthemeCatalog.faithAllowed(for: snapshot.goals))
         snapshot.boards = UserPhotoBoards.remove(PhotoSource.userPhotoID(id), from: snapshot.boards, catalog: fallback)
         UserPhotoFiles.delete(id)
@@ -627,7 +872,8 @@ final class AppModel {
               AlbumLibrary.access == .full || AlbumLibrary.access == .limited else { return }
         syncingAlbum = true
         defer { syncingAlbum = false }
-        guard let result = await AlbumImporter.importNew(albumID: linked.id, existing: snapshot.userPhotos) else { return }
+        guard let result = await AlbumImporter.importNew(albumID: linked.id, existing: snapshot.userPhotos,
+                                                         examples: learnedExamples) else { return }
         if !result.drafts.isEmpty { addUserPhotos(result.drafts) }
         if snapshot.linkedAlbum?.photoCount != result.album.count || snapshot.linkedAlbum?.title != result.album.title {
             snapshot.linkedAlbum = LinkedAlbum(id: linked.id, title: result.album.title, photoCount: result.album.count)

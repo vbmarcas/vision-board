@@ -48,7 +48,7 @@ public enum AreaBoards {
     /// O aviso do mural da área (textos do Redator, seção 3 do AJUSTES_FOTOS_E_MURAIS.md).
     public static func notice(area: LifeArea, layout: BoardLayout, choice: BoardPhotoChoice,
                               userPhotos: [UserPhoto]) -> BoardPhotoNotice? {
-        let mine = userPhotos.filter { $0.area == area }.count
+        let mine = userPhotos.filter { $0.belongs(to: area) }.count
         switch choice {
         case .mixed:
             return mine > 0 && mine < layout.photoCount ? .filledWithPack(area) : nil
@@ -93,7 +93,8 @@ public enum AreaBoards {
             var board = board
             board.area = area
             let options = catalogFor(area).photos(in: area).map(\.id)
-            for index in board.photos.indices where board.photos[index].area != area {
+            // Mural misturado (rodada 7a): as fotos das áreas dele ficam.
+            for index in board.photos.indices where !board.areas.contains(board.photos[index].area) {
                 let inBoard = Set(board.photos.map(\.id))
                 let fresh = options.filter { !inBoard.contains($0) }
                 let pool = fresh.isEmpty ? options : fresh
@@ -101,7 +102,7 @@ public enum AreaBoards {
                 let pick = pool[Int(StableHash.fnv1a("\(board.id.uuidString)|\(index)|area") % UInt64(pool.count))]
                 board.photos[index] = PhotoRef(id: pick, area: area)
             }
-            let ids = goals.filter { $0.area == area }.map(\.id)
+            let ids = goals.filter { board.areas.contains($0.area) }.map(\.id)
             if !ids.isEmpty { board.goalIDs = GoalRanking.ordered(goals.filter { ids.contains($0.id) }).map(\.id) }
             return board
         }
@@ -123,32 +124,49 @@ public enum BoardPhotoNotice: Sendable, Equatable {
     case noPhotos(LifeArea)
 }
 
-/// Editar um mural (rodada 6b, item 48): trocar uma foto, a frase, todas as fotos e excluir.
-/// As fotos que podem entrar seguem a regra do item 47: só da área do mural, pelo catálogo da escolha dela
-/// ("Só as minhas fotos" não tem as do pacote). "Sem área" nunca.
+/// Editar um mural (rodada 6b, item 48; rodada 7a, item 56): trocar uma foto, a frase, o título, o formato,
+/// a ordem das fotos, todas as fotos, e excluir.
+/// As fotos que podem entrar seguem a regra das decisões 47 e 48: só das áreas do mural, pelo catálogo da
+/// escolha dela ("Só as minhas fotos" não tem as do pacote). "Sem área" nunca.
 public enum BoardEditing {
-    /// A área do mural (a salva ou, em mural antigo, a deduzida).
+    /// A área principal do mural (a salva ou, em mural antigo, a deduzida).
     public static func area(of board: Board, library: PersonalizationLibrary = .bundled) -> LifeArea? {
         board.area ?? AreaBoards.inferArea(of: board, library: library)
     }
 
-    /// As fotos que podem ir para o quadro `index`: da área do mural, fora as que já estão nele (com
-    /// "Só as minhas" e poucas fotos, as do mural também valem, para poder repetir).
+    /// As áreas do mural (1 a 3; a deduzida em mural antigo).
+    public static func areas(of board: Board, library: PersonalizationLibrary = .bundled) -> [LifeArea] {
+        if !board.areas.isEmpty { return board.areas }
+        return area(of: board, library: library).map { [$0] } ?? []
+    }
+
+    /// As fotos que podem ir para o quadro `index`: das áreas do mural (a do quadro primeiro), fora as que já
+    /// estão nele (com "Só as minhas" e poucas fotos, as do mural também valem, para poder repetir).
     public static func choices(for board: Board, at index: Int, catalog: PhotoCatalog) -> [String] {
-        guard board.photos.indices.contains(index), let area = area(of: board) else { return [] }
-        let all = catalog.photos(in: area).map(\.id)
+        guard board.photos.indices.contains(index) else { return [] }
+        let all = orderedChoices(board, slotArea: board.photos[index].area, catalog: catalog)
         let inBoard = Set(board.photos.map(\.id))
-        let fresh = all.filter { !inBoard.contains($0) }
-        if fresh.isEmpty && catalog.repeatsToFill { return all.filter { $0 != board.photos[index].id } }
+        let fresh = all.filter { !inBoard.contains($0.id) }.map(\.id)
+        if fresh.isEmpty && catalog.repeatsToFill { return all.map(\.id).filter { $0 != board.photos[index].id } }
         return fresh
+    }
+
+    /// As fotos das áreas do mural, a área `slotArea` primeiro, sem repetir.
+    private static func orderedChoices(_ board: Board, slotArea: LifeArea?, catalog: PhotoCatalog) -> [PhotoRef] {
+        var areas = areas(of: board)
+        if let slotArea, let i = areas.firstIndex(of: slotArea) { areas.remove(at: i); areas.insert(slotArea, at: 0) }
+        var seen = Set<String>()
+        return areas.flatMap { catalog.photos(in: $0) }.filter { seen.insert($0.id).inserted }
     }
 
     /// Troca a foto do quadro; uma foto que não pode entrar (outra área, fora do catálogo) não muda nada.
     public static func replacingPhoto(_ board: Board, at index: Int, with photoID: String, catalog: PhotoCatalog) -> Board {
-        guard let area = area(of: board), choices(for: board, at: index, catalog: catalog).contains(photoID) else { return board }
+        guard choices(for: board, at: index, catalog: catalog).contains(photoID),
+              let ref = orderedChoices(board, slotArea: board.photos[index].area, catalog: catalog).first(where: { $0.id == photoID })
+        else { return board }
         var board = board
-        board.area = area
-        board.photos[index] = PhotoRef(id: photoID, area: area)
+        if board.areas.isEmpty { board.areas = areas(of: board) }
+        board.photos[index] = ref
         return board
     }
 
@@ -160,17 +178,76 @@ public enum BoardEditing {
         return board
     }
 
-    /// "Trocar frase": as frases da biblioteca da área (as das receitas das metas dela primeiro), sem a atual.
+    /// O título do mural (item 56), sem espaços nas pontas; vazio tira o título.
+    public static func settingTitle(_ board: Board, _ text: String) -> Board {
+        var board = board
+        let clean = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        board.title = clean.isEmpty ? nil : String(clean.prefix(60))
+        return board
+    }
+
+    /// "Trocar de lugar" (item 56): as fotos dos quadros `a` e `b` trocam de lugar.
+    public static func swapping(_ board: Board, _ a: Int, _ b: Int) -> Board {
+        guard a != b, board.photos.indices.contains(a), board.photos.indices.contains(b) else { return board }
+        var board = board
+        board.photos.swapAt(a, b)
+        return board
+    }
+
+    /// Trocar o formato (item 56): 4, 6 ou 9. Menor: ficam as primeiras fotos. Maior: entram fotos das áreas do
+    /// mural, a área com menos fotos primeiro (o mural continua equilibrado). `nil` quando não há fotos para o
+    /// formato maior (no "Só as minhas", repete as que há).
+    public static func changingLayout(_ board: Board, to layout: BoardLayout, catalog: PhotoCatalog, seed: UInt64) -> Board? {
+        guard layout != board.layout else { return board }
+        var board = board
+        if board.areas.isEmpty { board.areas = areas(of: board) }
+        let n = layout.photoCount
+        if n < board.photos.count {
+            board.photos = Array(board.photos.prefix(n))
+            board.layout = layout
+            return board
+        }
+        var random = SeededRandom(seed: seed)
+        var pools: [LifeArea: [PhotoRef]] = [:]
+        let inBoard = Set(board.photos.map(\.id))
+        for area in board.areas {
+            let photos = catalog.photos(in: area)
+            let mine = photos.filter { PhotoSource(photoID: $0.id).isUser && !inBoard.contains($0.id) }
+            let pack = photos.filter { !PhotoSource(photoID: $0.id).isUser && !inBoard.contains($0.id) }
+            pools[area] = random.shuffled(mine) + random.shuffled(pack)
+        }
+        var used = inBoard
+        while board.photos.count < n {
+            let counts = Dictionary(grouping: board.photos, by: \.area).mapValues(\.count)
+            let candidates = board.areas.filter { !(pools[$0] ?? []).isEmpty }
+                .sorted { (counts[$0] ?? 0) < (counts[$1] ?? 0) }
+            guard let area = candidates.first, var pool = pools[area] else { break }
+            let ref = pool.removeFirst()
+            pools[area] = pool
+            guard used.insert(ref.id).inserted else { continue }
+            board.photos.append(ref)
+        }
+        if board.photos.count < n {
+            guard catalog.repeatsToFill, !board.photos.isEmpty else { return nil }
+            let base = board.photos
+            while board.photos.count < n { board.photos.append(base[board.photos.count % base.count]) }
+        }
+        board.layout = layout
+        return board
+    }
+
+    /// "Trocar frase": as frases da biblioteca das áreas do mural (as das receitas das metas primeiro), sem a atual.
     public static func phraseSuggestions(for board: Board, goals: [Goal], language: AILanguage,
                                          library: PersonalizationLibrary = .bundled) -> [String] {
-        guard let area = area(of: board, library: library) else { return [] }
-        let lib = library.area(area)
         var texts: [LocalizedText] = []
-        for goal in GoalRanking.ordered(goals.filter { $0.area == area }) {
-            texts += Personalization.chooseRecipe(tokens: TextMatch.tokens(goal.text), in: lib).recipe.affirmations
+        for area in areas(of: board, library: library) {
+            let lib = library.area(area)
+            for goal in GoalRanking.ordered(goals.filter { $0.area == area }) {
+                texts += Personalization.chooseRecipe(tokens: TextMatch.tokens(goal.text), in: lib).recipe.affirmations
+            }
+            texts += library.generalAffirmations[area] ?? []
+            texts += AffirmationLibrary.affirmations(for: area)
         }
-        texts += library.generalAffirmations[area] ?? []
-        texts += AffirmationLibrary.affirmations(for: area)
         var result: [String] = []
         for text in texts.map(language.pick) where text != board.affirmation && !result.contains(text) {
             result.append(text)
@@ -178,26 +255,53 @@ public enum BoardEditing {
         return result
     }
 
-    /// "Trocar todas as fotos": outras fotos da área, as que não estavam no mural primeiro. `nil` quando a
-    /// área não tem fotos para encher o mural.
+    /// "Trocar todas as fotos": outras fotos das áreas do mural, divididas entre elas, as que não estavam no
+    /// mural primeiro (e as dela antes das do pacote). `nil` quando as áreas não têm fotos para encher o mural.
     public static func remountingAll(_ board: Board, catalog: PhotoCatalog, seed: UInt64) -> Board? {
-        guard let area = area(of: board) else { return nil }
+        let areas = areas(of: board)
+        guard !areas.isEmpty else { return nil }
         let n = board.layout.photoCount
         let current = Set(board.photos.map(\.id))
         var random = SeededRandom(seed: seed)
-        var fresh = catalog.photos(in: area).map(\.id).filter { !current.contains($0) }
-        var old = catalog.photos(in: area).map(\.id).filter { current.contains($0) }
-        fresh.shuffle(using: &random)
-        old.shuffle(using: &random)
-        var picks = Array((fresh + old).prefix(n))
+        var pools: [[PhotoRef]] = areas.map { area in
+            let photos = catalog.photos(in: area)
+            let mineFresh = photos.filter { PhotoSource(photoID: $0.id).isUser && !current.contains($0.id) }
+            let packFresh = photos.filter { !PhotoSource(photoID: $0.id).isUser && !current.contains($0.id) }
+            let old = photos.filter { current.contains($0.id) }
+            return random.shuffled(mineFresh) + random.shuffled(packFresh) + random.shuffled(old)
+        }
+        let shares = BoardGeneration.share(n, among: areas)
+        var chosen: [[PhotoRef]] = Array(repeating: [], count: areas.count)
+        var used = Set<String>()
+        func take(_ a: Int) -> Bool {
+            while !pools[a].isEmpty {
+                let ref = pools[a].removeFirst()
+                if used.insert(ref.id).inserted { chosen[a].append(ref); return true }
+            }
+            return false
+        }
+        var missing = 0
+        for (a, count) in shares.enumerated() { for _ in 0..<count where !take(a) { missing += 1 } }
+        var a = 0, tries = 0
+        while missing > 0 && tries < areas.count {
+            if take(a % areas.count) { missing -= 1; tries = 0 } else { tries += 1 }
+            a += 1
+        }
+        var picks: [PhotoRef] = []
+        var round = 0
+        let total = chosen.reduce(0) { $0 + $1.count }
+        while picks.count < total {
+            for list in chosen where round < list.count { picks.append(list[round]) }
+            round += 1
+        }
         if picks.count < n && catalog.repeatsToFill && !picks.isEmpty {
             let base = picks
             while picks.count < n { picks.append(base[picks.count % base.count]) }
         }
         guard picks.count == n else { return nil }
         var board = board
-        board.area = area
-        board.photos = picks.map { PhotoRef(id: $0, area: area) }
+        board.areas = areas
+        board.photos = picks
         return board
     }
 
@@ -205,5 +309,12 @@ public enum BoardEditing {
     /// As fotos dela não saem do app.
     public static func deleting(_ id: UUID, from boards: [Board]) -> [Board] {
         boards.filter { $0.id != id }
+    }
+
+    /// O coração (item 52): favorito é o mesmo "fixar" de antes.
+    public static func togglingFavorite(_ board: Board) -> Board {
+        var board = board
+        board.isFavorite.toggle()
+        return board
     }
 }

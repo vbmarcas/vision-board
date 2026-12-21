@@ -161,6 +161,16 @@
         }
       }
     },
+    "%lld ficaram sem área. Você pode voltar quando quiser.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld have no area. You can come back anytime."
+          }
+        }
+      }
+    },
     "%lld fotos": {
       "localizations": {
         "en": {
@@ -191,6 +201,16 @@
         }
       }
     },
+    "%lld fotos sem área": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld photos with no area"
+          }
+        }
+      }
+    },
     "%lld fotos sem área não entram nos murais. Toque em uma para escolher.": {
       "localizations": {
         "en": {
@@ -207,6 +227,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld min"
+          }
+        }
+      }
+    },
+    "%lld murais prontos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld boards ready"
           }
         }
       }
@@ -291,6 +321,26 @@
         }
       }
     },
+    "1 foto sem área": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 photo with no area"
+          }
+        }
+      }
+    },
+    "1 mural pronto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 board ready"
+          }
+        }
+      }
+    },
     "1 mural pronto para %@": {
       "localizations": {
         "en": {
@@ -311,12 +361,32 @@
         }
       }
     },
+    "3 murais": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 boards"
+          }
+        }
+      }
+    },
     "3 · 7 · 12 min": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "3 · 7 · 12 min"
+          }
+        }
+      }
+    },
+    "4 fotos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "4 photos"
           }
         }
       }
@@ -331,12 +401,32 @@
         }
       }
     },
+    "6 fotos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "6 photos"
+          }
+        }
+      }
+    },
     "7 dias grátis · %@ por mês": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "7 days free · %@ per month"
+          }
+        }
+      }
+    },
+    "9 fotos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "9 photos"
           }
         }
       }
@@ -381,6 +471,16 @@
         }
       }
     },
+    "A foto entra com a área do mural.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The photo joins with the board's area."
+          }
+        }
+      }
+    },
     "A imagem do mural de hoje, do tamanho da tela, para usar como fundo.": {
       "localizations": {
         "en": {
@@ -391,12 +491,32 @@
         }
       }
     },
+    "A separação das fotos por área usa o modelo SigLIP 2, do Google, com licença Apache 2.0. Ele roda no seu iPhone.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sorting photos by area uses the SigLIP 2 model by Google, under the Apache 2.0 license. It runs on your iPhone."
+          }
+        }
+      }
+    },
     "A tela de bloqueio deixa de trocar até você gerar outro mural.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "The Lock Screen stops changing until you generate another board."
+          }
+        }
+      }
+    },
+    "A tela de bloqueio usa só os murais com coração.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Lock Screen uses only boards with a heart."
           }
         }
       }
@@ -551,6 +671,16 @@
         }
       }
     },
+    "Adicionar do iPhone": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add from iPhone"
+          }
+        }
+      }
+    },
     "Adicionar suas fotos": {
       "localizations": {
         "en": {
@@ -701,6 +831,16 @@
         }
       }
     },
+    "Assim o mural aparece com o relógio.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is how the board looks with the clock."
+          }
+        }
+      }
+    },
     "Assinar o anual": {
       "localizations": {
         "en": {
@@ -767,6 +907,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Up to 2 words, shown in Today and in widgets"
+          }
+        }
+      }
+    },
+    "Automático": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatic"
           }
         }
       }
@@ -1141,6 +1291,16 @@
         }
       }
     },
+    "Desfazer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Undo"
+          }
+        }
+      }
+    },
     "Desligado": {
       "localizations": {
         "en": {
@@ -1351,6 +1511,16 @@
         }
       }
     },
+    "Escolha a área desta foto.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose this photo's area."
+          }
+        }
+      }
+    },
     "Escolha a área para ela entrar nos murais.": {
       "localizations": {
         "en": {
@@ -1367,6 +1537,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Choose up to 3 areas. You can change them later."
+          }
+        }
+      }
+    },
+    "Escolha de 1 a 3 áreas.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose 1 to 3 areas."
           }
         }
       }
@@ -1451,22 +1631,22 @@
         }
       }
     },
+    "Escreva a sua": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write your own"
+          }
+        }
+      }
+    },
     "Escreva do seu jeito. Uma frase basta.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Write it your way. One sentence is enough."
-          }
-        }
-      }
-    },
-    "Escrever a minha": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Write my own"
           }
         }
       }
@@ -1487,6 +1667,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "This photo is already in your boards."
+          }
+        }
+      }
+    },
+    "Esta meta ainda não tem murais.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This goal has no boards yet."
           }
         }
       }
@@ -1571,6 +1761,46 @@
         }
       }
     },
+    "Faltam fotos destas áreas para este formato.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not enough photos from these areas for this layout."
+          }
+        }
+      }
+    },
+    "Favoritar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add to favorites"
+          }
+        }
+      }
+    },
+    "Favorito": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Favorite"
+          }
+        }
+      }
+    },
+    "Favoritos · %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Favorites · %lld"
+          }
+        }
+      }
+    },
     "Fechada": {
       "localizations": {
         "en": {
@@ -1601,22 +1831,12 @@
         }
       }
     },
-    "Fixado": {
+    "Fila terminada": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pinned"
-          }
-        }
-      }
-    },
-    "Fixar": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pin"
+            "value": "Queue finished"
           }
         }
       }
@@ -1637,6 +1857,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Focus: %@"
+          }
+        }
+      }
+    },
+    "Formato": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Layout"
           }
         }
       }
@@ -1681,6 +1911,16 @@
         }
       }
     },
+    "Fotos organizadas": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photos sorted"
+          }
+        }
+      }
+    },
     "Fotos que você puser no álbum depois entram sozinhas quando o app abre.": {
       "localizations": {
         "en": {
@@ -1697,6 +1937,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Phrase"
+          }
+        }
+      }
+    },
+    "Gera quantos murais forem precisos, até 12.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Generates as many boards as needed, up to 12."
+          }
+        }
+      }
+    },
+    "Gerar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Generate"
           }
         }
       }
@@ -1731,12 +1991,12 @@
         }
       }
     },
-    "Gerar novos murais": {
+    "Gerar murais de %@": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Generate new boards"
+            "value": "Generate %@ boards"
           }
         }
       }
@@ -1961,6 +2221,16 @@
         }
       }
     },
+    "Licenças": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Licenses"
+          }
+        }
+      }
+    },
     "Mais escolhido": {
       "localizations": {
         "en": {
@@ -2121,6 +2391,16 @@
         }
       }
     },
+    "Meu ano": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My year"
+          }
+        }
+      }
+    },
     "Minha casa em paz": {
       "localizations": {
         "en": {
@@ -2147,6 +2427,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "My voice"
+          }
+        }
+      }
+    },
+    "Misturados · %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mixed · %lld"
           }
         }
       }
@@ -2247,6 +2537,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Boards"
+          }
+        }
+      }
+    },
+    "Murais desta meta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Boards for this goal"
           }
         }
       }
@@ -2421,12 +2721,42 @@
         }
       }
     },
+    "Nenhum favorito ainda. Toque no coração de um mural.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No favorites yet. Tap the heart on a board."
+          }
+        }
+      }
+    },
     "Nenhum mural ainda": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "No boards yet"
+          }
+        }
+      }
+    },
+    "Nenhum mural de %@ ainda.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No %@ boards yet."
+          }
+        }
+      }
+    },
+    "Nenhum mural misturado ainda.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No mixed boards yet."
           }
         }
       }
@@ -2477,6 +2807,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Evening"
+          }
+        }
+      }
+    },
+    "Nome do mural": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Board name"
           }
         }
       }
@@ -2571,6 +2911,16 @@
         }
       }
     },
+    "O app aprende com as suas escolhas, só neste iPhone.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The app learns from your choices, only on this iPhone."
+          }
+        }
+      }
+    },
     "O dia da conquista": {
       "localizations": {
         "en": {
@@ -2631,6 +2981,16 @@
         }
       }
     },
+    "Ordem das fotos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photo order"
+          }
+        }
+      }
+    },
     "Organizando as fotos por área… %lld de %lld": {
       "localizations": {
         "en": {
@@ -2641,12 +3001,32 @@
         }
       }
     },
+    "Organizar agora": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sort now"
+          }
+        }
+      }
+    },
     "Organizar de novo": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Sort again"
+          }
+        }
+      }
+    },
+    "Organizar fotos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sort photos"
           }
         }
       }
@@ -2687,6 +3067,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Something else"
+          }
+        }
+      }
+    },
+    "Outra área": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Another area"
           }
         }
       }
@@ -2811,6 +3201,16 @@
         }
       }
     },
+    "Passe para o lado para pular.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Swipe to skip."
+          }
+        }
+      }
+    },
     "Passo %lld de %lld": {
       "localizations": {
         "en": {
@@ -2897,6 +3297,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Plan something new"
+          }
+        }
+      }
+    },
+    "Plano completo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Full plan"
+          }
+        }
+      }
+    },
+    "Plano completo (teste)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Full plan (test)"
           }
         }
       }
@@ -3001,6 +3421,16 @@
         }
       }
     },
+    "Pular": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skip"
+          }
+        }
+      }
+    },
     "Pular esta área": {
       "localizations": {
         "en": {
@@ -3017,6 +3447,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "What is your new dream?"
+          }
+        }
+      }
+    },
+    "Quantos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How many"
           }
         }
       }
@@ -3057,6 +3497,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Remove"
+          }
+        }
+      }
+    },
+    "Remover dos favoritos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove from favorites"
           }
         }
       }
@@ -3247,6 +3697,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "No preview"
+          }
+        }
+      }
+    },
+    "Sem área": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No area"
           }
         }
       }
@@ -3531,6 +3991,16 @@
         }
       }
     },
+    "Só aparece na versão de teste. Libera tudo sem a assinatura.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only shown in test builds. Unlocks everything without the subscription."
+          }
+        }
+      }
+    },
     "Só as minhas fotos": {
       "localizations": {
         "en": {
@@ -3711,6 +4181,36 @@
         }
       }
     },
+    "Todas": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All"
+          }
+        }
+      }
+    },
+    "Todas as fotos têm uma área.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every photo has an area."
+          }
+        }
+      }
+    },
+    "Todas as áreas com meta ativa.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All areas with an active goal."
+          }
+        }
+      }
+    },
     "Todo dia": {
       "localizations": {
         "en": {
@@ -3741,12 +4241,22 @@
         }
       }
     },
-    "Toque em um mural para ajustar fotos e frases.": {
+    "Todos · %lld": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tap a board to adjust photos and phrases."
+            "value": "All · %lld"
+          }
+        }
+      }
+    },
+    "Toque em duas fotos para trocar de lugar.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap two photos to swap places."
           }
         }
       }
@@ -3841,6 +4351,16 @@
         }
       }
     },
+    "Trocar de lugar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Swap places"
+          }
+        }
+      }
+    },
     "Trocar esta foto": {
       "localizations": {
         "en": {
@@ -3851,12 +4371,32 @@
         }
       }
     },
+    "Trocar fotos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change photos"
+          }
+        }
+      }
+    },
     "Trocar frase": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Change phrase"
+          }
+        }
+      }
+    },
+    "Trocar só entre os favoritos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change only among favorites"
           }
         }
       }
@@ -3897,6 +4437,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Everything unlocked"
+          }
+        }
+      }
+    },
+    "Título": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Title"
           }
         }
       }
@@ -4031,6 +4581,16 @@
         }
       }
     },
+    "Usar todas as minhas fotos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use all my photos"
+          }
+        }
+      }
+    },
     "Vale até %@": {
       "localizations": {
         "en": {
@@ -4051,12 +4611,52 @@
         }
       }
     },
+    "Ver em carrossel": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "View as carousel"
+          }
+        }
+      }
+    },
+    "Ver em grade": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "View as grid"
+          }
+        }
+      }
+    },
     "Ver menos": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "See less"
+          }
+        }
+      }
+    },
+    "Ver murais": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See boards"
+          }
+        }
+      }
+    },
+    "Ver na tela de bloqueio": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preview on Lock Screen"
           }
         }
       }
@@ -4181,12 +4781,32 @@
         }
       }
     },
+    "Você ainda não tem metas ativas.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You don't have active goals yet."
+          }
+        }
+      }
+    },
     "Você permitiu só algumas fotos. Para importar o álbum inteiro, permita todas em Ajustes.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "You've allowed only some photos. To import the whole album, allow all photos in Settings."
+          }
+        }
+      }
+    },
+    "Você pode escolher no máximo 3 áreas. Tire uma para escolher outra.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can choose at most 3 areas. Remove one to pick another."
           }
         }
       }
@@ -4377,6 +4997,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Photo area"
+          }
+        }
+      }
+    },
+    "Áreas": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Areas"
           }
         }
       }

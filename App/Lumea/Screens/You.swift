@@ -30,6 +30,9 @@ struct YouView: View {
                 Text("Você").font(Typo.serif(32)).foregroundStyle(Palette.ink).padding(.horizontal, 4)
                 Button { if model.plan == .free { showPaywall = true } } label: { subscriptionCard }
                     .buttonStyle(.plain)
+                #if DEBUG || PERSONAL
+                testPlanRow
+                #endif
                 VStack(spacing: 0) {
                     Button(action: remindersTapped) { row("bell", "Lembretes", value: remindersValue, short: short) }
                         .buttonStyle(.plain)
@@ -109,6 +112,27 @@ struct YouView: View {
                 .environment(model)
         }
     }
+
+    #if DEBUG || PERSONAL
+    /// Rodada 7a, item 51: "Plano completo (teste)" (seção 8.8 do AJUSTES_FOTOS_E_MURAIS.md). Só existe nos builds
+    /// de desenvolvimento: Debug (Xcode) e Personal (o do iPhone da Vanessa). O Archive para a App Store usa a
+    /// configuração Release, que só define RELEASE: este código nem entra no app da loja.
+    private var testPlanRow: some View {
+        Toggle(isOn: Binding(get: { model.fullPlanForTesting }, set: { model.fullPlanForTesting = $0 })) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Plano completo (teste)").font(Typo.sans(15, .medium)).foregroundStyle(Palette.ink)
+                Text("Só aparece na versão de teste. Libera tudo sem a assinatura.")
+                    .font(Typo.sans(12)).foregroundStyle(Palette.muted)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .tint(Palette.accent)
+        .padding(.horizontal, 16)
+        .padding(.vertical, 10)
+        .card()
+        .accessibilityIdentifier("voce.plano-teste")
+    }
+    #endif
 
     private var reviewDayName: String { Formats.weekdayName(model.reviewWeekday, model.language) }
 

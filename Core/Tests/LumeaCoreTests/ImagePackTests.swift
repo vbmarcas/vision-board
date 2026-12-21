@@ -196,7 +196,8 @@ final class ImagePackTests: XCTestCase {
         XCTAssertEqual(PhotoAreaSuggester.suggest([("Potted Plant", 0.2)])?.area, .home)
         XCTAssertEqual(PhotoAreaSuggester.suggest([("desk", 0.3), ("laptop", 0.2)])?.area, .career)
         XCTAssertEqual(PhotoAreaSuggester.suggest([("currency", 0.25)])?.area, .finances)
-        XCTAssertEqual(PhotoAreaSuggester.suggest([("text", 0.6), ("document", 0.4)])?.area, .personalGrowth)
+        // Rodada 7a, item 54: a frase não vai mais para Desenvolvimento pela Vision (a camada de texto lê a frase).
+        XCTAssertNil(PhotoAreaSuggester.suggest([("text", 0.6), ("document", 0.4)]))
         XCTAssertEqual(PhotoAreaSuggester.suggest([("sports_car", 0.3)])?.area, .finances)
     }
 

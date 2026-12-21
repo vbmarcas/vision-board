@@ -21,12 +21,17 @@ public struct AppSettings: Codable, Sendable, Equatable {
     /// O conserto do item 47 (rodada 6b) já rodou: fotos sem área organizadas e murais da área remontados.
     /// 0: ainda não. Sobe quando a regra mudar de novo.
     public var areaFixVersion: Int
+    /// "Trocar só entre os favoritos" (rodada 7a, item 52), em Você → Tela de bloqueio. Padrão: desligado.
+    public var rotateOnlyFavorites: Bool
+    /// A versão do motor de separação de fotos que já passou pelas fotos importadas (rodada 7a, item 54).
+    /// 0 ou 1: ainda não passou pelo motor novo (`PhotoAreaEngine.version`).
+    public var photoEngineVersion: Int
 
     public init(aiConsent: Bool = false, installationID: UUID = UUID(), onboardingDone: Bool = false,
                 notifications: NotificationSettings = .default, iCloudSync: Bool = false,
                 lastKnownSubscription: SubscriptionStatus? = nil, reviewWeekday: Int? = nil,
                 lastReviewWeek: Int? = nil, boardPhotos: BoardPhotoChoice = .mixed,
-                areaFixVersion: Int = 0) {
+                areaFixVersion: Int = 0, rotateOnlyFavorites: Bool = false, photoEngineVersion: Int = 0) {
         self.aiConsent = aiConsent
         self.installationID = installationID
         self.onboardingDone = onboardingDone
@@ -37,11 +42,13 @@ public struct AppSettings: Codable, Sendable, Equatable {
         self.lastReviewWeek = lastReviewWeek
         self.boardPhotos = boardPhotos
         self.areaFixVersion = areaFixVersion
+        self.rotateOnlyFavorites = rotateOnlyFavorites
+        self.photoEngineVersion = photoEngineVersion
     }
 
     private enum CodingKeys: String, CodingKey {
         case aiConsent, installationID, onboardingDone, notifications, iCloudSync, lastKnownSubscription
-        case reviewWeekday, lastReviewWeek, boardPhotos, areaFixVersion
+        case reviewWeekday, lastReviewWeek, boardPhotos, areaFixVersion, rotateOnlyFavorites, photoEngineVersion
     }
 
     /// Campo ausente (dado antigo) usa o padrão. Sem id salvo, cria um novo.
@@ -57,7 +64,9 @@ public struct AppSettings: Codable, Sendable, Equatable {
             reviewWeekday: try c.decodeIfPresent(Int.self, forKey: .reviewWeekday),
             lastReviewWeek: try c.decodeIfPresent(Int.self, forKey: .lastReviewWeek),
             boardPhotos: (try? c.decodeIfPresent(BoardPhotoChoice.self, forKey: .boardPhotos)) ?? .mixed,
-            areaFixVersion: (try? c.decodeIfPresent(Int.self, forKey: .areaFixVersion)) ?? 0
+            areaFixVersion: (try? c.decodeIfPresent(Int.self, forKey: .areaFixVersion)) ?? 0,
+            rotateOnlyFavorites: (try? c.decodeIfPresent(Bool.self, forKey: .rotateOnlyFavorites)) ?? false,
+            photoEngineVersion: (try? c.decodeIfPresent(Int.self, forKey: .photoEngineVersion)) ?? 0
         )
     }
 }
