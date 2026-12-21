@@ -33,7 +33,7 @@ struct PermissionPrimer: View {
                     Group {
                         switch kind {
                         case .notifications: Text("Receba o passo de hoje no horário que você escolher.")
-                        case .photos: Text("Criamos o álbum \(AppIdentity.name) para seus murais trocarem sozinhos na tela de bloqueio.")
+                        case .photos: OnboardingCopy.albumWhy
                         }
                     }
                     .font(Typo.sans(15.5))
@@ -46,7 +46,8 @@ struct PermissionPrimer: View {
                 .padding(.top, 34)
                 .accessibilityElement(children: .combine)
                 Spacer(minLength: 20)
-                WideButton(title: "Continuar") {
+                // Item 70: nas fotos, o botão diz o que acontece (o aviso do iOS vem logo depois).
+                WideButton(title: kind == .photos ? "Criar o álbum \(AppIdentity.name) no Fotos" : "Continuar") {
                     guard !busy else { return }
                     busy = true
                     onContinue()
@@ -172,6 +173,37 @@ struct PriceTexts {
 
 /// Rodada 6b, item 49: a folha curta antes da assinatura, quando o grátis chega ao limite. Uma linha e
 /// dois botões (seção 6 do AJUSTES_FOTOS_E_MURAIS.md); a assinatura não abre de repente.
+/// Item 69: a folha do limite e, ao tocar em "Ver os planos", os planos. Os planos só abrem depois que a folha
+/// terminou de fechar (`onDismiss`): antes era um atraso fixo de 0,4 s, e em iPhone mais lento a tela dos planos
+/// tentava abrir com a folha ainda na tela e não aparecia.
+struct FreeLimitFlow: ViewModifier {
+    @Binding var isPresented: Bool
+    let kind: FreeLimitSheet.Kind
+    let showPlans: () -> Void
+    @Environment(AppModel.self) private var model
+    @State private var wantsPlans = false
+
+    func body(content: Content) -> some View {
+        content.sheet(isPresented: $isPresented, onDismiss: {
+            guard wantsPlans else { return }
+            wantsPlans = false
+            showPlans()
+        }) {
+            FreeLimitSheet(kind: kind, onPlans: {
+                wantsPlans = true
+                isPresented = false
+            })
+            .environment(model)
+        }
+    }
+}
+
+extension View {
+    func freeLimitFlow(isPresented: Binding<Bool>, kind: FreeLimitSheet.Kind, showPlans: @escaping () -> Void) -> some View {
+        modifier(FreeLimitFlow(isPresented: isPresented, kind: kind, showPlans: showPlans))
+    }
+}
+
 struct FreeLimitSheet: View {
     enum Kind { case goals, boards }
     @Environment(\.dismiss) private var dismiss

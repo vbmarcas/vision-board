@@ -61,6 +61,7 @@ struct BoardEditView: View {
         }
         .padding(.horizontal, Metrics.screenPadding)
         .background(Palette.background.ignoresSafeArea())
+        .keyboardOKBar()
         .overlay(alignment: .bottom) {
             if toast {
                 Text("Mural atualizado.").font(Typo.sans(13, .medium)).foregroundStyle(Palette.ink)
@@ -457,6 +458,7 @@ private struct PhraseSheet: View {
                             .font(Typo.sans(15)).foregroundStyle(Palette.ink)
                             .lineLimit(2...4)
                             .focused($typing)
+                            .returnClosesKeyboard($own)
                             .padding(14)
                             .card()
                             .padding(.top, 8)
@@ -479,6 +481,7 @@ private struct PhraseSheet: View {
             .scrollDismissesKeyboard(.interactively)
         }
         .padding(.horizontal, Metrics.screenPadding)
+        .keyboardOKBar() // folha própria: a barra do OK não vem da tela de baixo
     }
 
     private func use(_ text: String) {
@@ -535,8 +538,9 @@ struct BoardPhotoNoticeText: View {
             switch notice {
             case .filledWithPack(let area):
                 Text("Poucas fotos de \(model.areaName(area)). Completei com fotos do \(AppIdentity.name).")
-            case .repeatsMine(let area):
-                Text("Poucas fotos de \(model.areaName(area)). O mural repete as que você tem.")
+            case .fewerTiles(_, let tiles):
+                // Item 71 (decisão 51): o mural nunca repete foto; com poucas, fica com menos quadros (R22.5, seção 8).
+                Text("O mural ficou com \(tiles) quadros, porque você tem poucas fotos para estas áreas.")
             case .noPhotos(let area):
                 Text("Você ainda não tem fotos de \(model.areaName(area)). Importe um álbum para montar este mural.")
             }

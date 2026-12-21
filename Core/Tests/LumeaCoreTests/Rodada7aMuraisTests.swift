@@ -110,7 +110,8 @@ final class Rodada7aMuraisTests: XCTestCase {
         XCTAssertEqual(outcome.areasWithoutPhotos, [.travel])
         XCTAssertTrue(outcome.boards.allSatisfy { $0.areas == [.career] })
         XCTAssertTrue(outcome.boards.flatMap(\.photos).allSatisfy { PhotoSource(photoID: $0.id).isUser })
-        XCTAssertEqual(outcome.boards.map(\.layout), [.six, .four, .nine], "repete as que tem")
+        XCTAssertEqual(outcome.boards.map(\.layout), [.four, .four, .four], "item 71: 5 fotos, formato de 4, sem repetir")
+        XCTAssertTrue(outcome.boards.allSatisfy { Set($0.photos.map(\.id)).count == $0.photos.count })
         let none = BoardGeneration.generate(request([.travel], photos: mine, choice: .onlyMine))
         XCTAssertTrue(none.boards.isEmpty)
         XCTAssertEqual(none.areasWithoutPhotos, [.travel])
@@ -130,9 +131,14 @@ final class Rodada7aMuraisTests: XCTestCase {
     /// A 2ª área (casal viajando): a foto também vale nos murais dessa área.
     func testFotoComSegundaAreaEntraNasDuas() {
         let couple = photo(1, .love, secondary: .travel)
-        let outcome = BoardGeneration.generate(request([.travel], photos: [couple], choice: .onlyMine))
-        XCTAssertTrue(outcome.boards.allSatisfy { $0.photos.allSatisfy { $0.id == couple.photoID && $0.area == .travel } })
-        XCTAssertTrue(AreaBoards.respectsAreas(outcome.boards[0], userPhotos: [couple]))
+        let trips = (2..<5).map { photo($0, .travel) }
+        let outcome = BoardGeneration.generate(request([.travel], photos: [couple] + trips, choice: .onlyMine))
+        XCTAssertFalse(outcome.boards.isEmpty)
+        XCTAssertTrue(outcome.boards.allSatisfy { $0.photos.contains { $0.id == couple.photoID && $0.area == .travel } })
+        XCTAssertTrue(outcome.boards.allSatisfy { $0.photos.allSatisfy { $0.area == .travel } })
+        XCTAssertTrue(AreaBoards.respectsAreas(outcome.boards[0], userPhotos: [couple] + trips))
+        // Item 71: com 1 foto só, nenhum mural (nunca repete).
+        XCTAssertTrue(BoardGeneration.generate(request([.travel], photos: [couple], choice: .onlyMine)).boards.isEmpty)
     }
 
     /// O mural usa os subtemas da meta (estudo puxa `career.study`), também no misturado.

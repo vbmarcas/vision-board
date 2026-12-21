@@ -88,13 +88,7 @@ struct MuraisView: View {
             GenerateBoardsSheet(areas: request.areas, onSeeBoards: { ids in show(ids) })
                 .environment(model)
         }
-        .sheet(isPresented: $boardLimit) {
-            FreeLimitSheet(kind: .boards, onPlans: {
-                boardLimit = false
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { showPaywall = true }
-            })
-            .environment(model)
-        }
+        .freeLimitFlow(isPresented: $boardLimit, kind: .boards) { showPaywall = true }
         .fullScreenCover(isPresented: $showPaywall) {
             PaywallScreen(onClose: { showPaywall = false }, onFree: { showPaywall = false }, onStartTrial: {
                 showPaywall = false
@@ -368,18 +362,23 @@ struct MuraisView: View {
     }
 
     /// A linha pequena do fim, com o plural certo (1 mural / N murais).
+    /// Item 70: diz a verdade. O app não sabe se ela trocou o fundo, então nunca "ativa": diz se o álbum existe.
     private var lockLine: some View {
-        let count = model.rotationPool.count
+        let albumCount = model.lockAlbumCount
         return Button { showGuide = true } label: {
             HStack(spacing: 8) {
                 Image(systemName: "lock").font(.system(size: 12, weight: .regular)).foregroundStyle(Palette.accent)
                 Group {
-                    if count == 0 {
+                    if let boardCount = albumCount, boardCount > 0 { // 0: o álbum antigo, antes da 1ª atualização
+                        if boardCount == 1 {
+                            Text("Álbum \(AppIdentity.name) · 1 mural")
+                        } else {
+                            Text("Álbum \(AppIdentity.name) · \(boardCount) murais")
+                        }
+                    } else if model.rotationPool.isEmpty {
                         Text("Tela de bloqueio: nenhum mural ainda")
-                    } else if count == 1 {
-                        Text("Tela de bloqueio ativa · 1 mural")
                     } else {
-                        Text("Tela de bloqueio ativa · \(count) murais")
+                        Text("Tela de bloqueio · Configurar")
                     }
                 }
                 .font(Typo.sans(12.5)).foregroundStyle(Palette.muted)

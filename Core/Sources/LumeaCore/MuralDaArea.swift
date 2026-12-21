@@ -12,7 +12,8 @@ import Foundation
 ///    (a receita da biblioteca que casa com o texto da meta).
 /// 2. Fotos "Sem área" nunca entram em mural.
 /// 3. "Fotos do Lumea e as minhas": as dela da área primeiro, depois o pacote da mesma área e subtema.
-/// 4. "Só as minhas fotos": só as dela da área; com poucas, repete; com zero, o mural não é criado.
+/// 4. "Só as minhas fotos": só as dela da área; com poucas, o mural sai menor (item 71: nunca repete);
+///    com menos de 4, o mural não é criado.
 /// 5. A Fé continua com a regra dela (só quando alguma meta fala de fé).
 public enum AreaBoards {
     /// A versão do conserto que o app roda uma vez ao abrir (`AppSettings.areaFixVersion`).
@@ -54,7 +55,10 @@ public enum AreaBoards {
             return mine > 0 && mine < layout.photoCount ? .filledWithPack(area) : nil
         case .onlyMine:
             if mine == 0 { return .noPhotos(area) }
-            return mine < layout.photoCount ? .repeatsMine(area) : nil
+            guard mine < layout.photoCount else { return nil }
+            // Item 71: o formato que cabe nas fotos dela (o Redator diz "ficou com N quadros").
+            let tiles = BoardLayout.allCases.sorted(by: >).first { $0.photoCount <= mine }?.photoCount ?? mine
+            return .fewerTiles(area, tiles: tiles)
         }
     }
 
@@ -118,8 +122,8 @@ public enum AreaBoards {
 public enum BoardPhotoNotice: Sendable, Equatable {
     /// "Poucas fotos de {área}. Completei com fotos do Lumea."
     case filledWithPack(LifeArea)
-    /// "Poucas fotos de {área}. O mural repete as que você tem."
-    case repeatsMine(LifeArea)
+    /// Item 71: "Com poucas fotos, os murais ficam com menos quadros." (antes: "repete as que você tem").
+    case fewerTiles(LifeArea, tiles: Int)
     /// "Você ainda não tem fotos de {área}. Importe um álbum para montar este mural." (o mural não é criado)
     case noPhotos(LifeArea)
 }
@@ -141,13 +145,12 @@ public enum BoardEditing {
     }
 
     /// As fotos que podem ir para o quadro `index`: das áreas do mural (a do quadro primeiro), fora as que já
-    /// estão nele (com "Só as minhas" e poucas fotos, as do mural também valem, para poder repetir).
+    /// estão nele. Item 71: nunca uma que já está no mural, nem com "Só as minhas".
     public static func choices(for board: Board, at index: Int, catalog: PhotoCatalog) -> [String] {
         guard board.photos.indices.contains(index) else { return [] }
         let all = orderedChoices(board, slotArea: board.photos[index].area, catalog: catalog)
         let inBoard = Set(board.photos.map(\.id))
         let fresh = all.filter { !inBoard.contains($0.id) }.map(\.id)
-        if fresh.isEmpty && catalog.repeatsToFill { return all.map(\.id).filter { $0 != board.photos[index].id } }
         return fresh
     }
 
@@ -196,7 +199,7 @@ public enum BoardEditing {
 
     /// Trocar o formato (item 56): 4, 6 ou 9. Menor: ficam as primeiras fotos. Maior: entram fotos das áreas do
     /// mural, a área com menos fotos primeiro (o mural continua equilibrado). `nil` quando não há fotos para o
-    /// formato maior (no "Só as minhas", repete as que há).
+    /// formato maior (item 71: nunca repete).
     public static func changingLayout(_ board: Board, to layout: BoardLayout, catalog: PhotoCatalog, seed: UInt64) -> Board? {
         guard layout != board.layout else { return board }
         var board = board
@@ -227,11 +230,7 @@ public enum BoardEditing {
             guard used.insert(ref.id).inserted else { continue }
             board.photos.append(ref)
         }
-        if board.photos.count < n {
-            guard catalog.repeatsToFill, !board.photos.isEmpty else { return nil }
-            let base = board.photos
-            while board.photos.count < n { board.photos.append(base[board.photos.count % base.count]) }
-        }
+        if board.photos.count < n { return nil }
         board.layout = layout
         return board
     }
@@ -294,11 +293,7 @@ public enum BoardEditing {
             for list in chosen where round < list.count { picks.append(list[round]) }
             round += 1
         }
-        if picks.count < n && catalog.repeatsToFill && !picks.isEmpty {
-            let base = picks
-            while picks.count < n { picks.append(base[picks.count % base.count]) }
-        }
-        guard picks.count == n else { return nil }
+        guard picks.count == n else { return nil } // item 71: nunca repete para encher
         var board = board
         board.areas = areas
         board.photos = picks

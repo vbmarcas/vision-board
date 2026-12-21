@@ -2,8 +2,9 @@ import SwiftUI
 import LumeaCore
 
 /// A tela de bloqueio em passo a passo visual (rodada 6b, item 46; decisão 27): 5 telas que a pessoa passa
-/// com o dedo, no molde do passo a passo das fotos (item 42). Caminho principal: "Embaralhar Fotos" com o
-/// álbum do app, sem Atalhos. Antes, o app deixa o álbum pronto (o único "Permitir" é o acesso às fotos).
+/// com o dedo, no molde do passo a passo das fotos (item 42). Caminho principal: "Fotos Aleatórias" com o
+/// álbum do app, sem Atalhos. Item 70: o álbum nasce no botão "Criar o álbum Lumea no Fotos" (o acesso às fotos é
+/// pedido nesse toque, nunca ao abrir o guia). Sem acesso total, "Salvar os murais no Fotos", todos de uma vez.
 /// O iOS não deixa o app abrir a edição da tela de bloqueio nem os Ajustes certos: fica a instrução.
 /// Textos do Redator, PROVISÓRIOS (docs/copy/GUIA_BLOQUEIO_VISUAL.md).
 struct LockGuideView: View {
@@ -11,9 +12,11 @@ struct LockGuideView: View {
     @Environment(AppModel.self) private var model
     @State private var page = 0
     @State private var showShortcut = false
-    /// Fotos no álbum do app depois de preparar; `nil` enquanto prepara ou sem acesso.
-    @State private var albumCount: Int?
-    @State private var preparing = true
+    /// Item 70: o que aconteceu ao tocar em "Criar o álbum".
+    @State private var outcome: PhotoAlbum.CreateOutcome?
+    @State private var creating = false
+    @State private var savedBoards: Int?
+    @State private var saveRefused = false
 
     var body: some View {
         VStack(spacing: 0) {
@@ -25,7 +28,7 @@ struct LockGuideView: View {
             .padding(.top, 10)
             TabView(selection: $page) {
                 ForEach(0..<5, id: \.self) { index in
-                    GuidePage(illustration: LockIllustration(index: index), title: mainTitle(index), line: mainLine(index))
+                    GuidePage(illustration: LockIllustration(index: Self.illustration[index]), title: mainTitle(index), line: mainLine(index))
                         .tag(index)
                 }
             }
@@ -46,7 +49,6 @@ struct LockGuideView: View {
             .padding(.bottom, Metrics.bottomExtra)
         }
         .background(Palette.background.ignoresSafeArea())
-        .task { await prepare() }
         .fullScreenCover(isPresented: $showShortcut) { ShortcutGuideSheet() }
     }
 
@@ -71,47 +73,94 @@ struct LockGuideView: View {
         }
     }
 
-    /// O álbum pronto antes do guia; sem acesso ou vazio, uma linha diz o que fazer.
+    /// Item 70: o botão que cria o álbum (com a linha de para que serve antes) e, depois, o que aconteceu.
+    /// Sem acesso total, explica e oferece salvar os murais no Fotos, todos de uma vez.
     @ViewBuilder private var albumNotice: some View {
-        if !preparing && !model.isDemo {
-            Group {
-                if albumCount == nil {
-                    Text("Tudo bem. Você ainda pode baixar ou compartilhar cada mural e usar como fundo de tela quando quiser. Se mudar de ideia, é só ligar em Ajustes.")
-                } else if albumCount == 0 {
-                    Text("Gere seus murais antes: o álbum \(AppIdentity.name) ainda está vazio.")
+        if !model.isDemo {
+            VStack(spacing: 4) {
+                if model.rotationPool.isEmpty {
+                    note(Text("Gere seus murais antes: o álbum \(AppIdentity.name) ainda está vazio."))
+                } else if let count = model.lockAlbumCount {
+                    let boardCount = count
+                    Text(OnboardingCopy.lockAlbumDone(boardCount))
+                        .font(Typo.sans(13, .semibold)).foregroundStyle(Palette.accent)
+                        .multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
+                } else if outcome == .noFullAccess || outcome == .failed {
+                    if outcome == .failed {
+                        // R22.5, seção 7: falhou ao criar; tenta de novo ou salva os murais.
+                        note(Text(OnboardingCopy.albumFailed))
+                        TextLink(title: "Tentar de novo") { createAlbum() }
+                            .accessibilityIdentifier("guia.tentar-album")
+                    } else {
+                        note(Text(OnboardingCopy.noFullAccess))
+                    }
+                    if let savedBoards {
+                        let boardCount = savedBoards
+                        Text(OnboardingCopy.boardsSaved(boardCount))
+                            .font(Typo.sans(13, .semibold)).foregroundStyle(Palette.accent)
+                        // GUIA_BLOQUEIO_VISUAL, caminho sem acesso total, telas B e C.
+                        note(Text("Em “Fotos Aleatórias”, toque em “Selecionar Fotos Manualmente” e escolha seus murais.")) // [conferir]
+                        note(Text("Murais novos precisam ser escolhidos de novo. Dar acesso a todas as fotos evita esse passo."))
+                    } else {
+                        if saveRefused {
+                            note(Text("Tudo bem. Você ainda pode baixar ou compartilhar cada mural e usar como fundo de tela quando quiser. Se mudar de ideia, é só ligar em Ajustes."))
+                        }
+                        TextLink(title: OnboardingCopy.saveBoards) {
+                            Task {
+                                savedBoards = await model.saveBoardsToPhotos()
+                                saveRefused = savedBoards == nil
+                            }
+                        }
+                        .accessibilityIdentifier("guia.salvar-murais")
+                    }
+                } else {
+                    note(OnboardingCopy.albumWhy)
+                    WideButton(title: "Criar o álbum \(AppIdentity.name) no Fotos", style: .outline) { createAlbum() }
+                    .disabled(creating)
+                    .accessibilityIdentifier("guia.criar-album")
                 }
             }
-            .font(Typo.sans(12.5)).foregroundStyle(Palette.muted)
-            .multilineTextAlignment(.center)
-            .fixedSize(horizontal: false, vertical: true)
-            .padding(.bottom, 4)
+            .padding(.bottom, 6)
         }
     }
 
-    private func prepare() async {
-        guard !model.isDemo else { preparing = false; return }
-        albumCount = await PhotoAlbum.prepareForLockScreen(boards: model.rotationPool)
-        preparing = false
-        await model.refreshPermissions()
+    private func createAlbum() {
+        guard !creating else { return }
+        creating = true
+        Task {
+            outcome = await model.createLockAlbum()
+            creating = false
+        }
     }
 
+    private func note(_ text: Text) -> some View {
+        text.font(Typo.sans(12.5)).foregroundStyle(Palette.muted)
+            .multilineTextAlignment(.center)
+            .fixedSize(horizontal: false, vertical: true)
+    }
+
+    /// GUIA_BLOQUEIO_VISUAL.md (R22.4): o 1º passo agora é criar o álbum. Cada passo usa o desenho que já existia.
+    private static let illustration = [2, 0, 1, 2, 3]
+
+    // Os nomes do iOS marcados [conferir] esperam o print da Vanessa (só "Fotos Aleatórias" está confirmado).
     private func mainTitle(_ index: Int) -> Text {
         switch index {
-        case 0: Text("Segure a tela de bloqueio")
-        case 1: Text("Crie uma nova tela")
-        case 2: Text("Escolha o álbum \(AppIdentity.name)")
-        case 3: Text("Troca todo dia")
-        default: Text("Pronto, sem Atalhos")
+        case 0: Text("Crie o álbum \(AppIdentity.name)")
+        case 1: Text("Segure a tela de bloqueio")
+        case 2: Text("Escolha “Fotos Aleatórias”")
+        case 3: Text("Escolha o álbum \(AppIdentity.name)")
+        default: Text("Troca todo dia")
         }
     }
 
     private func mainLine(_ index: Int) -> Text {
         switch index {
-        case 0: Text("Com o iPhone desbloqueado, toque e segure a tela de bloqueio.")
-        case 1: Text("Toque no “+” e escolha “Embaralhar Fotos”.")
-        case 2: Text("Em “Álbuns”, toque em “\(AppIdentity.name)”. Seus murais entram aqui.")
-        case 3: Text("Em “Frequência”, escolha “Diariamente”.")
-        default: Text("Toque em “Adicionar”. Seus murais trocam sozinhos na tela de bloqueio.")
+        case 0: Text("Toque em “Criar o álbum \(AppIdentity.name) no Fotos”. Seus murais ficam lá.")
+        case 1: Text("Com o iPhone desbloqueado, toque e segure a tela de bloqueio.") // [conferir]
+        case 2: Text("Toque no “+” e escolha “Fotos Aleatórias”.")
+        case 3: Text("Em álbuns, escolha “\(AppIdentity.name)”. Seus murais entram aqui.") // [conferir]
+        default: Text("Em “Frequência”, escolha “Diariamente” e toque em “Adicionar”.") // [conferir]
         }
     }
 }
@@ -260,7 +309,7 @@ private struct LockIllustration: View {
                     Image(systemName: "plus.circle.fill").font(.system(size: 44)).foregroundStyle(Palette.accent)
                 }
                 VStack(alignment: .leading, spacing: 6) {
-                    Text("Embaralhar Fotos").font(Typo.sans(12, .semibold)).foregroundStyle(Palette.ink)
+                    Text("Fotos Aleatórias").font(Typo.sans(12, .semibold)).foregroundStyle(Palette.ink)
                     LazyVGrid(columns: [GridItem(.fixed(52), spacing: 6), GridItem(.fixed(52), spacing: 6)], spacing: 6) {
                         ForEach(guidePicks, id: \.self) { guideTile($0, 52) }
                     }

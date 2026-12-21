@@ -8,6 +8,7 @@ enum VisualizationTitles {
         case .healthAndBody: "Corpo forte e leve"
         case .finances: "O dia da conquista"
         case .career: "Trabalho com propósito"
+        case .studies: "Aprender com calma"
         case .love: "Amor em presença"
         case .family: "Tempo com quem amo"
         case .spirituality: "Silêncio interior"

@@ -54,25 +54,27 @@ final class MinhasFotosTests: XCTestCase {
         XCTAssertTrue(MyPhotosOnly.canTurnOn([photo(1, .home)]))
     }
 
-    func testComPoucasFotosOMuralRepeteAsQueHa() {
+    /// Item 71 (decisão 51): com poucas fotos o mural não repete; sai menor e, abaixo de 4, não sai.
+    func testComPoucasFotosOMuralSaiMenorSemRepetir() {
         let photos = [photo(1, .travel), photo(2, .travel)]
         let goal = Goal(area: .travel, text: "Japão", priorityRank: 1)
         let catalog = packCatalog.withUserPhotos(photos, choice: .onlyMine).fullCatalog
         let request = BoardAssemblyRequest(goals: [goal], focusArea: .travel, layout: .six, catalog: catalog,
                                            createdOn: today, seed: 7)
-        guard case .success(let assembly) = BoardAssembler.assemble(request) else { return XCTFail("o mural sai") }
-        XCTAssertEqual(assembly.board.layout, .six, "não sai menor")
-        XCTAssertEqual(Set(assembly.board.photos.map(\.id)), [photos[0].photoID, photos[1].photoID])
+        XCTAssertEqual(BoardAssembler.assemble(request), .failure(.notEnoughPhotos(available: 2, minimum: 4)))
+        let five = (1...5).map { photo($0, .travel) }
+        let bigger = BoardAssemblyRequest(goals: [goal], focusArea: .travel, layout: .six,
+                                          catalog: packCatalog.withUserPhotos(five, choice: .onlyMine).fullCatalog,
+                                          createdOn: today, seed: 7)
+        guard case .success(let assembly) = BoardAssembler.assemble(bigger) else { return XCTFail("o mural sai") }
+        XCTAssertEqual(assembly.board.layout, .four, "5 fotos: o de 4")
+        XCTAssertEqual(Set(assembly.board.photos.map(\.id)).count, 4, "sem repetir")
         XCTAssertTrue(MyPhotosOnly.fewPhotos(photos))
         XCTAssertFalse(MyPhotosOnly.fewPhotos((1...4).map { photo($0, .travel) }), "4 já enchem o menor mural")
-        // Sem a opção, o mesmo caso continua como antes: 2 fotos da área não fazem mural sozinhas.
-        let plain = BoardAssemblyRequest(goals: [goal], focusArea: .travel, layout: .six,
-                                         catalog: PhotoCatalog([.travel: photos.map(\.photoID)]), createdOn: today, seed: 7)
-        XCTAssertEqual(BoardAssembler.assemble(plain), .failure(.notEnoughPhotos(available: 2, minimum: 4)))
     }
 
     func testOsMuraisQueJaExistemSaoRemontados() {
-        let photos = [photo(1, .travel), photo(2, .finances), photo(4, .love)]
+        let photos = [photo(1, .travel), photo(2, .finances), photo(4, .love), photo(5, .finances)]
         let catalog = packCatalog.withUserPhotos(photos, choice: .onlyMine).fullCatalog
         let refs = [PhotoRef(id: "pack:travel.japan-01", area: .travel), PhotoRef(id: photos[1].photoID, area: .finances),
                     PhotoRef(id: "pack:finances.savings-02", area: .finances), PhotoRef(id: "sage-3", area: .love)]
@@ -96,16 +98,20 @@ final class MinhasFotosTests: XCTestCase {
                        [result[0]])
     }
 
-    func testTirarAFotoComSoAsMinhasRepeteOutraDela() {
-        let photos = [photo(1, .travel), photo(2, .travel)]
-        let board = Board(id: UUID(), layout: .four, photos: [
-            PhotoRef(id: photos[0].photoID, area: .travel), PhotoRef(id: photos[1].photoID, area: .travel),
-            PhotoRef(id: photos[0].photoID, area: .travel), PhotoRef(id: photos[1].photoID, area: .travel),
-        ], goalIDs: [], affirmation: nil, createdOn: today)
-        let left = [photos[0]]
+    /// Item 71: tirar uma foto põe outra dela que ainda não está no mural; nunca repete uma que já está.
+    func testTirarAFotoComSoAsMinhasNaoRepete() {
+        let photos = (1...5).map { photo($0, .travel) }
+        let board = Board(id: UUID(), layout: .four, photos: photos.prefix(4).map { PhotoRef(id: $0.photoID, area: .travel) },
+                          goalIDs: [], affirmation: nil, createdOn: today)
+        let left = photos.filter { $0.id != photos[1].id }
         let catalog = packCatalog.withUserPhotos(left, choice: .onlyMine).fullCatalog
         let result = UserPhotoBoards.remove(photos[1].photoID, from: [board], catalog: catalog)
-        XCTAssertTrue(result[0].photos.allSatisfy { $0.id == photos[0].photoID })
+        XCTAssertEqual(result[0].photos[1].id, photos[4].photoID, "a que não estava no mural")
+        XCTAssertEqual(Set(result[0].photos.map(\.id)).count, 4)
+        // Sem outra foto dela, nada se repete.
+        let few = packCatalog.withUserPhotos(Array(left.prefix(3)), choice: .onlyMine).fullCatalog
+        let none = UserPhotoBoards.remove(photos[1].photoID, from: [board], catalog: few)
+        XCTAssertEqual(Set(none[0].photos.map(\.id)).count, 4, "sem foto repetida")
     }
 
     func testAEscolhaFicaGuardadaEOAntigoAbreComOPadrao() throws {

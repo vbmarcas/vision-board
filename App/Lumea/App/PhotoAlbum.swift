@@ -3,43 +3,114 @@ import Photos
 import SwiftUI
 import LumeaCore
 
-/// Álbum "Lumea" para o Embaralhar fotos da tela de bloqueio (item 19).
+/// Álbum "Lumea" para as "Fotos Aleatórias" da tela de bloqueio (item 19; item 70, decisão 51).
 ///
-/// Acesso pedido: leitura e gravação (`.readWrite`). O só-adicionar (`.addOnly`) grava fotos, mas não cria
-/// nem encontra álbum, e o Embaralhar fotos precisa de um álbum. O app só procura e mexe no álbum dele.
+/// Acesso pedido: leitura e gravação (`.readWrite`), e só quando ela toca em "Criar o álbum Lumea no Fotos".
+/// O só-adicionar (`.addOnly`) grava fotos, mas não cria nem encontra álbum. O app só procura e mexe no álbum dele.
+/// Item 70: o álbum espelha os murais da troca do dia (`LockAlbumMirror`): mural novo entra, editado é trocado,
+/// excluído sai. Sair é tirar do álbum (`removeAssets`), nunca apagar do Fotos (não abre o aviso de apagar do iOS).
+/// O espelho roda no máximo uma vez a cada ida do app para o segundo plano (`AppModel.mirrorLockAlbum`).
 enum PhotoAlbum {
     static var title: String { AppIdentity.name }
     private static let albumKey = "lumea.album.id"
-    private static let savedDayKey = "lumea.album.dia"
+    /// Os murais que estão no álbum (`LockAlbumEntry`), para saber o que entra e o que sai.
+    private static let entriesKey = "lumea.album.espelho"
 
     static var status: PHAuthorizationStatus { PHPhotoLibrary.authorizationStatus(for: .readWrite) }
 
-    static var canWrite: Bool { status == .authorized || status == .limited }
+    /// Criar e mexer no álbum precisa do acesso a todas as fotos.
+    static var hasFullAccess: Bool { status == .authorized }
 
-    /// Pede o acesso de verdade (depois da tela própria "Acesso às fotos"). Recusa não trava nada.
+    /// Pede o acesso de verdade (depois da linha que diz para que serve). Recusa não trava nada.
     static func requestAccess() async -> PHAuthorizationStatus {
         await PHPhotoLibrary.requestAuthorization(for: .readWrite)
     }
 
-    /// Guarda o mural do dia no álbum, uma vez por dia. Devolve `true` se gravou.
+    /// Quantos murais o álbum tem (`nil`: o álbum ainda não foi criado pelo botão, ou saiu do Fotos).
+    static var mirroredCount: Int? {
+        guard UserDefaults.standard.string(forKey: albumKey) != nil, hasFullAccess,
+              existingAlbum() != nil else { return nil }
+        return entries.count
+    }
+
+    private static var entries: [LockAlbumEntry] {
+        get {
+            guard let data = UserDefaults.standard.data(forKey: entriesKey) else { return [] }
+            return (try? JSONDecoder().decode([LockAlbumEntry].self, from: data)) ?? []
+        }
+        set { UserDefaults.standard.set(try? JSONEncoder().encode(newValue), forKey: entriesKey) }
+    }
+
+    enum CreateOutcome: Equatable {
+        /// O álbum existe, com N murais.
+        case created(Int)
+        /// "Limitado" ou "Negado": o app não cria álbum. A tela oferece "Salvar os murais no Fotos".
+        case noFullAccess
+        /// O iPhone não deixou criar (raro).
+        case failed
+    }
+
+    /// "Criar o álbum Lumea no Fotos": pede o acesso (se ainda não pediu), cria o álbum e põe os murais nele.
     @MainActor
-    static func saveBoardOfTheDay(_ board: Board, day: DayKey) async -> Bool {
-        guard canWrite else { return false }
-        let defaults = UserDefaults.standard
-        guard defaults.integer(forKey: savedDayKey) != day.dayNumber else { return false }
-        guard let image = render(board) else { return false }
+    static func createAlbum(boards: [Board]) async -> CreateOutcome {
+        if status == .notDetermined { _ = await requestAccess() }
+        guard hasFullAccess else { return .noFullAccess }
+        guard (try? await albumCollection()) != nil, let count = await mirror(boards: boards) else { return .failed }
+        return .created(count)
+    }
+
+    /// Deixa o álbum igual aos murais. Só com o álbum já criado pelo botão e com acesso total.
+    /// Devolve quantos murais o álbum tem (`nil`: sem álbum ou sem acesso).
+    @MainActor
+    @discardableResult
+    static func mirror(boards: [Board]) async -> Int? {
+        // Só o álbum que já existe: se ela apagou o álbum no Fotos, o app não cria outro sozinho.
+        guard hasFullAccess, let album = existingAlbum() else { return nil }
+        let fetched = PHAsset.fetchAssets(in: album, options: nil)
+        var inAlbum: [String] = []
+        fetched.enumerateObjects { asset, _, _ in inAlbum.append(asset.localIdentifier) }
+        let plan = LockAlbumMirror.plan(boards: boards, current: entries, inAlbum: inAlbum)
+        guard !plan.isEmpty else { return plan.kept.count }
+        let images: [(Board, UIImage)] = plan.toAdd.compactMap { board in render(board).map { (board, $0) } }
+        let box = IdentifierListBox()
+        let removing = PHAsset.fetchAssets(withLocalIdentifiers: plan.toRemove, options: nil)
         do {
-            let album = try await albumCollection()
             try await PHPhotoLibrary.shared().performChanges {
-                let asset = PHAssetChangeRequest.creationRequestForAsset(from: image)
-                guard let placeholder = asset.placeholderForCreatedAsset,
-                      let change = PHAssetCollectionChangeRequest(for: album) else { return }
-                change.addAssets([placeholder] as NSArray)
+                guard let change = PHAssetCollectionChangeRequest(for: album) else { return }
+                if removing.count > 0 { change.removeAssets(removing) } // tira do álbum; a foto fica no Fotos
+                let placeholders = images.compactMap {
+                    PHAssetChangeRequest.creationRequestForAsset(from: $0.1).placeholderForCreatedAsset
+                }
+                box.values = placeholders.map(\.localIdentifier)
+                change.addAssets(placeholders as NSArray)
             }
-            defaults.set(day.dayNumber, forKey: savedDayKey)
-            return true
         } catch {
-            return false
+            return entries.count
+        }
+        let added = zip(images, box.values).map { pair in
+            LockAlbumEntry(boardID: pair.0.0.id, fingerprint: LockAlbumMirror.fingerprint(pair.0.0), assetID: pair.1)
+        }
+        // Na ordem da troca do dia.
+        let all = plan.kept + added
+        entries = boards.compactMap { board in all.first { $0.boardID == board.id } }
+        return entries.count
+    }
+
+    /// Sem acesso total: "Salvar os murais no Fotos", todos de uma vez (fora de álbum; ela escolhe essas fotos
+    /// à mão nas "Fotos Aleatórias"). Pede só o acesso de adicionar. Devolve quantos gravou (`nil`: sem acesso).
+    @MainActor
+    static func saveAllToLibrary(_ boards: [Board]) async -> Int? {
+        let access = await PHPhotoLibrary.requestAuthorization(for: .addOnly)
+        guard access == .authorized || access == .limited else { return nil }
+        let images = boards.compactMap { render($0) }
+        guard !images.isEmpty else { return 0 }
+        do {
+            try await PHPhotoLibrary.shared().performChanges {
+                for image in images { _ = PHAssetChangeRequest.creationRequestForAsset(from: image) }
+            }
+            return images.count
+        } catch {
+            return nil
         }
     }
 
@@ -59,27 +130,10 @@ enum PhotoAlbum {
         }
     }
 
-    /// O álbum do app: o guardado, senão um com o nome do app, senão um novo.
-    /// Rodada 6b, item 46: antes do guia da tela de bloqueio, o álbum existe e tem murais. Pede o acesso às
-    /// fotos (o único "Permitir" do caminho) se ainda não pediu; com o álbum vazio, grava os murais da troca
-    /// do dia (até 7). Devolve quantas fotos o álbum tem (`nil`: sem acesso).
-    @MainActor
-    static func prepareForLockScreen(boards: [Board]) async -> Int? {
-        if status == .notDetermined { _ = await requestAccess() }
-        guard canWrite, let album = try? await albumCollection() else { return nil }
-        let count = PHAsset.fetchAssets(in: album, options: nil).count
-        guard count == 0, !boards.isEmpty else { return count }
-        let images = boards.prefix(7).compactMap { render($0) }
-        do {
-            try await PHPhotoLibrary.shared().performChanges {
-                guard let change = PHAssetCollectionChangeRequest(for: album) else { return }
-                let placeholders = images.compactMap {
-                    PHAssetChangeRequest.creationRequestForAsset(from: $0).placeholderForCreatedAsset
-                }
-                change.addAssets(placeholders as NSArray)
-            }
-        } catch { return 0 }
-        return PHAsset.fetchAssets(in: album, options: nil).count
+    /// O álbum guardado, se ainda existe no Fotos.
+    private static func existingAlbum() -> PHAssetCollection? {
+        guard let id = UserDefaults.standard.string(forKey: albumKey) else { return nil }
+        return PHAssetCollection.fetchAssetCollections(withLocalIdentifiers: [id], options: nil).firstObject
     }
 
     private static func albumCollection() async throws -> PHAssetCollection {
@@ -104,6 +158,7 @@ enum PhotoAlbum {
               let created = PHAssetCollection.fetchAssetCollections(withLocalIdentifiers: [newID], options: nil).firstObject
         else { throw CocoaError(.fileNoSuchFile) }
         defaults.set(newID, forKey: albumKey)
+        entries = [] // álbum novo: começa vazio
         return created
     }
 
@@ -125,4 +180,9 @@ enum PhotoAlbum {
 /// Guarda o identificador criado dentro do bloco de mudanças da biblioteca de fotos.
 private final class IdentifierBox: @unchecked Sendable {
     var value: String?
+}
+
+/// Os identificadores das imagens criadas no bloco de mudanças (na ordem).
+private final class IdentifierListBox: @unchecked Sendable {
+    var values: [String] = []
 }

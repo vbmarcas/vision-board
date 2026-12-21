@@ -89,6 +89,53 @@ extension View {
     func addPhotosFlow(isPresented: Binding<Bool>) -> some View { modifier(AddPhotosFlow(isPresented: isPresented)) }
 }
 
+// MARK: - Nos seus murais (item 71)
+
+/// "Nos seus murais": só as fotos dela ou as dela e as do Lumea. Aparece quando ela escolhe fotos (tela 7 do
+/// onboarding, "Importar um álbum" e "Adicionar do iPhone"); continua editável em Suas fotos.
+struct BoardPhotosQuestion: View {
+    @Binding var choice: BoardPhotoChoice
+    let ownPhotos: Int
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text("Nos seus murais").capsLabel(11, color: Palette.muted, tracking: 0.12)
+                .padding(.top, 12)
+                .padding(.bottom, 4)
+            row(.onlyMine, last: false) { Text("Só as minhas fotos") }
+            row(.mixed, last: true) { Text("As minhas e as do \(AppIdentity.name)") }
+            if ownPhotos < BoardPhotoChoice.enoughForOnlyMine {
+                Text("Com poucas fotos, os murais ficam com menos quadros.")
+                    .font(Typo.sans(12.5)).foregroundStyle(Palette.muted)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.top, 6)
+            }
+            Color.clear.frame(height: 10)
+        }
+        .padding(.horizontal, 14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .card()
+    }
+
+    private func row(_ option: BoardPhotoChoice, last: Bool, @ViewBuilder title: () -> Text) -> some View {
+        Button { choice = option } label: {
+            HStack(spacing: 12) {
+                title().font(Typo.sans(15)).foregroundStyle(Palette.ink)
+                Spacer(minLength: 0)
+                Image(systemName: choice == option ? "checkmark.circle.fill" : "circle")
+                    .font(.system(size: 20, weight: .regular))
+                    .foregroundStyle(choice == option ? Palette.accent : Palette.handle)
+            }
+            .frame(minHeight: 48)
+            .contentShape(Rectangle())
+            .overlay(alignment: .bottom) { if !last { Rectangle().fill(Palette.line).frame(height: 1) } }
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(choice == option ? .isSelected : [])
+        .accessibilityIdentifier("murais.origem." + option.rawValue)
+    }
+}
+
 // MARK: - Conferência
 
 /// Depois da escolha: as fotos em grade, cada uma com a área sugerida; um toque troca a área.
@@ -109,6 +156,8 @@ struct PhotoReviewView: View {
     @State private var changingBatch = false
     @State private var showGuide = false
     @State private var saved = false
+    /// Item 71: "Nos seus murais", já marcada pelo número de fotos dela (gravada ao tocar em "Usar nos murais").
+    @State private var boardChoice: BoardPhotoChoice?
 
     init(drafts: [PhotoDraft], repeated: Int = 0, album: DeviceAlbum? = nil, overCap: Int = 0,
          selecting: Bool = false, selected: Set<UUID> = []) {
@@ -159,13 +208,6 @@ struct PhotoReviewView: View {
                     .font(Typo.sans(12.5)).foregroundStyle(Palette.muted)
                     .padding(.top, 2)
             }
-            // Rodada 6b: depois de importar um álbum, a linha que leva à escolha "Só as minhas fotos".
-            if album != nil && model.boardPhotos == .mixed {
-                Text("Para usar só as suas, mude em Você → Suas fotos.")
-                    .font(Typo.sans(12.5)).foregroundStyle(Palette.muted)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .padding(.top, 2)
-            }
             if overCap > 0 {
                 Text("O limite é de 300 fotos por álbum. As mais antigas ficaram de fora.")
                     .font(Typo.sans(12.5)).foregroundStyle(Palette.muted)
@@ -182,6 +224,13 @@ struct PhotoReviewView: View {
                 }
                 .padding(.top, 16)
                 .padding(.bottom, 12)
+                if !selecting {
+                    // Item 71 (decisão 51): a pergunta vem na hora de escolher as fotos.
+                    BoardPhotosQuestion(choice: Binding(get: { boardChoice ?? suggestedChoice },
+                                                        set: { boardChoice = $0 }),
+                                        ownPhotos: ownPhotos)
+                        .padding(.bottom, 12)
+                }
             }
             VStack(spacing: 6) {
                 if selecting {
@@ -226,10 +275,18 @@ struct PhotoReviewView: View {
         selecting = false
     }
 
+    /// As fotos dela com área, contando as desta vez.
+    private var ownPhotos: Int {
+        MyPhotosOnly.usable(model.snapshot.userPhotos).count + drafts.filter { $0.area != nil }.count
+    }
+
+    private var suggestedChoice: BoardPhotoChoice { .suggested(ownPhotos: ownPhotos) }
+
     private func use() {
         saved = true
         model.addUserPhotos(drafts)
         if let album { model.linkAlbum(album) }
+        model.setBoardPhotos(boardChoice ?? suggestedChoice) // depois das fotos: só as dela precisa delas
         dismiss()
     }
 
@@ -296,7 +353,7 @@ struct PhotoGrid: View {
 }
 
 extension View {
-    /// A lista das 10 áreas e "Sem área" para uma foto; `extra` acrescenta ações (ex.: tirar do app).
+    /// A lista das áreas e "Sem área" para uma foto; `extra` acrescenta ações (ex.: tirar do app).
     func areaDialog(choosing: Binding<UUID?>, removable: Bool = false, onRemove: @escaping (UUID) -> Void = { _ in },
                     onPick: @escaping (UUID, LifeArea?) -> Void) -> some View {
         modifier(AreaDialog(choosing: choosing, removable: removable, onRemove: onRemove, onPick: onPick))
@@ -605,8 +662,13 @@ struct UserPhotosView: View {
             .font(Typo.sans(12.5)).foregroundStyle(Palette.muted)
             .fixedSize(horizontal: false, vertical: true)
             .padding(.top, 8)
+            // Item 71 (R21): a escolha fica editável aqui.
+            Text("Vale para os murais novos. Os que já existem se refazem ao mudar.")
+                .font(Typo.sans(12.5)).foregroundStyle(Palette.muted)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.top, 4)
             if choice == .onlyMine && MyPhotosOnly.fewPhotos(model.snapshot.userPhotos) {
-                Text("Poucas fotos por enquanto. Os murais vão repetir as que você tem.")
+                Text("Poucas fotos por enquanto. Com poucas fotos, os murais ficam com menos quadros.")
                     .font(Typo.sans(12.5)).foregroundStyle(Palette.muted)
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.top, 4)

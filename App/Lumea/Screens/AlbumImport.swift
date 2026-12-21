@@ -188,8 +188,8 @@ struct AlbumImportView: View {
     }
 }
 
-/// Uma linha da lista: capa, nome e número de fotos.
-private struct AlbumRow: View {
+/// Uma linha da lista: capa, nome e número de fotos (também na tela 7 do onboarding, item 64).
+struct AlbumRow: View {
     let album: DeviceAlbum
     let last: Bool
     @State private var cover: UIImage?

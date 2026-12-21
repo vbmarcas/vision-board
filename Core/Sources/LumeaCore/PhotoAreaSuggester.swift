@@ -20,7 +20,8 @@ public enum PhotoAreaSuggester {
         add("finances.business", "shop store storefront retail bakery cafe restaurant")
         add("career.workspace", "computer laptop desk office keyboard monitor computer_monitor workspace")
         add("career.stage", "stage microphone podium auditorium")
-        add("career.study", "graduation diploma classroom school university blackboard")
+        // Item 72a (decisão 52): estudo, faculdade e leitura passaram para Estudos.
+        add("studies.course", "graduation diploma classroom school university blackboard")
         add("career.team", "meeting conference_room")
         add("love.couple", "couple")
         add("love.romance", "heart bouquet rose valentine")
@@ -40,7 +41,7 @@ public enum PhotoAreaSuggester {
         add("travel.mountains", "mountain hill snow alps glacier volcano")
         add("travel.cities", "city cityscape skyscraper street bridge tower monument landmark skyline")
         add("travel.adventure", "airplane aircraft airport suitcase luggage passport map hiking camping tent boat sailboat")
-        add("personal_growth.reading", "book library notebook")
+        add("studies.reading", "book library notebook")
         add("personal_growth.discipline", "calendar planner clock")
         add("personal_growth.skills", "pen writing handwriting")
         add("leisure.creativity", "painting art sculpture drawing craft canvas pottery")

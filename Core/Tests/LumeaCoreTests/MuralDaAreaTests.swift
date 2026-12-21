@@ -81,22 +81,30 @@ final class MuralDaAreaTests: XCTestCase {
         XCTAssertNil(AreaBoards.notice(area: .love, layout: .six, choice: .mixed, userPhotos: mine), "sem foto dela, sem aviso")
     }
 
-    /// Só as minhas: só as dela da área; com poucas, repete e avisa; com zero, o mural não é criado.
-    func testSoAsMinhasRepeteOuNaoCria() {
+    /// Item 71 (decisão 51): "Só as minhas" nunca repete; com poucas fotos o mural sai menor; com menos de 4, não sai.
+    func testSoAsMinhasNaoRepeteSaiMenorOuNaoCria() {
         let money = Goal(area: .finances, text: "Guardar dinheiro", priorityRank: 1)
         let trip = Goal(area: .travel, text: "Conhecer o Japão", priorityRank: 2)
-        let mine = [photo(1, .finances), photo(2, .finances), photo(3, nil)]
+        let few = [photo(1, .finances), photo(2, .finances), photo(3, nil)]
+        let none = BoardsMapper.planB(goals: [money, trip], focus: .finances, quantity: 3,
+                                      catalog: packCatalog.withUserPhotos(few, choice: .onlyMine),
+                                      today: today, seed: 3, language: .ptBR)
+        XCTAssertTrue(none.isEmpty, "2 fotos: nenhum mural, e nada repetido")
+
+        let mine = (1...5).map { photo($0, .finances) } + [photo(9, nil)]
         let source = packCatalog.withUserPhotos(mine, choice: .onlyMine)
         let boards = BoardsMapper.planB(goals: [money, trip], focus: .finances, quantity: 3, catalog: source,
                                         today: today, seed: 3, language: .ptBR)
         XCTAssertFalse(boards.isEmpty)
         XCTAssertTrue(boards.allSatisfy { $0.area == .finances }, "a de viagem não sai: ela não tem foto de viagem")
+        let allowed = Set(mine.filter { $0.area != nil }.map(\.photoID))
         for board in boards {
-            XCTAssertEqual(board.photos.count, board.layout.photoCount, "repete para completar")
-            XCTAssertTrue(Set(board.photos.map(\.id)).isSubset(of: [mine[0].photoID, mine[1].photoID]))
+            XCTAssertEqual(board.layout, .four, "5 fotos: o formato de 4")
+            XCTAssertEqual(Set(board.photos.map(\.id)).count, board.photos.count, "sem foto repetida")
+            XCTAssertTrue(Set(board.photos.map(\.id)).isSubset(of: allowed))
         }
         XCTAssertEqual(AreaBoards.notice(area: .finances, layout: .six, choice: .onlyMine, userPhotos: mine),
-                       .repeatsMine(.finances))
+                       .fewerTiles(.finances, tiles: 4))
         XCTAssertEqual(AreaBoards.notice(area: .travel, layout: .six, choice: .onlyMine, userPhotos: mine), .noPhotos(.travel))
 
         let outcome = NewGoalBoardsPlanner.apply(.generateThree, newGoal: trip, existingGoals: [money], boards: boards,
@@ -196,10 +204,9 @@ final class MuralDaAreaTests: XCTestCase {
         XCTAssertTrue(Set(remounted.photos.map(\.id)).isDisjoint(with: board.photos.map(\.id)), "outras fotos")
         XCTAssertEqual(remounted.id, board.id)
         XCTAssertEqual(remounted.affirmation, board.affirmation)
-        // Só as minhas, com 1 foto da área: repete.
+        // Só as minhas, com 1 foto da área: não repete (item 71), então não dá para trocar todas.
         let one = packCatalog.withUserPhotos([photo(1, .career)], choice: .onlyMine).fullCatalog(includingFaith: false)
-        XCTAssertEqual(BoardEditing.remountingAll(board, catalog: one, seed: 1)?.photos.map(\.id),
-                       Array(repeating: photo(1, .career).photoID, count: 4))
+        XCTAssertNil(BoardEditing.remountingAll(board, catalog: one, seed: 1))
         let none = packCatalog.withUserPhotos([], choice: .onlyMine).fullCatalog(includingFaith: false)
         XCTAssertNil(BoardEditing.remountingAll(board, catalog: none, seed: 1))
         // Excluir, inclusive o único.

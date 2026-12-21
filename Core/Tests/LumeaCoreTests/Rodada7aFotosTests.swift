@@ -24,11 +24,11 @@ final class Rodada7aFotosTests: XCTestCase {
             ("Dinheiro bem cuidado: investir hoje é wealth amanhã", .finances),
             ("Tenho fé, Deus cuida de tudo. Blessed", .spirituality),
             ("Grateful and blessed every single day", .spirituality),
-            ("Estudar todo dia até a aprovação no concurso", .career),
+            ("Estudar todo dia até a aprovação no concurso", .studies), // decisão 52: provas e concursos são de Estudos
             ("Wanderlust: the world is waiting for your next trip", .travel),
             ("Eu me amo e mereço amor próprio todos os dias", .love),
             ("Morning workout, stay strong and sweat it out", .healthAndBody),
-            ("Read more books this year, every night", .personalGrowth),
+            ("Read more books this year, every night", .studies), // decisão 52: leitura é de Estudos
         ]
         for (text, area) in cases {
             let verdict = words.verdict(for: text)
@@ -58,19 +58,19 @@ final class Rodada7aFotosTests: XCTestCase {
         PhotoVector(kind: kind, values: values)
     }
 
-    /// Vetores falsos: cada área num eixo de um espaço de 10 dimensões.
+    /// Vetores falsos: cada área num eixo de um espaço com uma dimensão por área (11 desde Estudos).
     private func fakeAreaVectors(limit: Double = 0.5, margin: Double = 0.1) -> AreaVectors {
         var areas: [LifeArea: PhotoVector] = [:]
         for (i, area) in LifeArea.allCases.enumerated() {
-            var v = [Float](repeating: 0, count: 10)
+            var v = [Float](repeating: 0, count: LifeArea.allCases.count)
             v[i] = 1
             areas[area] = vector(v)
         }
-        return AreaVectors(model: "teste", dimension: 10, limit: limit, margin: margin, areas: areas)
+        return AreaVectors(model: "teste", dimension: LifeArea.allCases.count, limit: limit, margin: margin, areas: areas)
     }
 
     private func axis(_ area: LifeArea, _ weight: Float = 1, plus other: LifeArea? = nil, _ otherWeight: Float = 0) -> PhotoVector {
-        var v = [Float](repeating: 0.05, count: 10)
+        var v = [Float](repeating: 0.05, count: LifeArea.allCases.count)
         v[LifeArea.allCases.firstIndex(of: area)!] = weight
         if let other { v[LifeArea.allCases.firstIndex(of: other)!] = otherWeight }
         return vector(v)
@@ -79,7 +79,7 @@ final class Rodada7aFotosTests: XCTestCase {
     func testSigLIPAceitaComLimiteEFolga() {
         let vectors = fakeAreaVectors()
         XCTAssertEqual(vectors.verdict(for: axis(.career))?.decision?.area, .career)
-        XCTAssertNil(vectors.verdict(for: vector([Float](repeating: 1, count: 10)))?.decision, "tudo igual: sem certeza")
+        XCTAssertNil(vectors.verdict(for: vector([Float](repeating: 1, count: LifeArea.allCases.count)))?.decision, "tudo igual: sem certeza")
         // Regra do areas_siglip.json: sem a folga sobre a 2ª, sem área (o SigLIP não guarda duas áreas).
         XCTAssertNil(vectors.verdict(for: axis(.love, 1, plus: .travel, 0.95))!.decision)
         XCTAssertEqual(vectors.verdict(for: axis(.love, 1, plus: .travel, 0.5))!.decision?.area, .love)
@@ -131,7 +131,7 @@ final class Rodada7aFotosTests: XCTestCase {
         XCTAssertEqual(parsed.limit, 0.0625, "o limite vem do arquivo")
         XCTAssertEqual(parsed.margin, 0.0025, "a folga vem do arquivo")
         XCTAssertEqual(parsed.topCount, 3)
-        XCTAssertEqual(parsed.phrases.count, 12)
+        XCTAssertEqual(parsed.phrases.count, LifeArea.allCases.count + 2, "uma frase por área e as 2 de subtema")
         XCTAssertEqual(parsed.phrases.compactMap(\.subthemeID), ["career.study"], "subtema desconhecido vira frase sem subtema")
         let other = try XCTUnwrap(AreaVectors(data: try siglipFile(limits: ["nota": 0.2, "folga": 0.05])))
         XCTAssertEqual(other.limit, 0.2)

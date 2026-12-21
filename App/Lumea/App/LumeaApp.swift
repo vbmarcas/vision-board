@@ -22,9 +22,38 @@ struct LumeaApp: App {
                     started = true
                 }
                 .onChange(of: scenePhase) { _, phase in
-                    guard phase == .active, started else { return }
+                    guard started else { return }
+                    if phase == .background {
+                        // Item 70: o álbum Lumea se atualiza uma vez, com todas as mudanças juntas.
+                        let task = BackgroundTask()
+                        task.begin()
+                        Task {
+                            await model.mirrorLockAlbum()
+                            task.end()
+                        }
+                        return
+                    }
+                    guard phase == .active else { return }
                     Task { await model.becameActive() }
                 }
         }
+    }
+}
+
+/// Uns segundos a mais no segundo plano para o álbum Lumea terminar de se atualizar (item 70).
+@MainActor
+private final class BackgroundTask {
+    private var id = UIBackgroundTaskIdentifier.invalid
+
+    func begin() {
+        id = UIApplication.shared.beginBackgroundTask(withName: "lumea.album") { [weak self] in
+            MainActor.assumeIsolated { self?.end() } // o iOS chama no fio principal
+        }
+    }
+
+    func end() {
+        guard id != .invalid else { return }
+        UIApplication.shared.endBackgroundTask(id)
+        id = .invalid
     }
 }

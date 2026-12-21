@@ -144,7 +144,8 @@ public enum DemoContent {
             .spirituality: ("Meditar todo dia", "Meditate every day"),
             .home: ("Deixar minha casa aconchegante", "Make my home cozy"),
             .travel: ("Conhecer o Japão", "Visit Japan"),
-            .personalGrowth: ("Ler um livro por mês", "Read a book a month"),
+            .studies: ("Aprender inglês", "Learn English"),
+            .personalGrowth: ("Ter mais disciplina", "Be more disciplined"),
             .leisure: ("Voltar a tocar violão", "Play the guitar again"),
         ]
         let text = texts[area] ?? ("", "")

@@ -31,7 +31,7 @@ final class Rodada7bOnboardingTests: XCTestCase {
         XCTAssertTrue(screens.contains(.offer))
         // Quem assina não vê a oferta.
         XCTAssertFalse(OnboardingPath.screens(answers, isSubscriber: true).contains(.offer))
-        answers.tried = [.pinterest]
+        answers.tried = [.journal]
         XCTAssertTrue(OnboardingPath.screens(answers, isSubscriber: false).contains(.whyNot))
         XCTAssertEqual(screens.count, 14)
     }
@@ -164,14 +164,14 @@ final class Rodada7bOnboardingTests: XCTestCase {
 
     // MARK: Respostas
 
-    func testAreasNoMaximo3EFeSaiSemEspiritualidade() {
+    func testAreasSemTetoEFeSaiSemEspiritualidade() {
         var a = OnboardingAnswers(moreAreas: [.travel])
         a.toggleArea(.spirituality)
         a.faithImages = true
         a.toggleArea(.travel)
         a.toggleArea(.home)
         a.toggleArea(.love)
-        XCTAssertEqual(a.areas, [.spirituality, .travel, .home], "a 4ª não entra")
+        XCTAssertEqual(a.areas, [.spirituality, .travel, .home, .love], "decisão 50: a 4ª também entra")
         XCTAssertEqual(a.moreAreas, [], "área em foco sai das \"mais sonhos\"")
         XCTAssertEqual(a.mainArea, .spirituality)
         a.toggleArea(.spirituality)
@@ -182,7 +182,7 @@ final class Rodada7bOnboardingTests: XCTestCase {
     func testNadaAindaNaoVaiJuntoComAsOutras() {
         var a = OnboardingAnswers()
         a.toggleTried(.lists)
-        a.toggleTried(.pinterest)
+        a.toggleTried(.paperBoard)
         XCTAssertTrue(a.showsWhyNot)
         a.toggleTried(.nothing)
         XCTAssertEqual(a.tried, [.nothing])
@@ -202,7 +202,7 @@ final class Rodada7bOnboardingTests: XCTestCase {
         a.toggleObstacle(.other)
         XCTAssertNil(a.obstacleOther, "desmarcar \"Outro\" apaga o texto")
         // 6b mostra a 1ª marcada na ordem das fichas, não na ordem do toque.
-        a.toggleTried(.pinterest)
+        a.toggleTried(.paperBoard)
         a.toggleTried(.lists)
         XCTAssertEqual(a.whyNotAnswer, .lists)
         a.toggleTried(.nothing)
@@ -347,7 +347,7 @@ final class Rodada7bOnboardingTests: XCTestCase {
             .faith: { $0.faithImages = true },
             .dream: { $0.dream = "Conhecer o Japão" },
             .today: { $0.toggleObstacle(.other); $0.obstacleOther = "Trabalho" },
-            .tried: { $0.toggleTried(.pinterest) },
+            .tried: { $0.toggleTried(.planner) },
             .moreDreams: { $0.toggleMoreArea(.career) },
             .commitment: { $0.committed = true },
         ]

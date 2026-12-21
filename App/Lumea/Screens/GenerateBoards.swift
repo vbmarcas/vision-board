@@ -22,17 +22,19 @@ struct GenerateBoardsSheet: View {
     @State private var myYear = false
     @State private var quantity: Quantity = .three
     @State private var format: Format = .automatic
-    /// "Você pode escolher no máximo 3 áreas…" ou "Você ainda não tem metas ativas.".
+    /// "Você ainda não tem metas ativas." (decisão 50: sem teto de áreas, o aviso de máximo saiu).
     @State private var hint: Hint?
     @State private var creating = false
     @State private var created: [UUID] = []
     @State private var withoutPhotos: [LifeArea] = []
+    /// Item 71: "Só as minhas" com menos de 4 fotos para as áreas: quantas faltam.
+    @State private var missing = 0
     @State private var importing = false
 
-    enum Hint { case tooMany, noGoals }
+    enum Hint { case noGoals }
 
     init(areas preset: [LifeArea] = [], onSeeBoards: (([UUID]) -> Void)? = nil) {
-        _areas = State(initialValue: Array(preset.prefix(Board.maxAreas)))
+        _areas = State(initialValue: preset)
         self.onSeeBoards = onSeeBoards
     }
 
@@ -49,7 +51,7 @@ struct GenerateBoardsSheet: View {
                 .accessibilityElement(children: .combine)
             } else if !created.isEmpty {
                 result
-            } else if !withoutPhotos.isEmpty {
+            } else if !withoutPhotos.isEmpty || missing > 0 {
                 noPhotos
             } else {
                 form
@@ -73,17 +75,23 @@ struct GenerateBoardsSheet: View {
                         .padding(.top, 26)
 
                     section("Áreas")
-                    Text("Escolha de 1 a 3 áreas.").font(Typo.sans(13)).foregroundStyle(Palette.muted)
+                    Text("Escolha uma ou mais. A primeira é o seu foco agora.").font(Typo.sans(13)).foregroundStyle(Palette.muted)
                         .padding(.bottom, 10)
                     myYearRow
                     LazyVGrid(columns: [GridItem(.flexible(), spacing: 8), GridItem(.flexible(), spacing: 8)], spacing: 8) {
                         ForEach(LifeArea.allCases, id: \.self) { area in areaChip(area) }
                     }
                     .padding(.top, 8)
+                    if chosen.count > Board.maxAreas {
+                        // Decisão 50: cada mural tem até 3 áreas; com mais, o gerador reparte entre os murais.
+                        Text("Com mais de 3 áreas, elas se dividem entre os murais.")
+                            .font(Typo.sans(12.5)).foregroundStyle(Palette.muted)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .padding(.top, 8)
+                    }
                     if let hint {
                         Group {
                             switch hint {
-                            case .tooMany: Text("Você pode escolher no máximo 3 áreas. Tire uma para escolher outra.")
                             case .noGoals: Text("Você ainda não tem metas ativas.")
                             }
                         }
@@ -246,8 +254,6 @@ struct GenerateBoardsSheet: View {
             if let i = areas.firstIndex(of: area) {
                 areas.remove(at: i)
                 hint = nil
-            } else if areas.count >= Board.maxAreas {
-                hint = .tooMany
             } else {
                 areas.append(area)
                 hint = nil
@@ -279,6 +285,7 @@ struct GenerateBoardsSheet: View {
             creating = false
             created = result.ids
             withoutPhotos = result.areasWithoutPhotos
+            missing = result.ids.isEmpty ? result.missingPhotos : 0
         }
     }
 
@@ -324,9 +331,26 @@ struct GenerateBoardsSheet: View {
                 ForEach(withoutPhotos, id: \.self) { area in
                     BoardPhotoNoticeText(notice: .noPhotos(area), size: 16)
                 }
+                if missing > 0 {
+                    // Item 71 (regra da decisão 47): o mural nunca repete foto; abaixo de 4, diz quantas faltam.
+                    Group {
+                        if missing == 1 {
+                            Text("Falta 1 foto para montar este mural. Importe mais fotos ou inclua as do \(AppIdentity.name).")
+                        } else {
+                            Text("Faltam \(missing) fotos para montar este mural. Importe mais fotos ou inclua as do \(AppIdentity.name).")
+                        }
+                    }
+                        .font(Typo.sans(16)).foregroundStyle(Palette.ink)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
             }
             .padding(.top, 34)
             WideButton(title: "Importar um álbum", icon: "rectangle.stack.badge.plus") { importing = true }
+            // R22.5, seção 8: volta às fotos dela e às do Lumea e monta de novo.
+            TextLink(title: "Incluir as do \(AppIdentity.name)") {
+                model.setBoardPhotos(.mixed)
+                generate()
+            }
             TextLink(title: "Agora não") { dismiss() }
         }
         .padding(.horizontal, 22)
@@ -404,13 +428,7 @@ struct GeneratedBoardsCarousel: View {
         } message: { _ in
             Text("Ele sai da sua lista de murais. Suas fotos continuam salvas.")
         }
-        .sheet(isPresented: $limit) {
-            FreeLimitSheet(kind: .boards, onPlans: {
-                limit = false
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { showPaywall = true }
-            })
-            .environment(model)
-        }
+        .freeLimitFlow(isPresented: $limit, kind: .boards) { showPaywall = true }
         .fullScreenCover(isPresented: $showPaywall) {
             PaywallScreen(onClose: { showPaywall = false }, onFree: { showPaywall = false },
                           onStartTrial: { showPaywall = false })

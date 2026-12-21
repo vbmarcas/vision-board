@@ -59,13 +59,15 @@ struct MainView: View {
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
+            // Só a barra de abas ignora o teclado (fica parada embaixo dele); as telas sobem com ele (item 62).
             FloatingTabBar(selection: $tab)
+                .ignoresSafeArea(.keyboard)
         }
         // Widget ou notificação pediram uma aba.
         .onAppear(perform: takeRequestedTab)
         .onChange(of: model.requestedTab) { _, _ in takeRequestedTab() }
         .background(Palette.background.ignoresSafeArea())
-        .ignoresSafeArea(.keyboard)
+        .keyboardOKBar()
         .task {
             guard !model.isDemo, !stepsSuggested, !model.snapshot.boards.isEmpty else { return }
             stepsSuggested = true

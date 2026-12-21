@@ -2,7 +2,7 @@ import Foundation
 
 /// Rodada 7a, item 53 (decisão 48): gerar murais de uma ou várias áreas.
 ///
-/// A folha "Gerar murais" escolhe de 1 a 3 áreas (ou "Meu ano": todas as áreas com meta ativa), quantos
+/// A folha "Gerar murais" escolhe 1 ou mais áreas (decisão 50; ou "Meu ano": todas as áreas com meta ativa), quantos
 /// ("3 murais" ou "Usar todas as minhas fotos", até 12) e o formato (automático, 4, 6 ou 9).
 ///
 /// Regras (a 47 continua valendo para todo o resto):
@@ -48,10 +48,14 @@ public enum BoardGeneration {
         /// As frases de cada área, em ordem de preferência.
         public var affirmations: [LifeArea: [String]]
         public var seed: UInt64
+        /// Item 64 (o primeiro mural do onboarding): o 1º mural é de 9 e se enche em ordem: as fotos dela da 1ª
+        /// área, depois as da 2ª e da 3ª, e só então o pacote (na mesma ordem de áreas).
+        public var firstBoardInOrder: Bool
 
         public init(areas: [LifeArea], count: Count = .three, layout: LayoutChoice = .automatic, goals: [Goal],
                     source: SubthemeCatalog, existingBoards: [Board], today: DayKey,
-                    affirmations: [LifeArea: [String]] = [:], seed: UInt64) {
+                    affirmations: [LifeArea: [String]] = [:], seed: UInt64, firstBoardInOrder: Bool = false) {
+            self.firstBoardInOrder = firstBoardInOrder
             self.areas = areas
             self.count = count
             self.layout = layout
@@ -68,6 +72,14 @@ public enum BoardGeneration {
         public var boards: [Board]
         /// As áreas pedidas que ficaram sem foto (com "Só as minhas fotos"): nenhum mural usa essas áreas.
         public var areasWithoutPhotos: [LifeArea]
+        /// Item 71: nenhum mural saiu porque as áreas têm menos de 4 fotos; quantas faltam para o menor (0: não faltou).
+        public var missingPhotos: Int
+
+        public init(boards: [Board], areasWithoutPhotos: [LifeArea], missingPhotos: Int = 0) {
+            self.boards = boards
+            self.areasWithoutPhotos = areasWithoutPhotos
+            self.missingPhotos = missingPhotos
+        }
     }
 
     /// "Meu ano": as áreas que têm meta ativa, na ordem das metas.
@@ -112,7 +124,6 @@ public enum BoardGeneration {
             pack[area] = random.shuffled(top.filter { !inBoards.contains($0) }) + random.shuffled(rest.filter { !inBoards.contains($0) })
                 + random.shuffled(top.filter { inBoards.contains($0) }) + random.shuffled(rest.filter { inBoards.contains($0) })
         }
-        let repeats = request.source.repeatsToFill
         let usable = areas.filter { !(mineFresh[$0] ?? []).isEmpty || !(mineUsed[$0] ?? []).isEmpty || !(pack[$0] ?? []).isEmpty }
         let without = areas.filter { !usable.contains($0) }
         guard !usable.isEmpty else { return Outcome(boards: [], areasWithoutPhotos: without) }
@@ -125,6 +136,7 @@ public enum BoardGeneration {
         var packNow = Set<String>()                // fotos do pacote já postas nos murais novos
         var phraseIndex: [LifeArea: Int] = [:]
         var boards: [Board] = []
+        var shortBy = 0
         for (i, layout) in layouts.enumerated() {
             var group = groups[i]
             // A frase alterna entre as áreas: a do mural i fica em 1º.
@@ -159,9 +171,26 @@ public enum BoardGeneration {
                 }
                 return nil
             }
+            let inOrder = i == 0 && request.firstBoardInOrder
+            if inOrder {
+                // Item 64: as fotos dela, área por área na ordem; depois o pacote, na mesma ordem.
+                let order = groups[0]
+                var flat: [PhotoRef] = []
+                let sources: [(LifeArea) -> [String]] = [{ mineFresh[$0] ?? [] }, { mineUsed[$0] ?? [] }, { pack[$0] ?? [] }]
+                for source in sources {
+                    for area in order {
+                        for id in source(area) where flat.count < layout.photoCount && !inThis.contains(id) {
+                            let ref = PhotoRef(id: id, area: area)
+                            flat.append(ref)
+                            mark(ref)
+                        }
+                    }
+                }
+                chosen = [flat] + Array(repeating: [], count: max(0, group.count - 1))
+            }
             // Cada área enche a sua parte; o que faltar vai para as outras áreas do mural.
             var missing = 0
-            for (a, count) in slots.enumerated() {
+            for (a, count) in slots.enumerated() where !inOrder {
                 for _ in 0..<count {
                     guard let ref = pick(a) else { missing += 1; continue }
                     chosen[a].append(ref)
@@ -169,7 +198,7 @@ public enum BoardGeneration {
                 }
             }
             var a = 0, tries = 0
-            while missing > 0 && tries < group.count {
+            while !inOrder && missing > 0 && tries < group.count {
                 if let ref = pick(a % group.count) {
                     chosen[a % group.count].append(ref)
                     mark(ref)
@@ -189,14 +218,13 @@ public enum BoardGeneration {
             }
             var finalLayout = layout
             if photos.count < layout.photoCount {
-                if repeats, !photos.isEmpty {
-                    // "Só as minhas fotos": repete as que há.
-                    let base = photos
-                    while photos.count < layout.photoCount { photos.append(base[photos.count % base.count]) }
-                } else if let smaller = BoardLayout.allCases.sorted(by: >).first(where: { $0.photoCount <= photos.count }) {
+                // Item 71 (decisão 51): nunca repete. Com poucas fotos, o formato menor que cabe (9, 6, 4); com
+                // menos de 4, o mural não é criado (a tela diz quantas faltam: `Outcome.missingPhotos`).
+                if let smaller = BoardLayout.allCases.sorted(by: >).first(where: { $0.photoCount <= photos.count }) {
                     finalLayout = smaller
                     photos = Array(photos.prefix(smaller.photoCount))
                 } else {
+                    shortBy = max(shortBy, BoardLayout.four.photoCount - photos.count)
                     continue
                 }
             }
@@ -210,7 +238,7 @@ public enum BoardGeneration {
                                 affirmation: phrases.isEmpty ? nil : phrases[k % phrases.count],
                                 createdOn: request.today, areas: usedAreas.isEmpty ? [phraseArea] : usedAreas))
         }
-        return Outcome(boards: boards, areasWithoutPhotos: without)
+        return Outcome(boards: boards, areasWithoutPhotos: without, missingPhotos: boards.isEmpty ? shortBy : 0)
     }
 
     /// Os formatos dos murais.
@@ -222,7 +250,9 @@ public enum BoardGeneration {
         let fixed: BoardLayout? = { if case .fixed(let l) = request.layout { return l } else { return nil } }()
         switch request.count {
         case .three:
-            return (0..<3).map { fixed ?? automaticLayouts[$0] }
+            // O primeiro mural do onboarding é o maior (item 64).
+            let automatic: [BoardLayout] = request.firstBoardInOrder ? [.nine, .six, .four] : automaticLayouts
+            return (0..<3).map { fixed ?? automatic[$0] }
         case .allMyPhotos:
             // A mesma foto pode valer em 2 áreas (2ª área): conta uma vez.
             let fresh = Set(areas.flatMap { mineFresh[$0] ?? [] })

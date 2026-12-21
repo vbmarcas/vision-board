@@ -42,6 +42,7 @@ struct WeeklyReviewFlow: View {
             .frame(height: 44)
         }
         .animation(.easeInOut(duration: 0.25), value: step)
+        .keyboardOKBar()
     }
 
     @ViewBuilder

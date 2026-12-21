@@ -93,14 +93,15 @@ public struct ImagePack: Sendable, Equatable {
     /// Manifest ausente ou ilegível vira pacote vazio (os murais seguem com os gradientes, sem erro).
     public static func decode(_ data: Data) -> ImagePack {
         let decoder = JSONDecoder()
-        if let list = try? decoder.decode([ImagePackItem].self, from: data) { return ImagePack(items: list) }
+        // Item 72a: as fotos que mudaram de área (PackRetag) já entram com a área nova.
+        if let list = try? decoder.decode([ImagePackItem].self, from: data) { return ImagePack(items: PackRetag.apply(list)) }
         struct Wrapped: Decodable {
             var itens: [ImagePackItem]?
             var fotos: [ImagePackItem]?
             var items: [ImagePackItem]?
         }
         if let wrapped = try? decoder.decode(Wrapped.self, from: data) {
-            return ImagePack(items: wrapped.itens ?? wrapped.fotos ?? wrapped.items ?? [])
+            return ImagePack(items: PackRetag.apply(wrapped.itens ?? wrapped.fotos ?? wrapped.items ?? []))
         }
         return .empty
     }
@@ -120,7 +121,10 @@ public struct ImagePack: Sendable, Equatable {
         var map: [String: [String]] = [:]
         for sub in ImageSubthemes.all {
             let pack = photoIDs(subtheme: sub.id)
-            map[sub.id] = pack.isEmpty ? (fallback.photosBySubtheme[sub.id] ?? []) : pack
+            // Item 72a: subtema sem foto própria, mas com fotos emprestadas no pacote, fica vazio aqui; o
+            // empréstimo entra no catálogo (`ImageSubthemes.withStandIns`) no lugar do gradiente.
+            let borrows = (ImageSubthemes.standIns[sub.id] ?? []).contains { !photoIDs(subtheme: $0).isEmpty }
+            map[sub.id] = !pack.isEmpty ? pack : borrows ? [] : (fallback.photosBySubtheme[sub.id] ?? [])
         }
         return SubthemeCatalog(map, userPhotosByArea: fallback.userPhotosByArea)
     }
@@ -251,11 +255,24 @@ extension Array where Element == UserPhoto {
     /// Os ids das fotos dela por área: primeiro as que são da área, depois as que têm a área como 2ª.
     public func photoIDsByArea() -> [LifeArea: [String]] {
         var result: [LifeArea: [String]] = [:]
-        for photo in self { if let area = photo.area { result[area, default: []].append(photo.photoID) } }
-        for photo in self where photo.area != nil {
+        let photos = distinctImages
+        for photo in photos { if let area = photo.area { result[area, default: []].append(photo.photoID) } }
+        for photo in photos where photo.area != nil {
             if let second = photo.secondaryArea, second != photo.area { result[second, default: []].append(photo.photoID) }
         }
         return result
+    }
+}
+
+extension Array where Element == UserPhoto {
+    /// Uma por imagem (item 71): a mesma imagem trazida 2 vezes, com ids diferentes (o mesmo `sourceHash`), conta
+    /// uma vez só, a primeira. Assim ela nunca aparece 2 vezes no mesmo mural.
+    public var distinctImages: [UserPhoto] {
+        var seen = Set<String>()
+        return filter { photo in
+            guard let hash = photo.sourceHash, !hash.isEmpty else { return true }
+            return seen.insert(hash).inserted
+        }
     }
 }
 
@@ -296,11 +313,8 @@ public enum UserPhotoBoards {
             for index in board.photos.indices where board.photos[index].id == photoID {
                 let area = board.photos[index].area
                 let inBoard = Set(board.photos.map(\.id))
-                var candidates = catalog.photos(in: area).map(\.id).filter { !inBoard.contains($0) && $0 != photoID }
-                // "Só as minhas fotos": sem foto nova para o quadro, repete uma das que já estão no mural.
-                if candidates.isEmpty && catalog.repeatsToFill {
-                    candidates = catalog.photos(in: area).map(\.id).filter { $0 != photoID }
-                }
+                let candidates = catalog.photos(in: area).map(\.id).filter { !inBoard.contains($0) && $0 != photoID }
+                // Item 71 (decisão 51): nunca repete uma foto do mural. Sem outra foto, o quadro fica como está.
                 guard !candidates.isEmpty else { continue }
                 let pick = candidates[Int(StableHash.fnv1a("\(board.id.uuidString)|\(index)|\(photoID)") % UInt64(candidates.count))]
                 board.photos[index] = PhotoRef(id: pick, area: area)

@@ -22,6 +22,7 @@ enum Palette {
         case .healthAndBody: Color(hex: 0x7FA37A)
         case .finances: Color(hex: 0x5E8C9A)
         case .career: Color(hex: 0x8A8478)
+        case .studies: Color(hex: 0xA48C6A)
         case .love: Color(hex: 0xC58B8B)
         case .family: Color(hex: 0xC9A774)
         case .spirituality: Color(hex: 0x9A93B8)

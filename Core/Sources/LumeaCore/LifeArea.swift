@@ -1,6 +1,6 @@
 import Foundation
 
-/// As 10 áreas da vida (decisão 29).
+/// As 11 áreas da vida (decisão 29; Estudos entrou no item 72a, decisão 52).
 ///
 /// O `rawValue` é **identidade**: fica salvo nos dados da pessoa e no catálogo de fotos.
 /// Nunca renomear um `rawValue`; para mudar o que a pessoa lê, mude só `name`.
@@ -8,6 +8,8 @@ public enum LifeArea: String, CaseIterable, Codable, Sendable, Hashable, Compara
     case healthAndBody = "health_body"
     case finances = "finances"
     case career = "career"
+    /// Item 72a (decisão 52): idiomas, leitura, cursos, faculdade, provas e concursos. Logo depois de Carreira.
+    case studies = "studies"
     case love = "love"
     case family = "family"
     case spirituality = "spirituality"
@@ -22,6 +24,7 @@ public enum LifeArea: String, CaseIterable, Codable, Sendable, Hashable, Compara
         case .healthAndBody: LocalizedText(ptBR: "Saúde e corpo", en: "Health and body")
         case .finances: LocalizedText(ptBR: "Finanças", en: "Finances")
         case .career: LocalizedText(ptBR: "Carreira", en: "Career")
+        case .studies: LocalizedText(ptBR: "Estudos", en: "Studies")
         case .love: LocalizedText(ptBR: "Amor", en: "Love")
         case .family: LocalizedText(ptBR: "Família", en: "Family")
         case .spirituality: LocalizedText(ptBR: "Espiritualidade", en: "Spirituality")
@@ -38,6 +41,7 @@ public enum LifeArea: String, CaseIterable, Codable, Sendable, Hashable, Compara
         case .healthAndBody: LocalizedText(ptBR: "Corpo", en: "Body")
         case .finances: LocalizedText(ptBR: "Finanças", en: "Money")
         case .career: LocalizedText(ptBR: "Carreira", en: "Career")
+        case .studies: LocalizedText(ptBR: "Estudos", en: "Studies")
         case .love: LocalizedText(ptBR: "Amor", en: "Love")
         case .family: LocalizedText(ptBR: "Família", en: "Family")
         case .spirituality: LocalizedText(ptBR: "Espírito", en: "Spirit")
@@ -52,4 +56,8 @@ public enum LifeArea: String, CaseIterable, Codable, Sendable, Hashable, Compara
     public var order: Int { LifeArea.allCases.firstIndex(of: self)! }
 
     public static func < (lhs: LifeArea, rhs: LifeArea) -> Bool { lhs.order < rhs.order }
+
+    /// Áreas que entraram depois do arquivo de vetores do SigLIP (`areas_siglip.json`). Sem vetor, a área usa só
+    /// as palavras, o texto da foto e a Vision; o arquivo sem ela continua valendo para as outras.
+    public static let withoutVectorYet: Set<LifeArea> = [.studies]
 }

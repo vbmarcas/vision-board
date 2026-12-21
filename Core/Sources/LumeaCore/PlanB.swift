@@ -75,6 +75,14 @@ public enum AffirmationLibrary {
             t("Eu guardo com carinho para a minha próxima viagem.", "I save with care for my next trip."),
             t("O mundo é grande e eu tenho curiosidade por ele.", "The world is wide, and I am curious about it."),
         ],
+        .studies: [
+            // As do Redator (afirmacoes.json, Estudos).
+            t("Eu estudo com calma e constância.", "I study with calm and consistency."),
+            t("Eu aprendo no meu ritmo.", "I learn at my own pace."),
+            t("Cada passo de estudo conta.", "Every step of study counts."),
+            t("Eu confio na minha capacidade de aprender.", "I trust my ability to learn."),
+            t("Errar faz parte de aprender.", "Making mistakes is part of learning."),
+        ],
         .personalGrowth: [
             t("Eu aprendo algo novo a cada dia.", "I learn something new every day."),
             t("Eu cumpro as promessas que faço a mim.", "I keep the promises I make to myself."),
@@ -128,6 +136,9 @@ public enum PlanTemplates {
         .travel: Template(habits: [(t("Guardar para a viagem", "Save for the trip"), .monthly, 1),
                                    (t("Pesquisar o destino", "Research your destination"), .weekly, 1)],
                           task: (t("Conferir os documentos da viagem", "Check your travel documents"), 30)),
+        .studies: Template(habits: [(t("Estudar 30 minutos", "Study for 30 minutes"), .weekly, 3),
+                                    (t("Revisar o que aprendi na semana", "Review what I learned this week"), .weekly, 1)],
+                           task: (t("Montar um calendário de estudos", "Build a study calendar"), 7)),
         .personalGrowth: Template(habits: [(t("Ler 15 minutos", "Read for 15 minutes"), .daily, 1),
                                            (t("Revisar o dia antes de dormir", "Reflect on your day before bed"), .daily, 1)],
                                   task: (t("Escolher um curso ou um livro", "Choose a course or a book"), 7)),

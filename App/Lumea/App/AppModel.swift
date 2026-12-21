@@ -141,7 +141,6 @@ final class AppModel {
         // Na 1ª abertura a loja ainda não começou; o `start()` cuida dela logo depois.
         if subscriptions.status != nil { await subscriptions.refresh() }
         await refreshReminders()
-        await saveBoardToAlbum()
         // Por último: as fotos novas do álbum ligado podem levar alguns segundos e não atrasam o resto.
         await syncLinkedAlbum()
         // Rodada 6b, item 47: uma vez depois da atualização, organiza as fotos sem área e conserta os murais.
@@ -172,6 +171,7 @@ final class AppModel {
     func refreshPermissions() async {
         remindersStatus = await Reminders.status()
         photosStatus = PhotoAlbum.status
+        if !isDemo { lockAlbumCount = PhotoAlbum.mirroredCount }
     }
 
     var remindersRefused: Bool { remindersStatus == .denied }
@@ -192,12 +192,31 @@ final class AppModel {
         await refreshReminders()
     }
 
-    /// Depois da tela própria "Acesso às fotos": o aviso do sistema, e o mural de hoje no álbum.
-    func askPhotos() async {
-        guard !isDemo else { return }
-        _ = await PhotoAlbum.requestAccess()
+    // MARK: Álbum Lumea (item 70, decisão 51)
+
+    /// Quantos murais o álbum Lumea tem (`nil`: o álbum não existe ou não há acesso total). A aba Murais usa isto
+    /// para dizer a verdade: "Álbum Lumea · N murais" ou "Tela de bloqueio · Configurar", nunca "ativa".
+    private(set) var lockAlbumCount: Int?
+
+    /// "Criar o álbum Lumea no Fotos" (guia da tela de bloqueio e tela 16 do onboarding).
+    func createLockAlbum() async -> PhotoAlbum.CreateOutcome {
+        guard !isDemo else { return .created(rotationPool.count) }
+        let outcome = await PhotoAlbum.createAlbum(boards: rotationPool)
         await refreshPermissions()
-        await saveBoardToAlbum()
+        if case .created(let count) = outcome { lockAlbumCount = count }
+        return outcome
+    }
+
+    /// O álbum fica igual aos murais da troca do dia. Junta as mudanças: roda quando o app vai para o segundo plano.
+    func mirrorLockAlbum() async {
+        guard !isDemo, lockAlbumCount != nil || PhotoAlbum.mirroredCount != nil else { return }
+        lockAlbumCount = await PhotoAlbum.mirror(boards: rotationPool)
+    }
+
+    /// Sem acesso total: "Salvar os murais no Fotos", todos de uma vez. Devolve quantos gravou (`nil`: sem acesso).
+    func saveBoardsToPhotos() async -> Int? {
+        guard !isDemo else { return rotationPool.count }
+        return await PhotoAlbum.saveAllToLibrary(rotationPool)
     }
 
     func refreshReminders() async {
@@ -224,11 +243,6 @@ final class AppModel {
         snapshot.settings.notifications.times = times
         save()
         Task { await refreshReminders() }
-    }
-
-    private func saveBoardToAlbum() async {
-        guard !isDemo, let board = todayBoard else { return }
-        _ = await PhotoAlbum.saveBoardOfTheDay(board, day: today)
     }
 
     /// Link de um widget (`lumea://murais`, `lumea://metas`).
@@ -417,7 +431,6 @@ final class AppModel {
         recordTodayBoard()
         save()
         publishForWidgets()
-        Task { await saveBoardToAlbum() }
     }
 
     /// O nome das áreas do mural ("Viagens + Carreira").
@@ -441,13 +454,15 @@ final class AppModel {
         var ids: [UUID]
         /// As áreas pedidas sem nenhuma foto (com "Só as minhas fotos").
         var areasWithoutPhotos: [LifeArea]
+        /// Item 71: nenhum mural saiu por ter menos de 4 fotos dela; quantas faltam.
+        var missingPhotos: Int = 0
     }
 
-    /// "Gerar murais" (rodada 7a, item 53): de 1 a 3 áreas (ou "Meu ano"), "3 murais" ou "Usar todas as minhas
+    /// "Gerar murais" (rodada 7a, item 53): 1 ou mais áreas (decisão 50; ou "Meu ano"), "3 murais" ou "Usar todas as minhas
     /// fotos", e o formato. Os murais novos entram na reserva do dia e vêm primeiro na aba Murais.
     @discardableResult
     func generateBoards(areas: [LifeArea], count: BoardGeneration.Count = .three,
-                        layout: BoardGeneration.LayoutChoice = .automatic) -> GenerationResult {
+                        layout: BoardGeneration.LayoutChoice = .automatic, firstBoardInOrder: Bool = false) -> GenerationResult {
         guard !isDemo, !areas.isEmpty else { return GenerationResult(ids: [], areasWithoutPhotos: []) }
         var phrases: [LifeArea: [String]] = [:]
         for area in areas {
@@ -460,7 +475,8 @@ final class AppModel {
         let seed = StableHash.fnv1a("lumea.gerar.\(today.dayNumber).\(snapshot.boards.count).\(Date().timeIntervalSince1970)")
         let outcome = BoardGeneration.generate(BoardGeneration.Request(
             areas: areas, count: count, layout: layout, goals: snapshot.goals, source: catalog,
-            existingBoards: snapshot.boards, today: today, affirmations: phrases, seed: seed))
+            existingBoards: snapshot.boards, today: today, affirmations: phrases, seed: seed,
+            firstBoardInOrder: firstBoardInOrder))
         let existing = Set(snapshot.boards.map(\.id))
         let added = outcome.boards.filter { !existing.contains($0.id) }
         if !added.isEmpty {
@@ -470,7 +486,8 @@ final class AppModel {
             save()
             Task { await refreshReminders() }
         }
-        return GenerationResult(ids: added.map(\.id), areasWithoutPhotos: outcome.areasWithoutPhotos)
+        return GenerationResult(ids: added.map(\.id), areasWithoutPhotos: outcome.areasWithoutPhotos,
+                                missingPhotos: outcome.missingPhotos)
     }
 
     /// "Meu ano": as áreas com meta ativa.
@@ -528,7 +545,6 @@ final class AppModel {
         remountForMyPhotos()
         save()
         publishForWidgets()
-        Task { await saveBoardToAlbum() }
         return true
     }
 
@@ -834,7 +850,6 @@ final class AppModel {
         snapshot.boards = UserPhotoBoards.place(photos, in: snapshot.boards)
         remountForMyPhotos()
         save()
-        Task { await saveBoardToAlbum() }
     }
 
     /// Troca a área de uma foto: sai dos murais da área antiga e entra nos da nova.
@@ -981,11 +996,24 @@ final class AppModel {
         if !isDemo { save() }
     }
 
-    /// 7 · As fotos escolhidas no seletor. Escolher de novo troca as da vez anterior.
+    /// 7 · As fotos escolhidas (o álbum inteiro ou uma a uma). Escolher de novo troca as da vez anterior.
+    /// Item 64: tudo de uma vez (um álbum pode ter 300 fotos; antes era uma gravação por foto).
     func replaceOnboardingPhotos(_ previous: [UUID], with drafts: [PhotoDraft]) {
         guard !isDemo else { return }
-        for id in previous where snapshot.userPhotos.contains(where: { $0.id == id }) { removeUserPhoto(id) }
-        addUserPhotos(drafts)
+        let gone = Set(previous).intersection(snapshot.userPhotos.map(\.id))
+        if !gone.isEmpty {
+            snapshot.userPhotos.removeAll { gone.contains($0.id) }
+            var vectors = photoVectors
+            let hadVectors = gone.contains { vectors[$0] != nil }
+            let fallback = catalog.fullCatalog(includingFaith: catalog.allowsFaith(for: snapshot.goals))
+            for id in gone {
+                vectors[id] = nil
+                snapshot.boards = UserPhotoBoards.remove(PhotoSource.userPhotoID(id), from: snapshot.boards, catalog: fallback)
+                UserPhotoFiles.delete(id)
+            }
+            if hadVectors { photoVectors = vectors }
+        }
+        if drafts.isEmpty { save() } else { addUserPhotos(drafts) }
     }
 
     /// 8 · Montando: a meta da 1ª área (quando ela escreveu o sonho) e os murais das áreas em foco, já com as
@@ -1008,7 +1036,8 @@ final class AppModel {
             snapshot.goals.append(goal)
             answers.goalID = goal.id
         }
-        var ids = generateBoards(areas: answers.areas).ids
+        // Item 64: o 1º mural com as fotos dela da área principal, depois da 2ª e da 3ª, e só então o pacote.
+        var ids = generateBoards(areas: answers.areas, firstBoardInOrder: true).ids
         if ids.isEmpty {
             // Nunca fica sem mural: o motor antigo, com as metas e a 1ª área.
             let boards = makeBoards(goals: snapshot.goals, focus: answers.mainArea, quantity: 3, seed: 11)

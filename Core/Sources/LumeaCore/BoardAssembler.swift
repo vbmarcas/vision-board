@@ -90,15 +90,12 @@ public enum BoardAssembler {
             let ordered = rng.shuffled(mineFresh) + rng.shuffled(mineUsed) + rng.shuffled(fresh) + rng.shuffled(used)
             if !ordered.isEmpty { available[area] = ordered }
         }
-        // "Só as minhas fotos" (rodada 6b): com menos fotos que o mural pede, cada área repete as suas até
-        // completar o layout pedido (o mural nunca sai menor nem falha por isso).
-        if request.catalog.repeatsToFill {
-            let n = request.layout.photoCount
-            if available.values.reduce(0, { $0 + $1.count }) < n {
-                for (area, list) in available where list.count < n {
-                    available[area] = (0..<n).map { list[$0 % list.count] }
-                }
-            }
+        // Item 71 (decisão 51): nunca a mesma foto 2 vezes no mural. A foto com 2ª área está nas 2 listas: fica só
+        // na 1ª área (em ordem) que a tem. Com poucas fotos, o mural sai menor (9, 6, 4), também no "Só as minhas".
+        var listed = Set<String>()
+        for area in available.keys.sorted() {
+            let unique = (available[area] ?? []).filter { listed.insert($0.id).inserted }
+            available[area] = unique.isEmpty ? nil : unique
         }
         let capacity = available.values.reduce(0) { $0 + $1.count }
 

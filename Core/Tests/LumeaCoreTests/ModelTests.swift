@@ -4,7 +4,7 @@ import XCTest
 final class LifeAreaTests: XCTestCase {
     func testDezAreasNaOrdemDaDecisao29() {
         XCTAssertEqual(LifeArea.allCases.map(\.name.ptBR), [
-            "Saúde e corpo", "Finanças", "Carreira", "Amor", "Família",
+            "Saúde e corpo", "Finanças", "Carreira", "Estudos", "Amor", "Família",
             "Espiritualidade", "Casa", "Viagens", "Desenvolvimento pessoal", "Lazer",
         ])
     }
@@ -20,7 +20,7 @@ final class LifeAreaTests: XCTestCase {
     /// Os ids ficam salvos nos dados da pessoa: este teste trava a identidade.
     func testIdsSalvosNaoMudam() {
         XCTAssertEqual(LifeArea.allCases.map(\.rawValue), [
-            "health_body", "finances", "career", "love", "family",
+            "health_body", "finances", "career", "studies", "love", "family",
             "spirituality", "home", "travel", "personal_growth", "leisure",
         ])
     }

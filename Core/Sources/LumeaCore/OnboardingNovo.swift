@@ -9,7 +9,7 @@ import Foundation
 public enum OnboardingScreen: String, Codable, CaseIterable, Sendable {
     /// 1 · Boas-vindas, com "Já tenho conta".
     case welcome
-    /// 2 · As áreas em foco (1 a 3).
+    /// 2 · As áreas em foco (1 ou mais; decisão 50).
     case areas
     /// 2b · Imagens de fé nos murais. Só com Espiritualidade marcada.
     case faith
@@ -50,14 +50,58 @@ public enum OnboardingObstacle: String, Codable, CaseIterable, Sendable {
     case time, forget, motivation, whereToStart, other
 }
 
-/// 6 · O que ela já tentou. "Nada ainda" não vai junto com as outras.
+/// 6 · O que ela já tentou, na ordem da tela (item 66). "Nada ainda" não vai junto com as outras.
+/// O antigo "Pinterest" saiu da lista: uma resposta antiga com ele é lida como "Apps de metas".
 public enum OnboardingTried: String, Codable, CaseIterable, Sendable {
-    case lists, goalApps, paperBoard, pinterest, nothing
+    case lists, goalApps, planner, journal, paperBoard, reminders, nothing
+
+    public init(from decoder: Decoder) throws {
+        let raw = try decoder.singleValueContainer().decode(String.self)
+        if raw == "pinterest" { self = .goalApps; return }
+        guard let value = Self(rawValue: raw) else {
+            throw DecodingError.dataCorrupted(.init(codingPath: decoder.codingPath, debugDescription: raw))
+        }
+        self = value
+    }
+}
+
+/// 3 · As ideias do sonho ligam e desligam (item 63): as ligadas entram no texto separadas por ", ",
+/// sem apagar o que ela escreveu; tocar de novo tira a ideia do texto.
+public enum DreamIdeaText {
+    /// O chip fica marcado quando o texto contém a ideia (sem diferença de maiúscula).
+    public static func contains(_ idea: String, in text: String) -> Bool {
+        let idea = idea.trimmingCharacters(in: .whitespaces)
+        return !idea.isEmpty && text.range(of: idea, options: .caseInsensitive) != nil
+    }
+
+    /// Liga ou desliga a ideia no texto.
+    public static func toggle(_ idea: String, in text: String) -> String {
+        let idea = idea.trimmingCharacters(in: .whitespaces)
+        guard !idea.isEmpty else { return text }
+        if let range = text.range(of: idea, options: .caseInsensitive) {
+            var before = String(text[..<range.lowerBound]).trimmingCharacters(in: .whitespaces)
+            var after = String(text[range.upperBound...]).trimmingCharacters(in: .whitespaces)
+            // Tira também a vírgula que a separava: a de antes ou, se não houver, a de depois.
+            if before.hasSuffix(",") {
+                before = String(before.dropLast()).trimmingCharacters(in: .whitespaces)
+            } else if after.hasPrefix(",") {
+                after = String(after.dropFirst()).trimmingCharacters(in: .whitespaces)
+            }
+            // A emenda: colada na vírgula que sobrou, ou com um espaço só.
+            let joint = before.isEmpty || after.isEmpty || after.hasPrefix(",") || after.hasPrefix(".") ? "" : " "
+            let rest = after.hasPrefix(",") && before.isEmpty
+                ? String(after.dropFirst()).trimmingCharacters(in: .whitespaces) : after
+            return (before + joint + rest).trimmingCharacters(in: .whitespacesAndNewlines)
+        }
+        var base = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        while base.hasSuffix(",") { base = String(base.dropLast()).trimmingCharacters(in: .whitespaces) }
+        return base.isEmpty ? idea : base + ", " + idea
+    }
 }
 
 /// As respostas do onboarding. Cada uma é salva na hora, junto com a tela em que ela está.
 public struct OnboardingAnswers: Codable, Equatable, Sendable {
-    /// As áreas em foco, na ordem em que ela tocou (a 1ª é a do sonho). De 1 a 3.
+    /// As áreas em foco, na ordem em que ela tocou (a 1ª é a do sonho e a do primeiro mural). Sem teto (decisão 50).
     public var areas: [LifeArea]
     /// Imagens de fé nos murais (decisão 26). `nil`: ainda não respondeu.
     public var faithImages: Bool?
@@ -67,8 +111,12 @@ public struct OnboardingAnswers: Codable, Equatable, Sendable {
     /// 4 · "Outro", com as palavras dela (opcional). Some quando ela desmarca "Outro".
     public var obstacleOther: String?
     public var tried: [OnboardingTried]
-    /// As fotos dela escolhidas na tela 7 (já guardadas como `UserPhoto`).
+    /// As fotos dela escolhidas na tela 7 (já guardadas como `UserPhoto`): as do álbum inteiro ou as uma a uma.
     public var photoIDs: [UUID]
+    /// Item 64: o nome do álbum trazido inteiro na tela 7; `nil` quando ela escolheu uma a uma.
+    public var albumTitle: String?
+    /// Item 71: "Nos seus murais", quando ela tocou numa opção (sem toque, vale a sugerida pelo número de fotos).
+    public var boardPhotos: BoardPhotoChoice?
     /// A meta criada no "montando", para trocar se ela voltar e montar de novo.
     public var goalID: UUID?
     /// Os murais criados no "montando".
@@ -87,12 +135,11 @@ public struct OnboardingAnswers: Codable, Equatable, Sendable {
     public var reminderStepDone: Bool
     public var lockStepDone: Bool
 
-    public static let maxAreas = 3
     public static let maxPhotos = 9
 
     public init(areas: [LifeArea] = [], faithImages: Bool? = nil, dream: String? = nil,
                 obstacles: [OnboardingObstacle] = [], obstacleOther: String? = nil, tried: [OnboardingTried] = [],
-                photoIDs: [UUID] = [],
+                photoIDs: [UUID] = [], albumTitle: String? = nil, boardPhotos: BoardPhotoChoice? = nil,
                 goalID: UUID? = nil, boardIDs: [UUID] = [], boardsReady: Bool = false, moreAreas: [LifeArea] = [],
                 committed: Bool? = nil, purchased: Bool = false, restoredAtWelcome: Bool = false,
                 reminderStepDone: Bool = false, lockStepDone: Bool = false) {
@@ -103,6 +150,8 @@ public struct OnboardingAnswers: Codable, Equatable, Sendable {
         self.obstacleOther = obstacleOther
         self.tried = tried
         self.photoIDs = photoIDs
+        self.albumTitle = albumTitle
+        self.boardPhotos = boardPhotos
         self.goalID = goalID
         self.boardIDs = boardIDs
         self.boardsReady = boardsReady
@@ -115,7 +164,8 @@ public struct OnboardingAnswers: Codable, Equatable, Sendable {
     }
 
     private enum CodingKeys: String, CodingKey {
-        case areas, faithImages, dream, obstacles, obstacleOther, tried, photoIDs, goalID, boardIDs, boardsReady, moreAreas
+        case areas, faithImages, dream, obstacles, obstacleOther, tried, photoIDs, albumTitle, boardPhotos, goalID, boardIDs, boardsReady
+        case moreAreas
         case committed, purchased, restoredAtWelcome, reminderStepDone, lockStepDone
     }
 
@@ -128,8 +178,10 @@ public struct OnboardingAnswers: Codable, Equatable, Sendable {
             dream: try? c.decodeIfPresent(String.self, forKey: .dream),
             obstacles: (try? c.decodeIfPresent([OnboardingObstacle].self, forKey: .obstacles)) ?? [],
             obstacleOther: try? c.decodeIfPresent(String.self, forKey: .obstacleOther),
-            tried: (try? c.decodeIfPresent([OnboardingTried].self, forKey: .tried)) ?? [],
+            tried: Self.unique((try? c.decodeIfPresent([OnboardingTried].self, forKey: .tried)) ?? []),
             photoIDs: (try? c.decodeIfPresent([UUID].self, forKey: .photoIDs)) ?? [],
+            albumTitle: try? c.decodeIfPresent(String.self, forKey: .albumTitle),
+            boardPhotos: try? c.decodeIfPresent(BoardPhotoChoice.self, forKey: .boardPhotos),
             goalID: try? c.decodeIfPresent(UUID.self, forKey: .goalID),
             boardIDs: (try? c.decodeIfPresent([UUID].self, forKey: .boardIDs)) ?? [],
             boardsReady: (try? c.decodeIfPresent(Bool.self, forKey: .boardsReady)) ?? false,
@@ -140,6 +192,13 @@ public struct OnboardingAnswers: Codable, Equatable, Sendable {
             reminderStepDone: (try? c.decodeIfPresent(Bool.self, forKey: .reminderStepDone)) ?? false,
             lockStepDone: (try? c.decodeIfPresent(Bool.self, forKey: .lockStepDone)) ?? false
         )
+    }
+
+    /// Sem repetir (um "pinterest" antigo e um "goalApps" viram um só).
+    private static func unique(_ list: [OnboardingTried]) -> [OnboardingTried] {
+        var result: [OnboardingTried] = []
+        for item in list where !result.contains(item) { result.append(item) }
+        return result
     }
 
     // MARK: Respostas
@@ -153,11 +212,11 @@ public struct OnboardingAnswers: Codable, Equatable, Sendable {
     /// A área do sonho e da meta: a 1ª que ela tocou.
     public var mainArea: LifeArea? { areas.first }
 
-    /// Liga ou desliga uma área (no máximo 3). Sem Espiritualidade, a resposta da fé deixa de valer.
+    /// Liga ou desliga uma área (quantas ela quiser). Sem Espiritualidade, a resposta da fé deixa de valer.
     public mutating func toggleArea(_ area: LifeArea) {
         if let i = areas.firstIndex(of: area) {
             areas.remove(at: i)
-        } else if areas.count < Self.maxAreas {
+        } else {
             areas.append(area)
             moreAreas.removeAll { $0 == area }
         }
@@ -281,7 +340,7 @@ public enum OnboardingPath {
     /// O "Continuar" acende? Nas telas de escolha, só com uma resposta.
     public static func canContinue(_ screen: OnboardingScreen, _ answers: OnboardingAnswers) -> Bool {
         switch screen {
-        case .areas: (1...OnboardingAnswers.maxAreas).contains(answers.areas.count)
+        case .areas: !answers.areas.isEmpty
         case .faith: answers.faithImages != nil
         case .today: !answers.obstacles.isEmpty
         case .tried: !answers.tried.isEmpty

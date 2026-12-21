@@ -89,13 +89,7 @@ struct GoalsView: View {
             .environment(model)
         }
         .fullScreenCover(isPresented: $showReview) { WeeklyReviewFlow().environment(model) }
-        .sheet(isPresented: $goalLimit) {
-            FreeLimitSheet(kind: .goals, onPlans: {
-                goalLimit = false
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { paywall = .newGoal }
-            })
-            .environment(model)
-        }
+        .freeLimitFlow(isPresented: $goalLimit, kind: .goals) { paywall = .newGoal }
         .fullScreenCover(item: $paywall) { reason in
             PaywallScreen(onClose: { paywall = nil }, onFree: { paywall = nil }, onStartTrial: {
                 paywall = nil
@@ -173,7 +167,7 @@ struct GoalRow: View {
 enum GoalArt {
     /// Imagem da meta: a 1ª foto do mural mais novo que tem a meta, senão um gradiente da área.
     static func key(for goal: Goal) -> String {
-        let byArea: [LifeArea: String] = [.finances: "sea", .healthAndBody: "sage", .spirituality: "mist", .career: "stone",
+        let byArea: [LifeArea: String] = [.finances: "sea", .healthAndBody: "sage", .spirituality: "mist", .career: "stone", .studies: "linen",
                                           .love: "rose", .family: "linen", .home: "olive", .travel: "lake",
                                           .personalGrowth: "dawn", .leisure: "sky"]
         return byArea[goal.area] ?? "sage"
@@ -272,13 +266,7 @@ struct GoalDetailView: View {
                 GenerateBoardsSheet(areas: [goal.area], onSeeBoards: { ids in seeInBoards(ids) })
                     .environment(model)
             }
-            .sheet(isPresented: $boardLimit) {
-                FreeLimitSheet(kind: .boards, onPlans: {
-                    boardLimit = false
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { showPaywall = true }
-                })
-                .environment(model)
-            }
+            .freeLimitFlow(isPresented: $boardLimit, kind: .boards) { showPaywall = true }
             .fullScreenCover(isPresented: $showPaywall) {
                 PaywallScreen(onClose: { showPaywall = false }, onFree: { showPaywall = false },
                               onStartTrial: { showPaywall = false })

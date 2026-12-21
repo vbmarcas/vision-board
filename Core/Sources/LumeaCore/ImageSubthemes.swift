@@ -31,6 +31,11 @@ public enum ImageSubthemes {
         s(.career, "stage", "Palco e reconhecimento", "Stage and recognition"),
         s(.career, "study", "Estudo e diploma", "Study and degree"),
         s(.career, "team", "Equipe e liderança", "Team and leadership"),
+        // Item 72a: os nomes do Redator (decisão 52). Até chegarem fotos próprias, usam as do pacote de leitura e estudo.
+        s(.studies, "languages", "Idiomas", "Languages"),
+        s(.studies, "reading", "Leitura", "Reading"),
+        s(.studies, "course", "Curso e faculdade", "Course and college"),
+        s(.studies, "exams", "Provas e concursos", "Exams"),
         s(.love, "couple", "Casal", "Couple"),
         s(.love, "romance", "Encontros", "Dates"),
         s(.love, "wedding", "Casamento", "Wedding"),
@@ -71,6 +76,31 @@ public enum ImageSubthemes {
 
     public static func subtheme(id: String) -> ImageSubtheme? { byID[id] }
 
+    /// Item 72a: subtema sem foto própria usa as de outro subtema parecido, para nenhum mural cair no gradiente.
+    /// - Estudos · idiomas e provas: ainda sem fotos (rodada 8); usam as de leitura e de curso.
+    /// - Carreira · estudo e Desenvolvimento pessoal · leitura: as fotos foram para Estudos (retag); usam as de lá.
+    /// - Estudos · leitura e curso: as de antes do retag, para um manifest antigo.
+    /// O empréstimo só vale para o subtema vazio e some sozinho quando ele ganha fotos.
+    public static let standIns: [String: [String]] = [
+        "studies.languages": ["studies.reading", "studies.course", "personal_growth.skills"],
+        "studies.exams": ["studies.course", "studies.reading"],
+        "studies.reading": ["personal_growth.reading"],
+        "studies.course": ["career.study"],
+        "career.study": ["studies.course"],
+        "personal_growth.reading": ["studies.reading"],
+    ]
+
+    /// As fotos do pacote por subtema, com as emprestadas onde o subtema ainda não tem nenhuma.
+    public static func withStandIns(_ photos: [String: [String]]) -> [String: [String]] {
+        var result = photos
+        for (id, sources) in standIns where (photos[id] ?? []).isEmpty {
+            var seen = Set<String>()
+            let borrowed = sources.flatMap { photos[$0] ?? [] }.filter { seen.insert($0).inserted }
+            if !borrowed.isEmpty { result[id] = borrowed }
+        }
+        return result
+    }
+
     /// Subtemas da área, na ordem do contrato. Sem `faith`, a não ser que a pessoa fale de fé.
     public static func of(_ area: LifeArea, includingFaith: Bool = false) -> [ImageSubtheme] {
         all.filter { $0.area == area && (includingFaith || !$0.needsFaithMention) }
@@ -99,7 +129,7 @@ public struct SubthemeCatalog: Sendable, Equatable {
 
     public init(_ photosBySubtheme: [String: [String]], userPhotosByArea: [LifeArea: [String]] = [:],
                 repeatsToFill: Bool = false, faithChoice: Bool? = nil) {
-        self.photosBySubtheme = photosBySubtheme
+        self.photosBySubtheme = ImageSubthemes.withStandIns(photosBySubtheme)
         self.userPhotosByArea = userPhotosByArea
         self.repeatsToFill = repeatsToFill
         self.faithChoice = faithChoice

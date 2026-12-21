@@ -49,6 +49,7 @@ struct NewGoalFlow: View {
             .frame(height: 44)
         }
         .animation(.easeInOut(duration: 0.25), value: state.step)
+        .keyboardOKBar()
         .task { await prepareDemoIfNeeded() }
     }
 
@@ -107,13 +108,15 @@ struct NewGoalDreamScreen: View {
 
     var body: some View {
         let empty = state.dream.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-        OnboardingPage {
+        // Rola: com o teclado aberto, o campo e o Continuar cabem mesmo no iPhone pequeno (item 62).
+        OnboardingPage(scrolls: true) {
             ScreenHeading(title: "Qual é o seu novo sonho?", subtitle: "Escreva do seu jeito. Uma frase basta.")
             TextField("", text: $state.dream, axis: .vertical)
                 .font(Typo.sans(16))
                 .foregroundStyle(Palette.ink)
                 .lineSpacing(5)
                 .lineLimit(3...6)
+                .returnClosesKeyboard($state.dream)
                 .padding(16)
                 .frame(minHeight: 120, alignment: .topLeading)
                 .background(Palette.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
@@ -259,6 +262,7 @@ struct NewGoalReviewScreen: View {
                     }
                     field("Meta", hint: nil) {
                         TextField("", text: goalBinding(\.text), axis: .vertical).lineLimit(2...4)
+                            .returnClosesKeyboard(goalBinding(\.text))
                     }
                     if !(state.goal?.plan.recurringActions.isEmpty ?? true) {
                         Text("Hábitos").capsLabel(12, color: Palette.muted)
@@ -330,6 +334,7 @@ struct NewGoalReviewScreen: View {
             TextField("", text: text, axis: .vertical)
                 .font(Typo.sans(15))
                 .foregroundStyle(Palette.ink)
+                .returnClosesKeyboard(text)
             Button(action: onRemove) {
                 Image(systemName: "minus.circle").font(.system(size: 18)).foregroundStyle(Palette.muted)
                     .frame(width: 44, height: 44)

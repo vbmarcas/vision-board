@@ -408,7 +408,8 @@ public struct AreaVectors: Sendable, Equatable {
         }
         let dimension = declared ?? phrases.first?.vector.values.count ?? 0
         guard dimension > 0, phrases.allSatisfy({ $0.vector.values.count == dimension }),
-              Set(phrases.map(\.area)).count == LifeArea.allCases.count else { return nil }
+              Set(phrases.map(\.area)).isSuperset(of: Set(LifeArea.allCases).subtracting(LifeArea.withoutVectorYet))
+        else { return nil }
         self.init(model: (object["modelo"] as? String) ?? (object["model"] as? String) ?? "",
                   dimension: dimension, limit: limit, margin: margin, phrases: phrases, topCount: k)
     }
