@@ -200,3 +200,19 @@ Fotos de verdade nos murais, fotos da própria pessoa (seletor sem permissão, �
   - editor, onboarding novo de 16 telas e modo de teste.
 - 308 testes do Core passam e uma revisão de compilação independente não achou erro.
 - Falta o Mac: converter o modelo, montar e instalar.
+
+## 21/12/2026 (2) · Correções do 1º teste no iPhone e desenho novo
+
+- **Rodada 7c pronta** (commit a3c1ffc):
+  - o teclado fecha em todos os campos, e as ideias do sonho aceitam várias;
+  - dá para trazer o álbum inteiro, e o app explica para que servem as fotos;
+  - acabou o limite de 3 áreas;
+  - "Nos seus murais" deixa escolher só as fotos dela, e nenhum mural repete foto;
+  - o álbum Lumea é criado de verdade no Fotos;
+  - entrou a área Estudos, com 30 fotos do pacote mudando de área;
+  - teve uma revisão geral de bugs.
+- **Pesquisas P4 a P6** (ciência das metas, apps de referência, áreas e fotos) viraram o desenho da rodada 8, num canvas privado: https://claude.ai/artifact/8tw8p94BvrQ6CBwPjn1HoM
+  - 4 abas: Hoje, Metas, Murais e Você;
+  - criar meta em 3 telas, com sugestões para marcar por frequência e um "Quando?" em cada hábito;
+  - 12 áreas.
+- **Esperando a Vanessa:** o OK para o desenho e para baixar umas 70 fotos novas do Pexels para as áreas novas.

@@ -47,3 +47,4 @@ node_modules/
 # Pastas locais do Claude Code: nunca no repositório (auditor-1, achado 16)
 .claude/worktrees/
 .claude/settings.local.json
+__pycache__/
