@@ -81,7 +81,7 @@ Sem número, sem estatística, sem fonte a citar.
 | Fichas | Listas de tarefas · Apps de metas · Mural de papel · Pinterest · Nada ainda | To-do lists · Goal apps · Paper board · Pinterest · Nothing yet |
 | Botão | Continuar | Continue |
 
-("Pinterest" só como ficha de resposta, sem destaque. [conferir] com o Auditor.)
+("Pinterest" só como ficha de resposta, sem logo nem destaque: uso descritivo, confirmado pelo Gerente.)
 
 ## 6b · Por que não deu (só se marcou algo além de "Nada ainda")
 
@@ -179,7 +179,7 @@ Mostra o texto da primeira resposta marcada, na ordem das fichas. Só leitura, s
 | Linha | Teste grátis por 7 dias. | Free for 7 days. |
 | Linha do tempo | Hoje: tudo liberado · Dia 5: lembramos que o teste acaba · Dia 7: cobrança de {preço anual}. Cancele antes, se quiser. | Today: everything unlocked · Day 5: we remind you the trial ends · Day 7: charge of {annual price}. Cancel before, if you like. |
 | Plano anual | Anual · 7 dias grátis · {preço por mês} por mês | Annual · 7 days free · {price per month} per month |
-| Selo | Mais escolhido | Most chosen |
+| Selo (no plano anual) | Economize {N}% | Save {N}% |
 | Plano mensal | Mensal · sem teste grátis | Monthly · no free trial |
 | Botão | Começar 7 dias grátis | Start 7 days free |
 | Saída | Continuar grátis | Continue free |
@@ -188,7 +188,7 @@ Mostra o texto da primeira resposta marcada, na ordem das fichas. Só leitura, s
 | Fechar (X) | Fechar | Close |
 | Preços não carregaram | Não foi possível carregar os preços agora. · Tentar de novo (botão de teste desligado até carregar) | We couldn't load the prices right now. · Try again |
 
-"Mais escolhido" só entra se for verdade para a loja; sem dado, trocar por "Melhor valor". [conferir]
+O selo "Economize {N}%" é calculado pelo app: preço anual contra 12 mensais, com os preços vindos do StoreKit. Se o preço não carregar, o selo não aparece. Não usar "Mais escolhido" nem "Melhor valor" (sem venda que prove).
 
 ## 15 · Parabéns (só depois de uma compra)
 
