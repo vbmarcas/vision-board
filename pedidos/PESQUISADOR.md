@@ -6,7 +6,7 @@ Este arquivo é a verdade do momento.
 - Se uma mensagem antiga divergir deste arquivo, vale este arquivo.
 - Não faça perguntas na tela: a dona não acompanha esta conversa. Dúvida vai para o relato, com a sua escolha provisória.
 
-Atualizado: 21/12/2026, noite. **Novo agora: P4, pesquisa dos passos práticos por área (decisão 51).** P1 a P3 (fotos) estão entregues.
+Atualizado: 21/12/2026, noite. **Novo agora: P4 a P6, a pesquisa antes do desenho novo (decisão 52).** P1 a P3 (fotos) estão entregues.
 
 ## Contexto
 
@@ -150,25 +150,52 @@ A Vanessa aprovou todas as 84 fotos da página do piloto ("pode usar essas fotos
 
 **Relato:** acrescente uma seção "P3" ao mesmo relato.
 
-## Item P4: passos práticos que funcionam, por área (21/12/2026)
+## Itens P4 a P6: pesquisa antes do desenho novo (decisão 52, 21/12/2026)
 
-- **Pedido da Vanessa** (palavras dela): "Verifique em aplicativos de hábitos, faça uma pesquisa de livros focados nessa questão de desenvolver hábitos de aprendizado, de idiomas, por exemplo, ou de leitura. Quais são as atividades práticas ali essenciais para colocar nessas metas... porque eu acho que está muito aleatório ali."
-- **Por quê:** o app sugere passos para cada meta (todo dia, toda semana, todo mês, uma vez), e hoje eles são genéricos ("Praticar 20 minutos", "Revisar o que aprendi"). O Redator vai reescrever as sugestões com base no que você achar.
-- **O que pesquisar:**
-  - livros de hábito e de aprendizagem. Pontos de partida: Hábitos Atômicos (James Clear), Micro-hábitos/Tiny Habits (BJ Fogg), O Poder do Hábito (Charles Duhigg), Make It Stick (Brown, Roediger e McDaniel), Ultralearning (Scott Young), Fluent Forever (Gabriel Wyner), Peak (Ericsson e Pool) e How to Read a Book (Adler e Van Doren). Acrescente o que for melhor;
-  - apps de hábito e de estudo: como sugerem hábitos por objetivo, a quantidade e a frequência. Pontos de partida: Duolingo, Anki, Habitica, Streaks, Fabulous e Goodreads (desafio de leitura);
-  - em especial **Estudos** (idiomas, leitura, curso ou faculdade, provas e concursos). Depois, as outras 10 áreas: Saúde e corpo, Finanças, Carreira, Amor, Família, Espiritualidade, Casa, Viagens, Desenvolvimento pessoal e Lazer.
-- **Entrega:** `docs/pesquisa/ATIVIDADES_PRATICAS.md`, com:
-  - os princípios que valem para todos os passos (começar pequeno, horário e lugar fixos, juntar a um hábito que já existe, revisão espaçada, prática ativa e outros que a pesquisa trouxer), cada um com a fonte;
-  - para cada área e cada tema principal, de 8 a 15 passos concretos: o que fazer, quanto e quando, já separados em todo dia, toda semana, todo mês e uma vez, cada um com a fonte ou o princípio;
-  - exemplos de uma vez: "Tirar ou renovar o passaporte", "Fazer o teste de nível do idioma";
-  - o que os apps fazem bem na hora de sugerir hábitos e o que dá para trazer para o Lumea sem copiar.
-- **Regras desta pesquisa:**
-  - escreva com as suas palavras; não copie trecho de livro, site ou app;
-  - nenhum número sem fonte;
-  - nada de conselho que precise de profissional (dieta, remédio, investimento específico);
-  - não baixe nem instale nada. Só leitura na web.
-- **Relato:** avise o Gerente quando o arquivo estiver pronto. Commit só desse arquivo, sem push.
+- **Pedido da Vanessa** (palavras dela): "faça uma pesquisa prévia antes ali de definir para que fique algo intuitivo, fique algo prático... tenha ali os pontos científicos mesmo para essa questão das metas, dos murais... Avalie também para melhorar essa questão da divisão ali das fotos, a categorização... inclua áreas que você ainda não incluiu... deixe mais clean, mais limpo o aplicativo, mais fácil de ser usado, porque parece que ainda continua tudo meio jogado... faça uma pesquisa de outras ferramentas de metas, de objetivos, de controle de hábitos, de murais".
+- **Antes:** leia `DECISOES.md` (sobretudo 36, 46, 48 a 52) e `docs/onboarding/REFERENCIA_FLUXO.md`. As telas estão em `App/Lumea/Screens/` (Goals, NewGoal, Murais, GenerateBoards, BoardEdit, You, UserPhotos, Onboarding). Leia o código para entender o que existe hoje.
+- **Os passos práticos de cada meta são do Redator (R22.2). Não repita.**
+
+### P4 · A ciência das metas e dos murais (`docs/pesquisa/CIENCIA_METAS_MURAIS.md`)
+
+- O que a pesquisa diz, com fonte (autor, ano, revista ou livro), sobre:
+  - metas específicas e desafiadoras (Locke e Latham);
+  - planos "se… então" (intenções de implementação, Gollwitzer);
+  - contraste mental e WOOP (Oettingen). Importante: há estudos em que só imaginar o resultado reduz o esforço. O que isso muda num app de vision board?;
+  - imaginar o processo × imaginar o resultado (Taylor e colegas, 1998);
+  - acompanhar o progresso (meta-análise de Harkin e colegas, 2016);
+  - quanto tempo leva para criar um hábito (Lally e colegas, 2010);
+  - o efeito do recomeço (Dai, Milkman e Riis, 2014);
+  - quantas metas ao mesmo tempo, e conflito entre metas;
+  - revisão semanal e lembretes.
+- **Para cada ponto:** o que o Lumea já faz, o que falta e uma mudança concreta (tela ou texto). Marque o grau de confiança das evidências. Nenhum número sem fonte.
+
+### P5 · Apps de referência e o app mais limpo (`docs/pesquisa/APPS_REFERENCIA_UX.md`)
+
+- **Apps:** de metas (Strides, Griply, Lifetick), de hábitos (Streaks, Habitify, Atoms, Fabulous, Finch, Structured) e de vision board (os mais baixados na App Store, além do app de referência do onboarding).
+- **Para cada um:** a tela inicial, quantas abas, como cria uma meta ou um hábito, como marca o feito do dia, como mostra o progresso e o que deixa a tela limpa. Use páginas da App Store, sites oficiais, avaliações e vídeos públicos. Não baixe nem instale nada.
+- **Depois, o Lumea de hoje, tela por tela:** o que está "jogado" (excesso de cartões, textos, botões, informação repetida) e uma proposta de app mais simples:
+  - abas;
+  - tela inicial (o que a pessoa vê ao abrir);
+  - fluxo de criar meta;
+  - fluxo de murais;
+  - o que sai ou fica escondido.
+- Priorize em "fazer já" × "depois". Não copie texto, arte nem nome de nenhum app.
+
+### P6 · Áreas da vida e separação das fotos (`docs/pesquisa/AREAS_E_FOTOS.md`)
+
+- **As áreas:** compare a Roda da Vida e as categorias mais comuns de vision board (por exemplo, quadros públicos de vision board no Pinterest). Recomende a lista final, com nome PT/EN e o que entra em cada uma. Estudos já entra (decisão 51). Avalie:
+  - Amizades;
+  - Autocuidado e beleza;
+  - Mente e emoções;
+  - Conquistas materiais (carro, objetos);
+  - Propósito e contribuição;
+  - Filhos e maternidade dentro de Família;
+  - Hobbies dentro de Lazer.
+  Mais áreas deixam a escolha mais lenta: diga quantas e quais.
+- **Regras para fotos ambíguas.** A dela: paisagem (rio, cachoeira, montanha, praia, cidade vista de cima) é de Viagens. Proponha as outras: pôr do sol, mãos com luz, mesa de trabalho com vista, comida saudável, livros, carro, roupa, casa bonita, natureza sem lugar, academia, dinheiro, joia.
+  - Formato: foto típica → área → por quê.
+- **Entrega:** commit só dos 3 arquivos, sem push. Avise o Gerente com um resumo de 10 linhas de cada um.
 
 ## Relato
 

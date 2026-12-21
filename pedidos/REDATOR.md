@@ -33,13 +33,21 @@ A Vanessa decidiu que a 1.0 sai **sem visualizações** (decisão 46). O app ser
 
 ### R22 · Estudos, passos que funcionam e os guias mais claros (decisão 51)
 
-- **Ordem:** faça primeiro a parte de R21 que não é sugestão de passos. As sugestões (R21 tela 10 e R22.2) esperam a pesquisa `docs/pesquisa/ATIVIDADES_PRATICAS.md` (P4 do Pesquisador); o Gerente avisa quando ela chegar.
+- **Ordem:**
+  1. a parte de R21 que não é sugestão de passos;
+  2. R22.3 e R22.4, os guias;
+  3. **a pesquisa dos passos (R22.2), que é sua** (decisão 52). Resultado em `docs/pesquisa/ATIVIDADES_PRATICAS.md`;
+  4. as sugestões na biblioteca e R22.1. As áreas novas além de Estudos vêm da pesquisa P6 do Pesquisador; o Gerente avisa.
 - **R22.1 · Área Estudos** (item 72):
   - `conteudo/biblioteca/studies.json` completo, no formato das outras áreas: palavras, subtemas (idiomas, leitura, curso ou faculdade, provas e concursos), receitas, afirmações, apelido e ideias do sonho;
   - em `personal_growth.json`, tire o que passou para Estudos e reforce disciplina, hábitos, autoconhecimento e mente;
   - em `App/Lumea/Photos/PalavrasDasAreas.swift` (ou onde a lista estiver), as palavras de Estudos em PT e EN: inglês, idioma, livro, leitura, estudar, curso, faculdade, prova, concurso, vocabulário, aula etc. Mexa só na lista;
   - nomes PT/EN da área e textos das telas que citam as áreas.
-- **R22.2 · Passos que funcionam** (item 73): com base na pesquisa, as sugestões de cada área e de cada tema, separadas em todo dia, toda semana, todo mês e uma vez. Exemplo de Viagens: "Tirar ou renovar o passaporte" é de uma vez; "Guardar R$ X por semana para a viagem" é de toda semana.
+- **R22.2 · Passos que funcionam** (item 73). Primeiro, pesquise. Pedido dela: "Verifique em aplicativos de hábitos, faça uma pesquisa de livros focados nessa questão de desenvolver hábitos de aprendizado, de idiomas, por exemplo, ou de leitura. Quais são as atividades práticas ali essenciais... porque eu acho que está muito aleatório ali."
+  - **Livros:** Hábitos Atômicos (Clear), Tiny Habits (Fogg), O Poder do Hábito (Duhigg), Make It Stick (Brown, Roediger e McDaniel), Ultralearning (Young), Fluent Forever (Wyner), Peak (Ericsson e Pool), How to Read a Book (Adler e Van Doren), e o que mais servir.
+  - **Apps:** Duolingo, Anki, Habitica, Streaks, Fabulous e o desafio de leitura do Goodreads. Veja como sugerem hábito por objetivo, com quantidade e frequência.
+  - **Entrega:** `docs/pesquisa/ATIVIDADES_PRATICAS.md`, com os princípios (cada um com a fonte) e, por área e tema, de 8 a 15 passos concretos (o que, quanto e quando), separados em todo dia, toda semana, todo mês e uma vez. Escreva com as suas palavras, sem copiar trecho, e nenhum número sem fonte.
+  - **Depois**, as sugestões de cada área e de cada tema, separadas em todo dia, toda semana, todo mês e uma vez. Exemplo de Viagens: "Tirar ou renovar o passaporte" é de uma vez; "Guardar R$ X por semana para a viagem" é de toda semana.
   - Cada passo diz o que fazer e quanto (minutos, páginas, vezes). Nada de "praticar" ou "revisar" solto.
   - Ao menos 8 por tema principal, sem promessa de resultado e sem conselho que precise de profissional.
 - **R22.3 · Guia das fotos** (`docs/copy/GUIA_FOTOS_VISUAL.md`). Ela achou confuso o trecho do Pinterest e sentiu falta de saber como trazer as fotos. Reescreva em 4 passos curtos:

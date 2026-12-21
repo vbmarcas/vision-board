@@ -60,6 +60,10 @@ O Programador escreve o Swift. Você prepara o modelo, as frases, os vetores e o
 
 - **Por quê:** o app ganha a 11ª área, **Estudos** (chave `studies`): idiomas, leitura, cursos, faculdade, provas e concursos. A Vanessa quer que fotos de livro, leitura, leitor digital (Kindle) e idiomas caiam nessa área. Desenvolvimento pessoal fica com disciplina, hábitos, autoconhecimento e mente.
 - **Antes:** atualize o seu ramo com a `main` (`git fetch` e `merge origin/main`).
+- **Regra nova da Vanessa (decisão 52):** "sempre quando tiver paisagens assim, na maior parte está relacionada à questão de viagens... se for um rio, se for uma cachoeira, uma paisagem assim de cidade, está relacionada a viagens". Paisagem vai para Viagens: rio, cachoeira, montanha, praia, lago, cidade vista de cima ou de longe.
+  - Tire das outras áreas as frases de paisagem (pôr do sol na montanha em Espiritualidade, natureza em Lazer etc.) e reforce Viagens.
+  - Meça antes e depois quantas paisagens da calibração caem em Viagens.
+- **A lista final de áreas vem da pesquisa P6** (`docs/pesquisa/AREAS_E_FOTOS.md`), que pode trazer outras além de Estudos. Já pode fazer a regra das paisagens e as frases de Estudos. Gere o `areas_siglip.json` final só quando o Gerente mandar a lista.
 - **O que entregar:**
   1. em `ferramentas/siglip/frases.json`, umas 22 frases de Estudos (pilha de livros na mesa, leitor digital na cama, caderno e notebook de estudo, cartões de vocabulário, livro de inglês, biblioteca, aula online, anotações etc.), sem rosto e sem marca no texto. Tire de `personal_growth` as frases de livro e leitura que passam para Estudos;
   2. `App/Lumea/Resources/Classificador/areas_siglip.json` gerado de novo, com as 11 áreas, no mesmo formato;

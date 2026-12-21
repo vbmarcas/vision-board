@@ -56,7 +56,8 @@ Dono: "eu já aprovei, já verifiquei aqui e aprovo as telas. Então, já pode i
   - `eb5e010`: na versão de teste tudo vem liberado. A chave em Você virou "Tudo liberado (teste)", começa ligada e usa a chave nova `lumea.teste.tudoLiberado`.
   - `App/Lumea/Design/Keyboard.swift` (novo, ainda não estava no git quando escrevi isto; faça o commit junto): `Keyboard.hide()`, `.returnClosesKeyboard($texto)` e `.keyboardOKBar()`. Ficou em `Design/` de propósito: `Shared/` também entra no widget, onde `UIApplication.shared` não existe.
 - **Textos novos:** do Redator (R21, em `docs/copy/AJUSTES_TESTE_IPHONE.md`). Enquanto ele não entrega, use os provisórios abaixo e marque `// PROVISÓRIO R21`.
-- **Ordem:** 62, 63, 66, 64, 65, 67 junto com o 73, 68, 71, 70, 72, 69 (a revisão geral por último). Os itens 70 a 73 entraram depois, com a decisão 51.
+- **Ordem:** 62, 63, 66, 64, 65, 68, 71, 70, 69 (a revisão geral por último). Os itens 70 a 73 entraram depois, com a decisão 51.
+- **EM ESPERA (decisão 52): os itens 67, 72 e 73.** A Vanessa pediu pesquisa antes de definir o plano, as áreas e o app mais limpo. Eles voltam, revistos, na rodada 8. Não comece nenhum deles; se já começou, guarde o que fez num ramo `espera-67-72-73` e siga com os outros.
 
 ### Item 62 · O teclado não fecha (bug, o mais grave)
 

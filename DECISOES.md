@@ -306,6 +306,16 @@ A numeração nunca reinicia. Decisão que muda é riscada e aponta para a nova.
 - **Passos:** sugestões para marcar, nada pré-marcado, "+ Escrever o meu" em cada frequência; "uma vez" é tarefa, não hábito. As sugestões vêm de pesquisa em livros e apps de hábito (P4, `docs/pesquisa/ATIVIDADES_PRATICAS.md`).
 - **Guia das fotos:** ensina o "Baixar imagem" do próprio Pinterest e a criar o álbum no Fotos. Não cita site que baixa a pasta em zip: esses sites copiam o conteúdo de forma automática, o que os termos do Pinterest não permitem, e a Apple pode recusar o app (regra 5.2.3).
 
+## Decisão 52 · Pesquisa antes do desenho novo (21/12/2026)
+
+- **Pedido dela:** "faça uma pesquisa prévia antes ali de definir para que fique algo intuitivo... os pontos científicos... deixe mais clean, mais limpo o aplicativo".
+- **Agora seguem só os bugs claros da 7c:** 62, 63, 64, 65, 66, 68, 69, 70 e 71. Os itens 67, 72 e 73 (o plano com sugestões, a área Estudos no código e os passos para marcar) esperam a rodada 8, revistos pela pesquisa.
+- **Pesquisa:**
+  - **Pesquisador:** P4, a ciência das metas e dos murais; P5, os apps de referência e o app mais limpo; P6, as áreas e as fotos;
+  - **Redator:** os passos práticos (R22.2), com livros de hábito e aprendizagem e apps de hábito.
+- **Regra das fotos (dela):** paisagem (rio, cachoeira, montanha, praia, cidade) é de Viagens.
+- **Depois da pesquisa:** o Gerente decide o desenho da rodada 8 (app mais limpo, plano, áreas) e mostra a ela um resumo visual antes de programar.
+
 ## Em aberto
 - Verificação em duas etapas no GitHub da Vanessa e na conta da Apple do namorado (ela adiou em 12/12/2026).
 - Ícone do app (hoje vazio): esboços para a Vanessa aprovar antes da loja.
