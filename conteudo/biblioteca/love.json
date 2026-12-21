@@ -1377,5 +1377,252 @@
         }
       ]
     }
-  ]
+  ],
+  "plano": {
+    "onde": [
+      {
+        "id": "comecando",
+        "texto": {
+          "pt-BR": "Quero começar a me dedicar",
+          "en": "I want to start giving it time"
+        }
+      },
+      {
+        "id": "as_vezes",
+        "texto": {
+          "pt-BR": "Me dedico às vezes",
+          "en": "I give it time sometimes"
+        }
+      },
+      {
+        "id": "frequente",
+        "texto": {
+          "pt-BR": "Já cultivo com frequência",
+          "en": "I already nurture it often"
+        }
+      }
+    ],
+    "focos": [
+      {
+        "subtema": "love.couple",
+        "chip": {
+          "pt-BR": "Casal",
+          "en": "Couple"
+        },
+        "passos": [
+          {
+            "tipo": "habito",
+            "frequencia": "diaria",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Dizer algo que admiro na pessoa que amo",
+              "en": "Say something I admire about the person I love"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "semanal",
+            "vezesPorPeriodo": 2,
+            "vezesPorNivel": [
+              1,
+              2,
+              3
+            ],
+            "titulo": {
+              "pt-BR": "Conversar 20 minutos sem telas",
+              "en": "Talk for 20 minutes without screens"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "mensal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Planejar um programa a dois",
+              "en": "Plan something to do together"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 14,
+            "titulo": {
+              "pt-BR": "Combinar o que cada um quer para o próximo ano",
+              "en": "Agree on what each wants for next year"
+            }
+          }
+        ]
+      },
+      {
+        "subtema": "love.romance",
+        "chip": {
+          "pt-BR": "Encontros",
+          "en": "Dates"
+        },
+        "passos": [
+          {
+            "tipo": "habito",
+            "frequencia": "semanal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              2
+            ],
+            "titulo": {
+              "pt-BR": "Mandar uma mensagem carinhosa",
+              "en": "Send an affectionate message"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "mensal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Sair para um encontro",
+              "en": "Go on a date"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "mensal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Experimentar um lugar novo juntos",
+              "en": "Try a new place together"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 7,
+            "titulo": {
+              "pt-BR": "Fazer uma lista de lugares para um encontro",
+              "en": "Make a list of places for a date"
+            }
+          }
+        ]
+      },
+      {
+        "subtema": "love.wedding",
+        "chip": {
+          "pt-BR": "Casamento",
+          "en": "Wedding"
+        },
+        "passos": [
+          {
+            "tipo": "habito",
+            "frequencia": "semanal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Salvar 3 ideias para a cerimônia",
+              "en": "Save 3 ideas for the ceremony"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "mensal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Guardar um valor para o casamento",
+              "en": "Set aside an amount for the wedding"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 14,
+            "titulo": {
+              "pt-BR": "Conversar sobre data e estilo da cerimônia",
+              "en": "Talk about the date and style of the ceremony"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 21,
+            "titulo": {
+              "pt-BR": "Fazer a lista de convidados",
+              "en": "Make the guest list"
+            }
+          }
+        ]
+      },
+      {
+        "subtema": "love.selflove",
+        "chip": {
+          "pt-BR": "Amor-próprio",
+          "en": "Self-love"
+        },
+        "passos": [
+          {
+            "tipo": "habito",
+            "frequencia": "diaria",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Escrever 1 qualidade minha",
+              "en": "Write 1 quality of mine"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "semanal",
+            "vezesPorPeriodo": 2,
+            "vezesPorNivel": [
+              1,
+              2,
+              3
+            ],
+            "titulo": {
+              "pt-BR": "Fazer 30 minutos de algo só por prazer",
+              "en": "Do 30 minutes of something just for pleasure"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "mensal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Escrever uma carta carinhosa para mim",
+              "en": "Write a kind letter to myself"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 7,
+            "titulo": {
+              "pt-BR": "Listar o que quero me permitir",
+              "en": "List what I want to allow myself"
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

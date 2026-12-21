@@ -1360,5 +1360,248 @@
         }
       ]
     }
-  ]
+  ],
+  "plano": {
+    "onde": [
+      {
+        "id": "comecando",
+        "texto": {
+          "pt-BR": "Estou no início",
+          "en": "I'm at the start"
+        }
+      },
+      {
+        "id": "as_vezes",
+        "texto": {
+          "pt-BR": "Já comecei",
+          "en": "I've begun"
+        }
+      },
+      {
+        "id": "frequente",
+        "texto": {
+          "pt-BR": "Já estou avançando",
+          "en": "I'm well along"
+        }
+      }
+    ],
+    "focos": [
+      {
+        "subtema": "home.own_home",
+        "chip": {
+          "pt-BR": "Casa própria",
+          "en": "Own home"
+        },
+        "passos": [
+          {
+            "tipo": "habito",
+            "frequencia": "semanal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              2
+            ],
+            "titulo": {
+              "pt-BR": "Pesquisar imóveis por 20 minutos",
+              "en": "Browse properties for 20 minutes"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "mensal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Guardar um valor para a casa própria",
+              "en": "Set aside an amount for my own home"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 7,
+            "titulo": {
+              "pt-BR": "Escrever como é a casa que quero",
+              "en": "Write what the home I want is like"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 30,
+            "titulo": {
+              "pt-BR": "Conversar com alguém que já comprou um imóvel",
+              "en": "Talk with someone who has bought a home"
+            }
+          }
+        ]
+      },
+      {
+        "subtema": "home.decor",
+        "chip": {
+          "pt-BR": "Decoração",
+          "en": "Decor"
+        },
+        "passos": [
+          {
+            "tipo": "habito",
+            "frequencia": "semanal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              2
+            ],
+            "titulo": {
+              "pt-BR": "Salvar 3 ideias de decoração",
+              "en": "Save 3 decor ideas"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "mensal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Mudar um detalhe da casa",
+              "en": "Change one detail at home"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 14,
+            "titulo": {
+              "pt-BR": "Escolher uma cor ou estilo para um cômodo",
+              "en": "Choose a color or style for a room"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 7,
+            "titulo": {
+              "pt-BR": "Medir o cômodo que quero decorar",
+              "en": "Measure the room I want to decorate"
+            }
+          }
+        ]
+      },
+      {
+        "subtema": "home.garden",
+        "chip": {
+          "pt-BR": "Jardim",
+          "en": "Garden"
+        },
+        "passos": [
+          {
+            "tipo": "habito",
+            "frequencia": "diaria",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Regar as plantas",
+              "en": "Water the plants"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "semanal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Podar e limpar as plantas por 15 minutos",
+              "en": "Prune and clean the plants for 15 minutes"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "mensal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Plantar ou trocar uma planta",
+              "en": "Plant or swap a plant"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 7,
+            "titulo": {
+              "pt-BR": "Escolher uma planta para cuidar",
+              "en": "Choose a plant to care for"
+            }
+          }
+        ]
+      },
+      {
+        "subtema": "home.order",
+        "chip": {
+          "pt-BR": "Organização",
+          "en": "Tidying"
+        },
+        "passos": [
+          {
+            "tipo": "habito",
+            "frequencia": "diaria",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Arrumar um cantinho por 10 minutos",
+              "en": "Tidy one corner for 10 minutes"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "semanal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              2
+            ],
+            "titulo": {
+              "pt-BR": "Organizar uma gaveta ou armário",
+              "en": "Organize one drawer or cabinet"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "mensal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Separar o que posso doar",
+              "en": "Set aside what I can donate"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 14,
+            "titulo": {
+              "pt-BR": "Arrumar um cômodo por inteiro",
+              "en": "Tidy an entire room"
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

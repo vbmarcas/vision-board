@@ -12,7 +12,7 @@
         "peso": 2
       },
       {
-        "id": "personal_growth.reading",
+        "id": "personal_growth.skills",
         "peso": 1
       },
       {
@@ -116,39 +116,40 @@
   },
   "receitas": [
     {
-      "id": "personal_growth.leitura",
+      "id": "personal_growth.mente",
       "palavras": {
         "pt-BR": [
-          "ler",
-          "leitura",
-          "livro",
-          "livros",
-          "ler mais",
-          "ler um livro",
-          "audiolivro",
-          "biblioteca",
-          "clube do livro",
-          "kindle",
-          "artigos",
-          "podcast"
+          "mente",
+          "cuidar da mente",
+          "mentalidade",
+          "diario",
+          "journaling",
+          "autocuidado",
+          "equilibrio emocional",
+          "emocoes",
+          "pensamentos",
+          "escrever sobre mim",
+          "me conhecer melhor",
+          "tempo para mim"
         ],
         "en": [
-          "to read",
-          "read more",
-          "reading",
-          "book",
-          "books",
-          "audiobook",
-          "library",
-          "book club",
-          "kindle",
-          "articles",
-          "podcast"
+          "mind",
+          "care for my mind",
+          "mindset",
+          "journal",
+          "journaling",
+          "self care",
+          "emotional balance",
+          "emotions",
+          "thoughts",
+          "write about myself",
+          "know myself better",
+          "time for myself"
         ]
       },
       "subtemas": [
         {
-          "id": "personal_growth.reading",
+          "id": "personal_growth.confidence",
           "peso": 3
         },
         {
@@ -156,57 +157,57 @@
           "peso": 1
         }
       ],
-      "tipoNumero": "contagem",
+      "tipoNumero": "nenhum",
       "apelido": {
-        "pt-BR": "Leitura",
-        "en": "Reading"
+        "pt-BR": "Mente",
+        "en": "Mind"
       },
       "meta": {
-        "pt-BR": "Ler {valor} até {mes}",
-        "en": "Read {valor} by {mes}"
+        "pt-BR": "Cuidar da minha mente até {mes}",
+        "en": "Care for my mind by {mes}"
       },
       "metaSemNumero": {
-        "pt-BR": "Criar o hábito de ler até {mes}",
-        "en": "Build a reading habit by {mes}"
+        "pt-BR": "Cuidar da minha mente até {mes}",
+        "en": "Care for my mind by {mes}"
       },
       "habitos": [
         {
           "titulo": {
-            "pt-BR": "Ler 15 minutos",
-            "en": "Read for 15 minutes"
+            "pt-BR": "Escrever em 3 linhas como me sinto",
+            "en": "Write in 3 lines how I feel"
           },
           "frequencia": "diaria",
           "vezesPorPeriodo": 1
         },
         {
           "titulo": {
-            "pt-BR": "Deixar o livro à vista, longe do celular",
-            "en": "Keep my book in sight, away from my phone"
-          },
-          "frequencia": "diaria",
-          "vezesPorPeriodo": 1
-        },
-        {
-          "titulo": {
-            "pt-BR": "Anotar uma ideia do que li",
-            "en": "Jot down one idea from what I read"
+            "pt-BR": "Caminhar 20 minutos sem celular",
+            "en": "Walk for 20 minutes without my phone"
           },
           "frequencia": "semanal",
           "vezesPorPeriodo": 2
+        },
+        {
+          "titulo": {
+            "pt-BR": "Escrever uma página sobre o que aprendi sobre mim",
+            "en": "Write a page about what I learned about myself"
+          },
+          "frequencia": "mensal",
+          "vezesPorPeriodo": 1
         }
       ],
       "tarefas": [
         {
           "titulo": {
-            "pt-BR": "Escolher os próximos livros e colocá-los na minha lista",
-            "en": "Pick my next books and add them to my list"
+            "pt-BR": "Escolher um momento fixo da semana só para mim",
+            "en": "Pick a fixed time each week just for me"
           },
           "prazoDias": 7
         },
         {
           "titulo": {
-            "pt-BR": "Definir o melhor horário do dia para ler",
-            "en": "Choose the best time of day to read"
+            "pt-BR": "Separar um caderno para anotar",
+            "en": "Set aside a notebook for writing"
           },
           "prazoDias": 3
         }
@@ -214,53 +215,53 @@
       "marcos": [
         {
           "titulo": {
-            "pt-BR": "Primeiro livro começado",
-            "en": "First book started"
+            "pt-BR": "Hábito de escrever começado",
+            "en": "Writing habit started"
           },
           "fracaoDoPrazo": 0.25
         },
         {
           "titulo": {
-            "pt-BR": "Hábito firme de leitura",
-            "en": "Reading habit steady"
+            "pt-BR": "Momento só meu na rotina",
+            "en": "A moment just for me in my routine"
           },
           "fracaoDoPrazo": 0.5
         },
         {
           "titulo": {
-            "pt-BR": "Metade da meta alcançada",
-            "en": "Halfway to my goal"
+            "pt-BR": "Mais clareza sobre o que sinto",
+            "en": "More clarity about what I feel"
           },
           "fracaoDoPrazo": 0.75
         },
         {
           "titulo": {
-            "pt-BR": "Meta de leitura concluída",
-            "en": "Reading goal reached"
+            "pt-BR": "Cuidar da mente virou rotina",
+            "en": "Caring for my mind became routine"
           },
           "fracaoDoPrazo": 1.0
         }
       ],
       "afirmacoes": [
         {
-          "pt-BR": "Eu aprendo algo novo a cada dia.",
-          "en": "I learn something new every day."
+          "pt-BR": "Eu respeito o que sinto.",
+          "en": "I respect what I feel."
         },
         {
-          "pt-BR": "Cada página me abre uma porta.",
-          "en": "Every page opens a door for me."
+          "pt-BR": "Eu reservo um tempo só para mim.",
+          "en": "I make time just for me."
         },
         {
-          "pt-BR": "Eu reservo tempo para ler com prazer.",
-          "en": "I make time to read with pleasure."
+          "pt-BR": "Eu me escuto com gentileza.",
+          "en": "I listen to myself with kindness."
         },
         {
-          "pt-BR": "Eu cumpro as promessas que faço a mim.",
-          "en": "I keep the promises I make to myself."
+          "pt-BR": "Cada dia é uma chance de me conhecer melhor.",
+          "en": "Each day is a chance to know myself better."
         },
         {
-          "pt-BR": "Ler me ajuda a pensar e sentir mais.",
-          "en": "Reading helps me think and feel more."
+          "pt-BR": "Eu cuido da minha mente com carinho.",
+          "en": "I care for my mind with kindness."
         }
       ]
     },
@@ -971,7 +972,7 @@
           "peso": 1
         },
         {
-          "id": "personal_growth.reading",
+          "id": "personal_growth.skills",
           "peso": 1
         }
       ],
@@ -1409,5 +1410,288 @@
         }
       ]
     }
-  ]
+  ],
+  "ideias": [
+    {
+      "pt-BR": "Ter mais disciplina",
+      "en": "Have more discipline"
+    },
+    {
+      "pt-BR": "Cuidar da mente",
+      "en": "Care for my mind"
+    },
+    {
+      "pt-BR": "Um hábito novo",
+      "en": "A new habit"
+    }
+  ],
+  "plano": {
+    "onde": [
+      {
+        "id": "comecando",
+        "texto": {
+          "pt-BR": "Estou começando",
+          "en": "I'm just starting"
+        }
+      },
+      {
+        "id": "as_vezes",
+        "texto": {
+          "pt-BR": "Faço às vezes",
+          "en": "I do it sometimes"
+        }
+      },
+      {
+        "id": "frequente",
+        "texto": {
+          "pt-BR": "Já tenho o hábito",
+          "en": "I already have the habit"
+        }
+      }
+    ],
+    "focos": [
+      {
+        "subtema": "personal_growth.discipline",
+        "chip": {
+          "pt-BR": "Rotina",
+          "en": "Routine"
+        },
+        "passos": [
+          {
+            "tipo": "habito",
+            "frequencia": "diaria",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Fazer a tarefa mais importante primeiro",
+              "en": "Do the most important task first"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "diaria",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Escolher o que fazer amanhã antes de dormir",
+              "en": "Pick tomorrow's top task before bed"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "semanal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Revisar minha semana em 10 minutos",
+              "en": "Review my week in 10 minutes"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "mensal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Rever meus hábitos do mês e ajustar 1",
+              "en": "Review my habits this month and adjust 1"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 3,
+            "titulo": {
+              "pt-BR": "Escolher um hábito pequeno para começar",
+              "en": "Choose one small habit to start"
+            }
+          }
+        ]
+      },
+      {
+        "subtema": "personal_growth.skills",
+        "chip": {
+          "pt-BR": "Habilidades",
+          "en": "Skills"
+        },
+        "passos": [
+          {
+            "tipo": "habito",
+            "frequencia": "diaria",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Praticar 15 minutos",
+              "en": "Practice for 15 minutes"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "semanal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Fazer um mini projeto de 1 hora",
+              "en": "Do a 1-hour mini project"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "mensal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Mostrar o que aprendi a alguém",
+              "en": "Show someone what I learned"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 7,
+            "titulo": {
+              "pt-BR": "Escolher a habilidade que quero aprender",
+              "en": "Choose the skill I want to learn"
+            }
+          }
+        ]
+      },
+      {
+        "subtema": "personal_growth.confidence",
+        "chip": {
+          "pt-BR": "Confiança",
+          "en": "Confidence"
+        },
+        "passos": [
+          {
+            "tipo": "habito",
+            "frequencia": "diaria",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Fazer algo pequeno que me desafia",
+              "en": "Do one small thing that challenges me"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "semanal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Anotar 3 coisas que fiz bem",
+              "en": "Write 3 things I did well"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "mensal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Aceitar um convite ou desafio novo",
+              "en": "Accept a new invitation or challenge"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 7,
+            "titulo": {
+              "pt-BR": "Escrever minhas qualidades",
+              "en": "Write down my strengths"
+            }
+          }
+        ]
+      },
+      {
+        "subtema": "personal_growth.mind",
+        "chip": {
+          "pt-BR": "Mente",
+          "en": "Mind"
+        },
+        "passos": [
+          {
+            "tipo": "habito",
+            "frequencia": "diaria",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Anotar o que estou sentindo em 3 linhas",
+              "en": "Write what I'm feeling in 3 lines"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "semanal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              2
+            ],
+            "titulo": {
+              "pt-BR": "Fazer 1 caminhada de 20 minutos sem celular",
+              "en": "Take a 20-minute phone-free walk"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "mensal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Escrever uma página sobre o que aprendi sobre mim",
+              "en": "Write a page about what I learned about myself"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 7,
+            "titulo": {
+              "pt-BR": "Escolher um momento fixo da semana só para mim",
+              "en": "Pick a fixed time each week just for me"
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

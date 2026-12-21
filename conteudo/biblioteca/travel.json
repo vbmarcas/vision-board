@@ -1437,5 +1437,256 @@
         "en": "Get ready to go abroad by {mes}"
       }
     }
-  ]
+  ],
+  "plano": {
+    "onde": [
+      {
+        "id": "comecando",
+        "texto": {
+          "pt-BR": "Só estou sonhando",
+          "en": "I'm only dreaming"
+        }
+      },
+      {
+        "id": "as_vezes",
+        "texto": {
+          "pt-BR": "Já estou pesquisando",
+          "en": "I'm already researching"
+        }
+      },
+      {
+        "id": "frequente",
+        "texto": {
+          "pt-BR": "Já estou me planejando",
+          "en": "I'm already planning"
+        }
+      }
+    ],
+    "focos": [
+      {
+        "subtema": "travel.beach",
+        "chip": {
+          "pt-BR": "Praia",
+          "en": "Beach"
+        },
+        "passos": [
+          {
+            "tipo": "habito",
+            "frequencia": "diaria",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Olhar 1 foto do lugar que quero visitar",
+              "en": "Look at 1 photo of a place I want to visit"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "semanal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              2
+            ],
+            "titulo": {
+              "pt-BR": "Pesquisar destinos de praia por 15 minutos",
+              "en": "Research beach destinations for 15 minutes"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "mensal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Guardar um valor para a viagem",
+              "en": "Set aside an amount for the trip"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 14,
+            "titulo": {
+              "pt-BR": "Escolher uma época para viajar",
+              "en": "Choose a time of year to travel"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 14,
+            "titulo": {
+              "pt-BR": "Tirar ou renovar o passaporte",
+              "en": "Get or renew my passport"
+            }
+          }
+        ]
+      },
+      {
+        "subtema": "travel.mountains",
+        "chip": {
+          "pt-BR": "Montanha",
+          "en": "Mountains"
+        },
+        "passos": [
+          {
+            "tipo": "habito",
+            "frequencia": "semanal",
+            "vezesPorPeriodo": 2,
+            "vezesPorNivel": [
+              1,
+              2,
+              3
+            ],
+            "titulo": {
+              "pt-BR": "Caminhar 30 minutos para ganhar preparo",
+              "en": "Walk for 30 minutes to build stamina"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "mensal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Fazer uma trilha curta",
+              "en": "Do a short hike"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 14,
+            "titulo": {
+              "pt-BR": "Pesquisar trilhas e épocas do ano",
+              "en": "Research trails and seasons"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 7,
+            "titulo": {
+              "pt-BR": "Listar o que preciso levar",
+              "en": "List what I need to bring"
+            }
+          }
+        ]
+      },
+      {
+        "subtema": "travel.cities",
+        "chip": {
+          "pt-BR": "Cidades",
+          "en": "Cities"
+        },
+        "passos": [
+          {
+            "tipo": "habito",
+            "frequencia": "diaria",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Aprender 1 palavra do idioma do destino",
+              "en": "Learn 1 word of the destination's language"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "semanal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              2
+            ],
+            "titulo": {
+              "pt-BR": "Ler sobre uma cidade que quero visitar",
+              "en": "Read about a city I want to visit"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "mensal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Montar o roteiro de 1 dia",
+              "en": "Build a 1-day itinerary"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 14,
+            "titulo": {
+              "pt-BR": "Conferir se meus documentos de viagem estão em dia",
+              "en": "Check my travel documents are up to date"
+            }
+          }
+        ]
+      },
+      {
+        "subtema": "travel.adventure",
+        "chip": {
+          "pt-BR": "Aventura",
+          "en": "Adventure"
+        },
+        "passos": [
+          {
+            "tipo": "habito",
+            "frequencia": "semanal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              2
+            ],
+            "titulo": {
+              "pt-BR": "Pesquisar uma aventura que quero viver",
+              "en": "Research an adventure I want to live"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "mensal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Fazer algo novo perto de casa",
+              "en": "Do something new near home"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 7,
+            "titulo": {
+              "pt-BR": "Escolher uma aventura para o ano",
+              "en": "Choose an adventure for the year"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 14,
+            "titulo": {
+              "pt-BR": "Pedir dicas a alguém que já foi",
+              "en": "Ask for tips from someone who's been"
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

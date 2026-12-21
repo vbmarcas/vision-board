@@ -1386,5 +1386,246 @@
         }
       ]
     }
-  ]
+  ],
+  "plano": {
+    "onde": [
+      {
+        "id": "comecando",
+        "texto": {
+          "pt-BR": "Quero ter mais tempo",
+          "en": "I want more time"
+        }
+      },
+      {
+        "id": "as_vezes",
+        "texto": {
+          "pt-BR": "Tenho tempo às vezes",
+          "en": "I have time sometimes"
+        }
+      },
+      {
+        "id": "frequente",
+        "texto": {
+          "pt-BR": "Já faz parte da rotina",
+          "en": "It's already part of my routine"
+        }
+      }
+    ],
+    "focos": [
+      {
+        "subtema": "family.children",
+        "chip": {
+          "pt-BR": "Filhos",
+          "en": "Children"
+        },
+        "passos": [
+          {
+            "tipo": "habito",
+            "frequencia": "diaria",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Ouvir as crianças contarem o dia por 10 minutos",
+              "en": "Listen to the kids tell about their day for 10 minutes"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "semanal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              2
+            ],
+            "titulo": {
+              "pt-BR": "Fazer uma atividade a sós com cada criança",
+              "en": "Do an activity one-on-one with each child"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "mensal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Fazer um passeio em família",
+              "en": "Go on a family outing"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 14,
+            "titulo": {
+              "pt-BR": "Conversar com a escola ou com a professora",
+              "en": "Talk with the school or the teacher"
+            }
+          }
+        ]
+      },
+      {
+        "subtema": "family.gathering",
+        "chip": {
+          "pt-BR": "Reunir a família",
+          "en": "Family together"
+        },
+        "passos": [
+          {
+            "tipo": "habito",
+            "frequencia": "semanal",
+            "vezesPorPeriodo": 2,
+            "vezesPorNivel": [
+              1,
+              2,
+              3
+            ],
+            "titulo": {
+              "pt-BR": "Fazer uma refeição juntos sem telas",
+              "en": "Share a meal together without screens"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "mensal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Organizar um encontro com a família",
+              "en": "Organize a family get-together"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 14,
+            "titulo": {
+              "pt-BR": "Combinar uma data para reunir todo mundo",
+              "en": "Pick a date to bring everyone together"
+            }
+          }
+        ]
+      },
+      {
+        "subtema": "family.play",
+        "chip": {
+          "pt-BR": "Brincar",
+          "en": "Play"
+        },
+        "passos": [
+          {
+            "tipo": "habito",
+            "frequencia": "semanal",
+            "vezesPorPeriodo": 2,
+            "vezesPorNivel": [
+              1,
+              2,
+              3
+            ],
+            "titulo": {
+              "pt-BR": "Brincar por 20 minutos",
+              "en": "Play for 20 minutes"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "diaria",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Guardar o celular durante a brincadeira",
+              "en": "Put the phone away while playing"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "mensal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Montar um passeio ao ar livre",
+              "en": "Plan an outdoor outing"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 7,
+            "titulo": {
+              "pt-BR": "Escolher um jogo para jogar em família",
+              "en": "Choose a game to play as a family"
+            }
+          }
+        ]
+      },
+      {
+        "subtema": "family.care",
+        "chip": {
+          "pt-BR": "Cuidar",
+          "en": "Caring"
+        },
+        "passos": [
+          {
+            "tipo": "habito",
+            "frequencia": "diaria",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Mandar uma mensagem para quem amo",
+              "en": "Send a message to someone I love"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "semanal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              2
+            ],
+            "titulo": {
+              "pt-BR": "Ligar para alguém da família",
+              "en": "Call someone in the family"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "mensal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Visitar alguém da família",
+              "en": "Visit someone in the family"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 7,
+            "titulo": {
+              "pt-BR": "Perguntar do que alguém da família precisa",
+              "en": "Ask what someone in the family needs"
+            }
+          }
+        ]
+      }
+    ]
+  }
 }
