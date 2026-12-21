@@ -4,7 +4,7 @@ Feito no Mac em 20/12/2026, a pedido da Vanessa. O app de referência é de uma 
 
 **O que este documento é:** um resumo da **estrutura** do fluxo de entrada desse app, escrito com palavras próprias.
 
-**O que ele não traz:** código, textos de tela, imagens, nomes ou marca do outro app. As perguntas dele são sobre outro assunto; aqui aparecem só pelo **tipo** (escolha única, várias escolhas, número, foto). Este repositório é público, por isso o app não é nomeado.
+**O que ele não traz:** código, textos de tela, imagens, nomes ou marca do outro app. As perguntas dele são sobre outro assunto; aqui aparecem só pelo **tipo** (escolha única, várias escolhas, número, foto). O app não é nomeado aqui, por respeito ao dono.
 
 Base do estudo:
 - a ordem das telas do arquivo de conteúdo padrão;
