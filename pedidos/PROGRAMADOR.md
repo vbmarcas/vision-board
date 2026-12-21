@@ -49,6 +49,79 @@ Dono: "eu já aprovei, já verifiquei aqui e aprovo as telas. Então, já pode i
   - Na última execução do teto, pare e relate.
   - Push que só muda imagem ou texto de `docs/` não deve disparar o Mac: ajuste o `app-mac.yml` para ignorar esses caminhos (`paths-ignore`).
 
+## Rodada 7b · Onboarding novo (decisão 49, 21/12/2026)
+
+- **Pedido da Vanessa:** modelar o onboarding do Lumea no do app de referência (`docs/onboarding/REFERENCIA_FLUXO.md`). Vale **só a estrutura**: nada de texto, arte ou nome dele.
+- **Substitui** o onboarding atual de 9 passos.
+- **Textos:** do Redator, em `docs/copy/ONBOARDING_NOVO.md`, revisado para esta ordem. Ele já tem um rascunho de 14 telas.
+- **Esta rodada não tem Mac.** Teste o que der no Windows e revise a compilação à mão, com o mesmo cuidado da 7a.
+
+### Item 59 · O fluxo, em ordem
+
+| # | Tela | O que faz | Resposta |
+|---|---|---|---|
+| 1 | Boas-vindas | Frase-essência e "Começar". Tem "Já tenho conta" para quem assina: reconhece a assinatura pelo StoreKit e pula para o fim. | Um toque |
+| 2 | Áreas | Quais áreas ela quer mudar este ano, de 1 a 3 em foco | Várias, avança com "Continuar" |
+| 2b | Fé | **Só aparece** se ela marcou Espiritualidade: quer imagens de fé nos murais? (decisão 26) | Escolha única |
+| 3 | Sonho | O grande sonho da 1ª área: sugestões em fichas, ou escrever, com "depois" | Ficha ou texto |
+| 4 | Hoje | O que mais atrapalha: falta de tempo, esqueço, perco a motivação, não sei por onde começar, outro | Várias |
+| 5 | Respiro | Mensagem curta que entra e some sozinha, em ~2,5 s. **Sem número inventado:** nenhuma estatística sem fonte. | Sem botão |
+| 6 | Já tentou | Listas, apps de metas, mural de papel, Pinterest, nada ainda | Várias |
+| 6b | Por que não deu | **Só aparece** para quem marcou algo diferente de "nada ainda". Texto conforme a resposta, dizendo o que o Lumea faz diferente. | Só leitura |
+| 7 | Suas fotos | Escolher até 9 fotos pelo **seletor do sistema** (`PhotosPicker`, sem pedir permissão), com "Escolho depois". As fotos passam pelo motor do item 54. | Fotos |
+| 8 | Montando | O primeiro mural se juntando, com as fotos dela ou as do pacote das áreas dela. ~3 s, sem botão e sem voltar. | Sem botão |
+| 9 | Demonstração | Uma tela de bloqueio desenhada com o mural dela e a frase. Uma seta por vez explica o mural, a frase e que muda todo dia ("1 de 3"). Ela segue tocando no próprio mural desenhado. | Toques guiados |
+| 10 | Primeiro passo | O plano da meta da área 1: o primeiro passo e o hábito, com o que já existe hoje | Um toque ou editar |
+| 11 | Mais sonhos | Somar outras áreas antes do plano final, com a opção "Por enquanto, só essas". Alimenta o "Meu ano" (item 53). | Várias |
+| 12 | Compromisso | Sim ou não. O sim é um botão de **segurar** (~1,5 s) com vibração que cresce. O não também segue em frente. | Segurar ou tocar |
+| 13 | Resultado | A lista do que ela respondeu: áreas, sonho, primeiro passo e murais prontos. Sem julgamento. | Só leitura |
+| 14 | Oferta | Os murais dela já prontos, no topo. Plano anual com 7 dias grátis e plano mensal, pelo StoreKit (item 49). **Tem fechar (X) e "Continuar grátis"** (decisão 29). "Restaurar". | Assinar ou seguir grátis |
+| 15 | Parabéns | **Só depois de uma compra**, com confete leve (respeite o Reduzir Movimento) | Um botão |
+| 16 | O que vem a seguir | Um caminho de 2 passos, cada um com uma comemoração curta ao concluir: (a) **Lembrete**: a tela da permissão de notificações; (b) **Tela de bloqueio**: a tela da permissão de fotos, que cria o álbum Lumea e abre o guia do item 46. Os dois podem ficar para depois. | Um botão por passo |
+
+### Item 60 · Regras do fluxo
+
+- **Barra de progresso:**
+  - da tela 2 à 13, só cresce;
+  - some nas telas de tela cheia (8, 9);
+  - continua nos respiros.
+- **Voltar:**
+  - em todas as telas, menos 1, 8, 14, 15 e 16;
+  - pula as telas que somem sozinhas e as condicionais que não apareceram.
+- **Resposta salva na hora**, junto com a última tela concluída. Se o app fechar, reabre na tela certa.
+- **Quem já fez o onboarding** não o vê de novo. Quem assina pula a oferta.
+- **Telas de permissão** (notificações e fotos):
+  - o desenho do aviso do iPhone numa moldura, sem destacar nenhum botão;
+  - uma linha do que ela ganha;
+  - "Continuar".
+  - **Nunca** diga em que tocar (regra 5.1.1(iv)).
+  - Recusar segue em frente, e o app oferece religar depois.
+- **O que fica fora:**
+  - rastreio de anúncios;
+  - som (a 1.0 não tem áudio);
+  - o gráfico de "dois futuros" (promete resultado);
+  - oferta sem saída;
+  - conteúdo remoto (não há servidor, decisão 36).
+- **Acessibilidade:**
+  - Reduzir Movimento troca as animações por um esmaecer;
+  - com letra muito grande, as setas da demonstração viram um cartão embaixo;
+  - toda tela funciona com VoiceOver.
+- **Ao terminar:** o app abre na aba Metas, já com a meta, os murais gerados e o mural de hoje na tela de bloqueio, se ela fez o passo 16b.
+- **Core:** a máquina do fluxo, com testes:
+  - a ordem;
+  - as condicionais;
+  - o voltar que pula;
+  - retomar;
+  - quem assina;
+  - o que é salvo em cada tela.
+
+### Item 61 · Revisão e relato
+
+- Revisão de compilação à mão, como no item 58.
+- Rode `textos.py` e `botoes.py`.
+- **Relato:** `.relatos/programador-rodada7b.md`.
+- Faça commit na main local, com `[skip ci]`. Não envie ao GitHub.
+
 ## Rodada 7a · Murais de verdade e fotos bem separadas (decisão 48, 21/12/2026)
 
 A Vanessa instalou a 6b no iPhone pelo Mac. Achados dela:
@@ -432,7 +505,6 @@ Itens 40 a 43, **1 execução de Mac**. Restam cerca de 15 minutos de Mac até 1
 ## Próxima rodada (não fazer agora)
 
 - **O que a Vanessa achar no iPhone.**
-- **Rodada 7b:** onboarding novo no molde de `docs/onboarding/REFERENCIA_FLUXO.md` (só estrutura), depois da 7a.
 - **Rodada 8, com a conta da Apple do namorado:**
   - App Store Connect;
   - assinaturas no StoreKit;

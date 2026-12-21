@@ -268,6 +268,24 @@ A numeração nunca reinicia. Decisão que muda é riscada e aponta para a nova.
     - **Fica fora da 1.0:** mural livre de arrastar e redimensionar, IA paga, e imagem gerada por IA.
     - **Onboarding novo:** na rodada 7b, no molde de `docs/onboarding/REFERENCIA_FLUXO.md` (só estrutura).
 
+49. **Onboarding novo, no molde da estrutura do app de referência** (Vanessa e Gerente, 21/12/2026).
+    - **Fluxo:**
+      - um toque por tela;
+      - telas condicionais (Fé, "por que não deu");
+      - fotos pelo seletor do sistema, sem pedir permissão;
+      - demonstração na tela de bloqueio desenhada, com o mural dela;
+      - "mais sonhos" antes do plano;
+      - compromisso de segurar;
+      - resultado;
+      - oferta **com saída**;
+      - "o que vem a seguir" com lembrete e tela de bloqueio, uma permissão por tela.
+    - **Fica fora:** rastreio de anúncios, som, gráfico de "dois futuros", oferta sem saída, conteúdo remoto, e estatística sem fonte.
+    - **Respostas do Gerente ao Programador (7a):**
+      - a chave de teste vale com `DEBUG` ou `PERSONAL`, e o Archive usa Release, sem a chave;
+      - "Trocar só entre os favoritos" fica no guia da tela de bloqueio;
+      - o SigLIP 2 não tem NOTICE, só a licença e a atribuição;
+      - o `SigLIPImagem.mlpackage` (~93 MB, 8 bits) entra no repositório pelo Mac, num ramo próprio.
+
 ## Em aberto
 - Verificação em duas etapas no GitHub da Vanessa e na conta da Apple do namorado (ela adiou em 12/12/2026).
 - Ícone do app (hoje vazio): esboços para a Vanessa aprovar antes da loja.
