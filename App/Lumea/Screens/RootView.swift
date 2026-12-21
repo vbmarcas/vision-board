@@ -20,7 +20,9 @@ struct RootView: View {
             } else if model.snapshot.settings.onboardingDone {
                 MainView()
             } else {
-                OnboardingFlow()
+                // Rodada 7b: reabre na tela em que ela parou, com as respostas salvas.
+                OnboardingFlow(progress: OnboardingProgress.resume(model.snapshot.settings.onboarding,
+                                                                   isSubscriber: model.isSubscriber))
             }
         }
         .tint(Palette.accent)
@@ -90,15 +92,11 @@ struct DemoScreenView: View {
 
     var body: some View {
         switch screen {
-        case .welcome: OnboardingFlow(start: .welcome)
-        case .areas: OnboardingFlow(start: .areas)
-        case .dream: OnboardingFlow(start: .dream)
-        case .plan: OnboardingFlow(start: .plan)
-        case .firstBoard: OnboardingFlow(start: .firstBoard)
-        case .affirmation: OnboardingFlow(start: .affirmation)
-        case .photosAccess: OnboardingFlow(start: .photosAccess)
-        case .reminder: OnboardingFlow(start: .reminder)
-        case .paywall, .paywallNoReminders: OnboardingFlow(start: .paywall)
+        case .welcome, .areas, .faith, .dream, .today, .breath, .tried, .whyNot, .photos, .building, .lockDemo,
+             .firstStep, .moreDreams, .commitment, .result, .paywall, .paywallNoReminders, .congrats, .nextSteps:
+            OnboardingFlow(progress: OnboardingDemo.progress(at: screen.onboardingScreen ?? .welcome))
+        case .photosAccess: PermissionPrimer(kind: .photos, onContinue: {})  // botoes.py: só a foto 07
+        case .reminder: PermissionPrimer(kind: .notifications, onContinue: {})  // botoes.py: só a foto 08
         case .boards: MainView(tab: .boards)
         case .boardOpen:
             if let board = model.todayBoard { BoardFullView(board: board) }

@@ -28,7 +28,12 @@ final class AppModel {
     let baseCatalog: SubthemeCatalog
     /// O catálogo do motor, com as fotos da pessoa na frente nas áreas delas; com "Só as minhas fotos"
     /// (rodada 6b), só as dela ou, sem nenhuma, os gradientes.
-    var catalog: SubthemeCatalog { baseCatalog.withUserPhotos(snapshot.userPhotos, choice: snapshot.settings.boardPhotos) }
+    var catalog: SubthemeCatalog {
+        var catalog = baseCatalog.withUserPhotos(snapshot.userPhotos, choice: snapshot.settings.boardPhotos)
+        // Rodada 7b, tela 2b: a resposta dela sobre imagens de fé vale mais que o texto das metas.
+        catalog.faithChoice = snapshot.settings.faithImages
+        return catalog
+    }
     let blockCatalog: BlockCatalog
     let isDemo: Bool
     private let store: SnapshotStore?
@@ -86,9 +91,7 @@ final class AppModel {
     static func make() -> AppModel {
         let language = AILanguage(languageCode: Locale.preferredLanguages.first ?? "pt-BR")
         if DemoLaunch.isDemo {
-            let onboardingScreens: [DemoScreen] = [.welcome, .areas, .dream, .plan, .firstBoard, .affirmation,
-                                                   .photosAccess, .reminder, .paywall]
-            let inOnboarding = DemoLaunch.screen.map(onboardingScreens.contains) ?? false
+            let inOnboarding = DemoLaunch.screen?.onboardingScreen != nil
             var snapshot = DemoContent.snapshot(language: language, onboardingDone: !inOnboarding)
             if DemoLaunch.screen == .reviewAdjust {
                 // Foto dos ajustes: uma semana com 1 treino de 3, para aparecer a sugestão (2x) com Aceitar e Manter.
@@ -390,6 +393,20 @@ final class AppModel {
     /// "Trocar só entre os favoritos" (Você → Tela de bloqueio).
     var rotateOnlyFavorites: Bool { snapshot.settings.rotateOnlyFavorites }
 
+    /// Rodada 7b, tela 2b: "Imagens de fé nos seus murais", que dá para mudar depois em Você (Suas fotos).
+    /// Aparece para quem tem Espiritualidade. Vale para os murais novos; os de agora ficam como estão.
+    var showsFaithChoice: Bool {
+        snapshot.settings.faithImages != nil || snapshot.goals.contains { $0.area == .spirituality }
+    }
+
+    var faithImagesOn: Bool { catalog.allowsFaith(for: snapshot.goals) }
+
+    func setFaithImages(_ on: Bool) {
+        guard !isDemo, snapshot.settings.faithImages != on else { return }
+        snapshot.settings.faithImages = on
+        save()
+    }
+
     func setRotateOnlyFavorites(_ on: Bool) {
         guard !isDemo, snapshot.settings.rotateOnlyFavorites != on else { return }
         snapshot.settings.rotateOnlyFavorites = on
@@ -453,7 +470,7 @@ final class AppModel {
     }
 
     /// "Meu ano": as áreas com meta ativa.
-    var myYearAreas: [LifeArea] { BoardGeneration.myYearAreas(snapshot.goals) }
+    var myYearAreas: [LifeArea] { BoardGeneration.myYearAreas(snapshot.goals, extra: snapshot.settings.yearAreas) }
 
     /// Folha "Gerar murais com esta meta?" (NewGoalBoardsPlanner). Devolve o resultado para a folha mostrar
     /// os murais criados (rodada 6b, item 45). A variação pelo número de murais faz "Gerar outros" no mesmo
@@ -490,7 +507,7 @@ final class AppModel {
 
     /// O catálogo de fotos dos murais pela escolha da pessoa (fotos do pacote ou só as dela).
     var boardCatalog: PhotoCatalog {
-        catalog.fullCatalog(includingFaith: SubthemeCatalog.faithAllowed(for: snapshot.goals))
+        catalog.fullCatalog(includingFaith: catalog.allowsFaith(for: snapshot.goals))
     }
 
     // MARK: - Fotos dos murais (rodada 6b, item 44)
@@ -824,7 +841,7 @@ final class AppModel {
         // A escolha dela vale para sempre e ensina o motor (rodada 7a, item 54.3).
         snapshot.userPhotos[index].chooseByHand(area)
         rememberVector(of: id)
-        let fallback = catalog.fullCatalog(includingFaith: SubthemeCatalog.faithAllowed(for: snapshot.goals))
+        let fallback = catalog.fullCatalog(includingFaith: catalog.allowsFaith(for: snapshot.goals))
         snapshot.boards = UserPhotoBoards.remove(photoID, from: snapshot.boards, catalog: fallback)
         snapshot.boards = UserPhotoBoards.place([snapshot.userPhotos[index]], in: snapshot.boards)
         save()
@@ -835,7 +852,7 @@ final class AppModel {
         guard !isDemo else { return }
         snapshot.userPhotos.removeAll { $0.id == id }
         if photoVectors[id] != nil { photoVectors[id] = nil }
-        let fallback = catalog.fullCatalog(includingFaith: SubthemeCatalog.faithAllowed(for: snapshot.goals))
+        let fallback = catalog.fullCatalog(includingFaith: catalog.allowsFaith(for: snapshot.goals))
         snapshot.boards = UserPhotoBoards.remove(PhotoSource.userPhotoID(id), from: snapshot.boards, catalog: fallback)
         UserPhotoFiles.delete(id)
         save()
@@ -946,5 +963,96 @@ final class AppModel {
         VisualizationAssembler.assemble(
             VisualizationRequest(topic: topic, length: length, moment: .morning, language: language.rawValue, day: today),
             catalog: blockCatalog)
+    }
+
+    // MARK: - Onboarding novo (rodada 7b, itens 59 e 60)
+
+    /// Quem assina pula a oferta. Na demonstração, ninguém assina.
+    var isSubscriber: Bool { !isDemo && plan == .paid }
+
+    /// Cada resposta é salva na hora, junto com a tela. Depois do fim, não grava mais nada.
+    func saveOnboarding(_ progress: OnboardingProgress) {
+        guard !snapshot.settings.onboardingDone else { return }
+        snapshot.settings.save(onboarding: progress)
+        if !isDemo { save() }
+    }
+
+    /// 7 · As fotos escolhidas no seletor. Escolher de novo troca as da vez anterior.
+    func replaceOnboardingPhotos(_ previous: [UUID], with drafts: [PhotoDraft]) {
+        guard !isDemo else { return }
+        for id in previous where snapshot.userPhotos.contains(where: { $0.id == id }) { removeUserPhoto(id) }
+        addUserPhotos(drafts)
+    }
+
+    /// 8 · Montando: a meta da 1ª área (quando ela escreveu o sonho) e os murais das áreas em foco, já com as
+    /// fotos dela. Se ela voltou e montou de novo, sai o que a vez anterior criou.
+    func buildOnboarding(_ answers: inout OnboardingAnswers) {
+        guard !isDemo else {
+            answers.boardIDs = Array(snapshot.boards.prefix(3).map(\.id))
+            answers.goalID = snapshot.goals.first { $0.area == .finances }?.id
+            answers.boardsReady = true
+            return
+        }
+        if let old = answers.goalID { snapshot.goals.removeAll { $0.id == old } }
+        let oldBoards = Set(answers.boardIDs)
+        snapshot.boards.removeAll { oldBoards.contains($0.id) }
+        answers.goalID = nil
+        answers.boardIDs = []
+        if let area = answers.mainArea, let dream = answers.dreamText {
+            var goal = makeGoal(dream: dream, area: area, horizon: .year, priorityRank: 1)
+            goal.priorityRank = (snapshot.goals.map(\.priorityRank).max() ?? 0) + 1
+            snapshot.goals.append(goal)
+            answers.goalID = goal.id
+        }
+        var ids = generateBoards(areas: answers.areas).ids
+        if ids.isEmpty {
+            // Nunca fica sem mural: o motor antigo, com as metas e a 1ª área.
+            let boards = makeBoards(goals: snapshot.goals, focus: answers.mainArea, quantity: 3, seed: 11)
+            snapshot.boards.append(contentsOf: boards)
+            ids = boards.map(\.id)
+            recordTodayBoard()
+        }
+        answers.boardIDs = ids
+        answers.boardsReady = true
+        save()
+        publishForWidgets()
+        Task { await refreshReminders() }
+    }
+
+    /// Os murais do onboarding, na ordem em que foram criados.
+    func onboardingBoards(_ answers: OnboardingAnswers) -> [Board] {
+        if isDemo { return Array(snapshot.boards.prefix(3)) }
+        return answers.boardIDs.compactMap { id in snapshot.boards.first { $0.id == id } }
+    }
+
+    /// A meta da 1ª área, criada no "montando".
+    func onboardingGoal(_ answers: OnboardingAnswers) -> Goal? {
+        if isDemo { return snapshot.goals.first { $0.area == .finances } }
+        return answers.goalID.flatMap { goal($0) }
+    }
+
+    /// 10 · "Editar": o novo nome do primeiro passo e do hábito.
+    func renameFirstSteps(goalID: UUID, step: String?, habit: String?) {
+        guard !isDemo, let gi = snapshot.goals.firstIndex(where: { $0.id == goalID }) else { return }
+        if let step = step?.trimmingCharacters(in: .whitespacesAndNewlines), !step.isEmpty,
+           !snapshot.goals[gi].plan.oneTimeActions.isEmpty {
+            snapshot.goals[gi].plan.oneTimeActions[0].title = step
+        }
+        if let habit = habit?.trimmingCharacters(in: .whitespacesAndNewlines), !habit.isEmpty,
+           !snapshot.goals[gi].plan.recurringActions.isEmpty {
+            snapshot.goals[gi].plan.recurringActions[0].title = habit
+        }
+        save()
+        Task { await refreshReminders() }
+    }
+
+    /// Fim: o app abre na aba Metas, com a meta e os murais. O onboarding não aparece de novo.
+    func finishOnboarding() {
+        snapshot.settings.finishOnboarding()
+        requestedTab = .goals
+        guard !isDemo else { return }
+        save()
+        publishForWidgets()
+        Task { await refreshReminders() }
     }
 }

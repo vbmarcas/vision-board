@@ -73,6 +73,7 @@ extension SubthemeCatalog {
     /// na sua área; as do pacote e os gradientes nunca entram.
     public func withUserPhotos(_ photos: [UserPhoto], choice: BoardPhotoChoice) -> SubthemeCatalog {
         guard choice == .onlyMine else { return withUserPhotos(photos) }
-        return SubthemeCatalog([:], userPhotosByArea: MyPhotosOnly.photosByArea(photos), repeatsToFill: true)
+        return SubthemeCatalog([:], userPhotosByArea: MyPhotosOnly.photosByArea(photos), repeatsToFill: true,
+                               faithChoice: faithChoice)
     }
 }

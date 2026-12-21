@@ -71,11 +71,13 @@ public enum BoardGeneration {
     }
 
     /// "Meu ano": as áreas que têm meta ativa, na ordem das metas.
-    public static func myYearAreas(_ goals: [Goal]) -> [LifeArea] {
+    /// `extra`: as áreas que ela escolheu no onboarding e ainda não têm meta (rodada 7b, tela 11). Vêm depois.
+    public static func myYearAreas(_ goals: [Goal], extra: [LifeArea] = []) -> [LifeArea] {
         var result: [LifeArea] = []
         for goal in GoalRanking.ordered(Entitlements.ownGoals(goals)) where !result.contains(goal.area) {
             result.append(goal.area)
         }
+        for area in extra where !result.contains(area) { result.append(area) }
         return result
     }
 

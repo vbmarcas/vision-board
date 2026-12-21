@@ -34,7 +34,7 @@ public enum AreaBoards {
     /// da meta e, se não encherem o maior mural, as do resto da área.
     public static func catalog(area: LifeArea, goals: [Goal], source: SubthemeCatalog,
                                library: PersonalizationLibrary = .bundled) -> PhotoCatalog {
-        let allowed = ImageSubthemes.of(area, includingFaith: SubthemeCatalog.faithAllowed(for: goals)).map(\.id)
+        let allowed = ImageSubthemes.of(area, includingFaith: source.allowsFaith(for: goals)).map(\.id)
         let preferred = subthemes(area: area, goals: goals, library: library).filter(allowed.contains)
         var pack = preferred.flatMap { source.photosBySubtheme[$0] ?? [] }
         if Set(pack).count < BoardLayout.nine.photoCount {

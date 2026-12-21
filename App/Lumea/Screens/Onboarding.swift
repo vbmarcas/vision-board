@@ -1,146 +1,287 @@
 import SwiftUI
+import PhotosUI
 import LumeaCore
 
-/// Os passos do onboarding (esboços 1 e 2).
-enum OnboardingStep: Int, CaseIterable {
-    case welcome, areas, dream, plan, firstBoard, affirmation, photosAccess, reminder, paywall
+// Rodada 7b (decisão 49): o onboarding novo, 16 telas e 3 condicionais.
+// A ordem, as condicionais, o voltar, retomar e o que é salvo ficam no Core (OnboardingPath, OnboardingProgress).
+// Os textos ficam todos em `OnboardingCopy`, para trocar num lugar só quando o Redator entregar.
 
-    /// Traços acesos na barra de passos (igual aos esboços).
-    var stepsDone: Int? {
-        switch self {
-        case .welcome, .paywall: nil
-        case .areas: 1
-        case .dream: 2
-        case .plan: 4
-        case .firstBoard: 6
-        case .affirmation: 7
-        case .photosAccess, .reminder: 8
-        }
-    }
-}
-
-/// Estado do onboarding enquanto a pessoa responde.
-@MainActor
-@Observable
-final class OnboardingState {
-    var step: OnboardingStep
-    var areas: [LifeArea] = []
-    var dreams: [LifeArea: String] = [:]
-    var dreamIndex = 0
-    var goals: [Goal] = []
-    var isBuildingPlan = false
-    var boards: [Board] = []
-    var chosenBoard: UUID?
-    var refusal: String?
-
-    init(step: OnboardingStep) { self.step = step }
-
-    var currentDreamArea: LifeArea? { dreamIndex < areas.count ? areas[dreamIndex] : nil }
-}
-
+/// O fluxo inteiro. Cada toque grava as respostas e a tela (`AppModel.saveOnboarding`).
 struct OnboardingFlow: View {
     @Environment(AppModel.self) private var model
-    @State private var state: OnboardingState
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var progress: OnboardingProgress
+    @State private var forward = true
 
-    init(start: OnboardingStep = .welcome) {
-        _state = State(initialValue: OnboardingState(step: start))
+    init(progress: OnboardingProgress) {
+        _progress = State(initialValue: progress)
     }
 
     var body: some View {
+        let screen = progress.current
         ZStack(alignment: .top) {
             Palette.background.ignoresSafeArea()
-            content
-                .transition(.opacity)
-            if let done = state.step.stepsDone, state.step != .affirmation {
-                StepsBar(done: done).padding(.horizontal, 26).padding(.top, 14)
-            }
+            content(screen)
+                .id(screen)
+                .transition(screenTransition)
+            topBar(screen)
         }
-        .animation(.easeInOut(duration: 0.25), value: state.step)
-        .task { prepareDemoIfNeeded() }
+        .animation(.easeInOut(duration: reduceMotion ? 0.2 : 0.3), value: screen)
+        .onChange(of: progress) { _, new in model.saveOnboarding(new) }
+    }
+
+    /// Reduzir Movimento: só esmaece. Sem ele, a tela nova entra pelo lado.
+    private var screenTransition: AnyTransition {
+        if reduceMotion { return .opacity }
+        return .asymmetric(insertion: .move(edge: forward ? .trailing : .leading).combined(with: .opacity),
+                           removal: .opacity)
+    }
+
+    /// Voltar e a barra de progresso. A barra some nas telas cheias; o voltar some onde não volta.
+    @ViewBuilder
+    private func topBar(_ screen: OnboardingScreen) -> some View {
+        let canGoBack = OnboardingPath.canGoBack(screen)
+        let position = OnboardingPath.progressPosition(screen)
+        if canGoBack || position != nil {
+            HStack(spacing: 14) {
+                if canGoBack {
+                    GlassCircleButton(systemImage: "chevron.left", label: "Voltar", size: 36, action: back)
+                        .accessibilityIdentifier("onboarding.voltar")
+                } else {
+                    Color.clear.frame(width: 36, height: 36)
+                }
+                if let position {
+                    StepsBar(done: position, total: OnboardingPath.progressTotal)
+                } else {
+                    Spacer()
+                }
+                Color.clear.frame(width: 36, height: 36)
+            }
+            .padding(.horizontal, 16)
+            .padding(.top, 8)
+        }
     }
 
     @ViewBuilder
-    private var content: some View {
-        switch state.step {
-        case .welcome: WelcomeScreen { go(.areas) }
-        case .areas: AreasScreen(state: state) { go(.dream) }
-        case .dream: DreamScreen(state: state) { finishDream() }
-        case .plan: PlanScreen(state: state) { Task { await makeBoards() }; go(.firstBoard) }
-        case .firstBoard: FirstBoardScreen(state: state) { go(.affirmation) }
-        case .affirmation: FirstAffirmationScreen(state: state) { go(.photosAccess) }
-        case .photosAccess:
-            PrePermissionScreen(kind: .photos, onContinue: {
-                Task { await model.askPhotos(); go(.reminder) }
-            }, onLater: { go(.reminder) })
-        case .reminder:
-            PrePermissionScreen(kind: .notifications, onContinue: {
-                Task { await model.askReminders(); toPaywall() }
-            }, onLater: { toPaywall() })
-        case .paywall: PaywallScreen(onClose: finish, onFree: finish, onStartTrial: finish)
+    private func content(_ screen: OnboardingScreen) -> some View {
+        switch screen {
+        case .welcome: WelcomeScreen(onStart: advance, onRestored: restored)
+        case .areas: AreasScreen(answers: $progress.answers, onContinue: advance)
+        case .faith: FaithScreen(answers: $progress.answers, onContinue: advance)
+        case .dream: DreamScreen(answers: $progress.answers, onContinue: advance)
+        case .today: ObstaclesScreen(answers: $progress.answers, onContinue: advance)
+        case .breath: BreathScreen(answers: progress.answers, onDone: advance)
+        case .tried: TriedScreen(answers: $progress.answers, onContinue: advance)
+        case .whyNot: WhyNotScreen(answers: progress.answers, onContinue: advance)
+        case .photos: OnboardingPhotosScreen(answers: $progress.answers, onContinue: advance)
+        case .building: BuildingScreen(answers: $progress.answers, onDone: advance)
+        case .demo: LockDemoScreen(answers: progress.answers, onContinue: advance)
+        case .firstStep: FirstStepScreen(answers: progress.answers, onContinue: advance)
+        case .moreDreams: MoreDreamsScreen(answers: $progress.answers, onContinue: advance)
+        case .commitment: CommitmentScreen(answers: $progress.answers, onContinue: advance)
+        case .result: ResultScreen(answers: progress.answers, onContinue: advance)
+        case .offer:
+            // Decisão 29: fechar (X) e "Continuar com o grátis" seguem em frente. Só a compra leva ao parabéns.
+            PaywallScreen(onClose: advance, onFree: advance, onStartTrial: purchased, onRestored: advance,
+                          boards: model.onboardingBoards(progress.answers))
+        case .congrats: CongratsScreen(onContinue: advance)
+        case .nextSteps: NextStepsScreen(answers: $progress.answers, onFinish: advance)
         }
     }
 
-    private func go(_ step: OnboardingStep) { state.step = step }
-
-    /// Quem já restaurou a assinatura nas boas-vindas não vê a tela de assinatura de novo.
-    private func toPaywall() {
-        if !model.isDemo && model.plan == .paid { finish() } else { go(.paywall) }
+    private func advance() {
+        forward = true
+        if !progress.advance(isSubscriber: model.isSubscriber) { model.finishOnboarding() }
     }
 
-    private func finishDream() {
-        if state.dreamIndex + 1 < state.areas.count {
-            state.dreamIndex += 1
-        } else {
-            Task { await buildPlans() }
-            go(.plan)
+    private func back() {
+        forward = false
+        progress.goBack(isSubscriber: model.isSubscriber)
+    }
+
+    private func restored() {
+        forward = true
+        progress.restoredSubscription()
+    }
+
+    private func purchased() {
+        progress.answers.purchased = true
+        advance()
+    }
+}
+
+/// As respostas das fotos das telas (modo de demonstração): o sonho do Japão, 3 áreas e os murais de exemplo.
+enum OnboardingDemo {
+    static func progress(at screen: OnboardingScreen) -> OnboardingProgress {
+        var answers = OnboardingAnswers(
+            areas: [.finances, .healthAndBody, .spirituality],
+            dream: String(localized: "Viajar para o Japão em outubro de 2027, com a viagem já paga."),
+            obstacles: [.time, .forget], tried: [.lists, .pinterest], boardsReady: true, moreAreas: [.travel],
+            committed: true)
+        answers.faithImages = screen == .faith ? nil : false
+        answers.purchased = screen == .congrats || screen == .nextSteps
+        return OnboardingProgress(answers: answers, current: screen)
+    }
+}
+
+// MARK: - Textos
+
+/// Todos os textos do onboarding novo, do Redator (`docs/copy/ONBOARDING_NOVO.md`, 21/12/2026).
+/// Para trocar um texto: aqui e em `App/scripts/traducoes.py`.
+enum OnboardingCopy {
+    // 1 · Boas-vindas
+    static let welcomeTitle: LocalizedStringKey = "Atinja seus objetivos e seus sonhos"
+    static let welcomeSubtitle: LocalizedStringKey = "Seu plano cria um vision board novo todo dia."
+    static let start: LocalizedStringKey = "Começar"
+    static let haveAccount: LocalizedStringKey = "Já tenho conta"
+    static let checking: LocalizedStringKey = "Verificando sua assinatura…"
+    static let noSubscription: LocalizedStringKey = "Não encontramos uma assinatura. Você pode começar do zero."
+
+    // 2 · Áreas
+    static let areasTitle: LocalizedStringKey = "Escolha o que você quer transformar este ano"
+    static let areasSubtitle: LocalizedStringKey = "De 1 a 3 áreas. Dá para mudar depois."
+    static let areasLimit: LocalizedStringKey = "Você pode escolher no máximo 3 áreas. Tire uma para escolher outra."
+
+    // 2b · Fé
+    static let faithTitle: LocalizedStringKey = "Imagens de fé nos seus murais"
+    static let faithSubtitle: LocalizedStringKey = "Você escolheu Espiritualidade. Diga como prefere seus murais."
+    static let faithYes: LocalizedStringKey = "Incluir imagens de fé"
+    static let faithNo: LocalizedStringKey = "Só paz, natureza e gratidão"
+    static let faithLater: LocalizedStringKey = "Dá para mudar depois em Você."
+
+    // 3 · Sonho
+    static func dreamTitle(_ area: String) -> LocalizedStringKey { "Seu maior sonho em \(area)" }
+    static let dreamSubtitle: LocalizedStringKey = "Toque numa ideia ou escreva com suas palavras."
+    static let dreamField: LocalizedStringKey = "Escreva aqui"
+    static let chooseLater: LocalizedStringKey = "Escolho depois"
+
+    // 4 · Hoje
+    static let todayTitle: LocalizedStringKey = "O que mais pesa hoje"
+    static let todaySubtitle: LocalizedStringKey = "Marque tudo o que for verdade para você."
+    static func obstacle(_ o: OnboardingObstacle) -> String {
+        switch o {
+        case .time: String(localized: "Falta de tempo")
+        case .forget: String(localized: "Esqueço no meio do caminho")
+        case .motivation: String(localized: "Perco a motivação")
+        case .whereToStart: String(localized: "Não sei por onde começar")
+        case .other: String(localized: "Outro")
+        }
+    }
+    static let otherField: LocalizedStringKey = "Conte com suas palavras (opcional)"
+
+    // 5 · Respiro (sem número, sem estatística)
+    static let breath: LocalizedStringKey = "Escrever o que você quer já é começar."
+    static let breathNoDream: LocalizedStringKey = "Cada passo pequeno conta."
+
+    // 6 · Já tentou
+    static let triedTitle: LocalizedStringKey = "O que você já usou"
+    static let triedSubtitle: LocalizedStringKey = "Marque o que já fez. Não há certo nem errado."
+    static func tried(_ t: OnboardingTried) -> String {
+        switch t {
+        case .lists: String(localized: "Listas de tarefas")
+        case .goalApps: String(localized: "Apps de metas")
+        case .paperBoard: String(localized: "Mural de papel")
+        case .pinterest: String(localized: "Pinterest")
+        case .nothing: String(localized: "Nada ainda")
         }
     }
 
-    /// Plano de cada sonho pelo motor de personalização (sem IA, decisão 36). Nunca trava.
-    func buildPlans() async {
-        var goals: [Goal] = []
-        for (i, area) in state.areas.enumerated() {
-            guard let dream = state.dreams[area], !dream.trimmingCharacters(in: .whitespaces).isEmpty else { continue }
-            goals.append(model.makeGoal(dream: dream, area: area, horizon: .year, priorityRank: i + 1))
+    // 6b · Por que não deu: só o texto da primeira resposta marcada
+    static func whyNotTitle(_ t: OnboardingTried) -> LocalizedStringKey {
+        switch t {
+        case .lists: "Um passo de cada vez"
+        case .goalApps: "Metas com imagem e frase"
+        case .paperBoard: "Seu mural, sempre à mão"
+        case .pinterest, .nothing: "Suas imagens, ligadas às metas"
         }
-        state.goals = goals
-        state.isBuildingPlan = false
     }
-
-    private func makeBoards() async {
-        state.boards = model.makeBoards(goals: state.goals, focus: state.areas.first, quantity: 3, seed: 11)
-        state.chosenBoard = state.boards.first?.id
-    }
-
-    private func finish() {
-        if !model.isDemo {
-            model.snapshot.goals = state.goals
-            model.snapshot.boards = state.boards
-            model.snapshot.settings.onboardingDone = true
-            model.save()
-        } else {
-            model.snapshot.settings.onboardingDone = true
+    static func whyNot(_ t: OnboardingTried) -> LocalizedStringKey {
+        switch t {
+        case .lists: "No \(AppIdentity.name), cada meta vira passos pequenos, e o de hoje aparece primeiro."
+        case .goalApps: "Aqui cada meta tem fotos e frases suas, que mudam todo dia e lembram do seu porquê."
+        case .paperBoard: "Seu mural passa a ficar no iPhone e muda sozinho na tela de bloqueio."
+        case .pinterest, .nothing: "No \(AppIdentity.name), suas fotos viram murais ligados às suas metas e aparecem todo dia."
         }
     }
 
-    /// Nas fotos, cada passo abre com os dados dos esboços (sonho do Japão, 3 áreas, plano e murais).
-    private func prepareDemoIfNeeded() {
-        guard model.isDemo, state.areas.isEmpty else { return }
-        state.areas = [.healthAndBody, .finances, .spirituality]
-        state.dreamIndex = 1
-        state.dreams[.finances] = String(localized: "Viajar para o Japão em outubro de 2027, com a viagem já paga.")
-        var japan = model.snapshot.goals.first { $0.area == .finances }!
-        japan.plan.oneTimeActions = [
-            OneTimeAction(title: japan.plan.oneTimeActions[0].title, date: DayKey(year: 2027, month: 3, day: 31)),
-            OneTimeAction(title: japan.plan.oneTimeActions[1].title, date: DayKey(year: 2027, month: 5, day: 31)),
-        ]
-        let saving = japan.plan.recurringActions[0]
-        japan.plan.recurringActions = [RecurringAction(title: saving.title, frequency: .monthly,
-                                                       amountPerOccurrence: 500, targetTotal: 9000)]
-        state.goals = [japan]
-        state.boards = Array(model.snapshot.boards.prefix(3))
-        state.chosenBoard = state.boards.first?.id
+    // 7 · Suas fotos
+    static let photosTitle: LocalizedStringKey = "Escolha até 9 fotos suas"
+    static let photosSubtitle: LocalizedStringKey = "Fotos que combinam com o que você quer. O app não as envia para lugar nenhum."
+    static let choosePhotos: LocalizedStringKey = "Escolher fotos"
+    static let changePhotos: LocalizedStringKey = "Trocar fotos"
+    static func photosChosen(_ photoCount: Int, _ photoMax: Int) -> LocalizedStringKey {
+        "\(photoCount) de \(photoMax) escolhidas"
     }
+    static var packPhotos: LocalizedStringKey { "Usamos as fotos do \(AppIdentity.name) por enquanto." }
+
+    // 8 · Montando
+    static let building: LocalizedStringKey = "Montando seu primeiro mural"
+    static let buildingLine: LocalizedStringKey = "Juntando suas fotos e uma frase para você."
+    static let almostReady: LocalizedStringKey = "Quase pronto."
+
+    // 9 · Demonstração
+    static let demoTitle: LocalizedStringKey = "Seu mural na tela de bloqueio"
+    static let demoStart: LocalizedStringKey = "Toque no mural para ver."
+    static func demoTip(_ index: Int) -> LocalizedStringKey {
+        switch index {
+        case 0: "Este é o seu mural, com as suas fotos."
+        case 1: "Esta é a sua frase de hoje."
+        default: "Todo dia ele muda sozinho."
+        }
+    }
+    static func demoCount(_ tipNumber: Int, _ tipTotal: Int) -> LocalizedStringKey { "\(tipNumber) de \(tipTotal)" }
+    static let demoLabel: LocalizedStringKey = "Mural de exemplo com as suas fotos e a frase de hoje."
+
+    // 10 · Primeiro passo
+    static let firstStepTitle: LocalizedStringKey = "Seu primeiro passo"
+    static func firstStepSubtitle(_ dream: String) -> LocalizedStringKey { "Para \(dream), comece por aqui." }
+    static let firstStepLabel: LocalizedStringKey = "Primeiro passo"
+    static let habitLabel: LocalizedStringKey = "Hábito"
+    static let looksGood: LocalizedStringKey = "Fica assim"
+    static let edit: LocalizedStringKey = "Editar"
+
+    // 11 · Mais sonhos
+    static let moreTitle: LocalizedStringKey = "Some outras áreas ao seu ano"
+    // A linha "Cada área ganha murais e passos." ficou fora: as áreas do 11 ganham murais (Meu ano), mas não
+    // ganham meta nem passos (relato da 7b).
+    static let onlyThese: LocalizedStringKey = "Por enquanto, só essas"
+
+    // 12 · Compromisso
+    static let commitTitle: LocalizedStringKey = "Um compromisso leve com você"
+    static let commitSubtitle: LocalizedStringKey = "Dar um passo pequeno por vez, nos dias em que puder."
+    static let commitHold: LocalizedStringKey = "Segure para se comprometer"
+    static let commitHolding: LocalizedStringKey = "Segure…"
+    static let commitDone: LocalizedStringKey = "Combinado."
+    static let commitNo: LocalizedStringKey = "Agora não"
+    static let commitHint: LocalizedStringKey = "Toque duas vezes e segure para se comprometer."
+
+    // 13 · Resultado
+    static let resultTitle: LocalizedStringKey = "Seu ano, até aqui"
+    static let resultAreas: LocalizedStringKey = "Áreas"
+    static let resultDream: LocalizedStringKey = "Seu sonho"
+    static let resultStep: LocalizedStringKey = "Seu primeiro passo"
+    static func resultBoards(_ boardCount: Int) -> LocalizedStringKey { "Murais prontos: \(boardCount)" }
+    static let resultLine: LocalizedStringKey = "Tudo isso fica salvo, e dá para mudar quando quiser."
+
+    // 15 · Parabéns
+    static let congratsTitle: LocalizedStringKey = "Tudo liberado"
+    static let congratsThanks: LocalizedStringKey = "Obrigado por estar aqui."
+    static let congratsTrial: LocalizedStringKey = "Seu teste grátis de 7 dias começou."
+
+    // 16 · O que vem a seguir
+    static let nextTitle: LocalizedStringKey = "O que vem a seguir"
+    static let nextSubtitle: LocalizedStringKey = "Dois passos rápidos. Dá para fazer depois."
+    static let reminderStep: LocalizedStringKey = "Lembrete"
+    static let reminderDetail: LocalizedStringKey = "Um aviso por dia com o passo de hoje."
+    static let lockStep: LocalizedStringKey = "Tela de bloqueio"
+    static let lockDetail: LocalizedStringKey = "Seus murais trocando sozinhos."
+    static let doLater: LocalizedStringKey = "Fazer depois"
+    static let reminderDone: LocalizedStringKey = "Lembrete pronto."
+    static let lockDone: LocalizedStringKey = "Tela de bloqueio pronta."
+    static let refused: LocalizedStringKey = "Sem problema. Dá para ligar depois em Você."
+    // "Tudo pronto. Abra seus murais." e "Ver meus murais" ficaram fora: o pedido manda abrir na aba Metas
+    // (item 60). Até o Gerente decidir, o botão final é o do Programador.
+    static let goToGoals: LocalizedStringKey = "Ir para minhas metas"
 }
 
 // MARK: - 1 · Boas-vindas
@@ -148,23 +289,20 @@ struct OnboardingFlow: View {
 struct WelcomeScreen: View {
     @Environment(AppModel.self) private var model
     let onStart: () -> Void
+    /// "Já tenho conta" achou a assinatura: vai direto para o fim.
+    let onRestored: () -> Void
     @State private var restoring = false
-    @State private var restoreMessage: LocalizedStringKey?
+    @State private var notFound = false
 
-    /// "Já uso o Lumea: restaurar": a Apple devolve as compras desta conta. Com a assinatura de volta,
-    /// segue para montar as metas (sem a tela de assinatura no fim).
+    /// "Já tenho conta": a Apple devolve as compras desta conta. Com a assinatura, pula para o fim.
     private func restore() {
         guard !restoring, !model.isDemo else { return }
         restoring = true
-        restoreMessage = nil
+        notFound = false
         Task {
             await model.subscriptions.restore()
             restoring = false
-            if model.plan == .paid {
-                restoreMessage = "Assinatura restaurada. Agora é só montar suas metas."
-            } else {
-                restoreMessage = "Não encontramos uma assinatura nesta conta da Apple."
-            }
+            if model.plan == .paid { onRestored() } else { notFound = true }
         }
     }
 
@@ -183,8 +321,8 @@ struct WelcomeScreen: View {
                         .font(Typo.sans(12, .semibold))
                         .tracking(3.6)
                         .foregroundStyle(Palette.accent)
-                    ScreenHeading(title: "Atinja seus objetivos e seus sonhos",
-                                  subtitle: "Seu plano cria um vision board novo todo dia.", size: 34, alignment: .center)
+                    ScreenHeading(title: OnboardingCopy.welcomeTitle, subtitle: OnboardingCopy.welcomeSubtitle,
+                                  size: 34, alignment: .center)
                 }
                 .padding(.horizontal, 28)
                 .padding(.top, geo.size.height < 700 ? geo.size.height * 0.5 : geo.size.height * 470 / 844)
@@ -194,13 +332,15 @@ struct WelcomeScreen: View {
             VStack(spacing: 0) {
                 Spacer(minLength: 0)
                 VStack(spacing: 6) {
-                    WideButton(title: "Começar", action: onStart)
-                    if let restoreMessage {
-                        Text(restoreMessage).font(Typo.sans(12)).foregroundStyle(Palette.muted)
-                            .multilineTextAlignment(.center).frame(maxWidth: .infinity)
+                    WideButton(title: OnboardingCopy.start, action: onStart)
+                    if restoring || notFound {
+                        Group {
+                            if restoring { Text(OnboardingCopy.checking) } else { Text(OnboardingCopy.noSubscription) }
+                        }
+                        .font(Typo.sans(12)).foregroundStyle(Palette.muted)
+                        .multilineTextAlignment(.center).frame(maxWidth: .infinity)
                     }
-                    // A mesma restauração da tela de assinatura (auditor-1, achado 4).
-                    TextLink(title: "Já uso o \(AppIdentity.name): restaurar", action: restore)
+                    TextLink(title: OnboardingCopy.haveAccount, action: restore)
                         .disabled(restoring)
                         .opacity(restoring ? 0.6 : 1)
                         .accessibilityIdentifier("boasvindas.restaurar")
@@ -216,38 +356,97 @@ struct WelcomeScreen: View {
 
 struct AreasScreen: View {
     @Environment(AppModel.self) private var model
-    @Bindable var state: OnboardingState
+    @Binding var answers: OnboardingAnswers
     let onContinue: () -> Void
+    /// O aviso do 4º toque.
+    @State private var overLimit = false
 
     var body: some View {
-        OnboardingPage {
-            ScreenHeading(title: "O que você quer transformar este ano?",
-                          subtitle: "Escolha até 3 áreas. Dá para mudar depois.")
+        OnboardingPage(scrolls: true) {
+            ScreenHeading(title: OnboardingCopy.areasTitle, subtitle: OnboardingCopy.areasSubtitle)
             FlowLayout(spacing: 10) {
                 ForEach(LifeArea.allCases, id: \.self) { area in
-                    let on = state.areas.contains(area)
+                    let on = answers.areas.contains(area)
                     Button {
-                        toggle(area)
+                        overLimit = !on && answers.areas.count >= OnboardingAnswers.maxAreas
+                        answers.toggleArea(area)
                     } label: {
                         Chip(title: model.areaName(area), isOn: on)
                     }
                     .buttonStyle(PressStyle())
+                    .accessibilityAddTraits(on ? .isSelected : [])
                 }
             }
             .padding(.top, 26)
+            if overLimit {
+                Text(OnboardingCopy.areasLimit)
+                    .font(Typo.sans(13.5)).foregroundStyle(Palette.muted)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.top, 14)
+                    .transition(.opacity)
+            }
         } bottom: {
-            WideButton(title: "Continuar", action: onContinue)
-                .disabled(state.areas.isEmpty)
-                .opacity(state.areas.isEmpty ? 0.5 : 1)
+            ContinueButton(enabled: OnboardingPath.canContinue(.areas, answers), action: onContinue)
+        }
+        .animation(.easeInOut(duration: 0.2), value: overLimit)
+    }
+}
+
+/// "Continuar" que só acende com uma resposta.
+struct ContinueButton: View {
+    var title: LocalizedStringKey = "Continuar"
+    let enabled: Bool
+    let action: () -> Void
+
+    var body: some View {
+        WideButton(title: title, action: action)
+            .disabled(!enabled)
+            .opacity(enabled ? 1 : 0.5)
+    }
+}
+
+// MARK: - 2b · Fé
+
+struct FaithScreen: View {
+    @Binding var answers: OnboardingAnswers
+    let onContinue: () -> Void
+
+    var body: some View {
+        OnboardingPage {
+            ScreenHeading(title: OnboardingCopy.faithTitle, subtitle: OnboardingCopy.faithSubtitle)
+            VStack(spacing: 12) {
+                option(OnboardingCopy.faithYes, value: true)
+                option(OnboardingCopy.faithNo, value: false)
+            }
+            .padding(.top, 26)
+            Text(OnboardingCopy.faithLater)
+                .font(Typo.sans(13)).foregroundStyle(Palette.muted)
+                .padding(.top, 12)
+        } bottom: {
+            ContinueButton(enabled: OnboardingPath.canContinue(.faith, answers), action: onContinue)
         }
     }
 
-    private func toggle(_ area: LifeArea) {
-        if let i = state.areas.firstIndex(of: area) {
-            state.areas.remove(at: i)
-        } else if state.areas.count < 3 {
-            state.areas.append(area)
+    private func option(_ title: LocalizedStringKey, value: Bool) -> some View {
+        let selected = answers.faithImages == value
+        return Button {
+            answers.faithImages = value
+        } label: {
+            HStack(spacing: 14) {
+                Image(systemName: selected ? "largecircle.fill.circle" : "circle")
+                    .font(.system(size: 20))
+                    .foregroundStyle(selected ? Palette.accent : Palette.circleOff)
+                Text(title).font(Typo.sans(16, .medium)).foregroundStyle(Palette.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 0)
+            }
+            .padding(16)
+            .background(Palette.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous)
+                .stroke(selected ? Palette.accent : Palette.line, lineWidth: selected ? 2 : 1.5))
         }
+        .buttonStyle(PressStyle())
+        .accessibilityAddTraits(selected ? .isSelected : [])
     }
 }
 
@@ -255,17 +454,17 @@ struct AreasScreen: View {
 
 struct DreamScreen: View {
     @Environment(AppModel.self) private var model
-    @Bindable var state: OnboardingState
+    @Binding var answers: OnboardingAnswers
     let onContinue: () -> Void
+    @State private var draft = ""
     @FocusState private var focused: Bool
 
     var body: some View {
-        let area = state.currentDreamArea ?? .finances
-        OnboardingPage {
-            ScreenHeading(title: "Como é o seu sonho em \(model.areaName(area))?",
-                          subtitle: "Escreva do seu jeito. Uma frase basta.")
+        let area = answers.mainArea ?? .finances
+        OnboardingPage(scrolls: true) {
+            ScreenHeading(title: OnboardingCopy.dreamTitle(model.areaName(area)), subtitle: OnboardingCopy.dreamSubtitle)
             VStack(alignment: .leading, spacing: 16) {
-                TextField("", text: binding(for: area), axis: .vertical)
+                TextField(OnboardingCopy.dreamField, text: $draft, axis: .vertical)
                     .font(Typo.sans(16))
                     .foregroundStyle(Palette.ink)
                     .lineSpacing(5)
@@ -281,9 +480,9 @@ struct DreamScreen: View {
                 FlowLayout(spacing: 8) {
                     ForEach(DreamIdeas.ideas(for: area), id: \.self) { idea in
                         Button {
-                            binding(for: area).wrappedValue = L(idea)
+                            draft = L(idea)
                         } label: {
-                            Chip(title: L(idea))
+                            Chip(title: L(idea), isOn: draft == L(idea))
                         }
                         .buttonStyle(PressStyle())
                     }
@@ -291,13 +490,19 @@ struct DreamScreen: View {
             }
             .padding(.top, 22)
         } bottom: {
-            WideButton(title: "Continuar", action: onContinue)
-            TextLink(title: "Pular esta área", action: onContinue)
+            ContinueButton(enabled: !draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty) {
+                answers.dream = draft
+                onContinue()
+            }
+            TextLink(title: OnboardingCopy.chooseLater) {
+                draft = ""
+                answers.dream = nil
+                onContinue()
+            }
         }
-    }
-
-    private func binding(for area: LifeArea) -> Binding<String> {
-        Binding(get: { state.dreams[area] ?? "" }, set: { state.dreams[area] = $0 })
+        .onAppear { draft = answers.dream ?? "" }
+        // Voltar no meio também guarda o que ela já escreveu.
+        .onDisappear { if !draft.isEmpty { answers.dream = draft } }
     }
 }
 
@@ -320,44 +525,968 @@ enum DreamIdeas {
     }
 }
 
-// MARK: - 4 · Plano montado
+// MARK: - 4 · Hoje e 6 · Já tentou
 
-struct PlanScreen: View {
-    @Environment(AppModel.self) private var model
-    @Bindable var state: OnboardingState
+struct ObstaclesScreen: View {
+    @Binding var answers: OnboardingAnswers
     let onContinue: () -> Void
 
     var body: some View {
         OnboardingPage(scrolls: true) {
-            ScreenHeading(title: "Seu plano está pronto",
-                          subtitle: "Montamos a partir do que você escreveu. Mude o que quiser.")
-            VStack(alignment: .leading, spacing: 12) {
-                if state.isBuildingPlan {
-                    ProgressView().tint(Palette.accent).frame(maxWidth: .infinity, minHeight: 120)
-                }
-                if let refusal = state.refusal {
-                    Text(refusal).font(Typo.sans(14)).foregroundStyle(Palette.muted)
-                        .padding(16).frame(maxWidth: .infinity, alignment: .leading).card()
-                }
-                ForEach(state.goals) { goal in
-                    GoalPlanCard(goal: goal)
-                }
-                Button {} label: {
-                    Label { Text("Adicionar ação").font(Typo.sans(14, .semibold)) } icon: {
-                        Image(systemName: "plus").font(.system(size: 15, weight: .regular))
+            ScreenHeading(title: OnboardingCopy.todayTitle, subtitle: OnboardingCopy.todaySubtitle)
+            VStack(spacing: 10) {
+                ForEach(OnboardingObstacle.allCases, id: \.self) { item in
+                    ChoiceRow(title: OnboardingCopy.obstacle(item), selected: answers.obstacles.contains(item)) {
+                        answers.toggleObstacle(item)
                     }
-                    .foregroundStyle(Palette.accent)
-                    .padding(.horizontal, 4)
-                    .frame(minHeight: 44)
                 }
-                .buttonStyle(.plain)
+                if answers.obstacles.contains(.other) {
+                    TextField(OnboardingCopy.otherField, text: Binding(
+                        get: { answers.obstacleOther ?? "" },
+                        set: { answers.obstacleOther = $0.isEmpty ? nil : $0 }), axis: .vertical)
+                        .font(Typo.sans(15))
+                        .foregroundStyle(Palette.ink)
+                        .lineLimit(1...3)
+                        .padding(14)
+                        .background(Palette.card, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                        .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(Palette.line, lineWidth: 1.5))
+                }
             }
             .padding(.top, 24)
         } bottom: {
-            WideButton(title: "Está ótimo", action: onContinue)
+            ContinueButton(enabled: OnboardingPath.canContinue(.today, answers), action: onContinue)
         }
     }
 }
+
+struct TriedScreen: View {
+    @Binding var answers: OnboardingAnswers
+    let onContinue: () -> Void
+
+    var body: some View {
+        OnboardingPage(scrolls: true) {
+            ScreenHeading(title: OnboardingCopy.triedTitle, subtitle: OnboardingCopy.triedSubtitle)
+            VStack(spacing: 10) {
+                ForEach(OnboardingTried.allCases, id: \.self) { item in
+                    ChoiceRow(title: OnboardingCopy.tried(item), selected: answers.tried.contains(item)) {
+                        answers.toggleTried(item)
+                    }
+                }
+            }
+            .padding(.top, 24)
+        } bottom: {
+            ContinueButton(enabled: OnboardingPath.canContinue(.tried, answers), action: onContinue)
+        }
+    }
+}
+
+/// Uma linha de escolha múltipla (quadradinho com marca).
+struct ChoiceRow: View {
+    let title: String
+    let selected: Bool
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 14) {
+                Image(systemName: selected ? "checkmark.square.fill" : "square")
+                    .font(.system(size: 20))
+                    .foregroundStyle(selected ? Palette.accent : Palette.circleOff)
+                Text(verbatim: title).font(Typo.sans(16, .medium)).foregroundStyle(Palette.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 0)
+            }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 14)
+            .background(Palette.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous)
+                .stroke(selected ? Palette.accent : Palette.line, lineWidth: selected ? 2 : 1.5))
+        }
+        .buttonStyle(PressStyle())
+        .accessibilityAddTraits(selected ? .isSelected : [])
+    }
+}
+
+// MARK: - 5 · Respiro
+
+/// Entra, fica ~2,5 s e some sozinho. Com o VoiceOver ligado, fica mais tempo para dar tempo de ouvir.
+/// Fala só do que ela acabou de fazer: escreveu o sonho, ou deixou para depois.
+struct BreathScreen: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    let answers: OnboardingAnswers
+    let onDone: () -> Void
+    @State private var shown = false
+
+    var body: some View {
+        VStack {
+            Spacer()
+            Group {
+                if answers.dreamText != nil { Text(OnboardingCopy.breath) } else { Text(OnboardingCopy.breathNoDream) }
+            }
+            .font(Typo.serif(28))
+            .foregroundStyle(Palette.ink)
+            .multilineTextAlignment(.center)
+            .lineSpacing(4)
+            .opacity(shown ? 1 : 0)
+            .offset(y: shown || reduceMotion ? 0 : 8)
+            Spacer()
+        }
+        .padding(.horizontal, 32)
+        .frame(maxWidth: .infinity)
+        .task {
+            withAnimation(.easeOut(duration: 0.5)) { shown = true }
+            guard !model.isDemo else { return } // a foto da tela fica parada
+            let total = UIAccessibility.isVoiceOverRunning ? 6.0 : OnboardingPath.breathSeconds
+            try? await Task.sleep(nanoseconds: UInt64((total - 0.5) * 1_000_000_000))
+            guard !Task.isCancelled else { return }
+            withAnimation(.easeIn(duration: 0.4)) { shown = false }
+            try? await Task.sleep(nanoseconds: 450_000_000)
+            guard !Task.isCancelled else { return }
+            onDone()
+        }
+    }
+}
+
+// MARK: - 6b · Por que não deu
+
+/// Só o texto da primeira resposta marcada, na ordem das fichas. Diz o que o Lumea faz, não o que falhou.
+struct WhyNotScreen: View {
+    let answers: OnboardingAnswers
+    let onContinue: () -> Void
+
+    var body: some View {
+        let item = answers.whyNotAnswer ?? .lists
+        OnboardingPage {
+            Spacer(minLength: 30)
+            VStack(alignment: .leading, spacing: 12) {
+                ScreenHeading(title: OnboardingCopy.whyNotTitle(item), subtitle: OnboardingCopy.whyNot(item))
+            }
+            .accessibilityElement(children: .combine)
+        } bottom: {
+            WideButton(title: "Continuar", action: onContinue)
+        }
+    }
+}
+
+// MARK: - 7 · Suas fotos
+
+/// Até 9 fotos pelo seletor do sistema (sem pedir acesso à galeria). Cada uma passa pelo motor do item 54.
+struct OnboardingPhotosScreen: View {
+    @Environment(AppModel.self) private var model
+    @Binding var answers: OnboardingAnswers
+    let onContinue: () -> Void
+    @State private var picked: [PhotosPickerItem] = []
+    @State private var working = false
+
+    var body: some View {
+        let chosen = answers.photoIDs
+        OnboardingPage(scrolls: true) {
+            ScreenHeading(title: OnboardingCopy.photosTitle, subtitle: OnboardingCopy.photosSubtitle)
+            if chosen.isEmpty {
+                PhotosPicker(selection: $picked, maxSelectionCount: OnboardingAnswers.maxPhotos,
+                             matching: .images, preferredItemEncoding: .compatible) {
+                    VStack(spacing: 10) {
+                        Image(systemName: "photo.on.rectangle.angled").font(.system(size: 30))
+                        Text(OnboardingCopy.choosePhotos).font(Typo.sans(15, .semibold))
+                    }
+                    .foregroundStyle(Palette.accent)
+                    .frame(maxWidth: .infinity, minHeight: 180)
+                    .background(Palette.card, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                    .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous)
+                        .stroke(Palette.line, style: StrokeStyle(lineWidth: 1.5, dash: [6, 5])))
+                }
+                .padding(.top, 26)
+                .disabled(working)
+            } else {
+                VStack(alignment: .leading, spacing: 12) {
+                    let photoCount = chosen.count
+                    Text(OnboardingCopy.photosChosen(photoCount, OnboardingAnswers.maxPhotos))
+                        .capsLabel(12.5, color: Palette.muted)
+                    LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: 3), spacing: 6) {
+                        ForEach(chosen, id: \.self) { id in
+                            Color.clear
+                                .aspectRatio(1, contentMode: .fit)
+                                .overlay { PhotoTile(photoID: PhotoSource.userPhotoID(id), size: CGSize(width: 110, height: 110)) }
+                                .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+                        }
+                    }
+                    PhotosPicker(selection: $picked, maxSelectionCount: OnboardingAnswers.maxPhotos,
+                                 matching: .images, preferredItemEncoding: .compatible) {
+                        Text(OnboardingCopy.changePhotos).font(Typo.sans(14, .semibold)).foregroundStyle(Palette.accent)
+                            .frame(minHeight: 44)
+                    }
+                    .disabled(working)
+                }
+                .padding(.top, 24)
+            }
+        } bottom: {
+            if chosen.isEmpty {
+                TextLink(title: OnboardingCopy.chooseLater, action: onContinue)
+                Text(OnboardingCopy.packPhotos)
+                    .font(Typo.sans(12)).foregroundStyle(Palette.muted)
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: .infinity)
+                    .padding(.top, -8)
+            } else {
+                WideButton(title: "Continuar", action: onContinue)
+            }
+        }
+        .overlay {
+            if working {
+                ProgressView()
+                    .controlSize(.large)
+                    .padding(28)
+                    .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+            }
+        }
+        .onChange(of: picked) { _, items in
+            guard !items.isEmpty else { return }
+            picked = []
+            working = true
+            let previous = answers.photoIDs
+            let known = Set(model.snapshot.userPhotos.filter { !previous.contains($0.id) }.compactMap(\.sourceHash))
+            let examples = model.learnedExamples
+            Task {
+                let result = await AddPhotosFlow.prepare(items, known: known, examples: examples)
+                model.replaceOnboardingPhotos(previous, with: result.drafts)
+                answers.photoIDs = result.drafts.map(\.id)
+                working = false
+            }
+        }
+    }
+}
+
+// MARK: - 8 · Montando
+
+/// O primeiro mural se juntando, quadro por quadro (~3 s). Tela cheia, sem botão e sem voltar.
+struct BuildingScreen: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Binding var answers: OnboardingAnswers
+    let onDone: () -> Void
+    @State private var board: Board?
+    @State private var revealed = 0
+    @State private var almost = false
+
+    var body: some View {
+        VStack(spacing: 24) {
+            Spacer()
+            Group {
+                if let board {
+                    AssemblingCollage(board: board, revealed: revealed)
+                } else {
+                    RoundedRectangle(cornerRadius: 18, style: .continuous).fill(Palette.card)
+                }
+            }
+            .frame(width: 236, height: 300)
+            .shadow(color: Palette.ink.opacity(0.16), radius: 16, x: 0, y: 10)
+            .accessibilityHidden(true)
+            VStack(spacing: 8) {
+                Text(OnboardingCopy.building)
+                    .font(Typo.serif(26))
+                    .foregroundStyle(Palette.ink)
+                Group {
+                    if almost { Text(OnboardingCopy.almostReady) } else { Text(OnboardingCopy.buildingLine) }
+                }
+                .font(Typo.sans(15)).foregroundStyle(Palette.muted)
+                .transition(.opacity)
+            }
+            .multilineTextAlignment(.center)
+            .padding(.horizontal, 32)
+            .accessibilityElement(children: .combine)
+            Spacer()
+        }
+        .frame(maxWidth: .infinity)
+        .task { await run() }
+    }
+
+    private func run() async {
+        model.buildOnboarding(&answers)
+        board = model.onboardingBoards(answers).first
+        let pieces = max(board?.photos.count ?? 1, 1)
+        if reduceMotion {
+            withAnimation(.easeInOut(duration: 0.6)) { revealed = pieces }
+        } else {
+            let each = OnboardingPath.buildingSeconds * 0.75 / Double(pieces)
+            for i in 1...pieces {
+                try? await Task.sleep(nanoseconds: UInt64(each * 1_000_000_000))
+                guard !Task.isCancelled else { return }
+                withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) { revealed = i }
+                if i == pieces / 2 + 1 { withAnimation(.easeInOut(duration: 0.3)) { almost = true } }
+            }
+        }
+        guard !model.isDemo else { return } // a foto da tela fica parada
+        if reduceMotion {
+            try? await Task.sleep(nanoseconds: UInt64(OnboardingPath.buildingSeconds * 0.5 * 1_000_000_000))
+            withAnimation(.easeInOut(duration: 0.3)) { almost = true }
+        }
+        let rest = reduceMotion ? OnboardingPath.buildingSeconds * 0.5 : OnboardingPath.buildingSeconds * 0.25
+        try? await Task.sleep(nanoseconds: UInt64(rest * 1_000_000_000))
+        guard !Task.isCancelled else { return }
+        onDone()
+    }
+}
+
+/// O mural com tampas sobre os quadros que ainda não apareceram.
+struct AssemblingCollage: View {
+    let board: Board
+    let revealed: Int
+    private let gap: CGFloat = 4
+
+    var body: some View {
+        GeometryReader { geo in
+            let grid = Collage.cells(for: board.layout)
+            let w = geo.size.width - gap * 2
+            let h = geo.size.height - gap * 2
+            let cw = (w - gap * CGFloat(grid.columns - 1)) / CGFloat(grid.columns)
+            let ch = (h - gap * CGFloat(grid.rows - 1)) / CGFloat(grid.rows)
+            ZStack(alignment: .topLeading) {
+                Collage(board: board, gap: gap, cornerRadius: 18)
+                ForEach(Array(grid.frames.enumerated()), id: \.offset) { index, f in
+                    let width = cw * CGFloat(f.2) + gap * CGFloat(f.2 - 1)
+                    let height = ch * CGFloat(f.3) + gap * CGFloat(f.3 - 1)
+                    RoundedRectangle(cornerRadius: 6, style: .continuous)
+                        .fill(Palette.card)
+                        .frame(width: max(0, width), height: max(0, height))
+                        .offset(x: gap + CGFloat(f.0) * (cw + gap), y: gap + CGFloat(f.1) * (ch + gap))
+                        .opacity(index < revealed ? 0 : 1)
+                        .scaleEffect(index < revealed ? 0.92 : 1)
+                }
+            }
+        }
+    }
+}
+
+// MARK: - 9 · Demonstração
+
+/// A tela de bloqueio desenhada, com o mural e a frase dela. "Toque no mural para ver."; cada toque mostra
+/// uma seta (1 de 3, 2 de 3, 3 de 3); na 3ª aparece "Continuar". Com letra muito grande, a explicação vira
+/// um cartão embaixo do desenho.
+struct LockDemoScreen: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    let answers: OnboardingAnswers
+    let onContinue: () -> Void
+    /// -1: ainda não tocou. 0 a 2: a seta mostrada.
+    @State private var tip = -1
+    private let tipTotal = 3
+
+    var body: some View {
+        let board = model.onboardingBoards(answers).first
+        let bigText = typeSize.isAccessibilitySize
+        ZStack {
+            Color(hex: 0x141E18).ignoresSafeArea()
+            VStack(spacing: 16) {
+                Text(OnboardingCopy.demoTitle)
+                    .font(Typo.serif(24)).foregroundStyle(.white)
+                    .multilineTextAlignment(.center)
+                    .padding(.top, 56)
+                    .padding(.horizontal, 24)
+                Button(action: next) {
+                    mock(board: board, showsBubble: !bigText)
+                }
+                .buttonStyle(PressStyle())
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(Text(OnboardingCopy.demoLabel))
+                .accessibilityValue(tipValue)
+                .accessibilityHint(tip < 0 ? Text(OnboardingCopy.demoStart) : Text(verbatim: ""))
+                .accessibilityIdentifier("demonstracao.mural")
+                if bigText && tip >= 0 {
+                    tipCard.padding(.horizontal, 22)
+                }
+                if tip < 0 {
+                    Text(OnboardingCopy.demoStart)
+                        .font(Typo.sans(14)).foregroundStyle(.white.opacity(0.8))
+                        .accessibilityHidden(true)
+                }
+                Spacer(minLength: 0)
+                if tip >= tipTotal - 1 {
+                    WideButton(title: "Continuar", action: onContinue)
+                        .padding(.horizontal, Metrics.screenPadding)
+                        .padding(.bottom, Metrics.bottomExtra)
+                        .transition(.opacity)
+                }
+            }
+        }
+        .animation(reduceMotion ? .easeInOut(duration: 0.2) : .spring(response: 0.35, dampingFraction: 0.85), value: tip)
+    }
+
+    /// No VoiceOver: a seta de agora e "1 de 3".
+    private var tipValue: Text {
+        guard tip >= 0 else { return Text(verbatim: "") }
+        return Text(OnboardingCopy.demoTip(tip)) + Text(verbatim: ", ") + Text(OnboardingCopy.demoCount(tip + 1, tipTotal))
+    }
+
+    private func next() {
+        if tip + 1 < tipTotal { tip += 1 } else { onContinue() }
+    }
+
+    /// Onde a seta aponta: as fotos, a frase, a data (a troca do dia).
+    private var target: CGFloat { [0.80, 0.52, 0.14][max(0, min(tip, 2))] }
+
+    private func mock(board: Board?, showsBubble: Bool) -> some View {
+        GeometryReader { geo in
+            let w = geo.size.width
+            let h = geo.size.height
+            ZStack(alignment: .top) {
+                if let board {
+                    Collage(board: board, gap: 2, cornerRadius: 0, padding: 0, affirmation: board.affirmation,
+                            affirmationSize: 15)
+                } else {
+                    DemoPicture(key: "sea")
+                }
+                VStack(spacing: 0) {
+                    Text(verbatim: Formats.weekdayDayMonth(model.today, model.language))
+                        .font(.system(size: 11, weight: .medium))
+                    Text(verbatim: "7:42").font(.system(size: 50, weight: .light))
+                }
+                .foregroundStyle(.white)
+                .shadow(color: .black.opacity(0.3), radius: 5)
+                .padding(.top, 26)
+                if showsBubble && tip >= 0 {
+                    bubble
+                        .frame(width: w - 36)
+                        .position(x: w / 2, y: h * target + 44)
+                        .transition(.opacity)
+                        .id(tip)
+                }
+            }
+            .frame(width: w, height: h)
+        }
+        .frame(width: 236, height: 470)
+        .clipShape(RoundedRectangle(cornerRadius: 34, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 34, style: .continuous).stroke(Color.white, lineWidth: 5))
+        .shadow(color: .black.opacity(0.35), radius: 18, x: 0, y: 12)
+    }
+
+    /// A seta para cima e a explicação, com "1 de 3".
+    private var bubble: some View {
+        VStack(spacing: 0) {
+            Image(systemName: "arrowtriangle.up.fill")
+                .font(.system(size: 14))
+                .foregroundStyle(Palette.card)
+                .offset(y: 3)
+            tipCard
+        }
+    }
+
+    private var tipCard: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(OnboardingCopy.demoCount(max(tip, 0) + 1, tipTotal)).capsLabel(11, color: Palette.accent)
+            Text(OnboardingCopy.demoTip(max(tip, 0)))
+                .font(Typo.sans(14, .medium)).foregroundStyle(Palette.ink)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(12)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Palette.card, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .accessibilityHidden(true)
+    }
+}
+
+// MARK: - 10 · Primeiro passo
+
+/// O primeiro passo e o hábito da meta da área 1. "Fica assim" aceita; "Editar" troca os nomes.
+struct FirstStepScreen: View {
+    @Environment(AppModel.self) private var model
+    let answers: OnboardingAnswers
+    let onContinue: () -> Void
+    @State private var editing = false
+    @State private var step = ""
+    @State private var habit = ""
+
+    var body: some View {
+        let goal = model.onboardingGoal(answers)
+        let firstStep = goal?.plan.oneTimeActions.first
+        let firstHabit = goal?.plan.recurringActions.first
+        let dream = answers.dreamText ?? goal?.text ?? ""
+        OnboardingPage(scrolls: true) {
+            ScreenHeading(title: OnboardingCopy.firstStepTitle, subtitle: OnboardingCopy.firstStepSubtitle(dream))
+            VStack(alignment: .leading, spacing: 12) {
+                if firstStep != nil {
+                    stepCard(label: OnboardingCopy.firstStepLabel, detail: nil, text: $step)
+                }
+                if let firstHabit {
+                    stepCard(label: OnboardingCopy.habitLabel, detail: FrequencyText.header(firstHabit.frequency), text: $habit)
+                }
+            }
+            .padding(.top, 22)
+        } bottom: {
+            WideButton(title: OnboardingCopy.looksGood) {
+                if editing, let goal { model.renameFirstSteps(goalID: goal.id, step: step, habit: habit) }
+                onContinue()
+            }
+            if !editing {
+                TextLink(title: OnboardingCopy.edit) { editing = true }
+            }
+        }
+        .onAppear {
+            step = firstStep?.title ?? ""
+            habit = firstHabit?.title ?? ""
+        }
+    }
+
+    private func stepCard(label: LocalizedStringKey, detail: LocalizedStringKey?, text: Binding<String>) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack {
+                Text(label).capsLabel(12, color: Palette.accent)
+                Spacer()
+                if let detail { Text(detail).font(Typo.sans(12)).foregroundStyle(Palette.muted) }
+            }
+            if editing {
+                TextField("", text: text, axis: .vertical)
+                    .font(Typo.sans(16, .medium))
+                    .foregroundStyle(Palette.ink)
+                    .lineLimit(1...3)
+                    .padding(10)
+                    .background(Palette.background, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                    .accessibilityLabel(Text(label))
+            } else {
+                Text(verbatim: text.wrappedValue)
+                    .font(Typo.sans(16, .medium)).foregroundStyle(Palette.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .padding(16)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .card()
+    }
+}
+
+// MARK: - 11 · Mais sonhos
+
+struct MoreDreamsScreen: View {
+    @Environment(AppModel.self) private var model
+    @Binding var answers: OnboardingAnswers
+    let onContinue: () -> Void
+
+    var body: some View {
+        OnboardingPage(scrolls: true) {
+            ScreenHeading(title: OnboardingCopy.moreTitle)
+            FlowLayout(spacing: 10) {
+                ForEach(LifeArea.allCases.filter { !answers.areas.contains($0) }, id: \.self) { area in
+                    let on = answers.moreAreas.contains(area)
+                    Button {
+                        answers.toggleMoreArea(area)
+                    } label: {
+                        Chip(title: model.areaName(area), isOn: on)
+                    }
+                    .buttonStyle(PressStyle())
+                    .accessibilityAddTraits(on ? .isSelected : [])
+                }
+            }
+            .padding(.top, 26)
+        } bottom: {
+            ContinueButton(enabled: !answers.moreAreas.isEmpty, action: onContinue)
+            TextLink(title: OnboardingCopy.onlyThese) {
+                answers.moreAreas = []
+                onContinue()
+            }
+        }
+    }
+}
+
+// MARK: - 12 · Compromisso
+
+struct CommitmentScreen: View {
+    @Binding var answers: OnboardingAnswers
+    let onContinue: () -> Void
+
+    var body: some View {
+        OnboardingPage {
+            Spacer(minLength: 40)
+            VStack(spacing: 18) {
+                IconBadge(systemImage: "hand.raised", size: 64, iconSize: 28)
+                ScreenHeading(title: OnboardingCopy.commitTitle, subtitle: OnboardingCopy.commitSubtitle,
+                              alignment: .center)
+            }
+            .frame(maxWidth: .infinity)
+        } bottom: {
+            HoldButton(title: OnboardingCopy.commitHold, holdingTitle: OnboardingCopy.commitHolding,
+                       doneTitle: OnboardingCopy.commitDone, hint: OnboardingCopy.commitHint) {
+                answers.committed = true
+                onContinue()
+            }
+            TextLink(title: OnboardingCopy.commitNo) {
+                answers.committed = false
+                onContinue()
+            }
+        }
+    }
+}
+
+/// Botão de segurar (~1,5 s): enche da esquerda para a direita, com vibração que cresce. "Segure…" enquanto
+/// segura; "Combinado." ao concluir, e segue. Com o VoiceOver, tocar duas vezes e segurar (ou o toque duplo).
+struct HoldButton: View {
+    let title: LocalizedStringKey
+    let holdingTitle: LocalizedStringKey
+    let doneTitle: LocalizedStringKey
+    let hint: LocalizedStringKey
+    var duration: Double = 1.5
+    let onDone: () -> Void
+    @State private var fill: CGFloat = 0
+    @State private var holding = false
+    @State private var done = false
+    @State private var haptics: Task<Void, Never>?
+
+    var body: some View {
+        Group {
+            if done { Text(doneTitle) } else if holding { Text(holdingTitle) } else { Text(title) }
+        }
+        .font(Typo.sans(14.5, .semibold, relativeTo: .headline))
+        .textCase(.uppercase)
+        .tracking(14.5 * 0.06)
+        .lineLimit(1)
+        .minimumScaleFactor(0.8)
+        .foregroundStyle(.white)
+        .frame(maxWidth: .infinity, minHeight: Metrics.buttonHeight)
+        .background {
+            ZStack(alignment: .leading) {
+                Palette.accent
+                GeometryReader { geo in
+                    Color.black.opacity(0.22).frame(width: geo.size.width * fill)
+                }
+            }
+        }
+        .clipShape(RoundedRectangle(cornerRadius: Metrics.buttonRadius, style: .continuous))
+        .contentShape(Rectangle())
+        .onLongPressGesture(minimumDuration: duration, maximumDistance: 40) {
+            finish()
+        } onPressingChanged: { pressing in
+            if pressing { start() } else { cancel() }
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(title))
+        .accessibilityHint(Text(hint))
+        .accessibilityAddTraits(.isButton)
+        .accessibilityAction { finish() }
+        .accessibilityIdentifier("compromisso.segurar")
+    }
+
+    private func start() {
+        guard !done else { return }
+        holding = true
+        withAnimation(.linear(duration: duration)) { fill = 1 }
+        haptics?.cancel()
+        haptics = Task { @MainActor in
+            let steps = 10
+            for i in 1...steps {
+                try? await Task.sleep(nanoseconds: UInt64(duration / Double(steps) * 1_000_000_000))
+                guard !Task.isCancelled else { return }
+                UIImpactFeedbackGenerator(style: .medium).impactOccurred(intensity: CGFloat(i) / CGFloat(steps))
+            }
+        }
+    }
+
+    private func cancel() {
+        guard !done else { return }
+        holding = false
+        haptics?.cancel()
+        withAnimation(.easeOut(duration: 0.2)) { fill = 0 }
+    }
+
+    private func finish() {
+        guard !done else { return }
+        done = true
+        holding = false
+        haptics?.cancel()
+        fill = 1
+        UINotificationFeedbackGenerator().notificationOccurred(.success)
+        Task { @MainActor in
+            try? await Task.sleep(nanoseconds: 600_000_000) // "Combinado." fica um instante
+            onDone()
+        }
+    }
+}
+
+// MARK: - 13 · Resultado
+
+/// O que ela respondeu, sem julgamento.
+struct ResultScreen: View {
+    @Environment(AppModel.self) private var model
+    let answers: OnboardingAnswers
+    let onContinue: () -> Void
+
+    var body: some View {
+        let goal = model.onboardingGoal(answers)
+        let boardCount = model.onboardingBoards(answers).count
+        let areas = (answers.areas + answers.moreAreas).map { model.areaName($0) }.joined(separator: ", ")
+        OnboardingPage(scrolls: true) {
+            ScreenHeading(title: OnboardingCopy.resultTitle, subtitle: OnboardingCopy.resultLine)
+            VStack(spacing: 0) {
+                row(OnboardingCopy.resultAreas) { Text(verbatim: areas) }
+                if let dream = answers.dreamText {
+                    divider
+                    row(OnboardingCopy.resultDream) { Text(verbatim: dream) }
+                }
+                if let first = goal?.plan.oneTimeActions.first {
+                    divider
+                    row(OnboardingCopy.resultStep) { Text(verbatim: first.title) }
+                }
+                divider
+                HStack(spacing: 12) {
+                    Image(systemName: "checkmark.circle.fill").foregroundStyle(Palette.accent).font(.system(size: 15))
+                    Text(OnboardingCopy.resultBoards(boardCount)).font(Typo.sans(15.5, .medium)).foregroundStyle(Palette.ink)
+                    Spacer(minLength: 0)
+                }
+                .padding(16)
+            }
+            .card()
+            .padding(.top, 24)
+        } bottom: {
+            WideButton(title: "Continuar", action: onContinue)
+        }
+    }
+
+    private var divider: some View { Rectangle().fill(Palette.line).frame(height: 1).padding(.leading, 16) }
+
+    private func row<V: View>(_ label: LocalizedStringKey, @ViewBuilder value: () -> V) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 12) {
+            Image(systemName: "checkmark.circle.fill").foregroundStyle(Palette.accent).font(.system(size: 15))
+            VStack(alignment: .leading, spacing: 3) {
+                Text(label).capsLabel(11.5, color: Palette.muted)
+                value().font(Typo.sans(15.5, .medium)).foregroundStyle(Palette.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(16)
+        .accessibilityElement(children: .combine)
+    }
+}
+
+// MARK: - 15 · Parabéns
+
+/// Só depois de uma compra. Confete leve; com Reduzir Movimento, só um esmaecer.
+struct CongratsScreen: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    let onContinue: () -> Void
+    @State private var shown = false
+
+    var body: some View {
+        let trial = model.subscriptions.status == .trial
+        ZStack {
+            if !reduceMotion { ConfettiView().ignoresSafeArea().accessibilityHidden(true) }
+            OnboardingPage {
+                Spacer(minLength: 60)
+                VStack(spacing: 18) {
+                    IconBadge(systemImage: "sparkles", size: 72, iconSize: 32)
+                        .scaleEffect(shown || reduceMotion ? 1 : 0.6)
+                    ScreenHeading(title: OnboardingCopy.congratsTitle,
+                                  subtitle: trial ? OnboardingCopy.congratsTrial : OnboardingCopy.congratsThanks,
+                                  alignment: .center)
+                }
+                .opacity(shown ? 1 : 0)
+                .frame(maxWidth: .infinity)
+            } bottom: {
+                WideButton(title: "Continuar", action: onContinue)
+            }
+        }
+        .onAppear {
+            withAnimation(reduceMotion ? .easeInOut(duration: 0.4) : .spring(response: 0.5, dampingFraction: 0.7)) {
+                shown = true
+            }
+            UINotificationFeedbackGenerator().notificationOccurred(.success)
+        }
+    }
+}
+
+/// Confete que cai uma vez (~3 s) e para.
+struct ConfettiView: View {
+    @State private var start = Date()
+    @State private var finished = false
+    private let pieces: [(x: Double, speed: Double, spin: Double, delay: Double, color: Color)] = (0..<36).map { i in
+        let colors: [Color] = [Palette.accent, Color(hex: 0xE3B66B), Color(hex: 0xD98E73), Color(hex: 0x9DB8A5)]
+        let r = { (k: Int) -> Double in Double((i * 7919 + k * 104_729) % 1000) / 1000 }
+        return (r(1), 0.55 + r(2) * 0.6, r(3) * 6 - 3, r(4) * 0.6, colors[i % colors.count])
+    }
+
+    var body: some View {
+        TimelineView(.animation(minimumInterval: 1 / 30, paused: finished)) { context in
+            let t = context.date.timeIntervalSince(start)
+            Canvas { canvas, size in
+                guard t < 3.2 else { return }
+                for p in pieces {
+                    let time = max(0, t - p.delay)
+                    let y = -20 + time * p.speed * size.height * 0.45
+                    guard y < size.height + 20 else { continue }
+                    let x = p.x * size.width + sin(time * 3 + p.spin) * 14
+                    var piece = canvas
+                    piece.translateBy(x: x, y: y)
+                    piece.rotate(by: .radians(time * p.spin))
+                    piece.opacity = max(0, 1 - t / 3.2)
+                    piece.fill(Path(CGRect(x: -4, y: -2.5, width: 8, height: 5)), with: .color(p.color))
+                }
+            }
+        }
+        .allowsHitTesting(false)
+        .task {
+            try? await Task.sleep(nanoseconds: 3_400_000_000)
+            finished = true
+        }
+    }
+}
+
+// MARK: - 16 · O que vem a seguir
+
+/// Um caminho de 2 passos: o lembrete e a tela de bloqueio. O passo atual tem "Continuar" e "Fazer depois";
+/// cada um concluído ganha a sua comemoração.
+struct NextStepsScreen: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Binding var answers: OnboardingAnswers
+    let onFinish: () -> Void
+    @State private var asking: PermissionPrimer.Kind?
+    @State private var showGuide = false
+    /// Passos deixados para depois nesta visita (voltam a aparecer se o app reabrir aqui).
+    @State private var later: Set<PermissionPrimer.Kind> = []
+
+    private var current: PermissionPrimer.Kind? {
+        if !answers.reminderStepDone && !later.contains(.notifications) { return .notifications }
+        if !answers.lockStepDone && !later.contains(.photos) { return .photos }
+        return nil
+    }
+
+    var body: some View {
+        OnboardingPage(scrolls: true) {
+            ScreenHeading(title: OnboardingCopy.nextTitle, subtitle: OnboardingCopy.nextSubtitle)
+            VStack(spacing: 12) {
+                stepRow(.notifications, number: 1, title: OnboardingCopy.reminderStep, detail: OnboardingCopy.reminderDetail,
+                        done: answers.reminderStepDone, granted: model.remindersAllowed, doneText: OnboardingCopy.reminderDone)
+                if answers.reminderStepDone && model.remindersAllowed && !model.isDemo {
+                    reminderTime
+                }
+                stepRow(.photos, number: 2, title: OnboardingCopy.lockStep, detail: OnboardingCopy.lockDetail,
+                        done: answers.lockStepDone, granted: !model.photosRefused, doneText: OnboardingCopy.lockDone)
+            }
+            .padding(.top, 26)
+            .animation(reduceMotion ? .easeInOut(duration: 0.2) : .spring(response: 0.4, dampingFraction: 0.75),
+                       value: answers)
+            .animation(.easeInOut(duration: 0.2), value: later)
+        } bottom: {
+            WideButton(title: OnboardingCopy.goToGoals, action: onFinish)
+        }
+        .fullScreenCover(item: $asking) { kind in
+            PermissionPrimer(kind: kind) { Task { await ask(kind) } }
+                .environment(model)
+        }
+        .fullScreenCover(isPresented: $showGuide, onDismiss: { complete(.photos) }) {
+            LockGuideView().environment(model)
+        }
+    }
+
+    /// O aviso do iPhone; recusar também conta como passo feito (o app oferece religar em Você).
+    private func ask(_ kind: PermissionPrimer.Kind) async {
+        switch kind {
+        case .notifications:
+            await model.askReminders()
+            asking = nil
+            complete(.notifications)
+        case .photos:
+            // Cria o álbum do Lumea com o mural de hoje; com acesso, abre o guia da tela de bloqueio (item 46).
+            await model.askPhotos()
+            asking = nil
+            if model.photosRefused {
+                complete(.photos)
+            } else {
+                try? await Task.sleep(nanoseconds: 600_000_000)
+                showGuide = true
+            }
+        }
+    }
+
+    private func complete(_ kind: PermissionPrimer.Kind) {
+        let granted = kind == .notifications ? model.remindersAllowed : !model.photosRefused
+        switch kind {
+        case .notifications: answers.reminderStepDone = true
+        case .photos: answers.lockStepDone = true
+        }
+        if granted { UINotificationFeedbackGenerator().notificationOccurred(.success) }
+    }
+
+    /// O horário do lembrete da manhã (o mesmo seletor de antes).
+    private var reminderTime: some View {
+        let morning = model.snapshot.settings.notifications.times.first ?? NotificationSettings.defaultTime
+        return HStack {
+            Text("Horário do lembrete").font(Typo.sans(15, .medium)).foregroundStyle(Palette.ink)
+            Spacer()
+            Text(verbatim: Formats.time(morning, model.language))
+                .font(Typo.sans(15, .semibold))
+                .foregroundStyle(Palette.accent)
+                .padding(.vertical, 7)
+                .padding(.horizontal, 12)
+                .background(Palette.soft, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                .overlay { MorningTimePicker(time: morning) }
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 10)
+        .card()
+    }
+
+    private func stepRow(_ kind: PermissionPrimer.Kind, number: Int, title: LocalizedStringKey,
+                         detail: LocalizedStringKey, done: Bool, granted: Bool, doneText: LocalizedStringKey) -> some View {
+        let isCurrent = current == kind
+        return HStack(alignment: .top, spacing: 14) {
+            ZStack {
+                Circle().fill(done || isCurrent ? Palette.accent : Palette.stepOff)
+                if done {
+                    Image(systemName: granted ? "checkmark" : "clock")
+                        .font(.system(size: 14, weight: .bold)).foregroundStyle(.white)
+                        .transition(reduceMotion ? AnyTransition.opacity : AnyTransition.scale.combined(with: .opacity))
+                } else {
+                    Text(verbatim: "\(number)").font(Typo.sans(14, .semibold))
+                        .foregroundStyle(isCurrent ? .white : Palette.muted)
+                }
+            }
+            .frame(width: 32, height: 32)
+            VStack(alignment: .leading, spacing: 4) {
+                Text(title).font(Typo.sans(16, .semibold)).foregroundStyle(Palette.ink)
+                if done {
+                    Group {
+                        if granted { Text(doneText) } else { Text(OnboardingCopy.refused) }
+                    }
+                    .font(Typo.sans(13.5)).foregroundStyle(granted ? Palette.accent : Palette.muted)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .transition(.opacity)
+                } else {
+                    Text(detail).font(Typo.sans(13.5)).foregroundStyle(Palette.muted)
+                        .fixedSize(horizontal: false, vertical: true)
+                    if isCurrent {
+                        HStack(spacing: 18) {
+                            Button { asking = kind } label: {
+                                Text("Continuar").font(Typo.sans(14, .semibold)).foregroundStyle(Palette.accent)
+                                    .frame(minHeight: 44)
+                            }
+                            .buttonStyle(.plain)
+                            Button { later.insert(kind) } label: {
+                                Text(OnboardingCopy.doLater).font(Typo.sans(14, .medium)).foregroundStyle(Palette.muted)
+                                    .frame(minHeight: 44)
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    } else if later.contains(kind) {
+                        Button { later.remove(kind) } label: {
+                            Text("Continuar").font(Typo.sans(14, .semibold)).foregroundStyle(Palette.accent)
+                                .frame(minHeight: 44)
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(16)
+        .background(Palette.card, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous)
+            .stroke(isCurrent ? Palette.accent : Palette.line, lineWidth: isCurrent ? 2 : 1))
+        .accessibilityElement(children: .contain)
+    }
+}
+
+// MARK: - Plano (usado também em Meta nova)
 
 /// Cartão do plano de uma meta (área, prazo, ações pontuais e hábitos).
 struct GoalPlanCard: View {
@@ -415,107 +1544,6 @@ enum FrequencyText {
         case .daily: "Todo dia"
         case .weekly: "Toda semana"
         case .monthly: "Todo mês"
-        }
-    }
-}
-
-// MARK: - 5 · Primeiro mural
-
-struct FirstBoardScreen: View {
-    @Bindable var state: OnboardingState
-    let onContinue: () -> Void
-
-    var body: some View {
-        OnboardingPage {
-            ScreenHeading(title: "Escolha seu primeiro mural",
-                          subtitle: "Os outros ficam guardados e entram na troca do dia.")
-            VStack(spacing: 12) {
-                if let big = state.boards.first {
-                    boardButton(big, height: 286, affirmation: big.affirmation)
-                        .frame(minHeight: 170, maxHeight: 286)
-                }
-                HStack(spacing: 10) {
-                    ForEach(state.boards.dropFirst()) { board in
-                        boardButton(board, height: 136, affirmation: nil)
-                    }
-                }
-                .frame(minHeight: 90, maxHeight: 136)
-            }
-            .padding(.top, 26)
-        } bottom: {
-            WideButton(title: "Usar este mural", action: onContinue)
-        }
-    }
-
-    private func boardButton(_ board: Board, height: CGFloat, affirmation: String?) -> some View {
-        let chosen = state.chosenBoard == board.id
-        return Button {
-            state.chosenBoard = board.id
-        } label: {
-            Collage(board: board, gap: height > 200 ? 4 : 3, cornerRadius: height > 200 ? 14 : 12,
-                    affirmation: affirmation)
-                .frame(maxHeight: height)
-                .opacity(chosen || height > 200 ? 1 : 0.9)
-                .overlay(alignment: .topTrailing) {
-                    if chosen {
-                        Image(systemName: "checkmark")
-                            .font(.system(size: 13, weight: .bold))
-                            .foregroundStyle(.white)
-                            .frame(width: 30, height: 30)
-                            .background(Palette.accent, in: Circle())
-                            .overlay(Circle().stroke(Color.white, lineWidth: 3))
-                            .padding(12)
-                    }
-                }
-        }
-        .buttonStyle(PressStyle())
-    }
-}
-
-// MARK: - 6 · Primeira afirmação
-
-struct FirstAffirmationScreen: View {
-    @Environment(AppModel.self) private var model
-    @Bindable var state: OnboardingState
-    let onContinue: () -> Void
-    @State private var showPlayer = false
-
-    var body: some View {
-        let board = state.boards.first { $0.id == state.chosenBoard } ?? state.boards.first
-        let text = model.isDemo ? model.todayBoard?.affirmation : board?.affirmation
-        ZStack {
-            DemoPicture(key: "lake").ignoresSafeArea()
-            LinearGradient(colors: [Color(hex: 0x141E18, opacity: 0.10), Color(hex: 0x141E18, opacity: 0.55)],
-                           startPoint: .top, endPoint: .bottom).ignoresSafeArea()
-            VStack(spacing: 0) {
-                StepsBar(done: 7).padding(.horizontal, 26).padding(.top, 14)
-                Spacer().frame(height: 120)
-                VStack(spacing: 18) {
-                    Text("Sua primeira afirmação").capsLabel(12, color: .white.opacity(0.9), tracking: 0.2)
-                    Text(text ?? "")
-                        .font(Typo.serifItalic(33))
-                        .foregroundStyle(.white)
-                        .multilineTextAlignment(.center)
-                        .lineSpacing(5)
-                }
-                .padding(.horizontal, 30)
-                Spacer(minLength: 0)
-                VStack(spacing: 6) {
-                    if Recursos.visualizacoes {
-                        WideButton(title: "Ouvir visualização · 3 min", icon: "play.fill") { showPlayer = true }
-                        TextLink(title: "Ouvir depois", color: .white, action: onContinue)
-                    } else {
-                        // 1.0 sem visualizações (R19): um botão só.
-                        WideButton(title: "Continuar", action: onContinue)
-                    }
-                }
-                .padding(.horizontal, Metrics.screenPadding)
-                .padding(.bottom, Metrics.bottomExtra)
-            }
-        }
-        .fullScreenCover(isPresented: $showPlayer, onDismiss: onContinue) {
-            PlayerView(topic: .area(board?.photos.first?.area ?? .finances),
-                       title: board?.title ?? "", length: .three, photoKey: "lake")
         }
     }
 }

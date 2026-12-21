@@ -1,94 +1,106 @@
 import SwiftUI
 import LumeaCore
 
-/// Tela própria antes de cada acesso (docs/copy/TEXTOS_ACESSOS.md), com "Continuar" e "Agora não".
-/// "Continuar" leva ao aviso de verdade do sistema; "Agora não" segue sem pedir nada.
-struct PrePermissionScreen: View {
-    enum Kind { case photos, notifications }
+/// Tela própria antes de cada aviso do iPhone (rodada 7b, item 60): o desenho do aviso numa moldura, uma linha
+/// do que ela ganha e "Continuar", que leva ao aviso de verdade. Nunca diz em que tocar (regra 5.1.1(iv)).
+/// "Agora não" fica na lista de "O que vem a seguir", antes desta tela.
+struct PermissionPrimer: View {
+    enum Kind: String, Identifiable {
+        case notifications, photos
+        var id: String { rawValue }
+    }
 
-    @Environment(AppModel.self) private var model
     let kind: Kind
     let onContinue: () -> Void
-    let onLater: () -> Void
+    @State private var busy = false
 
     var body: some View {
-        VStack(spacing: 0) {
-            Spacer().frame(height: kind == .photos ? 52 : 62)
-            Group {
-                switch kind {
-                case .photos:
-                    LockScreenMock(width: 190, height: 300)
-                    VStack(spacing: 12) {
-                        // Rodada 6 (R19): o mesmo acesso serve para importar o álbum dela e para o álbum dos murais.
-                        Text("Suas fotos nos murais")
-                            .font(Typo.serif(29)).multilineTextAlignment(.center)
-                        Text("Para usar o seu álbum e trocar a tela de bloqueio, o \(AppIdentity.name) precisa de acesso às suas fotos.")
-                            .font(Typo.sans(15)).foregroundStyle(Palette.muted).multilineTextAlignment(.center).lineSpacing(4)
-                    }
-                    .padding(.top, 42)
-                case .notifications:
-                    IconBadge(systemImage: "bell", size: 64, iconSize: 28)
-                    VStack(spacing: 14) {
-                        Text("Seu mural novo, na hora que você escolher")
-                            .font(Typo.serif(29)).multilineTextAlignment(.center)
-                        Group {
-                            if Recursos.visualizacoes {
-                                Text("Um lembrete por dia com o mural, o seu passo de hoje e a visualização.")
-                            } else {
-                                Text("Um lembrete por dia com o seu mural e o seu passo de hoje.")
-                            }
+        ZStack {
+            Palette.background.ignoresSafeArea()
+            VStack(spacing: 0) {
+                Spacer(minLength: 30)
+                SystemAlertDrawing(kind: kind)
+                // Um título e a linha do ganho (ONBOARDING_NOVO.md, 16a e 16b). Nada diz em que tocar.
+                VStack(spacing: 10) {
+                    Group {
+                        switch kind {
+                        case .notifications: Text("Um lembrete por dia")
+                        case .photos: Text("Murais na tela de bloqueio")
                         }
-                            .font(Typo.sans(15)).foregroundStyle(Palette.muted).multilineTextAlignment(.center).lineSpacing(4)
                     }
-                    .padding(.top, 14)
-                    reminderTimes.padding(.top, 34)
+                    .font(Typo.serif(26))
+                    .foregroundStyle(Palette.ink)
+                    Group {
+                        switch kind {
+                        case .notifications: Text("Receba o passo de hoje no horário que você escolher.")
+                        case .photos: Text("Criamos o álbum \(AppIdentity.name) para seus murais trocarem sozinhos na tela de bloqueio.")
+                        }
+                    }
+                    .font(Typo.sans(15.5))
+                    .foregroundStyle(Palette.muted)
+                    .lineSpacing(3)
                 }
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.horizontal, 28)
+                .padding(.top, 34)
+                .accessibilityElement(children: .combine)
+                Spacer(minLength: 20)
+                WideButton(title: "Continuar") {
+                    guard !busy else { return }
+                    busy = true
+                    onContinue()
+                }
+                .padding(.horizontal, Metrics.screenPadding)
+                .padding(.bottom, Metrics.bottomExtra)
             }
-            .foregroundStyle(Palette.ink)
-            .fixedSize(horizontal: false, vertical: true)
-            .padding(.horizontal, kind == .photos ? 28 : 22)
-            Spacer(minLength: 0)
-            VStack(spacing: 6) {
-                WideButton(title: "Continuar", action: onContinue)
-                TextLink(title: "Agora não", action: onLater)
-            }
-            .padding(.horizontal, Metrics.screenPadding)
-            .padding(.bottom, Metrics.bottomExtra)
         }
-    }
-
-    private var reminderTimes: some View {
-        let morning = model.snapshot.settings.notifications.times.first ?? NotificationSettings.defaultTime
-        return VStack(spacing: 0) {
-            timeRow(title: "Manhã", subtitle: Recursos.visualizacoes ? "Mural novo + visualização" : "Mural novo e passo do dia",
-                    value: Formats.time(morning, model.language))
-                .overlay(alignment: .trailing) { MorningTimePicker(time: morning).padding(.trailing, 16) }
-            Rectangle().fill(Palette.line).frame(height: 1)
-            timeRow(title: "Noite", subtitle: "Desligado", value: "—")
-        }
-        .card()
-    }
-
-    private func timeRow(title: LocalizedStringKey, subtitle: LocalizedStringKey, value: String) -> some View {
-        HStack {
-            VStack(alignment: .leading, spacing: 1) {
-                Text(title).font(Typo.sans(15, .medium))
-                Text(subtitle).font(Typo.sans(12.5)).foregroundStyle(Palette.muted)
-            }
-            Spacer()
-            Text(verbatim: value)
-                .font(Typo.sans(15, .semibold))
-                .foregroundStyle(Palette.accent)
-                .padding(.vertical, 7)
-                .padding(.horizontal, 12)
-                .background(Palette.soft, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
-        }
-        .padding(.horizontal, 16)
-        .frame(minHeight: 58)
     }
 }
 
-/// Escolha do horário: o seletor do sistema fica por cima do valor, quase invisível, para o desenho seguir o esboço.
+/// O desenho do aviso do iPhone, numa moldura: o ícone, duas linhas e dois botões iguais, sem texto.
+/// Nenhum botão tem destaque (regra 5.1.1(iv)).
+struct SystemAlertDrawing: View {
+    let kind: PermissionPrimer.Kind
+
+    var body: some View {
+        ZStack {
+            RoundedRectangle(cornerRadius: 36, style: .continuous)
+                .fill(LinearGradient(colors: [Color(hex: 0xC9D3C6), Color(hex: 0x9FB0A0)], startPoint: .top, endPoint: .bottom))
+            VStack(spacing: 0) {
+                VStack(spacing: 10) {
+                    IconBadge(systemImage: kind == .notifications ? "bell" : "photo.on.rectangle", size: 40, iconSize: 18)
+                    Capsule().fill(Color(hex: 0x3A3A3C, opacity: 0.55)).frame(width: 150, height: 9)
+                    Capsule().fill(Color(hex: 0x3A3A3C, opacity: 0.25)).frame(width: 190, height: 7)
+                    Capsule().fill(Color(hex: 0x3A3A3C, opacity: 0.25)).frame(width: 120, height: 7)
+                }
+                .padding(.vertical, 20)
+                Rectangle().fill(Color(hex: 0x3A3A3C, opacity: 0.2)).frame(height: 1)
+                HStack(spacing: 0) {
+                    buttonSlot
+                    Rectangle().fill(Color(hex: 0x3A3A3C, opacity: 0.2)).frame(width: 1)
+                    buttonSlot
+                }
+                .frame(height: 46)
+            }
+            .frame(width: 250)
+            .background(Color.white.opacity(0.82), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+        }
+        .frame(width: 290, height: 300)
+        .overlay(RoundedRectangle(cornerRadius: 36, style: .continuous).stroke(Color.white, lineWidth: 5))
+        .shadow(color: Palette.ink.opacity(0.18), radius: 16, x: 0, y: 10)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text("Desenho do aviso do iPhone"))
+    }
+
+    /// Os dois botões do desenho são iguais: nenhum tem cor, peso ou texto diferente.
+    private var buttonSlot: some View {
+        Capsule().fill(Color(hex: 0x3A3A3C, opacity: 0.3)).frame(width: 64, height: 8)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+}
+
 struct MorningTimePicker: View {
     @Environment(AppModel.self) private var model
     let time: TimeOfDay
@@ -113,37 +125,6 @@ struct MorningTimePicker: View {
     }
 }
 
-/// O iPhone com o mural na tela de bloqueio (desenho, não foto).
-struct LockScreenMock: View {
-    @Environment(AppModel.self) private var model
-    var width: CGFloat = 190
-    var height: CGFloat = 300
-
-    var body: some View {
-        ZStack(alignment: .top) {
-            if let board = model.todayBoard ?? model.snapshot.boards.first {
-                Collage(board: board, gap: 2, cornerRadius: 0, padding: 0)
-            } else {
-                DemoPicture(key: "sea")
-            }
-            VStack(spacing: 0) {
-                Text(verbatim: Formats.weekdayDayMonth(model.today, model.language))
-                    .font(.system(size: 10, weight: .medium))
-                Text(verbatim: "7:42").font(.system(size: 46, weight: .light))
-            }
-            .foregroundStyle(.white)
-            .shadow(color: .black.opacity(0.3), radius: 5)
-            .padding(.top, 28)
-        }
-        .frame(width: width, height: height)
-        .clipShape(RoundedRectangle(cornerRadius: 30, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 30, style: .continuous).stroke(Color.white, lineWidth: 5))
-        .shadow(color: Palette.ink.opacity(0.22), radius: 17, x: 0, y: 14)
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text("Exemplo da tela de bloqueio com o mural"))
-    }
-}
-
 // MARK: - 9 · Assinatura
 
 #if LUMEA_DEMO
@@ -153,6 +134,10 @@ enum DemoPrices {
     static func annual(_ l: AILanguage) -> String { l == .ptBR ? "R$ 129,90" : "$39.99" }
     static func annualPerMonth(_ l: AILanguage) -> String { l == .ptBR ? "R$ 10,83" : "$3.33" }
     static func monthly(_ l: AILanguage) -> String { l == .ptBR ? "R$ 24,90" : "$7.99" }
+    static func savings(_ l: AILanguage) -> Int? {
+        l == .ptBR ? SubscriptionSavings.percent(annual: Decimal(string: "129.90")!, monthly: Decimal(string: "24.90")!)
+                   : SubscriptionSavings.percent(annual: Decimal(string: "39.99")!, monthly: Decimal(string: "7.99")!)
+    }
 }
 #endif
 
@@ -161,6 +146,8 @@ struct PriceTexts {
     var annual: String?
     var annualPerMonth: String?
     var monthly: String?
+    /// "Economize N%": o número já formatado ("57%"), ou `nil` sem os dois preços.
+    var savings: String?
 
     @MainActor
     init(model: AppModel) {
@@ -169,12 +156,17 @@ struct PriceTexts {
         annualPerMonth = store.annualPerMonth
         monthly = store.price(store.monthly)
         #if LUMEA_DEMO
+        var percent = store.savingsPercent
         if model.isDemo && annual == nil {
             annual = DemoPrices.annual(model.language)
             annualPerMonth = DemoPrices.annualPerMonth(model.language)
             monthly = DemoPrices.monthly(model.language)
+            percent = DemoPrices.savings(model.language)
         }
+        #else
+        let percent = store.savingsPercent
         #endif
+        savings = percent.map { (Double($0) / 100).formatted(.percent.precision(.fractionLength(0))) }
     }
 }
 
@@ -221,6 +213,10 @@ struct PaywallScreen: View {
     let onClose: () -> Void
     let onFree: () -> Void
     let onStartTrial: () -> Void
+    /// "Restaurar compras" achou a assinatura. Sem isso, segue como a compra (`onStartTrial`).
+    var onRestored: (() -> Void)? = nil
+    /// Rodada 7b, tela 14: os murais dela já prontos, no topo da oferta.
+    var boards: [Board] = []
     @State private var annual = true
     @State private var busy = false
     @State private var message: LocalizedStringKey?
@@ -237,25 +233,52 @@ struct PaywallScreen: View {
         let dash = ""
         ZStack(alignment: .top) {
             Palette.background.ignoresSafeArea()
-            DemoPicture(key: "sage")
-                .frame(height: 190)
-                .overlay(LinearGradient(stops: [.init(color: Palette.background.opacity(0), location: 0.3),
-                                                .init(color: Palette.background, location: 1)],
-                                        startPoint: .top, endPoint: .bottom))
-                .ignoresSafeArea(edges: .top)
+            if boards.isEmpty {
+                DemoPicture(key: "sage")
+                    .frame(height: 190)
+                    .overlay(LinearGradient(stops: [.init(color: Palette.background.opacity(0), location: 0.3),
+                                                    .init(color: Palette.background, location: 1)],
+                                            startPoint: .top, endPoint: .bottom))
+                    .ignoresSafeArea(edges: .top)
+            }
             VStack(alignment: .leading, spacing: 0) {
                 HStack {
                     Spacer()
                     GlassCircleButton(systemImage: "xmark", label: "Fechar", size: 40, action: onClose)
                 }
                 .padding(.top, 6)
+                if !boards.isEmpty {
+                    // Encolhe primeiro quando falta altura (iPhone SE): os preços e os links de baixo não saem da tela.
+                    HStack(spacing: 8) {
+                        ForEach(boards.prefix(3)) { board in
+                            Collage(board: board, gap: 2, cornerRadius: 10)
+                                .aspectRatio(0.62, contentMode: .fit)
+                        }
+                    }
+                    .frame(maxWidth: .infinity)
+                    .frame(minHeight: 64, maxHeight: 130)
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel(Text("Seus murais prontos"))
+                }
                 // Os espaços entre os blocos encolhem na tela baixa (iPhone SE em EN), para os três links de
                 // baixo caberem inteiros com a tela parada (rodada 4f). O texto e o preço não diminuem.
                 Spacer(minLength: 12).frame(maxHeight: 26)
-                Text("Murais novos todo dia, para todas as suas metas")
-                    .font(Typo.serif(29))
-                    .foregroundStyle(Palette.ink)
-                    .fixedSize(horizontal: false, vertical: true)
+                // No onboarding (rodada 7b, tela 14), com os murais dela no topo.
+                VStack(alignment: .leading, spacing: 6) {
+                    if boards.isEmpty {
+                        Text("Murais novos todo dia, para todas as suas metas")
+                    } else {
+                        Text("Seus murais já estão prontos")
+                    }
+                }
+                .font(Typo.serif(29))
+                .foregroundStyle(Palette.ink)
+                .fixedSize(horizontal: false, vertical: true)
+                if !boards.isEmpty && trial {
+                    Text("Teste grátis por 7 dias.")
+                        .font(Typo.sans(15)).foregroundStyle(Palette.muted)
+                        .padding(.top, 6)
+                }
                 Spacer(minLength: 16).frame(maxHeight: 48)
                 VStack(alignment: .leading, spacing: 12) {
                     timelineRow("sparkle", "Hoje", "Tudo liberado")
@@ -269,7 +292,7 @@ struct PaywallScreen: View {
                         timelineRow("star", "Dia 7", "Cobrança de \(annualPrice). Cancele antes, se quiser")
                     }
                 }
-                Spacer(minLength: 18) // o selo "Mais escolhido" sobe uns 10 pontos acima do cartão
+                Spacer(minLength: 18) // o selo de economia sobe uns 10 pontos acima do cartão
                 if missing {
                     pricesUnavailable
                 } else {
@@ -277,7 +300,7 @@ struct PaywallScreen: View {
                         planOption(title: "Anual", price: prices.annual ?? dash,
                                    detail: trial ? "7 dias grátis · \(prices.annualPerMonth ?? dash) por mês"
                                                  : "\(prices.annualPerMonth ?? dash) por mês",
-                                   selected: annual, tag: "Mais escolhido") { annual = true }
+                                   selected: annual, tag: savingsTag(prices)) { annual = true }
                         planOption(title: "Mensal", price: prices.monthly ?? dash, detail: "sem teste grátis",
                                    selected: !annual, tag: nil) { annual = false }
                     }
@@ -292,7 +315,15 @@ struct PaywallScreen: View {
                                action: buy)
                         .disabled(busy || missing)
                         .opacity(busy || missing ? 0.5 : 1)
-                    TextLink(title: "Continuar com o grátis", action: onFree)
+                    if boards.isEmpty {
+                        TextLink(title: "Continuar com o grátis", action: onFree)
+                    } else {
+                        TextLink(title: "Continuar grátis", action: onFree)
+                        Text("O plano grátis tem até 3 metas e 1 mural.")
+                            .font(Typo.sans(11.5)).foregroundStyle(Palette.muted)
+                            .frame(maxWidth: .infinity)
+                            .padding(.top, -8)
+                    }
                     HStack(spacing: 4) {
                         Button("Restaurar compras", action: restore)
                         Text(verbatim: "·")
@@ -380,8 +411,15 @@ struct PaywallScreen: View {
         Task {
             await model.subscriptions.restore()
             busy = false
-            if model.plan == .paid { onStartTrial() } else { message = "Não encontramos uma assinatura nesta conta da Apple." }
+            if model.plan == .paid { (onRestored ?? onStartTrial)() } else { message = "Não encontramos uma assinatura nesta conta da Apple." }
         }
+    }
+
+    /// Selo do anual (economize N por cento), calculado com os preços da loja. Sem os preços, sem selo
+    /// (nada de selo de "mais escolhido": não há venda que prove, ONBOARDING_NOVO.md, tela 14).
+    private func savingsTag(_ prices: PriceTexts) -> LocalizedStringKey? {
+        guard let savings = prices.savings else { return nil }
+        return "Economize \(savings)"
     }
 
     private func timelineRow(_ icon: String, _ title: LocalizedStringKey, _ detail: LocalizedStringKey) -> some View {

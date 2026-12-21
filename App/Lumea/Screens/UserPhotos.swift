@@ -624,6 +624,16 @@ struct UserPhotosView: View {
                 }
                 .padding(.top, 8)
             }
+            if model.showsFaithChoice && !model.isDemo {
+                Rectangle().fill(Palette.line).frame(height: 1).padding(.top, 12)
+                // Rodada 7b, tela 2b: a escolha do onboarding, para mudar depois.
+                Toggle(isOn: Binding(get: { model.faithImagesOn }, set: { model.setFaithImages($0) })) {
+                    Text("Incluir imagens de fé").font(Typo.sans(15)).foregroundStyle(Palette.ink)
+                }
+                .tint(Palette.accent)
+                .frame(minHeight: 48)
+                .accessibilityIdentifier("fotos.fe")
+            }
             Color.clear.frame(height: 12)
         }
         .padding(.horizontal, 14)

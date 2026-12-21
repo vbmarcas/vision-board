@@ -5,8 +5,10 @@ import XCTest
 /// A lista repete `DemoScreen` do app (o teste não importa o código do app).
 final class TelasTests: XCTestCase {
     static let telas = [
-        "01-boas-vindas", "02-areas", "03-sonho", "04-plano", "05-primeiro-mural", "06-afirmacao",
-        "07-acesso-fotos", "08-lembrete", "09-assinatura", "09-assinatura-sem-lembretes", "10-murais", "11-mural-aberto", "12-metas", "12-metas-fim",
+        "01-boas-vindas", "02-areas", "onb-02b-fe", "03-sonho", "onb-04-hoje", "onb-05-respiro", "onb-06-ja-tentou",
+        "onb-06b-por-que-nao-deu", "onb-07-suas-fotos", "onb-08-montando", "onb-09-demonstracao",
+        "onb-10-primeiro-passo", "onb-11-mais-sonhos", "onb-12-compromisso", "onb-13-resultado", "onb-15-parabens",
+        "onb-16-a-seguir", "07-acesso-fotos", "08-lembrete", "09-assinatura", "09-assinatura-sem-lembretes", "10-murais", "11-mural-aberto", "12-metas", "12-metas-fim",
         "13-meta", "14-folha-gerar-murais", "15-murais-fim", "16-guia-bloqueio", "16-guia-atalho", "17-ouvir", "18-player",
         "19-voce", "20-widgets", "20-widgets-escondidos", "21-tela-de-bloqueio", "21-widgets-bloqueio",
         "21-widgets-bloqueio-escondidos", "22-meta-nova-plano", "23-revisao", "24-revisao-ajustes", "25-revisao-fim",
@@ -17,9 +19,17 @@ final class TelasTests: XCTestCase {
 
     /// Rodada 6 (uma execução de Mac, ~15 minutos no mês): só as telas que mudaram, em PT-BR nos dois aparelhos.
     static let rodada6 = [
-        "06-afirmacao", "07-acesso-fotos", "08-lembrete", "10-murais", "12-metas", "19-voce", "20-widgets",
+        "07-acesso-fotos", "08-lembrete", "10-murais", "12-metas", "19-voce", "20-widgets",
         "21-tela-de-bloqueio", "21-widgets-bloqueio", "29-suas-fotos", "31-albuns", "32-importando", "33-album-ligado", "34-conferencia-lote",
         "35-passo-1", "35-passo-2", "35-passo-3", "35-passo-4", "35-passo-5",
+    ]
+
+    /// Rodada 7b: o onboarding novo inteiro (decisão 49), com as duas telas de permissão do passo 16.
+    static let rodada7b = [
+        "01-boas-vindas", "02-areas", "onb-02b-fe", "03-sonho", "onb-04-hoje", "onb-05-respiro", "onb-06-ja-tentou",
+        "onb-06b-por-que-nao-deu", "onb-07-suas-fotos", "onb-08-montando", "onb-09-demonstracao",
+        "onb-10-primeiro-passo", "onb-11-mais-sonhos", "onb-12-compromisso", "onb-13-resultado", "09-assinatura",
+        "onb-15-parabens", "onb-16-a-seguir", "08-lembrete", "07-acesso-fotos",
     ]
 
     /// As telas do álbum também em EN, só no iPhone grande.
@@ -42,10 +52,10 @@ final class TelasTests: XCTestCase {
     func testFotosDasTelas() {
         var naoAbriram: [String] = []
         let grande = !Fotos.aparelho.contains("-se")
-        // Rodada 6: a fila curta. A lista inteira (`telas`, `telasTambemEmIngles`, `muraisDasAreas`) fica para
-        // quando houver minutos de Mac.
-        var fila: [(String, Idioma)] = Self.rodada6.map { ($0, Idioma.ptBR) }
-        if grande { fila += Self.rodada6EmIngles.map { ($0, Idioma.en) } }
+        // Rodada 7b: a fila curta é o onboarding novo, em PT-BR nos dois aparelhos e em EN só no grande.
+        // A lista inteira (`telas`, `telasTambemEmIngles`, `muraisDasAreas`) fica para quando houver minutos de Mac.
+        var fila: [(String, Idioma)] = Self.rodada7b.map { ($0, Idioma.ptBR) }
+        if grande { fila += Self.rodada7b.map { ($0, Idioma.en) } }
         for (tela, idioma) in fila {
             do {
                 let app = XCUIApplication()

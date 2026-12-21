@@ -132,4 +132,10 @@ final class StoreService {
         NSDecimalRound(&rounded, &value, 2, .plain)
         return rounded.formatted(annual.priceFormatStyle)
     }
+
+    /// Quanto o anual economiza contra 12 mensais, em %, com os preços da loja (selo "Economize N%").
+    var savingsPercent: Int? {
+        guard let annual, let monthly else { return nil }
+        return SubscriptionSavings.percent(annual: annual.price, monthly: monthly.price)
+    }
 }

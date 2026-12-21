@@ -262,7 +262,7 @@ extension Array where Element == UserPhoto {
 extension SubthemeCatalog {
     /// O mesmo catálogo com as fotos da pessoa por área (as "Sem área" ficam de fora).
     public func withUserPhotos(_ photos: [UserPhoto]) -> SubthemeCatalog {
-        SubthemeCatalog(photosBySubtheme, userPhotosByArea: photos.photoIDsByArea())
+        SubthemeCatalog(photosBySubtheme, userPhotosByArea: photos.photoIDsByArea(), faithChoice: faithChoice)
     }
 }
 

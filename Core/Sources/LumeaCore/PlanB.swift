@@ -235,7 +235,7 @@ public enum BoardsMapper {
             let request = BoardAssemblyRequest(
                 goals: areaGoals, focusArea: main, layout: layouts[i % layouts.count],
                 catalog: main.map { AreaBoards.catalog(area: $0, goals: goals, source: catalog, library: library) }
-                    ?? catalog.fullCatalog(includingFaith: SubthemeCatalog.faithAllowed(for: goals)),
+                    ?? catalog.fullCatalog(includingFaith: catalog.allowsFaith(for: goals)),
                 createdOn: today, affirmation: affirmation, avoidPhotoIDs: used, seed: seed &+ UInt64(i))
             guard case .success(let assembly) = BoardAssembler.assemble(request) else { continue }
             var board = assembly.board

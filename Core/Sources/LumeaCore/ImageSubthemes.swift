@@ -94,12 +94,20 @@ public struct SubthemeCatalog: Sendable, Equatable {
     public var userPhotosByArea: [LifeArea: [String]]
     /// "Só as minhas fotos" (rodada 6b): os catálogos montados daqui repetem fotos para completar o mural.
     public var repeatsToFill: Bool
+    /// A resposta dela sobre imagens de fé (onboarding, tela 2b). `nil`: decide pelo texto das metas.
+    public var faithChoice: Bool?
 
     public init(_ photosBySubtheme: [String: [String]], userPhotosByArea: [LifeArea: [String]] = [:],
-                repeatsToFill: Bool = false) {
+                repeatsToFill: Bool = false, faithChoice: Bool? = nil) {
         self.photosBySubtheme = photosBySubtheme
         self.userPhotosByArea = userPhotosByArea
         self.repeatsToFill = repeatsToFill
+        self.faithChoice = faithChoice
+    }
+
+    /// Imagens de fé entram? A resposta dela vale mais que o texto das metas (rodada 7b, tela 2b).
+    public func allowsFaith(for goals: [Goal]) -> Bool {
+        faithChoice ?? SubthemeCatalog.faithAllowed(for: goals)
     }
 
     /// Catálogo por área com as fotos dos subtemas escolhidos.

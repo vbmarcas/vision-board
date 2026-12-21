@@ -121,3 +121,15 @@ public enum Entitlements {
         return newest.map { [$0] } ?? []
     }
 }
+
+/// O selo "Economize N%" do plano anual (rodada 7b, tela 14): o anual contra 12 mensais, com os preços da loja.
+/// Arredonda para baixo, para nunca prometer mais do que a pessoa economiza. Sem economia, sem selo.
+public enum SubscriptionSavings {
+    public static func percent(annual: Decimal, monthly: Decimal) -> Int? {
+        guard annual > 0, monthly > 0 else { return nil }
+        let yearOfMonthly = NSDecimalNumber(decimal: monthly * 12).doubleValue
+        let saved = 1 - NSDecimalNumber(decimal: annual).doubleValue / yearOfMonthly
+        let percent = Int((saved * 100 + 1e-9).rounded(.down))
+        return percent > 0 ? percent : nil
+    }
+}

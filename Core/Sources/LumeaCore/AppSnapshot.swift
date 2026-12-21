@@ -26,12 +26,19 @@ public struct AppSettings: Codable, Sendable, Equatable {
     /// A versão do motor de separação de fotos que já passou pelas fotos importadas (rodada 7a, item 54).
     /// 0 ou 1: ainda não passou pelo motor novo (`PhotoAreaEngine.version`).
     public var photoEngineVersion: Int
+    /// O onboarding em andamento (rodada 7b, item 60): as respostas e a tela. `nil` antes de começar e depois do fim.
+    public var onboarding: OnboardingProgress?
+    /// Imagens de fé nos murais (tela 2b, decisão 26). `nil`: decide pelo texto das metas, como antes.
+    public var faithImages: Bool?
+    /// Áreas do "Meu ano" que ainda não têm meta (as outras do foco e as da tela 11 do onboarding).
+    public var yearAreas: [LifeArea]
 
     public init(aiConsent: Bool = false, installationID: UUID = UUID(), onboardingDone: Bool = false,
                 notifications: NotificationSettings = .default, iCloudSync: Bool = false,
                 lastKnownSubscription: SubscriptionStatus? = nil, reviewWeekday: Int? = nil,
                 lastReviewWeek: Int? = nil, boardPhotos: BoardPhotoChoice = .mixed,
-                areaFixVersion: Int = 0, rotateOnlyFavorites: Bool = false, photoEngineVersion: Int = 0) {
+                areaFixVersion: Int = 0, rotateOnlyFavorites: Bool = false, photoEngineVersion: Int = 0,
+                onboarding: OnboardingProgress? = nil, faithImages: Bool? = nil, yearAreas: [LifeArea] = []) {
         self.aiConsent = aiConsent
         self.installationID = installationID
         self.onboardingDone = onboardingDone
@@ -44,11 +51,15 @@ public struct AppSettings: Codable, Sendable, Equatable {
         self.areaFixVersion = areaFixVersion
         self.rotateOnlyFavorites = rotateOnlyFavorites
         self.photoEngineVersion = photoEngineVersion
+        self.onboarding = onboarding
+        self.faithImages = faithImages
+        self.yearAreas = yearAreas
     }
 
     private enum CodingKeys: String, CodingKey {
         case aiConsent, installationID, onboardingDone, notifications, iCloudSync, lastKnownSubscription
         case reviewWeekday, lastReviewWeek, boardPhotos, areaFixVersion, rotateOnlyFavorites, photoEngineVersion
+        case onboarding, faithImages, yearAreas
     }
 
     /// Campo ausente (dado antigo) usa o padrão. Sem id salvo, cria um novo.
@@ -66,7 +77,10 @@ public struct AppSettings: Codable, Sendable, Equatable {
             boardPhotos: (try? c.decodeIfPresent(BoardPhotoChoice.self, forKey: .boardPhotos)) ?? .mixed,
             areaFixVersion: (try? c.decodeIfPresent(Int.self, forKey: .areaFixVersion)) ?? 0,
             rotateOnlyFavorites: (try? c.decodeIfPresent(Bool.self, forKey: .rotateOnlyFavorites)) ?? false,
-            photoEngineVersion: (try? c.decodeIfPresent(Int.self, forKey: .photoEngineVersion)) ?? 0
+            photoEngineVersion: (try? c.decodeIfPresent(Int.self, forKey: .photoEngineVersion)) ?? 0,
+            onboarding: try? c.decodeIfPresent(OnboardingProgress.self, forKey: .onboarding),
+            faithImages: try? c.decodeIfPresent(Bool.self, forKey: .faithImages),
+            yearAreas: (try? c.decodeIfPresent([LifeArea].self, forKey: .yearAreas)) ?? []
         )
     }
 }
