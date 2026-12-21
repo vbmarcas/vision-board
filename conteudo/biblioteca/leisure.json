@@ -1437,5 +1437,258 @@
         }
       ]
     }
-  ]
+  ],
+  "plano": {
+    "onde": [
+      {
+        "id": "comecando",
+        "texto": {
+          "pt-BR": "Faço pouco",
+          "en": "I do little"
+        }
+      },
+      {
+        "id": "as_vezes",
+        "texto": {
+          "pt-BR": "Faço às vezes",
+          "en": "I do it sometimes"
+        }
+      },
+      {
+        "id": "frequente",
+        "texto": {
+          "pt-BR": "Faço com frequência",
+          "en": "I do it often"
+        }
+      }
+    ],
+    "focos": [
+      {
+        "subtema": "leisure.creativity",
+        "chip": {
+          "pt-BR": "Criatividade",
+          "en": "Creativity"
+        },
+        "passos": [
+          {
+            "tipo": "habito",
+            "frequencia": "diaria",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Criar por 15 minutos",
+              "en": "Create for 15 minutes"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "semanal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              2
+            ],
+            "titulo": {
+              "pt-BR": "Visitar ou ver 1 obra de arte",
+              "en": "See 1 work of art"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "mensal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Terminar uma pequena criação",
+              "en": "Finish a small creation"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 7,
+            "titulo": {
+              "pt-BR": "Separar os materiais para criar",
+              "en": "Gather materials to create"
+            }
+          }
+        ]
+      },
+      {
+        "subtema": "leisure.music",
+        "chip": {
+          "pt-BR": "Música",
+          "en": "Music"
+        },
+        "passos": [
+          {
+            "tipo": "habito",
+            "frequencia": "diaria",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Ouvir uma música com atenção",
+              "en": "Listen to one song attentively"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "semanal",
+            "vezesPorPeriodo": 2,
+            "vezesPorNivel": [
+              1,
+              2,
+              3
+            ],
+            "titulo": {
+              "pt-BR": "Praticar um instrumento ou cantar por 15 minutos",
+              "en": "Practice an instrument or sing for 15 minutes"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "mensal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Descobrir 1 artista novo",
+              "en": "Discover 1 new artist"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 7,
+            "titulo": {
+              "pt-BR": "Escolher uma música para aprender",
+              "en": "Choose a song to learn"
+            }
+          }
+        ]
+      },
+      {
+        "subtema": "leisure.friends",
+        "chip": {
+          "pt-BR": "Amigos",
+          "en": "Friends"
+        },
+        "passos": [
+          {
+            "tipo": "habito",
+            "frequencia": "semanal",
+            "vezesPorPeriodo": 2,
+            "vezesPorNivel": [
+              1,
+              2,
+              3
+            ],
+            "titulo": {
+              "pt-BR": "Mandar mensagem para um amigo",
+              "en": "Message a friend"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "mensal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Marcar um encontro com amigos",
+              "en": "Plan a get-together with friends"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "mensal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Convidar alguém para um programa",
+              "en": "Invite someone to do something"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 14,
+            "titulo": {
+              "pt-BR": "Reencontrar alguém que está distante",
+              "en": "Reconnect with someone who is far away"
+            }
+          }
+        ]
+      },
+      {
+        "subtema": "leisure.outdoors",
+        "chip": {
+          "pt-BR": "Ar livre",
+          "en": "Outdoors"
+        },
+        "passos": [
+          {
+            "tipo": "habito",
+            "frequencia": "diaria",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Sair ao ar livre por 10 minutos",
+              "en": "Go outdoors for 10 minutes"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "semanal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              2
+            ],
+            "titulo": {
+              "pt-BR": "Fazer um passeio",
+              "en": "Go for a walk or outing"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "mensal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Conhecer um lugar novo na cidade",
+              "en": "Visit a new place in town"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 7,
+            "titulo": {
+              "pt-BR": "Escolher um lugar para um piquenique",
+              "en": "Choose a place for a picnic"
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

@@ -1385,5 +1385,260 @@
         }
       ]
     }
-  ]
+  ],
+  "plano": {
+    "onde": [
+      {
+        "id": "comecando",
+        "texto": {
+          "pt-BR": "Estou começando",
+          "en": "I'm just starting"
+        }
+      },
+      {
+        "id": "as_vezes",
+        "texto": {
+          "pt-BR": "Pratico às vezes",
+          "en": "I practice sometimes"
+        }
+      },
+      {
+        "id": "frequente",
+        "texto": {
+          "pt-BR": "Já pratico com frequência",
+          "en": "I already practice often"
+        }
+      }
+    ],
+    "focos": [
+      {
+        "subtema": "spirituality.meditation",
+        "chip": {
+          "pt-BR": "Meditação",
+          "en": "Meditation"
+        },
+        "passos": [
+          {
+            "tipo": "habito",
+            "frequencia": "diaria",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Meditar 5 minutos",
+              "en": "Meditate for 5 minutes"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "semanal",
+            "vezesPorPeriodo": 2,
+            "vezesPorNivel": [
+              1,
+              2,
+              3
+            ],
+            "titulo": {
+              "pt-BR": "Fazer 1 momento de silêncio de 15 minutos",
+              "en": "Take 15 minutes of silence"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "mensal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Experimentar uma forma nova de meditar",
+              "en": "Try a new way to meditate"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 7,
+            "titulo": {
+              "pt-BR": "Escolher um cantinho para meditar",
+              "en": "Choose a corner for meditation"
+            }
+          }
+        ]
+      },
+      {
+        "subtema": "spirituality.nature",
+        "chip": {
+          "pt-BR": "Natureza",
+          "en": "Nature"
+        },
+        "passos": [
+          {
+            "tipo": "habito",
+            "frequencia": "diaria",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Olhar o céu por 3 minutos",
+              "en": "Look at the sky for 3 minutes"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "semanal",
+            "vezesPorPeriodo": 2,
+            "vezesPorNivel": [
+              1,
+              2,
+              3
+            ],
+            "titulo": {
+              "pt-BR": "Passar 30 minutos ao ar livre",
+              "en": "Spend 30 minutes outdoors"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "mensal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Ir a um parque ou lugar natural",
+              "en": "Go to a park or natural place"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 14,
+            "titulo": {
+              "pt-BR": "Escolher um lugar de natureza para visitar",
+              "en": "Choose a nature spot to visit"
+            }
+          }
+        ]
+      },
+      {
+        "subtema": "spirituality.gratitude",
+        "chip": {
+          "pt-BR": "Gratidão",
+          "en": "Gratitude"
+        },
+        "passos": [
+          {
+            "tipo": "habito",
+            "frequencia": "diaria",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Escrever 3 coisas pelas quais agradeço",
+              "en": "Write 3 things I'm grateful for"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "semanal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              2
+            ],
+            "titulo": {
+              "pt-BR": "Agradecer a alguém",
+              "en": "Thank someone"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "mensal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Reler minhas anotações de gratidão",
+              "en": "Reread my gratitude notes"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 3,
+            "titulo": {
+              "pt-BR": "Começar um caderno de gratidão",
+              "en": "Start a gratitude notebook"
+            }
+          }
+        ]
+      },
+      {
+        "subtema": "spirituality.yoga",
+        "chip": {
+          "pt-BR": "Yoga",
+          "en": "Yoga"
+        },
+        "passos": [
+          {
+            "tipo": "habito",
+            "frequencia": "diaria",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Alongar 5 minutos com atenção à respiração",
+              "en": "Stretch for 5 minutes, paying attention to my breath"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "semanal",
+            "vezesPorPeriodo": 2,
+            "vezesPorNivel": [
+              1,
+              2,
+              3
+            ],
+            "titulo": {
+              "pt-BR": "Praticar yoga por 20 minutos",
+              "en": "Practice yoga for 20 minutes"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "mensal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Experimentar uma aula nova",
+              "en": "Try a new class"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 7,
+            "titulo": {
+              "pt-BR": "Separar um tapete e um espaço",
+              "en": "Set aside a mat and a space"
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

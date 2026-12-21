@@ -1365,5 +1365,258 @@
         }
       ]
     }
-  ]
+  ],
+  "plano": {
+    "onde": [
+      {
+        "id": "comecando",
+        "texto": {
+          "pt-BR": "Estou no começo",
+          "en": "I'm at the start"
+        }
+      },
+      {
+        "id": "as_vezes",
+        "texto": {
+          "pt-BR": "Já dei alguns passos",
+          "en": "I've taken a few steps"
+        }
+      },
+      {
+        "id": "frequente",
+        "texto": {
+          "pt-BR": "Já tenho um ritmo",
+          "en": "I already have a rhythm"
+        }
+      }
+    ],
+    "focos": [
+      {
+        "subtema": "career.workspace",
+        "chip": {
+          "pt-BR": "Meu espaço",
+          "en": "My space"
+        },
+        "passos": [
+          {
+            "tipo": "habito",
+            "frequencia": "diaria",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Definir as 3 prioridades do dia",
+              "en": "Set the day's 3 priorities"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "semanal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Organizar minha mesa e meus arquivos em 20 minutos",
+              "en": "Tidy my desk and files in 20 minutes"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "mensal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Rever minhas tarefas e tirar o que não faz mais sentido",
+              "en": "Review my tasks and drop what no longer fits"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 7,
+            "titulo": {
+              "pt-BR": "Arrumar meu espaço de trabalho",
+              "en": "Set up my workspace"
+            }
+          }
+        ]
+      },
+      {
+        "subtema": "career.stage",
+        "chip": {
+          "pt-BR": "Reconhecimento",
+          "en": "Recognition"
+        },
+        "passos": [
+          {
+            "tipo": "habito",
+            "frequencia": "diaria",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Anotar 1 coisa que entreguei hoje",
+              "en": "Note 1 thing I delivered today"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "semanal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Registrar minhas entregas da semana",
+              "en": "Log my deliveries of the week"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "mensal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Pedir um retorno sobre meu trabalho",
+              "en": "Ask for feedback on my work"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 14,
+            "titulo": {
+              "pt-BR": "Atualizar o currículo",
+              "en": "Update my résumé"
+            }
+          }
+        ]
+      },
+      {
+        "subtema": "career.study",
+        "chip": {
+          "pt-BR": "Estudo",
+          "en": "Study"
+        },
+        "passos": [
+          {
+            "tipo": "habito",
+            "frequencia": "diaria",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Estudar 20 minutos no mesmo horário",
+              "en": "Study for 20 minutes at the same time"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "semanal",
+            "vezesPorPeriodo": 2,
+            "vezesPorNivel": [
+              1,
+              2,
+              3
+            ],
+            "titulo": {
+              "pt-BR": "Revisar o que estudei em 15 minutos",
+              "en": "Review what I studied for 15 minutes"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "mensal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Concluir 1 módulo ou capítulo",
+              "en": "Finish 1 module or chapter"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 14,
+            "titulo": {
+              "pt-BR": "Escolher um curso ou certificação",
+              "en": "Choose a course or certification"
+            }
+          }
+        ]
+      },
+      {
+        "subtema": "career.team",
+        "chip": {
+          "pt-BR": "Equipe",
+          "en": "Team"
+        },
+        "passos": [
+          {
+            "tipo": "habito",
+            "frequencia": "semanal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              2
+            ],
+            "titulo": {
+              "pt-BR": "Conversar 15 minutos com alguém da equipe",
+              "en": "Talk for 15 minutes with someone on the team"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "mensal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Agradecer ou elogiar alguém do trabalho",
+              "en": "Thank or praise someone at work"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "mensal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Marcar uma conversa sobre meu desenvolvimento",
+              "en": "Schedule a talk about my development"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 14,
+            "titulo": {
+              "pt-BR": "Escrever o que quero aprender com a equipe",
+              "en": "Write what I want to learn from the team"
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

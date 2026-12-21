@@ -1393,5 +1393,316 @@
         }
       ]
     }
-  ]
+  ],
+  "plano": {
+    "onde": [
+      {
+        "id": "comecando",
+        "texto": {
+          "pt-BR": "Estou começando",
+          "en": "I'm just starting"
+        }
+      },
+      {
+        "id": "as_vezes",
+        "texto": {
+          "pt-BR": "Faço às vezes",
+          "en": "I do it sometimes"
+        }
+      },
+      {
+        "id": "frequente",
+        "texto": {
+          "pt-BR": "Já faço com frequência",
+          "en": "I already do it often"
+        }
+      }
+    ],
+    "focos": [
+      {
+        "subtema": "health_body.food",
+        "chip": {
+          "pt-BR": "Alimentação",
+          "en": "Food"
+        },
+        "passos": [
+          {
+            "tipo": "habito",
+            "frequencia": "diaria",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Colocar uma verdura ou fruta no almoço",
+              "en": "Put a vegetable or fruit in my lunch"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "diaria",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Beber um copo de água ao acordar",
+              "en": "Drink a glass of water when I wake up"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "semanal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              2
+            ],
+            "titulo": {
+              "pt-BR": "Planejar as refeições da próxima semana em 15 minutos",
+              "en": "Plan next week's meals in 15 minutes"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "mensal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Experimentar 1 receita nova que eu nunca fiz",
+              "en": "Try 1 new recipe I've never made"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 7,
+            "titulo": {
+              "pt-BR": "Fazer a lista de compras com mais alimentos frescos",
+              "en": "Make a shopping list with more fresh food"
+            }
+          }
+        ]
+      },
+      {
+        "subtema": "health_body.movement",
+        "chip": {
+          "pt-BR": "Movimento",
+          "en": "Movement"
+        },
+        "passos": [
+          {
+            "tipo": "habito",
+            "frequencia": "diaria",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Alongar por 5 minutos depois de acordar",
+              "en": "Stretch for 5 minutes after waking up"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "semanal",
+            "vezesPorPeriodo": 3,
+            "vezesPorNivel": [
+              2,
+              3,
+              4
+            ],
+            "titulo": {
+              "pt-BR": "Caminhar 30 minutos",
+              "en": "Walk for 30 minutes"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "semanal",
+            "vezesPorPeriodo": 2,
+            "vezesPorNivel": [
+              1,
+              2,
+              3
+            ],
+            "titulo": {
+              "pt-BR": "Fazer 20 minutos de uma atividade que eu gosto",
+              "en": "Do 20 minutes of an activity I enjoy"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "mensal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Experimentar 1 atividade física nova",
+              "en": "Try 1 new physical activity"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 14,
+            "titulo": {
+              "pt-BR": "Escolher um horário fixo da semana para me mover",
+              "en": "Pick a fixed time in the week to move"
+            }
+          }
+        ]
+      },
+      {
+        "subtema": "health_body.rest",
+        "chip": {
+          "pt-BR": "Sono e descanso",
+          "en": "Sleep and rest"
+        },
+        "passos": [
+          {
+            "tipo": "habito",
+            "frequencia": "diaria",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Desligar as telas 30 minutos antes de dormir",
+              "en": "Turn screens off 30 minutes before bed"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "diaria",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Deitar no mesmo horário",
+              "en": "Go to bed at the same time"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "semanal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              2
+            ],
+            "titulo": {
+              "pt-BR": "Fazer 1 pausa de 10 minutos sem celular no meio do dia",
+              "en": "Take a 10-minute phone-free break midday"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "mensal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Anotar como foi meu sono no mês e o que ajudou",
+              "en": "Note how I slept this month and what helped"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 7,
+            "titulo": {
+              "pt-BR": "Arrumar o quarto para ficar mais escuro e silencioso",
+              "en": "Set up the bedroom to be darker and quieter"
+            }
+          }
+        ]
+      },
+      {
+        "subtema": "health_body.energy",
+        "chip": {
+          "pt-BR": "Energia",
+          "en": "Energy"
+        },
+        "passos": [
+          {
+            "tipo": "habito",
+            "frequencia": "diaria",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Tomar sol por 10 minutos",
+              "en": "Get 10 minutes of sunlight"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "diaria",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Escrever como me sinto em 1 linha",
+              "en": "Write how I feel in 1 line"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "semanal",
+            "vezesPorPeriodo": 2,
+            "vezesPorNivel": [
+              1,
+              2,
+              3
+            ],
+            "titulo": {
+              "pt-BR": "Reservar 30 minutos só para mim",
+              "en": "Set aside 30 minutes just for me"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "mensal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Rever o que me deu energia e o que tirou no mês",
+              "en": "Look back at what gave and drained my energy this month"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 14,
+            "titulo": {
+              "pt-BR": "Marcar um check-up de rotina",
+              "en": "Book a routine check-up"
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

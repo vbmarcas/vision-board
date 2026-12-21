@@ -1337,5 +1337,260 @@
         }
       ]
     }
-  ]
+  ],
+  "plano": {
+    "onde": [
+      {
+        "id": "comecando",
+        "texto": {
+          "pt-BR": "Estou começando a me organizar",
+          "en": "I'm starting to get organized"
+        }
+      },
+      {
+        "id": "as_vezes",
+        "texto": {
+          "pt-BR": "Já me organizo às vezes",
+          "en": "I get organized sometimes"
+        }
+      },
+      {
+        "id": "frequente",
+        "texto": {
+          "pt-BR": "Já tenho uma rotina",
+          "en": "I already have a routine"
+        }
+      }
+    ],
+    "focos": [
+      {
+        "subtema": "finances.savings",
+        "chip": {
+          "pt-BR": "Reserva",
+          "en": "Savings"
+        },
+        "passos": [
+          {
+            "tipo": "habito",
+            "frequencia": "diaria",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Anotar o que gastei hoje",
+              "en": "Write down what I spent today"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "semanal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              2
+            ],
+            "titulo": {
+              "pt-BR": "Separar um valor para a reserva",
+              "en": "Set aside an amount for savings"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "mensal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Rever as contas do mês e o que sobrou",
+              "en": "Review the month's bills and what was left"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 7,
+            "titulo": {
+              "pt-BR": "Listar todas as minhas despesas fixas",
+              "en": "List all my fixed expenses"
+            }
+          }
+        ]
+      },
+      {
+        "subtema": "finances.investing",
+        "chip": {
+          "pt-BR": "Investimentos",
+          "en": "Investing"
+        },
+        "passos": [
+          {
+            "tipo": "habito",
+            "frequencia": "semanal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              2
+            ],
+            "titulo": {
+              "pt-BR": "Ler 15 minutos sobre finanças",
+              "en": "Read about finances for 15 minutes"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "diaria",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Anotar 1 coisa que aprendi sobre dinheiro",
+              "en": "Write 1 thing I learned about money"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "mensal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Reler o que aprendi e anotar as dúvidas",
+              "en": "Reread what I learned and note my questions"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 14,
+            "titulo": {
+              "pt-BR": "Escolher um tema de finanças para estudar",
+              "en": "Choose a finance topic to study"
+            }
+          }
+        ]
+      },
+      {
+        "subtema": "finances.freedom",
+        "chip": {
+          "pt-BR": "Liberdade",
+          "en": "Freedom"
+        },
+        "passos": [
+          {
+            "tipo": "habito",
+            "frequencia": "diaria",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Esperar 24 horas antes de uma compra não planejada",
+              "en": "Wait 24 hours before an unplanned purchase"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "semanal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              2
+            ],
+            "titulo": {
+              "pt-BR": "Conferir 1 assinatura ou gasto que posso cortar",
+              "en": "Check 1 subscription or expense I can cut"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "mensal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Definir quanto quero guardar no próximo mês",
+              "en": "Decide how much I want to save next month"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 7,
+            "titulo": {
+              "pt-BR": "Escrever o que liberdade financeira significa para mim",
+              "en": "Write what financial freedom means to me"
+            }
+          }
+        ]
+      },
+      {
+        "subtema": "finances.business",
+        "chip": {
+          "pt-BR": "Negócio",
+          "en": "Business"
+        },
+        "passos": [
+          {
+            "tipo": "habito",
+            "frequencia": "semanal",
+            "vezesPorPeriodo": 2,
+            "vezesPorNivel": [
+              1,
+              2,
+              3
+            ],
+            "titulo": {
+              "pt-BR": "Dedicar 1 hora ao meu negócio",
+              "en": "Give 1 hour to my business"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "diaria",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Anotar 1 ideia para o negócio",
+              "en": "Write down 1 idea for the business"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "mensal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Rever vendas e custos do mês",
+              "en": "Review the month's sales and costs"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 14,
+            "titulo": {
+              "pt-BR": "Escrever em uma página o que meu negócio oferece",
+              "en": "Write on one page what my business offers"
+            }
+          }
+        ]
+      }
+    ]
+  }
 }
