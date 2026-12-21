@@ -297,13 +297,24 @@ public struct OnboardingProgress: Codable, Equatable, Sendable {
     public var current: OnboardingScreen
     /// A última tela concluída (o "Continuar" dela foi tocado).
     public var lastCompleted: OnboardingScreen?
+    /// Modo ensaio ("Ver o onboarding de novo (teste)", em Você, só nas versões de teste): o fluxo inteiro
+    /// só para olhar. Mostra todas as telas, inclusive a oferta para quem já assina, e nada é gravado
+    /// (`AppSettings.save(onboarding:)` e `finish(onboarding:)` não fazem nada). Nunca vai para o arquivo.
+    public var rehearsal: Bool
 
     public init(answers: OnboardingAnswers = OnboardingAnswers(), current: OnboardingScreen = .welcome,
-                lastCompleted: OnboardingScreen? = nil) {
+                lastCompleted: OnboardingScreen? = nil, rehearsal: Bool = false) {
         self.answers = answers
         self.current = current
         self.lastCompleted = lastCompleted
+        self.rehearsal = rehearsal
     }
+
+    /// O começo do modo ensaio: tela 1, sem respostas.
+    public static var rehearsalStart: OnboardingProgress { OnboardingProgress(rehearsal: true) }
+
+    /// No ensaio, o caminho é o de quem não assina, para mostrar a oferta.
+    private func subscriber(_ isSubscriber: Bool) -> Bool { isSubscriber && !rehearsal }
 
     private enum CodingKeys: String, CodingKey { case answers, current, lastCompleted }
 
@@ -318,7 +329,9 @@ public struct OnboardingProgress: Codable, Equatable, Sendable {
     @discardableResult
     public mutating func advance(isSubscriber: Bool) -> Bool {
         lastCompleted = current
-        guard let next = OnboardingPath.next(after: current, answers, isSubscriber: isSubscriber) else { return false }
+        guard let next = OnboardingPath.next(after: current, answers, isSubscriber: subscriber(isSubscriber)) else {
+            return false
+        }
         current = next
         return true
     }
@@ -326,7 +339,9 @@ public struct OnboardingProgress: Codable, Equatable, Sendable {
     /// Volta uma tela, pulando as que saem sozinhas e as que não apareceram. `false`: aqui não tem voltar.
     @discardableResult
     public mutating func goBack(isSubscriber: Bool) -> Bool {
-        guard let previous = OnboardingPath.back(from: current, answers, isSubscriber: isSubscriber) else { return false }
+        guard let previous = OnboardingPath.back(from: current, answers, isSubscriber: subscriber(isSubscriber)) else {
+            return false
+        }
         current = previous
         return true
     }
@@ -368,6 +383,7 @@ extension AppSettings {
     /// Guarda o onboarding e já aplica o que as respostas decidem: as imagens de fé (só com Espiritualidade)
     /// e as áreas do "Meu ano".
     public mutating func save(onboarding progress: OnboardingProgress) {
+        guard !progress.rehearsal else { return } // o ensaio não grava nada
         onboarding = progress
         let a = progress.answers
         faithImages = a.areas.contains(.spirituality) ? a.faithImages : nil
@@ -378,5 +394,11 @@ extension AppSettings {
     public mutating func finishOnboarding() {
         onboardingDone = true
         onboarding = nil
+    }
+
+    /// O fim de um onboarding: o de verdade conclui; o ensaio não muda nada.
+    public mutating func finish(onboarding progress: OnboardingProgress) {
+        guard !progress.rehearsal else { return }
+        finishOnboarding()
     }
 }

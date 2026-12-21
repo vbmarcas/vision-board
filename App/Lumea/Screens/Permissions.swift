@@ -217,6 +217,8 @@ struct PaywallScreen: View {
     var onRestored: (() -> Void)? = nil
     /// Rodada 7b, tela 14: os murais dela já prontos, no topo da oferta.
     var boards: [Board] = []
+    /// Modo ensaio do onboarding: só mostra a oferta. Assinar segue como compra, sem abrir a App Store.
+    var rehearsal = false
     @State private var annual = true
     @State private var busy = false
     @State private var message: LocalizedStringKey?
@@ -382,7 +384,7 @@ struct PaywallScreen: View {
 
     /// Compra pela App Store. Só segue quando a Apple confirma; cancelar não mostra erro.
     private func buy() {
-        if model.isDemo { onStartTrial(); return }
+        if model.isDemo || rehearsal { onStartTrial(); return }
         guard !busy else { return }
         guard let product = annual ? model.subscriptions.annual : model.subscriptions.monthly else {
             message = "Não deu para falar com a App Store agora. Tente de novo em instantes."
@@ -406,6 +408,7 @@ struct PaywallScreen: View {
     private func restore() {
         guard !busy else { return }
         if model.isDemo { return }
+        if rehearsal { (onRestored ?? onStartTrial)(); return }
         busy = true
         message = nil
         Task {

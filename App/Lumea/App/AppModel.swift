@@ -974,7 +974,7 @@ final class AppModel {
 
     /// Cada resposta é salva na hora, junto com a tela. Depois do fim, não grava mais nada.
     func saveOnboarding(_ progress: OnboardingProgress) {
-        guard !snapshot.settings.onboardingDone else { return }
+        guard !progress.rehearsal, !snapshot.settings.onboardingDone else { return }
         snapshot.settings.save(onboarding: progress)
         if !isDemo { save() }
     }
@@ -1018,6 +1018,18 @@ final class AppModel {
         answers.boardsReady = true
         save()
         Task { await refreshReminders() }
+    }
+
+    /// Modo ensaio, tela 8: em vez de criar, aponta para os murais e a meta que ela já tem (das áreas escolhidas
+    /// primeiro). Não cria, não muda e não grava nada.
+    func rehearseOnboarding(_ answers: inout OnboardingAnswers) {
+        let chosen = answers.areas
+        let ordered = snapshot.boards.filter { !Set($0.areas).isDisjoint(with: chosen) }
+            + snapshot.boards.filter { Set($0.areas).isDisjoint(with: chosen) }
+        answers.boardIDs = ordered.prefix(3).map(\.id)
+        answers.goalID = (answers.mainArea.flatMap { area in snapshot.goals.first { $0.area == area } }
+            ?? snapshot.goals.first)?.id
+        answers.boardsReady = true
     }
 
     /// Os murais do onboarding, na ordem em que foram criados.

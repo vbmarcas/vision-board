@@ -12,6 +12,8 @@ struct YouView: View {
     @State private var showPhotos = false
     @State private var showCredits = false
     @State private var showPhotoSteps = false
+    /// Só nas versões de teste: o onboarding no modo ensaio.
+    @State private var showRehearsal = false
     @State private var importingAlbum = false
     @Environment(\.openURL) private var openURL
 
@@ -32,6 +34,7 @@ struct YouView: View {
                     .buttonStyle(.plain)
                 #if DEBUG || PERSONAL
                 testPlanRow
+                rehearsalRow
                 #endif
                 VStack(spacing: 0) {
                     Button(action: remindersTapped) { row("bell", "Lembretes", value: remindersValue, short: short) }
@@ -104,6 +107,11 @@ struct YouView: View {
         .fullScreenCover(isPresented: $showGuide) { LockGuideView() }
         .fullScreenCover(isPresented: $showPhotos) { UserPhotosView().environment(model) }
         .fullScreenCover(isPresented: $showCredits) { ImageCreditsView() }
+        #if DEBUG || PERSONAL
+        .fullScreenCover(isPresented: $showRehearsal) {
+            OnboardingFlow(progress: .rehearsalStart, onExit: { showRehearsal = false }).environment(model)
+        }
+        #endif
         .sheet(isPresented: $showPhotoSteps) { PhotoStepsView(onImport: { importingAlbum = true }).environment(model) }
         .albumImportFlow(isPresented: $importingAlbum)
         .fullScreenCover(isPresented: $showPaywall) {
@@ -131,6 +139,29 @@ struct YouView: View {
         .padding(.vertical, 10)
         .card()
         .accessibilityIdentifier("voce.plano-teste")
+    }
+
+    /// Rodada 7b: "Ver o onboarding de novo (teste)". O fluxo inteiro só para olhar: não grava respostas, não cria
+    /// meta nem mural, não pede permissão nem abre compra, e no fim volta para cá (`OnboardingProgress.rehearsal`).
+    private var rehearsalRow: some View {
+        Button { showRehearsal = true } label: {
+            HStack(spacing: 12) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Ver o onboarding de novo (teste)").font(Typo.sans(15, .medium)).foregroundStyle(Palette.ink)
+                    Text("Só para olhar: nada é gravado, pedido ou comprado.")
+                        .font(Typo.sans(12)).foregroundStyle(Palette.muted)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.right").font(.system(size: 13, weight: .semibold)).foregroundStyle(Palette.handle)
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .padding(.horizontal, 16)
+        .padding(.vertical, 10)
+        .card()
+        .accessibilityIdentifier("voce.onboarding-teste")
     }
     #endif
 

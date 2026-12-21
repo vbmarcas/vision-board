@@ -628,6 +628,8 @@ TRADUCOES = {
     'Criamos o álbum %@ para seus murais trocarem sozinhos na tela de bloqueio.': 'We create the %@ album so your boards change by themselves on the Lock Screen.',
     'Desenho do aviso do iPhone': 'Drawing of the iPhone alert',
     'Seus murais prontos': 'Your boards, ready',
+    'Ver o onboarding de novo (teste)': 'See the onboarding again (test)',
+    'Só para olhar: nada é gravado, pedido ou comprado.': 'Just to look: nothing is saved, requested or bought.',
 }
 
 # Literais que não são texto para a pessoa (motivo ao lado).
@@ -718,4 +720,5 @@ INTEIROS |= {'chip.count', 'queue.number', 'queue.total', 'chip.count'}
 
 # Rodada 7b: símbolo do sistema e números das telas novas.
 IGNORAR['square'] = 'nome interno'
+IGNORAR['photo'] = 'nome interno'
 INTEIROS |= {'photoCount', 'tipNumber', 'tipTotal', 'photoMax', 'boardCount'}

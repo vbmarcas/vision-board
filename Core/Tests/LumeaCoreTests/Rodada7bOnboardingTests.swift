@@ -328,6 +328,54 @@ final class Rodada7bOnboardingTests: XCTestCase {
         XCTAssertEqual(progress.answers.obstacles, [])
     }
 
+    // MARK: Modo ensaio ("Ver o onboarding de novo (teste)")
+
+    func testModoEnsaioNaoGravaNada() throws {
+        // Quem já fez o onboarding, assina e tem escolhas suas.
+        var settings = AppSettings()
+        settings.onboardingDone = true
+        settings.faithImages = false
+        settings.yearAreas = [.home]
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = .sortedKeys // a ordem das chaves muda de uma vez para outra
+        let before = try encoder.encode(settings)
+        var progress = OnboardingProgress.rehearsalStart
+        XCTAssertTrue(progress.rehearsal)
+        var seen: [OnboardingScreen] = []
+        let answers: [OnboardingScreen: (inout OnboardingAnswers) -> Void] = [
+            .areas: { $0.toggleArea(.spirituality); $0.toggleArea(.travel) },
+            .faith: { $0.faithImages = true },
+            .dream: { $0.dream = "Conhecer o Japão" },
+            .today: { $0.toggleObstacle(.other); $0.obstacleOther = "Trabalho" },
+            .tried: { $0.toggleTried(.pinterest) },
+            .moreDreams: { $0.toggleMoreArea(.career) },
+            .commitment: { $0.committed = true },
+        ]
+        repeat {
+            seen.append(progress.current)
+            answers[progress.current]?(&progress.answers)
+            settings.save(onboarding: progress)
+            if progress.current == .offer { progress.answers.purchased = true }
+        } while progress.advance(isSubscriber: true)
+        settings.finish(onboarding: progress)
+        XCTAssertEqual(try encoder.encode(settings), before, "o ensaio não mexe nos dados dela")
+        XCTAssertTrue(seen.contains(.offer), "mostra a oferta mesmo para quem assina")
+        XCTAssertTrue(seen.contains(.congrats))
+        XCTAssertEqual(seen.last, .nextSteps)
+        // Voltar também segue o caminho de quem não assina.
+        progress.current = .congrats
+        XCTAssertFalse(progress.goBack(isSubscriber: true), "do parabéns não volta")
+        // O modo ensaio nunca vai para o arquivo.
+        let copy = try JSONDecoder().decode(OnboardingProgress.self, from: JSONEncoder().encode(progress))
+        XCTAssertFalse(copy.rehearsal)
+        // O onboarding de verdade continua gravando e concluindo.
+        var real = AppSettings()
+        real.save(onboarding: OnboardingProgress(answers: fullAnswers(), current: .today))
+        XCTAssertEqual(real.onboarding?.current, .today)
+        real.finish(onboarding: OnboardingProgress())
+        XCTAssertTrue(real.onboardingDone)
+    }
+
     // MARK: Fé nos murais (tela 2b)
 
     func testRespostaDaFeValeMaisQueOTextoDasMetas() {

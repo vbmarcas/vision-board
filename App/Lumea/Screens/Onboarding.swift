@@ -7,14 +7,30 @@ import LumeaCore
 // Os textos ficam todos em `OnboardingCopy`, para trocar num lugar só quando o Redator entregar.
 
 /// O fluxo inteiro. Cada toque grava as respostas e a tela (`AppModel.saveOnboarding`).
+/// Modo ensaio ("Ver o onboarding de novo (teste)"): as telas olham isto para não gravar, não criar, não
+/// pedir permissão de verdade e não comprar.
+private struct OnboardingRehearsalKey: EnvironmentKey {
+    static let defaultValue = false
+}
+
+extension EnvironmentValues {
+    var onboardingRehearsal: Bool {
+        get { self[OnboardingRehearsalKey.self] }
+        set { self[OnboardingRehearsalKey.self] = newValue }
+    }
+}
+
 struct OnboardingFlow: View {
     @Environment(AppModel.self) private var model
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var progress: OnboardingProgress
     @State private var forward = true
+    /// Modo ensaio: fecha e volta para Você (no fim ou no X).
+    private let onExit: (() -> Void)?
 
-    init(progress: OnboardingProgress) {
+    init(progress: OnboardingProgress, onExit: (() -> Void)? = nil) {
         _progress = State(initialValue: progress)
+        self.onExit = onExit
     }
 
     var body: some View {
@@ -26,6 +42,7 @@ struct OnboardingFlow: View {
                 .transition(screenTransition)
             topBar(screen)
         }
+        .environment(\.onboardingRehearsal, progress.rehearsal)
         .animation(.easeInOut(duration: reduceMotion ? 0.2 : 0.3), value: screen)
         .onChange(of: progress) { _, new in model.saveOnboarding(new) }
     }
@@ -42,7 +59,7 @@ struct OnboardingFlow: View {
     private func topBar(_ screen: OnboardingScreen) -> some View {
         let canGoBack = OnboardingPath.canGoBack(screen)
         let position = OnboardingPath.progressPosition(screen)
-        if canGoBack || position != nil {
+        if canGoBack || position != nil || progress.rehearsal {
             HStack(spacing: 14) {
                 if canGoBack {
                     GlassCircleButton(systemImage: "chevron.left", label: "Voltar", size: 36, action: back)
@@ -55,7 +72,13 @@ struct OnboardingFlow: View {
                 } else {
                     Spacer()
                 }
-                Color.clear.frame(width: 36, height: 36)
+                if progress.rehearsal {
+                    // O ensaio sai a qualquer momento, sem gravar nada.
+                    GlassCircleButton(systemImage: "xmark", label: "Fechar", size: 36) { onExit?() }
+                        .accessibilityIdentifier("onboarding.fechar-ensaio")
+                } else {
+                    Color.clear.frame(width: 36, height: 36)
+                }
             }
             .padding(.horizontal, 16)
             .padding(.top, 8)
@@ -83,7 +106,7 @@ struct OnboardingFlow: View {
         case .offer:
             // Decisão 29: fechar (X) e "Continuar com o grátis" seguem em frente. Só a compra leva ao parabéns.
             PaywallScreen(onClose: advance, onFree: advance, onStartTrial: purchased, onRestored: advance,
-                          boards: model.onboardingBoards(progress.answers))
+                          boards: model.onboardingBoards(progress.answers), rehearsal: progress.rehearsal)
         case .congrats: CongratsScreen(onContinue: advance)
         case .nextSteps: NextStepsScreen(answers: $progress.answers, onFinish: advance)
         }
@@ -91,7 +114,8 @@ struct OnboardingFlow: View {
 
     private func advance() {
         forward = true
-        if !progress.advance(isSubscriber: model.isSubscriber) { model.finishOnboarding() }
+        guard !progress.advance(isSubscriber: model.isSubscriber) else { return }
+        if progress.rehearsal { onExit?() } else { model.finishOnboarding() }
     }
 
     private func back() {
@@ -288,6 +312,7 @@ enum OnboardingCopy {
 
 struct WelcomeScreen: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.onboardingRehearsal) private var rehearsal
     let onStart: () -> Void
     /// "Já tenho conta" achou a assinatura: vai direto para o fim.
     let onRestored: () -> Void
@@ -299,6 +324,15 @@ struct WelcomeScreen: View {
         guard !restoring, !model.isDemo else { return }
         restoring = true
         notFound = false
+        if rehearsal {
+            // Ensaio: mostra as duas linhas, sem falar com a App Store.
+            Task {
+                try? await Task.sleep(nanoseconds: 1_200_000_000)
+                restoring = false
+                notFound = true
+            }
+            return
+        }
         Task {
             await model.subscriptions.restore()
             restoring = false
@@ -685,6 +719,7 @@ struct WhyNotScreen: View {
 /// Até 9 fotos pelo seletor do sistema (sem pedir acesso à galeria). Cada uma passa pelo motor do item 54.
 struct OnboardingPhotosScreen: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.onboardingRehearsal) private var rehearsal
     @Binding var answers: OnboardingAnswers
     let onContinue: () -> Void
     @State private var picked: [PhotosPickerItem] = []
@@ -718,7 +753,16 @@ struct OnboardingPhotosScreen: View {
                         ForEach(chosen, id: \.self) { id in
                             Color.clear
                                 .aspectRatio(1, contentMode: .fit)
-                                .overlay { PhotoTile(photoID: PhotoSource.userPhotoID(id), size: CGSize(width: 110, height: 110)) }
+                                .overlay {
+                                    if rehearsal {
+                                        // Ensaio: as fotos não são copiadas para o app; fica o lugar delas.
+                                        Palette.card.overlay {
+                                            Image(systemName: "photo").font(.system(size: 20)).foregroundStyle(Palette.muted)
+                                        }
+                                    } else {
+                                        PhotoTile(photoID: PhotoSource.userPhotoID(id), size: CGSize(width: 110, height: 110))
+                                    }
+                                }
                                 .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
                         }
                     }
@@ -754,6 +798,10 @@ struct OnboardingPhotosScreen: View {
         .onChange(of: picked) { _, items in
             guard !items.isEmpty else { return }
             picked = []
+            if rehearsal {
+                answers.photoIDs = items.map { _ in UUID() }
+                return
+            }
             working = true
             let previous = answers.photoIDs
             let known = Set(model.snapshot.userPhotos.filter { !previous.contains($0.id) }.compactMap(\.sourceHash))
@@ -773,6 +821,7 @@ struct OnboardingPhotosScreen: View {
 /// O primeiro mural se juntando, quadro por quadro (~3 s). Tela cheia, sem botão e sem voltar.
 struct BuildingScreen: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.onboardingRehearsal) private var rehearsal
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Binding var answers: OnboardingAnswers
     let onDone: () -> Void
@@ -813,7 +862,7 @@ struct BuildingScreen: View {
     }
 
     private func run() async {
-        model.buildOnboarding(&answers)
+        if rehearsal { model.rehearseOnboarding(&answers) } else { model.buildOnboarding(&answers) }
         board = model.onboardingBoards(answers).first
         let pieces = max(board?.photos.count ?? 1, 1)
         if reduceMotion {
@@ -1002,6 +1051,7 @@ struct LockDemoScreen: View {
 /// O primeiro passo e o hábito da meta da área 1. "Fica assim" aceita; "Editar" troca os nomes.
 struct FirstStepScreen: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.onboardingRehearsal) private var rehearsal
     let answers: OnboardingAnswers
     let onContinue: () -> Void
     @State private var editing = false
@@ -1026,7 +1076,7 @@ struct FirstStepScreen: View {
             .padding(.top, 22)
         } bottom: {
             WideButton(title: OnboardingCopy.looksGood) {
-                if editing, let goal { model.renameFirstSteps(goalID: goal.id, step: step, habit: habit) }
+                if editing, !rehearsal, let goal { model.renameFirstSteps(goalID: goal.id, step: step, habit: habit) }
                 onContinue()
             }
             if !editing {
@@ -1347,6 +1397,7 @@ struct ConfettiView: View {
 /// cada um concluído ganha a sua comemoração.
 struct NextStepsScreen: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.onboardingRehearsal) private var rehearsal
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Binding var answers: OnboardingAnswers
     let onFinish: () -> Void
@@ -1366,12 +1417,13 @@ struct NextStepsScreen: View {
             ScreenHeading(title: OnboardingCopy.nextTitle, subtitle: OnboardingCopy.nextSubtitle)
             VStack(spacing: 12) {
                 stepRow(.notifications, number: 1, title: OnboardingCopy.reminderStep, detail: OnboardingCopy.reminderDetail,
-                        done: answers.reminderStepDone, granted: model.remindersAllowed, doneText: OnboardingCopy.reminderDone)
-                if answers.reminderStepDone && model.remindersAllowed && !model.isDemo {
+                        done: answers.reminderStepDone, granted: rehearsal || model.remindersAllowed,
+                        doneText: OnboardingCopy.reminderDone)
+                if answers.reminderStepDone && model.remindersAllowed && !model.isDemo && !rehearsal {
                     reminderTime
                 }
                 stepRow(.photos, number: 2, title: OnboardingCopy.lockStep, detail: OnboardingCopy.lockDetail,
-                        done: answers.lockStepDone, granted: !model.photosRefused, doneText: OnboardingCopy.lockDone)
+                        done: answers.lockStepDone, granted: rehearsal || !model.photosRefused, doneText: OnboardingCopy.lockDone)
             }
             .padding(.top, 26)
             .animation(reduceMotion ? .easeInOut(duration: 0.2) : .spring(response: 0.4, dampingFraction: 0.75),
@@ -1391,6 +1443,12 @@ struct NextStepsScreen: View {
 
     /// O aviso do iPhone; recusar também conta como passo feito (o app oferece religar em Você).
     private func ask(_ kind: PermissionPrimer.Kind) async {
+        if rehearsal {
+            // Ensaio: só a tela de explicação; nenhum aviso do iPhone, nenhum álbum.
+            asking = nil
+            complete(kind)
+            return
+        }
         switch kind {
         case .notifications:
             await model.askReminders()
@@ -1410,7 +1468,7 @@ struct NextStepsScreen: View {
     }
 
     private func complete(_ kind: PermissionPrimer.Kind) {
-        let granted = kind == .notifications ? model.remindersAllowed : !model.photosRefused
+        let granted = rehearsal || (kind == .notifications ? model.remindersAllowed : !model.photosRefused)
         switch kind {
         case .notifications: answers.reminderStepDone = true
         case .photos: answers.lockStepDone = true

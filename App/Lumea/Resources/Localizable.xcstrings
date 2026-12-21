@@ -4551,6 +4551,16 @@
         }
       }
     },
+    "Só para olhar: nada é gravado, pedido ou comprado.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Just to look: nothing is saved, requested or bought."
+          }
+        }
+      }
+    },
     "Só paz, natureza e gratidão": {
       "localizations": {
         "en": {
@@ -5307,6 +5317,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "See the Shortcuts way"
+          }
+        }
+      }
+    },
+    "Ver o onboarding de novo (teste)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See the onboarding again (test)"
           }
         }
       }
