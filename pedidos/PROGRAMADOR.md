@@ -49,6 +49,146 @@ Dono: "eu já aprovei, já verifiquei aqui e aprovo as telas. Então, já pode i
   - Na última execução do teto, pare e relate.
   - Push que só muda imagem ou texto de `docs/` não deve disparar o Mac: ajuste o `app-mac.yml` para ignorar esses caminhos (`paths-ignore`).
 
+## Rodada 7a · Murais de verdade e fotos bem separadas (decisão 48, 21/12/2026)
+
+A Vanessa instalou a 6b no iPhone pelo Mac. Achados dela:
+- os murais novos de Carreira não usam as fotos que ela subiu;
+- no resultado de "Gerar murais" não dá para passar para o lado;
+- os murais gerados não aparecem na aba Murais;
+- só aparece o mural de hoje e não há onde ver todos, por área ou misturados;
+- não dá para gerar mural misturando áreas (Viagem + Carreira).
+
+Ela quer que, na próxima ida ao Mac, tudo esteja pronto e funcionando. **Esta rodada não tem Mac.** Teste tudo o que der no Windows: o Core inteiro, e as telas revisadas à mão com cuidado redobrado, porque o primeiro build é o dela.
+
+**Ordem:** 51 → 52 → 53 → 54 → 55 → 56 → 57 → 58.
+
+### Item 51 · Bugs dos murais (prioridade)
+
+1. **O resultado de "Gerar murais" passa para o lado.**
+   - Em `Goals.swift`, a folha do resultado (cerca das linhas 414–482) tem um `HStack` de miniaturas.
+   - Troque por um carrossel de página inteira com o mesmo componente da aba Murais e a contagem "1 de N".
+   - Em cada mural: Editar, Trocar fotos e Excluir.
+   - Embaixo: "Ver em Murais" e "Gerar outros".
+2. **Os murais novos aparecem na aba Murais, e é lá que ela cai.**
+   - Ordem da lista: os fixados primeiro, depois os mais novos (`createdOn` decrescente). Corrija `boardsNewestFirst`.
+   - "Ver em Murais" leva ao primeiro mural criado (`requestedBoardID`), e `MuraisView` seleciona esse mural no `onAppear` e no `onChange`.
+   - Depois de gerar, a aba mostra o filtro da área gerada.
+3. **Plano grátis honesto.** Os murais que não estão liberados aparecem no carrossel e na grade com cadeado. Tocar num deles abre a folha do limite. Nada some sem aviso.
+4. **Modo de teste.** Só em build `DEBUG`, de Xcode ou TestFlight interno:
+   - Em Você aparece a chave "Plano completo (teste)", que libera tudo sem StoreKit. Assim ela testa abrindo o app pelo ícone.
+   - Proteja com `#if DEBUG`. O build de envio à Apple não pode ter a chave.
+   - Diga no relato como você garantiu isso.
+
+### Item 52 · Biblioteca de murais (aba Murais)
+
+- **Topo:**
+  - "Murais", com o botão "+" (gerar) à direita.
+  - Embaixo do título, uma fileira de filtros que rola para o lado: **Todos · Favoritos · Misturados · uma ficha por área que tem mural** (com a cor da área e a contagem).
+- **Duas formas de ver**, com um botão no topo:
+  - **Carrossel:** um mural por vez, o padrão, como na 6b.
+  - **Grade:** 2 colunas, mostra a área e a frase. Tocar abre o carrossel nesse mural.
+  - O app lembra a última forma escolhida.
+- **Mural de hoje:** continua o primeiro em "Todos", marcado "Mural de hoje".
+- **Favoritos:** coração em cada mural, no carrossel e na grade. Pode ser o mesmo "fixar" que já existe. Unifique e diga no relato. A chave "Trocar só entre os favoritos" fica em Você → Tela de bloqueio.
+- **Vazio por filtro:** uma linha com o botão "Gerar murais de {área}".
+- **Core:** filtros, ordem e contagens, com testes.
+
+### Item 53 · Gerar murais de uma ou várias áreas
+
+- **O "+" abre uma folha "Gerar murais":**
+  1. **Áreas:** fichas com as 10 áreas. Ela escolhe de 1 a 3. Atalho "Meu ano" = todas as áreas que têm meta ativa.
+  2. **Quantos:** "3 murais" (padrão) ou "Usar todas as minhas fotos". A segunda gera quantos forem precisos para usar todas as fotos dela das áreas escolhidas, até 12 murais.
+  3. **Formato:** Automático (padrão), 4, 6 ou 9 fotos.
+  4. Botão "Gerar".
+- **A mesma folha abre de "Gerar murais" numa meta,** com a área da meta já marcada.
+- **Mural misturado:**
+  - Ele **só usa fotos das áreas escolhidas**, e a decisão 47 continua valendo para todo o resto: nunca entra área de fora, nunca entra "Sem área".
+  - As fotos se dividem entre as áreas de forma equilibrada.
+  - A frase é de uma das áreas, alternando entre os murais.
+  - `Board` passa a ter `areas: [LifeArea]` (1 a 3). Migre os murais de uma área sem perder nada.
+  - Editar um mural misturado oferece fotos só dessas áreas.
+- **Usar as fotos dela por inteiro:**
+  - Cada geração passa pelas fotos dela que ainda não estão em mural, antes de repetir.
+  - Use o subtema da meta quando houver (`AreaBoards.catalog`, hoje sem uso em `generateThree`).
+  - No modo misto (Lumea + minhas), as dela vêm primeiro e o pacote completa só o que faltar.
+- **Core:** divisão por área, uso total das fotos (nenhuma foto dela fica de fora quando "Usar todas"), migração e regra de exclusão, com testes.
+
+### Item 54 · Separação das fotos por área, inteligente (o motor)
+
+O motor de hoje usa só as etiquetas da Vision (`VNClassifyImageRequest`) e uma tabela pequena. Imagens de Pinterest caem quase todas em "Sem área" ou na área errada. Exemplos: xícara de café vai para Saúde, e frase vai para Desenvolvimento.
+
+**Motor novo, em camadas.** A primeira que tiver certeza decide:
+1. **Texto na imagem (frases):**
+   - `VNRecognizeTextRequest` com `pt-BR` e `en-US`.
+   - Com 4 palavras ou mais, compare com um dicionário de palavras por área e subtema, em PT e EN, sem acento.
+   - Exemplos: "dinheiro, investir, wealth" → Finanças; "fé, Deus, blessed" → Espiritualidade.
+   - O dicionário fica no Core, em JSON, com testes. Faça o primeiro e peça ao Redator para revisar.
+2. **Modelo que entende a imagem (SigLIP 2, licença Apache 2.0, roda no iPhone, sem custo):**
+   - Quem prepara o modelo é a sessão "lumea-servidor-ia" (pedido próprio). Ela entrega:
+     - `App/Lumea/Resources/Classificador/areas_siglip.json`, com os vetores das frases de cada área e subtema já calculados;
+     - os limites calibrados;
+     - o script que converte o modelo para Core ML no Mac.
+   - **Você escreve:**
+     - o código que carrega `SigLIPImagem.mlpackage`, se ele existir no app;
+     - o cálculo do vetor da foto e a comparação com os vetores das áreas;
+     - a regra de aceitar: nota acima do limite **e** folga sobre a 2ª área.
+   - **Se o modelo não estiver no app,** o motor segue sem ele. O app tem que compilar e funcionar com e sem o `.mlpackage`.
+3. **Aprende com ela:**
+   - Toda vez que ela muda a área de uma foto, guarde o vetor dessa foto.
+   - Foto nova parecida (os 5 vizinhos mais próximos, com semelhança alta) segue a escolha dela.
+   - Tudo no aparelho.
+4. **Reserva:** as etiquetas da Vision com a tabela atual, ampliada com rótulos reais de Pinterest. Confira os nomes em `supportedIdentifiers()` no teste do Mac.
+5. **Sem certeza:** a foto fica "Sem área", com as 3 áreas mais prováveis guardadas para o item 55.
+
+**Mais regras:**
+- **Área principal e secundária:** se duas áreas ficam perto, guarde as duas. Exemplo: casal viajando.
+- **Guarde também o subtema** (`UserPhoto.subthemeID`).
+- **Reclassificação:** ao atualizar o app, as fotos já importadas passam pelo motor novo, com progresso. Nunca mude a área que ela escolheu à mão.
+- **Teste `ClassificadorTests`** (Mac): mostre a nota por camada e no total, nas 252 fotos do pacote, usando a área do manifest como gabarito. **Meta: 85% certas e no máximo 10% sem área.**
+- **No Windows:** teste no Core o dicionário, a combinação das camadas, os limites e os vizinhos, com vetores falsos.
+
+### Item 55 · Organizar fotos à mão, fácil
+
+- **Em Você → Suas fotos, quando há fotos sem área,** aparece o aviso com "Organizar agora", que abre um modo uma por uma:
+  - a foto grande;
+  - embaixo, as 3 áreas mais prováveis em botões grandes, e "Outra área" (as 10);
+  - passar para o lado = pular;
+  - "Desfazer" no topo e a contagem "12 de 40".
+  - Cada escolha alimenta o item 54.3.
+- **Na grade de Suas fotos:**
+  - filtro por área, e "Sem área";
+  - seleção de várias, com "Mudar área", que já existe.
+- **Na edição de um mural:** "Adicionar do iPhone" abre o seletor do sistema (sem pedir permissão). A foto já entra com a área do mural.
+- **Core:** a fila de organizar, desfazer e o efeito em murais (a foto passa a valer na próxima geração), com testes.
+
+### Item 56 · Editor de mural mais completo
+
+- Trocar o formato: 4, 6 ou 9 fotos.
+- Mudar a ordem das fotos arrastando, ou com "Trocar de lugar", se arrastar for arriscado sem Mac. Diga no relato o que escolheu.
+- Mudar o título e a frase, ou escrever a sua.
+- Coração de favorito.
+- **Pré-visualização da tela de bloqueio:** o mural com o relógio desenhado por cima, e a frase fora da área do relógio. Confira o iPhone SE.
+- Mantenha o que já existe: trocar foto, trocar todas, excluir.
+
+### Item 57 · Meta ↔ murais
+
+Na tela da meta, uma seção "Murais desta meta":
+- as miniaturas que passam para o lado;
+- "Gerar murais", que abre a folha do item 53 com a área da meta;
+- tocar abre o mural no carrossel.
+
+### Item 58 · Revisão de compilação
+
+- Antes do relato, releia **todas** as telas mexidas procurando erro de compilação de SwiftUI. Os pontos de risco são:
+  - `TabView` com `.page` dentro de `ScrollView` (dê altura);
+  - `onChange` com a assinatura do iOS 17;
+  - `Transferable`;
+  - `#if DEBUG`;
+  - o carregamento opcional do Core ML.
+- Rode `textos.py` e `botoes.py`.
+- **Relato:** grave em `.relatos/programador-rodada7a.md`, com os testes, o que ficou para o Mac e as perguntas, que não vão na tela.
+- Faça commit na main local, com `[skip ci]`. **Não envie ao GitHub:** o Gerente revisa e sobe.
+
 ## Rodada 6b · Achados da Vanessa no iPhone (19/12/2026)
 
 Ela instalou a rodada 6 no iPhone pelo Mac e testou. Os textos estão em `docs/copy/AJUSTES_FOTOS_E_MURAIS.md`, do Redator.
@@ -283,7 +423,8 @@ Itens 40 a 43, **1 execução de Mac**. Restam cerca de 15 minutos de Mac até 1
 ## Próxima rodada (não fazer agora)
 
 - **O que a Vanessa achar no iPhone.**
-- **Rodada 7, com a conta da Apple do namorado:**
+- **Rodada 7b:** onboarding novo no molde de `docs/onboarding/REFERENCIA_FLUXO.md` (só estrutura), depois da 7a.
+- **Rodada 8, com a conta da Apple do namorado:**
   - App Store Connect;
   - assinaturas no StoreKit;
   - TestFlight pelo Xcode do Mac dele;

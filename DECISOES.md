@@ -236,6 +236,38 @@ A numeração nunca reinicia. Decisão que muda é riscada e aponta para a nova.
     - **Passos sem data:** ficam só dentro da própria meta, em "Suas metas". Hoje e Esta semana mostram só passos com data e hábitos. Não entra seção nova.
     - **Tela de bloqueio:** o caminho principal é "Embaralhar fotos" com o álbum "Lumea". O atalho é opcional. O iOS não deixa app criar automação nem trocar o papel de parede sozinho.
 
+48. **Murais de verdade: biblioteca, áreas misturadas e separação inteligente de fotos** (Vanessa e Gerente, 21/12/2026).
+    - **Palavras dela:** "precisa ter algum lugar para ver os outros murais gerados, os murais por áreas também, ou os murais gerais ali, porque tem que ter a opção de gerar mural de diferentes áreas juntos" e "Encontre alguma forma mais inteligente ali de categorizar as imagens para que funcione realmente".
+    - **Causas encontradas no código:**
+      - quase nenhuma foto dela foi para Carreira (tabela pequena; café ia para Saúde, frase para Desenvolvimento);
+      - cada toque gera só 3 murais (até 19 fotos);
+      - o resultado era uma fileira fixa de miniaturas;
+      - os murais novos iam para o fim da lista, e a aba abria no de hoje;
+      - no plano grátis, os outros murais sumiam sem aviso.
+    - **Volta o mural misturado, revendo a decisão 47:** de 1 a 3 áreas escolhidas, ou "Meu ano" com todas as áreas que têm meta ativa. Continua proibido: foto de área que ela não escolheu, e foto "Sem área".
+    - **Aba Murais vira biblioteca:**
+      - filtros Todos, Favoritos, Misturados e uma ficha por área;
+      - carrossel ou grade;
+      - coração de favorito;
+      - os novos primeiro;
+      - os bloqueados do grátis aparecem com cadeado.
+    - **Gerar:** uma folha com áreas, quantidade ("Usar todas as minhas fotos", até 12) e formato.
+    - **Separação inteligente das fotos**, em camadas, tudo no iPhone e sem custo:
+      1. texto na imagem com palavras-chave;
+      2. SigLIP 2 (Google, Apache 2.0), que entende a imagem;
+      3. aprende com as correções dela;
+      4. etiquetas da Vision como reserva.
+      - Meta: 85% certas. O que sobrar vai para "Organizar fotos", uma por uma, com as 3 áreas mais prováveis em botões.
+      - O modelo aumenta o app em cerca de 90 MB, aceito.
+      - MobileCLIP, da Apple, foi descartado: a licença dos pesos proíbe uso comercial.
+    - **Também entram:**
+      - editor com formato 4, 6 ou 9, ordem das fotos, título e frase;
+      - pré-visualização da tela de bloqueio;
+      - "Murais desta meta";
+      - modo de teste "Plano completo (teste)", só em build de desenvolvimento.
+    - **Fica fora da 1.0:** mural livre de arrastar e redimensionar, IA paga, e imagem gerada por IA.
+    - **Onboarding novo:** na rodada 7b, no molde de `docs/onboarding/REFERENCIA_FLUXO.md` (só estrutura).
+
 ## Em aberto
 - Verificação em duas etapas no GitHub da Vanessa e na conta da Apple do namorado (ela adiou em 12/12/2026).
 - Ícone do app (hoje vazio): esboços para a Vanessa aprovar antes da loja.
