@@ -187,7 +187,7 @@ struct BoardEditView: View {
             layoutChip(.nine, board: board) { Text("9 fotos") }
         }
         if layoutShort {
-            Text("Faltam fotos destas áreas para este formato.")
+            Text("Poucas fotos destas áreas para este formato. Tente um formato menor.")
                 .font(Typo.sans(12.5)).foregroundStyle(Palette.muted)
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.top, 6)

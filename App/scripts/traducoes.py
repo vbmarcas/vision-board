@@ -513,7 +513,7 @@ TRADUCOES = {
     'O app aprende com as suas escolhas, só neste iPhone.': 'The app learns from your choices, only on this iPhone.',
     'Todas': 'All',
     'Sem área': 'No area',
-    'Faltam fotos destas áreas para este formato.': 'Not enough photos from these areas for this layout.',
+    'Poucas fotos destas áreas para este formato. Tente um formato menor.': 'Few photos from these areas for this layout. Try a smaller layout.',
     'Ordem das fotos': 'Photo order',
     'Trocar de lugar': 'Swap places',
     'Toque em duas fotos para trocar de lugar.': 'Tap two photos to swap places.',

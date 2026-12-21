@@ -1921,16 +1921,6 @@
         }
       }
     },
-    "Faltam fotos destas áreas para este formato.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Not enough photos from these areas for this layout."
-          }
-        }
-      }
-    },
     "Favoritar": {
       "localizations": {
         "en": {
@@ -3757,6 +3747,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Few photos for %@. The board repeats the ones you have."
+          }
+        }
+      }
+    },
+    "Poucas fotos destas áreas para este formato. Tente um formato menor.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Few photos from these areas for this layout. Try a smaller layout."
           }
         }
       }
