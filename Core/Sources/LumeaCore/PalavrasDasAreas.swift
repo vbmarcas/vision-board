@@ -1,5 +1,5 @@
 // Dicionário de palavras por área e subtema, para o texto escrito nas imagens (rodada 7a, item 54.1).
-// Primeira versão do Programador. O Redator revisa (pedido no relato da 7a).
+// Primeira versão do Programador, revisada pelo Redator em 21/12/2026: tiradas as palavras ambíguas e acrescentadas as comuns em frases de Pinterest.
 // Regras: minúsculo e sem acento; "*" no fim vale como começo de palavra; expressão com espaço vale inteira.
 // Evite palavras curtas que aparecem em qualquer frase ("time", "free", "show", "light").
 // O teste PalavrasDasAreasTests confere o formato, as 10 áreas e os subtemas.
@@ -14,63 +14,63 @@ enum PalavrasDasAreas {
       "pt": ["saude", "saudavel", "corpo", "bem estar", "vitalidade"],
       "en": ["health*", "body", "wellness", "wellbeing", "well being", "vitality"],
       "subtemas": [
-        {"id": "health_body.food", "pt": ["alimentacao", "comida saudavel", "comer bem", "salada", "fruta*", "verdura*", "legume*", "nutri*", "dieta", "vegan*", "refeic*", "agua"], "en": ["nutrition", "healthy food", "eat clean", "clean eating", "salad", "fruit*", "veggie*", "vegetable*", "meal prep", "diet", "vegan", "plant based", "hydrat*", "water"]},
-        {"id": "health_body.movement", "pt": ["treino*", "treinar", "academia", "malhar", "corrida", "correr", "exercicio*", "musculacao", "pilates", "suor", "forca", "maratona"], "en": ["workout*", "training", "gym", "fitness", "fit", "running", "exercise*", "strong", "strength", "sweat", "cardio", "squat*", "marathon"]},
-        {"id": "health_body.rest", "pt": ["descanso", "descansar", "sono", "dormir", "pausa", "relaxar"], "en": ["sleep", "rest", "nap", "relax*", "slow down"]},
-        {"id": "health_body.energy", "pt": ["energia", "autocuidado", "skincare", "pele", "cuidar de mim", "spa"], "en": ["energy", "self care", "selfcare", "skincare", "skin", "glow*", "healing", "spa"]}
+        {"id": "health_body.food", "pt": ["alimentacao", "comida saudavel", "comer bem", "salada", "fruta*", "verdura*", "legume*", "nutri*", "dieta", "vegan*", "refeic*", "hidrata*", "smoothie", "suco verde", "detox", "proteina", "habitos saudaveis"], "en": ["nutrition", "healthy food", "eat clean", "clean eating", "salad", "fruit*", "veggie*", "vegetable*", "meal prep", "diet", "vegan", "plant based", "hydrat*", "smoothie", "detox", "protein", "healthy habits", "healthy lifestyle"]},
+        {"id": "health_body.movement", "pt": ["treino*", "treinar", "academia", "malhar", "corrida", "correr", "exercicio*", "musculacao", "pilates", "suor", "maratona", "caminhada", "yoga flow", "emagrec*"], "en": ["workout*", "training", "gym", "fitness", "running", "exercise*", "strength", "sweat", "cardio", "squat*", "marathon", "walking", "pilates", "weight loss", "gym girl", "lift*"]},
+        {"id": "health_body.rest", "pt": ["descanso", "descansar", "sono", "dormir", "relaxar"], "en": ["sleep", "rest", "nap", "relax*", "slow down"]},
+        {"id": "health_body.energy", "pt": ["autocuidado", "skincare", "pele", "cuidar de mim", "spa", "saude mental", "terapia", "cuidado comigo"], "en": ["self care", "selfcare", "skincare", "skin", "spa", "mental health", "therapy", "glow up", "self care sunday"]}
       ]
     },
     {
       "area": "finances",
-      "pt": ["dinheiro", "financ*", "rica", "rico", "riqueza", "prosper*"],
-      "en": ["money", "financ*", "rich", "wealth*", "prosper*"],
+      "pt": ["dinheiro", "financ*", "rica", "rico", "riqueza", "prosper*", "meta financeira", "vida financeira"],
+      "en": ["money", "financ*", "rich", "wealth*", "prosper*", "financial goals", "money goals"],
       "subtemas": [
-        {"id": "finances.savings", "pt": ["economi*", "poupar", "poupanca", "reserva", "guardar dinheiro", "orcamento", "divida*", "sem dividas"], "en": ["saving*", "save money", "budget*", "debt*", "debt free", "emergency fund", "cash"]},
-        {"id": "finances.investing", "pt": ["invest*", "acoes", "bolsa de valores", "renda passiva", "juros", "patrimonio", "dividendo*"], "en": ["invest*", "stock*", "passive income", "compound*", "portfolio", "dividend*", "assets"]},
-        {"id": "finances.freedom", "pt": ["liberdade financeira", "independencia financeira", "abundancia", "milion*", "luxo"], "en": ["financial freedom", "abundan*", "millionaire", "luxury", "six figures", "seven figures"]},
-        {"id": "finances.business", "pt": ["negocio*", "empreend*", "empresa", "cliente*", "vendas", "lucro", "minha marca"], "en": ["business*", "entrepreneur*", "ceo", "startup", "sales", "profit", "boss"]}
+        {"id": "finances.savings", "pt": ["economi*", "poupar", "poupanca", "guardar dinheiro", "orcamento", "divida*", "sem dividas", "pagar dividas", "quitar", "meta financeira"], "en": ["saving*", "save money", "budget*", "debt*", "debt free", "emergency fund", "cash", "pay off", "financial goals", "money goals"]},
+        {"id": "finances.investing", "pt": ["invest*", "bolsa de valores", "renda passiva", "juros", "patrimonio", "dividendo*", "renda extra", "primeiro milhao"], "en": ["invest*", "stock*", "passive income", "compound*", "portfolio", "dividend*", "assets", "extra income", "side hustle", "first million", "money mindset", "make money"]},
+        {"id": "finances.freedom", "pt": ["liberdade financeira", "independencia financeira", "abundancia", "milion*", "ganhar dinheiro", "mentalidade de abundancia"], "en": ["financial freedom", "abundan*", "millionaire", "six figures", "seven figures", "abundance mindset"]},
+        {"id": "finances.business", "pt": ["negocio*", "empreend*", "empresa", "cliente*", "vendas", "lucro", "minha marca"], "en": ["business*", "entrepreneur*", "ceo", "startup", "sales", "profit"]}
       ]
     },
     {
       "area": "career",
-      "pt": ["carreira", "trabalho", "profissional", "emprego"],
-      "en": ["career", "job", "professional"],
+      "pt": ["carreira", "trabalho", "profissional", "emprego", "carreira dos sonhos"],
+      "en": ["career", "job", "professional", "dream career", "career goals"],
       "subtemas": [
-        {"id": "career.workspace", "pt": ["escritorio", "produtiv*", "home office", "foco no trabalho"], "en": ["work", "office", "productiv*", "hustle", "desk", "workspace", "work hard"]},
-        {"id": "career.stage", "pt": ["palco", "palestra*", "reconhecimento", "sucesso", "conquista*", "premio", "promocao"], "en": ["stage", "speaker", "speech", "recognition", "success*", "achieve*", "award", "promotion", "spotlight"]},
-        {"id": "career.study", "pt": ["estud*", "faculdade", "universidade", "diploma", "formatura", "mestrado", "doutorado", "concurso", "prova", "provas", "aprovad*"], "en": ["study*", "college", "university", "degree", "exam*", "graduat*", "student*", "school"]},
+        {"id": "career.workspace", "pt": ["escritorio", "produtiv*", "home office", "foco no trabalho", "carreira dos sonhos", "emprego dos sonhos", "novo emprego", "freelanc*", "curriculo", "entrevista de emprego"], "en": ["office", "productiv*", "hustle", "desk", "workspace", "work hard", "dream job", "new job", "freelanc*", "resume", "interview", "networking", "boss babe", "work from home"]},
+        {"id": "career.stage", "pt": ["palco", "palestra*", "reconhecimento", "premio", "promocao"], "en": ["speaker", "speech", "recognition", "award", "promotion", "spotlight", "promoted", "career goals"]},
+        {"id": "career.study", "pt": ["estud*", "faculdade", "universidade", "diploma", "formatura", "mestrado", "doutorado", "concurso", "aprovad*"], "en": ["study*", "college", "university", "degree", "exam*", "graduat*", "student*", "school"]},
         {"id": "career.team", "pt": ["equipe", "lideranca", "lider", "reuniao", "gestao", "colegas"], "en": ["team*", "leader*", "meeting", "management", "manager", "colleague*"]}
       ]
     },
     {
       "area": "love",
-      "pt": ["amor", "amar"],
-      "en": ["love", "loved"],
+      "pt": ["amar", "amor da minha vida", "amor verdadeiro"],
+      "en": ["love of my life", "true love"],
       "subtemas": [
-        {"id": "love.couple", "pt": ["namor*", "casal", "parceiro", "parceira", "relacionamento", "beijo", "abraco", "marido", "esposa"], "en": ["couple", "partner", "relationship", "soulmate", "kiss", "hug", "boyfriend", "girlfriend", "husband", "wife"]},
+        {"id": "love.couple", "pt": ["namor*", "casal", "parceiro", "parceira", "relacionamento", "beijo", "abraco", "marido", "esposa", "amor da minha vida", "amor verdadeiro", "dia dos namorados"], "en": ["couple", "partner", "relationship", "soulmate", "kiss", "hug", "boyfriend", "girlfriend", "husband", "wife", "love of my life", "true love", "couple goals", "couples"]},
         {"id": "love.romance", "pt": ["encontro", "romance", "romantic*", "paixao", "jantar romantico"], "en": ["date night", "romance", "romantic", "valentine"]},
-        {"id": "love.wedding", "pt": ["casamento", "casar", "noiva", "noivo", "noivado", "alianca"], "en": ["wedding", "marry", "married", "bride", "groom", "engaged", "engagement"]},
-        {"id": "love.selflove", "pt": ["amor proprio", "me amo", "autoestima", "eu me amo", "me valorizo"], "en": ["self love", "selflove", "love yourself", "self worth", "self esteem", "worthy"]}
+        {"id": "love.wedding", "pt": ["casamento", "casar", "noiva", "noivo", "noivado", "alianca", "pedido de casamento", "anel de noivado"], "en": ["wedding", "marry", "married", "bride", "groom", "proposal", "engagement ring", "wedding day"]},
+        {"id": "love.selflove", "pt": ["amor proprio", "me amo", "autoestima", "eu me amo", "me valorizo"], "en": ["self love", "selflove", "love yourself", "self worth", "self esteem"]}
       ]
     },
     {
       "area": "family",
-      "pt": ["familia", "familiar*"],
-      "en": ["family", "families"],
+      "pt": ["familia", "familiar*", "familia unida", "tempo em familia"],
+      "en": ["family", "families", "family time"],
       "subtemas": [
-        {"id": "family.children", "pt": ["filho*", "filha*", "bebe", "crianca*", "maternidade", "gravidez", "mae de"], "en": ["kid", "kids", "child", "children", "baby", "babies", "motherhood", "pregnan*", "son", "daughter"]},
-        {"id": "family.gathering", "pt": ["reuniao de familia", "almoco de domingo", "natal", "juntos"], "en": ["together", "reunion", "sunday lunch", "christmas", "holidays"]},
-        {"id": "family.play", "pt": ["brincar", "brincadeira*", "diversao", "parquinho"], "en": ["play", "playing", "playtime", "playground"]},
-        {"id": "family.care", "pt": ["cuidar", "meus pais", "avo", "avos"], "en": ["caring", "parents", "grandma", "grandpa", "grandparents"]}
+        {"id": "family.children", "pt": ["filho*", "filha*", "bebe", "crianca*", "maternidade", "gravidez", "mae de", "gravida", "filhos"], "en": ["kid", "kids", "child", "children", "baby", "babies", "motherhood", "pregnan*", "son", "daughter", "mom life", "newborn"]},
+        {"id": "family.gathering", "pt": ["reuniao de familia", "almoco de domingo", "natal", "momento em familia", "tempo em familia", "familia reunida"], "en": ["reunion", "sunday lunch", "christmas", "family time", "family dinner", "family photo*"]},
+        {"id": "family.play", "pt": ["brincar", "brincadeira*", "diversao", "parquinho"], "en": ["playtime", "playground"]},
+        {"id": "family.care", "pt": ["meus pais", "avo", "avos", "mae", "pai", "irma", "irmao", "sobrinh*"], "en": ["parents", "grandma", "grandpa", "grandparents", "mom", "mother", "dad", "father", "sister", "brother"]}
       ]
     },
     {
       "area": "spirituality",
-      "pt": ["espiritual*", "alma", "universo", "intuicao", "manifest*", "vibracao"],
-      "en": ["spiritual*", "soul", "universe", "intuition", "manifest*", "high vibe*", "vibration"],
+      "pt": ["espiritual*", "alma", "universo", "intuicao", "manifest*", "vibracao", "astrologia", "tarot"],
+      "en": ["spiritual*", "soul", "universe", "intuition", "manifest*", "high vibe*", "vibration", "astrology", "tarot"],
       "subtemas": [
-        {"id": "spirituality.meditation", "pt": ["medit*", "respir*", "paz interior", "presenca", "mente calma", "silencio", "mindfulness", "paz"], "en": ["meditat*", "breath*", "inner peace", "mindful*", "presence", "calm", "stillness", "peace"]},
-        {"id": "spirituality.nature", "pt": ["natureza", "floresta", "lua", "terra"], "en": ["nature", "forest", "moon", "mother earth"]},
+        {"id": "spirituality.meditation", "pt": ["medit*", "paz interior", "mente calma", "mindfulness", "respirar", "respiracao", "mente em paz"], "en": ["meditat*", "inner peace", "mindful*", "breathe", "breathwork", "mind body soul"]},
+        {"id": "spirituality.nature", "pt": ["natureza", "floresta", "lua", "mae terra", "lua cheia", "lua nova", "cristais", "astrologia", "tarot", "incenso", "ritual"], "en": ["nature", "forest", "moon", "mother earth", "full moon", "new moon", "crystals", "astrology", "tarot", "zodiac", "incense", "ritual"]},
         {"id": "spirituality.gratitude", "pt": ["gratidao", "grata", "grato", "agradec*", "abencoad*"], "en": ["grateful", "gratitude", "thankful", "blessed", "blessing*"]},
         {"id": "spirituality.yoga", "pt": ["yoga", "ioga", "namaste", "chakra*"], "en": ["yoga", "namaste", "chakra*"]},
         {"id": "spirituality.faith", "pt": ["fe", "deus", "oracao", "orar", "igreja", "jesus", "biblia", "salmo*", "divino"], "en": ["faith", "god", "pray", "prayer*", "church", "jesus", "bible", "psalm*", "divine"]}
@@ -78,35 +78,35 @@ enum PalavrasDasAreas {
     },
     {
       "area": "home",
-      "pt": ["lar", "minha casa"],
-      "en": ["home", "my home"],
+      "pt": ["lar", "minha casa", "casa dos sonhos", "meu lar"],
+      "en": ["my home", "dream home", "sweet home"],
       "subtemas": [
-        {"id": "home.own_home", "pt": ["casa propria", "casa dos sonhos", "apartamento", "mudanca", "imovel"], "en": ["dream home", "dream house", "house", "apartment", "new home", "real estate"]},
-        {"id": "home.decor", "pt": ["decoracao", "decor", "sala de estar", "quarto", "cozinha", "aconchego", "aconchegante"], "en": ["decor", "interior*", "living room", "bedroom", "kitchen", "cozy", "furniture"]},
-        {"id": "home.garden", "pt": ["jardim", "plantas", "horta"], "en": ["garden*", "plants", "houseplant*"]},
-        {"id": "home.order", "pt": ["organiza*", "limpeza", "arrumar", "minimalis*", "faxina", "desapego"], "en": ["organiz*", "declutter*", "tidy", "cleaning", "minimalis*"]}
+        {"id": "home.own_home", "pt": ["casa propria", "casa dos sonhos", "apartamento", "mudanca", "imovel", "minha casa"], "en": ["dream home", "dream house", "apartment", "new home", "real estate", "my home", "first home", "keys to"]},
+        {"id": "home.decor", "pt": ["decoracao", "decor", "sala de estar", "quarto", "cozinha", "aconchego", "aconchegante", "varanda", "closet", "banheiro", "cortina*", "sala"], "en": ["decor", "living room", "bedroom", "kitchen", "furniture", "balcony", "closet", "bathroom", "boho", "scandinavian"]},
+        {"id": "home.garden", "pt": ["jardim", "plantas", "horta", "quintal"], "en": ["garden*", "plants", "houseplant*", "backyard", "herb garden"]},
+        {"id": "home.order", "pt": ["organiza*", "limpeza", "arrumar", "minimalis*", "faxina"], "en": ["organiz*", "declutter*", "tidy", "cleaning", "minimalis*"]}
       ]
     },
     {
       "area": "travel",
-      "pt": ["viag*", "viajar", "ferias", "conhecer o mundo", "mundo"],
-      "en": ["travel*", "trip", "trips", "vacation", "world", "wanderlust", "abroad"],
+      "pt": ["viag*", "viajar", "ferias", "conhecer o mundo", "viagem dos sonhos", "dar a volta ao mundo", "pelo mundo"],
+      "en": ["travel*", "trip", "trips", "vacation", "wanderlust", "abroad", "around the world", "travel goals", "bucket list trip"],
       "subtemas": [
-        {"id": "travel.beach", "pt": ["praia", "mar", "ilha", "verao", "oceano"], "en": ["beach", "sea", "ocean", "island", "summer", "tropical"]},
-        {"id": "travel.mountains", "pt": ["montanha*", "trilha", "neve", "serra"], "en": ["mountain*", "hiking", "hike", "snow", "alps"]},
-        {"id": "travel.cities", "pt": ["cidade*", "paris", "nova york", "toquio", "londres", "roma", "europa", "japao"], "en": ["city", "cities", "paris", "new york", "tokyo", "london", "rome", "europe", "japan"]},
-        {"id": "travel.adventure", "pt": ["aventura*", "mochil*", "passaporte", "aviao", "explorar", "roteiro"], "en": ["adventure*", "passport", "explore*", "journey", "flight", "backpack*"]}
+        {"id": "travel.beach", "pt": ["praia", "mar", "ilha", "verao", "oceano", "caribe", "maldivas", "resort"], "en": ["beach", "sea", "ocean", "island", "summer", "tropical", "caribbean", "maldives", "resort", "paradise"]},
+        {"id": "travel.mountains", "pt": ["montanha*", "trilha", "neve", "serra", "patagonia"], "en": ["mountain*", "hiking", "hike", "snow", "alps", "patagonia", "cabin", "glacier"]},
+        {"id": "travel.cities", "pt": ["paris", "nova york", "toquio", "londres", "roma", "europa", "japao", "bali", "dubai", "italia", "grecia", "santorini", "lisboa", "portugal", "istambul"], "en": ["paris", "new york", "tokyo", "london", "rome", "europe", "japan", "bali", "dubai", "italy", "greece", "santorini", "lisbon", "portugal", "istanbul"]},
+        {"id": "travel.adventure", "pt": ["aventura*", "mochil*", "passaporte", "aviao", "explorar", "viagem dos sonhos", "destino*", "aeroporto", "mala pronta", "cruzeiro", "safari", "pousada", "hotel"], "en": ["adventure*", "passport", "flight", "backpack*", "dream destination", "destination*", "airport", "suitcase", "luggage", "cruise", "safari", "road trip", "hotel"]}
       ]
     },
     {
       "area": "personal_growth",
       "pt": ["crescimento", "evoluir", "evolucao", "melhor versao", "autoconhecimento"],
-      "en": ["growth", "grow", "best version", "self improvement", "level up"],
+      "en": ["growth", "best version", "self improvement", "level up"],
       "subtemas": [
-        {"id": "personal_growth.reading", "pt": ["ler", "leitura", "livro*", "ler mais"], "en": ["read", "reading", "book", "books", "library"]},
-        {"id": "personal_growth.discipline", "pt": ["disciplina", "rotina", "habito*", "constancia", "foco", "metas", "objetivo*", "planejamento", "acordar cedo", "consistencia"], "en": ["discipline", "routine*", "habit*", "consistency", "consistent", "focus", "goal", "goals", "planning", "planner", "wake up early", "morning routine", "5am"]},
-        {"id": "personal_growth.skills", "pt": ["aprender", "habilidade*", "idioma*", "ingles", "aprendizado"], "en": ["skill*", "language*", "learn", "learning", "learn something new"]},
-        {"id": "personal_growth.confidence", "pt": ["confianca", "autoconfianca", "coragem", "acredit*", "capaz", "mentalidade", "eu consigo", "eu posso"], "en": ["confiden*", "courage", "brave", "believe", "mindset", "fearless", "you can", "i can", "capable"]}
+        {"id": "personal_growth.reading", "pt": ["ler", "leitura", "livro*", "ler mais", "lista de leitura"], "en": ["reading", "books", "reading list", "bookworm"]},
+        {"id": "personal_growth.discipline", "pt": ["disciplina", "rotina", "habito*", "constancia", "acordar cedo", "consistencia", "organizacao pessoal", "rotina matinal"], "en": ["discipline", "routine*", "habit*", "consistency", "consistent", "planner", "wake up early", "morning routine", "5am", "self development", "journal*", "daily habits"]},
+        {"id": "personal_growth.skills", "pt": ["aprender", "habilidade*", "idioma*", "ingles", "aprendizado", "desenvolvimento pessoal", "curso*"], "en": ["skill*", "language*", "learn", "learning", "learn something new", "personal development", "course*", "upskill*"]},
+        {"id": "personal_growth.confidence", "pt": ["confianca", "autoconfianca", "coragem", "mentalidade", "eu consigo", "acredite em voce", "eu confio em mim", "mentalidade de crescimento"], "en": ["confiden*", "courage", "brave", "mindset", "fearless", "believe in yourself", "believe in myself", "growth mindset", "trust yourself"]}
       ]
     },
     {
@@ -114,10 +114,10 @@ enum PalavrasDasAreas {
       "pt": ["lazer", "hobby", "hobbies", "divertir"],
       "en": ["leisure", "hobby", "hobbies", "have fun"],
       "subtemas": [
-        {"id": "leisure.creativity", "pt": ["arte", "criativ*", "pintar", "pintura", "desenh*", "fotografia", "escrever", "artesanato", "danca", "dancar"], "en": ["art", "artist", "creativ*", "painting", "paint", "drawing", "draw", "photography", "writing", "craft*", "dance", "dancing"]},
-        {"id": "leisure.music", "pt": ["musica", "cantar", "violao", "piano"], "en": ["music", "sing", "singing", "song", "songs", "guitar", "piano", "concert"]},
-        {"id": "leisure.friends", "pt": ["amig*", "amizade", "festa", "risada", "brinde"], "en": ["friend*", "friendship", "party", "laugh*", "cheers", "girls night"]},
-        {"id": "leisure.outdoors", "pt": ["ar livre", "piquenique", "acampar", "passeio", "por do sol"], "en": ["outdoors", "picnic", "camping", "sunset"]}
+        {"id": "leisure.creativity", "pt": ["arte", "criativ*", "pintar", "pintura", "desenh*", "fotografia", "escrever", "artesanato", "danca", "dancar", "ceramica", "bordado", "croche", "tricot", "cinema", "filme*"], "en": ["art", "artist", "creativ*", "painting", "paint", "drawing", "draw", "photography", "writing", "craft*", "dance", "dancing", "pottery", "ceramic*", "embroider*", "crochet", "knit*", "movie*", "film"]},
+        {"id": "leisure.music", "pt": ["musica", "cantar", "violao", "piano", "show de musica", "festival"], "en": ["music", "sing", "singing", "song", "songs", "guitar", "piano", "concert", "live music", "festival"]},
+        {"id": "leisure.friends", "pt": ["amig*", "amizade", "festa", "risada", "brinde", "brunch", "happy hour", "churrasco", "vinho", "encontro de amigas"], "en": ["friend*", "friendship", "party", "laugh*", "cheers", "girls night", "brunch", "happy hour", "bbq", "wine night"]},
+        {"id": "leisure.outdoors", "pt": ["ar livre", "piquenique", "acampar", "passeio", "bicicleta", "skate", "patins", "surf"], "en": ["outdoors", "picnic", "camping", "bike*", "cycling", "skate*", "surf*"]}
       ]
     }
   ]
