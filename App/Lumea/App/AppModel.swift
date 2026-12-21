@@ -112,7 +112,9 @@ final class AppModel {
 
     func save() {
         store?.save(snapshot)
-        publishForWidgets()
+        // Durante o onboarding, só o snapshot: os widgets recebem tudo de uma vez no `finishOnboarding()`
+        // (cada ficha e cada toque grava as respostas).
+        if snapshot.settings.onboardingDone { publishForWidgets() }
     }
 
     // MARK: - Abrir o app (rodada 4)
@@ -1015,7 +1017,6 @@ final class AppModel {
         answers.boardIDs = ids
         answers.boardsReady = true
         save()
-        publishForWidgets()
         Task { await refreshReminders() }
     }
 
@@ -1051,8 +1052,7 @@ final class AppModel {
         snapshot.settings.finishOnboarding()
         requestedTab = .goals
         guard !isDemo else { return }
-        save()
-        publishForWidgets()
+        save() // com `onboardingDone`, publica os widgets: a meta, os murais e o mural de hoje
         Task { await refreshReminders() }
     }
 }

@@ -530,6 +530,8 @@ enum DreamIdeas {
 struct ObstaclesScreen: View {
     @Binding var answers: OnboardingAnswers
     let onContinue: () -> Void
+    /// O "Outro" fica aqui enquanto ela escreve, e vai para as respostas ao seguir ou sair (não a cada tecla).
+    @State private var otherDraft = ""
 
     var body: some View {
         OnboardingPage(scrolls: true) {
@@ -541,9 +543,7 @@ struct ObstaclesScreen: View {
                     }
                 }
                 if answers.obstacles.contains(.other) {
-                    TextField(OnboardingCopy.otherField, text: Binding(
-                        get: { answers.obstacleOther ?? "" },
-                        set: { answers.obstacleOther = $0.isEmpty ? nil : $0 }), axis: .vertical)
+                    TextField(OnboardingCopy.otherField, text: $otherDraft, axis: .vertical)
                         .font(Typo.sans(15))
                         .foregroundStyle(Palette.ink)
                         .lineLimit(1...3)
@@ -554,8 +554,19 @@ struct ObstaclesScreen: View {
             }
             .padding(.top, 24)
         } bottom: {
-            ContinueButton(enabled: OnboardingPath.canContinue(.today, answers), action: onContinue)
+            ContinueButton(enabled: OnboardingPath.canContinue(.today, answers)) {
+                keepOther()
+                onContinue()
+            }
         }
+        .onAppear { otherDraft = answers.obstacleOther ?? "" }
+        .onDisappear(perform: keepOther)
+    }
+
+    private func keepOther() {
+        let text = otherDraft.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard answers.obstacles.contains(.other) else { otherDraft = ""; return }
+        if answers.obstacleOther != (text.isEmpty ? nil : text) { answers.obstacleOther = text.isEmpty ? nil : text }
     }
 }
 

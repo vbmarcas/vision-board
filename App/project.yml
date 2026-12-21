@@ -32,6 +32,13 @@ targets:
           - "Store/Lumea.storekit"
           - "PrivacyInfo.xcprivacy"
           - "Resources/Imagens"
+          - "Resources/Classificador/SigLIPImagem.mlpackage"
+      # Modelo SigLIP (rodada 7a, item 54): entra em Compile Sources para o Xcode gerar o SigLIPImagem.mlmodelc.
+      # Como recurso comum, ele iria cru e o classificador ficaria desligado sem aviso. "optional" deixa gerar
+      # o projeto antes de o arquivo chegar. O areas_siglip.json, ao lado, segue como recurso pelo "path: Lumea".
+      - path: Lumea/Resources/Classificador/SigLIPImagem.mlpackage
+        buildPhase: sources
+        optional: true
       # Pacote de imagens (rodada 5a, decisões 43 e 44): a pasta inteira, com o manifest, vai para o app
       # como "Imagens/" (o PhotoLibrary lê Imagens/manifest.json).
       - path: Lumea/Resources/Imagens

@@ -260,10 +260,14 @@ enum PhotoClassifier {
 /// pelo script `ferramentas/siglip/converter_coreml.py`). Carregado pelo caminho, sem a classe que o Xcode gera:
 /// assim o app compila e funciona com e sem o modelo.
 enum SigLIPModel {
+    /// O modelo compilado no app (o Xcode gera o `.mlmodelc` a partir do `.mlpackage`, em Compile Sources).
+    private static var url: URL? { Bundle.main.url(forResource: "SigLIPImagem", withExtension: "mlmodelc") }
+
+    /// Carregado só na primeira foto lida, e ela é sempre lida fora da tela principal (`Task.detached`).
     private final class Box: @unchecked Sendable {
         let model: VNCoreMLModel?
         init() {
-            guard let url = Bundle.main.url(forResource: "SigLIPImagem", withExtension: "mlmodelc") else {
+            guard let url = SigLIPModel.url else {
                 model = nil
                 return
             }
@@ -277,7 +281,8 @@ enum SigLIPModel {
 
     private static let box = Box()
 
-    static var isAvailable: Bool { box.model != nil }
+    /// Só confere se o modelo está no app, sem carregá-lo (as Licenças perguntam isso na tela principal).
+    static var isAvailable: Bool { url != nil }
 
     /// O vetor da foto (já normalizado pelo modelo; o Core normaliza de novo). `nil` sem o modelo ou com erro.
     static func vector(_ image: CGImage) -> PhotoVector? {
