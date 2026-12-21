@@ -529,8 +529,8 @@ TRADUCOES = {
     'Esta meta ainda não tem murais.': 'This goal has no boards yet.',
     'Licenças': 'Licenses',
     'A separação das fotos por área usa o modelo SigLIP 2, do Google, com licença Apache 2.0. Ele roda no seu iPhone.': 'Sorting photos by area uses the SigLIP 2 model by Google, under the Apache 2.0 license. It runs on your iPhone.',
-    'Plano completo (teste)': 'Full plan (test)',
-    'Só aparece na versão de teste. Libera tudo sem a assinatura.': 'Only shown in test builds. Unlocks everything without the subscription.',
+    'Tudo liberado (teste)': 'Everything unlocked (test)',
+    'Só aparece na versão de teste. Desligue para ver o app como no plano grátis.': 'Only shown in test builds. Turn it off to see the app as on the free plan.',
     # Rodada 7b: onboarding novo, textos do Redator (docs/copy/ONBOARDING_NOVO.md).
     'Já tenho conta': 'I already have an account',
     'Verificando sua assinatura…': 'Checking your subscription…',
@@ -712,7 +712,7 @@ for _nome in ('clock', 'shortcuts://'):
     IGNORAR[_nome] = 'nome interno'
 
 # Rodada 7a: nomes internos (chaves, arquivos do classificador e das licenças, símbolos do sistema).
-for _nome in ('lumea.teste.planoCompleto', 'lumea.gerar.%lld.%lld.%@', '|formato|', 'areas_siglip', 'Classificador',
+for _nome in ('lumea.teste.planoCompleto', 'lumea.teste.tudoLiberado', 'lumea.gerar.%lld.%lld.%@', '|formato|', 'areas_siglip', 'Classificador',
               'en-US', 'SigLIPImagem', 'mlmodelc', 'VetoresDasFotos.json', 'heart', 'calendar', 'trash',
               'SigLIP-NOTICE', 'Apache-2.0', 'txt', 'Licencas'):
     IGNORAR[_nome] = 'nome interno'

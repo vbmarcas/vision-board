@@ -128,8 +128,8 @@ struct YouView: View {
     private var testPlanRow: some View {
         Toggle(isOn: Binding(get: { model.fullPlanForTesting }, set: { model.fullPlanForTesting = $0 })) {
             VStack(alignment: .leading, spacing: 2) {
-                Text("Plano completo (teste)").font(Typo.sans(15, .medium)).foregroundStyle(Palette.ink)
-                Text("Só aparece na versão de teste. Libera tudo sem a assinatura.")
+                Text("Tudo liberado (teste)").font(Typo.sans(15, .medium)).foregroundStyle(Palette.ink)
+                Text("Só aparece na versão de teste. Desligue para ver o app como no plano grátis.")
                     .font(Typo.sans(12)).foregroundStyle(Palette.muted)
                     .fixedSize(horizontal: false, vertical: true)
             }

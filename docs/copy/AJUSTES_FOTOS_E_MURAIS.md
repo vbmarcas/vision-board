@@ -353,5 +353,5 @@ Para a política de privacidade: nada muda. O modelo roda no aparelho e as fotos
 
 | | PT-BR | EN |
 |---|---|---|
-| Chave em Você | Plano completo (teste) | Full plan (test) |
-| Apoio | Só aparece na versão de teste. Libera tudo sem a assinatura. | Only shown in test builds. Unlocks everything without the subscription. |
+| Chave em Você (começa ligada, 21/12) | Tudo liberado (teste) | Everything unlocked (test) |
+| Apoio | Só aparece na versão de teste. Desligue para ver o app como no plano grátis. | Only shown in test builds. Turn it off to see the app as on the free plan. |

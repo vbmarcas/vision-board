@@ -56,11 +56,13 @@ final class AppModel {
     #if DEBUG || PERSONAL
     /// Rodada 7a, item 51: "Plano completo (teste)", só nos builds de desenvolvimento (Debug pelo Xcode e Personal,
     /// o do iPhone dela). O Archive (Release, o envio à Apple) não define DEBUG nem PERSONAL: a chave nem existe lá.
-    static let testPlanKey = "lumea.teste.planoCompleto"
+    /// 21/12: começa LIGADA. Na versão de teste tudo vem liberado; desligar serve só para ver o app como no grátis.
+    /// Chave nova (a antiga, "lumea.teste.planoCompleto", começava desligada), para a instalação atual já abrir liberada.
+    static let testPlanKey = "lumea.teste.tudoLiberado"
     var fullPlanForTesting: Bool {
         get {
             _ = testPlanTick
-            return UserDefaults.standard.bool(forKey: AppModel.testPlanKey)
+            return UserDefaults.standard.object(forKey: AppModel.testPlanKey) as? Bool ?? true
         }
         set {
             UserDefaults.standard.set(newValue, forKey: AppModel.testPlanKey)
