@@ -1,0 +1,40 @@
+{
+  "nota": "Ajustes do gabarito da calibração (rodada 2, decisões 51 e 52). A área do manifest.json vale para as outras fotos. Escolhidos a olho, por folha de contato.",
+  "studies": {
+    "motivo": "Mostram livro, leitura ou estudo (decisão 51: Estudos fica com leitura, cursos, faculdade, provas). reading-01 e reading-03 entram porque o subtema leitura passou inteiro para Estudos, mesmo com o livro pouco visível. Ficam fora: spirituality.faith-09 (bíblia: fé), personal_growth.discipline-* (diário e planner: disciplina), home.decor-01 (livros como decoração), health_body.rest-05 (o livro é detalhe).",
+    "fotos": [
+      "career.study-01",
+      "career.study-02",
+      "career.study-03",
+      "career.study-04",
+      "career.study-05",
+      "career.study-06",
+      "career.workspace-05",
+      "career.workspace-06",
+      "personal_growth.reading-02",
+      "personal_growth.reading-04",
+      "personal_growth.reading-05",
+      "personal_growth.reading-06",
+      "personal_growth.reading-01",
+      "personal_growth.reading-03"
+    ]
+  },
+  "travel": {
+    "motivo": "Paisagem de verdade, com ninguém ou só uma pessoa bem pequena (decisão 52: rio, cachoeira, montanha, praia, lago, cidade, mata). Ficam fora as fotos em que a pessoa é o assunto (yoga, casal de perto, família na praia) e os detalhes de natureza (flor, planta, céu sozinho).",
+    "fotos": [
+      "spirituality.nature-01",
+      "spirituality.nature-03",
+      "spirituality.nature-04",
+      "spirituality.nature-06",
+      "spirituality.meditation-02",
+      "health_body.movement-02",
+      "health_body.movement-04",
+      "health_body.energy-04",
+      "finances.freedom-04",
+      "finances.investing-06",
+      "love.couple-03",
+      "leisure.friends-06",
+      "leisure.outdoors-06"
+    ]
+  }
+}

@@ -51,7 +51,6 @@
         "uma foto de vision board sobre sucesso profissional",
         "mesa de trabalho com notebook e caderno",
         "palestra em um palco com microfone e plateia",
-        "formatura, diploma e capelo",
         "reunião de equipe no escritório",
         "mulher de negócios confiante no trabalho"
       ],
@@ -59,7 +58,6 @@
         "a vision board photo about career success",
         "an elegant office desk with a laptop and notebook",
         "speaking on a stage with a microphone and an audience",
-        "graduation, a diploma and a graduation cap",
         "a team meeting at the office",
         "a confident businesswoman at work",
         "professional achievement and recognition"
@@ -112,7 +110,6 @@
         "pessoa meditando em silêncio",
         "pose de yoga ao pôr do sol",
         "velas acesas e um momento de calma",
-        "natureza serena, floresta e luz suave",
         "gratidão, mãos segurando uma flor",
         "fé, oração, igreja e vitral"
       ],
@@ -121,7 +118,6 @@
         "a person meditating in silence",
         "a yoga pose at sunset",
         "lit candles and a calm moment",
-        "serene nature, a forest in soft light",
         "gratitude, hands holding a flower",
         "faith, prayer, a church and stained glass",
         "a mindful and peaceful aesthetic"
@@ -156,7 +152,13 @@
         "rua charmosa de uma cidade europeia",
         "Paris e a Torre Eiffel",
         "mochileiro em uma aventura nas montanhas",
-        "avião, mala e passaporte"
+        "avião, mala e passaporte",
+        "uma paisagem bonita vista de longe",
+        "rio correndo num vale",
+        "cachoeira na mata",
+        "o mar ao pôr do sol",
+        "uma pessoa pequena numa paisagem enorme",
+        "pessoas caminhando na praia ao pôr do sol, vistas de longe"
       ],
       "en": [
         "a vision board photo about travel",
@@ -166,27 +168,35 @@
         "Paris and the Eiffel Tower",
         "a backpacker on a mountain adventure",
         "an airplane, a suitcase and a passport",
-        "wanderlust aesthetic"
+        "wanderlust aesthetic",
+        "a beautiful landscape seen from afar",
+        "a river flowing through a valley",
+        "a waterfall in the forest",
+        "the ocean at sunset",
+        "a small figure in a vast landscape",
+        "people walking on a beach at sunset, seen from afar"
       ]
     },
     "personal_growth": {
       "pt": [
         "foto de inspiração de desenvolvimento pessoal",
         "uma foto de vision board sobre crescimento pessoal",
-        "livro aberto e xícara de café para ler",
         "caderno, planner e rotina da manhã",
         "aprender uma nova habilidade, pintar com aquarela",
         "mulher confiante caminhando pela cidade",
-        "escrever metas em um diário"
+        "escrever metas em um diário",
+        "escrever no diário para se conhecer",
+        "planner de hábitos marcado"
       ],
       "en": [
         "a vision board photo about personal growth",
-        "an open book and a cup of coffee for reading",
         "a notebook, a planner and a morning routine",
         "learning a new skill, painting with watercolors",
         "a confident woman walking through the city",
         "writing goals in a journal",
-        "self-improvement aesthetic"
+        "self-improvement aesthetic",
+        "journaling for self-knowledge",
+        "a habit tracker in a planner"
       ]
     },
     "leisure": {
@@ -211,6 +221,28 @@
         "riding a bicycle in the countryside",
         "a joyful weekend aesthetic",
         "celebrating with friends"
+      ]
+    },
+    "studies": {
+      "pt": [
+        "foto de inspiração de estudos",
+        "uma foto de vision board sobre estudar e aprender",
+        "pilha de livros na mesa",
+        "biblioteca com estantes de livros",
+        "caderno de anotações e notebook de estudo",
+        "aprender um idioma novo",
+        "estudar para a prova",
+        "aula online no notebook"
+      ],
+      "en": [
+        "a vision board photo about studying and learning",
+        "a stack of books on a desk",
+        "a library with bookshelves",
+        "study notes and a laptop on a desk",
+        "learning a new language",
+        "studying for an exam",
+        "an online class on a laptop",
+        "a student desk with books and a lamp"
       ]
     }
   },
@@ -255,14 +287,12 @@
       "pt": [
         "pessoa de braços abertos ao sol",
         "copo de água com limão",
-        "energia e vitalidade ao amanhecer",
         "copo de água na luz do sol",
         "mulher de braços abertos no campo"
       ],
       "en": [
         "a person with open arms in the sunlight",
         "a glass of water with lemon",
-        "energy and vitality at sunrise",
         "a glass of water in the sunlight",
         "a woman with open arms in a field"
       ]
@@ -290,32 +320,24 @@
         "broto de planta crescendo na terra",
         "plantar uma semente",
         "investimentos que crescem",
-        "uma árvore sozinha num campo dourado, crescimento com o tempo",
         "trigo e grãos na mão, a colheita"
       ],
       "en": [
         "a plant sprout growing in soil",
         "planting a seed",
         "investments that grow",
-        "a lone tree in a golden field, growth over time",
         "wheat and grains in hand, the harvest"
       ]
     },
     "finances.freedom": {
       "pt": [
-        "mulher olhando o horizonte do mar",
         "mão para fora da janela do carro",
         "liberdade para viver como quiser",
-        "mulher de chapéu olhando o mar, livre e tranquila",
-        "ver o pôr do sol pela janela do avião",
         "viver sem pressa, dona do meu tempo"
       ],
       "en": [
-        "a woman gazing at the sea horizon",
         "a hand out of a car window",
         "the freedom to live my way",
-        "a woman in a hat looking at the ocean, free and calm",
-        "watching the sunset from an airplane window",
         "living slowly, owner of my time"
       ]
     },
@@ -359,18 +381,6 @@
         "a microphone on a lit stage",
         "an audience applauding",
         "stage lights and recognition"
-      ]
-    },
-    "career.study": {
-      "pt": [
-        "capelo de formatura e diploma",
-        "formanda com beca",
-        "estudar para um curso"
-      ],
-      "en": [
-        "a graduation cap and diploma",
-        "a graduate in an academic gown",
-        "studying for a degree"
       ]
     },
     "career.team": {
@@ -499,18 +509,14 @@
     },
     "spirituality.nature": {
       "pt": [
-        "floresta silenciosa com neblina",
-        "luz do sol na água",
         "flores do campo e céu sereno",
-        "floresta com neblina ao nascer do sol",
-        "planta com sementes na luz dourada"
+        "planta com sementes na luz dourada",
+        "uma folha ou flor de perto, em silêncio"
       ],
       "en": [
-        "a quiet misty forest",
-        "sunlight on water",
         "wildflowers and a serene sky",
-        "a misty forest at sunrise",
-        "a wild plant with seeds in golden light"
+        "a wild plant with seeds in golden light",
+        "a leaf or a flower up close, in silence"
       ]
     },
     "spirituality.gratitude": {
@@ -605,60 +611,66 @@
       "pt": [
         "ondas na areia da praia",
         "praia vista de cima",
-        "chapéu de palha na areia"
+        "chapéu de palha na areia",
+        "ondas do mar e o horizonte",
+        "pessoas pequenas na praia ao pôr do sol"
       ],
       "en": [
         "waves on a sandy beach",
         "an aerial view of a beach",
-        "a straw hat on the sand"
+        "a straw hat on the sand",
+        "ocean waves and the horizon",
+        "tiny people on a beach at sunset"
       ]
     },
     "travel.mountains": {
       "pt": [
         "lago entre montanhas",
         "montanhas com neblina",
-        "reflexo das montanhas na água"
+        "reflexo das montanhas na água",
+        "floresta e montanhas com neblina",
+        "lago calmo cercado de árvores"
       ],
       "en": [
         "a lake between mountains",
         "misty mountains",
-        "mountains reflected in the water"
+        "mountains reflected in the water",
+        "a misty forest and mountains landscape",
+        "a calm lake surrounded by trees"
       ]
     },
     "travel.cities": {
       "pt": [
         "Torre Eiffel em Paris",
         "telhados de uma cidade ao pôr do sol",
-        "rua de uma cidade europeia"
+        "rua de uma cidade europeia",
+        "cidade vista de cima",
+        "horizonte de uma cidade ao longe"
       ],
       "en": [
         "the Eiffel Tower in Paris",
         "city rooftops at sunset",
-        "a street in a European city"
+        "a street in a European city",
+        "a city seen from above",
+        "a city skyline in the distance"
       ]
     },
     "travel.adventure": {
       "pt": [
         "trilheiro no alto da montanha",
         "acampamento acima das nuvens",
-        "balões no céu"
+        "balões no céu",
+        "vista da janela do avião acima das nuvens",
+        "árvore sozinha numa paisagem aberta",
+        "trilha numa montanha verde"
       ],
       "en": [
         "a hiker on top of a mountain",
         "camping above the clouds",
-        "hot air balloons in the sky"
-      ]
-    },
-    "personal_growth.reading": {
-      "pt": [
-        "livro aberto com café",
-        "momento de leitura",
-        "pilha de livros"
-      ],
-      "en": [
-        "an open book with coffee",
-        "a cozy reading moment",
-        "a stack of books"
+        "hot air balloons in the sky",
+        "the view from an airplane window above the clouds",
+        "a lone tree in an open landscape",
+        "a trail on a green mountain"
       ]
     },
     "personal_growth.discipline": {
@@ -748,8 +760,7 @@
         "cesta de piquenique com flores",
         "fogueira com barracas à noite",
         "pranchas de surfe na areia",
-        "mulher num campo de flores amarelas",
-        "caminhar na natureza ao entardecer"
+        "mulher num campo de flores amarelas"
       ],
       "en": [
         "a bicycle in a lavender field",
@@ -757,8 +768,57 @@
         "a picnic basket with flowers",
         "a campfire with tents at night",
         "surfboards on the sand",
-        "a woman in a field of yellow flowers",
-        "walking in nature at dusk"
+        "a woman in a field of yellow flowers"
+      ]
+    },
+    "studies.reading": {
+      "pt": [
+        "livro aberto com café",
+        "momento de leitura",
+        "pilha de livros",
+        "leitor digital na cama"
+      ],
+      "en": [
+        "an open book with coffee",
+        "a cozy reading moment",
+        "a stack of books",
+        "an e-reader on the bed"
+      ]
+    },
+    "studies.languages": {
+      "pt": [
+        "cartões de vocabulário",
+        "livro de inglês aberto",
+        "dicionário e anotações de idioma"
+      ],
+      "en": [
+        "vocabulary flashcards",
+        "an open English textbook",
+        "a dictionary and language notes"
+      ]
+    },
+    "studies.courses": {
+      "pt": [
+        "anotações coloridas de estudo",
+        "marca-texto e caderno",
+        "fazer um curso pelo computador"
+      ],
+      "en": [
+        "colorful study notes",
+        "highlighters and a notebook",
+        "taking a course on the computer"
+      ]
+    },
+    "studies.degree": {
+      "pt": [
+        "capelo de formatura e diploma",
+        "formanda com beca",
+        "estudar para um curso"
+      ],
+      "en": [
+        "a graduation cap and diploma",
+        "a graduate in an academic gown",
+        "studying for a degree"
       ]
     }
   }

@@ -1,9 +1,9 @@
-"""Teste "estilo Pinterest": 40 imagens feitas das fotos de RESERVA do pacote (nada de terceiros),
+"""Teste "estilo Pinterest": 50 imagens (11 áreas) feitas das fotos de RESERVA do pacote (nada de terceiros),
 com recorte vertical e filtro, frase por cima, colagem e cartão só de frase. Sem rosto: só fotos de
 objetos, paisagens, mãos, costas ou silhuetas (lista abaixo, conferida a olho na folha de contato).
 
 Uso (na raiz do repositório):
-    .tmp\\siglip\\Scripts\\python.exe ferramentas\\siglip\\pinterest.py
+    .tmp\\siglip\\Scripts\\python.exe ferramentas\\siglip\\pinterest.py [areas_siglip.json]
 
 Grava as imagens em .tmp/siglip/pinterest/ (fora do repositório), uma folha de contato e a nota,
 usando os vetores e os limites de App/Lumea/Resources/Classificador/areas_siglip.json.
@@ -29,11 +29,12 @@ FOTOS = {
     "career": ["career.workspace-03", "career.stage-03", "career.workspace-06"],
     "love": ["love.romance-03", "love.wedding-03", "love.romance-06"],
     "family": ["family.gathering-06", "family.play-06", "family.care-03"],
-    "spirituality": ["spirituality.meditation-06", "spirituality.nature-06", "spirituality.faith-12"],
+    "spirituality": ["spirituality.meditation-06", "spirituality.gratitude-03", "spirituality.faith-12"],
     "home": ["home.decor-03", "home.garden-06", "home.order-03"],
     "travel": ["travel.mountains-03", "travel.cities-06", "travel.beach-03"],
-    "personal_growth": ["personal_growth.reading-03", "personal_growth.discipline-06", "personal_growth.skills-03"],
+    "personal_growth": ["personal_growth.discipline-03", "personal_growth.discipline-06", "personal_growth.skills-03"],
     "leisure": ["leisure.music-06", "leisure.outdoors-03", "leisure.creativity-03"],
+    "studies": ["personal_growth.reading-06", "career.study-03", "career.workspace-06"],
 }
 
 FRASES = {
@@ -47,6 +48,7 @@ FRASES = {
     "travel": ("O mundo é grande demais para ficar parada", "Wanderlust"),
     "personal_growth": ("Todo dia um pouco melhor", "Become the best version of you"),
     "leisure": ("Mais domingos, mais risadas", "Good times and tan lines"),
+    "studies": ("Um idioma novo por ano", "Study hard, dream big"),
 }
 
 FUNDOS = [(244, 228, 220), (226, 236, 228), (232, 226, 244), (250, 240, 214), (222, 232, 242)]
@@ -165,8 +167,11 @@ def folha(itens: list[dict]) -> None:
 
 
 def main() -> None:
+    import sys
     itens = gerar()
-    cfg = json.loads(SAIDA_APP.read_text(encoding="utf-8"))
+    arquivo = Path(sys.argv[1]) if len(sys.argv) > 1 else SAIDA_APP
+    cfg = json.loads(arquivo.read_text(encoding="utf-8"))
+    print(f"Vetores e limites de {arquivo}\n")
     m, _ = carregar(cfg["modelo"])
     img = vetores_de_imagens(m, [Image.open(PASTA / x["arquivo"]) for x in itens])
 

@@ -23,11 +23,23 @@ MODELO_PADRAO = "google/siglip2-base-patch16-256"
 TAMANHO = 256
 
 AREAS = ["health_body", "finances", "career", "love", "family",
-         "spirituality", "home", "travel", "personal_growth", "leisure"]
+         "spirituality", "home", "travel", "personal_growth", "leisure", "studies"]
 
 
 def manifesto() -> list[dict]:
     return json.loads(MANIFESTO.read_text(encoding="utf-8"))
+
+
+def ajustes_do_gabarito() -> dict[str, str]:
+    """id da foto → área nova (gabarito_ajustes.json: Estudos e paisagens em Viagens)."""
+    aj = json.loads((PASTA / "gabarito_ajustes.json").read_text(encoding="utf-8"))
+    return {foto: area for area, d in aj.items() if isinstance(d, dict) for foto in d["fotos"]}
+
+
+def gabarito(itens: list[dict], ajustar: bool = True) -> list[str]:
+    """Área certa de cada foto: a do manifest, com os ajustes da rodada 2."""
+    aj = ajustes_do_gabarito() if ajustar else {}
+    return [aj.get(x["id"], x["area"]) for x in itens]
 
 
 def frases() -> dict:
@@ -105,7 +117,9 @@ def notas_por_regra(img: np.ndarray, vet_frases: np.ndarray, area_da_frase: list
     colunas = []
     for area in AREAS:
         c = cos[:, [k for k, a in enumerate(area_da_frase) if a == area]]
-        if regra == "frase":
+        if c.shape[1] == 0:  # área sem frases (arquivo antigo): nunca ganha
+            colunas.append(np.full(len(img), -1.0))
+        elif regra == "frase":
             colunas.append(c.max(1))
         elif regra == "top3":
             colunas.append(np.sort(c, 1)[:, -3:].mean(1))

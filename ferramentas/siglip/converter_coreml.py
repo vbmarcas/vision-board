@@ -42,7 +42,7 @@ LIMITE_DIFERENCA = 0.01
 PERDA_MAXIMA_8BITS = 0.01  # 1 ponto
 
 AREAS = ["health_body", "finances", "career", "love", "family",
-         "spirituality", "home", "travel", "personal_growth", "leisure"]
+         "spirituality", "home", "travel", "personal_growth", "leisure", "studies"]
 
 
 class CodificadorDeImagem(torch.nn.Module):
@@ -96,13 +96,18 @@ def nota(ml, cfg: dict) -> float:
     colunas = []
     for a in AREAS:
         c = cos[:, [k for k, x in enumerate(cfg["frases"]) if x["area"] == a]]
+        if c.shape[1] == 0:
+            colunas.append(np.full(len(img), -1.0))
+            continue
         colunas.append(c.max(1) if regra == "frase" else np.sort(c, 1)[:, -3:].mean(1))
     notas = np.stack(colunas, 1)
     ordem = np.argsort(-notas, 1)
     n1 = notas[np.arange(len(notas)), ordem[:, 0]]
     n2 = notas[np.arange(len(notas)), ordem[:, 1]]
     pred = np.where((n1 >= cfg["limites"]["nota"]) & (n1 - n2 >= cfg["limites"]["folga"]), ordem[:, 0], -1)
-    gabarito = np.array([AREAS.index(x["area"]) for x in itens])
+    ajustes = json.loads((PASTA / "gabarito_ajustes.json").read_text(encoding="utf-8"))
+    novo = {f: a for a, d in ajustes.items() if isinstance(d, dict) for f in d["fotos"]}
+    gabarito = np.array([AREAS.index(novo.get(x["id"], x["area"])) for x in itens])
     return float((pred == gabarito).mean())
 
 

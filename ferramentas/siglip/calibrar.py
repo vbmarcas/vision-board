@@ -19,8 +19,10 @@ from itertools import product
 
 import numpy as np
 
-from comum import (AREAS, MODELO_PADRAO, PASTA, RAIZ, SAIDA_APP, TAMANHO, carregar, frases,
-                   notas_por_regra, normalizar, vetores_de_textos, vetores_do_pacote)
+from pathlib import Path
+
+from comum import (AREAS, MODELO_PADRAO, PASTA, RAIZ, SAIDA_APP, TAMANHO, ajustes_do_gabarito, carregar,
+                   frases, gabarito as gabarito_de, manifesto, notas_por_regra, normalizar, vetores_de_textos, vetores_do_pacote)
 
 META_CERTAS = 0.85
 META_SEM_AREA = 0.10
@@ -53,8 +55,8 @@ def notas_media(img: np.ndarray, lista: list[dict], vet: np.ndarray) -> np.ndarr
         grupos[(x["area"], x["subtema"])].append(k)
     colunas = []
     for area in AREAS:
-        medias = np.stack([normalizar(vet[ks].mean(0)) for (a, _), ks in grupos.items() if a == area])
-        colunas.append((img @ medias.T).max(1))
+        ms = [normalizar(vet[ks].mean(0)) for (a, _), ks in grupos.items() if a == area]
+        colunas.append((img @ np.stack(ms).T).max(1) if ms else np.full(len(img), -1.0))
     return np.stack(colunas, 1)
 
 
@@ -99,7 +101,7 @@ def calibrar(notas: np.ndarray, gabarito: np.ndarray) -> tuple[float, float, dic
 def matriz(pred: np.ndarray, gabarito: np.ndarray) -> str:
     curto = {"health_body": "saude", "finances": "finan", "career": "carre", "love": "amor",
              "family": "famil", "spirituality": "espir", "home": "casa", "travel": "viag",
-             "personal_growth": "desen", "leisure": "lazer"}
+             "personal_growth": "desen", "leisure": "lazer", "studies": "estud"}
     cab = "gabarito \\ previsto".ljust(20) + "".join(curto[a].rjust(6) for a in AREAS) + "  sem".rjust(6) + "  acerto"
     linhas = [cab]
     for i, a in enumerate(AREAS):
@@ -122,6 +124,29 @@ def separar(itens: list[dict]) -> np.ndarray:
     return np.array(reserva)
 
 
+def pior_par(pred: np.ndarray, gabarito: np.ndarray) -> str:
+    """O par de áreas que mais se confunde (nos dois sentidos)."""
+    melhor = (0, "")
+    for i in range(len(AREAS)):
+        for j in range(i + 1, len(AREAS)):
+            n = int(((gabarito == i) & (pred == j)).sum() + ((gabarito == j) & (pred == i)).sum())
+            if n > melhor[0]:
+                melhor = (n, f"{AREAS[i]} × {AREAS[j]}: {n} fotos")
+    return melhor[1] or "nenhum"
+
+
+def paisagens(itens: list[dict], pred: np.ndarray, sel: np.ndarray) -> str:
+    """Paisagens (as de Viagens do pacote + as movidas para Viagens) que caem em Viagens."""
+    movidas = {f for f, a in ajustes_do_gabarito().items() if a == "travel"}
+    t = AREAS.index("travel")
+    linhas = []
+    for nome, filtro in (("movidas para Viagens", lambda x: x["id"] in movidas),
+                         ("todas as paisagens", lambda x: x["id"] in movidas or x["area"] == "travel")):
+        ks = [i for i, x in enumerate(itens) if filtro(x) and sel[i]]
+        linhas.append(f"{nome}: {sum(pred[i] == t for i in ks)}/{len(ks)}")
+    return " · ".join(linhas)
+
+
 def arred(v: np.ndarray) -> list[float]:
     return [round(float(x), 4) for x in v]
 
@@ -130,13 +155,27 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--modelo", default=MODELO_PADRAO)
     ap.add_argument("--so-testar", action="store_true", help="só imprime as notas; não grava nada")
+    ap.add_argument("--gravar-em", type=Path, default=SAIDA_APP,
+                    help="onde gravar o areas_siglip.json (padrão: o do app); a referência só é gravada no padrão")
+    ap.add_argument("--antes", type=Path, help="só mede um areas_siglip.json já gravado, com o gabarito novo")
     args = ap.parse_args()
 
     m, p = carregar(args.modelo)
     itens, img = vetores_do_pacote(m, args.modelo)
-    gabarito = np.array([AREAS.index(x["area"]) for x in itens])
+    gabarito = np.array([AREAS.index(a) for a in gabarito_de(itens)])
     reserva = separar(itens)
     cal = ~reserva
+    if args.antes:
+        from comum import notas_do_app
+        cfg = json.loads(args.antes.read_text(encoding="utf-8"))
+        pred = decidir(notas_do_app(img, cfg), cfg["limites"]["nota"], cfg["limites"]["folga"])
+        print(f"ANTES ({args.antes.name}), gabarito novo:")
+        print(f"  calibração {medir(pred[cal], gabarito[cal])}\n  reserva {medir(pred[reserva], gabarito[reserva])}")
+        print(f"  paisagens da calibração em Viagens: {paisagens(itens, pred, cal)}")
+        print(f"  paisagens da reserva em Viagens: {paisagens(itens, pred, reserva)}")
+        print(f"  pior par (todas): {pior_par(pred, gabarito)}")
+        print(matriz(pred, gabarito))
+        return
     f = frases()
     print(f"Modelo {args.modelo}: {len(itens)} fotos, {cal.sum()} para calibrar e {reserva.sum()} de reserva.\n")
 
@@ -177,19 +216,23 @@ def main() -> None:
     print(matriz(pred[reserva], gabarito[reserva]))
     print("\nMatriz de confusão, todas as 252:")
     print(matriz(pred, gabarito))
+    print(f"\nPior par, reserva: {pior_par(pred[reserva], gabarito[reserva])} · todas: {pior_par(pred, gabarito)}")
+    print(f"Paisagens da calibração em Viagens: {paisagens(itens, pred, cal)}")
+    print(f"Paisagens da reserva em Viagens: {paisagens(itens, pred, reserva)}")
 
     # Subtema: o subtema da frase de maior cosseno, entre as frases de subtema da área prevista.
     acertos_sub, total_sub = 0, 0
     for i, x in enumerate(itens):
-        if pred[i] != gabarito[i]:
-            continue
+        if pred[i] != gabarito[i] or gabarito[i] != AREAS.index(x["area"]):
+            continue  # subtema só conta onde a área do manifest vale
         ks = [k for k, fr in enumerate(lista) if fr["area"] == AREAS[pred[i]] and fr["subtema"]]
         melhor = lista[ks[int(np.argmax(vet[ks] @ img[i]))]]["subtema"]
         total_sub += 1
         acertos_sub += melhor == f'{x["area"]}.{x["subtema"]}'
     print(f"\nSubtema certo nas fotos com área certa: {acertos_sub}/{total_sub} ({acertos_sub / max(1, total_sub):.1%})")
 
-    erradas = [(x["id"], AREAS[pred[i]] if pred[i] >= 0 else "sem área", "reserva" if reserva[i] else "")
+    erradas = [(x["id"], "→", AREAS[pred[i]] if pred[i] >= 0 else "sem área", f"(certo: {AREAS[gabarito[i]]})",
+                "reserva" if reserva[i] else "")
                for i, x in enumerate(itens) if pred[i] != gabarito[i]]
     print(f"\nErradas ou sem área ({len(erradas)}):")
     for e in erradas:
@@ -223,9 +266,12 @@ def main() -> None:
         "frases": [{"area": x["area"], "subtema": x["subtema"], "texto": x["texto"], "vetor": arred(vet[k])}
                    for k, x in enumerate(lista)],
     }
-    SAIDA_APP.parent.mkdir(parents=True, exist_ok=True)
-    SAIDA_APP.write_text(json.dumps(saida, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    print(f"\nGravado {SAIDA_APP.relative_to(RAIZ)}: {len(lista)} frases, {SAIDA_APP.stat().st_size / 1024:.0f} KB")
+    destino = args.gravar_em.resolve()
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    destino.write_text(json.dumps(saida, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"\nGravado {destino}: {len(lista)} frases, {destino.stat().st_size / 1024:.0f} KB")
+    if destino != SAIDA_APP.resolve():
+        return
 
     # 3. Referência para o Core ML: 1 foto de 5 áreas diferentes.
     escolhidas = ["health_body.food-01", "career.workspace-01", "travel.mountains-01",
