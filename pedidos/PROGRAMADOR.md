@@ -177,6 +177,15 @@ Na tela da meta, uma seção "Murais desta meta":
 - "Gerar murais", que abre a folha do item 53 com a área da meta;
 - tocar abre o mural no carrossel.
 
+### Item 57b · Licenças completas
+
+- A Apache 2.0 do SigLIP 2 pede que o app traga o texto completo da licença e o NOTICE, se houver.
+- Em Você → Créditos, crie a linha "Licenças", que abre uma tela que rola, com:
+  - o texto completo da Apache 2.0 (em `App/Lumea/Resources/Licencas/`);
+  - a atribuição do SigLIP 2 (Google);
+  - as que já existem (Pexels e pinturas em domínio público).
+- Os textos curtos são os da seção 8 do `AJUSTES_FOTOS_E_MURAIS.md`.
+
 ### Item 58 · Revisão de compilação
 
 - Antes do relato, releia **todas** as telas mexidas procurando erro de compilação de SwiftUI. Os pontos de risco são:
