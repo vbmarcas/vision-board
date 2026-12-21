@@ -1,15 +1,35 @@
-# Passo a passo visual da tela de bloqueio
+# Passo a passo visual da tela de bloqueio (reescrito na R22.4)
 
-Redator, 19/12/2026. **PROVISÓRIO até a Vanessa conferir no iPhone.** Base: resposta do Gerente sobre o que o iOS permite (o app não cria a automação, não abre a tela de Automação e o único "Permitir" é o de acesso às fotos). Mesmo molde do `GUIA_FOTOS_VISUAL.md`: título de até 5 palavras, linha de até 120 caracteres, ilustração descrita em 1 linha.
+Redator, 21/12/2026. **PROVISÓRIO até a Vanessa conferir no iPhone.** Base: item 70 de `pedidos/PROGRAMADOR.md`, R22.4 de `pedidos/REDATOR.md` e a resposta do Gerente sobre o que o iOS permite (o app não cria a automação, não abre a tela de Automação nem a de tela de bloqueio, e o único "Permitir" é o acesso às fotos). Mesmo molde do `GUIA_FOTOS_VISUAL.md`: título de até 5 palavras, linha de até 120 caracteres, ilustração descrita em 1 linha.
+
+O que mudou desde 19/12:
+- O 1º passo agora é **criar o álbum Lumea no Fotos** (botão do próprio app). Antes o guia mandava escolher um álbum que podia não existir.
+- No iOS 27 em PT-BR a opção se chama **"Fotos Aleatórias"** (print da Vanessa de 21/12), não "Embaralhar Fotos".
+- Entrou o **caminho sem acesso total** às fotos: "Salvar os murais no Fotos" e escolher as fotos à mão.
 
 Regras seguidas:
 - Sem pergunta na tela. Sem culpa. Ilustrações genéricas, sem marca e sem rostos.
-- Nomes de botão: **sem marca** os que o Programador conferiu ("Nova Automação", "Hora do Dia", "Diariamente", "Executar Imediatamente"). **[conferir]** nos demais ("Embaralhar Fotos", "Personalizar", "Definir Foto do Papel de Parede", "Mostrar Pré-visualização" e o resto do que eu não vi no iPhone).
-- Os murais são o álbum "Lumea", que o app já cria.
+- **Nenhum texto diz o que tocar no aviso de acesso do iPhone** (diretriz 5.1.1(iv)).
+- Nomes de botão: confirmados **"Fotos Aleatórias"** (print dela) e, pelo Programador no simulador, "Nova Automação", "Hora do Dia", "Diariamente", "Executar Imediatamente". **[conferir]** em todos os outros, até a Vanessa mandar o print da tela seguinte.
+- O app nunca diz "ativa": ele não sabe se a pessoa trocou o fundo.
 
-## Caminho principal: embaralhar fotos (sem Atalhos)
+## Caminho principal: Fotos Aleatórias (sem Atalhos)
 
 ### Tela 1
+| | Título | Linha |
+|---|---|---|
+| PT-BR | Crie o álbum Lumea | Toque em “Criar o álbum Lumea no Fotos”. Seus murais ficam lá. |
+| EN | Create the Lumea album | Tap “Create the Lumea album in Photos”. Your boards live there. |
+
+**Ilustração:** Tela do Lumea com o botão “Criar o álbum Lumea no Fotos” e, embaixo, um álbum “Lumea” com 3 miniaturas de murais.
+
+**Antes do aviso do iPhone, uma linha na tela (sem dizer em que tocar):**
+- PT-BR: O álbum Lumea guarda seus murais no Fotos, para a tela de bloqueio trocá-los sozinha.
+- EN: The Lumea album keeps your boards in Photos, so your Lock Screen can change them on its own.
+
+**Depois:** “Álbum Lumea criado no Fotos, com {N} murais.” / “Lumea album created in Photos, with {N} boards.”
+
+### Tela 2
 | | Título | Linha |
 |---|---|---|
 | PT-BR | Segure a tela de bloqueio | Com o iPhone desbloqueado, toque e segure a tela de bloqueio. [conferir] |
@@ -17,37 +37,67 @@ Regras seguidas:
 
 **Ilustração:** Tela de bloqueio genérica (hora grande, sem foto reconhecível) com um dedo apertando o centro.
 
-### Tela 2
-| | Título | Linha |
-|---|---|---|
-| PT-BR | Crie uma nova tela | Toque no “+” e escolha “Embaralhar Fotos”. [conferir] |
-| EN | Create a new screen | Tap “+” and choose “Photo Shuffle”. [conferir] |
-
-**Ilustração:** Carrossel de telas de bloqueio com um “+” destacado e um cartão “Embaralhar Fotos” com 4 miniaturas.
-
 ### Tela 3
 | | Título | Linha |
 |---|---|---|
-| PT-BR | Escolha o álbum Lumea | Em “Álbuns”, toque em “Lumea”. Seus murais entram aqui. [conferir] |
-| EN | Pick the Lumea album | Under “Albums”, tap “Lumea”. Your boards come in here. [conferir] |
+| PT-BR | Escolha “Fotos Aleatórias” | Toque no “+” e escolha “Fotos Aleatórias”. |
+| EN | Choose “Photo Shuffle” | Tap “+” and choose “Photo Shuffle”. [conferir o nome em inglês] |
 
-**Ilustração:** Lista de álbuns genérica com um álbum chamado “Lumea” marcado e um visto ao lado.
+**Ilustração:** Galeria de fundos genérica com um “+” destacado e um cartão “Fotos Aleatórias” com 4 miniaturas.
 
 ### Tela 4
 | | Título | Linha |
 |---|---|---|
-| PT-BR | Troca todo dia | Em “Frequência”, escolha “Diariamente”. [conferir] |
-| EN | Changes every day | Under “Frequency”, choose “Daily”. [conferir] |
+| PT-BR | Escolha o álbum Lumea | Em álbuns, escolha “Lumea”. Seus murais entram aqui. [conferir] |
+| EN | Pick the Lumea album | Under albums, choose “Lumea”. Your boards come in here. [conferir] |
 
-**Ilustração:** Seletor com 4 opções, “Diariamente” marcada; ao lado, um calendário com um dia circulado.
+**Ilustração:** Lista de álbuns genérica com um álbum chamado “Lumea” marcado e um visto ao lado.
 
 ### Tela 5
 | | Título | Linha |
 |---|---|---|
-| PT-BR | Pronto, sem Atalhos | Toque em “Adicionar”. Seus murais trocam sozinhos na tela de bloqueio. [conferir] |
-| EN | Done, no Shortcuts | Tap “Add”. Your boards change by themselves on the Lock Screen. [conferir] |
+| PT-BR | Troca todo dia | Em “Frequência”, escolha “Diariamente” e toque em “Adicionar”. [conferir] |
+| EN | Changes every day | Under “Frequency”, choose “Daily” and tap “Add”. [conferir] |
 
-**Ilustração:** Duas telas de bloqueio lado a lado (hoje e amanhã) com fotos diferentes e uma seta entre elas.
+**Ilustração:** Seletor com 4 opções, “Diariamente” marcada; ao lado, duas telas de bloqueio (hoje e amanhã) com fotos diferentes.
+
+**Fecho da tela 5:** PT-BR “Seus murais trocam sozinhos.” / EN “Your boards change by themselves.”
+
+## Caminho sem acesso total às fotos
+
+Para quem deixou o acesso **limitado** ou **negado**, ou quando o álbum não pôde ser criado. O app explica e oferece o botão **“Salvar os murais no Fotos”** (salva todos de uma vez). Depois, a pessoa escolhe essas fotos à mão em “Fotos Aleatórias”.
+
+### Tela A
+| | Título | Linha |
+|---|---|---|
+| PT-BR | Salve os murais no Fotos | Sem acesso a todas as fotos, toque em “Salvar os murais no Fotos”. |
+| EN | Save the boards to Photos | Without access to all photos, tap “Save the boards to Photos”. |
+
+**Ilustração:** Botão “Salvar os murais no Fotos” com uma seta para uma grade de 3 murais no app Fotos.
+
+**Depois:** “{N} murais salvos no Fotos.” / “{N} boards saved to Photos.”
+
+### Tela B
+| | Título | Linha |
+|---|---|---|
+| PT-BR | Escolha as fotos à mão | Em “Fotos Aleatórias”, toque em “Selecionar Fotos Manualmente” e escolha seus murais. [conferir] |
+| EN | Pick the photos by hand | In “Photo Shuffle”, tap “Select Photos Manually” and choose your boards. [conferir] |
+
+**Ilustração:** Grade de fotos com os 3 murais marcados e um contador “3 selecionadas”.
+
+### Tela C
+| | Título | Linha |
+|---|---|---|
+| PT-BR | Troca todo dia | Em “Frequência”, escolha “Diariamente” e toque em “Adicionar”. [conferir] |
+| EN | Changes every day | Under “Frequency”, choose “Daily” and tap “Add”. [conferir] |
+
+**Ilustração:** Igual à tela 5 do caminho principal.
+
+**Observação:** com a escolha à mão, murais novos ou editados **não** entram sozinhos. A linha embaixo da tela C diz:
+- PT-BR: Murais novos precisam ser escolhidos de novo. Dar acesso a todas as fotos evita esse passo.
+- EN: New boards need to be picked again. Allowing access to all photos avoids this step.
+
+(Sem dizer onde tocar para dar o acesso.)
 
 ## Caminho avançado (opcional): atalho com troca automática
 
@@ -98,4 +148,4 @@ Fica atrás de um link discreto no fim da tela 5: PT-BR “Prefere um atalho? Ve
 - O texto “Permitir” só aparece uma vez: o acesso às fotos (já em `TEXTOS_1_0_SEM_AUDIO.md`). Não prometer “permitir e pronto” em nenhuma tela.
 - Cada tela do caminho principal pode ter um botão “Abrir Ajustes”? **Não**: o app não abre a tela de bloqueio (links privados são recusados). Só “Abrir Atalhos” no caminho avançado.
 - Última tela do caminho principal e fechamento: “Pronto, sem Atalhos” faz sentido só se o caminho principal for o padrão.
-- Dúvida para o relato: a lista “Embaralhar Fotos” pede um mínimo de fotos no álbum Lumea; se o álbum estiver quase vazio, o app deve gerar os murais antes (aviso sugerido: “Gere seus murais antes: o álbum Lumea ainda está vazio.” / “Generate your boards first: the Lumea album is empty.”).
+- Dúvida para o relato: a lista “Fotos Aleatórias” pede um mínimo de fotos no álbum Lumea; se o álbum estiver quase vazio, o app deve gerar os murais antes (aviso sugerido: “Gere seus murais antes: o álbum Lumea ainda está vazio.” / “Generate your boards first: the Lumea album is empty.”).
