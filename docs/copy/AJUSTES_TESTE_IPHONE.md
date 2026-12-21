@@ -272,3 +272,20 @@ Mudou: o provisório "Faltam fotos…" (BoardEdit) dá a contagem aqui; a mensag
 - O texto da tela 10 vem da biblioteca (R22). Esta rodada traz o resto: títulos, apoios, chips e as 3 opções de "Onde você está hoje?".
 - Nada vem marcado. "Continuar" e "Salvar" ligam com 1 passo ou mais; "Escolher depois" salva a meta sem passos.
 - Tudo aqui está em PT-BR e EN e passa na regra "sem pergunta na tela", exceto o rótulo "Onde você está hoje?" (pedido pelo Gerente).
+
+---
+
+## 10 · Área nova: Estudos (R22.1, item 72)
+
+| | PT-BR | EN |
+|---|---|---|
+| Nome da área | Estudos | Studies |
+| Nome curto (ficha, widget) | Estudos | Studies |
+| Apelido padrão da meta (genérica) | Estudos | Studies |
+| Ideias do sonho em Estudos | Aprender um idioma · Ler mais livros · Terminar um curso · Passar numa prova | Learn a language · Read more books · Finish a course · Pass an exam |
+| Ideias do sonho em Desenvolvimento pessoal | Ter mais disciplina · Cuidar da mente · Um hábito novo | Have more discipline · Care for my mind · A new habit |
+| Frase de apoio na ficha (tela 2, em letra pequena) | Idiomas, leitura, cursos e provas | Languages, reading, courses and exams |
+
+Subtemas e chips de Estudos: ver a tabela da seção 5 (idiomas, leitura, curso ou faculdade, provas e concursos).
+
+**Textos que citam as áreas** (nenhum precisa mudar de palavra, só de contagem): "as 10 áreas" vira "as 11 áreas" onde o app diz o número; os textos de Desenvolvimento pessoal continuam, já sem "ler" e "idiomas" (passaram para Estudos).
