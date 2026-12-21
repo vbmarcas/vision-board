@@ -57,7 +57,9 @@ Dono: "eu já aprovei, já verifiquei aqui e aprovo as telas. Então, já pode i
   - `App/Lumea/Design/Keyboard.swift` (novo, ainda não estava no git quando escrevi isto; faça o commit junto): `Keyboard.hide()`, `.returnClosesKeyboard($texto)` e `.keyboardOKBar()`. Ficou em `Design/` de propósito: `Shared/` também entra no widget, onde `UIApplication.shared` não existe.
 - **Textos novos:** do Redator (R21, em `docs/copy/AJUSTES_TESTE_IPHONE.md`). Enquanto ele não entrega, use os provisórios abaixo e marque `// PROVISÓRIO R21`.
 - **Ordem:** 62, 63, 66, 64, 65, 68, 71, 70, 69 (a revisão geral por último). Os itens 70 a 73 entraram depois, com a decisão 51.
-- **EM ESPERA (decisão 52): os itens 67, 72 e 73.** A Vanessa pediu pesquisa antes de definir o plano, as áreas e o app mais limpo. Eles voltam, revistos, na rodada 8. Não comece nenhum deles; se já começou, guarde o que fez num ramo `espera-67-72-73` e siga com os outros.
+- **Mudança (21/12, depois da pergunta sobre os 45 testes):** a área Estudos entra já, como **item 72a**, porque o conteúdo do Redator (5dd6e14 e fc1614f) depende dela. Fica para a rodada 8 só o resto do 72: fotos novas do pacote e vetores do SigLIP.
+- **Ordem com o 72a:** 72a primeiro (destrava os testes), depois 64, 65, 70, 71 e 69.
+- **EM ESPERA (decisão 52): os itens 67, 72 (menos o 72a) e 73.** A Vanessa pediu pesquisa antes de definir o plano, as áreas e o app mais limpo. Eles voltam, revistos, na rodada 8. Não comece nenhum deles; se já começou, guarde o que fez num ramo `espera-67-72-73` e siga com os outros.
 
 ### Item 62 · O teclado não fecha (bug, o mais grave)
 
@@ -191,6 +193,18 @@ Dono: "eu já aprovei, já verifiquei aqui e aprovo as telas. Então, já pode i
   - suba a versão do motor de fotos, para que fotos de livro e estudo já guardadas passem para Estudos na próxima reorganização. Metas antigas não mudam de área sozinhas.
 - **Pacote:** até chegarem fotos novas (dependem do OK dela para baixar), Estudos usa as fotos do pacote de Desenvolvimento pessoal que mostram livro, leitura ou estudo, pelos subtemas.
 - **Testes:** snapshot antigo decodifica; a lista tem 11 áreas; gerar um mural de Estudos funciona; "Meu ano" inclui Estudos.
+
+### Item 72a · A área Estudos no código, já (decisão 52, revista em 21/12)
+
+- **Por quê:** o Redator já pôs `studies` na biblioteca e em `PalavrasDasAreas.swift`, e tirou de Carreira e de Desenvolvimento pessoal as palavras que passaram para Estudos. Sem a área no `LifeArea`, 45 testes caem. Pular `studies` deixaria essas palavras sem área.
+- **Fazer:**
+  - `LifeArea.studies` (valor `"studies"`), nome PT/EN "Estudos"/"Studies", cor e ícone (sugestão: `book.closed`); na lista de áreas, logo depois de Carreira;
+  - todos os `switch`, o widget, as traduções e as `DreamIdeas` provisórias do item 72;
+  - gerar de novo o que sai da biblioteca (`BibliotecaGerada.swift` ou o script que você usa) e rodar o validador;
+  - **pacote:** até chegarem fotos próprias, Estudos usa as fotos do pacote com livro, leitura ou estudo (subtemas de Desenvolvimento pessoal e de Carreira, como `career.study`). Um mural de Estudos nunca fica vazio por falta de pacote;
+  - **classificador:** a área ainda não tem vetor no `areas_siglip.json`. Área sem vetor usa só OCR, palavras e Vision, sem travar e sem cair noutra área à força;
+  - **não use agora** os campos novos do Redator para o plano ("Onde você está", chips, passos por frequência): eles são da rodada 8. Basta que a leitura não quebre com eles.
+- **Prova:** todos os testes do Core passando (os 319 e os novos); snapshot antigo decodifica; a lista tem 11 áreas; um mural de Estudos sai com fotos do pacote; "aprender inglês" escolhe uma receita de Estudos.
 
 ### Item 73 · Sugestões de passos para marcar, não prontas (decisão 51; ajusta o item 67)
 
