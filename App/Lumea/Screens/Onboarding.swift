@@ -273,7 +273,8 @@ enum OnboardingCopy {
     // 12 · Compromisso
     static let commitTitle: LocalizedStringKey = "Um compromisso leve com você"
     static let commitSubtitle: LocalizedStringKey = "Dar um passo pequeno por vez, nos dias em que puder."
-    static let commitHold: LocalizedStringKey = "Segure para se comprometer"
+    static let commitHold: LocalizedStringKey = "Toque e segure o círculo"
+    static let commitKeepHolding: LocalizedStringKey = "Continue segurando até o círculo fechar."
     static let commitHolding: LocalizedStringKey = "Segure…"
     static let commitDone: LocalizedStringKey = "Combinado."
     static let commitNo: LocalizedStringKey = "Agora não"
@@ -1157,19 +1158,18 @@ struct CommitmentScreen: View {
 
     var body: some View {
         OnboardingPage {
-            Spacer(minLength: 40)
+            Spacer(minLength: 24)
             VStack(spacing: 18) {
-                IconBadge(systemImage: "hand.raised", size: 64, iconSize: 28)
                 ScreenHeading(title: OnboardingCopy.commitTitle, subtitle: OnboardingCopy.commitSubtitle,
                               alignment: .center)
+                HoldCircle(hint: OnboardingCopy.commitHint) {
+                    answers.committed = true
+                    onContinue()
+                }
+                .padding(.top, 22)
             }
             .frame(maxWidth: .infinity)
         } bottom: {
-            HoldButton(title: OnboardingCopy.commitHold, holdingTitle: OnboardingCopy.commitHolding,
-                       doneTitle: OnboardingCopy.commitDone, hint: OnboardingCopy.commitHint) {
-                answers.committed = true
-                onContinue()
-            }
             TextLink(title: OnboardingCopy.commitNo) {
                 answers.committed = false
                 onContinue()
@@ -1178,81 +1178,88 @@ struct CommitmentScreen: View {
     }
 }
 
-/// Botão de segurar (~1,5 s): enche da esquerda para a direita, com vibração que cresce. "Segure…" enquanto
-/// segura; "Combinado." ao concluir, e segue. Com o VoiceOver, tocar duas vezes e segurar (ou o toque duplo).
-struct HoldButton: View {
-    let title: LocalizedStringKey
-    let holdingTitle: LocalizedStringKey
-    let doneTitle: LocalizedStringKey
+/// 21/12, achado dela no iPhone: o botão de segurar não respondia e a mão parecia tocável. Agora o alvo é um só,
+/// o círculo grande com a mão. Segurar ~1,5 s fecha o anel, com vibração que cresce; soltar antes esvazia e mostra
+/// "Continue segurando…". Usa `DragGesture(minimumDistance: 0)`: o `onLongPressGesture` não concluía no iPhone dela.
+/// Com o VoiceOver, a ação padrão (toque duplo) conclui.
+struct HoldCircle: View {
     let hint: LocalizedStringKey
     var duration: Double = 1.5
     let onDone: () -> Void
     @State private var fill: CGFloat = 0
     @State private var holding = false
     @State private var done = false
-    @State private var haptics: Task<Void, Never>?
+    @State private var released = false
+    @State private var timer: Task<Void, Never>?
 
     var body: some View {
-        Group {
-            if done { Text(doneTitle) } else if holding { Text(holdingTitle) } else { Text(title) }
-        }
-        .font(Typo.sans(14.5, .semibold, relativeTo: .headline))
-        .textCase(.uppercase)
-        .tracking(14.5 * 0.06)
-        .lineLimit(1)
-        .minimumScaleFactor(0.8)
-        .foregroundStyle(.white)
-        .frame(maxWidth: .infinity, minHeight: Metrics.buttonHeight)
-        .background {
-            ZStack(alignment: .leading) {
-                Palette.accent
-                GeometryReader { geo in
-                    Color.black.opacity(0.22).frame(width: geo.size.width * fill)
-                }
+        VStack(spacing: 16) {
+            ZStack {
+                Circle().fill(holding || done ? Palette.accent : Palette.card)
+                Circle().stroke(Palette.line, lineWidth: 6)
+                Circle().trim(from: 0, to: fill)
+                    .stroke(Palette.accent, style: StrokeStyle(lineWidth: 6, lineCap: .round))
+                    .rotationEffect(.degrees(-90))
+                Image(systemName: done ? "checkmark" : "hand.raised.fill")
+                    .font(.system(size: 44))
+                    .foregroundStyle(holding || done ? Color.white : Palette.accent)
             }
+            .frame(width: 150, height: 150)
+            .scaleEffect(holding ? 0.95 : 1)
+            .animation(.easeOut(duration: 0.15), value: holding)
+            .contentShape(Circle())
+            .gesture(
+                DragGesture(minimumDistance: 0)
+                    .onChanged { _ in if !holding && !done { start() } }
+                    .onEnded { _ in if !done { release() } }
+            )
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(Text(OnboardingCopy.commitHold))
+            .accessibilityHint(Text(hint))
+            .accessibilityAddTraits(.isButton)
+            .accessibilityAction { finish() }
+            .accessibilityIdentifier("compromisso.segurar")
+            Group {
+                if done { Text(OnboardingCopy.commitDone) }
+                else if holding { Text(OnboardingCopy.commitHolding) }
+                else if released { Text(OnboardingCopy.commitKeepHolding) }
+                else { Text(OnboardingCopy.commitHold) }
+            }
+            .font(Typo.sans(15, .semibold))
+            .foregroundStyle(Palette.accent)
+            .multilineTextAlignment(.center)
+            .fixedSize(horizontal: false, vertical: true)
         }
-        .clipShape(RoundedRectangle(cornerRadius: Metrics.buttonRadius, style: .continuous))
-        .contentShape(Rectangle())
-        .onLongPressGesture(minimumDuration: duration, maximumDistance: 40) {
-            finish()
-        } onPressingChanged: { pressing in
-            if pressing { start() } else { cancel() }
-        }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text(title))
-        .accessibilityHint(Text(hint))
-        .accessibilityAddTraits(.isButton)
-        .accessibilityAction { finish() }
-        .accessibilityIdentifier("compromisso.segurar")
     }
 
     private func start() {
-        guard !done else { return }
         holding = true
+        released = false
         withAnimation(.linear(duration: duration)) { fill = 1 }
-        haptics?.cancel()
-        haptics = Task { @MainActor in
+        timer?.cancel()
+        timer = Task { @MainActor in
             let steps = 10
             for i in 1...steps {
                 try? await Task.sleep(nanoseconds: UInt64(duration / Double(steps) * 1_000_000_000))
                 guard !Task.isCancelled else { return }
                 UIImpactFeedbackGenerator(style: .medium).impactOccurred(intensity: CGFloat(i) / CGFloat(steps))
             }
+            finish()
         }
     }
 
-    private func cancel() {
-        guard !done else { return }
+    private func release() {
+        timer?.cancel()
         holding = false
-        haptics?.cancel()
-        withAnimation(.easeOut(duration: 0.2)) { fill = 0 }
+        released = true
+        withAnimation(.easeOut(duration: 0.25)) { fill = 0 }
     }
 
     private func finish() {
         guard !done else { return }
         done = true
         holding = false
-        haptics?.cancel()
+        timer?.cancel()
         fill = 1
         UINotificationFeedbackGenerator().notificationOccurred(.success)
         Task { @MainActor in

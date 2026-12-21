@@ -156,7 +156,8 @@ Mostra o texto da primeira resposta marcada, na ordem das fichas. Só leitura, s
 |---|---|---|
 | Título | Um compromisso leve com você | A gentle promise to yourself |
 | Linha | Dar um passo pequeno por vez, nos dias em que puder. | Taking one small step at a time, on the days you can. |
-| Botão de segurar | Segure para se comprometer | Hold to commit |
+| Círculo de segurar (21/12: alvo único, o círculo com a mão) | Toque e segure o círculo | Touch and hold the circle |
+| Soltou antes | Continue segurando até o círculo fechar. | Keep holding until the circle closes. |
 | Enquanto segura | Segure… | Keep holding… |
 | Ao concluir | Combinado. | Done. |
 | Botão do não | Agora não | Not now |

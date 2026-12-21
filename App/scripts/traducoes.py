@@ -596,7 +596,9 @@ TRADUCOES = {
     'Por enquanto, só essas': 'Just these for now',
     'Um compromisso leve com você': 'A gentle promise to yourself',
     'Dar um passo pequeno por vez, nos dias em que puder.': 'Taking one small step at a time, on the days you can.',
-    'Segure para se comprometer': 'Hold to commit',
+    'OK': 'OK',
+    'Toque e segure o círculo': 'Touch and hold the circle',
+    'Continue segurando até o círculo fechar.': 'Keep holding until the circle closes.',
     'Segure…': 'Keep holding…',
     'Combinado.': 'Done.',
     'Toque duas vezes e segure para se comprometer.': 'Double-tap and hold to commit.',
@@ -712,7 +714,7 @@ for _nome in ('clock', 'shortcuts://'):
     IGNORAR[_nome] = 'nome interno'
 
 # Rodada 7a: nomes internos (chaves, arquivos do classificador e das licenças, símbolos do sistema).
-for _nome in ('lumea.teste.planoCompleto', 'lumea.teste.tudoLiberado', 'lumea.gerar.%lld.%lld.%@', '|formato|', 'areas_siglip', 'Classificador',
+for _nome in ('lumea.teste.planoCompleto', 'lumea.teste.tudoLiberado', '\\n', 'lumea.gerar.%lld.%lld.%@', '|formato|', 'areas_siglip', 'Classificador',
               'en-US', 'SigLIPImagem', 'mlmodelc', 'VetoresDasFotos.json', 'heart', 'calendar', 'trash',
               'SigLIP-NOTICE', 'Apache-2.0', 'txt', 'Licencas'):
     IGNORAR[_nome] = 'nome interno'
