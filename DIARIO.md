@@ -192,3 +192,11 @@ Fotos de verdade nos murais, fotos da própria pessoa (seletor sem permissão, �
 - **Entra:** importar um álbum inteiro do iPhone, com o álbum ligado, e o passo a passo visual.
 - **Pinterest:** o app continua sem citar sites que baixam pasta inteira do Pinterest.
 - **Pedidos:** rodada 6 do Programador (itens 40 a 43) e rodada 5 do Redator (R18 a R20).
+
+## 21/12/2026
+
+- Achados dela na 6b viraram as rodadas 7a e 7b:
+  - biblioteca de murais, murais de 1 a 3 áreas, separação de fotos com SigLIP 2 e organizar fotos;
+  - editor, onboarding novo de 16 telas e modo de teste.
+- 308 testes do Core passam e uma revisão de compilação independente não achou erro.
+- Falta o Mac: converter o modelo, montar e instalar.
