@@ -315,6 +315,8 @@ A numeração nunca reinicia. Decisão que muda é riscada e aponta para a nova.
   - **Redator:** os passos práticos (R22.2), com livros de hábito e aprendizagem e apps de hábito.
 - **Regra das fotos (dela):** paisagem (rio, cachoeira, montanha, praia, cidade) é de Viagens.
 - **Depois da pesquisa:** o Gerente decide o desenho da rodada 8 (app mais limpo, plano, áreas) e mostra a ela um resumo visual antes de programar.
+- **Fotos do pacote (classificador, rodada 2):** a "mulher de chapéu olhando o mar" de Finanças · liberdade passa para Viagens (regra dela). Finanças · liberdade ganha fotos novas no mesmo lote das de Estudos, que depende do OK dela. As 14 fotos de livro, estudo e formatura passam para Estudos, e as 13 paisagens passam para Viagens.
+- **Subtemas de Estudos (os nomes do Redator valem para todos):** `studies.languages`, `studies.reading`, `studies.course` (curso ou faculdade, com capelo e diploma) e `studies.exams` (provas e concursos).
 - **Revisão no mesmo dia:** a área Estudos entra já, no código (item 72a), porque o conteúdo do Redator depende dela e ela pediu essa área com todas as letras. Esperam a rodada 8 o plano com sugestões, os passos para marcar, as fotos novas do pacote e os vetores do SigLIP.
 
 ## Em aberto
