@@ -152,3 +152,29 @@ Thank you,
 | Gerado por IA uma vez e curado | **US$ 5 a 20 no total.** Conta: 120 imagens × ~3 tentativas × US$ 0,015–0,05 por imagem (preços da pesquisa de 09/12) | Mais barato. Sem rosto reconhecível. Conferir a licença comercial do provedor |
 | Fotógrafo encomendado (1 ou 2 diárias, com modelos e autorização de imagem) | **Estimativa minha, não pesquisada:** alguns milhares de reais | Mais seguro; também serve para a loja e os anúncios. Pedir orçamento |
 | Banco pago com licença estendida | Preço **não conferido** | Para centenas de fotos, tende a ser o mais caro |
+
+## Modelo de separação de fotos
+
+O app separa as fotos da pessoa por área com o **SigLIP 2** da Google (decisão 48). Ele roda dentro do iPhone, sem internet e sem custo.
+
+| O quê | Detalhe |
+|---|---|
+| Modelo | `google/siglip2-base-patch16-256`, do Hugging Face ([página](https://huggingface.co/google/siglip2-base-patch16-256)) |
+| Autor | Google (artigo "SigLIP 2", 2025; código em [big_vision](https://github.com/google-research/big_vision)) |
+| Licença | **Apache 2.0** ([texto](https://www.apache.org/licenses/LICENSE-2.0)): uso comercial livre, grátis, sem royalty |
+| O que vai no app | Só o codificador de imagem, convertido para Core ML (`SigLIPImagem.mlpackage`), talvez com pesos em 8 bits, e os vetores das nossas frases (`areas_siglip.json`) |
+
+**O que a Apache 2.0 pede de nós:**
+- uma cópia da licença junto com o app: a tela de créditos mostra o texto curto abaixo, com o link para a licença;
+- avisar que o modelo foi modificado: convertido para Core ML e, se for o caso, reduzido para 8 bits;
+- não usar a marca Google para promover o app. O nome só aparece no crédito.
+
+A licença não pede crédito em cada uso, nem dá garantia.
+
+**Texto curto para a tela de créditos do app:**
+
+PT-BR:
+> Separação de fotos por área: SigLIP 2, da Google (google/siglip2-base-patch16-256), sob a Licença Apache 2.0. Modelo convertido para Core ML pela Lumea. Licença: apache.org/licenses/LICENSE-2.0
+
+EN:
+> Photo sorting by area: SigLIP 2 by Google (google/siglip2-base-patch16-256), under the Apache License 2.0. Model converted to Core ML by Lumea. License: apache.org/licenses/LICENSE-2.0
