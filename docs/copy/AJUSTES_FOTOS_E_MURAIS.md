@@ -220,3 +220,138 @@ Ordem, de cima para baixo: Hoje (aberta), Esta semana (aberta), Suas metas (fech
 Notas:
 - "Aproveite o dia" é pedido leve, sem cobrança. Não usar "Parabéns" nem pontuação.
 - A linha de meta, ao tocar, abre a meta; "{N} de {M} passos" não mostra porcentagem, para não pesar.
+
+## 8. Rodada 7a: biblioteca de murais, gerar, organizar fotos, editor (decisão 48, itens 51 a 58)
+
+Sem pergunta na tela. Plural pela regra do sistema (1 / N). **[conferir]** = depende do desenho final do Programador.
+
+### 8.1 Biblioteca (aba Murais)
+
+| Item | PT-BR | EN |
+|---|---|---|
+| Título da aba | Murais | Boards |
+| Botão "+" (acessibilidade) | Gerar murais | Generate boards |
+| Filtro | Todos · {N} | All · {N} |
+| Filtro | Favoritos · {N} | Favorites · {N} |
+| Filtro | Misturados · {N} | Mixed · {N} |
+| Filtro por área | {área} · {N} | {area} · {N} |
+| Botão de visão (acessibilidade) | Ver em carrossel / Ver em grade | View as carousel / View as grid |
+| Rótulo das opções | Carrossel · Grade | Carousel · Grid |
+| Marca do primeiro | Mural de hoje | Today's board |
+| Favoritar (acessibilidade) | Favoritar | Add to favorites |
+| Desfavoritar | Remover dos favoritos | Remove from favorites |
+| Mural misto (rótulo da área) | {área 1} + {área 2} (+ {área 3}) | {area 1} + {area 2} (+ {area 3}) |
+| Vazio: Favoritos | Nenhum favorito ainda. Toque no coração de um mural. | No favorites yet. Tap the heart on a board. |
+| Vazio: Misturados | Nenhum mural misturado ainda. | No mixed boards yet. |
+| Vazio: área | Nenhum mural de {área} ainda. | No {area} boards yet. |
+| Botão do vazio de área | Gerar murais de {área} | Generate {area} boards |
+| Botão do vazio de misturados | Gerar murais | Generate boards |
+| Cadeado (rótulo na miniatura) | Plano completo | Full plan |
+| Cadeado, ao tocar | Seu plano grátis tem 1 mural. · Ver planos · Agora não (mesma folha da seção 6) | Your free plan has 1 board. · See plans · Not now |
+| Chave em Você → Tela de bloqueio | Trocar só entre os favoritos | Change only among favorites |
+| Apoio da chave | A tela de bloqueio usa só os murais com coração. | The Lock Screen uses only boards with a heart. |
+
+### 8.2 Folha "Gerar murais"
+
+| Item | PT-BR | EN |
+|---|---|---|
+| Título | Gerar murais | Generate boards |
+| Seção das áreas | Áreas | Areas |
+| Apoio | Escolha de 1 a 3 áreas. | Choose 1 to 3 areas. |
+| Atalho | Meu ano | My year |
+| Apoio do atalho | Todas as áreas com meta ativa. | All areas with an active goal. |
+| "Meu ano" sem metas | Você ainda não tem metas ativas. | You don't have active goals yet. |
+| Aviso do 4º toque | Você pode escolher no máximo 3 áreas. Tire uma para escolher outra. | You can choose at most 3 areas. Remove one to pick another. |
+| Seção da quantidade | Quantos | How many |
+| Opção padrão | 3 murais | 3 boards |
+| Opção | Usar todas as minhas fotos | Use all my photos |
+| Apoio da opção | Gera quantos murais forem precisos, até 12. | Generates as many boards as needed, up to 12. |
+| Seção do formato | Formato | Layout |
+| Opções | Automático · 4 fotos · 6 fotos · 9 fotos | Automatic · 4 photos · 6 photos · 9 photos |
+| Botão | Gerar | Generate |
+| Enquanto gera | Criando seus murais… | Creating your boards… |
+| Aberta de uma meta | (a área da meta já vem marcada, sem texto extra) | (the goal's area is pre-selected, no extra text) |
+
+(Avisos de poucas fotos: seção 3.)
+
+### 8.3 Resultado de "Gerar murais"
+
+| Item | PT-BR | EN |
+|---|---|---|
+| Contagem | {N} de {M} | {N} of {M} |
+| Título | {M} murais prontos | {M} boards ready |
+| Título (1) | 1 mural pronto | 1 board ready |
+| Botões do mural | Editar · Trocar fotos · Excluir | Edit · Change photos · Delete |
+| Botão principal | Ver em Murais | See in Boards |
+| Botão secundário | Gerar outros | Generate others |
+
+(Excluir usa a confirmação da seção 5; "Trocar fotos" é o "Trocar todas as fotos" da seção 5.)
+
+### 8.4 Organizar fotos
+
+| Item | PT-BR | EN |
+|---|---|---|
+| Aviso em Suas fotos (N) | {N} fotos sem área | {N} photos with no area |
+| Aviso (1) | 1 foto sem área | 1 photo with no area |
+| Botão | Organizar agora | Sort now |
+| Título da fila | Organizar fotos | Sort photos |
+| Instrução | Escolha a área desta foto. | Choose this photo's area. |
+| Botões das 3 mais prováveis | {área} (com a cor da área) | {area} |
+| Botão | Outra área | Another area |
+| Botão | Pular | Skip |
+| Botão | Desfazer | Undo |
+| Contagem | {N} de {M} | {N} of {M} |
+| Dica do gesto | Passe para o lado para pular. | Swipe to skip. |
+| Fim da fila | **Fotos organizadas**<br>Todas as fotos têm uma área. | **Photos sorted**<br>Every photo has an area. |
+| Fim, com puladas | **Fila terminada**<br>{K} ficaram sem área. Você pode voltar quando quiser. | **Queue finished**<br>{K} have no area. You can come back anytime. |
+| Botões do fim | Concluir · Ver murais | Done · See boards |
+| Apoio (ao escolher) | O app aprende com as suas escolhas, só neste iPhone. | The app learns from your choices, only on this iPhone. |
+
+Filtro na grade de Suas fotos: "Todas · {área} · Sem área" / "All · {area} · No area". Ação de seleção: "Mudar área" / "Change area".
+
+### 8.5 Editor de mural
+
+| Item | PT-BR | EN |
+|---|---|---|
+| Título | Editar mural | Edit board |
+| Formato | Formato · 4 fotos · 6 fotos · 9 fotos | Layout · 4 photos · 6 photos · 9 photos |
+| Ordem | Ordem das fotos | Photo order |
+| Ação | Trocar de lugar | Swap places |
+| Dica (se não arrastar) | Toque em duas fotos para trocar de lugar. | Tap two photos to swap places. |
+| Título do mural | Título | Title |
+| Campo do título (exemplo) | Nome do mural | Board name |
+| Frase | Frase | Phrase |
+| Sugestões / própria | Sugestões para {área} · Escreva a sua | Suggestions for {area} · Write your own |
+| Campo (exemplo) | Sua frase | Your phrase |
+| Botão | Adicionar do iPhone | Add from iPhone |
+| Apoio | A foto entra com a área do mural. | The photo joins with the board's area. |
+| Favorito | Favorito | Favorite |
+| Pré-visualização | Ver na tela de bloqueio | Preview on Lock Screen |
+| Legenda | Assim o mural aparece com o relógio. | This is how the board looks with the clock. |
+| Fechar | Pronto | Done |
+
+(Trocar foto, "Trocar todas as fotos" e "Excluir este mural" como na seção 5.)
+
+### 8.6 "Murais desta meta" (tela da meta)
+
+| Item | PT-BR | EN |
+|---|---|---|
+| Título da seção | Murais desta meta | Boards for this goal |
+| Vazio | Esta meta ainda não tem murais. | This goal has no boards yet. |
+| Botão | Gerar murais | Generate boards |
+
+### 8.7 Créditos (Você → Sobre)
+
+| | PT-BR | EN |
+|---|---|---|
+| Linha | A separação das fotos por área usa o modelo SigLIP 2, do Google, com licença Apache 2.0. Ele roda no seu iPhone. | Sorting photos by area uses the SigLIP 2 model by Google, under the Apache 2.0 license. It runs on your iPhone. |
+
+Para o Programador: a licença Apache 2.0 pede aviso de autoria e cópia da licença; ponha o texto completo na tela de créditos, sob a linha acima. [conferir] com o Auditor.
+Para a política de privacidade: nada muda. O modelo roda no aparelho e as fotos não saem dele. Posso acrescentar uma frase à política se o Gerente quiser.
+
+### 8.8 Modo de teste (só em versão de desenvolvimento)
+
+| | PT-BR | EN |
+|---|---|---|
+| Chave em Você | Plano completo (teste) | Full plan (test) |
+| Apoio | Só aparece na versão de teste. Libera tudo sem a assinatura. | Only shown in test builds. Unlocks everything without the subscription. |
