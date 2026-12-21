@@ -5,7 +5,7 @@ Este arquivo é a verdade do momento.
 - Releia este arquivo antes de começar cada item, antes de cada commit e antes de relatar.
 - Se uma mensagem antiga divergir deste arquivo, vale este arquivo.
 
-Atualizado: 19/12/2026 (rodada 6b, depois da 6). **A 1.0 sem visualizações, o álbum inteiro e o passo a passo visual (decisão 46).** Valem a 38 (Metas primeiro), a 36 (a 1.0 não chama IA), a 44, a 45 e a 46.
+Atualizado: 21/12/2026, noite. **Rodada 7c: os achados dela no 1º teste do onboarding novo no iPhone (decisão 50).** Valem a 36, a 45, a 46, a 48 e a 49.
 
 ## Contexto
 
@@ -48,6 +48,101 @@ Dono: "eu já aprovei, já verifiquei aqui e aprovo as telas. Então, já pode i
   - Antes de enviar, confira no Windows o que der: o Core, a sintaxe e a lista de arquivos do `project.yml`.
   - Na última execução do teto, pare e relate.
   - Push que só muda imagem ou texto de `docs/` não deve disparar o Mac: ajuste o `app-mac.yml` para ignorar esses caminhos (`paths-ignore`).
+
+## Rodada 7c · Achados do 1º teste no iPhone (decisão 50, 21/12/2026)
+
+- **Origem:** a Vanessa começou do zero no iPhone, com a versão da 7b, e mandou prints. Prioridade: antes de ela voltar ao Mac.
+- **Já feito pelo Gerente (não refazer):**
+  - `eb5e010`: na versão de teste tudo vem liberado. A chave em Você virou "Tudo liberado (teste)", começa ligada e usa a chave nova `lumea.teste.tudoLiberado`.
+  - `App/Lumea/Design/Keyboard.swift` (novo, ainda não estava no git quando escrevi isto; faça o commit junto): `Keyboard.hide()`, `.returnClosesKeyboard($texto)` e `.keyboardOKBar()`. Ficou em `Design/` de propósito: `Shared/` também entra no widget, onde `UIApplication.shared` não existe.
+- **Textos novos:** do Redator (R21, em `docs/copy/AJUSTES_TESTE_IPHONE.md`). Enquanto ele não entrega, use os provisórios abaixo e marque `// PROVISÓRIO R21`.
+- **Ordem:** 62, 63, 66, 64, 65, 67, 68, 69.
+
+### Item 62 · O teclado não fecha (bug, o mais grave)
+
+- **O que ela viu:** no "Seu maior sonho" e no "Seu primeiro passo", o teclado não fecha e cobre o Continuar e o "Fica assim". Ela fica presa na tela.
+- **Causa:** `TextField(..., axis: .vertical)` faz o Enter pular linha. Não há "OK" nem toque fora, e o `OnboardingPage` não desce o teclado ao arrastar.
+- **Correção, em todos os campos do app:**
+  - todo `TextField` com `axis: .vertical` ganha `.returnClosesKeyboard($texto)`. Hoje são: Onboarding.swift (sonho, "Outro", os 2 do primeiro passo), NewGoal.swift (3), BoardEdit.swift ("Sua frase");
+  - `.keyboardOKBar()` uma vez na raiz do `OnboardingFlow`, do `MainView` e de cada folha ou tela cheia que tenha campo (NewGoal, BoardEdit, WeeklyReviewFlow);
+  - `OnboardingPage`: `.scrollDismissesKeyboard(.interactively)` no ScrollView, e um toque no fundo (fora dos campos) chama `Keyboard.hide()`;
+  - com o teclado aberto, o botão de seguir do `OnboardingPage` precisa ficar visível acima dele. Confira se algo na raiz ignora a área do teclado (o `MainView` tem `.ignoresSafeArea(.keyboard)`, que deve continuar só na barra de abas).
+- **Prova:** no relato, a lista de cada campo e onde entrou o OK.
+
+### Item 63 · Ideias do sonho: escolher várias
+
+- **O que ela viu:** só dá para tocar numa ideia; a seguinte troca a anterior.
+- **Correção:** cada ideia liga e desliga. As ligadas entram no texto separadas por ", ", sem apagar o que ela escreveu. Tocar de novo tira a ideia do texto. O chip fica marcado quando o texto contém a ideia.
+- Teste no Core (a função de juntar e tirar vai para o Core): texto dela + 2 ideias; tirar uma; texto vazio.
+
+### Item 64 · Fotos no onboarding: um álbum inteiro
+
+- **O que ela viu:** a tela 7 abre o seletor do iOS com teto de 9, e não dá para escolher o álbum "Vision Board" inteiro.
+- **Correção:** a tela 7 passa a ter 2 caminhos, com o álbum em primeiro:
+  1. **"Escolher um álbum"**: a lista de álbuns do item 41 (`AlbumLibrary`/`AlbumImporter`), sem a conferência no meio. Copia o álbum para Suas fotos e separa por área com o classificador da 7a, mostrando o progresso. O primeiro mural usa até 9 fotos da área principal; se faltar, completa com as da 2ª e 3ª áreas escolhidas, e só depois com o pacote. As outras ficam em Suas fotos para os próximos murais. Mais tarde, "Organizar fotos" mostra as que ficaram sem área.
+  2. **"Escolher fotos uma a uma"**: o `PhotosPicker` de hoje (até 9).
+- **Permissão:** o caminho do álbum pede acesso às fotos na hora do toque, uma permissão por tela. Nenhum texto diz o que tocar no aviso do iOS. Com "Limitado" ou "Negado", mostre os textos do item 41 e deixe o caminho 2.
+- **Ensaio** (`rehearsal`): não pede permissão nem copia nada; simula "120 fotos do álbum".
+- **Voltar e trocar:** escolher outro álbum ou trocar as fotos substitui as do onboarding (como o `replaceOnboardingPhotos` faz hoje) e não duplica as que já estão em Suas fotos.
+
+### Item 65 · Dizer para que servem as fotos
+
+- **O que ela viu:** a tela não explica por que o app quer as fotos.
+- **Textos provisórios:**
+  - título: "Traga as fotos dos seus sonhos";
+  - apoio: "Elas viram os murais da sua tela de bloqueio, que mudam todo dia para você lembrar do que quer. As fotos ficam só no seu iPhone.";
+  - álbum: "Escolher um álbum", com a linha "Se você já separou um álbum de sonhos, ele entra inteiro.";
+  - uma a uma: "Escolher fotos uma a uma", com a linha "Até 9 fotos.";
+  - depois do álbum: "{n} fotos do álbum {nome}. As de {área} entram no seu primeiro mural.".
+
+### Item 66 · "O que você já usou": opções reais
+
+- **O que ela viu:** "Pinterest" não faz sentido nessa lista; ela quer o que a pessoa usa de verdade para metas.
+- **Lista nova, nesta ordem:** Listas de tarefas · Apps de metas · Agenda ou planner · Caderno ou diário · Mural de papel · Alarmes e lembretes · Nada ainda.
+- **Core:** `OnboardingTried` ganha `planner`, `journal`, `reminders`. O caso `pinterest` fica só para ler respostas antigas: não aparece na lista e, ao ler, vira `goalApps`. Teste de decodificação.
+- **6b, por que não deu** (provisórios):
+  - planner: "Seus planos à vista" / "No {app}, o passo de hoje aparece na tela de bloqueio e nos widgets, sem abrir a agenda.";
+  - journal: "Do caderno para o dia a dia" / "Você escreve o sonho uma vez, e ele vira passos pequenos e um mural que você vê todo dia.";
+  - reminders: "Lembrete com um porquê" / "Além do lembrete, você vê as fotos e a frase do seu sonho, para lembrar por que começou.".
+
+### Item 67 · Primeiro passo de verdade: perguntas e sugestões para escolher
+
+- **O que ela viu:** "Seu primeiro passo" mostra 1 passo e 1 hábito genéricos ("Marcar uma consulta…", "Caminhar 30 minutos"). Palavras dela: "dá para ter algo mais elaborado ali para a pessoa preencher e já gerar metas mais factíveis... ter ali várias opções ali de possíveis metas como sugestão para ela selecionar... dividir por diária, semanal, mensal, já ter sugestões".
+- **Tela 10 nova, "Seu plano"**, em 3 partes na mesma tela (rola):
+  1. **"Onde você está hoje?"**: uma escolha entre 3 opções da área principal (Redator, R21). Exemplo em Saúde: "Estou começando" · "Faço às vezes" · "Já faço com frequência". A escolha ajusta a quantidade das sugestões (começando = menos vezes por semana). A regra fica no Core, com teste.
+  2. **"Seu foco principal"**: chips com seleção múltipla, vindos dos subtemas da área na biblioteca. Exemplo em Saúde: alimentação, treino, sono, medidas, energia. Os que o texto do sonho já indica vêm marcados.
+  3. **"Escolha seus passos"**: as sugestões da biblioteca para os focos marcados, agrupadas em **Todo dia · Toda semana · Todo mês · Uma vez**. Cada uma tem caixa de marcar, texto editável (toque no texto) e vem com 2 ou 3 pré-marcadas. No fim, "+ Adicionar um passo meu", com o campo e a escolha da frequência.
+- **Fonte:** `LibraryRecipe` (`habits` com `frequency`/`timesPerPeriod` e `tasks`). Se uma área tiver menos de 8 sugestões, o Redator completa na R21; o app não inventa texto.
+- **Resultado:** a meta do onboarding é criada com os passos marcados. Limite de 6 passos, com aviso "Comece com até 6. Dá para somar depois.".
+- **O mesmo nas metas novas:** o formulário do "+" em Metas (NewGoal.swift) ganha as partes 2 e 3 depois do sonho. A parte 1 é opcional ali.
+- **Bug do título:** o apoio "Para Se alimentar bem…" pôs maiúscula no meio da frase. Troque por: "Seu sonho: {sonho}" na linha de cima e "Escolha por onde começar." embaixo. Sem colar o sonho dentro de outra frase.
+
+### Item 68 · Sem teto de 3 áreas
+
+- **O que ela viu:** no início, só dá para escolher 3 áreas. Ela pergunta por que, se a pessoa tem metas de outras áreas.
+- **Decisão 50:**
+  - **onboarding:** quantas áreas ela quiser (de 1 a todas). A 1ª tocada é a do sonho e a do primeiro mural; as outras entram nos murais de "Meu ano" e nas sugestões de "Mais sonhos". O apoio vira "Escolha uma ou mais. A primeira é o seu foco agora." e o aviso de máximo some;
+  - **"Gerar murais":** a escolha também fica sem teto. Cada mural continua com até 3 áreas (`Board.maxAreas`); com mais, o `MuraisMisturados` já reparte as áreas entre os murais. A tela diz: "Com mais de 3 áreas, elas se dividem entre os murais.";
+  - **teste no Core:** 5 áreas no onboarding; 6 áreas em "Gerar murais", 3 murais, todas as áreas aparecem em algum mural.
+- O limite de 3 metas do grátis não muda: o onboarding cria só a meta da área principal.
+
+### Item 69 · Revisão geral de bugs do mesmo tipo
+
+- Ela pediu: "revise todos esses bugs que estão acontecendo no aplicativo". Antes de relatar, percorra **todas** as telas e procure:
+  - campo cujo teclado cubra o único botão de seguir;
+  - lista de uma escolha só onde o texto ou o contexto pede várias (e o contrário);
+  - botão que não faz nada, beco sem saída, Continuar que nunca liga;
+  - folha aberta de dentro de outra folha que não aparece ou não fecha (o `asyncAfter` do limite → planos);
+  - resposta do onboarding que se perde ao voltar e seguir;
+  - trava de plano que ainda bloqueia com "Tudo liberado (teste)" ligado (algo que leia `subscriptions.status` direto em vez de `model.plan`).
+- Corrija o que achar e liste no relato: tela, o que a pessoa via e o que mudou.
+
+### Prova da rodada 7c
+
+- Testes do Core no Windows, todos passando, com os novos dos itens 63, 66, 67 e 68.
+- `textos.py`, `traducoes.py` e `botoes.py` com saída 0; toda frase nova em PT-BR e EN.
+- Uma revisão de compilação por leitura (como a da 7b): o Mac só compila quando ela levar.
+- Relato com o que ficou PROVISÓRIO à espera da R21.
 
 ## Rodada 7b · Onboarding novo (decisão 49, 21/12/2026)
 

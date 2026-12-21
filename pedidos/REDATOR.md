@@ -5,7 +5,7 @@ Este arquivo é a verdade do momento.
 - Releia este arquivo antes de começar cada item, antes de cada commit e antes de relatar.
 - Se uma mensagem antiga divergir deste arquivo, vale este arquivo.
 
-Atualizado: 19/12/2026. Novo agora: **R18 a R20: o passo a passo visual das fotos, a 1.0 sem áudio e os textos da loja (decisão 46).**
+Atualizado: 21/12/2026, noite. Novo agora: **R21: textos dos achados do 1º teste no iPhone (rodada 7c, decisão 50).**
 
 ## Contexto
 
@@ -30,6 +30,19 @@ Atualizado: 19/12/2026. Novo agora: **R18 a R20: o passo a passo visual das foto
 ## Itens (rodada 5 do Redator, 19/12/2026)
 
 A Vanessa decidiu que a 1.0 sai **sem visualizações** (decisão 46). O app serve para metas, vision board e as fotos dela trocando na tela de bloqueio. Entram na 1.0 a importação de um álbum inteiro do iPhone e um passo a passo visual. O roteiro e as variantes ficam guardados para a 1.1. Leia a decisão 46 inteira.
+
+### R21 · Achados do 1º teste no iPhone (`docs/copy/AJUSTES_TESTE_IPHONE.md`)
+
+- **Ler antes:** `pedidos/PROGRAMADOR.md`, itens 62 a 69 da rodada 7c, que trazem os textos provisórios do Gerente. Revise todos e escreva os que faltam, em PT-BR e EN.
+- **Tela 7 · fotos (item 65):** título, apoio que diz para que servem as fotos, os 2 caminhos (álbum inteiro e uma a uma) e a linha depois do álbum.
+- **Tela 6 · já tentou (item 66):** a lista nova (Listas de tarefas · Apps de metas · Agenda ou planner · Caderno ou diário · Mural de papel · Alarmes e lembretes · Nada ainda) e os textos do 6b para planner, journal e reminders. Sem "Pinterest".
+- **Tela 10 · seu plano (item 67), para cada uma das 10 áreas:**
+  - "Onde você está hoje?": 3 opções curtas, do começo ao "já faço";
+  - "Seu foco principal": confira se os subtemas da biblioteca servem como chips (nome curto e claro). Proponha o nome do chip para cada subtema;
+  - sugestões de passos: pelo menos 8 por área, distribuídas em todo dia / toda semana / todo mês / uma vez. Devem ser concretas e factíveis (o que, quanto, quando), sem promessa de resultado nem conselho de saúde ou finanças que precise de profissional. Entram em `conteudo/biblioteca/<area>.json` no formato de `habits` e `tasks` e passam no validador;
+  - títulos e apoios da tela, o "+ Adicionar um passo meu" e o aviso dos 6 passos.
+- **Tela 2 · áreas (item 68):** apoio sem teto ("Escolha uma ou mais. A primeira é o seu foco agora.") e a linha de "Gerar murais" para mais de 3 áreas.
+- **Entrega:** commit só dos seus arquivos (`docs/copy/AJUSTES_TESTE_IPHONE.md` e `conteudo/biblioteca/*.json`), sem push. Avise o Gerente.
 
 ### R18 · Passo a passo visual das fotos (`docs/copy/GUIA_FOTOS_VISUAL.md`)
 

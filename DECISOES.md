@@ -286,6 +286,17 @@ A numeração nunca reinicia. Decisão que muda é riscada e aponta para a nova.
       - o SigLIP 2 não tem NOTICE, só a licença e a atribuição;
       - o `SigLIPImagem.mlpackage` (~93 MB, 8 bits) entra no repositório pelo Mac, num ramo próprio.
 
+## Decisão 50 · Achados do 1º teste do onboarding novo (21/12/2026)
+
+- **Versão de teste toda liberada:** a chave "Tudo liberado (teste)" começa ligada. Desligar serve só para ver o grátis. Não existe no Release.
+- **Teclado:** em todo campo de várias linhas, o Enter fecha o teclado. Há um "OK" acima do teclado, e arrastar a tela também fecha.
+- **Ideias do sonho:** seleção múltipla.
+- **Fotos no onboarding:** um álbum inteiro como 1º caminho; uma a uma (até 9) como 2º. A tela diz para que servem as fotos.
+- **"O que você já usou":** sai o Pinterest; entram agenda ou planner, caderno ou diário e alarmes e lembretes.
+- **Primeiro passo → "Seu plano":** onde está hoje, foco principal (vários) e sugestões para marcar, agrupadas por todo dia, semana, mês e uma vez, editáveis, mais um passo próprio, até 6. O mesmo no "+" de Metas. Revisa a tela 10 da decisão 49.
+- **Áreas sem teto de 3:** no onboarding e em "Gerar murais". Cada mural continua com até 3 áreas, repartidas entre os murais. O grátis continua com 3 metas.
+- **Pergunta aberta à Vanessa:** se o grátis pode gerar um mural novo no lugar do que tem.
+
 ## Em aberto
 - Verificação em duas etapas no GitHub da Vanessa e na conta da Apple do namorado (ela adiou em 12/12/2026).
 - Ícone do app (hoje vazio): esboços para a Vanessa aprovar antes da loja.
