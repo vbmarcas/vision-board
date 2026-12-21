@@ -48,3 +48,5 @@ node_modules/
 .claude/worktrees/
 .claude/settings.local.json
 __pycache__/
+# Modelo SigLIP (~93 MB): gerado no Mac por ferramentas/siglip/converter_coreml.py, nunca vai para o git
+App/Lumea/Resources/Classificador/SigLIPImagem.mlpackage/
