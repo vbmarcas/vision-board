@@ -319,6 +319,13 @@ A numeração nunca reinicia. Decisão que muda é riscada e aponta para a nova.
 - **Subtemas de Estudos (os nomes do Redator valem para todos):** `studies.languages`, `studies.reading`, `studies.course` (curso ou faculdade, com capelo e diploma) e `studies.exams` (provas e concursos).
 - **Revisão no mesmo dia:** a área Estudos entra já, no código (item 72a), porque o conteúdo do Redator depende dela e ela pediu essa área com todas as letras. Esperam a rodada 8 o plano com sugestões, os passos para marcar, as fotos novas do pacote e os vetores do SigLIP.
 
+## Decisão 53 · Começar do zero, e "Seu plano" sai na frente (22/12/2026)
+
+- **Pedido dela:** "não consigo ver, por exemplo, a sugestão de novas metas e tal, porque eu acho que eu já preenchi [...] as informações nesse aplicativo. Tem como dar um reset para eu começar do zero?"
+- **"Começar do zero (teste)"**, em Você, só nas versões de teste. Apaga o que o app guarda (metas, murais, cópias das fotos, álbum ligado, lembretes) e abre como recém-instalado. Não mexe nas fotos do iPhone nem no álbum Lumea. A chave "Tudo liberado (teste)" fica como ela deixou.
+- **As sugestões de passos (itens 67 e 73) saem da espera da decisão 52**, como rodada 8a. São pedido dela, a pesquisa e o conteúdo das 11 áreas estão prontos, e ela está procurando por elas no app.
+- **Continuam esperando ela olhar o desenho:** as 4 abas novas, o Hoje, a grade de Murais, Você e as 12 áreas. As cerca de 70 fotos novas só são baixadas com o OK dela.
+
 ## Em aberto
 - Verificação em duas etapas no GitHub da Vanessa e na conta da Apple do namorado (ela adiou em 12/12/2026).
 - Ícone do app (hoje vazio): esboços para a Vanessa aprovar antes da loja.

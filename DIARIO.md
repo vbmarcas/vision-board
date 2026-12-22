@@ -216,3 +216,10 @@ Fotos de verdade nos murais, fotos da própria pessoa (seletor sem permissão, �
   - criar meta em 3 telas, com sugestões para marcar por frequência e um "Quando?" em cada hábito;
   - 12 áreas.
 - **Esperando a Vanessa:** o OK para o desenho e para baixar umas 70 fotos novas do Pexels para as áreas novas.
+
+## 22/12/2026 · Começar do zero e "Seu plano"
+
+- A Vanessa não achou as sugestões de metas no iPhone: elas ainda não estavam programadas (itens 67 e 73, em espera).
+- **"Começar do zero (teste)"** está na main (e26727c), com um teste para o Mac rodar só no simulador. 326 testes do Core passam.
+- **Decisão 53:** o plano com sugestões para marcar sai na frente, como rodada 8a do Programador. O resto do desenho novo e as fotos seguem esperando ela olhar.
+- A conversa do Mac ("Instalar Lumea no iPhone") agora é alcançável daqui: o Gerente pediu a instalação direto a ela.

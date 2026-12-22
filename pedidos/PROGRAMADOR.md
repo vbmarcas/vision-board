@@ -49,6 +49,74 @@ Dono: "eu já aprovei, já verifiquei aqui e aprovo as telas. Então, já pode i
   - Na última execução do teto, pare e relate.
   - Push que só muda imagem ou texto de `docs/` não deve disparar o Mac: ajuste o `app-mac.yml` para ignorar esses caminhos (`paths-ignore`).
 
+## Rodada 8a · "Seu plano": sugestões de passos para marcar (decisão 53, 22/12/2026)
+
+- **Origem:** a Vanessa procurou no iPhone "a sugestão de novas metas" e não achou, porque os itens 67 e 73 estavam em espera. Eles saem da espera agora. **Esta seção vale no lugar dos itens 67 e 73.**
+- **Só o plano.** As abas, o Hoje, os Murais e Você ficam como estão: o resto do desenho novo espera ela olhar. Não mexa neles além do que está escrito aqui.
+- **Fontes, nesta ordem:**
+  1. esta seção;
+  2. os textos do Redator: `docs/copy/AJUSTES_TESTE_IPHONE.md`, seções 5, 6 e 9;
+  3. o conteúdo, já pronto nas 11 áreas: `plano` em `conteudo/biblioteca/<área>.json` (`onde`, `focos[].chip`, `focos[].passos[]`). A cópia em `BibliotecaGerada.swift` já traz esses campos; falta o código ler.
+- **Visual:** as peças e as cores que o app já tem (`Chip`, `WideButton`, `.card()`, `Palette`, `Typo`).
+
+### Item 74 · A regra no Core (com testes)
+
+- **Leitura do `plano`** da biblioteca: 3 opções de "onde", focos com chip e passos. Passo é hábito (`frequencia`, `vezesPorPeriodo`, `vezesPorNivel`) ou tarefa (`prazoDias`). Área sem `plano` não quebra: cai nas receitas de hoje.
+- **Sugestões para um sonho:**
+  - o foco vem da receita que o sonho acende (`Personalization.chooseRecipe`, pelos subtemas): "aprender a falar inglês" acende Idiomas;
+  - sem receita reconhecida, nenhum foco vem aceso e as sugestões são as da área toda, misturando os focos;
+  - agrupe em **Todo dia · Toda semana · Todo mês · Uma vez**, sem título repetido. Mostre até 4 por grupo; o resto fica em "Ver mais".
+- **"Onde você está hoje?"** ajusta as vezes por período (`vezesPorNivel`). Sem escolha, vale `vezesPorPeriodo`.
+- **Nada vem marcado.** Até 6 passos; ao marcar o 7º, o aviso do Redator, sem travar os que já estão marcados.
+- **"Uma vez" é tarefa**, com data de hoje + `prazoDias`. Nunca entra nos hábitos. Em Metas vale a regra que já existe: "Esta semana" quando faltam até 7 dias, "Hoje" a partir da data.
+- **"Quando?"** é um campo novo e opcional do hábito (`RecurringAction`). Guarde o id da opção, para traduzir, ou o texto dela. Dado antigo sem o campo decodifica.
+  - Opções: Depois do café / After coffee · No caminho / On my way · No almoço / At lunch · Ao chegar em casa / When I get home · Antes de dormir / Before bed · Escrever o meu / Write my own.
+  - Aparece no subtítulo do hábito ("Depois do café · Inglês"). Os lembretes não mudam nesta rodada.
+- **Prazo de 6 meses** (180 dias) entre 90 dias e 1 ano. O contrato do servidor da IA não está em uso na 1.0: não mude o servidor.
+- **Meta sem passos** ("Escolher depois") é válida: progresso `nil`, widgets, Hoje e lembretes sem erro. Onde hoje sairia "0 de 0 ações" (`GoalTexts.status`), mostre "Escolher passos", que abre "Seu plano".
+- **Sem marcos prontos:** a meta criada por "Seu plano" nasce com `milestones` vazio. O app não mostra os marcos em lugar nenhum, mas o `GoalAgenda.stepCount` os conta em "x de y passos". As metas antigas ficam como estão.
+- **Cuidado com `GoalAgenda.isConcluded`:** hoje a meta vai sozinha para "Concluídas" quando as tarefas acabam. Com 1 tarefa e 2 hábitos marcados, ela sumiria ao fazer a tarefa. Regra nova:
+  - "Concluir" grava a data numa propriedade opcional da meta (dado antigo decodifica);
+  - sozinha, a meta só conclui se tiver tarefas, todas feitas, e nenhum hábito sem alvo. Os hábitos com alvo precisam ter chegado nele.
+
+### Item 75 · A tela "Seu plano", uma peça só para os 2 lugares
+
+- De cima para baixo:
+  1. "Seu plano" e o sonho dela, numa linha própria (nunca colado dentro de outra frase);
+  2. a linha "Estudos · Idiomas · **trocar**": abre uma folha com as áreas e os focos da área (focos com seleção múltipla). Quando nenhum foco foi reconhecido, os chips de foco já aparecem na tela;
+  3. "Em quanto tempo?" (90 dias · 6 meses · 1 ano), só no "+" de Metas. No onboarding fica 1 ano;
+  4. "Onde você está hoje?", com as 3 opções da área;
+  5. os 4 grupos. Linha com caixa de marcar; hábito marcado mostra o "Quando?" embaixo; o lápis deixa mudar o texto;
+  6. "+ Escrever o meu" no fim de cada grupo, já na frequência do grupo.
+- **Rodapé fixo:** "Continuar" (no "+", "Salvar"), aceso com 1 passo ou mais, e o link "Escolher depois".
+- Alvos de toque com 44 pt ou mais; `accessibilityLabel` com o texto do passo e se está marcado; o teclado fecha como na 7c.
+
+### Item 76 · Onde ela entra
+
+- **Onboarding, tela 10:** troca "Seu primeiro passo". A meta criada em "Montando" nasce sem passos, e os escolhidos entram aqui. Voltar e avançar não perde as escolhas (ficam nas respostas salvas). No modo ensaio, nada é gravado.
+- **"+" de Metas, em 2 telas** no lugar das 5:
+  1. **O sonho:** o campo, as ideias que ligam e desligam (as `DreamIdeas` da área achada; sem área ainda, uma de cada área) e a linha "Área: Estudos · trocar". A área é detectada enquanto ela escreve (a receita com mais palavras entre todas as áreas). Sem área detectada, os chips de área aparecem ali mesmo, e Continuar espera a escolha;
+  2. **Seu plano**, com "Salvar".
+  - Saem as telas de área, de prazo, do plano pronto e de revisão, e o campo "Apelido" (o app sugere, como hoje). Depois de salvar, tudo segue como está.
+- **Meta aberta: um menu "…"** com **Editar** (o texto da meta, o apelido e a tela "Seu plano", com os passos atuais marcados), **Concluir** e **Apagar** (pergunta antes). Hoje não dá para mudar nem apagar uma meta.
+  - Editar nunca perde as marcações já feitas de um passo que continua.
+  - Apagar tira a meta das listas, dos lembretes e do widget; os murais dela continuam em Murais.
+
+### Prova da rodada 8a
+
+- **Testes no Core:**
+  - "aprender a falar inglês" (PT e EN) acende Idiomas e traz os passos de `studies.languages`;
+  - "emitir o passaporte" (Viagens) é "Uma vez" e não entra nos hábitos;
+  - sonho sem palavra conhecida traz sugestões da área, sem foco aceso;
+  - as 11 áreas têm sugestões nos 4 grupos, em PT-BR e EN;
+  - o 7º passo não entra; o nível muda as vezes por semana; o "Quando?" vai e volta no JSON; um snapshot da 7c decodifica;
+  - editar mantém as marcações; meta sem passos não quebra progresso, Hoje, widget nem lembretes;
+  - 1 tarefa feita e 2 hábitos sem alvo: a meta continua ativa; "Concluir" a leva para Concluídas, e ela deixa de contar no limite do grátis;
+  - a meta nova conta só os passos que ela marcou.
+- Todos os testes do Core passando; `textos.py --gerar`, `traducoes.py` e `botoes.py` com saída 0.
+- Revisão de compilação por leitura, como na 7c. O app só compila no Mac.
+- Relato em `.relatos/programador-rodada8a.md`, com o que ficou para conferir no iPhone. Commit na main local, sem push.
+
 ## Rodada 7c · Achados do 1º teste no iPhone (decisão 50, 21/12/2026)
 
 - **Origem:** a Vanessa começou do zero no iPhone, com a versão da 7b, e mandou prints. Prioridade: antes de ela voltar ao Mac.
@@ -59,7 +127,8 @@ Dono: "eu já aprovei, já verifiquei aqui e aprovo as telas. Então, já pode i
 - **Ordem:** 62, 63, 66, 64, 65, 68, 71, 70, 69 (a revisão geral por último). Os itens 70 a 73 entraram depois, com a decisão 51.
 - **Mudança (21/12, depois da pergunta sobre os 45 testes):** a área Estudos entra já, como **item 72a**, porque o conteúdo do Redator (5dd6e14 e fc1614f) depende dela. Fica para a rodada 8 só o resto do 72: fotos novas do pacote e vetores do SigLIP.
 - **Ordem com o 72a:** 72a primeiro (destrava os testes), depois 64, 65, 70, 71 e 69.
-- **EM ESPERA (decisão 52): os itens 67, 72 (menos o 72a) e 73.** A Vanessa pediu pesquisa antes de definir o plano, as áreas e o app mais limpo. Eles voltam, revistos, na rodada 8. Não comece nenhum deles; se já começou, guarde o que fez num ramo `espera-67-72-73` e siga com os outros.
+- **Itens 67 e 73:** saíram da espera em 22/12 (decisão 53). O que vale é a rodada 8a, acima.
+- **EM ESPERA (decisão 52): o resto do item 72** (fotos novas do pacote e vetores do SigLIP).
 
 ### Item 62 · O teclado não fecha (bug, o mais grave)
 
