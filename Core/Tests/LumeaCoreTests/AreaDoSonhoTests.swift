@@ -43,7 +43,8 @@ final class AreaDoSonhoTests: XCTestCase {
         }
     }
 
-    private static let dreams: [(String, Set<LifeArea>)] = [
+    /// Também no `FotosDaMetaTests`: toda meta comum precisa de fotos do assunto.
+    static let dreams: [(String, Set<LifeArea>)] = [
         ("Aprender a falar inglês", [.studies]),
         ("Aprender inglês", [.studies]),
         ("Quero falar espanhol fluente", [.studies]),

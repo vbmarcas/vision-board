@@ -5,7 +5,11 @@ import Foundation
 // Aqui fica só a máquina do fluxo: a ordem, as condicionais, o voltar que pula, retomar e o que é salvo.
 // As telas ficam no app (Screens/Onboarding.swift).
 
-/// As telas, na ordem do pedido. 2b (fé), 6b (por que não deu) e 15 (parabéns) só aparecem às vezes.
+/// As telas, na ordem. 2b (fé), 6b (por que não deu) e 14 (parabéns) só aparecem às vezes.
+///
+/// Rodada 8b (decisão 54): as perguntas primeiro e as fotos uma vez só, no fim, logo antes de montar os murais. Antes
+/// elas vinham no meio (tela 7) e o app pedia de novo logo depois do onboarding. "Mais sonhos" saiu: repetia a
+/// pergunta das áreas, que a tela 2 já faz sem teto (decisão 50).
 public enum OnboardingScreen: String, Codable, CaseIterable, Sendable {
     /// 1 · Boas-vindas, com "Já tenho conta".
     case welcome
@@ -23,25 +27,25 @@ public enum OnboardingScreen: String, Codable, CaseIterable, Sendable {
     case tried
     /// 6b · Por que não deu. Só para quem já tentou alguma coisa.
     case whyNot
-    /// 7 · Até 9 fotos pelo seletor do sistema.
-    case photos
-    /// 8 · O primeiro mural se montando: tela cheia, sai sozinha, sem voltar.
-    case building
-    /// 9 · A tela de bloqueio desenhada, com as setas uma por vez.
-    case demo
-    /// 10 · O primeiro passo e o hábito da meta da área 1. Só quando ela escreveu o sonho.
+    /// 7 · "Seu plano": os passos da meta da área 1. Só quando ela escreveu o sonho.
     case firstStep
-    /// 11 · Mais áreas para o "Meu ano".
-    case moreDreams
-    /// 12 · Compromisso: segurar para o sim, tocar para o não.
+    /// 8 · Compromisso: segurar para o sim, tocar para o não.
     case commitment
-    /// 13 · O resumo do que ela respondeu.
+    /// 9 · De onde vêm as fotos dos murais: as dela ou as do Lumea. O único momento em que se fala de fotos.
+    case photos
+    /// 9b · Como montar o álbum, a escolha dele e o que entrou. Só com "Usar as minhas fotos".
+    case myPhotos
+    /// 10 · O primeiro mural se montando: tela cheia, sai sozinha, sem voltar.
+    case building
+    /// 11 · A tela de bloqueio desenhada, com as setas uma por vez.
+    case demo
+    /// 12 · O resumo do que ela respondeu.
     case result
-    /// 14 · A oferta, com fechar e "Continuar grátis". Quem assina não vê.
+    /// 13 · A oferta, com fechar e "Continuar grátis". Quem assina não vê.
     case offer
-    /// 15 · Parabéns: só depois de uma compra.
+    /// 14 · Parabéns: só depois de uma compra.
     case congrats
-    /// 16 · O que vem a seguir: lembrete e tela de bloqueio.
+    /// 15 · O que vem a seguir: lembrete e tela de bloqueio.
     case nextSteps
 }
 
@@ -111,38 +115,36 @@ public struct OnboardingAnswers: Codable, Equatable, Sendable {
     /// 4 · "Outro", com as palavras dela (opcional). Some quando ela desmarca "Outro".
     public var obstacleOther: String?
     public var tried: [OnboardingTried]
-    /// As fotos dela escolhidas na tela 7 (já guardadas como `UserPhoto`): as do álbum inteiro ou as uma a uma.
+    /// 9 · `true`: "Usar as minhas fotos". `false`: "Usar as fotos do Lumea". `nil`: ainda não respondeu.
+    public var ownPhotos: Bool?
+    /// As fotos dela escolhidas na tela 9b (já guardadas como `UserPhoto`): as do álbum inteiro ou as uma a uma.
     public var photoIDs: [UUID]
-    /// Item 64: o nome do álbum trazido inteiro na tela 7; `nil` quando ela escolheu uma a uma.
+    /// Item 64: o nome do álbum trazido inteiro na tela 9b; `nil` quando ela escolheu uma a uma.
     public var albumTitle: String?
     /// Item 71: "Nos seus murais", quando ela tocou numa opção (sem toque, vale a sugerida pelo número de fotos).
     public var boardPhotos: BoardPhotoChoice?
     /// A meta criada no "montando", para trocar se ela voltar e montar de novo.
     public var goalID: UUID?
-    /// Rodada 8a, tela 10 "Seu plano": o que ela marcou (a meta nasce sem passos no "montando").
+    /// Rodada 8a, tela 7 "Seu plano": o que ela marcou. A meta nasce com estes passos no "montando".
     public var plan: PlanChoice?
     /// Os murais criados no "montando".
     public var boardIDs: [UUID]
     /// O "montando" terminou: a meta e os murais existem.
     public var boardsReady: Bool
-    /// Áreas a mais da tela 11, para o "Meu ano".
-    public var moreAreas: [LifeArea]
-    /// 12 · `true`: segurou o sim. `false`: tocou no não.
+    /// 8 · `true`: segurou o sim. `false`: tocou no não.
     public var committed: Bool?
     /// Uma compra confirmada pela Apple na oferta.
     public var purchased: Bool
     /// "Já tenho conta" nas boas-vindas achou a assinatura: vai direto para o fim.
     public var restoredAtWelcome: Bool
-    /// 16 · Os dois passos de "O que vem a seguir" (feitos, aceitando ou não o aviso do iPhone).
+    /// 15 · Os dois passos de "O que vem a seguir" (feitos, aceitando ou não o aviso do iPhone).
     public var reminderStepDone: Bool
     public var lockStepDone: Bool
 
-    public static let maxPhotos = 9
-
     public init(areas: [LifeArea] = [], faithImages: Bool? = nil, dream: String? = nil,
                 obstacles: [OnboardingObstacle] = [], obstacleOther: String? = nil, tried: [OnboardingTried] = [],
-                photoIDs: [UUID] = [], albumTitle: String? = nil, boardPhotos: BoardPhotoChoice? = nil,
-                goalID: UUID? = nil, plan: PlanChoice? = nil, boardIDs: [UUID] = [], boardsReady: Bool = false, moreAreas: [LifeArea] = [],
+                ownPhotos: Bool? = nil, photoIDs: [UUID] = [], albumTitle: String? = nil, boardPhotos: BoardPhotoChoice? = nil,
+                goalID: UUID? = nil, plan: PlanChoice? = nil, boardIDs: [UUID] = [], boardsReady: Bool = false,
                 committed: Bool? = nil, purchased: Bool = false, restoredAtWelcome: Bool = false,
                 reminderStepDone: Bool = false, lockStepDone: Bool = false) {
         self.areas = areas
@@ -151,6 +153,7 @@ public struct OnboardingAnswers: Codable, Equatable, Sendable {
         self.obstacles = obstacles
         self.obstacleOther = obstacleOther
         self.tried = tried
+        self.ownPhotos = ownPhotos
         self.photoIDs = photoIDs
         self.albumTitle = albumTitle
         self.boardPhotos = boardPhotos
@@ -158,7 +161,6 @@ public struct OnboardingAnswers: Codable, Equatable, Sendable {
         self.plan = plan
         self.boardIDs = boardIDs
         self.boardsReady = boardsReady
-        self.moreAreas = moreAreas
         self.committed = committed
         self.purchased = purchased
         self.restoredAtWelcome = restoredAtWelcome
@@ -167,8 +169,7 @@ public struct OnboardingAnswers: Codable, Equatable, Sendable {
     }
 
     private enum CodingKeys: String, CodingKey {
-        case areas, faithImages, dream, obstacles, obstacleOther, tried, photoIDs, albumTitle, boardPhotos, goalID, plan, boardIDs, boardsReady
-        case moreAreas
+        case areas, faithImages, dream, obstacles, obstacleOther, tried, ownPhotos, photoIDs, albumTitle, boardPhotos, goalID, plan, boardIDs, boardsReady
         case committed, purchased, restoredAtWelcome, reminderStepDone, lockStepDone
     }
 
@@ -182,6 +183,7 @@ public struct OnboardingAnswers: Codable, Equatable, Sendable {
             obstacles: (try? c.decodeIfPresent([OnboardingObstacle].self, forKey: .obstacles)) ?? [],
             obstacleOther: try? c.decodeIfPresent(String.self, forKey: .obstacleOther),
             tried: Self.unique((try? c.decodeIfPresent([OnboardingTried].self, forKey: .tried)) ?? []),
+            ownPhotos: try? c.decodeIfPresent(Bool.self, forKey: .ownPhotos),
             photoIDs: (try? c.decodeIfPresent([UUID].self, forKey: .photoIDs)) ?? [],
             albumTitle: try? c.decodeIfPresent(String.self, forKey: .albumTitle),
             boardPhotos: try? c.decodeIfPresent(BoardPhotoChoice.self, forKey: .boardPhotos),
@@ -189,7 +191,6 @@ public struct OnboardingAnswers: Codable, Equatable, Sendable {
             plan: try? c.decodeIfPresent(PlanChoice.self, forKey: .plan),
             boardIDs: (try? c.decodeIfPresent([UUID].self, forKey: .boardIDs)) ?? [],
             boardsReady: (try? c.decodeIfPresent(Bool.self, forKey: .boardsReady)) ?? false,
-            moreAreas: (try? c.decodeIfPresent([LifeArea].self, forKey: .moreAreas)) ?? [],
             committed: try? c.decodeIfPresent(Bool.self, forKey: .committed),
             purchased: (try? c.decodeIfPresent(Bool.self, forKey: .purchased)) ?? false,
             restoredAtWelcome: (try? c.decodeIfPresent(Bool.self, forKey: .restoredAtWelcome)) ?? false,
@@ -222,7 +223,6 @@ public struct OnboardingAnswers: Codable, Equatable, Sendable {
             areas.remove(at: i)
         } else {
             areas.append(area)
-            moreAreas.removeAll { $0 == area }
         }
         if !areas.contains(.spirituality) { faithImages = nil }
     }
@@ -249,21 +249,11 @@ public struct OnboardingAnswers: Codable, Equatable, Sendable {
         }
     }
 
-    /// 11 · Só áreas que não estão em foco.
-    public mutating func toggleMoreArea(_ area: LifeArea) {
-        guard !areas.contains(area) else { return }
-        if let i = moreAreas.firstIndex(of: area) { moreAreas.remove(at: i) } else { moreAreas.append(area) }
-    }
-
     /// 6b aparece para quem marcou algo diferente de "Nada ainda".
     public var showsWhyNot: Bool { tried.contains { $0 != .nothing } }
 
-    /// As áreas do ano além da 1ª (que já tem a meta): as outras em foco e as da tela 11, sem repetir.
-    public var yearAreas: [LifeArea] {
-        var result: [LifeArea] = []
-        for area in areas.dropFirst() + moreAreas where !result.contains(area) { result.append(area) }
-        return result
-    }
+    /// As áreas do ano além da 1ª, que já tem a meta.
+    public var yearAreas: [LifeArea] { Array(areas.dropFirst()) }
 }
 
 /// As regras do fluxo (item 60). Funções puras: o app só pergunta.
@@ -278,6 +268,7 @@ public enum OnboardingPath {
         case .faith: answers.areas.contains(.spirituality)
         case .whyNot: answers.showsWhyNot
         case .firstStep: answers.dreamText != nil
+        case .myPhotos: answers.ownPhotos == true
         case .offer: !isSubscriber
         case .congrats: answers.purchased
         default: true
@@ -321,11 +312,11 @@ public enum OnboardingPath {
     /// Telas de tela cheia: sem barra de progresso.
     public static func isFullScreen(_ screen: OnboardingScreen) -> Bool { screen == .building || screen == .demo }
 
-    /// Da tela 2 à 13: cada tela tem um lugar fixo, então a barra só cresce indo para frente,
+    /// Da tela 2 à 12: cada tela tem um lugar fixo, então a barra só cresce indo para frente,
     /// mesmo quando uma condicional some.
     public static let progressScreens: [OnboardingScreen] = [
-        .areas, .faith, .dream, .today, .breath, .tried, .whyNot, .photos, .building, .demo,
-        .firstStep, .moreDreams, .commitment, .result,
+        .areas, .faith, .dream, .today, .breath, .tried, .whyNot, .firstStep, .commitment,
+        .photos, .myPhotos, .building, .demo, .result,
     ]
 
     /// O lugar da tela na barra (1 a `progressTotal`), ou `nil` quando a barra não aparece.
@@ -348,6 +339,8 @@ public enum OnboardingPath {
         case .faith: answers.faithImages != nil
         case .today: !answers.obstacles.isEmpty
         case .tried: !answers.tried.isEmpty
+        case .photos: answers.ownPhotos != nil
+        case .myPhotos: !answers.photoIDs.isEmpty
         default: true
         }
     }
@@ -383,8 +376,11 @@ public struct OnboardingProgress: Codable, Equatable, Sendable {
 
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
+        // Quem parou em "Mais sonhos" (saiu na rodada 8b) segue na tela seguinte.
+        let saved = (try? c.decodeIfPresent(String.self, forKey: .current)) ?? nil
+        let screen = saved == "moreDreams" ? OnboardingScreen.commitment : saved.flatMap { OnboardingScreen(rawValue: $0) }
         self.init(answers: (try? c.decodeIfPresent(OnboardingAnswers.self, forKey: .answers)) ?? OnboardingAnswers(),
-                  current: (try? c.decodeIfPresent(OnboardingScreen.self, forKey: .current)) ?? .welcome,
+                  current: screen ?? .welcome,
                   lastCompleted: try? c.decodeIfPresent(OnboardingScreen.self, forKey: .lastCompleted))
     }
 

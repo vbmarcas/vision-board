@@ -8,20 +8,16 @@
     },
     "subtemas": [
       {
-        "id": "studies.languages",
-        "peso": 2
-      },
-      {
         "id": "studies.reading",
         "peso": 2
       },
       {
         "id": "studies.course",
-        "peso": 1
+        "peso": 2
       },
       {
         "id": "studies.exams",
-        "peso": 1
+        "peso": 2
       }
     ],
     "tipoNumero": "nenhum",
@@ -331,7 +327,7 @@
           "peso": 3
         },
         {
-          "id": "studies.course",
+          "id": "personal_growth.discipline",
           "peso": 1
         }
       ],
@@ -490,6 +486,10 @@
         {
           "id": "studies.exams",
           "peso": 1
+        },
+        {
+          "id": "studies.reading",
+          "peso": 1
         }
       ],
       "tipoNumero": "nenhum",
@@ -644,6 +644,10 @@
         {
           "id": "studies.exams",
           "peso": 1
+        },
+        {
+          "id": "studies.reading",
+          "peso": 1
         }
       ],
       "tipoNumero": "nenhum",
@@ -793,7 +797,7 @@
           "peso": 3
         },
         {
-          "id": "studies.course",
+          "id": "studies.reading",
           "peso": 1
         }
       ],
@@ -950,6 +954,10 @@
         {
           "id": "studies.course",
           "peso": 1
+        },
+        {
+          "id": "studies.reading",
+          "peso": 1
         }
       ],
       "tipoNumero": "nenhum",
@@ -1099,7 +1107,7 @@
       },
       "subtemas": [
         {
-          "id": "studies.course",
+          "id": "studies.exams",
           "peso": 2
         },
         {
@@ -1107,7 +1115,7 @@
           "peso": 1
         },
         {
-          "id": "studies.exams",
+          "id": "studies.course",
           "peso": 1
         }
       ],
@@ -1263,6 +1271,10 @@
         {
           "id": "studies.reading",
           "peso": 2
+        },
+        {
+          "id": "studies.exams",
+          "peso": 1
         }
       ],
       "tipoNumero": "nenhum",

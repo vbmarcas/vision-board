@@ -7,7 +7,7 @@ final class Rodada7bOnboardingTests: XCTestCase {
     /// Quem marcou Espiritualidade, já tentou listas e escreveu o sonho.
     private func fullAnswers() -> OnboardingAnswers {
         OnboardingAnswers(areas: [.finances, .spirituality], faithImages: false, dream: "Viajar para o Japão",
-                          obstacles: [.time], tried: [.lists], boardsReady: true)
+                          obstacles: [.time], tried: [.lists], ownPhotos: true, boardsReady: true)
     }
 
     // MARK: Ordem e condicionais
@@ -16,8 +16,8 @@ final class Rodada7bOnboardingTests: XCTestCase {
         var answers = fullAnswers()
         answers.purchased = true
         XCTAssertEqual(OnboardingPath.screens(answers, isSubscriber: false), [
-            .welcome, .areas, .faith, .dream, .today, .breath, .tried, .whyNot, .photos, .building, .demo,
-            .firstStep, .moreDreams, .commitment, .result, .offer, .congrats, .nextSteps,
+            .welcome, .areas, .faith, .dream, .today, .breath, .tried, .whyNot, .firstStep, .commitment,
+            .photos, .myPhotos, .building, .demo, .result, .offer, .congrats, .nextSteps,
         ])
     }
 
@@ -27,19 +27,21 @@ final class Rodada7bOnboardingTests: XCTestCase {
         XCTAssertFalse(screens.contains(.faith), "fé só com Espiritualidade")
         XCTAssertFalse(screens.contains(.whyNot), "\"por que não deu\" só para quem já tentou algo")
         XCTAssertFalse(screens.contains(.firstStep), "sem sonho não há meta nem primeiro passo")
+        XCTAssertFalse(screens.contains(.myPhotos), "o álbum só com \"Usar as minhas fotos\"")
         XCTAssertFalse(screens.contains(.congrats), "parabéns só depois de uma compra")
         XCTAssertTrue(screens.contains(.offer))
         // Quem assina não vê a oferta.
         XCTAssertFalse(OnboardingPath.screens(answers, isSubscriber: true).contains(.offer))
         answers.tried = [.journal]
         XCTAssertTrue(OnboardingPath.screens(answers, isSubscriber: false).contains(.whyNot))
-        XCTAssertEqual(screens.count, 14)
+        XCTAssertEqual(screens.count, 13)
     }
 
     func testSonhoSoComEspacosContaComoDepois() {
         let answers = OnboardingAnswers(areas: [.career], dream: "   \n")
         XCTAssertNil(answers.dreamText)
-        XCTAssertEqual(OnboardingPath.next(after: .demo, answers, isSubscriber: false), .moreDreams)
+        XCTAssertEqual(OnboardingPath.next(after: .breath, OnboardingAnswers(areas: [.career], tried: [.nothing]), isSubscriber: false), .tried)
+        XCTAssertEqual(OnboardingPath.next(after: .tried, answers, isSubscriber: false), .commitment, "sem sonho, sem plano")
         XCTAssertEqual(OnboardingAnswers(dream: "  Ler mais  ").dreamText, "Ler mais")
     }
 
@@ -101,7 +103,10 @@ final class Rodada7bOnboardingTests: XCTestCase {
     func testVoltarPulaAsTelasQueSaemSozinhas() {
         let a = fullAnswers()
         XCTAssertEqual(OnboardingPath.back(from: .tried, a, isSubscriber: false), .today, "pula o respiro")
-        XCTAssertEqual(OnboardingPath.back(from: .demo, a, isSubscriber: false), .photos, "pula o montando")
+        XCTAssertEqual(OnboardingPath.back(from: .demo, a, isSubscriber: false), .myPhotos, "pula o montando")
+        var pack = a
+        pack.ownPhotos = false
+        XCTAssertEqual(OnboardingPath.back(from: .demo, pack, isSubscriber: false), .photos, "com as fotos do Lumea, sem a tela do álbum")
         XCTAssertEqual(OnboardingPath.back(from: .breath, a, isSubscriber: false), .today)
         XCTAssertEqual(OnboardingPath.back(from: .areas, a, isSubscriber: false), .welcome)
     }
@@ -109,12 +114,13 @@ final class Rodada7bOnboardingTests: XCTestCase {
     func testVoltarPulaAsCondicionaisQueNaoApareceram() {
         let a = OnboardingAnswers(areas: [.career], tried: [.nothing], boardsReady: true)
         XCTAssertEqual(OnboardingPath.back(from: .dream, a, isSubscriber: false), .areas, "sem a tela da fé")
-        XCTAssertEqual(OnboardingPath.back(from: .photos, a, isSubscriber: false), .tried, "sem o \"por que não deu\"")
-        XCTAssertEqual(OnboardingPath.back(from: .moreDreams, a, isSubscriber: false), .demo, "sem o primeiro passo")
+        XCTAssertEqual(OnboardingPath.back(from: .commitment, a, isSubscriber: false), .tried,
+                       "sem o plano nem o \"por que não deu\"")
+        XCTAssertEqual(OnboardingPath.back(from: .result, a, isSubscriber: false), .demo)
         let b = fullAnswers()
         XCTAssertEqual(OnboardingPath.back(from: .dream, b, isSubscriber: false), .faith)
-        XCTAssertEqual(OnboardingPath.back(from: .photos, b, isSubscriber: false), .whyNot)
-        XCTAssertEqual(OnboardingPath.back(from: .moreDreams, b, isSubscriber: false), .firstStep)
+        XCTAssertEqual(OnboardingPath.back(from: .firstStep, b, isSubscriber: false), .whyNot)
+        XCTAssertEqual(OnboardingPath.back(from: .photos, b, isSubscriber: false), .commitment)
     }
 
     func testVoltarDepoisDeTirarEspiritualidade() {
@@ -126,7 +132,7 @@ final class Rodada7bOnboardingTests: XCTestCase {
 
     // MARK: Barra de progresso
 
-    func testBarraSoCresceDaTela2ATela13() {
+    func testBarraSoCresceDaTela2ATela12() {
         for answers in [fullAnswers(), OnboardingAnswers(areas: [.career], tried: [.nothing], boardsReady: true)] {
             var last = 0
             for screen in OnboardingPath.screens(answers, isSubscriber: false) {
@@ -153,11 +159,15 @@ final class Rodada7bOnboardingTests: XCTestCase {
         XCTAssertFalse(OnboardingPath.canContinue(.faith, a))
         XCTAssertFalse(OnboardingPath.canContinue(.today, a))
         XCTAssertFalse(OnboardingPath.canContinue(.tried, a))
+        XCTAssertFalse(OnboardingPath.canContinue(.photos, a))
+        XCTAssertFalse(OnboardingPath.canContinue(.myPhotos, a), "sem foto escolhida, só o \"Escolho depois\"")
         a.toggleArea(.love)
+        a.ownPhotos = true
+        a.photoIDs = [UUID()]
         a.faithImages = true
         a.toggleObstacle(.forget)
         a.toggleTried(.nothing)
-        for screen in [OnboardingScreen.areas, .faith, .today, .tried, .dream, .photos, .moreDreams] {
+        for screen in [OnboardingScreen.areas, .faith, .today, .tried, .dream, .firstStep, .photos, .myPhotos] {
             XCTAssertTrue(OnboardingPath.canContinue(screen, a), "\(screen)")
         }
     }
@@ -165,14 +175,13 @@ final class Rodada7bOnboardingTests: XCTestCase {
     // MARK: Respostas
 
     func testAreasSemTetoEFeSaiSemEspiritualidade() {
-        var a = OnboardingAnswers(moreAreas: [.travel])
+        var a = OnboardingAnswers()
         a.toggleArea(.spirituality)
         a.faithImages = true
         a.toggleArea(.travel)
         a.toggleArea(.home)
         a.toggleArea(.love)
         XCTAssertEqual(a.areas, [.spirituality, .travel, .home, .love], "decisão 50: a 4ª também entra")
-        XCTAssertEqual(a.moreAreas, [], "área em foco sai das \"mais sonhos\"")
         XCTAssertEqual(a.mainArea, .spirituality)
         a.toggleArea(.spirituality)
         XCTAssertNil(a.faithImages)
@@ -217,13 +226,8 @@ final class Rodada7bOnboardingTests: XCTestCase {
         XCTAssertNil(SubscriptionSavings.percent(annual: 100, monthly: 0))
     }
 
-    func testMaisSonhosEMeuAno() {
-        var a = OnboardingAnswers(areas: [.finances, .healthAndBody])
-        a.toggleMoreArea(.finances) // já está em foco: ignora
-        a.toggleMoreArea(.travel)
-        a.toggleMoreArea(.leisure)
-        a.toggleMoreArea(.leisure)
-        XCTAssertEqual(a.moreAreas, [.travel])
+    func testMeuAnoComAsOutrasAreas() {
+        let a = OnboardingAnswers(areas: [.finances, .healthAndBody, .travel])
         XCTAssertEqual(a.yearAreas, [.healthAndBody, .travel], "a 1ª área já tem a meta")
         let goals = [Goal(area: .finances, text: "Juntar minha reserva", priorityRank: 1)]
         XCTAssertEqual(BoardGeneration.myYearAreas(goals, extra: a.yearAreas), [.finances, .healthAndBody, .travel])
@@ -255,6 +259,18 @@ final class Rodada7bOnboardingTests: XCTestCase {
         XCTAssertEqual(resumed(.nextSteps, a), .nextSteps)
     }
 
+    /// Rodada 8b: quem parou numa versão antiga continua, com as respostas.
+    func testQuemParouEmMaisSonhosSegueNoCompromisso() throws {
+        let old = #"{"current":"moreDreams","answers":{"areas":["studies","travel"],"dream":"Aprender inglês","moreAreas":["home"],"boardsReady":true}}"#
+        let progress = try JSONDecoder().decode(OnboardingProgress.self, from: Data(old.utf8))
+        XCTAssertEqual(progress.current, .commitment)
+        XCTAssertEqual(progress.answers.areas, [.studies, .travel])
+        XCTAssertEqual(OnboardingProgress.resume(progress, isSubscriber: false).current, .commitment)
+        // As fotos vêm depois do compromisso, e só uma vez.
+        XCTAssertEqual(OnboardingPath.next(after: .commitment, progress.answers, isSubscriber: false), .photos)
+        XCTAssertEqual(OnboardingPath.screens(progress.answers, isSubscriber: false).filter { $0 == .photos }.count, 1)
+    }
+
     // MARK: Salvo na hora
 
     func testCadaTelaFicaSalvaComAsRespostas() throws {
@@ -271,12 +287,12 @@ final class Rodada7bOnboardingTests: XCTestCase {
             (.breath, { _ in }),
             (.tried, { $0.toggleTried(.paperBoard) }),
             (.whyNot, { _ in }),
-            (.photos, { $0.photoIDs = [UUID()] }),
+            (.firstStep, { _ in }),
+            (.commitment, { $0.committed = true }),
+            (.photos, { $0.ownPhotos = true }),
+            (.myPhotos, { $0.photoIDs = [UUID()] }),
             (.building, { $0.goalID = UUID(); $0.boardIDs = [UUID(), UUID()]; $0.boardsReady = true }),
             (.demo, { _ in }),
-            (.firstStep, { _ in }),
-            (.moreDreams, { $0.toggleMoreArea(.travel) }),
-            (.commitment, { $0.committed = true }),
             (.result, { _ in }),
             (.offer, { _ in }),
         ]
@@ -294,7 +310,7 @@ final class Rodada7bOnboardingTests: XCTestCase {
         }
         XCTAssertEqual(progress.current, .nextSteps)
         XCTAssertEqual(settings.faithImages, true)
-        XCTAssertEqual(settings.yearAreas, [.spirituality, .career, .travel])
+        XCTAssertEqual(settings.yearAreas, [.spirituality, .career])
         settings.finishOnboarding()
         XCTAssertTrue(settings.onboardingDone)
         XCTAssertNil(settings.onboarding)
@@ -348,7 +364,7 @@ final class Rodada7bOnboardingTests: XCTestCase {
             .dream: { $0.dream = "Conhecer o Japão" },
             .today: { $0.toggleObstacle(.other); $0.obstacleOther = "Trabalho" },
             .tried: { $0.toggleTried(.planner) },
-            .moreDreams: { $0.toggleMoreArea(.career) },
+            .photos: { $0.ownPhotos = true },
             .commitment: { $0.committed = true },
         ]
         repeat {

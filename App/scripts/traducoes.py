@@ -308,19 +308,6 @@ TRADUCOES = {
     'Passo de hoje': "Today's step",
     'Passo de hoje: %@': "Today's step: %@",
     'Seguinte': 'Next',
-    'Passo %lld de 5': 'Step %lld of 5',
-    'Ver o passo a passo da tela de bloqueio': 'See the Lock Screen steps',
-    'Pasta no Pinterest': 'Folder on Pinterest',
-    'Para o seu iPhone': 'To your iPhone',
-    'Álbum no Fotos': 'Album in Photos',
-    'Importe no %@': 'Import into %@',
-    'Na tela de bloqueio': 'On your Lock Screen',
-    'Salve as imagens que tocam você numa pasta chamada Vision Board.': 'Save the images that move you in a folder called Vision Board.',
-    'Abra cada imagem, toque em ⋯ e em “Baixar imagem”.': 'Open each image, tap ⋯ and “Download image”.',
-    'Crie o álbum Vision Board e junte fotos suas, da família e de viagens.': 'Create a Vision Board album and add photos of you, your family and your trips.',
-    'Toque em “Importar um álbum”, escolha o Vision Board e confira as áreas.': 'Tap “Import an album”, choose Vision Board and check the areas.',
-    'Seus murais trocam sozinhos. Veja o passo a passo da tela de bloqueio.': 'Your boards change on their own. See the Lock Screen steps.',
-    'Já tem as imagens num .zip? No app Arquivos, toque no .zip, selecione tudo e escolha “Salvar imagens”.': 'Already have the images in a .zip? In the Files app, tap the .zip, select all and choose “Save Images”.',
     'Fotos que você puser no álbum depois entram sozinhas quando o app abre.': 'Photos you add to the album later join on their own when the app opens.',
     # Rodada 6b: fotos dos murais, os murais criados e o editor (AJUSTES_FOTOS_E_MURAIS.md).
     'Para usar só as suas, mude em Você → Suas fotos.': 'To use only yours, change it in You → Your photos.',
@@ -360,12 +347,8 @@ TRADUCOES = {
     'No %@, o passo de hoje aparece na tela de bloqueio e nos widgets, sem abrir a agenda.': "In %@, today's step shows on your Lock Screen and widgets, without opening a calendar.",  # R21/R22.5
     'Você escreve o sonho uma vez, e ele vira passos pequenos e um mural que você vê todo dia.': 'You write the dream once, and it becomes small steps and a board you see every day.',  # R21/R22.5
     'Além do lembrete, você vê as fotos e a frase do seu sonho, para lembrar por que começou.': "Besides the reminder, you see your dream's photos and phrase, to remember why you started.",  # R21/R22.5
-    'Traga as fotos dos seus sonhos': 'Bring the photos of your dreams',  # rodada 7c
-    'Elas viram os murais da sua tela de bloqueio, que mudam todo dia para você lembrar do que quer. As fotos ficam só no seu iPhone.': 'They become the boards on your Lock Screen, changing every day so you remember what you want. Your photos stay only on your iPhone.',  # R21/R22.5
     'Escolher um álbum': 'Choose an album',  # rodada 7c
-    'Se você já separou um álbum de sonhos, ele entra inteiro.': 'If you already set aside a dream album, it comes in whole.',  # R21/R22.5
     'Escolher fotos uma a uma': 'Choose photos one by one',  # rodada 7c
-    'Até 9 fotos.': 'Up to 9 photos.',  # rodada 7c
     'Escolher outro álbum': 'Choose another album',  # rodada 7c
     '%lld fotos do álbum %@. As de %@ entram no seu primeiro mural.': '%lld photos from the album %@. The ones for %@ go into your first board.',  # R21/R22.5
     'Álbum %@ criado no Fotos, com %lld murais.': '%@ album created in Photos, with %lld boards.',  # R21/R22.5
@@ -595,20 +578,14 @@ TRADUCOES = {
     'Suas imagens, ligadas às metas': 'Your images, tied to your goals',
     'No %@, suas fotos viram murais ligados às suas metas e aparecem todo dia.': 'In %@, your photos become boards tied to your goals and show up every day.',
     'Trocar fotos': 'Change photos',
-    '%lld de %lld escolhidas': '%lld of %lld chosen',
-    'Usamos as fotos do %@ por enquanto.': "We'll use %@'s photos for now.",
     'Montando seu primeiro mural': 'Building your first board',
-    'Juntando suas fotos e uma frase para você.': 'Putting together your photos and a phrase for you.',
     'Quase pronto.': 'Almost ready.',
     'Seu mural na tela de bloqueio': 'Your board on the Lock Screen',
     'Toque no mural para ver.': 'Tap the board to see.',
     'Este é o seu mural, com as suas fotos.': 'This is your board, with your photos.',
     'Esta é a sua frase de hoje.': "This is today's phrase.",
     'Todo dia ele muda sozinho.': 'Every day it changes by itself.',
-    'Mural de exemplo com as suas fotos e a frase de hoje.': "Sample board with your photos and today's phrase.",
     'Seu primeiro passo': 'Your first step',
-    'Some outras áreas ao seu ano': 'Add other areas to your year',
-    'Por enquanto, só essas': 'Just these for now',
     'Um compromisso leve com você': 'A gentle promise to yourself',
     'Dar um passo pequeno por vez, nos dias em que puder.': 'Taking one small step at a time, on the days you can.',
     'OK': 'OK',
@@ -652,6 +629,31 @@ TRADUCOES = {
     'As metas, os murais e as cópias das fotos saem do app, e ele abre como no primeiro dia. Não dá para desfazer.':
         "Your goals, your boards and the copies of your photos leave the app, and it opens like on day one. This can't be undone.",
     'Apagar tudo e começar': 'Erase everything and start',
+    # Rodada 8b (decisão 54): as fotos num pedido só, no fim do início, e o passo a passo em 3 páginas (R22.3).
+    # Nomes conferidos em 22/12/2026: help.pinterest.com/pt-br/article/download-an-image e o manual do iPhone (iOS 27).
+    'As fotos dos seus murais': 'The photos on your boards',
+    'Os murais aparecem na tela de bloqueio e mudam todo dia. Escolha de onde vêm as fotos.': 'Your boards show on your Lock Screen and change every day. Choose where the photos come from.',
+    'Usar as minhas fotos': 'Use my photos',
+    'Você escolhe um álbum, e ele entra inteiro. As fotos ficam só no seu iPhone.': 'You pick an album, and it comes in whole. The photos stay on your iPhone.',
+    'Usar as fotos do %@': 'Use %@’s photos',
+    'Já prontas, escolhidas pelo assunto do seu sonho.': 'Ready to use, chosen to match your dream.',
+    'Dá para mudar depois em Você, em Suas fotos.': 'You can change this later in You, under Your photos.',
+    'Traga o seu álbum': 'Bring in your album',
+    '1 foto escolhida.': '1 photo chosen.',
+    '%lld fotos escolhidas.': '%lld photos chosen.',
+    'Nenhuma foto nova entrou. Confira a conexão ou escolha outro álbum.': 'No new photos came in. Check your connection or choose another album.',
+    'Juntando as fotos e uma frase para você.': 'Putting together the photos and a phrase for you.',
+    'Este é o seu primeiro mural.': 'This is your first board.',
+    'Seu primeiro mural, com a frase de hoje.': "Your first board, with today's phrase.",
+    'Passo %lld de 3': 'Step %lld of 3',
+    'Junte suas inspirações': 'Gather your inspiration',
+    'Crie um álbum no Fotos': 'Create an album in Photos',
+    'Escolha o álbum no %@': 'Pick the album in %@',
+    'No Pinterest, abra a imagem, toque em ••• no alto e em “Baixar imagem”.': 'On Pinterest, open the image, tap ••• at the top, then “Download image”.',
+    'No app Fotos, toque em Coleções, em Álbuns, em + e em “Novo Álbum”. Dê um nome e adicione as imagens.': 'In the Photos app, tap Collections, Albums, +, then “New Album”. Name it and add the images.',
+    'Ele entra inteiro, de uma vez, e o app separa as fotos por área.': 'It comes in whole, all at once, and the app sorts the photos by area.',
+    'Também vale um print ou uma foto que você já tem.': 'A screenshot or a photo you already have works too.',
+    'Pode chamar de Vision Board.': 'You can call it Vision Board.',
     # Rodada 8a: "Seu plano" (AJUSTES_TESTE_IPHONE.md, seções 5, 6 e 9; "Quando?" e prazo pela seção 8a do PROGRAMADOR.md)
     'Seu plano': 'Your plan',
     'Escolha por onde começar.': 'Choose where to start.',
@@ -786,7 +788,7 @@ INTEIROS |= {'chip.count', 'queue.number', 'queue.total', 'chip.count'}
 # Rodada 7b: símbolo do sistema e números das telas novas.
 IGNORAR['square'] = 'nome interno'
 IGNORAR['photo'] = 'nome interno'
-INTEIROS |= {'photoCount', 'tipNumber', 'tipTotal', 'photoMax', 'boardCount'}
+INTEIROS |= {'photoCount', 'tipNumber', 'tipTotal', 'boardCount', 'stepNumber'}
 
 # Rodada 8a: símbolo do sistema do botão "Escolher passos".
 IGNORAR['checklist'] = 'nome interno'

@@ -8,15 +8,15 @@
     },
     "subtemas": [
       {
+        "id": "career.office",
+        "peso": 2
+      },
+      {
         "id": "career.workspace",
         "peso": 2
       },
       {
-        "id": "career.stage",
-        "peso": 1
-      },
-      {
-        "id": "career.study",
+        "id": "career.team",
         "peso": 1
       }
     ],
@@ -149,7 +149,7 @@
       },
       "subtemas": [
         {
-          "id": "career.stage",
+          "id": "career.office",
           "peso": 3
         },
         {
@@ -312,11 +312,15 @@
       },
       "subtemas": [
         {
-          "id": "career.workspace",
+          "id": "career.office",
           "peso": 3
         },
         {
-          "id": "career.stage",
+          "id": "career.workspace",
+          "peso": 1
+        },
+        {
+          "id": "career.team",
           "peso": 1
         }
       ],
@@ -465,7 +469,7 @@
       },
       "subtemas": [
         {
-          "id": "career.study",
+          "id": "career.office",
           "peso": 2
         },
         {
@@ -473,7 +477,7 @@
           "peso": 2
         },
         {
-          "id": "career.stage",
+          "id": "career.study",
           "peso": 1
         }
       ],
@@ -628,6 +632,10 @@
           "peso": 3
         },
         {
+          "id": "career.office",
+          "peso": 1
+        },
+        {
           "id": "career.workspace",
           "peso": 1
         }
@@ -775,7 +783,11 @@
           "peso": 3
         },
         {
-          "id": "career.stage",
+          "id": "career.office",
+          "peso": 1
+        },
+        {
+          "id": "career.workspace",
           "peso": 1
         }
       ],
@@ -928,8 +940,8 @@
       },
       "subtemas": [
         {
-          "id": "career.stage",
-          "peso": 2
+          "id": "career.office",
+          "peso": 3
         },
         {
           "id": "career.workspace",
@@ -1088,8 +1100,12 @@
           "peso": 3
         },
         {
-          "id": "career.stage",
+          "id": "career.office",
           "peso": 2
+        },
+        {
+          "id": "career.stage",
+          "peso": 1
         }
       ],
       "tipoNumero": "nenhum",
@@ -1248,7 +1264,11 @@
           "peso": 3
         },
         {
-          "id": "career.team",
+          "id": "career.office",
+          "peso": 1
+        },
+        {
+          "id": "personal_growth.discipline",
           "peso": 1
         }
       ],

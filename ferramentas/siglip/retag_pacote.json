@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "nota": "Fotos do pacote que mudam de área (decisões 51 e 52). O resto segue o manifest.json. Gerado por ferramentas/siglip/retag.py a partir de gabarito_ajustes.json.",
+  "nota": "Fotos do pacote que mudam de área (decisões 51 e 52). O resto segue o manifest.json. Gerado por ferramentas/siglip/retag.py a partir de gabarito_ajustes.json. As 6 aquarelas de \"Novas habilidades\" passaram para Lazer na rodada 8b (decisão 54), à mão.",
   "fotos": [
     {
       "id": "career.study-01",
@@ -241,6 +241,54 @@
       "area": "travel",
       "subtema": "travel.beach",
       "escolhaDoSubtema": "modelo"
+    },
+    {
+      "id": "personal_growth.skills-01",
+      "arquivo": "personal_growth.skills-01.jpg",
+      "de": "personal_growth.skills",
+      "area": "leisure",
+      "subtema": "leisure.creativity",
+      "escolhaDoSubtema": "regra"
+    },
+    {
+      "id": "personal_growth.skills-02",
+      "arquivo": "personal_growth.skills-02.jpg",
+      "de": "personal_growth.skills",
+      "area": "leisure",
+      "subtema": "leisure.creativity",
+      "escolhaDoSubtema": "regra"
+    },
+    {
+      "id": "personal_growth.skills-03",
+      "arquivo": "personal_growth.skills-03.jpg",
+      "de": "personal_growth.skills",
+      "area": "leisure",
+      "subtema": "leisure.creativity",
+      "escolhaDoSubtema": "regra"
+    },
+    {
+      "id": "personal_growth.skills-04",
+      "arquivo": "personal_growth.skills-04.jpg",
+      "de": "personal_growth.skills",
+      "area": "leisure",
+      "subtema": "leisure.creativity",
+      "escolhaDoSubtema": "regra"
+    },
+    {
+      "id": "personal_growth.skills-05",
+      "arquivo": "personal_growth.skills-05.jpg",
+      "de": "personal_growth.skills",
+      "area": "leisure",
+      "subtema": "leisure.creativity",
+      "escolhaDoSubtema": "regra"
+    },
+    {
+      "id": "personal_growth.skills-06",
+      "arquivo": "personal_growth.skills-06.jpg",
+      "de": "personal_growth.skills",
+      "area": "leisure",
+      "subtema": "leisure.creativity",
+      "escolhaDoSubtema": "regra"
     }
   ]
 }

@@ -17,6 +17,10 @@
       },
       {
         "id": "health_body.food",
+        "peso": 2
+      },
+      {
+        "id": "health_body.gym",
         "peso": 1
       }
     ],
@@ -147,8 +151,12 @@
       },
       "subtemas": [
         {
+          "id": "health_body.gym",
+          "peso": 2
+        },
+        {
           "id": "health_body.food",
-          "peso": 3
+          "peso": 2
         },
         {
           "id": "health_body.movement",
@@ -310,15 +318,15 @@
       },
       "subtemas": [
         {
-          "id": "health_body.movement",
+          "id": "health_body.gym",
           "peso": 3
         },
         {
           "id": "health_body.food",
-          "peso": 2
+          "peso": 1
         },
         {
-          "id": "health_body.rest",
+          "id": "health_body.movement",
           "peso": 1
         }
       ],
@@ -490,8 +498,12 @@
           "peso": 3
         },
         {
+          "id": "health_body.gym",
+          "peso": 1
+        },
+        {
           "id": "health_body.energy",
-          "peso": 2
+          "peso": 1
         }
       ],
       "tipoNumero": "distancia",
@@ -655,6 +667,10 @@
           "peso": 3
         },
         {
+          "id": "leisure.cooking",
+          "peso": 1
+        },
+        {
           "id": "health_body.energy",
           "peso": 1
         }
@@ -808,7 +824,7 @@
         },
         {
           "id": "health_body.energy",
-          "peso": 2
+          "peso": 1
         }
       ],
       "tipoNumero": "nenhum",
@@ -969,11 +985,11 @@
           "peso": 3
         },
         {
-          "id": "health_body.rest",
-          "peso": 2
+          "id": "health_body.movement",
+          "peso": 1
         },
         {
-          "id": "health_body.movement",
+          "id": "health_body.rest",
           "peso": 1
         }
       ],
@@ -1128,8 +1144,12 @@
           "peso": 2
         },
         {
+          "id": "health_body.food",
+          "peso": 1
+        },
+        {
           "id": "health_body.movement",
-          "peso": 2
+          "peso": 1
         },
         {
           "id": "health_body.rest",
@@ -1283,15 +1303,15 @@
       },
       "subtemas": [
         {
-          "id": "health_body.movement",
+          "id": "spirituality.yoga",
           "peso": 3
         },
         {
-          "id": "health_body.rest",
+          "id": "spirituality.meditation",
           "peso": 1
         },
         {
-          "id": "health_body.energy",
+          "id": "health_body.rest",
           "peso": 1
         }
       ],

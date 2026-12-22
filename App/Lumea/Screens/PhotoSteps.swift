@@ -1,24 +1,26 @@
 import SwiftUI
 import LumeaCore
 
-/// O passo a passo visual das fotos (rodada 6, item 42; decisão 46): 5 telas que a pessoa passa com o dedo,
-/// cada uma com uma ilustração simples desenhada aqui (telas genéricas, sem logotipo do Pinterest nem da
-/// Apple, sem rostos). Textos do Redator (R18, docs/copy/GUIA_FOTOS_VISUAL.md), PROVISÓRIOS.
+/// O passo a passo visual das fotos (rodada 6, item 42; refeito na 8b, decisão 54): 3 páginas que a pessoa passa com o
+/// dedo, cada uma com uma ilustração simples desenhada aqui (telas genéricas, sem logotipo do Pinterest nem da
+/// Apple, sem rostos). Textos do Redator (R22.3, docs/copy/GUIA_FOTOS_VISUAL.md). Os nomes dos botões foram conferidos em
+/// 22/12/2026 na Central de Ajuda do Pinterest e no manual do iPhone (iOS 27).
 /// Ensina só o "Baixar imagem" do próprio Pinterest; nunca cita site que baixa a pasta inteira (decisão 44).
+///
+/// Abre em Você e em Suas fotos. No início do app, as mesmas páginas ficam dentro da tela 9b (`PhotoStepsPager`): o app não
+/// abre mais este guia sozinho depois do onboarding, porque pedia as fotos duas vezes.
 struct PhotoStepsView: View {
     @Environment(\.dismiss) private var dismiss
-    /// "Importar um álbum" no fim; `nil` quando o guia abre de dentro da própria importação.
+    /// "Escolher um álbum" no fim; `nil` quando o guia abre de dentro da própria importação.
     var onImport: (() -> Void)? = nil
-    /// Aberto sozinho depois do primeiro mural (sugestão que se pode pular): mostra "Agora não".
-    var suggestion = false
     @State private var page: Int
-    @State private var showLockGuide = false
 
-    init(onImport: (() -> Void)? = nil, suggestion: Bool = false, start: Int = 0) {
+    init(onImport: (() -> Void)? = nil, start: Int = 0) {
         self.onImport = onImport
-        self.suggestion = suggestion
-        _page = State(initialValue: min(max(start, 0), 4))
+        _page = State(initialValue: min(max(start, 0), PhotoStepsPager.count - 1))
     }
+
+    private var isLast: Bool { page == PhotoStepsPager.count - 1 }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -28,22 +30,17 @@ struct PhotoStepsView: View {
             }
             .padding(.horizontal, Metrics.screenPadding)
             .padding(.top, 10)
-            TabView(selection: $page) {
-                ForEach(0..<5, id: \.self) { index in
-                    StepPage(index: index, showLockGuide: { showLockGuide = true }).tag(index)
-                }
-            }
-            .tabViewStyle(.page(indexDisplayMode: .never))
-            dots.padding(.vertical, 12)
+            PhotoStepsPager(page: $page)
+                .padding(.bottom, 12)
             VStack(spacing: 6) {
-                if page == 4 {
+                if isLast {
                     Text("Seu mural é pessoal: use imagens suas ou que você tem o direito de guardar para você.")
                         .font(Typo.sans(12)).foregroundStyle(Palette.muted)
                         .multilineTextAlignment(.center)
                         .fixedSize(horizontal: false, vertical: true)
                         .padding(.bottom, 4)
                     if let onImport {
-                        WideButton(title: "Importar um álbum", icon: "rectangle.stack.badge.plus") {
+                        WideButton(title: "Escolher um álbum", icon: "rectangle.stack") {
                             dismiss()
                             DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { onImport() }
                         }
@@ -53,84 +50,97 @@ struct PhotoStepsView: View {
                 } else {
                     WideButton(title: "Seguinte") { withAnimation { page += 1 } }
                 }
-                if suggestion {
-                    TextLink(title: "Agora não") { dismiss() }
-                }
             }
             .padding(.horizontal, Metrics.screenPadding)
             .padding(.bottom, Metrics.bottomExtra)
         }
         .background(Palette.background.ignoresSafeArea())
-        .fullScreenCover(isPresented: $showLockGuide) { LockGuideView() }
+    }
+}
+
+/// As 3 páginas com os pontinhos: no guia e na tela 9b do início.
+struct PhotoStepsPager: View {
+    static let count = 3
+    @Binding var page: Int
+    /// Na tela 9b sobra menos altura: a ilustração encolhe.
+    var compact = false
+
+    var body: some View {
+        VStack(spacing: 10) {
+            TabView(selection: $page) {
+                ForEach(0..<Self.count, id: \.self) { index in
+                    StepPage(index: index, compact: compact).tag(index)
+                }
+            }
+            .tabViewStyle(.page(indexDisplayMode: .never))
+            dots
+        }
     }
 
     private var dots: some View {
-        HStack(spacing: 8) {
-            ForEach(0..<5, id: \.self) { index in
+        let stepNumber = page + 1
+        return HStack(spacing: 8) {
+            ForEach(0..<Self.count, id: \.self) { index in
                 Circle().fill(index == page ? Palette.accent : Palette.line).frame(width: 7, height: 7)
             }
         }
         .accessibilityElement()
-        .accessibilityLabel(Text("Passo \(page + 1) de 5"))
+        .accessibilityLabel(Text("Passo \(stepNumber) de 3"))
     }
 }
 
-/// Uma tela do passo a passo: a ilustração, o título e a linha (R18).
+/// Uma página do passo a passo: a ilustração, o número, o título e a linha.
 private struct StepPage: View {
     let index: Int
-    let showLockGuide: () -> Void
+    let compact: Bool
+
+    private static let fullHeight: CGFloat = 300
 
     var body: some View {
+        let scale: CGFloat = compact ? 0.72 : 1
+        let stepNumber = index + 1
         ScrollView(showsIndicators: false) {
-            VStack(spacing: 18) {
+            VStack(spacing: compact ? 12 : 18) {
                 StepIllustration(index: index)
-                    .frame(height: 300)
+                    .frame(height: Self.fullHeight)
+                    .scaleEffect(scale)
+                    .frame(height: Self.fullHeight * scale)
                     .padding(.top, 8)
                     .accessibilityHidden(true)
-                VStack(spacing: 8) {
-                    title.font(Typo.serif(26)).foregroundStyle(Palette.ink)
-                    line.font(Typo.sans(14.5)).foregroundStyle(Palette.muted)
-                    extra.font(Typo.sans(12.5)).foregroundStyle(Palette.muted).padding(.top, 4)
-                    if index == 4 {
-                        Button(action: showLockGuide) {
-                            Text("Ver o passo a passo da tela de bloqueio").font(Typo.sans(13.5, .semibold))
-                                .foregroundStyle(Palette.accent).frame(minHeight: 44)
-                        }
-                        .buttonStyle(.plain)
-                    }
+                VStack(spacing: 7) {
+                    Text("Passo \(stepNumber) de 3").capsLabel(11, color: Palette.accent)
+                    title.font(Typo.serif(compact ? 22 : 26)).foregroundStyle(Palette.ink)
+                    line.font(Typo.sans(14.5)).foregroundStyle(Palette.ink)
+                    extra.font(Typo.sans(12.5)).foregroundStyle(Palette.muted).padding(.top, 2)
                 }
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
-                .padding(.horizontal, 30)
+                .padding(.horizontal, compact ? 6 : 30)
             }
         }
     }
 
     @ViewBuilder private var title: some View {
         switch index {
-        case 0: Text("Pasta no Pinterest")
-        case 1: Text("Para o seu iPhone")
-        case 2: Text("Álbum no Fotos")
-        case 3: Text("Importe no \(AppIdentity.name)")
-        default: Text("Na tela de bloqueio")
+        case 0: Text("Junte suas inspirações")
+        case 1: Text("Crie um álbum no Fotos")
+        default: Text("Escolha o álbum no \(AppIdentity.name)")
         }
     }
 
     @ViewBuilder private var line: some View {
         switch index {
-        case 0: Text("Salve as imagens que tocam você numa pasta chamada Vision Board.")
-        case 1: Text("Abra cada imagem, toque em ⋯ e em “Baixar imagem”.")
-        case 2: Text("Crie o álbum Vision Board e junte fotos suas, da família e de viagens.")
-        case 3: Text("Toque em “Importar um álbum”, escolha o Vision Board e confira as áreas.")
-        default: Text("Seus murais trocam sozinhos. Veja o passo a passo da tela de bloqueio.")
+        case 0: Text("No Pinterest, abra a imagem, toque em ••• no alto e em “Baixar imagem”.")
+        case 1: Text("No app Fotos, toque em Coleções, em Álbuns, em + e em “Novo Álbum”. Dê um nome e adicione as imagens.")
+        default: Text("Ele entra inteiro, de uma vez, e o app separa as fotos por área.")
         }
     }
 
     @ViewBuilder private var extra: some View {
         switch index {
-        case 1: Text("Já tem as imagens num .zip? No app Arquivos, toque no .zip, selecione tudo e escolha “Salvar imagens”.")
-        case 3: Text("Fotos que você puser no álbum depois entram sozinhas quando o app abre.")
-        default: EmptyView()
+        case 0: Text("Também vale um print ou uma foto que você já tem.")
+        case 1: Text("Pode chamar de Vision Board.")
+        default: Text("Fotos que você puser no álbum depois entram sozinhas quando o app abre.")
         }
     }
 }
@@ -150,11 +160,9 @@ private struct StepIllustration: View {
 
     var body: some View {
         switch index {
-        case 0: phone { folder(title: "Vision Board", columns: 2, count: 6) }
-        case 1: download
-        case 2: phone { folder(title: "Vision Board", columns: 3, count: 9) }
-        case 3: phone { importList }
-        default: lockScreen
+        case 0: download
+        case 1: phone { newAlbum }
+        default: phone { importList }
         }
     }
 
@@ -175,12 +183,17 @@ private struct StepIllustration: View {
             .clipShape(RoundedRectangle(cornerRadius: radius, style: .continuous))
     }
 
-    private func folder(title: String, columns: Int, count: Int) -> some View {
-        let side: CGFloat = columns == 2 ? 72 : 48
-        return VStack(alignment: .leading, spacing: 8) {
-            Text(verbatim: title).font(Typo.sans(13, .semibold)).foregroundStyle(Palette.ink).padding(.top, 14)
-            LazyVGrid(columns: Array(repeating: GridItem(.fixed(side), spacing: 6), count: columns), spacing: 6) {
-                ForEach(0..<count, id: \.self) { i in tile(i, side) }
+    /// O álbum novo se enchendo, com o "+" no alto.
+    private var newAlbum: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Text(verbatim: "Vision Board").font(Typo.sans(13, .semibold)).foregroundStyle(Palette.ink)
+                Spacer(minLength: 0)
+                Image(systemName: "plus.circle.fill").font(.system(size: 20)).foregroundStyle(Palette.accent)
+            }
+            .padding(.top, 14)
+            LazyVGrid(columns: Array(repeating: GridItem(.fixed(48), spacing: 6), count: 3), spacing: 6) {
+                ForEach(0..<9, id: \.self) { i in tile(i, 48) }
             }
         }
     }
@@ -195,15 +208,13 @@ private struct StepIllustration: View {
             VStack(spacing: 10) {
                 Image(systemName: "arrow.down.circle.fill").font(.system(size: 30)).foregroundStyle(Palette.accent)
                 Image(systemName: "iphone").font(.system(size: 44, weight: .light)).foregroundStyle(Palette.ink)
-                Image(systemName: "doc.zipper").font(.system(size: 22, weight: .light)).foregroundStyle(Palette.muted)
-                    .padding(.top, 10)
             }
         }
     }
 
     private var importList: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Importar um álbum").font(Typo.sans(11.5, .semibold)).foregroundStyle(Palette.ink).padding(.top, 14)
+            Text("Escolher um álbum").font(Typo.sans(11.5, .semibold)).foregroundStyle(Palette.ink).padding(.top, 14)
             ForEach(Array(["Vision Board", language == .ptBR ? "Viagens" : "Trips"].enumerated()), id: \.offset) { i, name in
                 HStack(spacing: 8) {
                     tile(i + 2, 30)
@@ -222,25 +233,6 @@ private struct StepIllustration: View {
                     }
                 }
             }
-        }
-    }
-
-    private var lockScreen: some View {
-        HStack(spacing: 14) {
-            Image(systemName: "arrow.triangle.2.circlepath").font(.system(size: 22, weight: .light)).foregroundStyle(Palette.accent)
-            ZStack(alignment: .top) {
-                VStack(spacing: 3) {
-                    HStack(spacing: 3) { tile(0, 78, radius: 0); tile(4, 78, radius: 0) }
-                    HStack(spacing: 3) { tile(2, 78, radius: 0); tile(6, 78, radius: 0) }
-                    HStack(spacing: 3) { tile(8, 78, radius: 0); tile(1, 78, radius: 0) }
-                }
-                Text(verbatim: "7:42").font(.system(size: 44, weight: .light)).foregroundStyle(.white)
-                    .shadow(color: .black.opacity(0.3), radius: 6).padding(.top, 34)
-            }
-            .frame(width: 160, height: 280)
-            .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: 26, style: .continuous).stroke(Palette.ink.opacity(0.75), lineWidth: 5))
-            Image(systemName: "arrow.triangle.2.circlepath").font(.system(size: 22, weight: .light)).foregroundStyle(Palette.accent)
         }
     }
 }

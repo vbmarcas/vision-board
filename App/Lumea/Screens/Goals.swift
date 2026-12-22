@@ -308,7 +308,7 @@ struct GoalDetailView: View {
             }
             .sheet(isPresented: $generating) {
                 // Rodada 7a, item 57: a mesma folha "Gerar murais" da aba Murais, com a área da meta marcada.
-                GenerateBoardsSheet(areas: [goal.area], onSeeBoards: { ids in seeInBoards(ids) })
+                GenerateBoardsSheet(goal: goal, onSeeBoards: { ids in seeInBoards(ids) })
                     .environment(model)
             }
             .freeLimitFlow(isPresented: $boardLimit, kind: .boards) { showPaywall = true }

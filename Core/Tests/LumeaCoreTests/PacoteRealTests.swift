@@ -37,7 +37,9 @@ final class PacoteRealTests: XCTestCase {
         let ids = Set(try itensDoArquivo().map(\.id))
         XCTAssertEqual(Set(rows.map(\.id)).subtracting(ids), [], "fotos do retag fora do manifest")
         let pack = try pacote()
-        XCTAssertEqual(pack.items.filter { $0.area == "studies" }.count, 14, "as 14 de Estudos")
+        XCTAssertEqual(pack.items.filter { $0.area == "studies" }.count, 45, "as 14 do retag e as 31 da rodada 8b")
+        XCTAssertFalse(pack.items.contains { $0.subthemeID == "personal_growth.skills" && $0.id < "personal_growth.skills-07" },
+                       "as aquarelas foram para Arte")
         XCTAssertEqual(pack.item(photoID: PhotoSource.packPhotoID("finances.freedom-01"))?.area, "travel", "a mulher de chapéu")
     }
 
@@ -71,18 +73,17 @@ final class PacoteRealTests: XCTestCase {
 
     func testTodoSubtemaDasDezAreasTemPeloMenosSeisFotos() throws {
         let pack = try pacote()
-        // Item 72a: com o retag, alguns subtemas ficaram com menos de 6 fotos próprias. As fotos novas vêm na
-        // rodada 8 (dependem do OK da Vanessa). Até lá, a lista abaixo é o mínimo de cada um; o resto segue com 6.
-        let fewUntilRound8: [String: Int] = [
-            "career.workspace": 4, "finances.freedom": 2, "finances.investing": 5, "health_body.energy": 5,
-            "health_body.movement": 4, "leisure.friends": 5, "leisure.outdoors": 5, "love.couple": 5,
-            "spirituality.meditation": 5, "spirituality.nature": 2,
+        // Com o retag (item 72a), alguns subtemas ficaram com menos de 6 fotos próprias; a rodada 8b completou os que são
+        // o assunto principal de uma meta comum (`FotosDaMetaTests`). Estes têm 5 e sempre entram com outros.
+        let five: Set<String> = [
+            "finances.investing", "health_body.energy", "leisure.friends", "leisure.outdoors", "leisure.photography",
+            "love.couple", "personal_growth.skills", "spirituality.meditation",
         ]
         let catalog = pack.catalog(fallback: SubthemeCatalog([:])).photosBySubtheme // com os empréstimos
         var poucas: [String] = []
         for sub in ImageSubthemes.all {
             let count = (catalog[sub.id] ?? []).count
-            if count < (fewUntilRound8[sub.id] ?? 6) { poucas.append("\(sub.id): \(count)") }
+            if count < (five.contains(sub.id) ? 5 : 6) { poucas.append("\(sub.id): \(count)") }
         }
         XCTAssertEqual(poucas, [], "subtemas com menos fotos que o mínimo")
         XCTAssertEqual(Set(pack.items.map(\.area)), Set(LifeArea.allCases.map(\.rawValue)), "as 11 áreas")
@@ -112,10 +113,12 @@ final class PacoteRealTests: XCTestCase {
                 XCTAssertTrue(ids.allSatisfy { PhotoSource(photoID: $0) != .placeholder }, "\(area.rawValue): gradiente")
                 XCTAssertEqual(Set(ids).count, ids.count, "\(area.rawValue): foto repetida")
                 XCTAssertTrue(board.photos.contains { $0.area == area }, "\(area.rawValue): sem foto da área")
-                // Item 72a: um subtema vazio usa as fotos emprestadas de outro (ImageSubthemes.standIns).
+                // Um subtema vazio usa as fotos emprestadas de outro (ImageSubthemes.standIns), e o assunto da meta pode estar
+                // em outra área do pacote (rodada 8b).
+                let subject = AreaBoards.subthemes(area: area, goals: [DemoContent.areaGoal(area, language: language)])
                 XCTAssertTrue(board.photos.allSatisfy { photo in
                     guard let real = pack.item(photoID: photo.id) else { return false }
-                    if real.area == photo.area.rawValue { return true }
+                    if real.area == photo.area.rawValue || subject.contains(real.subthemeID) || real.lugar != nil { return true }
                     return ImageSubthemes.standIns.contains { id, sources in
                         ImageSubthemes.subtheme(id: id)?.area == photo.area && sources.contains(real.subthemeID)
                     }

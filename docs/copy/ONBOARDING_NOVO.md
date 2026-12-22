@@ -2,6 +2,8 @@
 
 Redator, 21/12/2026. Refeito na ordem do item 59 de `pedidos/PROGRAMADOR.md`. Substitui o rascunho de 19/12. **Só a estrutura** do app de referência serviu de molde: nenhum texto, nome ou arte dele foi usado.
 
+> **Ordem no app desde 23/12/2026 (rodada 8b, decisão 54):** boas-vindas, áreas, fé, sonho, hoje, respiro, o que já usou, por que não deu, seu plano, compromisso, **fotos** (uma tela para escolher entre as dela e as do Lumea, e outra com o álbum), montando, demonstração, resultado, oferta, parabéns e o que vem a seguir. "Some outras áreas ao seu ano" saiu. Os textos novos das fotos estão em `App/scripts/traducoes.py`, no bloco "Rodada 8b".
+
 Regras seguidas:
 - **Nenhuma estatística, número do mundo ou promessa de resultado.** O respiro (tela 5) fala só do que a pessoa acabou de fazer.
 - **Telas de permissão (16a, 16b):** uma linha do ganho e "Continuar". **Nunca** dizer em que tocar no aviso do iPhone (5.1.1(iv)). Recusar segue em frente.

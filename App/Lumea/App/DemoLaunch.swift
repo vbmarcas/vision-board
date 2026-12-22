@@ -14,18 +14,19 @@ enum DemoScreen: String, CaseIterable {
     case breath = "onb-05-respiro"
     case tried = "onb-06-ja-tentou"
     case whyNot = "onb-06b-por-que-nao-deu"
-    case photos = "onb-07-suas-fotos"
-    case building = "onb-08-montando"
-    case lockDemo = "onb-09-demonstracao"
-    case firstStep = "onb-10-primeiro-passo"
-    case moreDreams = "onb-11-mais-sonhos"
-    case commitment = "onb-12-compromisso"
-    case result = "onb-13-resultado"
+    // Rodada 8b: as perguntas primeiro; as fotos num pedido só, no fim.
+    case firstStep = "onb-07-seu-plano"
+    case commitment = "onb-08-compromisso"
+    case photos = "onb-09-fotos"
+    case myPhotos = "onb-09b-seu-album"
+    case building = "onb-10-montando"
+    case lockDemo = "onb-11-demonstracao"
+    case result = "onb-12-resultado"
     case paywall = "09-assinatura"
     case paywallNoReminders = "09-assinatura-sem-lembretes"
-    case congrats = "onb-15-parabens"
-    case nextSteps = "onb-16-a-seguir"
-    /// As duas telas de permissão do passo 16 (desenho do aviso, uma linha e "Continuar").
+    case congrats = "onb-14-parabens"
+    case nextSteps = "onb-15-a-seguir"
+    /// As duas telas de permissão do passo 15 (desenho do aviso, uma linha e "Continuar").
     case photosAccess = "07-acesso-fotos"
     case reminder = "08-lembrete"
     case boards = "10-murais"
@@ -74,8 +75,6 @@ enum DemoScreen: String, CaseIterable {
     case step1 = "35-passo-1"
     case step2 = "35-passo-2"
     case step3 = "35-passo-3"
-    case step4 = "35-passo-4"
-    case step5 = "35-passo-5"
 
     /// A tela do onboarding que este nome abre, ou `nil` fora do onboarding.
     var onboardingScreen: OnboardingScreen? {
@@ -88,12 +87,12 @@ enum DemoScreen: String, CaseIterable {
         case .breath: .breath
         case .tried: .tried
         case .whyNot: .whyNot
+        case .firstStep: .firstStep
+        case .commitment: .commitment
         case .photos: .photos
+        case .myPhotos: .myPhotos
         case .building: .building
         case .lockDemo: .demo
-        case .firstStep: .firstStep
-        case .moreDreams: .moreDreams
-        case .commitment: .commitment
         case .result: .result
         case .paywall, .paywallNoReminders: .offer
         case .congrats: .congrats
@@ -102,7 +101,7 @@ enum DemoScreen: String, CaseIterable {
         }
     }
 
-    /// A tela do passo a passo das fotos 35-passo-N (0 a 4).
+    /// A tela do passo a passo das fotos 35-passo-N (0 a 2).
     var stepIndex: Int? {
         guard rawValue.hasPrefix("35-passo-"), let n = Int(rawValue.dropFirst("35-passo-".count)) else { return nil }
         return n - 1

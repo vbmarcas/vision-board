@@ -91,16 +91,6 @@
         }
       }
     },
-    "%lld de %lld escolhidas": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld of %lld chosen"
-          }
-        }
-      }
-    },
     "%lld de %lld hoje": {
       "localizations": {
         "en": {
@@ -187,6 +177,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld photos from the album %@. The ones for %@ go into your first board."
+          }
+        }
+      }
+    },
+    "%lld fotos escolhidas.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld photos chosen."
           }
         }
       }
@@ -377,6 +377,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "1 photo from the album %@. It goes into your first board."
+          }
+        }
+      }
+    },
+    "1 foto escolhida.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 photo chosen."
           }
         }
       }
@@ -627,16 +637,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Open"
-          }
-        }
-      }
-    },
-    "Abra cada imagem, toque em ⋯ e em “Baixar imagem”.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open each image, tap ⋯ and “Download image”."
           }
         }
       }
@@ -991,6 +991,16 @@
         }
       }
     },
+    "As fotos dos seus murais": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The photos on your boards"
+          }
+        }
+      }
+    },
     "As fotos já importadas continuam no app. Tire cada uma em Suas fotos.": {
       "localizations": {
         "en": {
@@ -1097,16 +1107,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Up to 2 words, shown in Today and in widgets"
-          }
-        }
-      }
-    },
-    "Até 9 fotos.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Up to 9 photos."
           }
         }
       }
@@ -1511,22 +1511,22 @@
         }
       }
     },
-    "Crie o álbum Vision Board e junte fotos suas, da família e de viagens.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Create a Vision Board album and add photos of you, your family and your trips."
-          }
-        }
-      }
-    },
     "Crie sua primeira meta e o app monta o plano.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Create your first goal and the app builds the plan."
+          }
+        }
+      }
+    },
+    "Crie um álbum no Fotos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create an album in Photos"
           }
         }
       }
@@ -1741,6 +1741,16 @@
         }
       }
     },
+    "Dá para mudar depois em Você, em Suas fotos.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can change this later in You, under Your photos."
+          }
+        }
+      }
+    },
     "Dá para mudar depois em Você.": {
       "localizations": {
         "en": {
@@ -1791,12 +1801,12 @@
         }
       }
     },
-    "Elas viram os murais da sua tela de bloqueio, que mudam todo dia para você lembrar do que quer. As fotos ficam só no seu iPhone.": {
+    "Ele entra inteiro, de uma vez, e o app separa as fotos por área.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "They become the boards on your Lock Screen, changing every day so you remember what you want. Your photos stay only on your iPhone."
+            "value": "It comes in whole, all at once, and the app sorts the photos by area."
           }
         }
       }
@@ -1917,6 +1927,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pick the %@ album"
+          }
+        }
+      }
+    },
+    "Escolha o álbum no %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pick the album in %@"
           }
         }
       }
@@ -2197,6 +2217,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "This is your board, with your photos."
+          }
+        }
+      }
+    },
+    "Este é o seu primeiro mural.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is your first board."
           }
         }
       }
@@ -2651,16 +2681,6 @@
         }
       }
     },
-    "Importe no %@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Import into %@"
-          }
-        }
-      }
-    },
     "Incluir as do %@": {
       "localizations": {
         "en": {
@@ -2701,12 +2721,12 @@
         }
       }
     },
-    "Juntando suas fotos e uma frase para você.": {
+    "Juntando as fotos e uma frase para você.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Putting together your photos and a phrase for you."
+            "value": "Putting together the photos and a phrase for you."
           }
         }
       }
@@ -2721,12 +2741,22 @@
         }
       }
     },
-    "Já tem as imagens num .zip? No app Arquivos, toque no .zip, selecione tudo e escolha “Salvar imagens”.": {
+    "Junte suas inspirações": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Already have the images in a .zip? In the Files app, tap the .zip, select all and choose “Save Images”."
+            "value": "Gather your inspiration"
+          }
+        }
+      }
+    },
+    "Já prontas, escolhidas pelo assunto do seu sonho.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ready to use, chosen to match your dream."
           }
         }
       }
@@ -3261,16 +3291,6 @@
         }
       }
     },
-    "Mural de exemplo com as suas fotos e a frase de hoje.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sample board with your photos and today's phrase."
-          }
-        }
-      }
-    },
     "Mural de hoje": {
       "localizations": {
         "en": {
@@ -3347,16 +3367,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "In the Automation tab, tap “New Automation” and “Time of Day”."
-          }
-        }
-      }
-    },
-    "Na tela de bloqueio": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "On your Lock Screen"
           }
         }
       }
@@ -3461,6 +3471,16 @@
         }
       }
     },
+    "Nenhuma foto nova entrou. Confira a conexão ou escolha outro álbum.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No new photos came in. Check your connection or choose another album."
+          }
+        }
+      }
+    },
     "Nenhuma meta ainda": {
       "localizations": {
         "en": {
@@ -3497,6 +3517,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "In %@, your photos become boards tied to your goals and show up every day."
+          }
+        }
+      }
+    },
+    "No Pinterest, abra a imagem, toque em ••• no alto e em “Baixar imagem”.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On Pinterest, open the image, tap ••• at the top, then “Download image”."
+          }
+        }
+      }
+    },
+    "No app Fotos, toque em Coleções, em Álbuns, em + e em “Novo Álbum”. Dê um nome e adicione as imagens.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In the Photos app, tap Collections, Albums, +, then “New Album”. Name it and add the images."
           }
         }
       }
@@ -3871,6 +3911,16 @@
         }
       }
     },
+    "Os murais aparecem na tela de bloqueio e mudam todo dia. Escolha de onde vêm as fotos.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your boards show on your Lock Screen and change every day. Choose where the photos come from."
+          }
+        }
+      }
+    },
     "Os murais misturam as fotos do app com as suas.": {
       "localizations": {
         "en": {
@@ -3961,16 +4011,6 @@
         }
       }
     },
-    "Para o seu iPhone": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "To your iPhone"
-          }
-        }
-      }
-    },
     "Para parar, cancele antes do fim do teste, nos Ajustes do iPhone": {
       "localizations": {
         "en": {
@@ -4041,12 +4081,12 @@
         }
       }
     },
-    "Passo %lld de 5": {
+    "Passo %lld de 3": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Step %lld of 5"
+            "value": "Step %lld of 3"
           }
         }
       }
@@ -4067,16 +4107,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Today's step: %@"
-          }
-        }
-      }
-    },
-    "Pasta no Pinterest": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Folder on Pinterest"
           }
         }
       }
@@ -4141,22 +4171,22 @@
         }
       }
     },
+    "Pode chamar de Vision Board.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can call it Vision Board."
+          }
+        }
+      }
+    },
     "Pode sair desta tela. Continuamos em segundo plano.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "You can leave this screen. We keep going in the background."
-          }
-        }
-      }
-    },
-    "Por enquanto, só essas": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Just these for now"
           }
         }
       }
@@ -4421,16 +4451,6 @@
         }
       }
     },
-    "Salve as imagens que tocam você numa pasta chamada Vision Board.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Save the images that move you in a folder called Vision Board."
-          }
-        }
-      }
-    },
     "Salvo": {
       "localizations": {
         "en": {
@@ -4447,16 +4467,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Health"
-          }
-        }
-      }
-    },
-    "Se você já separou um álbum de sonhos, ele entra inteiro.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "If you already set aside a dream album, it comes in whole."
           }
         }
       }
@@ -4781,6 +4791,16 @@
         }
       }
     },
+    "Seu primeiro mural, com a frase de hoje.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your first board, with today's phrase."
+          }
+        }
+      }
+    },
     "Seu primeiro passo": {
       "localizations": {
         "en": {
@@ -4831,16 +4851,6 @@
         }
       }
     },
-    "Seus murais trocam sozinhos. Veja o passo a passo da tela de bloqueio.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your boards change on their own. See the Lock Screen steps."
-          }
-        }
-      }
-    },
     "Seus murais trocando sozinhos.": {
       "localizations": {
         "en": {
@@ -4877,16 +4887,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Synced"
-          }
-        }
-      }
-    },
-    "Some outras áreas ao seu ano": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Add other areas to your year"
           }
         }
       }
@@ -5037,6 +5037,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Only peace, nature and gratitude"
+          }
+        }
+      }
+    },
+    "Também vale um print ou uma foto que você já tem.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A screenshot or a photo you already have works too."
           }
         }
       }
@@ -5371,16 +5381,6 @@
         }
       }
     },
-    "Toque em “Importar um álbum”, escolha o Vision Board e confira as áreas.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tap “Import an album”, choose Vision Board and check the areas."
-          }
-        }
-      }
-    },
     "Toque no mural para ver.": {
       "localizations": {
         "en": {
@@ -5421,12 +5421,12 @@
         }
       }
     },
-    "Traga as fotos dos seus sonhos": {
+    "Traga o seu álbum": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bring the photos of your dreams"
+            "value": "Bring in your album"
           }
         }
       }
@@ -5731,12 +5731,22 @@
         }
       }
     },
-    "Usamos as fotos do %@ por enquanto.": {
+    "Usar as fotos do %@": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "We'll use %@'s photos for now."
+            "value": "Use %@’s photos"
+          }
+        }
+      }
+    },
+    "Usar as minhas fotos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use my photos"
           }
         }
       }
@@ -5881,16 +5891,6 @@
         }
       }
     },
-    "Ver o passo a passo da tela de bloqueio": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "See the Lock Screen steps"
-          }
-        }
-      }
-    },
     "Ver planos": {
       "localizations": {
         "en": {
@@ -6007,6 +6007,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "You don't have active goals yet."
+          }
+        }
+      }
+    },
+    "Você escolhe um álbum, e ele entra inteiro. As fotos ficam só no seu iPhone.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You pick an album, and it comes in whole. The photos stay on your iPhone."
           }
         }
       }
@@ -6247,16 +6257,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Album linked: %@ · %lld photos"
-          }
-        }
-      }
-    },
-    "Álbum no Fotos": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Album in Photos"
           }
         }
       }

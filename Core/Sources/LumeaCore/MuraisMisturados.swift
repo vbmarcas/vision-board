@@ -105,32 +105,51 @@ public enum BoardGeneration {
         for area in request.areas where !areas.contains(area) { areas.append(area) }
         var random = SeededRandom(seed: request.seed)
 
-        // Fotos de cada área: as dela (as fora de mural primeiro, sorteadas) e as do pacote.
+        // Fotos de cada área: as dela (as fora de mural primeiro, sorteadas, as do assunto da meta na frente) e as do pacote.
         let inBoards = Set(request.existingBoards.flatMap { $0.photos.map(\.id) })
         var mineFresh: [LifeArea: [String]] = [:]
         var mineUsed: [LifeArea: [String]] = [:]
-        var pack: [LifeArea: [String]] = [:]
+        var fits: [LifeArea: (groups: [GoalPhotoGroup], rest: [String])] = [:]
         for area in areas {
-            let catalog = AreaBoards.catalog(area: area, goals: request.goals, source: request.source)
-            let ids = catalog.photos(in: area).map(\.id)
-            let mine = ids.filter { PhotoSource(photoID: $0).isUser }
-            mineFresh[area] = random.shuffled(mine.filter { !inBoards.contains($0) })
-            mineUsed[area] = random.shuffled(mine.filter { inBoards.contains($0) })
-            // O pacote: os subtemas da meta primeiro (a ordem de `AreaBoards.catalog`), sorteados dentro de cada grupo.
-            let others = ids.filter { !PhotoSource(photoID: $0).isUser }
-            let preferred = Set(AreaBoards.subthemes(area: area, goals: request.goals)
-                .flatMap { request.source.photosBySubtheme[$0] ?? [] })
-            let top = others.filter { preferred.contains($0) }, rest = others.filter { !preferred.contains($0) }
-            pack[area] = random.shuffled(top.filter { !inBoards.contains($0) }) + random.shuffled(rest.filter { !inBoards.contains($0) })
-                + random.shuffled(top.filter { inBoards.contains($0) }) + random.shuffled(rest.filter { inBoards.contains($0) })
+            var seen = Set<String>()
+            let mine = (request.source.userPhotosByArea[area] ?? []).filter { seen.insert($0).inserted }
+            func ordered(_ ids: [String]) -> [String] {
+                AreaBoards.matchingFirst(random.shuffled(ids), area: area, goals: request.goals, source: request.source)
+            }
+            mineFresh[area] = ordered(mine.filter { !inBoards.contains($0) })
+            mineUsed[area] = ordered(mine.filter { inBoards.contains($0) })
+            fits[area] = AreaBoards.packPhotos(area: area, goals: request.goals, source: request.source)
         }
-        let usable = areas.filter { !(mineFresh[$0] ?? []).isEmpty || !(mineUsed[$0] ?? []).isEmpty || !(pack[$0] ?? []).isEmpty }
+        func hasPack(_ area: LifeArea) -> Bool { fits[area].map { !$0.groups.isEmpty || !$0.rest.isEmpty } ?? false }
+        let usable = areas.filter { !(mineFresh[$0] ?? []).isEmpty || !(mineUsed[$0] ?? []).isEmpty || hasPack($0) }
         let without = areas.filter { !usable.contains($0) }
         guard !usable.isEmpty else { return Outcome(boards: [], areasWithoutPhotos: without) }
 
         // Quantos murais e de que formato.
         let layouts = plannedLayouts(request, areas: usable, mineFresh: mineFresh, mineUsed: mineUsed)
         let groups = areaGroups(usable, boards: layouts.count)
+
+        // O pacote (rodada 8b): só as do assunto das metas, espalhadas pelo peso entre os murais novos; as que ainda não
+        // estão em mural primeiro. O resto da área (`rest`) fica para quando elas não enchem o mural.
+        var pack: [LifeArea: [String]] = [:]
+        var rest: [LifeArea: [String]] = [:]
+        let slotsPerArea = (layouts.reduce(0) { $0 + $1.photoCount } + usable.count - 1) / usable.count
+        for area in usable {
+            guard let fit = fits[area] else { continue }
+            func sorted(_ keep: (String) -> Bool) -> [String] {
+                GoalPhotos.sequence(fit.groups.map { group in
+                    GoalPhotoGroup(key: group.key, weight: group.weight, photos: random.shuffled(group.photos.filter(keep)))
+                }, slots: slotsPerArea)
+            }
+            let others = random.shuffled(fit.rest.filter { !inBoards.contains($0) })
+                + random.shuffled(fit.rest.filter { inBoards.contains($0) })
+            if fit.groups.isEmpty {
+                pack[area] = others
+            } else {
+                pack[area] = sorted { !inBoards.contains($0) } + sorted { inBoards.contains($0) }
+                rest[area] = others
+            }
+        }
 
         var usedNow: [String: Int] = [:]          // fotos dela já postas nos murais novos
         var packNow = Set<String>()                // fotos do pacote já postas nos murais novos
@@ -165,6 +184,8 @@ public enum BoardGeneration {
                     (pack[area] ?? []).filter { !packNow.contains($0) },
                     ((mineFresh[area] ?? []) + (mineUsed[area] ?? [])).sorted { (usedNow[$0] ?? 0) < (usedNow[$1] ?? 0) },
                     pack[area] ?? [],
+                    (rest[area] ?? []).filter { !packNow.contains($0) },
+                    rest[area] ?? [],
                 ]
                 for list in lists {
                     if let id = list.first(where: { !inThis.contains($0) }) { return PhotoRef(id: id, area: area) }
@@ -176,7 +197,8 @@ public enum BoardGeneration {
                 // Item 64: as fotos dela, área por área na ordem; depois o pacote, na mesma ordem.
                 let order = groups[0]
                 var flat: [PhotoRef] = []
-                let sources: [(LifeArea) -> [String]] = [{ mineFresh[$0] ?? [] }, { mineUsed[$0] ?? [] }, { pack[$0] ?? [] }]
+                let sources: [(LifeArea) -> [String]] = [{ mineFresh[$0] ?? [] }, { mineUsed[$0] ?? [] }, { pack[$0] ?? [] },
+                                                         { rest[$0] ?? [] }]
                 for source in sources {
                     for area in order {
                         for id in source(area) where flat.count < layout.photoCount && !inThis.contains(id) {
@@ -317,10 +339,10 @@ public enum BoardGeneration {
 extension AreaBoards {
     /// O catálogo de um mural de várias áreas: o de cada área junto (só essas áreas).
     public static func catalog(areas: [LifeArea], goals: [Goal], source: SubthemeCatalog,
-                               library: PersonalizationLibrary = .bundled) -> PhotoCatalog {
+                               library: PersonalizationLibrary = .bundled, withRest: Bool = false) -> PhotoCatalog {
         var map: [LifeArea: [String]] = [:]
         for area in areas {
-            let one = catalog(area: area, goals: goals, source: source, library: library)
+            let one = catalog(area: area, goals: goals, source: source, library: library, withRest: withRest)
             if let ids = one.photosByArea[area], !ids.isEmpty { map[area] = ids }
         }
         return PhotoCatalog(map, repeatsToFill: source.repeatsToFill)

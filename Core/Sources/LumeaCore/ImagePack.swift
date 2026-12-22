@@ -39,9 +39,14 @@ public struct ImagePackItem: Codable, Sendable, Equatable, Identifiable {
     public var pagina: String?
     public var licenca: String?
     public var numeroNoPiloto: String?
+    /// O lugar reconhecível na foto (rodada 8b): um id de `lugares.json`, `neve` ou `aurora`. `nil`: nenhum.
+    public var lugar: String?
+    /// Outros subtemas em que a foto também serve (rodada 8b): a estrada é "Liberdade" e também "Carro".
+    public var tambem: [String]?
 
     public init(id: String, area: String, subtema: String, arquivo: String, fonte: String? = nil, autor: String? = nil,
-                pagina: String? = nil, licenca: String? = nil, numeroNoPiloto: String? = nil) {
+                pagina: String? = nil, licenca: String? = nil, numeroNoPiloto: String? = nil, lugar: String? = nil,
+                tambem: [String]? = nil) {
         self.id = id
         self.area = area
         self.subtema = subtema
@@ -51,6 +56,8 @@ public struct ImagePackItem: Codable, Sendable, Equatable, Identifiable {
         self.pagina = pagina
         self.licenca = licenca
         self.numeroNoPiloto = numeroNoPiloto
+        self.lugar = lugar
+        self.tambem = tambem
     }
 
     /// Id completo do subtema (`health_body.food`). Aceita o subtema curto ou já completo.
@@ -110,9 +117,10 @@ public struct ImagePack: Sendable, Equatable {
 
     public func item(photoID: String) -> ImagePackItem? { byPhotoID[photoID] }
 
-    /// Ids das fotos do subtema, na ordem do manifest.
+    /// Ids das fotos do subtema, na ordem do manifest; depois, as de outros subtemas que também servem (`tambem`).
     public func photoIDs(subtheme: String) -> [String] {
         items.filter { $0.subthemeID == subtheme }.map(\.photoID)
+            + items.filter { $0.subthemeID != subtheme && ($0.tambem ?? []).contains(subtheme) }.map(\.photoID)
     }
 
     /// O catálogo por subtema que o motor usa: as fotos do pacote onde houver; onde não houver,
@@ -126,7 +134,8 @@ public struct ImagePack: Sendable, Equatable {
             let borrows = (ImageSubthemes.standIns[sub.id] ?? []).contains { !photoIDs(subtheme: $0).isEmpty }
             map[sub.id] = !pack.isEmpty ? pack : borrows ? [] : (fallback.photosBySubtheme[sub.id] ?? [])
         }
-        return SubthemeCatalog(map, userPhotosByArea: fallback.userPhotosByArea)
+        let places = Dictionary(items.compactMap { item in item.lugar.map { (item.photoID, $0) } }, uniquingKeysWith: { a, _ in a })
+        return SubthemeCatalog(map, userPhotosByArea: fallback.userPhotosByArea, places: places)
     }
 
     /// A lista dos créditos: na ordem das áreas, dos subtemas e do manifest.
@@ -265,6 +274,13 @@ extension Array where Element == UserPhoto {
 }
 
 extension Array where Element == UserPhoto {
+    /// O subtema de cada foto dela, quando o motor soube dizer.
+    public func subthemesByPhotoID() -> [String: String] {
+        Dictionary(compactMap { photo in photo.subthemeID.map { (photo.photoID, $0) } }, uniquingKeysWith: { a, _ in a })
+    }
+}
+
+extension Array where Element == UserPhoto {
     /// Uma por imagem (item 71): a mesma imagem trazida 2 vezes, com ids diferentes (o mesmo `sourceHash`), conta
     /// uma vez só, a primeira. Assim ela nunca aparece 2 vezes no mesmo mural.
     public var distinctImages: [UserPhoto] {
@@ -279,7 +295,8 @@ extension Array where Element == UserPhoto {
 extension SubthemeCatalog {
     /// O mesmo catálogo com as fotos da pessoa por área (as "Sem área" ficam de fora).
     public func withUserPhotos(_ photos: [UserPhoto]) -> SubthemeCatalog {
-        SubthemeCatalog(photosBySubtheme, userPhotosByArea: photos.photoIDsByArea(), faithChoice: faithChoice)
+        SubthemeCatalog(photosBySubtheme, userPhotosByArea: photos.photoIDsByArea(), faithChoice: faithChoice, places: places,
+                        userPhotoSubthemes: photos.subthemesByPhotoID())
     }
 }
 

@@ -1,5 +1,6 @@
 // Dicionário de palavras por área e subtema, para o texto escrito nas imagens (rodada 7a, item 54.1).
 // Primeira versão do Programador, revisada pelo Redator em 21/12/2026: tiradas as palavras ambíguas e acrescentadas as comuns em frases de Pinterest.
+// Em 22/12/2026 (rodada 8b, Gerente) entraram 13 subtemas (academia, carro, bebê...), com palavras que já estavam em outros da mesma área.
 // Em 21/12/2026 (R22.1) entrou a área "studies" (Estudos) e saíram de Carreira e Desenvolvimento pessoal as palavras que passaram para ela.
 // Regras: minúsculo e sem acento; "*" no fim vale como começo de palavra; expressão com espaço vale inteira.
 // Evite palavras curtas que aparecem em qualquer frase ("time", "free", "show", "light").
@@ -73,14 +74,9 @@ enum PalavrasDasAreas {
         {
           "id": "health_body.movement",
           "pt": [
-            "treino*",
-            "treinar",
-            "academia",
-            "malhar",
             "corrida",
             "correr",
             "exercicio*",
-            "musculacao",
             "pilates",
             "suor",
             "maratona",
@@ -89,22 +85,14 @@ enum PalavrasDasAreas {
             "emagrec*"
           ],
           "en": [
-            "workout*",
-            "training",
-            "gym",
-            "fitness",
             "running",
             "exercise*",
-            "strength",
             "sweat",
             "cardio",
-            "squat*",
             "marathon",
             "walking",
             "pilates",
-            "weight loss",
-            "gym girl",
-            "lift*"
+            "weight loss"
           ]
         },
         {
@@ -127,14 +115,50 @@ enum PalavrasDasAreas {
         {
           "id": "health_body.energy",
           "pt": [
+            "saude mental",
+            "terapia"
+          ],
+          "en": [
+            "mental health",
+            "therapy"
+          ]
+        },
+        {
+          "id": "health_body.gym",
+          "pt": [
+            "treino*",
+            "treinar",
+            "academia",
+            "malhar",
+            "musculacao",
+            "halter*",
+            "ganhar massa"
+          ],
+          "en": [
+            "workout*",
+            "training",
+            "gym",
+            "fitness",
+            "strength",
+            "squat*",
+            "gym girl",
+            "lift*",
+            "dumbbell*",
+            "deadlift*"
+          ]
+        },
+        {
+          "id": "health_body.selfcare",
+          "pt": [
             "autocuidado",
             "skincare",
             "pele",
             "cuidar de mim",
             "spa",
-            "saude mental",
-            "terapia",
-            "cuidado comigo"
+            "cuidado comigo",
+            "cabelo*",
+            "unhas",
+            "beleza"
           ],
           "en": [
             "self care",
@@ -142,10 +166,11 @@ enum PalavrasDasAreas {
             "skincare",
             "skin",
             "spa",
-            "mental health",
-            "therapy",
             "glow up",
-            "self care sunday"
+            "self care sunday",
+            "hair care",
+            "nails",
+            "beauty routine"
           ]
         }
       ]
@@ -264,6 +289,24 @@ enum PalavrasDasAreas {
             "sales",
             "profit"
           ]
+        },
+        {
+          "id": "finances.car",
+          "pt": [
+            "meu carro",
+            "carro novo",
+            "carro dos sonhos",
+            "primeiro carro",
+            "minha moto",
+            "cnh"
+          ],
+          "en": [
+            "dream car",
+            "new car",
+            "first car",
+            "my car",
+            "motorcycle*"
+          ]
         }
       ]
     },
@@ -287,31 +330,18 @@ enum PalavrasDasAreas {
         {
           "id": "career.workspace",
           "pt": [
-            "escritorio",
             "produtiv*",
             "home office",
             "foco no trabalho",
-            "carreira dos sonhos",
-            "emprego dos sonhos",
-            "novo emprego",
-            "freelanc*",
-            "curriculo",
-            "entrevista de emprego"
+            "freelanc*"
           ],
           "en": [
-            "office",
             "productiv*",
             "hustle",
             "desk",
             "workspace",
             "work hard",
-            "dream job",
-            "new job",
             "freelanc*",
-            "resume",
-            "interview",
-            "networking",
-            "boss babe",
             "work from home"
           ]
         },
@@ -369,6 +399,43 @@ enum PalavrasDasAreas {
             "management",
             "manager",
             "colleague*"
+          ]
+        },
+        {
+          "id": "career.office",
+          "pt": [
+            "escritorio",
+            "carreira dos sonhos",
+            "emprego dos sonhos",
+            "novo emprego",
+            "curriculo",
+            "entrevista de emprego"
+          ],
+          "en": [
+            "office",
+            "dream job",
+            "new job",
+            "resume",
+            "interview",
+            "networking",
+            "boss babe"
+          ]
+        },
+        {
+          "id": "career.tech",
+          "pt": [
+            "programacao",
+            "programar",
+            "programador*",
+            "tecnologia",
+            "software"
+          ],
+          "en": [
+            "coding",
+            "programmer*",
+            "developer*",
+            "software",
+            "tech"
           ]
         }
       ]
@@ -656,12 +723,8 @@ enum PalavrasDasAreas {
           "pt": [
             "filho*",
             "filha*",
-            "bebe",
             "crianca*",
-            "maternidade",
-            "gravidez",
             "mae de",
-            "gravida",
             "filhos"
           ],
           "en": [
@@ -669,14 +732,9 @@ enum PalavrasDasAreas {
             "kids",
             "child",
             "children",
-            "baby",
-            "babies",
-            "motherhood",
-            "pregnan*",
             "son",
             "daughter",
-            "mom life",
-            "newborn"
+            "mom life"
           ]
         },
         {
@@ -734,6 +792,59 @@ enum PalavrasDasAreas {
             "father",
             "sister",
             "brother"
+          ]
+        },
+        {
+          "id": "family.baby",
+          "pt": [
+            "bebe",
+            "maternidade",
+            "gravidez",
+            "gravida",
+            "bebes",
+            "cha de bebe",
+            "recem nascido"
+          ],
+          "en": [
+            "baby",
+            "babies",
+            "motherhood",
+            "pregnan*",
+            "newborn",
+            "baby shower",
+            "mom to be"
+          ]
+        },
+        {
+          "id": "family.dogs",
+          "pt": [
+            "cachorr*",
+            "pet",
+            "filhote*",
+            "bicho de estimacao"
+          ],
+          "en": [
+            "dog",
+            "dogs",
+            "puppy",
+            "puppies",
+            "pet",
+            "pets",
+            "dog mom"
+          ]
+        },
+        {
+          "id": "family.cats",
+          "pt": [
+            "gatinho*",
+            "gatinha*",
+            "mae de gato"
+          ],
+          "en": [
+            "kitten*",
+            "cat",
+            "cats",
+            "cat mom"
           ]
         }
       ]
@@ -890,7 +1001,6 @@ enum PalavrasDasAreas {
             "casa propria",
             "casa dos sonhos",
             "apartamento",
-            "mudanca",
             "imovel",
             "minha casa"
           ],
@@ -965,6 +1075,21 @@ enum PalavrasDasAreas {
             "tidy",
             "cleaning",
             "minimalis*"
+          ]
+        },
+        {
+          "id": "home.renovation",
+          "pt": [
+            "mudanca",
+            "reforma*",
+            "casa nova",
+            "obra"
+          ],
+          "en": [
+            "renovat*",
+            "remodel*",
+            "moving day",
+            "makeover"
           ]
         }
       ]
@@ -1079,13 +1204,9 @@ enum PalavrasDasAreas {
           "pt": [
             "aventura*",
             "mochil*",
-            "passaporte",
-            "aviao",
             "explorar",
             "viagem dos sonhos",
             "destino*",
-            "aeroporto",
-            "mala pronta",
             "cruzeiro",
             "safari",
             "pousada",
@@ -1093,18 +1214,35 @@ enum PalavrasDasAreas {
           ],
           "en": [
             "adventure*",
-            "passport",
-            "flight",
             "backpack*",
             "dream destination",
             "destination*",
-            "airport",
-            "suitcase",
-            "luggage",
             "cruise",
             "safari",
             "road trip",
             "hotel"
+          ]
+        },
+        {
+          "id": "travel.abroad",
+          "pt": [
+            "passaporte",
+            "aviao",
+            "aeroporto",
+            "mala pronta",
+            "intercambio no exterior",
+            "morar fora",
+            "visto"
+          ],
+          "en": [
+            "passport",
+            "flight",
+            "airport",
+            "suitcase",
+            "luggage",
+            "study abroad",
+            "visa",
+            "plane"
           ]
         }
       ]
@@ -1228,11 +1366,8 @@ enum PalavrasDasAreas {
             "pintar",
             "pintura",
             "desenh*",
-            "fotografia",
             "escrever",
             "artesanato",
-            "danca",
-            "dancar",
             "ceramica",
             "bordado",
             "croche",
@@ -1248,11 +1383,8 @@ enum PalavrasDasAreas {
             "paint",
             "drawing",
             "draw",
-            "photography",
             "writing",
             "craft*",
-            "dance",
-            "dancing",
             "pottery",
             "ceramic*",
             "embroider*",
@@ -1332,6 +1464,51 @@ enum PalavrasDasAreas {
             "cycling",
             "skate*",
             "surf*"
+          ]
+        },
+        {
+          "id": "leisure.cooking",
+          "pt": [
+            "cozinhar",
+            "culinaria",
+            "confeitaria",
+            "receitas"
+          ],
+          "en": [
+            "cooking",
+            "baking",
+            "recipe*",
+            "homemade"
+          ]
+        },
+        {
+          "id": "leisure.dance",
+          "pt": [
+            "danca",
+            "dancar",
+            "bale",
+            "bailarina"
+          ],
+          "en": [
+            "dance",
+            "dancing",
+            "ballet",
+            "ballerina",
+            "dancer"
+          ]
+        },
+        {
+          "id": "leisure.photography",
+          "pt": [
+            "fotografia",
+            "fotografar",
+            "fotografo",
+            "fotografa"
+          ],
+          "en": [
+            "photography",
+            "photographer",
+            "camera"
           ]
         }
       ]

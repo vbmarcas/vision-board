@@ -18,23 +18,26 @@ struct AddPhotosFlow: ViewModifier {
     @Environment(AppModel.self) private var model
     @State private var picked: [PhotosPickerItem] = []
     @State private var batch: PhotoDraftBatch?
-    @State private var working = false
+    /// As fotos entrando, uma por vez (o seletor não tem limite desde a 8b).
+    @State private var importing: (done: Int, total: Int)?
     /// Todas as fotos escolhidas já estavam no app.
     @State private var allRepeated = false
 
     func body(content: Content) -> some View {
         content
-            .photosPicker(isPresented: $isPresented, selection: $picked, maxSelectionCount: 30,
-                          matching: .images, preferredItemEncoding: .compatible)
+            .photosPicker(isPresented: $isPresented, selection: $picked, matching: .images,
+                          preferredItemEncoding: .compatible)
             .onChange(of: picked) { _, items in
                 guard !items.isEmpty else { return }
                 picked = []
-                working = true
+                importing = (0, items.count)
                 let known = Set(model.snapshot.userPhotos.compactMap(\.sourceHash))
                 let examples = model.learnedExamples
                 Task {
-                    let result = await Self.prepare(items, known: known, examples: examples)
-                    working = false
+                    let result = await Self.prepare(items, known: known, examples: examples) { done, total in
+                        importing = (done, total)
+                    }
+                    importing = nil
                     if !result.drafts.isEmpty {
                         batch = PhotoDraftBatch(drafts: result.drafts, repeated: result.repeated)
                     } else if result.repeated > 0 {
@@ -43,11 +46,17 @@ struct AddPhotosFlow: ViewModifier {
                 }
             }
             .overlay {
-                if working {
-                    ProgressView()
-                        .controlSize(.large)
-                        .padding(28)
-                        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                if let importing {
+                    let done = importing.done, total = importing.total
+                    VStack(spacing: 12) {
+                        ProgressView(value: Double(done), total: Double(max(total, 1))).tint(Palette.accent)
+                        Text("Trazendo as fotos… \(done) de \(total)")
+                            .font(Typo.sans(13.5, .medium)).foregroundStyle(Palette.ink).monospacedDigit()
+                    }
+                    .frame(width: 220)
+                    .padding(24)
+                    .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                    .accessibilityElement(children: .combine)
                 }
             }
             .fullScreenCover(item: $batch) { batch in
@@ -61,13 +70,17 @@ struct AddPhotosFlow: ViewModifier {
     /// Cópia sem metadados e sugestão de área, uma foto por vez, fora da tela principal.
     /// A mesma foto escolhida de novo (mesmo arquivo) não entra outra vez.
     /// Rodada 7a, item 54: a área vem do motor em camadas (texto, o que ela já ensinou, SigLIP, Vision).
-    static func prepare(_ items: [PhotosPickerItem], known: Set<String>, examples: [LearnedExample] = []) async
+    /// `progress` recebe (feitas, total) a cada foto, como no álbum (`AlbumImporter.importNew`).
+    @MainActor
+    static func prepare(_ items: [PhotosPickerItem], known: Set<String>, examples: [LearnedExample] = [],
+                        progress: @escaping (Int, Int) -> Void = { _, _ in }) async
         -> (drafts: [PhotoDraft], repeated: Int)
     {
         var drafts: [PhotoDraft] = []
         var seen = known
         var repeated = 0
-        for item in items {
+        for (index, item) in items.enumerated() {
+            defer { progress(index + 1, items.count) }
             guard let data = try? await item.loadTransferable(type: Data.self) else { continue }
             let hash = UserPhotoFiles.contentHash(data)
             guard seen.insert(hash).inserted else { repeated += 1; continue }
@@ -91,7 +104,7 @@ extension View {
 
 // MARK: - Nos seus murais (item 71)
 
-/// "Nos seus murais": só as fotos dela ou as dela e as do Lumea. Aparece quando ela escolhe fotos (tela 7 do
+/// "Nos seus murais": só as fotos dela ou as dela e as do Lumea. Aparece quando ela escolhe fotos (tela 9b do
 /// onboarding, "Importar um álbum" e "Adicionar do iPhone"); continua editável em Suas fotos.
 struct BoardPhotosQuestion: View {
     @Binding var choice: BoardPhotoChoice

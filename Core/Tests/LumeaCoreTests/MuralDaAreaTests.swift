@@ -55,14 +55,16 @@ final class MuralDaAreaTests: XCTestCase {
         XCTAssertEqual(planB.compactMap(\.area), [.healthAndBody, .career, .healthAndBody])
     }
 
-    /// Dentro da área, o mural prefere o subtema da meta: estudo puxa `career.study`, não a mesa de trabalho.
+    /// O mural prefere o assunto da meta (rodada 8b: concurso puxa as fotos de prova, mesmo guardado em Carreira).
     func testDentroDaAreaPrefereOSubtemaDaMeta() {
         let study = Goal(area: .career, text: "Estudar para o concurso", priorityRank: 1)
         let subs = AreaBoards.subthemes(area: .career, goals: [study])
-        XCTAssertEqual(subs.first, "career.study")
+        XCTAssertEqual(subs, ["studies.exams", "studies.reading"])
         let catalog = AreaBoards.catalog(area: .career, goals: [study], source: packCatalog)
         let ids = catalog.photos(in: .career).map(\.id)
-        XCTAssertTrue(ids.prefix(4).allSatisfy { $0.hasPrefix("pack:career.study-") })
+        // 4 fotos por subtema aqui: as 8 do assunto e, para encher o mural de 9, o resto da área depois delas.
+        XCTAssertTrue(ids.prefix(8).allSatisfy { $0.hasPrefix("pack:studies.exams-") || $0.hasPrefix("pack:studies.reading-") })
+        XCTAssertTrue(ids.dropFirst(8).allSatisfy { area(of: $0) == .career })
         XCTAssertTrue(LifeArea.allCases.filter { $0 != .career }.allSatisfy { catalog.photos(in: $0).isEmpty })
     }
 

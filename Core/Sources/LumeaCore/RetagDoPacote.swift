@@ -40,6 +40,13 @@ public enum PackRetag {
         "finances.freedom-01": ("travel", "travel.beach"),
         "finances.freedom-02": ("travel", "travel.beach"),
         "finances.freedom-03": ("travel", "travel.beach"),
+        // Rodada 8b (decisão 54): as aquarelas saíram de "Novas habilidades". Um mural de inglês vinha com elas.
+        "personal_growth.skills-01": ("leisure", "leisure.creativity"),
+        "personal_growth.skills-02": ("leisure", "leisure.creativity"),
+        "personal_growth.skills-03": ("leisure", "leisure.creativity"),
+        "personal_growth.skills-04": ("leisure", "leisure.creativity"),
+        "personal_growth.skills-05": ("leisure", "leisure.creativity"),
+        "personal_growth.skills-06": ("leisure", "leisure.creativity"),
     ]
 
     /// Os itens do manifest com a área e o subtema novos.

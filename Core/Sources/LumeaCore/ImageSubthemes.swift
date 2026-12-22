@@ -23,15 +23,21 @@ public enum ImageSubthemes {
         s(.healthAndBody, "movement", "Atividade física", "Movement"),
         s(.healthAndBody, "rest", "Descanso e sono", "Rest and sleep"),
         s(.healthAndBody, "energy", "Bem-estar e energia", "Well-being and energy"),
+        // Rodada 8b (decisão 54): os assuntos das metas comuns que ainda não tinham foto própria.
+        s(.healthAndBody, "gym", "Academia e treino", "Gym and training"),
+        s(.healthAndBody, "selfcare", "Beleza e autocuidado", "Beauty and self-care"),
         s(.finances, "savings", "Reserva e organização", "Savings and order"),
         s(.finances, "investing", "Investimentos", "Investing"),
         s(.finances, "freedom", "Liberdade", "Freedom"),
         s(.finances, "business", "Negócio próprio", "Own business"),
+        s(.finances, "car", "Carro e moto", "Car and motorcycle"),
         s(.career, "workspace", "Espaço de trabalho", "Workspace"),
         s(.career, "stage", "Palco e reconhecimento", "Stage and recognition"),
         s(.career, "study", "Estudo e diploma", "Study and degree"),
         s(.career, "team", "Equipe e liderança", "Team and leadership"),
-        // Item 72a: os nomes do Redator (decisão 52). Até chegarem fotos próprias, usam as do pacote de leitura e estudo.
+        s(.career, "office", "Escritório e reuniões", "Office and meetings"),
+        s(.career, "tech", "Tecnologia", "Technology"),
+        // Item 72a: os nomes do Redator (decisão 52). Idiomas e provas ganharam fotos próprias na rodada 8b.
         s(.studies, "languages", "Idiomas", "Languages"),
         s(.studies, "reading", "Leitura", "Reading"),
         s(.studies, "course", "Curso e faculdade", "Course and college"),
@@ -44,6 +50,9 @@ public enum ImageSubthemes {
         s(.family, "gathering", "Família reunida", "Family together"),
         s(.family, "play", "Brincar", "Play"),
         s(.family, "care", "Cuidar de quem amamos", "Caring for loved ones"),
+        s(.family, "baby", "Bebê e gravidez", "Baby and pregnancy"),
+        s(.family, "dogs", "Cachorro", "Dogs"),
+        s(.family, "cats", "Gato", "Cats"),
         s(.spirituality, "meditation", "Meditação", "Meditation"),
         s(.spirituality, "nature", "Natureza e silêncio", "Nature and silence"),
         s(.spirituality, "gratitude", "Gratidão", "Gratitude"),
@@ -54,10 +63,12 @@ public enum ImageSubthemes {
         s(.home, "decor", "Decoração", "Decor"),
         s(.home, "garden", "Jardim", "Garden"),
         s(.home, "order", "Organização", "Tidy home"),
+        s(.home, "renovation", "Reforma e mudança", "Renovation and moving"),
         s(.travel, "beach", "Praia", "Beach"),
         s(.travel, "mountains", "Montanha", "Mountains"),
         s(.travel, "cities", "Cidades", "Cities"),
         s(.travel, "adventure", "Aventura", "Adventure"),
+        s(.travel, "abroad", "Passaporte, mala e avião", "Passport, suitcase and plane"),
         s(.personalGrowth, "reading", "Leitura", "Reading"),
         s(.personalGrowth, "discipline", "Rotina e disciplina", "Routine and discipline"),
         s(.personalGrowth, "skills", "Novas habilidades", "New skills"),
@@ -66,6 +77,9 @@ public enum ImageSubthemes {
         s(.leisure, "music", "Música", "Music"),
         s(.leisure, "friends", "Amigos", "Friends"),
         s(.leisure, "outdoors", "Ar livre", "Outdoors"),
+        s(.leisure, "cooking", "Cozinhar", "Cooking"),
+        s(.leisure, "dance", "Dança", "Dance"),
+        s(.leisure, "photography", "Fotografia", "Photography"),
     ]
 
     private static func s(_ area: LifeArea, _ id: String, _ pt: String, _ en: String) -> ImageSubtheme {
@@ -77,12 +91,11 @@ public enum ImageSubthemes {
     public static func subtheme(id: String) -> ImageSubtheme? { byID[id] }
 
     /// Item 72a: subtema sem foto própria usa as de outro subtema parecido, para nenhum mural cair no gradiente.
-    /// - Estudos · idiomas e provas: ainda sem fotos (rodada 8); usam as de leitura e de curso.
     /// - Carreira · estudo e Desenvolvimento pessoal · leitura: as fotos foram para Estudos (retag); usam as de lá.
-    /// - Estudos · leitura e curso: as de antes do retag, para um manifest antigo.
+    /// - Estudos: só para um manifest antigo. Nunca "Novas habilidades": eram aquarelas num mural de inglês (rodada 8b).
     /// O empréstimo só vale para o subtema vazio e some sozinho quando ele ganha fotos.
     public static let standIns: [String: [String]] = [
-        "studies.languages": ["studies.reading", "studies.course", "personal_growth.skills"],
+        "studies.languages": ["studies.reading"],
         "studies.exams": ["studies.course", "studies.reading"],
         "studies.reading": ["personal_growth.reading"],
         "studies.course": ["career.study"],
@@ -126,13 +139,20 @@ public struct SubthemeCatalog: Sendable, Equatable {
     public var repeatsToFill: Bool
     /// A resposta dela sobre imagens de fé (onboarding, tela 2b). `nil`: decide pelo texto das metas.
     public var faithChoice: Bool?
+    /// id da foto do pacote → lugar reconhecível nela (`PhotoPlaces`, rodada 8b).
+    public var places: [String: String]
+    /// id da foto dela → o subtema que o motor achou: as que combinam com a meta vêm primeiro (rodada 8b).
+    public var userPhotoSubthemes: [String: String]
 
     public init(_ photosBySubtheme: [String: [String]], userPhotosByArea: [LifeArea: [String]] = [:],
-                repeatsToFill: Bool = false, faithChoice: Bool? = nil) {
+                repeatsToFill: Bool = false, faithChoice: Bool? = nil, places: [String: String] = [:],
+                userPhotoSubthemes: [String: String] = [:]) {
         self.photosBySubtheme = ImageSubthemes.withStandIns(photosBySubtheme)
         self.userPhotosByArea = userPhotosByArea
         self.repeatsToFill = repeatsToFill
         self.faithChoice = faithChoice
+        self.places = places
+        self.userPhotoSubthemes = userPhotoSubthemes
     }
 
     /// Imagens de fé entram? A resposta dela vale mais que o texto das metas (rodada 7b, tela 2b).

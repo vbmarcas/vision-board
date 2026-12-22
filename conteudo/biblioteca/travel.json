@@ -12,7 +12,15 @@
         "peso": 2
       },
       {
+        "id": "travel.abroad",
+        "peso": 1
+      },
+      {
         "id": "travel.beach",
+        "peso": 1
+      },
+      {
+        "id": "travel.mountains",
         "peso": 1
       },
       {
@@ -154,11 +162,15 @@
           "peso": 2
         },
         {
-          "id": "travel.adventure",
-          "peso": 1
+          "id": "travel.abroad",
+          "peso": 2
         },
         {
           "id": "travel.beach",
+          "peso": 1
+        },
+        {
+          "id": "travel.adventure",
           "peso": 1
         }
       ],
@@ -319,15 +331,19 @@
       },
       "subtemas": [
         {
+          "id": "travel.abroad",
+          "peso": 2
+        },
+        {
           "id": "travel.cities",
           "peso": 1
         },
         {
-          "id": "travel.adventure",
+          "id": "travel.beach",
           "peso": 1
         },
         {
-          "id": "travel.beach",
+          "id": "travel.adventure",
           "peso": 1
         }
       ],
@@ -822,7 +838,7 @@
           "peso": 3
         },
         {
-          "id": "travel.adventure",
+          "id": "travel.abroad",
           "peso": 1
         }
       ],
@@ -993,7 +1009,7 @@
           "peso": 1
         },
         {
-          "id": "travel.cities",
+          "id": "travel.abroad",
           "peso": 1
         }
       ],
@@ -1151,11 +1167,15 @@
       },
       "subtemas": [
         {
+          "id": "family.play",
+          "peso": 2
+        },
+        {
           "id": "travel.beach",
           "peso": 2
         },
         {
-          "id": "travel.cities",
+          "id": "travel.abroad",
           "peso": 1
         },
         {
@@ -1309,11 +1329,11 @@
       },
       "subtemas": [
         {
-          "id": "travel.cities",
-          "peso": 2
+          "id": "travel.abroad",
+          "peso": 3
         },
         {
-          "id": "travel.adventure",
+          "id": "travel.cities",
           "peso": 2
         }
       ],

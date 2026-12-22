@@ -14,6 +14,8 @@ struct GenerateBoardsSheet: View {
     @Environment(\.dismiss) private var dismiss
     /// "Ver em Murais": quem abriu a folha mostra os murais criados (a aba Murais seleciona o 1º).
     var onSeeBoards: (([UUID]) -> Void)? = nil
+    /// Aberta de uma meta: na área dela, só ela diz o assunto das fotos (rodada 8b).
+    private let goal: Goal?
 
     enum Quantity: Hashable { case three, all }
     enum Format: Hashable { case automatic, four, six, nine }
@@ -33,8 +35,9 @@ struct GenerateBoardsSheet: View {
 
     enum Hint { case noGoals }
 
-    init(areas preset: [LifeArea] = [], onSeeBoards: (([UUID]) -> Void)? = nil) {
-        _areas = State(initialValue: preset)
+    init(areas preset: [LifeArea] = [], goal: Goal? = nil, onSeeBoards: (([UUID]) -> Void)? = nil) {
+        _areas = State(initialValue: goal.map { [$0.area] } ?? preset)
+        self.goal = goal
         self.onSeeBoards = onSeeBoards
     }
 
@@ -278,10 +281,11 @@ struct GenerateBoardsSheet: View {
     private func generate() {
         guard !model.isDemo, !chosen.isEmpty else { return }
         let areas = chosen
+        let goals = goal.map { main in model.snapshot.goals.filter { $0.area != main.area || $0.id == main.id } }
         creating = true
         Task {
             try? await Task.sleep(for: .milliseconds(600))
-            let result = model.generateBoards(areas: areas, count: count, layout: layout)
+            let result = model.generateBoards(areas: areas, count: count, layout: layout, goals: goals)
             creating = false
             created = result.ids
             withoutPhotos = result.areasWithoutPhotos

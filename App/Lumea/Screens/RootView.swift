@@ -43,11 +43,6 @@ struct MainView: View {
         self.scrollToEnd = scrollToEnd
     }
 
-    /// O passo a passo das fotos aparece sozinho uma vez, depois do primeiro mural (rodada 6, item 42).
-    @AppStorage("lumea.passoAPassoFotosSugerido") private var stepsSuggested = false
-    @State private var showSteps = false
-    @State private var importingAlbum = false
-
     var body: some View {
         ZStack(alignment: .bottom) {
             Group {
@@ -68,16 +63,8 @@ struct MainView: View {
         .onChange(of: model.requestedTab) { _, _ in takeRequestedTab() }
         .background(Palette.background.ignoresSafeArea())
         .keyboardOKBar()
-        .task {
-            guard !model.isDemo, !stepsSuggested, !model.snapshot.boards.isEmpty else { return }
-            stepsSuggested = true
-            try? await Task.sleep(nanoseconds: 800_000_000)
-            showSteps = true
-        }
-        .sheet(isPresented: $showSteps) {
-            PhotoStepsView(onImport: { importingAlbum = true }, suggestion: true).environment(model)
-        }
-        .albumImportFlow(isPresented: $importingAlbum)
+        // Rodada 8b (decisão 54): o guia das fotos não abre mais sozinho aqui. O onboarding já pergunta, uma vez só; quem
+        // ficou com as fotos do Lumea acha o guia em Você e em Suas fotos.
     }
 
     private func takeRequestedTab() {
@@ -94,8 +81,8 @@ struct DemoScreenView: View {
 
     var body: some View {
         switch screen {
-        case .welcome, .areas, .faith, .dream, .today, .breath, .tried, .whyNot, .photos, .building, .lockDemo,
-             .firstStep, .moreDreams, .commitment, .result, .paywall, .paywallNoReminders, .congrats, .nextSteps:
+        case .welcome, .areas, .faith, .dream, .today, .breath, .tried, .whyNot, .firstStep, .commitment, .photos,
+             .myPhotos, .building, .lockDemo, .result, .paywall, .paywallNoReminders, .congrats, .nextSteps:
             OnboardingFlow(progress: OnboardingDemo.progress(at: screen.onboardingScreen ?? .welcome))
         case .photosAccess: PermissionPrimer(kind: .photos, onContinue: {})  // botoes.py: só a foto 07
         case .reminder: PermissionPrimer(kind: .notifications, onContinue: {})  // botoes.py: só a foto 08
@@ -135,7 +122,7 @@ struct DemoScreenView: View {
             let drafts = model.demoUserPhotos
             PhotoReviewView(drafts: drafts, album: model.demoAlbums.first, selecting: true,
                             selected: Set([drafts[0].id, drafts[2].id]))
-        case .step1, .step2, .step3, .step4, .step5:
+        case .step1, .step2, .step3:
             PhotoStepsView(onImport: {}, start: screen.stepIndex ?? 0)  // botoes.py: só as fotos 35
         case .boardOpenNoAccess:
             if let board = model.todayBoard { BoardFullView(board: board, download: .refused) }

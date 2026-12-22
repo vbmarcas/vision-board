@@ -326,13 +326,33 @@ A numeração nunca reinicia. Decisão que muda é riscada e aponta para a nova.
 - **As sugestões de passos (itens 67 e 73) saem da espera da decisão 52**, como rodada 8a. São pedido dela, a pesquisa e o conteúdo das 11 áreas estão prontos, e ela está procurando por elas no app.
 - **Continuam esperando ela olhar o desenho:** as 4 abas novas, o Hoje, a grade de Murais, Você e as 12 áreas. As cerca de 70 fotos novas só são baixadas com o OK dela.
 
+## Decisão 54 · As fotos num pedido só, e o mural segue o assunto da meta (23/12/2026)
+
+- **Pedidos dela:**
+  - "não faz sentido a pessoa ter que adicionar 2 vezes [...] no final de preencher ali o quiz, ter essa questão ensinando sobre como anexar as próprias imagens ou usar a do sistema";
+  - "uma meta sobre idioma, e nos murais tá vindo fotos ali, nada a ver, tipo fotos de pinturas [...] pegue novas imagens no banco que a gente tem para fazer mais sentido ali para essas metas que são comuns, né, de idioma, de concurso, e veja o que mais que está faltando".
+- **Fotos no início (revisa as decisões 49 e 50):**
+  - as perguntas, o plano e o compromisso vêm primeiro; as fotos vêm no fim, logo antes de montar os murais;
+  - uma tela pergunta "Usar as minhas fotos" ou "Usar as fotos do Lumea"; com as dela, a tela seguinte ensina em 3 passos com desenho e traz o álbum inteiro;
+  - "uma a uma" não tem mais o limite de 9 (nem o de 30 em Suas fotos);
+  - o guia que abria sozinho depois do início saiu: era o segundo pedido;
+  - "Some outras áreas ao seu ano" saiu: repetia a tela das áreas, que já não tem teto.
+- **Mural pelo assunto da meta (`FotosDaMeta.swift`):**
+  - o assunto sai das palavras da meta, mesmo que ela esteja guardada em outra área;
+  - 13 assuntos novos com fotos próprias: academia, beleza, carro, escritório, tecnologia, bebê, cachorro, gato, reforma, passaporte e mala, cozinha, dança e fotografia. Idiomas e provas, que não tinham nenhuma, ganharam 12 cada;
+  - destino: quem escreve Japão vê Japão. Foto de um lugar nunca entra na meta de outro. Meta de idioma ganha fotos de onde ele é falado;
+  - os murais que já existem se consertam uma vez, ao abrir a versão nova. Favorito não muda.
+- **Fotos novas:** 257, do Pexels, com o pedido dela acima. O pacote foi de 252 para 509 (76 MB). Sem rosto reconhecível, sem marca e sem passaporte de outro país.
+- **Continuam esperando ela olhar o desenho:** as 4 abas, o Hoje, a grade de Murais, Você e as 12 áreas.
+
 ## Em aberto
+- Ensinar o modelo que separa as fotos dela (SigLIP) a reconhecer os assuntos novos: precisa baixar o modelo de novo neste PC (1,5 GB) e recalibrar com as 509 fotos.
 - Verificação em duas etapas no GitHub da Vanessa e na conta da Apple do namorado (ela adiou em 12/12/2026).
 - Ícone do app (hoje vazio): esboços para a Vanessa aprovar antes da loja.
 - Política de privacidade (rodada 5): endereço de verdade (hoje `example.com`), responsável, e-mail de contato e parágrafo da LGPD.
 - Voz e visualizações: ficam para a 1.1 (decisão 46).
 - Imagens de fé só quando a meta pede (leitura da 26; confirmar).
 - Nome definitivo (Lumea é de trabalho; busca no USPTO e em Singapura com a Vanessa).
-- Pacote de imagens: pronto, com 252 fotos nas 10 áreas (decisão 45).
+- Pacote de imagens: 509 fotos nas 11 áreas (decisões 45 e 54).
 - Onboarding novo no molde do Do It For: falta a análise, que só roda no Mac (ramo `mac-onboarding`). Depois, Redator e Programador fazem o do Lumea.
 - Confirmação por escrito do Pexels e do Unsplash para o uso em murais (opcional; a oferecer à Vanessa).

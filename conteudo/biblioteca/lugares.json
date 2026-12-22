@@ -3588,5 +3588,59 @@
       "pt-BR": "para a Chapada",
       "en": "to Chapada"
     }
+  },
+  {
+    "id": "porto-seguro",
+    "nomes": {
+      "pt-BR": [
+        "porto seguro",
+        "para porto seguro",
+        "em porto seguro",
+        "conhecer porto seguro",
+        "trancoso",
+        "arraial d ajuda"
+      ],
+      "en": [
+        "porto seguro",
+        "trancoso"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Porto Seguro",
+      "en": "Porto Seguro"
+    },
+    "doLugar": {
+      "pt-BR": "de Porto Seguro",
+      "en": "Porto Seguro"
+    },
+    "paraLugar": {
+      "pt-BR": "para Porto Seguro",
+      "en": "to Porto Seguro"
+    }
+  },
+  {
+    "id": "lencois-maranhenses",
+    "nomes": {
+      "pt-BR": [
+        "lencois maranhenses",
+        "barreirinhas",
+        "atins"
+      ],
+      "en": [
+        "lencois maranhenses"
+      ]
+    },
+    "lugar": {
+      "pt-BR": "Lençóis Maranhenses",
+      "en": "Lençóis Maranhenses"
+    },
+    "doLugar": {
+      "pt-BR": "dos Lençóis Maranhenses",
+      "en": "Lençóis Maranhenses"
+    },
+    "paraLugar": {
+      "pt-BR": "para os Lençóis Maranhenses",
+      "en": "to Lençóis Maranhenses"
+    }
   }
 ]

@@ -12,11 +12,11 @@
         "peso": 2
       },
       {
-        "id": "personal_growth.skills",
-        "peso": 1
+        "id": "personal_growth.confidence",
+        "peso": 2
       },
       {
-        "id": "personal_growth.confidence",
+        "id": "personal_growth.skills",
         "peso": 1
       }
     ],
@@ -149,8 +149,16 @@
       },
       "subtemas": [
         {
+          "id": "spirituality.meditation",
+          "peso": 2
+        },
+        {
           "id": "personal_growth.confidence",
-          "peso": 3
+          "peso": 2
+        },
+        {
+          "id": "spirituality.nature",
+          "peso": 1
         },
         {
           "id": "personal_growth.discipline",
@@ -317,6 +325,10 @@
         {
           "id": "personal_growth.confidence",
           "peso": 1
+        },
+        {
+          "id": "health_body.energy",
+          "peso": 1
         }
       ],
       "tipoNumero": "nenhum",
@@ -482,6 +494,10 @@
         {
           "id": "personal_growth.discipline",
           "peso": 1
+        },
+        {
+          "id": "leisure.creativity",
+          "peso": 1
         }
       ],
       "tipoNumero": "nenhum",
@@ -637,6 +653,10 @@
         {
           "id": "personal_growth.confidence",
           "peso": 3
+        },
+        {
+          "id": "love.selflove",
+          "peso": 1
         },
         {
           "id": "personal_growth.discipline",
@@ -815,10 +835,14 @@
       "subtemas": [
         {
           "id": "personal_growth.discipline",
-          "peso": 3
+          "peso": 2
         },
         {
           "id": "personal_growth.confidence",
+          "peso": 2
+        },
+        {
+          "id": "health_body.energy",
           "peso": 1
         }
       ],
@@ -973,15 +997,15 @@
       },
       "subtemas": [
         {
+          "id": "personal_growth.discipline",
+          "peso": 2
+        },
+        {
           "id": "personal_growth.confidence",
           "peso": 2
         },
         {
-          "id": "personal_growth.discipline",
-          "peso": 1
-        },
-        {
-          "id": "personal_growth.skills",
+          "id": "spirituality.meditation",
           "peso": 1
         }
       ],
@@ -1145,7 +1169,7 @@
           "peso": 2
         },
         {
-          "id": "personal_growth.confidence",
+          "id": "career.workspace",
           "peso": 1
         }
       ],
@@ -1309,7 +1333,7 @@
           "peso": 2
         },
         {
-          "id": "personal_growth.skills",
+          "id": "spirituality.gratitude",
           "peso": 1
         }
       ],

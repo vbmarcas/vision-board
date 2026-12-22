@@ -15,35 +15,95 @@ import Foundation
 /// 4. "Só as minhas fotos": só as dela da área; com poucas, o mural sai menor (item 71: nunca repete);
 ///    com menos de 4, o mural não é criado.
 /// 5. A Fé continua com a regra dela (só quando alguma meta fala de fé).
+/// 6. Rodada 8b (decisão 54): as fotos do pacote são as do assunto da meta (`GoalPhotos`), mesmo guardadas em outra
+///    área do pacote (a meta "passar no concurso" em Carreira usa as fotos de prova, que são de Estudos). O resto da
+///    área só completa quando elas não enchem o mural.
 public enum AreaBoards {
     /// A versão do conserto que o app roda uma vez ao abrir (`AppSettings.areaFixVersion`).
-    public static let fixVersion = 1
+    /// 1: cada mural com fotos da sua área (`repair`). 2: fotos do assunto das metas (`refit`, rodada 8b).
+    public static let fixVersion = 2
 
-    /// Os subtemas das metas da área, do mais forte para o mais fraco (receita pelo texto da meta).
+    /// Os subtemas das metas da área, do mais forte para o mais fraco (o assunto ou a receita do texto da meta).
     public static func subthemes(area: LifeArea, goals: [Goal], library: PersonalizationLibrary = .bundled) -> [String] {
         var result: [String] = []
         for goal in GoalRanking.ordered(goals.filter { $0.area == area }) {
-            let recipe = Personalization.chooseRecipe(tokens: TextMatch.tokens(goal.text), in: library.area(area)).recipe
-            for sub in recipe.subthemes.sorted(by: { $0.weight > $1.weight }) where !result.contains(sub.id) {
-                result.append(sub.id)
+            for pick in GoalPhotos.picks(for: goal, library: library).sorted(by: { $0.weight > $1.weight })
+            where !result.contains(pick.id) {
+                result.append(pick.id)
             }
         }
         return result
     }
 
-    /// O catálogo de um mural da área: só a área. As fotos dela primeiro; depois as do pacote dos subtemas
-    /// da meta e, se não encherem o maior mural, as do resto da área.
+    /// O catálogo de um mural da área. As fotos dela da área primeiro, as do assunto da meta na frente; depois as do
+    /// pacote do assunto, na ordem em que entram; e o resto da área, só se elas não enchem o maior mural.
+    /// `withRest`: sempre com o resto no fim (a lista de "Trocar foto" mostra tudo da área).
     public static func catalog(area: LifeArea, goals: [Goal], source: SubthemeCatalog,
-                               library: PersonalizationLibrary = .bundled) -> PhotoCatalog {
-        let allowed = ImageSubthemes.of(area, includingFaith: source.allowsFaith(for: goals)).map(\.id)
-        let preferred = subthemes(area: area, goals: goals, library: library).filter(allowed.contains)
-        var pack = preferred.flatMap { source.photosBySubtheme[$0] ?? [] }
-        if Set(pack).count < BoardLayout.nine.photoCount {
-            pack += allowed.filter { !preferred.contains($0) }.flatMap { source.photosBySubtheme[$0] ?? [] }
-        }
-        let mine = source.userPhotosByArea[area] ?? []
+                               library: PersonalizationLibrary = .bundled, withRest: Bool = false) -> PhotoCatalog {
+        let fit = packPhotos(area: area, goals: goals, source: source, library: library)
+        var pack = GoalPhotos.sequence(fit.groups, slots: BoardLayout.nine.photoCount)
+        if withRest || pack.count < BoardLayout.nine.photoCount { pack += fit.rest }
+        let mine = matchingFirst(source.userPhotosByArea[area] ?? [], area: area, goals: goals, source: source, library: library)
         let photos = mine + pack
         return PhotoCatalog(photos.isEmpty ? [:] : [area: photos], repeatsToFill: source.repeatsToFill)
+    }
+
+    /// As fotos do pacote para a área: os grupos do assunto das metas dela e o resto da área (sem os lugares que não
+    /// são os das metas). Sem meta na área, tudo é resto.
+    static func packPhotos(area: LifeArea, goals: [Goal], source: SubthemeCatalog,
+                           library: PersonalizationLibrary = .bundled) -> (groups: [GoalPhotoGroup], rest: [String]) {
+        let faith = source.allowsFaith(for: goals)
+        let areaGoals = goals.filter { $0.area == area }
+        let groups = GoalPhotos.groups(for: areaGoals, source: source, faith: faith, library: library)
+        let places = areaGoals.map { PhotoPlaces.places(of: $0, library: library) }
+        var seen = Set(groups.flatMap(\.photos))
+        let rest = ImageSubthemes.of(area, includingFaith: faith)
+            .flatMap { source.photosBySubtheme[$0.id] ?? [] }
+            .filter { id in
+                (places.isEmpty || places.contains { PhotoPlaces.allows(id, goalPlaces: $0, places: source.places) })
+                    && seen.insert(id).inserted
+            }
+        return (groups, rest)
+    }
+
+    /// As fotos dela com as do assunto da meta na frente (o subtema que o motor achou); a ordem de cada parte não muda.
+    static func matchingFirst(_ ids: [String], area: LifeArea, goals: [Goal], source: SubthemeCatalog,
+                              library: PersonalizationLibrary = .bundled) -> [String] {
+        guard !source.userPhotoSubthemes.isEmpty else { return ids }
+        let wanted = Set(subthemes(area: area, goals: goals, library: library))
+        func fits(_ id: String) -> Bool { source.userPhotoSubthemes[id].map(wanted.contains) ?? false }
+        return ids.filter(fits) + ids.filter { !fits($0) }
+    }
+
+    /// Versão 2 do conserto (rodada 8b): a foto do pacote que não tem a ver com as metas do mural (aquarela no mural
+    /// de inglês) dá lugar a uma do assunto. Não mexe nos favoritos, nas fotos dela, nem em mural de área sem meta.
+    public static func refit(_ boards: [Board], goals: [Goal], source: SubthemeCatalog,
+                             library: PersonalizationLibrary = .bundled) -> [Board] {
+        var used = Set(boards.flatMap { $0.photos.map(\.id) })
+        return boards.map { board in
+            guard !board.isFavorite else { return board }
+            let own = goals.filter { board.goalIDs.contains($0.id) }
+            var fits: [LifeArea: [String]] = [:]
+            var board = board
+            for index in board.photos.indices {
+                let ref = board.photos[index]
+                guard case .pack = PhotoSource(photoID: ref.id) else { continue }
+                if fits[ref.area] == nil {
+                    let areaGoals = (own.isEmpty ? goals : own).filter { $0.area == ref.area }
+                    fits[ref.area] = areaGoals.isEmpty ? [] :
+                        catalog(area: ref.area, goals: areaGoals, source: source, library: library).photos(in: ref.area)
+                            .map(\.id).filter { !PhotoSource(photoID: $0).isUser }
+                }
+                let fit = fits[ref.area] ?? []
+                guard !fit.isEmpty, !fit.contains(ref.id) else { continue }
+                let inBoard = Set(board.photos.map(\.id))
+                let pool = fit.filter { !inBoard.contains($0) }
+                guard let pick = pool.first(where: { !used.contains($0) }) ?? pool.first else { continue }
+                used.insert(pick)
+                board.photos[index] = PhotoRef(id: pick, area: ref.area)
+            }
+            return board
+        }
     }
 
     /// O aviso do mural da área (textos do Redator, seção 3 do AJUSTES_FOTOS_E_MURAIS.md).

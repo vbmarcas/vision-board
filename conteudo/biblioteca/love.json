@@ -8,15 +8,15 @@
     },
     "subtemas": [
       {
-        "id": "love.selflove",
+        "id": "love.couple",
         "peso": 2
       },
       {
-        "id": "love.couple",
-        "peso": 1
+        "id": "love.romance",
+        "peso": 2
       },
       {
-        "id": "love.romance",
+        "id": "love.selflove",
         "peso": 1
       }
     ],
@@ -158,11 +158,11 @@
           "peso": 3
         },
         {
-          "id": "love.selflove",
+          "id": "love.couple",
           "peso": 2
         },
         {
-          "id": "love.couple",
+          "id": "love.selflove",
           "peso": 1
         }
       ],
@@ -650,7 +650,11 @@
           "peso": 3
         },
         {
-          "id": "love.romance",
+          "id": "health_body.selfcare",
+          "peso": 2
+        },
+        {
+          "id": "personal_growth.confidence",
           "peso": 1
         }
       ],
@@ -809,8 +813,8 @@
           "peso": 3
         },
         {
-          "id": "love.romance",
-          "peso": 1
+          "id": "personal_growth.confidence",
+          "peso": 2
         }
       ],
       "tipoNumero": "nenhum",
@@ -966,11 +970,11 @@
       "subtemas": [
         {
           "id": "love.couple",
-          "peso": 2
+          "peso": 3
         },
         {
-          "id": "love.selflove",
-          "peso": 2
+          "id": "love.romance",
+          "peso": 1
         }
       ],
       "tipoNumero": "nenhum",
@@ -1118,7 +1122,11 @@
           "peso": 3
         },
         {
-          "id": "love.wedding",
+          "id": "home.own_home",
+          "peso": 1
+        },
+        {
+          "id": "home.decor",
           "peso": 1
         }
       ],

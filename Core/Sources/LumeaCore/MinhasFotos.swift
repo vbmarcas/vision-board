@@ -92,6 +92,6 @@ extension SubthemeCatalog {
     public func withUserPhotos(_ photos: [UserPhoto], choice: BoardPhotoChoice) -> SubthemeCatalog {
         guard choice == .onlyMine else { return withUserPhotos(photos) }
         return SubthemeCatalog([:], userPhotosByArea: MyPhotosOnly.photosByArea(photos), repeatsToFill: true,
-                               faithChoice: faithChoice)
+                               faithChoice: faithChoice, userPhotoSubthemes: photos.subthemesByPhotoID())
     }
 }

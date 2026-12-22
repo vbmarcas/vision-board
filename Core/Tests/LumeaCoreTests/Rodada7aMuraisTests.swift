@@ -141,15 +141,15 @@ final class Rodada7aMuraisTests: XCTestCase {
         XCTAssertTrue(BoardGeneration.generate(request([.travel], photos: [couple], choice: .onlyMine)).boards.isEmpty)
     }
 
-    /// O mural usa os subtemas da meta (estudo puxa `career.study`), também no misturado.
+    /// O mural usa os subtemas da meta (concurso puxa as fotos de prova, rodada 8b), também no misturado.
     func testUsaOSubtemaDaMeta() {
         let study = Goal(area: .career, text: "Estudar para o concurso", priorityRank: 1)
         let outcome = BoardGeneration.generate(request([.career], photos: [], goals: [study]))
         let preferred = AreaBoards.subthemes(area: .career, goals: [study])
-        XCTAssertEqual(preferred.first, "career.study")
+        XCTAssertEqual(preferred.first, "studies.exams")
         let first = outcome.boards[0].photos.map(\.id)
         XCTAssertTrue(first.allSatisfy { id in preferred.contains { id.contains($0) } }, "\(first)")
-        XCTAssertTrue(outcome.boards.flatMap(\.photos).contains { $0.id.contains("career.study") })
+        XCTAssertTrue(outcome.boards.allSatisfy { $0.photos.contains { $0.id.contains("studies.exams") } }, "em todos os murais")
     }
 
     /// Migração: o mural da 6b (uma área) vira `areas: [área]`, e o de antes (sem área) fica vazio.

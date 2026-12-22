@@ -8,10 +8,6 @@
     },
     "subtemas": [
       {
-        "id": "leisure.creativity",
-        "peso": 1
-      },
-      {
         "id": "leisure.friends",
         "peso": 1
       },
@@ -20,7 +16,15 @@
         "peso": 1
       },
       {
+        "id": "leisure.creativity",
+        "peso": 1
+      },
+      {
         "id": "leisure.music",
+        "peso": 1
+      },
+      {
+        "id": "leisure.cooking",
         "peso": 1
       }
     ],
@@ -175,7 +179,7 @@
           "peso": 3
         },
         {
-          "id": "leisure.outdoors",
+          "id": "personal_growth.skills",
           "peso": 1
         }
       ],
@@ -340,7 +344,7 @@
           "peso": 3
         },
         {
-          "id": "leisure.friends",
+          "id": "career.stage",
           "peso": 1
         }
       ],
@@ -500,7 +504,7 @@
           "peso": 3
         },
         {
-          "id": "leisure.music",
+          "id": "family.gathering",
           "peso": 1
         },
         {
@@ -668,7 +672,11 @@
           "peso": 3
         },
         {
-          "id": "leisure.friends",
+          "id": "health_body.movement",
+          "peso": 1
+        },
+        {
+          "id": "travel.adventure",
           "peso": 1
         }
       ],
@@ -828,12 +836,16 @@
       },
       "subtemas": [
         {
-          "id": "leisure.creativity",
+          "id": "leisure.cooking",
           "peso": 3
         },
         {
-          "id": "leisure.friends",
-          "peso": 2
+          "id": "health_body.food",
+          "peso": 1
+        },
+        {
+          "id": "family.gathering",
+          "peso": 1
         }
       ],
       "tipoNumero": "nenhum",
@@ -988,12 +1000,12 @@
       },
       "subtemas": [
         {
-          "id": "leisure.music",
-          "peso": 2
+          "id": "leisure.dance",
+          "peso": 3
         },
         {
-          "id": "leisure.creativity",
-          "peso": 2
+          "id": "leisure.music",
+          "peso": 1
         },
         {
           "id": "leisure.friends",
@@ -1161,7 +1173,7 @@
       },
       "subtemas": [
         {
-          "id": "leisure.creativity",
+          "id": "health_body.rest",
           "peso": 1
         },
         {
@@ -1173,7 +1185,7 @@
           "peso": 1
         },
         {
-          "id": "leisure.music",
+          "id": "studies.reading",
           "peso": 1
         }
       ],
@@ -1324,12 +1336,16 @@
       },
       "subtemas": [
         {
-          "id": "leisure.creativity",
+          "id": "leisure.photography",
           "peso": 3
         },
         {
           "id": "leisure.outdoors",
-          "peso": 2
+          "peso": 1
+        },
+        {
+          "id": "leisure.creativity",
+          "peso": 1
         }
       ],
       "tipoNumero": "nenhum",

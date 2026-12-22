@@ -844,7 +844,10 @@
     "autor": "Yusuf Gündüz",
     "pagina": "https://www.pexels.com/photo/a-person-s-left-hand-on-a-car-window-12205373/",
     "licenca": "Free to use (Pexels License, pexels.com/license)",
-    "numeroNoPiloto": "F17"
+    "numeroNoPiloto": "F17",
+    "tambem": [
+      "finances.car"
+    ]
   },
   {
     "id": "finances.freedom-06",
@@ -855,7 +858,10 @@
     "autor": "Aytan Mammadzada",
     "pagina": "https://www.pexels.com/photo/woman-sticking-her-hand-out-of-a-car-window-19249406/",
     "licenca": "Free to use (Pexels License, pexels.com/license)",
-    "numeroNoPiloto": "F18"
+    "numeroNoPiloto": "F18",
+    "tambem": [
+      "finances.car"
+    ]
   },
   {
     "id": "finances.business-01",
@@ -2120,7 +2126,8 @@
     "autor": "Tripatpal Singh",
     "pagina": "https://www.pexels.com/photo/aerial-view-of-paris-with-les-invalides-at-sunset-36472488/",
     "licenca": "Free to use (Pexels License, pexels.com/license)",
-    "numeroNoPiloto": "V13"
+    "numeroNoPiloto": "V13",
+    "lugar": "paris"
   },
   {
     "id": "travel.cities-02",
@@ -2131,7 +2138,8 @@
     "autor": "V Marin",
     "pagina": "https://www.pexels.com/photo/eiffel-tower-view-at-sunset-in-paris-street-40906357/",
     "licenca": "Free to use (Pexels License, pexels.com/license)",
-    "numeroNoPiloto": "V14"
+    "numeroNoPiloto": "V14",
+    "lugar": "paris"
   },
   {
     "id": "travel.cities-03",
@@ -2153,7 +2161,8 @@
     "autor": "İrem 🎈",
     "pagina": "https://www.pexels.com/photo/sunset-silhouettes-at-louvre-museum-in-paris-38265058/",
     "licenca": "Free to use (Pexels License, pexels.com/license)",
-    "numeroNoPiloto": "V16"
+    "numeroNoPiloto": "V16",
+    "lugar": "paris"
   },
   {
     "id": "travel.cities-05",
@@ -2164,7 +2173,8 @@
     "autor": "Sergey Guk",
     "pagina": "https://www.pexels.com/photo/aerial-view-of-paris-rooftops-at-sunset-28688862/",
     "licenca": "Free to use (Pexels License, pexels.com/license)",
-    "numeroNoPiloto": "V17"
+    "numeroNoPiloto": "V17",
+    "lugar": "paris"
   },
   {
     "id": "travel.cities-06",
@@ -2175,7 +2185,8 @@
     "autor": "Juan Perez",
     "pagina": "https://www.pexels.com/photo/charming-sunset-street-in-brugge-belgium-34724705/",
     "licenca": "Free to use (Pexels License, pexels.com/license)",
-    "numeroNoPiloto": "V18"
+    "numeroNoPiloto": "V18",
+    "lugar": "belgica"
   },
   {
     "id": "travel.adventure-01",
@@ -2770,5 +2781,2651 @@
     "pagina": "https://www.pexels.com/photo/surfboards-on-a-beach-19563441/",
     "licenca": "Free to use (Pexels License, pexels.com/license)",
     "numeroNoPiloto": "Z24"
+  },
+  {
+    "id": "career.office-01",
+    "area": "career",
+    "subtema": "office",
+    "arquivo": "career.office-01.jpg",
+    "fonte": "Pexels",
+    "autor": "Werner Pfennig",
+    "pagina": "https://www.pexels.com/photo/modern-conference-room-6949365/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "career.office-02",
+    "area": "career",
+    "subtema": "office",
+    "arquivo": "career.office-02.jpg",
+    "fonte": "Pexels",
+    "autor": "Bia Limova",
+    "pagina": "https://www.pexels.com/photo/professional-handshake-in-business-meeting-33175650/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "career.office-03",
+    "area": "career",
+    "subtema": "office",
+    "arquivo": "career.office-03.jpg",
+    "fonte": "Pexels",
+    "autor": "MART  PRODUCTION",
+    "pagina": "https://www.pexels.com/photo/a-person-drawing-a-graph-on-a-whiteboard-7256451/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "career.office-04",
+    "area": "career",
+    "subtema": "office",
+    "arquivo": "career.office-04.jpg",
+    "fonte": "Pexels",
+    "autor": "David Guerrero",
+    "pagina": "https://www.pexels.com/photo/woman-in-black-coat-looking-through-windows-15811700/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "career.office-05",
+    "area": "career",
+    "subtema": "office",
+    "arquivo": "career.office-05.jpg",
+    "fonte": "Pexels",
+    "autor": "kaboompics",
+    "pagina": "https://www.pexels.com/photo/hands-writing-in-notebook-5386483/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "career.office-06",
+    "area": "career",
+    "subtema": "office",
+    "arquivo": "career.office-06.jpg",
+    "fonte": "Pexels",
+    "autor": "Mikhail Nilov",
+    "pagina": "https://www.pexels.com/photo/table-and-chairs-inside-a-home-8120948/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "career.office-07",
+    "area": "career",
+    "subtema": "office",
+    "arquivo": "career.office-07.jpg",
+    "fonte": "Pexels",
+    "autor": "Darina Belonogova",
+    "pagina": "https://www.pexels.com/photo/hands-of-businesswomen-in-work-8373983/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "career.office-08",
+    "area": "career",
+    "subtema": "office",
+    "arquivo": "career.office-08.jpg",
+    "fonte": "Pexels",
+    "autor": "Ron Lach",
+    "pagina": "https://www.pexels.com/photo/figure-of-a-man-in-the-window-9902409/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "career.office-09",
+    "area": "career",
+    "subtema": "office",
+    "arquivo": "career.office-09.jpg",
+    "fonte": "Pexels",
+    "autor": "Gül Işık",
+    "pagina": "https://www.pexels.com/photo/room-in-office-17664086/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "career.tech-01",
+    "area": "career",
+    "subtema": "tech",
+    "arquivo": "career.tech-01.jpg",
+    "fonte": "Pexels",
+    "autor": "Ron Lach",
+    "pagina": "https://www.pexels.com/photo/a-side-view-of-a-senior-adult-male-hands-using-laptop-at-home-10223847/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "career.tech-02",
+    "area": "career",
+    "subtema": "tech",
+    "arquivo": "career.tech-02.jpg",
+    "fonte": "Pexels",
+    "autor": "Mikhail Nilov",
+    "pagina": "https://www.pexels.com/photo/a-person-doing-computer-programming-7988086/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "career.tech-03",
+    "area": "career",
+    "subtema": "tech",
+    "arquivo": "career.tech-03.jpg",
+    "fonte": "Pexels",
+    "autor": "Rashed Paykary",
+    "pagina": "https://www.pexels.com/photo/colorful-javascript-code-display-on-screen-31177056/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "career.tech-04",
+    "area": "career",
+    "subtema": "tech",
+    "arquivo": "career.tech-04.jpg",
+    "fonte": "Pexels",
+    "autor": "Nemuel Sereti",
+    "pagina": "https://www.pexels.com/photo/code-on-screen-6424587/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "career.tech-05",
+    "area": "career",
+    "subtema": "tech",
+    "arquivo": "career.tech-05.jpg",
+    "fonte": "Pexels",
+    "autor": "Anete Lusina",
+    "pagina": "https://www.pexels.com/photo/contemporary-computer-monitors-on-wooden-desk-4792733/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "career.tech-06",
+    "area": "career",
+    "subtema": "tech",
+    "arquivo": "career.tech-06.jpg",
+    "fonte": "Pexels",
+    "autor": "Pavel Danilyuk",
+    "pagina": "https://www.pexels.com/photo/person-in-white-long-sleeve-shirt-using-macbook-pro-5496461/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "career.workspace-07",
+    "area": "career",
+    "subtema": "workspace",
+    "arquivo": "career.workspace-07.jpg",
+    "fonte": "Pexels",
+    "autor": "Mikhail Nilov",
+    "pagina": "https://www.pexels.com/photo/a-laptop-and-a-notebook-on-a-table-7583951/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "career.workspace-08",
+    "area": "career",
+    "subtema": "workspace",
+    "arquivo": "career.workspace-08.jpg",
+    "fonte": "Pexels",
+    "autor": "604always withlove",
+    "pagina": "https://www.pexels.com/photo/laptop-lying-of-a-table-in-a-cozy-room-full-of-potted-plants-15176013/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "career.workspace-09",
+    "area": "career",
+    "subtema": "workspace",
+    "arquivo": "career.workspace-09.jpg",
+    "fonte": "Pexels",
+    "autor": "Junjira Konsang",
+    "pagina": "https://www.pexels.com/photo/a-laptop-and-a-cup-of-coffee-7230010/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "family.baby-01",
+    "area": "family",
+    "subtema": "baby",
+    "arquivo": "family.baby-01.jpg",
+    "fonte": "Pexels",
+    "autor": "Alexander Mass",
+    "pagina": "https://www.pexels.com/photo/elegant-baby-shoes-on-wooden-floor-35119986/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "family.baby-02",
+    "area": "family",
+    "subtema": "baby",
+    "arquivo": "family.baby-02.jpg",
+    "fonte": "Pexels",
+    "autor": "Jonathan Borba",
+    "pagina": "https://www.pexels.com/photo/parent-finger-and-baby-hand-19314748/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "family.baby-03",
+    "area": "family",
+    "subtema": "baby",
+    "arquivo": "family.baby-03.jpg",
+    "fonte": "Pexels",
+    "autor": "Alexander Mass",
+    "pagina": "https://www.pexels.com/photo/close-up-of-baby-feet-in-gentle-hands-38459191/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "family.baby-04",
+    "area": "family",
+    "subtema": "baby",
+    "arquivo": "family.baby-04.jpg",
+    "fonte": "Pexels",
+    "autor": "Tima Miroshnichenko",
+    "pagina": "https://www.pexels.com/photo/person-hugging-a-pregnant-woman-in-gray-knitted-sweater-6463173/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "family.baby-05",
+    "area": "family",
+    "subtema": "baby",
+    "arquivo": "family.baby-05.jpg",
+    "fonte": "Pexels",
+    "autor": "Pavel Danilyuk",
+    "pagina": "https://www.pexels.com/photo/a-throw-pillow-and-blanket-on-a-white-crib-7937988/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "family.baby-06",
+    "area": "family",
+    "subtema": "baby",
+    "arquivo": "family.baby-06.jpg",
+    "fonte": "Pexels",
+    "autor": "Andreas Ebner",
+    "pagina": "https://www.pexels.com/photo/adorable-baby-feet-in-pink-knitted-pants-39931477/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "family.baby-07",
+    "area": "family",
+    "subtema": "baby",
+    "arquivo": "family.baby-07.jpg",
+    "fonte": "Pexels",
+    "autor": "Michael Morse",
+    "pagina": "https://www.pexels.com/photo/photo-of-a-stuffed-toy-under-a-window-7562599/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "family.baby-08",
+    "area": "family",
+    "subtema": "baby",
+    "arquivo": "family.baby-08.jpg",
+    "fonte": "Pexels",
+    "autor": "Anna Sener",
+    "pagina": "https://www.pexels.com/photo/newborn-baby-lying-in-bed-wearing-crocheted-booties-17773456/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "family.cats-01",
+    "area": "family",
+    "subtema": "cats",
+    "arquivo": "family.cats-01.jpg",
+    "fonte": "Pexels",
+    "autor": "Ivett M",
+    "pagina": "https://www.pexels.com/photo/playful-tabby-cat-lounging-on-yellow-sofa-39040811/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "family.cats-02",
+    "area": "family",
+    "subtema": "cats",
+    "arquivo": "family.cats-02.jpg",
+    "fonte": "Pexels",
+    "autor": "Helena Jankovičová Kováčová",
+    "pagina": "https://www.pexels.com/photo/relaxed-ginger-cat-lying-on-a-carpet-indoors-30001432/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "family.cats-03",
+    "area": "family",
+    "subtema": "cats",
+    "arquivo": "family.cats-03.jpg",
+    "fonte": "Pexels",
+    "autor": "Atahan Demir",
+    "pagina": "https://www.pexels.com/photo/a-kitten-sitting-on-the-ground-17457980/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "family.cats-04",
+    "area": "family",
+    "subtema": "cats",
+    "arquivo": "family.cats-04.jpg",
+    "fonte": "Pexels",
+    "autor": "Kayla Dahl Maclean",
+    "pagina": "https://www.pexels.com/photo/calico-cat-lounging-in-cozy-indoor-hammock-30239299/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "family.cats-05",
+    "area": "family",
+    "subtema": "cats",
+    "arquivo": "family.cats-05.jpg",
+    "fonte": "Pexels",
+    "autor": "Ema Trinh",
+    "pagina": "https://www.pexels.com/photo/cozy-sleeping-cat-in-warm-blankets-37461569/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "family.cats-06",
+    "area": "family",
+    "subtema": "cats",
+    "arquivo": "family.cats-06.jpg",
+    "fonte": "Pexels",
+    "autor": "Yunus  Kılıç",
+    "pagina": "https://www.pexels.com/photo/ginger-cat-lying-on-windowsill-19756666/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "family.cats-07",
+    "area": "family",
+    "subtema": "cats",
+    "arquivo": "family.cats-07.jpg",
+    "fonte": "Pexels",
+    "autor": "Camilo Ospina",
+    "pagina": "https://www.pexels.com/photo/tabby-cat-observing-through-open-window-36027271/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "family.cats-08",
+    "area": "family",
+    "subtema": "cats",
+    "arquivo": "family.cats-08.jpg",
+    "fonte": "Pexels",
+    "autor": "Jason Pittman",
+    "pagina": "https://www.pexels.com/photo/cozy-sleeping-tabby-cat-on-fluffy-blanket-28434790/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "family.cats-09",
+    "area": "family",
+    "subtema": "cats",
+    "arquivo": "family.cats-09.jpg",
+    "fonte": "Pexels",
+    "autor": "Katia",
+    "pagina": "https://www.pexels.com/photo/cozy-tabby-kitten-resting-on-soft-blanket-34999339/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "family.dogs-01",
+    "area": "family",
+    "subtema": "dogs",
+    "arquivo": "family.dogs-01.jpg",
+    "fonte": "Pexels",
+    "autor": "Andreas Ebner",
+    "pagina": "https://www.pexels.com/photo/cozy-beagle-resting-on-cushions-indoors-36771630/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "family.dogs-02",
+    "area": "family",
+    "subtema": "dogs",
+    "arquivo": "family.dogs-02.jpg",
+    "fonte": "Pexels",
+    "autor": "Helena Lopes",
+    "pagina": "https://www.pexels.com/photo/golden-retriever-in-park-with-leash-35087641/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "family.dogs-03",
+    "area": "family",
+    "subtema": "dogs",
+    "arquivo": "family.dogs-03.jpg",
+    "fonte": "Pexels",
+    "autor": "Julissa Pires",
+    "pagina": "https://www.pexels.com/photo/cute-dog-sitting-on-couch-15269732/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "family.dogs-04",
+    "area": "family",
+    "subtema": "dogs",
+    "arquivo": "family.dogs-04.jpg",
+    "fonte": "Pexels",
+    "autor": "Viceman S",
+    "pagina": "https://www.pexels.com/photo/close-up-of-labrador-retriever-in-outdoor-setting-31654820/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "family.dogs-05",
+    "area": "family",
+    "subtema": "dogs",
+    "arquivo": "family.dogs-05.jpg",
+    "fonte": "Pexels",
+    "autor": "Галина Ласаева",
+    "pagina": "https://www.pexels.com/photo/a-dog-sitting-on-the-ground-14309988/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "family.dogs-06",
+    "area": "family",
+    "subtema": "dogs",
+    "arquivo": "family.dogs-06.jpg",
+    "fonte": "Pexels",
+    "autor": "Andreas Ebner",
+    "pagina": "https://www.pexels.com/photo/cozy-beagle-relaxing-on-a-soft-blanket-36799897/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "family.dogs-07",
+    "area": "family",
+    "subtema": "dogs",
+    "arquivo": "family.dogs-07.jpg",
+    "fonte": "Pexels",
+    "autor": "Vlad Chețan",
+    "pagina": "https://www.pexels.com/photo/short-coated-black-puppy-3096968/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "family.dogs-08",
+    "area": "family",
+    "subtema": "dogs",
+    "arquivo": "family.dogs-08.jpg",
+    "fonte": "Pexels",
+    "autor": "Kishore Singh",
+    "pagina": "https://www.pexels.com/photo/photo-of-brown-dog-sitting-on-road-4053533/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "family.dogs-09",
+    "area": "family",
+    "subtema": "dogs",
+    "arquivo": "family.dogs-09.jpg",
+    "fonte": "Pexels",
+    "autor": "Anastasia  Ilina-Makarova",
+    "pagina": "https://www.pexels.com/photo/white-dog-on-a-leash-12031035/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "family.dogs-10",
+    "area": "family",
+    "subtema": "dogs",
+    "arquivo": "family.dogs-10.jpg",
+    "fonte": "Pexels",
+    "autor": "momentsbymanan",
+    "pagina": "https://www.pexels.com/photo/young-brown-dog-sitting-outdoors-in-warm-light-39659800/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "family.dogs-11",
+    "area": "family",
+    "subtema": "dogs",
+    "arquivo": "family.dogs-11.jpg",
+    "fonte": "Pexels",
+    "autor": "Hanwei Zhang",
+    "pagina": "https://www.pexels.com/photo/adorable-fluffy-dog-on-a-leash-in-the-park-35348278/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "finances.business-07",
+    "area": "finances",
+    "subtema": "business",
+    "arquivo": "finances.business-07.jpg",
+    "fonte": "Pexels",
+    "autor": "Cristiano Junior",
+    "pagina": "https://www.pexels.com/photo/abundance-of-fruit-at-bazaar-27173521/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "finances.business-08",
+    "area": "finances",
+    "subtema": "business",
+    "arquivo": "finances.business-08.jpg",
+    "fonte": "Pexels",
+    "autor": "Nurgül  Kelebek",
+    "pagina": "https://www.pexels.com/photo/counter-in-coffee-shop-13328498/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "finances.business-09",
+    "area": "finances",
+    "subtema": "business",
+    "arquivo": "finances.business-09.jpg",
+    "fonte": "Pexels",
+    "autor": "Artem Podrez",
+    "pagina": "https://www.pexels.com/photo/close-up-of-boxes-5025503/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "finances.car-01",
+    "area": "finances",
+    "subtema": "car",
+    "arquivo": "finances.car-01.jpg",
+    "fonte": "Pexels",
+    "autor": "Yunus Tuğ",
+    "pagina": "https://www.pexels.com/photo/classic-car-on-a-scenic-country-road-at-sunset-37895717/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "finances.car-02",
+    "area": "finances",
+    "subtema": "car",
+    "arquivo": "finances.car-02.jpg",
+    "fonte": "Pexels",
+    "autor": "Ali Kazal",
+    "pagina": "https://www.pexels.com/photo/car-side-mirror-showing-car-on-road-during-sunset-11827599/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "finances.car-03",
+    "area": "finances",
+    "subtema": "car",
+    "arquivo": "finances.car-03.jpg",
+    "fonte": "Pexels",
+    "autor": "Катерина пешиć",
+    "pagina": "https://www.pexels.com/photo/vintage-convertible-on-scenic-mountain-road-31175534/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "finances.car-04",
+    "area": "finances",
+    "subtema": "car",
+    "arquivo": "finances.car-04.jpg",
+    "fonte": "Pexels",
+    "autor": "Vikesh zen",
+    "pagina": "https://www.pexels.com/photo/close-up-of-hand-on-vehicle-steering-wheel-41117683/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "finances.car-05",
+    "area": "finances",
+    "subtema": "car",
+    "arquivo": "finances.car-05.jpg",
+    "fonte": "Pexels",
+    "autor": "Ramazan Ataş",
+    "pagina": "https://www.pexels.com/photo/scenic-drive-in-convertible-overlooking-bursa-coastline-37310620/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "finances.car-06",
+    "area": "finances",
+    "subtema": "car",
+    "arquivo": "finances.car-06.jpg",
+    "fonte": "Pexels",
+    "autor": "Erik Mclean",
+    "pagina": "https://www.pexels.com/photo/black-steering-wheel-of-a-vehicle-10040651/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "finances.car-07",
+    "area": "finances",
+    "subtema": "car",
+    "arquivo": "finances.car-07.jpg",
+    "fonte": "Pexels",
+    "autor": "Thirdman",
+    "pagina": "https://www.pexels.com/photo/a-person-handing-out-a-key-8482859/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "finances.car-08",
+    "area": "finances",
+    "subtema": "car",
+    "arquivo": "finances.car-08.jpg",
+    "fonte": "Pexels",
+    "autor": "Gael Juarez",
+    "pagina": "https://www.pexels.com/photo/biker-on-motorcycle-on-meadow-19842608/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "finances.car-09",
+    "area": "finances",
+    "subtema": "car",
+    "arquivo": "finances.car-09.jpg",
+    "fonte": "Pexels",
+    "autor": "Diana ✨",
+    "pagina": "https://www.pexels.com/photo/motorcyclist-riding-down-a-tree-lined-road-37210743/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "finances.car-10",
+    "area": "finances",
+    "subtema": "car",
+    "arquivo": "finances.car-10.jpg",
+    "fonte": "Pexels",
+    "autor": "Yassin Doukhane",
+    "pagina": "https://www.pexels.com/photo/vehicle-on-road-2801679/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "finances.car-11",
+    "area": "finances",
+    "subtema": "car",
+    "arquivo": "finances.car-11.jpg",
+    "fonte": "Pexels",
+    "autor": "Dinara Guseinova",
+    "pagina": "https://www.pexels.com/photo/a-car-driving-down-a-winding-road-in-the-mountains-27906146/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "finances.car-12",
+    "area": "finances",
+    "subtema": "car",
+    "arquivo": "finances.car-12.jpg",
+    "fonte": "Pexels",
+    "autor": "Alexander Mass",
+    "pagina": "https://www.pexels.com/photo/vintage-car-in-serene-rural-landscape-40271728/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "finances.car-13",
+    "area": "finances",
+    "subtema": "car",
+    "arquivo": "finances.car-13.jpg",
+    "fonte": "Pexels",
+    "autor": "Matias Mango",
+    "pagina": "https://www.pexels.com/photo/car-running-with-light-on-at-dusk-17314356/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "finances.car-14",
+    "area": "finances",
+    "subtema": "car",
+    "arquivo": "finances.car-14.jpg",
+    "fonte": "Pexels",
+    "autor": "Guilherme Rossi",
+    "pagina": "https://www.pexels.com/photo/vehicles-on-a-road-through-the-forest-1681392/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "finances.freedom-07",
+    "area": "finances",
+    "subtema": "freedom",
+    "arquivo": "finances.freedom-07.jpg",
+    "fonte": "Pexels",
+    "autor": "Q. Hưng Phạm",
+    "pagina": "https://www.pexels.com/photo/back-view-of-a-woman-walking-on-a-grass-field-in-summer-16688261/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "finances.freedom-08",
+    "area": "finances",
+    "subtema": "freedom",
+    "arquivo": "finances.freedom-08.jpg",
+    "fonte": "Pexels",
+    "autor": "Srijit Mudi",
+    "pagina": "https://www.pexels.com/photo/a-man-standing-in-a-field-with-his-arms-outstretched-28170917/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "finances.freedom-09",
+    "area": "finances",
+    "subtema": "freedom",
+    "arquivo": "finances.freedom-09.jpg",
+    "fonte": "Pexels",
+    "autor": "Ryan Lansdown",
+    "pagina": "https://www.pexels.com/photo/graceful-birds-in-flight-against-a-pastel-sky-31262641/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "finances.freedom-10",
+    "area": "finances",
+    "subtema": "freedom",
+    "arquivo": "finances.freedom-10.jpg",
+    "fonte": "Pexels",
+    "autor": "Alexandre  Moreira",
+    "pagina": "https://www.pexels.com/photo/mountain-road-with-green-trees-14662091/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "tambem": [
+      "finances.car"
+    ]
+  },
+  {
+    "id": "finances.freedom-11",
+    "area": "finances",
+    "subtema": "freedom",
+    "arquivo": "finances.freedom-11.jpg",
+    "fonte": "Pexels",
+    "autor": "Jakob Andersson",
+    "pagina": "https://www.pexels.com/photo/relaxing-in-a-hammock-under-sunny-skies-37499575/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "finances.freedom-12",
+    "area": "finances",
+    "subtema": "freedom",
+    "arquivo": "finances.freedom-12.jpg",
+    "fonte": "Pexels",
+    "autor": "kaboompics",
+    "pagina": "https://www.pexels.com/photo/close-up-photo-of-a-person-wearing-dress-standing-on-grass-4968177/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "health_body.gym-01",
+    "area": "health_body",
+    "subtema": "gym",
+    "arquivo": "health_body.gym-01.jpg",
+    "fonte": "Pexels",
+    "autor": "MART  PRODUCTION",
+    "pagina": "https://www.pexels.com/photo/close-up-shot-of-a-jumping-rope-8032916/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "health_body.gym-02",
+    "area": "health_body",
+    "subtema": "gym",
+    "arquivo": "health_body.gym-02.jpg",
+    "fonte": "Pexels",
+    "autor": "foad shariyati",
+    "pagina": "https://www.pexels.com/photo/close-up-of-hex-dumbbells-on-gym-floor-29224210/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "health_body.gym-03",
+    "area": "health_body",
+    "subtema": "gym",
+    "arquivo": "health_body.gym-03.jpg",
+    "fonte": "Pexels",
+    "autor": "Ivan S",
+    "pagina": "https://www.pexels.com/photo/a-tablet-and-a-bottle-of-water-on-the-floor-7900270/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "health_body.gym-04",
+    "area": "health_body",
+    "subtema": "gym",
+    "arquivo": "health_body.gym-04.jpg",
+    "fonte": "Pexels",
+    "autor": "Jonathan Borba",
+    "pagina": "https://www.pexels.com/photo/a-kettlebell-on-a-black-background-with-two-balls-27810157/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "health_body.gym-05",
+    "area": "health_body",
+    "subtema": "gym",
+    "arquivo": "health_body.gym-05.jpg",
+    "fonte": "Pexels",
+    "autor": "Mikhail Nilov",
+    "pagina": "https://www.pexels.com/photo/person-in-black-and-white-sneakers-tying-laces-8454917/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "health_body.gym-06",
+    "area": "health_body",
+    "subtema": "gym",
+    "arquivo": "health_body.gym-06.jpg",
+    "fonte": "Pexels",
+    "autor": "Pavel Danilyuk",
+    "pagina": "https://www.pexels.com/photo/white-boxing-gloves-on-big-tire-6296058/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "health_body.gym-07",
+    "area": "health_body",
+    "subtema": "gym",
+    "arquivo": "health_body.gym-07.jpg",
+    "fonte": "Pexels",
+    "autor": "Ferid Faiqoglu",
+    "pagina": "https://www.pexels.com/photo/female-athlete-working-out-in-gym-with-equipment-31818705/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "health_body.gym-08",
+    "area": "health_body",
+    "subtema": "gym",
+    "arquivo": "health_body.gym-08.jpg",
+    "fonte": "Pexels",
+    "autor": "Jason Morrison",
+    "pagina": "https://www.pexels.com/photo/colorful-kettlebells-on-a-rack-14502911/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "health_body.gym-09",
+    "area": "health_body",
+    "subtema": "gym",
+    "arquivo": "health_body.gym-09.jpg",
+    "fonte": "Pexels",
+    "autor": "DΛVΞ GΛRCIΛ",
+    "pagina": "https://www.pexels.com/photo/close-up-view-of-black-dumbbells-in-gym-35567437/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "health_body.movement-07",
+    "area": "health_body",
+    "subtema": "movement",
+    "arquivo": "health_body.movement-07.jpg",
+    "fonte": "Pexels",
+    "autor": "MART  PRODUCTION",
+    "pagina": "https://www.pexels.com/photo/a-person-in-black-shorts-walking-on-gray-concrete-road-7880198/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "health_body.movement-08",
+    "area": "health_body",
+    "subtema": "movement",
+    "arquivo": "health_body.movement-08.jpg",
+    "fonte": "Pexels",
+    "autor": "Mikhail Nilov",
+    "pagina": "https://www.pexels.com/photo/a-person-running-8455980/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "health_body.movement-09",
+    "area": "health_body",
+    "subtema": "movement",
+    "arquivo": "health_body.movement-09.jpg",
+    "fonte": "Pexels",
+    "autor": "Maksim Goncharenok",
+    "pagina": "https://www.pexels.com/photo/woman-in-shorts-and-sneakers-on-steps-4422910/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "health_body.movement-10",
+    "area": "health_body",
+    "subtema": "movement",
+    "arquivo": "health_body.movement-10.jpg",
+    "fonte": "Pexels",
+    "autor": "Stefan",
+    "pagina": "https://www.pexels.com/photo/red-bicycle-in-front-of-historic-building-33262917/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "health_body.movement-11",
+    "area": "health_body",
+    "subtema": "movement",
+    "arquivo": "health_body.movement-11.jpg",
+    "fonte": "Pexels",
+    "autor": "Daniel Neves Cotta",
+    "pagina": "https://www.pexels.com/photo/tennis-ball-on-clay-court-close-up-38380408/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "health_body.selfcare-01",
+    "area": "health_body",
+    "subtema": "selfcare",
+    "arquivo": "health_body.selfcare-01.jpg",
+    "fonte": "Pexels",
+    "autor": "Alesia  Kozik",
+    "pagina": "https://www.pexels.com/photo/amber-dropper-on-brown-textile-7795849/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "health_body.selfcare-02",
+    "area": "health_body",
+    "subtema": "selfcare",
+    "arquivo": "health_body.selfcare-02.jpg",
+    "fonte": "Pexels",
+    "autor": "Rachel Claire",
+    "pagina": "https://www.pexels.com/photo/close-up-shot-of-bath-towels-6127451/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "health_body.selfcare-03",
+    "area": "health_body",
+    "subtema": "selfcare",
+    "arquivo": "health_body.selfcare-03.jpg",
+    "fonte": "Pexels",
+    "autor": "Alina Vilchenko",
+    "pagina": "https://www.pexels.com/photo/woman-standing-on-brown-grass-field-3953268/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "health_body.selfcare-04",
+    "area": "health_body",
+    "subtema": "selfcare",
+    "arquivo": "health_body.selfcare-04.jpg",
+    "fonte": "Pexels",
+    "autor": "Adrianna CA",
+    "pagina": "https://www.pexels.com/photo/beautiful-long-hair-of-woman-23384615/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "health_body.selfcare-05",
+    "area": "health_body",
+    "subtema": "selfcare",
+    "arquivo": "health_body.selfcare-05.jpg",
+    "fonte": "Pexels",
+    "autor": "Shiny Diamond",
+    "pagina": "https://www.pexels.com/photo/person-applying-hand-cream-3762875/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "health_body.selfcare-06",
+    "area": "health_body",
+    "subtema": "selfcare",
+    "arquivo": "health_body.selfcare-06.jpg",
+    "fonte": "Pexels",
+    "autor": "cottonbro studio",
+    "pagina": "https://www.pexels.com/photo/person-with-red-nail-polish-3997381/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "health_body.selfcare-07",
+    "area": "health_body",
+    "subtema": "selfcare",
+    "arquivo": "health_body.selfcare-07.jpg",
+    "fonte": "Pexels",
+    "autor": "Mikhail Nilov",
+    "pagina": "https://www.pexels.com/photo/a-jade-roller-on-top-of-a-stone-7815022/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "home.own_home-07",
+    "area": "home",
+    "subtema": "own_home",
+    "arquivo": "home.own_home-07.jpg",
+    "fonte": "Pexels",
+    "autor": "Th2city Santana",
+    "pagina": "https://www.pexels.com/photo/yellow-concrete-house-2102587/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "home.own_home-08",
+    "area": "home",
+    "subtema": "own_home",
+    "arquivo": "home.own_home-08.jpg",
+    "fonte": "Pexels",
+    "autor": "Olga Shenderova",
+    "pagina": "https://www.pexels.com/photo/residential-building-with-balconies-18844906/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "home.own_home-09",
+    "area": "home",
+    "subtema": "own_home",
+    "arquivo": "home.own_home-09.jpg",
+    "fonte": "Pexels",
+    "autor": "Danny Doneo",
+    "pagina": "https://www.pexels.com/photo/elegant-blue-double-door-entrance-with-steps-40242640/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "home.renovation-01",
+    "area": "home",
+    "subtema": "renovation",
+    "arquivo": "home.renovation-01.jpg",
+    "fonte": "Pexels",
+    "autor": "Polina Tankilevitch",
+    "pagina": "https://www.pexels.com/photo/close-up-shot-of-paint-rollers-5583090/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "home.renovation-02",
+    "area": "home",
+    "subtema": "renovation",
+    "arquivo": "home.renovation-02.jpg",
+    "fonte": "Pexels",
+    "autor": "cottonbro studio",
+    "pagina": "https://www.pexels.com/photo/brown-cardboard-box-on-brown-wooden-table-4568693/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "home.renovation-03",
+    "area": "home",
+    "subtema": "renovation",
+    "arquivo": "home.renovation-03.jpg",
+    "fonte": "Pexels",
+    "autor": "Michael Burrows",
+    "pagina": "https://www.pexels.com/photo/measuring-tape-placed-on-sketches-on-table-7148003/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "home.renovation-04",
+    "area": "home",
+    "subtema": "renovation",
+    "arquivo": "home.renovation-04.jpg",
+    "fonte": "Pexels",
+    "autor": "Tima Miroshnichenko",
+    "pagina": "https://www.pexels.com/photo/person-holding-a-colors-swatch-6474454/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "home.renovation-05",
+    "area": "home",
+    "subtema": "renovation",
+    "arquivo": "home.renovation-05.jpg",
+    "fonte": "Pexels",
+    "autor": "Blue Bird",
+    "pagina": "https://www.pexels.com/photo/brown-wooden-stepladder-in-a-room-7217930/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "home.renovation-06",
+    "area": "home",
+    "subtema": "renovation",
+    "arquivo": "home.renovation-06.jpg",
+    "fonte": "Pexels",
+    "autor": "Marina Leonova",
+    "pagina": "https://www.pexels.com/photo/blue-and-white-floor-tiles-9423038/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "home.renovation-07",
+    "area": "home",
+    "subtema": "renovation",
+    "arquivo": "home.renovation-07.jpg",
+    "fonte": "Pexels",
+    "autor": "Keegan Checks",
+    "pagina": "https://www.pexels.com/photo/interior-of-a-kitchen-10117721/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "home.renovation-08",
+    "area": "home",
+    "subtema": "renovation",
+    "arquivo": "home.renovation-08.jpg",
+    "fonte": "Pexels",
+    "autor": "Andrea Piacquadio",
+    "pagina": "https://www.pexels.com/photo/electric-heater-in-a-room-3125905/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "leisure.cooking-01",
+    "area": "leisure",
+    "subtema": "cooking",
+    "arquivo": "leisure.cooking-01.jpg",
+    "fonte": "Pexels",
+    "autor": "Rainer Eck",
+    "pagina": "https://www.pexels.com/photo/hands-kneading-dough-in-metal-bowl-35369570/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "leisure.cooking-02",
+    "area": "leisure",
+    "subtema": "cooking",
+    "arquivo": "leisure.cooking-02.jpg",
+    "fonte": "Pexels",
+    "autor": "Los Muertos Crew",
+    "pagina": "https://www.pexels.com/photo/a-person-holding-a-knife-8279852/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "leisure.cooking-03",
+    "area": "leisure",
+    "subtema": "cooking",
+    "arquivo": "leisure.cooking-03.jpg",
+    "fonte": "Pexels",
+    "autor": "Eva Bronzini",
+    "pagina": "https://www.pexels.com/photo/sliced-onion-leeks-on-wooden-chopping-board-7225488/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "leisure.cooking-04",
+    "area": "leisure",
+    "subtema": "cooking",
+    "arquivo": "leisure.cooking-04.jpg",
+    "fonte": "Pexels",
+    "autor": "Gary  Barnes",
+    "pagina": "https://www.pexels.com/photo/food-cooking-on-the-stove-6248785/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "leisure.cooking-05",
+    "area": "leisure",
+    "subtema": "cooking",
+    "arquivo": "leisure.cooking-05.jpg",
+    "fonte": "Pexels",
+    "autor": "Iulian Sandu",
+    "pagina": "https://www.pexels.com/photo/fresh-homemade-bread-28164993/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "leisure.cooking-06",
+    "area": "leisure",
+    "subtema": "cooking",
+    "arquivo": "leisure.cooking-06.jpg",
+    "fonte": "Pexels",
+    "autor": "Nanda Mends",
+    "pagina": "https://www.pexels.com/photo/golden-bundt-cake-baking-in-oven-34276088/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "leisure.cooking-07",
+    "area": "leisure",
+    "subtema": "cooking",
+    "arquivo": "leisure.cooking-07.jpg",
+    "fonte": "Pexels",
+    "autor": "alleksana",
+    "pagina": "https://www.pexels.com/photo/photo-of-assorted-herbs-on-wooden-surface-4113927/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "leisure.cooking-08",
+    "area": "leisure",
+    "subtema": "cooking",
+    "arquivo": "leisure.cooking-08.jpg",
+    "fonte": "Pexels",
+    "autor": "Klaus Nielsen",
+    "pagina": "https://www.pexels.com/photo/uncooked-ball-of-dough-in-kitchen-6287256/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "leisure.cooking-09",
+    "area": "leisure",
+    "subtema": "cooking",
+    "arquivo": "leisure.cooking-09.jpg",
+    "fonte": "Pexels",
+    "autor": "Antonius Ferret",
+    "pagina": "https://www.pexels.com/photo/person-wearing-apron-holding-pasta-6223113/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "leisure.creativity-07",
+    "area": "leisure",
+    "subtema": "creativity",
+    "arquivo": "leisure.creativity-07.jpg",
+    "fonte": "Pexels",
+    "autor": "Miriam Alonso",
+    "pagina": "https://www.pexels.com/photo/close-up-of-a-woman-knitting-7585583/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "leisure.creativity-08",
+    "area": "leisure",
+    "subtema": "creativity",
+    "arquivo": "leisure.creativity-08.jpg",
+    "fonte": "Pexels",
+    "autor": "Kevin  Malik",
+    "pagina": "https://www.pexels.com/photo/a-person-holding-white-round-cloth-9031663/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "leisure.creativity-09",
+    "area": "leisure",
+    "subtema": "creativity",
+    "arquivo": "leisure.creativity-09.jpg",
+    "fonte": "Pexels",
+    "autor": "RDNE Stock project",
+    "pagina": "https://www.pexels.com/photo/artist-sketching-in-spiral-notebook-10474349/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "leisure.creativity-10",
+    "area": "leisure",
+    "subtema": "creativity",
+    "arquivo": "leisure.creativity-10.jpg",
+    "fonte": "Pexels",
+    "autor": "Antoni Shkraba",
+    "pagina": "https://www.pexels.com/photo/a-person-holding-a-paint-brush-4442073/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "leisure.dance-01",
+    "area": "leisure",
+    "subtema": "dance",
+    "arquivo": "leisure.dance-01.jpg",
+    "fonte": "Pexels",
+    "autor": "Anastasia  Shuraeva",
+    "pagina": "https://www.pexels.com/photo/pink-ballet-shoes-8935909/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "leisure.dance-02",
+    "area": "leisure",
+    "subtema": "dance",
+    "arquivo": "leisure.dance-02.jpg",
+    "fonte": "Pexels",
+    "autor": "cottonbro studio",
+    "pagina": "https://www.pexels.com/photo/close-up-photo-of-ballerina-shoes-10628959/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "leisure.dance-03",
+    "area": "leisure",
+    "subtema": "dance",
+    "arquivo": "leisure.dance-03.jpg",
+    "fonte": "Pexels",
+    "autor": "Jean Gc",
+    "pagina": "https://www.pexels.com/photo/bale-27730237/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "leisure.dance-04",
+    "area": "leisure",
+    "subtema": "dance",
+    "arquivo": "leisure.dance-04.jpg",
+    "fonte": "Pexels",
+    "autor": "Subhadeep Mondal",
+    "pagina": "https://www.pexels.com/photo/graceful-dance-silhouette-at-sunset-beach-35113598/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "leisure.dance-05",
+    "area": "leisure",
+    "subtema": "dance",
+    "arquivo": "leisure.dance-05.jpg",
+    "fonte": "Pexels",
+    "autor": "Yusuf Çelik",
+    "pagina": "https://www.pexels.com/photo/person-in-brown-heeled-shoes-and-black-socks-13517051/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "leisure.dance-06",
+    "area": "leisure",
+    "subtema": "dance",
+    "arquivo": "leisure.dance-06.jpg",
+    "fonte": "Pexels",
+    "autor": "Ivan S",
+    "pagina": "https://www.pexels.com/photo/a-person-wearing-a-pointe-shoe-5255131/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "leisure.music-07",
+    "area": "leisure",
+    "subtema": "music",
+    "arquivo": "leisure.music-07.jpg",
+    "fonte": "Pexels",
+    "autor": "Bùi Hoàng Long",
+    "pagina": "https://www.pexels.com/photo/brown-acoustic-guitars-on-white-wall-12941989/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "leisure.music-08",
+    "area": "leisure",
+    "subtema": "music",
+    "arquivo": "leisure.music-08.jpg",
+    "fonte": "Pexels",
+    "autor": "Yuliia Tretynychenko",
+    "pagina": "https://www.pexels.com/photo/woman-playing-a-piano-11895469/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "leisure.music-09",
+    "area": "leisure",
+    "subtema": "music",
+    "arquivo": "leisure.music-09.jpg",
+    "fonte": "Pexels",
+    "autor": "Caique Araujo",
+    "pagina": "https://www.pexels.com/photo/violin-in-case-on-grass-15967605/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "leisure.music-10",
+    "area": "leisure",
+    "subtema": "music",
+    "arquivo": "leisure.music-10.jpg",
+    "fonte": "Pexels",
+    "autor": "Isidora Cornejo",
+    "pagina": "https://www.pexels.com/photo/a-stringed-instruments-near-the-potted-plant-on-a-wooden-table-13095269/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "leisure.music-11",
+    "area": "leisure",
+    "subtema": "music",
+    "arquivo": "leisure.music-11.jpg",
+    "fonte": "Pexels",
+    "autor": "Charles Parker",
+    "pagina": "https://www.pexels.com/photo/woman-playing-piano-at-concert-hall-6647607/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "leisure.music-12",
+    "area": "leisure",
+    "subtema": "music",
+    "arquivo": "leisure.music-12.jpg",
+    "fonte": "Pexels",
+    "autor": "Loft of SAX",
+    "pagina": "https://www.pexels.com/photo/guitar-near-wall-15039564/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "leisure.music-13",
+    "area": "leisure",
+    "subtema": "music",
+    "arquivo": "leisure.music-13.jpg",
+    "fonte": "Pexels",
+    "autor": "Alina  Rossoshanska",
+    "pagina": "https://www.pexels.com/photo/music-notes-on-an-instrument-16791352/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "leisure.music-14",
+    "area": "leisure",
+    "subtema": "music",
+    "arquivo": "leisure.music-14.jpg",
+    "fonte": "Pexels",
+    "autor": "Mikhail Nilov",
+    "pagina": "https://www.pexels.com/photo/close-up-of-a-drum-and-drumsticks-on-black-background-7887170/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "leisure.photography-01",
+    "area": "leisure",
+    "subtema": "photography",
+    "arquivo": "leisure.photography-01.jpg",
+    "fonte": "Pexels",
+    "autor": "Ron Lach",
+    "pagina": "https://www.pexels.com/photo/man-holding-a-camera-10213906/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "leisure.photography-02",
+    "area": "leisure",
+    "subtema": "photography",
+    "arquivo": "leisure.photography-02.jpg",
+    "fonte": "Pexels",
+    "autor": "Tembela Bohle",
+    "pagina": "https://www.pexels.com/photo/person-holding-slr-camera-1196827/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "leisure.photography-03",
+    "area": "leisure",
+    "subtema": "photography",
+    "arquivo": "leisure.photography-03.jpg",
+    "fonte": "Pexels",
+    "autor": "George Pak",
+    "pagina": "https://www.pexels.com/photo/a-man-in-gray-long-sleeves-taking-photos-using-a-camera-7969167/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "tailandia"
+  },
+  {
+    "id": "leisure.photography-04",
+    "area": "leisure",
+    "subtema": "photography",
+    "arquivo": "leisure.photography-04.jpg",
+    "fonte": "Pexels",
+    "autor": "Beyzaa",
+    "pagina": "https://www.pexels.com/photo/close-up-of-a-person-holding-a-professional-slr-camera-17733586/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "leisure.photography-05",
+    "area": "leisure",
+    "subtema": "photography",
+    "arquivo": "leisure.photography-05.jpg",
+    "fonte": "Pexels",
+    "autor": "Amar  Preciado",
+    "pagina": "https://www.pexels.com/photo/man-taking-pictures-in-a-valley-during-sunset-21338049/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "love.wedding-07",
+    "area": "love",
+    "subtema": "wedding",
+    "arquivo": "love.wedding-07.jpg",
+    "fonte": "Pexels",
+    "autor": "Anastasiia Goncharova",
+    "pagina": "https://www.pexels.com/photo/close-up-of-bride-and-groom-holding-hands-on-ceremony-9156491/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "personal_growth.discipline-07",
+    "area": "personal_growth",
+    "subtema": "discipline",
+    "arquivo": "personal_growth.discipline-07.jpg",
+    "fonte": "Pexels",
+    "autor": "Tim  Samuel",
+    "pagina": "https://www.pexels.com/photo/alarm-clock-on-white-cupboard-near-brick-wall-6697308/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "personal_growth.discipline-08",
+    "area": "personal_growth",
+    "subtema": "discipline",
+    "arquivo": "personal_growth.discipline-08.jpg",
+    "fonte": "Pexels",
+    "autor": "Ron Lach",
+    "pagina": "https://www.pexels.com/photo/person-writing-a-to-do-list-8487200/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "personal_growth.discipline-09",
+    "area": "personal_growth",
+    "subtema": "discipline",
+    "arquivo": "personal_growth.discipline-09.jpg",
+    "fonte": "Pexels",
+    "autor": "Moussa Idrissi",
+    "pagina": "https://www.pexels.com/photo/elegant-hotel-room-interior-with-cozy-details-34688212/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "personal_growth.skills-07",
+    "area": "personal_growth",
+    "subtema": "skills",
+    "arquivo": "personal_growth.skills-07.jpg",
+    "fonte": "Pexels",
+    "autor": "Vlada Karpovich",
+    "pagina": "https://www.pexels.com/photo/chess-pieces-on-the-board-6114955/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "personal_growth.skills-08",
+    "area": "personal_growth",
+    "subtema": "skills",
+    "arquivo": "personal_growth.skills-08.jpg",
+    "fonte": "Pexels",
+    "autor": "Aakash  Chary",
+    "pagina": "https://www.pexels.com/photo/rustic-vintage-typewriter-on-wooden-desk-37703243/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "personal_growth.skills-09",
+    "area": "personal_growth",
+    "subtema": "skills",
+    "arquivo": "personal_growth.skills-09.jpg",
+    "fonte": "Pexels",
+    "autor": "Tima Miroshnichenko",
+    "pagina": "https://www.pexels.com/photo/a-person-doing-carpentry-6790088/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "personal_growth.skills-10",
+    "area": "personal_growth",
+    "subtema": "skills",
+    "arquivo": "personal_growth.skills-10.jpg",
+    "fonte": "Pexels",
+    "autor": "cottonbro studio",
+    "pagina": "https://www.pexels.com/photo/person-sewing-white-sewing-machine-4622215/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "personal_growth.skills-11",
+    "area": "personal_growth",
+    "subtema": "skills",
+    "arquivo": "personal_growth.skills-11.jpg",
+    "fonte": "Pexels",
+    "autor": "kaboompics",
+    "pagina": "https://www.pexels.com/photo/person-holding-a-pen-beside-sticky-notes-7680063/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "spirituality.nature-07",
+    "area": "spirituality",
+    "subtema": "nature",
+    "arquivo": "spirituality.nature-07.jpg",
+    "fonte": "Pexels",
+    "autor": "Reanimated Man X",
+    "pagina": "https://www.pexels.com/photo/shadow-on-green-leaves-17051581/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "spirituality.nature-08",
+    "area": "spirituality",
+    "subtema": "nature",
+    "arquivo": "spirituality.nature-08.jpg",
+    "fonte": "Pexels",
+    "autor": "Beyzaa",
+    "pagina": "https://www.pexels.com/photo/close-up-of-person-touching-the-grass-17676089/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "spirituality.nature-09",
+    "area": "spirituality",
+    "subtema": "nature",
+    "arquivo": "spirituality.nature-09.jpg",
+    "fonte": "Pexels",
+    "autor": "ABHIJEET  SINGH",
+    "pagina": "https://www.pexels.com/photo/balancing-stones-by-river-26150937/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "spirituality.nature-10",
+    "area": "spirituality",
+    "subtema": "nature",
+    "arquivo": "spirituality.nature-10.jpg",
+    "fonte": "Pexels",
+    "autor": "Sai Pixels",
+    "pagina": "https://www.pexels.com/photo/macro-shot-of-dew-on-leaf-34415000/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "studies.course-01",
+    "area": "studies",
+    "subtema": "course",
+    "arquivo": "studies.course-01.jpg",
+    "fonte": "Pexels",
+    "autor": "Camille Lemiale",
+    "pagina": "https://www.pexels.com/photo/an-empty-classroom-10036827/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "studies.course-02",
+    "area": "studies",
+    "subtema": "course",
+    "arquivo": "studies.course-02.jpg",
+    "fonte": "Pexels",
+    "autor": "Marina Zvada",
+    "pagina": "https://www.pexels.com/photo/symmetrical-view-of-bookshelves-in-a-library-20097687/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "studies.course-03",
+    "area": "studies",
+    "subtema": "course",
+    "arquivo": "studies.course-03.jpg",
+    "fonte": "Pexels",
+    "autor": "Katerina Holmes",
+    "pagina": "https://www.pexels.com/photo/school-desk-with-stationery-and-backpacks-on-chairs-5905436/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "studies.course-04",
+    "area": "studies",
+    "subtema": "course",
+    "arquivo": "studies.course-04.jpg",
+    "fonte": "Pexels",
+    "autor": "Polina Tankilevitch",
+    "pagina": "https://www.pexels.com/photo/a-person-writing-on-the-notebook-4443182/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "studies.exams-01",
+    "area": "studies",
+    "subtema": "exams",
+    "arquivo": "studies.exams-01.jpg",
+    "fonte": "Pexels",
+    "autor": "kaboompics",
+    "pagina": "https://www.pexels.com/photo/person-using-blue-highlighter-pen-on-a-book-page-6958534/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "studies.exams-02",
+    "area": "studies",
+    "subtema": "exams",
+    "arquivo": "studies.exams-02.jpg",
+    "fonte": "Pexels",
+    "autor": "cottonbro studio",
+    "pagina": "https://www.pexels.com/photo/sticky-notes-on-a-planner-5185075/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "studies.exams-03",
+    "area": "studies",
+    "subtema": "exams",
+    "arquivo": "studies.exams-03.jpg",
+    "fonte": "Pexels",
+    "autor": "Merve",
+    "pagina": "https://www.pexels.com/photo/colored-memo-stick-in-notebook-19736977/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "studies.exams-04",
+    "area": "studies",
+    "subtema": "exams",
+    "arquivo": "studies.exams-04.jpg",
+    "fonte": "Pexels",
+    "autor": "RDNE Stock project",
+    "pagina": "https://www.pexels.com/photo/person-writing-on-white-paper-5757313/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "studies.exams-05",
+    "area": "studies",
+    "subtema": "exams",
+    "arquivo": "studies.exams-05.jpg",
+    "fonte": "Pexels",
+    "autor": "cottonbro studio",
+    "pagina": "https://www.pexels.com/photo/photograph-of-a-black-pen-on-top-of-a-white-paper-7013904/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "studies.exams-06",
+    "area": "studies",
+    "subtema": "exams",
+    "arquivo": "studies.exams-06.jpg",
+    "fonte": "Pexels",
+    "autor": "Valentin Ivantsov",
+    "pagina": "https://www.pexels.com/photo/stack-of-books-on-red-and-brown-background-35871049/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "studies.exams-07",
+    "area": "studies",
+    "subtema": "exams",
+    "arquivo": "studies.exams-07.jpg",
+    "fonte": "Pexels",
+    "autor": "Yaroslav Shuraev",
+    "pagina": "https://www.pexels.com/photo/eyeglasses-and-pencils-on-white-paper-6282080/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "studies.exams-08",
+    "area": "studies",
+    "subtema": "exams",
+    "arquivo": "studies.exams-08.jpg",
+    "fonte": "Pexels",
+    "autor": "Kimberly Alves",
+    "pagina": "https://www.pexels.com/photo/hourglass-on-books-in-an-office-setting-37494738/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "studies.exams-09",
+    "area": "studies",
+    "subtema": "exams",
+    "arquivo": "studies.exams-09.jpg",
+    "fonte": "Pexels",
+    "autor": "lucas  mendes",
+    "pagina": "https://www.pexels.com/photo/alarm-clock-beside-a-lighted-candle-7360985/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "studies.exams-10",
+    "area": "studies",
+    "subtema": "exams",
+    "arquivo": "studies.exams-10.jpg",
+    "fonte": "Pexels",
+    "autor": "Mikhail Nilov",
+    "pagina": "https://www.pexels.com/photo/a-law-book-on-a-wooden-desk-beside-papers-8731036/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "studies.exams-11",
+    "area": "studies",
+    "subtema": "exams",
+    "arquivo": "studies.exams-11.jpg",
+    "fonte": "Pexels",
+    "autor": "Sora Shimazaki",
+    "pagina": "https://www.pexels.com/photo/judgement-scale-and-gavel-in-judge-office-5669602/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "studies.exams-12",
+    "area": "studies",
+    "subtema": "exams",
+    "arquivo": "studies.exams-12.jpg",
+    "fonte": "Pexels",
+    "autor": "Taha Samet Arslan",
+    "pagina": "https://www.pexels.com/photo/antique-weight-scale-in-library-9756152/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "studies.languages-01",
+    "area": "studies",
+    "subtema": "languages",
+    "arquivo": "studies.languages-01.jpg",
+    "fonte": "Pexels",
+    "autor": "Zoafsha",
+    "pagina": "https://www.pexels.com/photo/creative-reading-and-writing-tools-on-a-sunny-day-33606264/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "studies.languages-02",
+    "area": "studies",
+    "subtema": "languages",
+    "arquivo": "studies.languages-02.jpg",
+    "fonte": "Pexels",
+    "autor": "kaboompics",
+    "pagina": "https://www.pexels.com/photo/wireless-headphones-on-top-of-the-books-4887211/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "studies.languages-03",
+    "area": "studies",
+    "subtema": "languages",
+    "arquivo": "studies.languages-03.jpg",
+    "fonte": "Pexels",
+    "autor": "Arturo A",
+    "pagina": "https://www.pexels.com/photo/close-up-photo-of-pages-of-an-old-english-spanish-dictionary-13820897/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "studies.languages-04",
+    "area": "studies",
+    "subtema": "languages",
+    "arquivo": "studies.languages-04.jpg",
+    "fonte": "Pexels",
+    "autor": "Ann Hannes",
+    "pagina": "https://www.pexels.com/photo/wooden-scrabble-letters-spelling-learn-38291756/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "studies.languages-05",
+    "area": "studies",
+    "subtema": "languages",
+    "arquivo": "studies.languages-05.jpg",
+    "fonte": "Pexels",
+    "autor": "French Sweetie",
+    "pagina": "https://www.pexels.com/photo/scrabble-quotes-27328465/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "studies.languages-06",
+    "area": "studies",
+    "subtema": "languages",
+    "arquivo": "studies.languages-06.jpg",
+    "fonte": "Pexels",
+    "autor": "Polina Tankilevitch",
+    "pagina": "https://www.pexels.com/photo/student-doing-her-homework-6929195/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "studies.languages-07",
+    "area": "studies",
+    "subtema": "languages",
+    "arquivo": "studies.languages-07.jpg",
+    "fonte": "Pexels",
+    "autor": "pipop kunachon",
+    "pagina": "https://www.pexels.com/photo/classic-red-telephone-box-on-city-street-36670202/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "londres"
+  },
+  {
+    "id": "studies.languages-08",
+    "area": "studies",
+    "subtema": "languages",
+    "arquivo": "studies.languages-08.jpg",
+    "fonte": "Pexels",
+    "autor": "Lara Jameson",
+    "pagina": "https://www.pexels.com/photo/globes-on-wooden-table-8828394/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "studies.languages-09",
+    "area": "studies",
+    "subtema": "languages",
+    "arquivo": "studies.languages-09.jpg",
+    "fonte": "Pexels",
+    "autor": "Nothing Ahead",
+    "pagina": "https://www.pexels.com/photo/globe-on-desk-4713698/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "studies.languages-10",
+    "area": "studies",
+    "subtema": "languages",
+    "arquivo": "studies.languages-10.jpg",
+    "fonte": "Pexels",
+    "autor": "Tima Miroshnichenko",
+    "pagina": "https://www.pexels.com/photo/black-headphones-beside-the-laptop-5703533/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "studies.languages-11",
+    "area": "studies",
+    "subtema": "languages",
+    "arquivo": "studies.languages-11.jpg",
+    "fonte": "Pexels",
+    "autor": "kaboompics",
+    "pagina": "https://www.pexels.com/photo/close-up-of-woman-sitting-at-the-desk-with-a-laptop-and-underlining-words-in-a-book-5238126/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "studies.languages-12",
+    "area": "studies",
+    "subtema": "languages",
+    "arquivo": "studies.languages-12.jpg",
+    "fonte": "Pexels",
+    "autor": "Mikhail Nilov",
+    "pagina": "https://www.pexels.com/photo/person-holding-white-printer-paper-on-brown-wooden-table-9158775/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "studies.reading-01",
+    "area": "studies",
+    "subtema": "reading",
+    "arquivo": "studies.reading-01.jpg",
+    "fonte": "Pexels",
+    "autor": "Valeska Huyskens",
+    "pagina": "https://www.pexels.com/photo/colorful-bookshelf-in-san-francisco-library-33693337/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "studies.reading-02",
+    "area": "studies",
+    "subtema": "reading",
+    "arquivo": "studies.reading-02.jpg",
+    "fonte": "Pexels",
+    "autor": "berna",
+    "pagina": "https://www.pexels.com/photo/relaxing-in-a-hammock-with-a-book-outdoors-37880895/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "studies.reading-03",
+    "area": "studies",
+    "subtema": "reading",
+    "arquivo": "studies.reading-03.jpg",
+    "fonte": "Pexels",
+    "autor": "Kseniya Budko",
+    "pagina": "https://www.pexels.com/photo/a-book-on-a-bed-8058761/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "travel.abroad-01",
+    "area": "travel",
+    "subtema": "abroad",
+    "arquivo": "travel.abroad-01.jpg",
+    "fonte": "Pexels",
+    "autor": "Ana Benet",
+    "pagina": "https://www.pexels.com/photo/aircraft-wings-through-window-8242877/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "travel.abroad-02",
+    "area": "travel",
+    "subtema": "abroad",
+    "arquivo": "travel.abroad-02.jpg",
+    "fonte": "Pexels",
+    "autor": "Vlada Karpovich",
+    "pagina": "https://www.pexels.com/photo/person-holding-pen-over-a-map-7368314/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "travel.abroad-03",
+    "area": "travel",
+    "subtema": "abroad",
+    "arquivo": "travel.abroad-03.jpg",
+    "fonte": "Pexels",
+    "autor": "chickenbunny",
+    "pagina": "https://www.pexels.com/photo/woman-in-brown-t-shirt-pushing-her-pink-luggage-and-man-in-black-long-sleeves-pushing-trolley-10028387/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "travel.abroad-04",
+    "area": "travel",
+    "subtema": "abroad",
+    "arquivo": "travel.abroad-04.jpg",
+    "fonte": "Pexels",
+    "autor": "Kristina Paukshtite",
+    "pagina": "https://www.pexels.com/photo/woman-taking-pictures-at-the-street-701742/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "travel.abroad-05",
+    "area": "travel",
+    "subtema": "abroad",
+    "arquivo": "travel.abroad-05.jpg",
+    "fonte": "Pexels",
+    "autor": "Joaquin Carfagna",
+    "pagina": "https://www.pexels.com/photo/legs-of-person-standing-with-suitcase-in-rain-19869476/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "travel.abroad-06",
+    "area": "travel",
+    "subtema": "abroad",
+    "arquivo": "travel.abroad-06.jpg",
+    "fonte": "Pexels",
+    "autor": "Rafael Soares",
+    "pagina": "https://www.pexels.com/photo/wing-of-a-plane-flying-over-the-seashore-18518322/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "rio-de-janeiro"
+  },
+  {
+    "id": "travel.abroad-07",
+    "area": "travel",
+    "subtema": "abroad",
+    "arquivo": "travel.abroad-07.jpg",
+    "fonte": "Pexels",
+    "autor": "Oleksiy Konstantinidi",
+    "pagina": "https://www.pexels.com/photo/blue-suitcase-in-empty-airport-terminal-30782813/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "travel.abroad-08",
+    "area": "travel",
+    "subtema": "abroad",
+    "arquivo": "travel.abroad-08.jpg",
+    "fonte": "Pexels",
+    "autor": "Vlada Karpovich",
+    "pagina": "https://www.pexels.com/photo/blue-suitcase-on-the-floor-7368202/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "travel.abroad-09",
+    "area": "travel",
+    "subtema": "abroad",
+    "arquivo": "travel.abroad-09.jpg",
+    "fonte": "Pexels",
+    "autor": "Timur Weber",
+    "pagina": "https://www.pexels.com/photo/packing-suitcase-for-traveling-9186152/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "travel.abroad-10",
+    "area": "travel",
+    "subtema": "abroad",
+    "arquivo": "travel.abroad-10.jpg",
+    "fonte": "Pexels",
+    "autor": "Nataliya Vaitkevich",
+    "pagina": "https://www.pexels.com/photo/maps-and-a-compass-7235808/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "travel.cities-07",
+    "area": "travel",
+    "subtema": "cities",
+    "arquivo": "travel.cities-07.jpg",
+    "fonte": "Pexels",
+    "autor": "Dawid Tkocz",
+    "pagina": "https://www.pexels.com/photo/iconic-red-telephone-booth-in-london-street-34686150/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "londres"
+  },
+  {
+    "id": "travel.cities-08",
+    "area": "travel",
+    "subtema": "cities",
+    "arquivo": "travel.cities-08.jpg",
+    "fonte": "Pexels",
+    "autor": "miyou_ 77",
+    "pagina": "https://www.pexels.com/photo/fushimi-inari-taisha-shrine-in-kyoto-in-japan-26946367/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "japao"
+  },
+  {
+    "id": "travel.cities-09",
+    "area": "travel",
+    "subtema": "cities",
+    "arquivo": "travel.cities-09.jpg",
+    "fonte": "Pexels",
+    "autor": "Yohira Hortensia",
+    "pagina": "https://www.pexels.com/photo/scenic-view-of-mount-fuji-in-autumn-39908372/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "japao"
+  },
+  {
+    "id": "travel.cities-10",
+    "area": "travel",
+    "subtema": "cities",
+    "arquivo": "travel.cities-10.jpg",
+    "fonte": "Pexels",
+    "autor": "Balazs Simon",
+    "pagina": "https://www.pexels.com/photo/path-among-cherry-blossoms-16154051/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "japao"
+  },
+  {
+    "id": "travel.cities-11",
+    "area": "travel",
+    "subtema": "cities",
+    "arquivo": "travel.cities-11.jpg",
+    "fonte": "Pexels",
+    "autor": "Satoshi Hirayama",
+    "pagina": "https://www.pexels.com/photo/peaceful-alley-in-town-16096352/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "japao"
+  },
+  {
+    "id": "travel.cities-12",
+    "area": "travel",
+    "subtema": "cities",
+    "arquivo": "travel.cities-12.jpg",
+    "fonte": "Pexels",
+    "autor": "Image Hunter",
+    "pagina": "https://www.pexels.com/photo/brown-concrete-building-13092365/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "roma"
+  },
+  {
+    "id": "travel.cities-13",
+    "area": "travel",
+    "subtema": "cities",
+    "arquivo": "travel.cities-13.jpg",
+    "fonte": "Pexels",
+    "autor": "Claudia  Solano",
+    "pagina": "https://www.pexels.com/photo/charming-venice-canal-with-historic-architecture-35101864/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "veneza"
+  },
+  {
+    "id": "travel.cities-14",
+    "area": "travel",
+    "subtema": "cities",
+    "arquivo": "travel.cities-14.jpg",
+    "fonte": "Pexels",
+    "autor": "Oceano Astral",
+    "pagina": "https://www.pexels.com/photo/breathtaking-view-of-the-amalfi-coast-italy-37433103/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "amalfi"
+  },
+  {
+    "id": "travel.cities-15",
+    "area": "travel",
+    "subtema": "cities",
+    "arquivo": "travel.cities-15.jpg",
+    "fonte": "Pexels",
+    "autor": "Oskar Gross",
+    "pagina": "https://www.pexels.com/photo/striking-tuscany-countryside-with-cypress-trees-36604901/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "toscana"
+  },
+  {
+    "id": "travel.cities-16",
+    "area": "travel",
+    "subtema": "cities",
+    "arquivo": "travel.cities-16.jpg",
+    "fonte": "Pexels",
+    "autor": "Denil Dominic",
+    "pagina": "https://www.pexels.com/photo/one-wtc-in-nyc-18388935/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "nova-york"
+  },
+  {
+    "id": "travel.cities-17",
+    "area": "travel",
+    "subtema": "cities",
+    "arquivo": "travel.cities-17.jpg",
+    "fonte": "Pexels",
+    "autor": "Shojol Islam",
+    "pagina": "https://www.pexels.com/photo/twilight-capture-of-brooklyn-bridge-in-new-york-city-28900297/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "nova-york"
+  },
+  {
+    "id": "travel.cities-18",
+    "area": "travel",
+    "subtema": "cities",
+    "arquivo": "travel.cities-18.jpg",
+    "fonte": "Pexels",
+    "autor": "Etkin Celep",
+    "pagina": "https://www.pexels.com/photo/yellow-taxi-driving-under-a-concrete-bridge-12707985/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "nova-york"
+  },
+  {
+    "id": "travel.cities-19",
+    "area": "travel",
+    "subtema": "cities",
+    "arquivo": "travel.cities-19.jpg",
+    "fonte": "Pexels",
+    "autor": "Veronika Bykovich",
+    "pagina": "https://www.pexels.com/photo/autumn-tree-in-central-park-in-new-york-city-usa-17783340/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "nova-york"
+  },
+  {
+    "id": "travel.cities-20",
+    "area": "travel",
+    "subtema": "cities",
+    "arquivo": "travel.cities-20.jpg",
+    "fonte": "Pexels",
+    "autor": "Daniel Reynaga",
+    "pagina": "https://www.pexels.com/photo/big-ben-and-the-streets-of-london-england-18338090/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "londres"
+  },
+  {
+    "id": "travel.cities-21",
+    "area": "travel",
+    "subtema": "cities",
+    "arquivo": "travel.cities-21.jpg",
+    "fonte": "Pexels",
+    "autor": "Jérémy Glineur",
+    "pagina": "https://www.pexels.com/photo/front-of-a-new-routemaster-double-decker-bus-14674671/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "londres"
+  },
+  {
+    "id": "travel.cities-22",
+    "area": "travel",
+    "subtema": "cities",
+    "arquivo": "travel.cities-22.jpg",
+    "fonte": "Pexels",
+    "autor": "Vinícius Vieira ft",
+    "pagina": "https://www.pexels.com/photo/autumn-view-of-paris-riverside-and-bridge-35464048/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "paris"
+  },
+  {
+    "id": "travel.cities-23",
+    "area": "travel",
+    "subtema": "cities",
+    "arquivo": "travel.cities-23.jpg",
+    "fonte": "Pexels",
+    "autor": "Josh Withers",
+    "pagina": "https://www.pexels.com/photo/french-street-cafe-16773422/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "paris"
+  },
+  {
+    "id": "travel.cities-24",
+    "area": "travel",
+    "subtema": "cities",
+    "arquivo": "travel.cities-24.jpg",
+    "fonte": "Pexels",
+    "autor": "Ignacio Pereira",
+    "pagina": "https://www.pexels.com/photo/narrow-city-street-with-a-trams-12304129/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "lisboa"
+  },
+  {
+    "id": "travel.cities-25",
+    "area": "travel",
+    "subtema": "cities",
+    "arquivo": "travel.cities-25.jpg",
+    "fonte": "Pexels",
+    "autor": "Hub JACQU",
+    "pagina": "https://www.pexels.com/photo/iconic-tram-in-the-streets-of-lisbon-portugal-28962770/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "lisboa"
+  },
+  {
+    "id": "travel.cities-26",
+    "area": "travel",
+    "subtema": "cities",
+    "arquivo": "travel.cities-26.jpg",
+    "fonte": "Pexels",
+    "autor": "Rockwell branding agency",
+    "pagina": "https://www.pexels.com/photo/a-row-of-tall-buildings-near-the-ocean-9138127/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "porto"
+  },
+  {
+    "id": "travel.cities-27",
+    "area": "travel",
+    "subtema": "cities",
+    "arquivo": "travel.cities-27.jpg",
+    "fonte": "Pexels",
+    "autor": "Wolf  Art",
+    "pagina": "https://www.pexels.com/photo/a-blue-dome-with-a-white-cross-on-top-of-a-cliff-28000956/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "santorini"
+  },
+  {
+    "id": "travel.cities-28",
+    "area": "travel",
+    "subtema": "cities",
+    "arquivo": "travel.cities-28.jpg",
+    "fonte": "Pexels",
+    "autor": "Nik Nikolla",
+    "pagina": "https://www.pexels.com/photo/picturesque-santorini-architecture-at-sunrise-33486709/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "santorini"
+  },
+  {
+    "id": "travel.cities-29",
+    "area": "travel",
+    "subtema": "cities",
+    "arquivo": "travel.cities-29.jpg",
+    "fonte": "Pexels",
+    "autor": "Pavlos Karabatsis",
+    "pagina": "https://www.pexels.com/photo/a-church-by-a-sea-10550954/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "santorini"
+  },
+  {
+    "id": "travel.cities-30",
+    "area": "travel",
+    "subtema": "cities",
+    "arquivo": "travel.cities-30.jpg",
+    "fonte": "Pexels",
+    "autor": "Rafael Arroyo",
+    "pagina": "https://www.pexels.com/photo/scenic-aerial-view-of-rio-de-janeiro-coastline-36900642/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "rio-de-janeiro"
+  },
+  {
+    "id": "travel.cities-31",
+    "area": "travel",
+    "subtema": "cities",
+    "arquivo": "travel.cities-31.jpg",
+    "fonte": "Pexels",
+    "autor": "Renato Nascimento",
+    "pagina": "https://www.pexels.com/photo/lencois-maranhenses-27688572/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "lencois-maranhenses"
+  },
+  {
+    "id": "travel.cities-32",
+    "area": "travel",
+    "subtema": "cities",
+    "arquivo": "travel.cities-32.jpg",
+    "fonte": "Pexels",
+    "autor": "Rodrigo Menezes",
+    "pagina": "https://www.pexels.com/photo/stunning-view-of-iguazu-falls-during-daytime-31810596/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "foz-do-iguacu"
+  },
+  {
+    "id": "travel.cities-33",
+    "area": "travel",
+    "subtema": "cities",
+    "arquivo": "travel.cities-33.jpg",
+    "fonte": "Pexels",
+    "autor": "Kássia Melo",
+    "pagina": "https://www.pexels.com/photo/traditional-fishing-boats-on-canoa-quebrada-beach-40089634/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "nordeste"
+  },
+  {
+    "id": "travel.cities-34",
+    "area": "travel",
+    "subtema": "cities",
+    "arquivo": "travel.cities-34.jpg",
+    "fonte": "Pexels",
+    "autor": "Edward Sy",
+    "pagina": "https://www.pexels.com/photo/serene-japanese-temple-in-autumn-foliage-35066432/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "japao"
+  },
+  {
+    "id": "travel.cities-35",
+    "area": "travel",
+    "subtema": "cities",
+    "arquivo": "travel.cities-35.jpg",
+    "fonte": "Pexels",
+    "autor": "Emiliano Lara",
+    "pagina": "https://www.pexels.com/photo/kiyomizu-dera-pagoda-in-autumn-kyoto-35585849/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "japao"
+  },
+  {
+    "id": "travel.cities-36",
+    "area": "travel",
+    "subtema": "cities",
+    "arquivo": "travel.cities-36.jpg",
+    "fonte": "Pexels",
+    "autor": "Boris Radisic",
+    "pagina": "https://www.pexels.com/photo/building-by-lake-in-forest-25186257/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "japao"
+  },
+  {
+    "id": "travel.cities-37",
+    "area": "travel",
+    "subtema": "cities",
+    "arquivo": "travel.cities-37.jpg",
+    "fonte": "Pexels",
+    "autor": "Sunil Poudel",
+    "pagina": "https://www.pexels.com/photo/kiyomizu-dera-in-kyoto-japan-10889285/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "japao"
+  },
+  {
+    "id": "travel.cities-38",
+    "area": "travel",
+    "subtema": "cities",
+    "arquivo": "travel.cities-38.jpg",
+    "fonte": "Pexels",
+    "autor": "Chris Zhou",
+    "pagina": "https://www.pexels.com/photo/japanese-temple-in-autumn-kyoto-34974797/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "japao"
+  },
+  {
+    "id": "travel.cities-39",
+    "area": "travel",
+    "subtema": "cities",
+    "arquivo": "travel.cities-39.jpg",
+    "fonte": "Pexels",
+    "autor": "Evan Cameron",
+    "pagina": "https://www.pexels.com/photo/houses-on-a-cliff-in-manarola-cinque-terre-italy-13855786/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "italia"
+  },
+  {
+    "id": "travel.cities-40",
+    "area": "travel",
+    "subtema": "cities",
+    "arquivo": "travel.cities-40.jpg",
+    "fonte": "Pexels",
+    "autor": "urtimud.89",
+    "pagina": "https://www.pexels.com/photo/aerial-view-of-a-town-on-a-cliff-above-the-sea-18261806/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "italia"
+  },
+  {
+    "id": "travel.cities-41",
+    "area": "travel",
+    "subtema": "cities",
+    "arquivo": "travel.cities-41.jpg",
+    "fonte": "Pexels",
+    "autor": "AXP Photography",
+    "pagina": "https://www.pexels.com/photo/nun-walking-down-historic-italian-alleyway-33008985/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "italia"
+  },
+  {
+    "id": "travel.cities-42",
+    "area": "travel",
+    "subtema": "cities",
+    "arquivo": "travel.cities-42.jpg",
+    "fonte": "Pexels",
+    "autor": "Ozan Tabakoğlu",
+    "pagina": "https://www.pexels.com/photo/cars-parked-on-cobblestone-street-20386742/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "italia"
+  },
+  {
+    "id": "travel.cities-43",
+    "area": "travel",
+    "subtema": "cities",
+    "arquivo": "travel.cities-43.jpg",
+    "fonte": "Pexels",
+    "autor": "Matteo Roman",
+    "pagina": "https://www.pexels.com/photo/statue-of-liberty-against-clear-blue-sky-29580357/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "nova-york"
+  },
+  {
+    "id": "travel.cities-44",
+    "area": "travel",
+    "subtema": "cities",
+    "arquivo": "travel.cities-44.jpg",
+    "fonte": "Pexels",
+    "autor": "Felix-Antoine Coutu",
+    "pagina": "https://www.pexels.com/photo/new-york-city-skyline-at-sunset-with-clouds-29591186/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "nova-york"
+  },
+  {
+    "id": "travel.cities-45",
+    "area": "travel",
+    "subtema": "cities",
+    "arquivo": "travel.cities-45.jpg",
+    "fonte": "Pexels",
+    "autor": "Carolina Noir",
+    "pagina": "https://www.pexels.com/photo/times-square-new-york-city-street-view-36790767/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "nova-york"
+  },
+  {
+    "id": "travel.cities-46",
+    "area": "travel",
+    "subtema": "cities",
+    "arquivo": "travel.cities-46.jpg",
+    "fonte": "Pexels",
+    "autor": "Ivana Rodriguez",
+    "pagina": "https://www.pexels.com/photo/silhouette-of-city-buildings-during-sunset-8569166/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "nova-york"
+  },
+  {
+    "id": "travel.cities-47",
+    "area": "travel",
+    "subtema": "cities",
+    "arquivo": "travel.cities-47.jpg",
+    "fonte": "Pexels",
+    "autor": "Enrique",
+    "pagina": "https://www.pexels.com/photo/tower-bridge-in-london-in-uk-26624348/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "londres"
+  },
+  {
+    "id": "travel.cities-48",
+    "area": "travel",
+    "subtema": "cities",
+    "arquivo": "travel.cities-48.jpg",
+    "fonte": "Pexels",
+    "autor": "Sonya Livshits",
+    "pagina": "https://www.pexels.com/photo/empty-road-in-city-with-historic-old-buildings-9825919/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "londres"
+  },
+  {
+    "id": "travel.cities-49",
+    "area": "travel",
+    "subtema": "cities",
+    "arquivo": "travel.cities-49.jpg",
+    "fonte": "Pexels",
+    "autor": "Ben Kirby",
+    "pagina": "https://www.pexels.com/photo/person-walking-on-the-street-with-umbrella-11027236/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "londres"
+  },
+  {
+    "id": "travel.cities-50",
+    "area": "travel",
+    "subtema": "cities",
+    "arquivo": "travel.cities-50.jpg",
+    "fonte": "Pexels",
+    "autor": "Michal Libertowski",
+    "pagina": "https://www.pexels.com/photo/iconic-tower-bridge-overcast-view-in-london-37544947/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "londres"
+  },
+  {
+    "id": "travel.cities-51",
+    "area": "travel",
+    "subtema": "cities",
+    "arquivo": "travel.cities-51.jpg",
+    "fonte": "Pexels",
+    "autor": "urtimud.89",
+    "pagina": "https://www.pexels.com/photo/top-view-of-the-coastline-in-algarve-region-portugal-16021278/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "portugal"
+  },
+  {
+    "id": "travel.cities-52",
+    "area": "travel",
+    "subtema": "cities",
+    "arquivo": "travel.cities-52.jpg",
+    "fonte": "Pexels",
+    "autor": "Farnaz Kohankhaki",
+    "pagina": "https://www.pexels.com/photo/scenic-lisbon-rooftops-overlooking-the-atlantic-34573101/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "lisboa"
+  },
+  {
+    "id": "travel.cities-53",
+    "area": "travel",
+    "subtema": "cities",
+    "arquivo": "travel.cities-53.jpg",
+    "fonte": "Pexels",
+    "autor": "Alyona Nagel",
+    "pagina": "https://www.pexels.com/photo/scenic-view-of-lisbon-s-alfama-district-rooftops-35771198/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "lisboa"
+  },
+  {
+    "id": "travel.cities-54",
+    "area": "travel",
+    "subtema": "cities",
+    "arquivo": "travel.cities-54.jpg",
+    "fonte": "Pexels",
+    "autor": "Bob Jenkin",
+    "pagina": "https://www.pexels.com/photo/historic-lisbon-monastery-overlooking-tagus-river-34247176/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "lisboa"
+  },
+  {
+    "id": "travel.cities-55",
+    "area": "travel",
+    "subtema": "cities",
+    "arquivo": "travel.cities-55.jpg",
+    "fonte": "Pexels",
+    "autor": "Xavier Messina",
+    "pagina": "https://www.pexels.com/photo/alley-between-greek-houses-24448982/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "grecia"
+  },
+  {
+    "id": "travel.cities-56",
+    "area": "travel",
+    "subtema": "cities",
+    "arquivo": "travel.cities-56.jpg",
+    "fonte": "Pexels",
+    "autor": "Daciana  Cristina  Visan",
+    "pagina": "https://www.pexels.com/photo/charming-narrow-street-in-mykonos-greece-32879051/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "grecia"
+  },
+  {
+    "id": "travel.cities-57",
+    "area": "travel",
+    "subtema": "cities",
+    "arquivo": "travel.cities-57.jpg",
+    "fonte": "Pexels",
+    "autor": "Laura Ogando",
+    "pagina": "https://www.pexels.com/photo/santorini-under-clear-blue-sky-10771285/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "santorini"
+  },
+  {
+    "id": "travel.cities-58",
+    "area": "travel",
+    "subtema": "cities",
+    "arquivo": "travel.cities-58.jpg",
+    "fonte": "Pexels",
+    "autor": "Rodrigo Menezes",
+    "pagina": "https://www.pexels.com/photo/view-of-the-cable-car-and-the-sugarloaf-mountain-in-rio-de-janeiro-brazil-16880295/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "rio-de-janeiro"
+  },
+  {
+    "id": "travel.cities-59",
+    "area": "travel",
+    "subtema": "cities",
+    "arquivo": "travel.cities-59.jpg",
+    "fonte": "Pexels",
+    "autor": "Rebeca Oliveira",
+    "pagina": "https://www.pexels.com/photo/scenic-view-of-sugarloaf-mountain-rio-de-janeiro-39240291/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "rio-de-janeiro"
+  },
+  {
+    "id": "travel.cities-60",
+    "area": "travel",
+    "subtema": "cities",
+    "arquivo": "travel.cities-60.jpg",
+    "fonte": "Pexels",
+    "autor": "George Valter Bail",
+    "pagina": "https://www.pexels.com/photo/people-at-the-beach-during-sunset-4549025/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "rio-de-janeiro"
+  },
+  {
+    "id": "travel.cities-61",
+    "area": "travel",
+    "subtema": "cities",
+    "arquivo": "travel.cities-61.jpg",
+    "fonte": "Pexels",
+    "autor": "Estênio Vasconcelos",
+    "pagina": "https://www.pexels.com/photo/people-in-ocean-at-sunset-20544342/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "rio-de-janeiro"
+  },
+  {
+    "id": "travel.cities-62",
+    "area": "travel",
+    "subtema": "cities",
+    "arquivo": "travel.cities-62.jpg",
+    "fonte": "Pexels",
+    "autor": "alexandre saraiva carniato",
+    "pagina": "https://www.pexels.com/photo/palm-trees-on-beach-shore-3801091/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "nordeste"
+  },
+  {
+    "id": "travel.cities-63",
+    "area": "travel",
+    "subtema": "cities",
+    "arquivo": "travel.cities-63.jpg",
+    "fonte": "Pexels",
+    "autor": "Vinicius A. Nascimento",
+    "pagina": "https://www.pexels.com/photo/tropical-sunset-at-praia-de-paraiba-brazil-28937729/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "nordeste"
+  },
+  {
+    "id": "travel.cities-64",
+    "area": "travel",
+    "subtema": "cities",
+    "arquivo": "travel.cities-64.jpg",
+    "fonte": "Pexels",
+    "autor": "Matheus Alves",
+    "pagina": "https://www.pexels.com/photo/uprooted-palm-trees-on-the-beach-7039296/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "maceio"
+  },
+  {
+    "id": "travel.cities-65",
+    "area": "travel",
+    "subtema": "cities",
+    "arquivo": "travel.cities-65.jpg",
+    "fonte": "Pexels",
+    "autor": "Ariel  Foletto",
+    "pagina": "https://www.pexels.com/photo/historic-colonial-architecture-in-salvador-brazil-28649811/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "salvador"
+  },
+  {
+    "id": "travel.cities-66",
+    "area": "travel",
+    "subtema": "cities",
+    "arquivo": "travel.cities-66.jpg",
+    "fonte": "Pexels",
+    "autor": "Marcelo Gonzalez",
+    "pagina": "https://www.pexels.com/photo/colorful-historic-street-in-bahia-brazil-31792604/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "salvador"
+  },
+  {
+    "id": "travel.cities-67",
+    "area": "travel",
+    "subtema": "cities",
+    "arquivo": "travel.cities-67.jpg",
+    "fonte": "Pexels",
+    "autor": "Mario Cuadros",
+    "pagina": "https://www.pexels.com/photo/brown-cathedral-2567935/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "barcelona"
+  },
+  {
+    "id": "travel.cities-68",
+    "area": "travel",
+    "subtema": "cities",
+    "arquivo": "travel.cities-68.jpg",
+    "fonte": "Pexels",
+    "autor": "Jérémy Glineur",
+    "pagina": "https://www.pexels.com/photo/canal-at-plaza-de-espana-in-seville-16643958/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "espanha"
+  },
+  {
+    "id": "travel.cities-69",
+    "area": "travel",
+    "subtema": "cities",
+    "arquivo": "travel.cities-69.jpg",
+    "fonte": "Pexels",
+    "autor": "Alina Kurhuzova",
+    "pagina": "https://www.pexels.com/photo/woman-standing-in-plaza-de-espana-archway-34177950/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "espanha"
+  },
+  {
+    "id": "travel.cities-70",
+    "area": "travel",
+    "subtema": "cities",
+    "arquivo": "travel.cities-70.jpg",
+    "fonte": "Pexels",
+    "autor": "Maria Carmona",
+    "pagina": "https://www.pexels.com/photo/tower-in-the-plaza-de-espana-seville-spain-12200742/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "espanha"
+  },
+  {
+    "id": "travel.cities-71",
+    "area": "travel",
+    "subtema": "cities",
+    "arquivo": "travel.cities-71.jpg",
+    "fonte": "Pexels",
+    "autor": "Alonso Romero",
+    "pagina": "https://www.pexels.com/photo/city-street-on-a-rainy-day-21561716/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "madri"
+  },
+  {
+    "id": "travel.mountains-07",
+    "area": "travel",
+    "subtema": "mountains",
+    "arquivo": "travel.mountains-07.jpg",
+    "fonte": "Pexels",
+    "autor": "David Iglesias",
+    "pagina": "https://www.pexels.com/photo/tourists-in-mountains-near-resort-building-13356973/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "neve"
+  },
+  {
+    "id": "travel.mountains-08",
+    "area": "travel",
+    "subtema": "mountains",
+    "arquivo": "travel.mountains-08.jpg",
+    "fonte": "Pexels",
+    "autor": "Alex Moliski",
+    "pagina": "https://www.pexels.com/photo/hiker-walking-on-a-mountainside-in-winter-20860116/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "neve"
+  },
+  {
+    "id": "travel.mountains-09",
+    "area": "travel",
+    "subtema": "mountains",
+    "arquivo": "travel.mountains-09.jpg",
+    "fonte": "Pexels",
+    "autor": "Fatma Nur",
+    "pagina": "https://www.pexels.com/photo/snow-covered-wooden-houses-during-winter-11148974/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "neve"
+  },
+  {
+    "id": "travel.mountains-10",
+    "area": "travel",
+    "subtema": "mountains",
+    "arquivo": "travel.mountains-10.jpg",
+    "fonte": "Pexels",
+    "autor": "Lucien Schreiber",
+    "pagina": "https://www.pexels.com/photo/mesmerizing-northern-lights-over-lapland-forest-31430641/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "aurora"
+  },
+  {
+    "id": "travel.mountains-11",
+    "area": "travel",
+    "subtema": "mountains",
+    "arquivo": "travel.mountains-11.jpg",
+    "fonte": "Pexels",
+    "autor": "Matheus Bertelli",
+    "pagina": "https://www.pexels.com/photo/stunning-aurora-borealis-over-winter-landscape-40937323/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "lugar": "aurora"
   }
 ]

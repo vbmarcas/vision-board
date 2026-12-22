@@ -235,3 +235,11 @@ Fotos de verdade nos murais, fotos da própria pessoa (seletor sem permissão, �
   - Medido em 266 sonhos: 262 certos, 4 sem palpite (ela escolhe) e nenhum errado. Numa lista nunca vista, foram 36 certos, 6 sem palpite e 6 errados em 48; as causas viraram regra.
   - O valor do sonho vira passo também em viagem, casamento e curso ("Guardar R$ 2.500 por mês para o casamento").
   - Entraram palavras novas em `conteudo/biblioteca` (só palavras-chave; nenhum texto que ela lê). 354 testes do Core passam.
+
+## 23/12/2026 · Fotos num pedido só e murais pelo assunto da meta (rodada 8b, feita pelo Gerente)
+
+- Ela testou e achou duas coisas: o início pede fotos em dobro, e a meta de idioma veio com pinturas.
+- **Por que vinham pinturas:** "Idiomas" e "Provas e concursos" não tinham nenhuma foto. O app pegava emprestado de "Novas habilidades", que era só aquarela. O levantamento achou o mesmo em outras metas: cozinhar com cerâmica, promoção com palco de show, carteira de motorista com aquarela, Japão com Paris.
+- **Decisão 54:** 257 fotos novas do Pexels, o motor novo e o início com um pedido de fotos só.
+- Conferido com o pacote de verdade: 37 metas comuns em 8 sorteios cada, sem nenhuma foto fora do assunto; e os 266 sonhos do teste da área têm pelo menos 9 fotos do assunto cada.
+- 372 testes do Core passam. O código das telas só passou pela checagem de sintaxe: falta o Mac compilar.

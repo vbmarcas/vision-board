@@ -2,6 +2,12 @@
 
 Redator, 21/12/2026. **PROVISÓRIO até a Vanessa aprovar.** Base: decisões 44, 46 e 51 e `pedidos/REDATOR.md` (R22.3). Complementa `docs/copy/GUIA_FOTOS.md`. Agora são **4 telas curtas** que a pessoa passa com o dedo, cada uma com uma ilustração, um título de até 5 palavras e uma linha de até 120 caracteres. A Vanessa achou o trecho do Pinterest confuso e sentiu falta de saber como trazer as fotos: por isso o guia começa em "como juntar" e termina em "como escolher para os murais".
 
+> **No app desde 23/12/2026 (rodada 8b, decisão 54), com 3 telas.** A tela 4 saiu: a pergunta "Nos seus murais" já vem logo depois da escolha do álbum. O guia não abre mais sozinho depois do início; as mesmas 3 páginas ficam dentro da tela "Traga o seu álbum".
+>
+> **Nomes conferidos em 22/12/2026**, sem [conferir]:
+> - Pinterest no iPhone: abrir o Pin, tocar em ••• no canto superior direito e em "Baixar imagem" ("Download image"). Nem todo Pin deixa baixar. Fonte: help.pinterest.com/pt-br/article/download-an-image.
+> - Fotos no iOS 27: Coleções > Álbuns > + > "Novo Álbum" > dar nome e adicionar fotos > "Criar". Fonte: manual do iPhone, support.apple.com/pt-br/guide/iphone/iphc0fc668ab/27/ios/27.
+
 Regras seguidas:
 - Ensina só o **"Baixar imagem" do próprio Pinterest**, uma imagem por vez, ou um print, ou fotos que a pessoa já tem. **Não cita nem sugere site, app ou serviço que baixe a pasta inteira, nem diz de onde veio um .zip.** Motivo: esses serviços copiam o conteúdo do Pinterest de forma automática, o que os termos do Pinterest não permitem, e a Apple pode recusar um app que leve a pessoa a baixar conteúdo de outro serviço sem autorização dele (regra 5.2.3). O "Baixar imagem" é do próprio Pinterest.
 - Sem pergunta na tela. Sem culpa. Ilustrações genéricas, **sem marca, sem logotipo do Pinterest e sem rostos**: o Programador desenha telas simples, não cópias dos apps.

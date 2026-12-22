@@ -8,15 +8,19 @@
     },
     "subtemas": [
       {
-        "id": "home.order",
+        "id": "home.own_home",
         "peso": 2
       },
       {
         "id": "home.decor",
+        "peso": 2
+      },
+      {
+        "id": "home.order",
         "peso": 1
       },
       {
-        "id": "home.own_home",
+        "id": "home.garden",
         "peso": 1
       }
     ],
@@ -310,11 +314,11 @@
       },
       "subtemas": [
         {
-          "id": "home.own_home",
+          "id": "home.renovation",
           "peso": 2
         },
         {
-          "id": "home.order",
+          "id": "home.own_home",
           "peso": 2
         },
         {
@@ -632,15 +636,11 @@
       },
       "subtemas": [
         {
+          "id": "home.renovation",
+          "peso": 3
+        },
+        {
           "id": "home.decor",
-          "peso": 2
-        },
-        {
-          "id": "home.order",
-          "peso": 2
-        },
-        {
-          "id": "home.own_home",
           "peso": 1
         }
       ],
@@ -1261,8 +1261,12 @@
           "peso": 2
         },
         {
-          "id": "home.order",
+          "id": "career.workspace",
           "peso": 2
+        },
+        {
+          "id": "home.order",
+          "peso": 1
         }
       ],
       "tipoNumero": "nenhum",

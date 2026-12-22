@@ -14,6 +14,10 @@
       {
         "id": "finances.freedom",
         "peso": 2
+      },
+      {
+        "id": "finances.investing",
+        "peso": 1
       }
     ],
     "tipoNumero": "nenhum",
@@ -306,11 +310,11 @@
           "peso": 3
         },
         {
-          "id": "finances.freedom",
-          "peso": 2
+          "id": "career.workspace",
+          "peso": 1
         },
         {
-          "id": "finances.savings",
+          "id": "career.office",
           "peso": 1
         }
       ],
@@ -616,12 +620,12 @@
       },
       "subtemas": [
         {
-          "id": "finances.savings",
-          "peso": 3
+          "id": "finances.freedom",
+          "peso": 2
         },
         {
-          "id": "finances.freedom",
-          "peso": 1
+          "id": "finances.savings",
+          "peso": 2
         }
       ],
       "tipoNumero": "dinheiro",
@@ -766,11 +770,11 @@
       "subtemas": [
         {
           "id": "finances.business",
-          "peso": 2
+          "peso": 3
         },
         {
-          "id": "finances.freedom",
-          "peso": 2
+          "id": "career.workspace",
+          "peso": 1
         },
         {
           "id": "finances.savings",
@@ -1080,8 +1084,12 @@
           "peso": 2
         },
         {
+          "id": "personal_growth.discipline",
+          "peso": 1
+        },
+        {
           "id": "finances.freedom",
-          "peso": 2
+          "peso": 1
         }
       ],
       "tipoNumero": "nenhum",
@@ -1229,6 +1237,10 @@
         },
         {
           "id": "finances.freedom",
+          "peso": 1
+        },
+        {
+          "id": "finances.investing",
           "peso": 1
         }
       ],
