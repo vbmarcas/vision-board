@@ -1301,7 +1301,8 @@ struct PlanStepScreen: View {
         let dream = answers.dreamText ?? goal?.text ?? ""
         OnboardingPage(scrolls: true) {
             if ready {
-                PlanPickerContent(choice: $choice, dream: dream)
+                // 8a.1, item 6: aqui "trocar" muda só o foco (a área vem da tela 2; os murais já estão prontos).
+                PlanPickerContent(choice: $choice, dream: dream, allowsAreaChange: false)
             }
         } bottom: {
             ContinueButton(enabled: choice.canContinue) { finish(goal, choice: choice) }
@@ -1507,9 +1508,10 @@ struct ResultScreen: View {
                     divider
                     row(OnboardingCopy.resultDream) { Text(verbatim: dream) }
                 }
-                if let first = goal?.plan.oneTimeActions.first {
+                // 8a.1, item 12: o primeiro passo que ela marcou na tela 10, hábito ou tarefa.
+                if let first = answers.plan?.picks.first?.title ?? goal.flatMap(Self.firstStep) {
                     divider
-                    row(OnboardingCopy.resultStep) { Text(verbatim: first.title) }
+                    row(OnboardingCopy.resultStep) { Text(verbatim: first) }
                 }
                 divider
                 HStack(spacing: 12) {
@@ -1527,6 +1529,11 @@ struct ResultScreen: View {
     }
 
     private var divider: some View { Rectangle().fill(Palette.line).frame(height: 1).padding(.leading, 16) }
+
+    /// Sem a escolha salva (demonstração): o 1º passo da meta, na ordem da tela 10 (hábitos e depois tarefas).
+    private static func firstStep(_ goal: Goal) -> String? {
+        goal.plan.recurringActions.first?.title ?? goal.plan.oneTimeActions.first?.title
+    }
 
     private func row<V: View>(_ label: LocalizedStringKey, @ViewBuilder value: () -> V) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 12) {

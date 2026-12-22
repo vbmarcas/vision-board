@@ -66,7 +66,8 @@ struct WeeklyReviewFlow: View {
         OnboardingPage(scrolls: true) {
             ScreenHeading(title: "Como foi a sua semana", subtitle: "Pelo que você marcou em cada meta.")
             VStack(spacing: 12) {
-                ForEach(model.goals) { goal in
+                // 8a.1, item 13: sem as concluídas e as sem hábito.
+                ForEach(WeeklyReview.goals(model.goals)) { goal in
                     goalWeekCard(goal, week: WeeklyReview.week(of: goal, today: model.today))
                 }
             }
@@ -182,7 +183,7 @@ struct WeeklyReviewFlow: View {
 
     /// Metas com hábito diário ou semanal (o mensal de valor fica como está).
     private var reviewable: [(goal: Goal, week: WeeklyReview.GoalWeek)] {
-        model.goals
+        WeeklyReview.goals(model.goals)
             .map { (goal: $0, week: WeeklyReview.week(of: $0, today: model.today)) }
             .filter { !$0.week.adjustable.isEmpty }
     }

@@ -80,7 +80,9 @@ struct NewGoalFlow: View {
         if !withSteps { choice.picks = [] }
         let dream = state.dream.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !dream.isEmpty else { return }
-        let goal = model.makeGoal(dream: dream, horizon: state.horizon, choice: choice)
+        // 8a.1, item 8: o prazo escrito no sonho manda; ele cabe no prazo de 1 ano.
+        let horizon: AIHorizon = PlanEngine.writtenDeadline(dream: dream, today: model.today) != nil ? .year : state.horizon
+        let goal = model.makeGoal(dream: dream, horizon: horizon, choice: choice)
         if model.isDemo || model.addGoal(goal) {
             onSaved(model.goal(goal.id) ?? goal)
         }
@@ -214,7 +216,14 @@ struct NewGoalPlanScreen: View {
     }
 
     private var choice: Binding<PlanChoice> {
-        Binding(get: { state.choice ?? PlanChoice(area: state.area ?? .finances) }, set: { state.choice = $0 })
+        Binding(get: { state.choice ?? PlanChoice(area: state.area ?? .finances) }, set: { new in
+            // 8a.1, item 7: a área trocada aqui vale na tela 1 (voltar e avançar não apaga o que ela marcou).
+            if new.area != state.area {
+                state.area = new.area
+                state.areaByHand = true
+            }
+            state.choice = new
+        })
     }
 }
 

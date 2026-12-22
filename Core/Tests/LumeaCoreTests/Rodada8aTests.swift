@@ -27,8 +27,9 @@ final class Rodada8aTests: XCTestCase {
     }
 
     func testPassaporteEUmaVezENuncaHabito() throws {
-        // O passo do passaporte está no foco Praia; o sonho "passaporte" acende Cidades (relato). Por isso, a área toda.
-        let choice = PlanChoice(area: .travel)
+        // 8a.1: com o conteúdo do 07a1157, o passaporte está também em Cidades e Aventura; o foco aceso já o traz.
+        let choice = PlanChoice.start(dream: "Emitir o passaporte", area: .travel)
+        XCTAssertFalse(choice.focuses.isEmpty, "o sonho acende um foco")
         let groups = PlanEngine.suggestions(for: choice)
         let habits = [PlanGroup.daily, .weekly, .monthly].flatMap { titles(groups, $0) }
         XCTAssertFalse(habits.contains { $0.localizedCaseInsensitiveContains("passaporte") }, "passaporte nunca é hábito")
@@ -256,5 +257,120 @@ final class Rodada8aTests: XCTestCase {
         let goal = Goal(area: .finances, text: "Reserva", priorityRank: 1, plan: ActionPlan(
             oneTimeActions: [OneTimeAction(title: "Abrir a conta")], milestones: [Milestone(title: "Metade")]))
         XCTAssertEqual(GoalAgenda.stepCount(goal).total, 1, "o app não mostra os marcos")
+    }
+
+    // MARK: 8a.1
+
+    /// Item 3: um passo marcado nunca fica escondido em "Ver mais".
+    func testPassoMarcadoNuncaFicaEmVerMais() throws {
+        var choice = PlanChoice(area: .studies)
+        let groups = PlanEngine.suggestions(for: choice)
+        let fifth = try XCTUnwrap(groups.more(.daily).first, "Estudos tem mais de 4 em Todo dia")
+        choice.toggle(fifth, language: .ptBR)
+        let picked = Set(choice.picks.compactMap(\.suggestionID))
+        let shown = groups.shown(.daily, picked: picked, expanded: false)
+        XCTAssertEqual(Array(shown.prefix(4)), groups.visible(.daily))
+        XCTAssertTrue(shown.contains(fifth))
+        XCTAssertEqual(groups.shown(.daily, picked: picked, expanded: true), groups.all(.daily))
+        XCTAssertEqual(groups.hasMore(.daily, picked: picked), groups.more(.daily).count > 1)
+    }
+
+    /// Item 4: "juntar 10 mil" volta a ter o passo calculado, nos 3 prazos, sem vir marcado. "de reserva" acende a receita
+    /// `finances.reserva` (a palavra dela é "juntar dinheiro"; "juntar" sozinho cai na genérica, sem parcela: relato).
+    func testJuntar10MilTemOPassoCalculadoNosTresPrazos() throws {
+        var amounts: [Double] = []
+        for horizon in [AIHorizon.ninetyDays, .sixMonths, .year] {
+            let choice = PlanChoice.start(dream: "Juntar R$ 10 mil de reserva", area: .finances, horizon: horizon, language: .ptBR, today: today)
+            let step = try XCTUnwrap(choice.calculated, "\(horizon)")
+            XCTAssertEqual(step.targetTotal, 10_000)
+            XCTAssertTrue(choice.picks.isEmpty, "não vem marcado")
+            let first = try XCTUnwrap(PlanEngine.suggestions(for: choice).all(PlanGroup(step.frequency)).first)
+            XCTAssertEqual(first.id, CalculatedStep.id, "a 1ª sugestão do grupo")
+            XCTAssertTrue(first.title.ptBR.contains("R$"), first.title.ptBR)
+            let periods = Double(horizon.days / (step.frequency == .monthly ? 30 : step.frequency == .weekly ? 7 : 1))
+            XCTAssertGreaterThanOrEqual(step.amountPerOccurrence * periods, 10_000, "a parcela cobre o valor")
+            amounts.append(step.amountPerOccurrence)
+        }
+        XCTAssertEqual(amounts, amounts.sorted(by: >), "mais prazo, parcela menor")
+        XCTAssertNil(PlanChoice.start(dream: "Ter mais calma", area: .finances, horizon: .year, today: today).calculated)
+    }
+
+    func testPassoCalculadoMarcadoViraOHabitoComValorERefazAConta() throws {
+        var choice = PlanChoice.start(dream: "Juntar R$ 10 mil de reserva", area: .finances, horizon: .year, language: .ptBR, today: today)
+        let year = try XCTUnwrap(choice.calculated)
+        XCTAssertEqual(choice.toggle(year.suggestion, language: .ptBR), .added)
+        var plan = PlanEngine.plan(choice, replacing: ActionPlan(), today: today)
+        XCTAssertEqual(plan.recurringActions[0].amountPerOccurrence, year.amountPerOccurrence)
+        XCTAssertEqual(plan.recurringActions[0].targetTotal, 10_000, "o cartão de progresso volta")
+        // Mudar o prazo refaz a conta do passo marcado.
+        let ninety = try XCTUnwrap(PlanEngine.calculated(dream: "Juntar R$ 10 mil de reserva", area: .finances, horizon: .ninetyDays,
+                                                         language: .ptBR, today: today))
+        choice.setCalculated(ninety)
+        XCTAssertEqual(choice.picks[0].amountPerOccurrence, ninety.amountPerOccurrence)
+        XCTAssertEqual(choice.picks[0].title, ninety.title)
+        // Com o texto mudado por ela, a conta não troca mais.
+        choice.rename(choice.picks[0].id, to: "Guardar um pouco todo mês")
+        choice.setCalculated(year)
+        XCTAssertEqual(choice.picks[0].title, "Guardar um pouco todo mês")
+        XCTAssertEqual(choice.picks[0].amountPerOccurrence, ninety.amountPerOccurrence)
+        // Ida e volta no JSON.
+        let back = try JSONDecoder().decode(PlanChoice.self, from: JSONEncoder().encode(choice))
+        XCTAssertEqual(back, choice)
+        // No Editar: marcado, com o valor e o que já foi somado.
+        var goal = Goal(area: .finances, text: "Juntar R$ 10 mil de reserva", priorityRank: 1)
+        plan = PlanEngine.plan(back, replacing: ActionPlan(), today: today)
+        goal.plan = plan
+        _ = goal.plan.recurringActions[0].markDone(on: today)
+        let edit = PlanChoice.editing(goal, language: .ptBR)
+        XCTAssertEqual(edit.picks[0].suggestionID, CalculatedStep.id)
+        XCTAssertEqual(edit.calculated?.amountPerOccurrence, ninety.amountPerOccurrence)
+        let again = PlanEngine.plan(edit, replacing: goal.plan, today: today)
+        XCTAssertEqual(again.recurringActions[0].accumulated, ninety.amountPerOccurrence, "o que já foi somado continua")
+        XCTAssertEqual(again.recurringActions[0].targetTotal, 10_000)
+    }
+
+    /// Item 8: o prazo escrito no sonho manda.
+    func testPrazoEscritoNoSonhoManda() throws {
+        let deadline = try XCTUnwrap(PlanEngine.writtenDeadline(dream: "Juntar R$ 10 mil até outubro de 2027", today: today))
+        XCTAssertEqual(PlanEngine.monthText(deadline, .ptBR), "outubro de 2027")
+        XCTAssertEqual(PlanEngine.monthText(deadline, .en), "October 2027")
+        XCTAssertNil(PlanEngine.writtenDeadline(dream: "Juntar R$ 10 mil de reserva", today: today))
+        let made = Personalization.plan(dream: "Juntar R$ 10 mil até outubro de 2027", area: .finances, horizon: .year,
+                                        language: .ptBR, today: today)
+        XCTAssertEqual(made.response.goal.days, deadline.days, "a meta usa o prazo escrito")
+    }
+
+    /// Item 9: Editar uma meta sem passos abre no foco do texto da meta.
+    func testEditarMetaSemPassosUsaOFocoDoTexto() {
+        let goal = Goal(area: .studies, text: "Aprender inglês", priorityRank: 1)
+        let edit = PlanChoice.editing(goal, language: .ptBR)
+        XCTAssertEqual(edit.focuses, ["studies.languages"])
+        XCTAssertTrue(edit.picks.isEmpty)
+    }
+
+    /// Item 13: a revisão da semana deixa de fora as concluídas e as sem hábito.
+    func testRevisaoDeixaDeForaConcluidasESemHabito() {
+        let habit = RecurringAction(title: "Ler", frequency: .daily)
+        let active = Goal(area: .studies, text: "Ler", priorityRank: 1, plan: ActionPlan(recurringActions: [habit]))
+        var concluded = Goal(area: .travel, text: "Japão", priorityRank: 2,
+                             plan: ActionPlan(recurringActions: [RecurringAction(title: "Pesquisar", frequency: .weekly)]))
+        concluded.concludedOn = today
+        let onlyTasks = Goal(area: .home, text: "Casa", priorityRank: 3,
+                             plan: ActionPlan(oneTimeActions: [OneTimeAction(title: "Medir a sala")]))
+        let empty = Goal(area: .love, text: "Amor", priorityRank: 4)
+        XCTAssertEqual(WeeklyReview.goals([active, concluded, onlyTasks, empty]).map(\.id), [active.id])
+    }
+
+    /// Item 14: achar a área roda a cada tecla; numa frase de 60 letras, bem abaixo de um quadro de tela.
+    func testAcharAAreaEmUmaFraseDe60Letras() {
+        let phrase = "Quero aprender a falar inglês fluente para viajar mais vezes"
+        XCTAssertGreaterThanOrEqual(phrase.count, 60)
+        _ = PlanEngine.detectArea(dream: phrase) // monta o índice
+        let start = Date()
+        for _ in 0..<20 { _ = PlanEngine.detectArea(dream: phrase) }
+        let each = Date().timeIntervalSince(start) / 20
+        print("detectArea, 60 letras: \(Int(each * 1_000_000)) µs por tecla")
+        XCTAssertLessThan(each, 0.016, "no Windows, sem otimização; no iPhone, a versão final é bem mais rápida")
+        XCTAssertEqual(PlanEngine.detectArea(dream: phrase), PlanEngine.detectArea(dream: phrase, library: .bundled))
     }
 }

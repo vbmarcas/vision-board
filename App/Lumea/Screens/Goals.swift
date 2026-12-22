@@ -230,6 +230,23 @@ struct GoalDetailView: View {
                         ForEach(goal.plan.recurringActions.filter { $0.targetTotal != nil }) { habit in
                             savingsCard(habit, goal: goal)
                         }
+                        // 8a.1, item 5: os hábitos que ela escolheu, com o marcar de hoje. Hábitos primeiro, depois as tarefas.
+                        let habits = goal.plan.recurringActions.filter { $0.targetTotal == nil }
+                        if !habits.isEmpty {
+                            VStack(alignment: .leading, spacing: 0) {
+                                Text("Hábitos").capsLabel(11, color: Palette.muted, tracking: 0.12).padding(.top, 12)
+                                ForEach(Array(habits.enumerated()), id: \.element.id) { i, habit in
+                                    CheckRow(title: habit.title, subtitle: habitSubtitle(habit),
+                                             isDone: habit.completions.contains(model.today),
+                                             showsDivider: i < habits.count - 1) {
+                                        model.toggleHabitToday(goalID: goal.id, actionID: habit.id)
+                                    }
+                                }
+                            }
+                            .padding(.horizontal, 16)
+                            .padding(.bottom, 4)
+                            .card()
+                        }
                         let tasks = goal.plan.oneTimeActions
                         if !tasks.isEmpty {
                             VStack(spacing: 0) {
@@ -277,8 +294,10 @@ struct GoalDetailView: View {
             }
             .confirmationDialog(Text("Apagar a meta"), isPresented: $confirmDelete, titleVisibility: .visible) {
                 Button(role: .destructive) {
-                    model.deleteGoal(goal.id)
+                    // 8a.1, item 11: fecha a meta e só depois apaga (sem tela vazia no meio).
+                    let id = goal.id
                     dismiss()
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) { model.deleteGoal(id) }
                 } label: { Text("Apagar") }
                 Button(role: .cancel) { confirmDelete = false } label: { Text("Cancelar") }
             } message: {
@@ -306,7 +325,12 @@ struct GoalDetailView: View {
     private func goalMenu(_ goal: Goal) -> some View {
         Menu {
             Button { editingGoal = true } label: { Label { Text("Editar") } icon: { Image(systemName: "pencil") } }
-            if goal.concludedOn == nil {
+            // 8a.1, item 10: "Concluir" tem volta. A que foi sozinha para Concluídas não mostra "Concluir".
+            if goal.concludedOn != nil {
+                Button { model.reopenGoal(goal.id) } label: {
+                    Label { Text("Reabrir") } icon: { Image(systemName: "arrow.uturn.backward") }
+                }
+            } else if !GoalAgenda.isConcluded(goal) {
                 Button { model.concludeGoal(goal.id) } label: {
                     Label { Text("Concluir") } icon: { Image(systemName: "checkmark.circle") }
                 }
@@ -378,6 +402,12 @@ struct GoalDetailView: View {
         model.showInBoards(ids)
         generating = false
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) { dismiss() }
+    }
+
+    /// "Depois do café · 2 de 3 nesta semana" (o mesmo andamento do Hoje, com o "Quando?" na frente).
+    private func habitSubtitle(_ habit: RecurringAction) -> String {
+        let detail = GoalTexts.detail(for: habit, today: model.today, language: model.language)
+        return [habit.when?.label(model.language), detail].compactMap { $0 }.joined(separator: " · ")
     }
 
     private func taskSubtitle(_ task: OneTimeAction) -> String {

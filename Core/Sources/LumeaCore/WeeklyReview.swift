@@ -66,6 +66,11 @@ public enum WeeklyReview {
         public var adjustable: [HabitWeek] { habits.filter { $0.frequency != .monthly } }
     }
 
+    /// 8a.1, item 13: as metas da revisão. As concluídas e as sem hábito ficam de fora (não há semana para rever).
+    public static func goals(_ goals: [Goal]) -> [Goal] {
+        goals.filter { !GoalAgenda.isConcluded($0) && !$0.plan.recurringActions.isEmpty }
+    }
+
     public static func week(of goal: Goal, today: DayKey) -> GoalWeek {
         let day = reviewedDay(today: today)
         let into = day.daysIntoWeek

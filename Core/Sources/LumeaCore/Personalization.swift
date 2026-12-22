@@ -223,7 +223,11 @@ public enum TextMatch {
     /// A palavra da receita aparece no sonho? Vale o começo da palavra ("econom" pega "economia").
     /// Expressão de várias palavras: todas, nessa ordem, e o começo vale só para a última.
     public static func contains(_ keyword: String, in tokens: [String]) -> Bool {
-        let parts = Self.tokens(keyword)
+        contains(parts: Self.tokens(keyword), in: tokens)
+    }
+
+    /// O mesmo, com a palavra da receita já em pedaços normalizados.
+    static func contains(parts: [String], in tokens: [String]) -> Bool {
         guard let last = parts.last, !tokens.isEmpty, parts.count <= tokens.count else { return false }
         let head = parts.dropLast()
         for start in 0...(tokens.count - parts.count) {
@@ -388,6 +392,11 @@ public enum DeadlineFinder {
     /// Mês escrito no sonho ("em outubro de 2027") ganha do prazo escolhido, se couber nele.
     public static func find(tokens: [String], today: DayKey, horizon: AIHorizon) -> Deadline {
         let chosen = Deadline(days: horizon.days, month: today.adding(days: horizon.days).monthKey)
+        return written(tokens: tokens, today: today, maxDays: horizon.days) ?? chosen
+    }
+
+    /// O mês escrito no sonho, se couber em `maxDays`; senão, `nil`.
+    public static func written(tokens: [String], today: DayKey, maxDays: Int) -> Deadline? {
         for (i, token) in tokens.enumerated() {
             guard let month = monthIndex(token) else { continue }
             let following = tokens.dropFirst(i + 1).prefix(3)
@@ -398,9 +407,9 @@ public enum DeadlineFinder {
             var end = lastDay(year: y, month: month)
             if year == nil && end <= today { y += 1; end = lastDay(year: y, month: month) }
             let days = today.days(until: end)
-            if days > 0 && days <= horizon.days { return Deadline(days: days, month: end.monthKey) }
+            if days > 0 && days <= maxDays { return Deadline(days: days, month: end.monthKey) }
         }
-        return chosen
+        return nil
     }
 
     static func lastDay(year: Int, month: Int) -> DayKey {

@@ -15,11 +15,15 @@ struct PlanPickerContent: View {
     var horizon: Binding<AIHorizon>? = nil
     /// O cabeçalho "Seu plano" (o Editar já tem o dele).
     var showsHeading = true
+    /// 8a.1, item 6: no onboarding, "trocar" muda só o foco (a área vem da tela 2 e os murais já estão prontos).
+    var allowsAreaChange = true
 
     @State private var switching = false
     @State private var expanded: Set<PlanGroup> = []
     @State private var warning: PlanGroup?
     @State private var writing: PlanGroup?
+    /// O passo que nasceu da 1ª letra em "+ Escrever o meu" (8a.1, item 1: tudo grava na hora).
+    @State private var writingID: UUID?
     @State private var draft = ""
     @State private var editing: UUID?
     @State private var editDraft = ""
@@ -27,13 +31,25 @@ struct PlanPickerContent: View {
     @State private var whenDraft = ""
     @FocusState private var focusedField: Field?
 
-    private enum Field: Hashable { case own, edit, when }
+    /// 8a.1, item 2: cada campo com a sua identidade; fechar só vale para o campo que perdeu o foco.
+    private enum Field: Hashable {
+        case own(PlanGroup)
+        case edit(UUID)
+        case when(UUID)
+    }
 
-    init(choice: Binding<PlanChoice>, dream: String, horizon: Binding<AIHorizon>? = nil, showsHeading: Bool = true) {
+    init(choice: Binding<PlanChoice>, dream: String, horizon: Binding<AIHorizon>? = nil, showsHeading: Bool = true,
+         allowsAreaChange: Bool = true) {
         _choice = choice
         self.dream = dream
         self.horizon = horizon
         self.showsHeading = showsHeading
+        self.allowsAreaChange = allowsAreaChange
+    }
+
+    /// 8a.1, item 8: o prazo escrito no sonho manda (no lugar das 3 opções).
+    private var writtenDeadline: Deadline? {
+        dream.isEmpty ? nil : PlanEngine.writtenDeadline(dream: dream, today: model.today)
     }
 
     var body: some View {
@@ -56,7 +72,14 @@ struct PlanPickerContent: View {
             if !choice.recognized && !content.focuses.isEmpty {
                 focusChips(content).padding(.top, 10)
             }
-            if let horizon {
+            if let deadline = writtenDeadline, horizon != nil {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("Em quanto tempo?").capsLabel(12, color: Palette.muted)
+                    Text("Até \(PlanEngine.monthText(deadline, model.language))")
+                        .font(Typo.sans(15, .semibold)).foregroundStyle(Palette.ink)
+                }
+                .padding(.top, 24)
+            } else if let horizon {
                 horizonPicker(horizon).padding(.top, 24)
             }
             if !content.levels.isEmpty {
@@ -78,9 +101,24 @@ struct PlanPickerContent: View {
             }
         }
         .sheet(isPresented: $switching) {
-            PlanAreaSheet(choice: $choice).environment(model)
+            PlanAreaSheet(choice: $choice, allowsAreaChange: allowsAreaChange).environment(model)
         }
-        .onChange(of: focusedField) { old, _ in commit(old) }
+        .onChange(of: focusedField) { old, new in
+            if let old, old != new { close(old) }
+        }
+        // 8a.1, item 4: o passo calculado pelo sonho segue o prazo e a área.
+        .onAppear { refreshCalculated() }
+        .onChange(of: horizon?.wrappedValue) { _, _ in refreshCalculated() }
+        .onChange(of: choice.area) { _, _ in refreshCalculated() }
+    }
+
+    /// O passo com valor ("Guardar R$ 834 por mês") para o sonho, a área e o prazo de agora. No Editar (sem sonho),
+    /// fica o da meta.
+    private func refreshCalculated() {
+        guard !dream.isEmpty else { return }
+        let effective: AIHorizon = writtenDeadline != nil ? .year : (horizon?.wrappedValue ?? .year)
+        choice.setCalculated(PlanEngine.calculated(dream: dream, area: choice.area, horizon: effective,
+                                                   language: model.language, today: model.today))
     }
 
     // MARK: Área e focos
@@ -160,10 +198,15 @@ struct PlanPickerContent: View {
     // MARK: Grupos
 
     private func groupCard(_ group: PlanGroup, groups: PlanSuggestionGroups) -> some View {
-        let shown = expanded.contains(group) ? groups.all(group) : groups.visible(group)
+        let picked = Set(choice.picks.compactMap(\.suggestionID))
+        // 8a.1, item 3: os 4 primeiros e todos os marcados; "Ver mais" mostra o resto.
+        let shown = groups.shown(group, picked: picked, expanded: expanded.contains(group))
         let listed = Set(groups.all(group).map(\.id))
         // Os passos dela (e os do Editar que não estão nas sugestões de agora) vêm no fim do grupo, marcados.
-        let own = choice.picks.filter { $0.group == group && !listed.contains($0.suggestionID ?? "") }
+        // O que ela está escrevendo agora fica só no campo.
+        let own = choice.picks.filter {
+            $0.group == group && !listed.contains($0.suggestionID ?? "") && !(writing == group && $0.id == writingID)
+        }
         return VStack(alignment: .leading, spacing: 0) {
             Text(groupTitle(group)).capsLabel(12, color: Palette.accent).padding(.top, 14)
             if group == .once {
@@ -185,7 +228,7 @@ struct PlanPickerContent: View {
             ForEach(own) { pick in
                 row(title: pick.title, detail: nil, pick: pick) { choice.remove(pick.id) }
             }
-            if !groups.more(group).isEmpty && !expanded.contains(group) {
+            if groups.hasMore(group, picked: picked) && !expanded.contains(group) {
                 Button { expanded.insert(group) } label: {
                     Text("Ver mais").font(Typo.sans(14, .semibold)).foregroundStyle(Palette.accent)
                         .frame(minHeight: 44).contentShape(Rectangle())
@@ -211,6 +254,7 @@ struct PlanPickerContent: View {
 
     /// "3 vezes por semana" ou "Até 29/12": só quando diz algo a mais que o grupo.
     private func detail(_ suggestion: PlanSuggestion) -> String? {
+        if suggestion.id == CalculatedStep.id { return model.language.pick(CalculatedStep.line) }
         if let days = suggestion.days {
             let date = Formats.dayMonth(model.today.adding(days: days), model.language)
             return String(localized: "Até \(date)")
@@ -256,14 +300,16 @@ struct PlanPickerContent: View {
                 .accessibilityValue(on ? Text("Marcado") : Text("Não marcado"))
                 .accessibilityAddTraits(on ? .isSelected : [])
                 if let pick, editing == pick.id {
-                    // O campo fica fora do botão da linha: tocar nele não marca nem desmarca.
+                    // O campo fica fora do botão da linha: tocar nele não marca nem desmarca. Grava a cada letra.
                     TextField("", text: $editDraft, axis: .vertical)
                         .font(Typo.sans(15, .medium)).foregroundStyle(Palette.ink)
                         .lineLimit(1...3)
-                        .focused($focusedField, equals: .edit)
+                        .focused($focusedField, equals: .edit(pick.id))
                         .returnClosesKeyboard($editDraft)
                         .frame(minHeight: 44)
                         .accessibilityLabel(Text("Texto do passo"))
+                        .onAppear { focusedField = .edit(pick.id) }
+                        .onChange(of: editDraft) { _, text in choice.rename(pick.id, to: text) }
                 } else {
                     Button(action: onToggle) {
                         VStack(alignment: .leading, spacing: 2) {
@@ -303,11 +349,16 @@ struct PlanPickerContent: View {
             if whenFor == pick.id {
                 TextField(String(localized: "Quando?"), text: $whenDraft)
                     .font(Typo.sans(13.5)).foregroundStyle(Palette.ink)
-                    .focused($focusedField, equals: .when)
+                    .focused($focusedField, equals: .when(pick.id))
                     .submitLabel(.done)
                     .onSubmit { Keyboard.hide() }
                     .frame(minHeight: 44)
                     .accessibilityLabel(Text("Quando?"))
+                    .onAppear { focusedField = .when(pick.id) }
+                    .onChange(of: whenDraft) { _, text in
+                        let clean = text.trimmingCharacters(in: .whitespacesAndNewlines)
+                        choice.setWhen(pick.id, clean.isEmpty ? nil : StepWhen(text: clean))
+                    }
             } else {
                 Menu {
                     ForEach(StepWhen.Option.allCases, id: \.self) { option in
@@ -316,7 +367,6 @@ struct PlanPickerContent: View {
                     Button(model.language.pick(StepWhen.writeMyOwn)) {
                         whenDraft = pick.when?.text ?? ""
                         whenFor = pick.id
-                        focusedField = .when
                     }
                     if pick.when != nil {
                         Button(String(localized: "Sem horário"), role: .destructive) { choice.setWhen(pick.id, nil) }
@@ -351,19 +401,22 @@ struct PlanPickerContent: View {
                 TextField(String(localized: "O que você quer fazer?"), text: $draft, axis: .vertical)
                     .font(Typo.sans(15)).foregroundStyle(Palette.ink)
                     .lineLimit(1...3)
-                    .focused($focusedField, equals: .own)
+                    .focused($focusedField, equals: .own(group))
                     .returnClosesKeyboard($draft)
                     .padding(12)
                     .background(Palette.background, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                     .accessibilityLabel(Text("O que você quer fazer?"))
+                    .onAppear { focusedField = .own(group) }
+                    .onChange(of: draft) { _, text in ownChanged(text, group: group) }
             }
             .padding(.vertical, 10)
         } else {
             Button {
-                commit(focusedField)
+                // Com 6 passos, o campo não abre: o aviso aparece.
+                if choice.isFull { warning = group; return }
                 draft = ""
+                writingID = nil
                 writing = group
-                focusedField = .own
             } label: {
                 Text("+ Escrever o meu").font(Typo.sans(14, .semibold)).foregroundStyle(Palette.accent)
                     .frame(minHeight: 44).contentShape(Rectangle())
@@ -372,33 +425,44 @@ struct PlanPickerContent: View {
         }
     }
 
-    private func startEditing(_ pick: PlanPick) {
-        commit(focusedField)
-        editDraft = pick.title
-        editing = pick.id
-        focusedField = .edit
+    /// 8a.1, item 1: a 1ª letra já cria o passo (e acende o botão); cada letra troca o texto; apagar tudo o tira.
+    /// Assim "Salvar" e "Continuar" com o teclado aberto não perdem nada.
+    private func ownChanged(_ text: String, group: PlanGroup) {
+        let clean = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        if let id = writingID, choice.picks.contains(where: { $0.id == id }) {
+            if clean.isEmpty {
+                choice.remove(id)
+                writingID = nil
+            } else {
+                choice.rename(id, to: clean)
+            }
+        } else if !clean.isEmpty {
+            if choice.addOwn(clean, group: group) == .added {
+                writingID = choice.picks.last?.id
+            } else {
+                warning = group
+            }
+        }
     }
 
-    /// O campo perdeu o foco (Enter, OK ou toque fora): guarda o que ela escreveu.
-    private func commit(_ field: Field?) {
+    private func startEditing(_ pick: PlanPick) {
+        editDraft = pick.title
+        editing = pick.id
+    }
+
+    /// O campo perdeu o foco (Enter, OK, toque fora ou outro campo): só fecha. O texto já está gravado.
+    private func close(_ field: Field) {
         switch field {
-        case .own:
-            if let group = writing {
-                if choice.addOwn(draft, group: group) == .full { warning = group }
+        case .own(let group):
+            if writing == group {
                 writing = nil
+                writingID = nil
                 draft = ""
             }
-        case .edit:
-            if let id = editing { choice.rename(id, to: editDraft) }
-            editing = nil
-        case .when:
-            if let id = whenFor {
-                let text = whenDraft.trimmingCharacters(in: .whitespacesAndNewlines)
-                choice.setWhen(id, text.isEmpty ? nil : StepWhen(text: text))
-            }
-            whenFor = nil
-        case nil:
-            break
+        case .edit(let id):
+            if editing == id { editing = nil }
+        case .when(let id):
+            if whenFor == id { whenFor = nil }
         }
     }
 }
@@ -408,24 +472,28 @@ struct PlanAreaSheet: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @Binding var choice: PlanChoice
+    /// 8a.1, item 6: no onboarding, só os focos.
+    var allowsAreaChange = true
 
     var body: some View {
         let content = PlanEngine.content(choice.area)
         ScrollView(showsIndicators: false) {
             VStack(alignment: .leading, spacing: 12) {
-                Text("Área").capsLabel(12, color: Palette.muted).padding(.top, 26)
-                FlowLayout(spacing: 8) {
-                    ForEach(LifeArea.allCases, id: \.self) { area in
-                        let on = choice.area == area
-                        Button { choice.setArea(area) } label: {
-                            Chip(title: model.areaName(area), isOn: on).frame(minHeight: 44).contentShape(Rectangle())
+                if allowsAreaChange {
+                    Text("Área").capsLabel(12, color: Palette.muted).padding(.top, 26)
+                    FlowLayout(spacing: 8) {
+                        ForEach(LifeArea.allCases, id: \.self) { area in
+                            let on = choice.area == area
+                            Button { choice.setArea(area) } label: {
+                                Chip(title: model.areaName(area), isOn: on).frame(minHeight: 44).contentShape(Rectangle())
+                            }
+                            .buttonStyle(PressStyle())
+                            .accessibilityAddTraits(on ? .isSelected : [])
                         }
-                        .buttonStyle(PressStyle())
-                        .accessibilityAddTraits(on ? .isSelected : [])
                     }
                 }
                 if !content.focuses.isEmpty {
-                    Text("Seu foco principal").capsLabel(12, color: Palette.muted).padding(.top, 14)
+                    Text("Seu foco principal").capsLabel(12, color: Palette.muted).padding(.top, allowsAreaChange ? 14 : 26)
                     Text("Toque em quantos quiser.").font(Typo.sans(12.5)).foregroundStyle(Palette.muted)
                     FlowLayout(spacing: 8) {
                         ForEach(content.focuses) { focus in

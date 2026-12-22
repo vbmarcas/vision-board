@@ -360,6 +360,27 @@ final class AppModel {
         Task { await refreshReminders() }
     }
 
+    /// "Reabrir" (8a.1, item 10): a meta que ela concluiu volta para as metas em andamento.
+    func reopenGoal(_ id: UUID) {
+        guard !isDemo, let gi = snapshot.goals.firstIndex(where: { $0.id == id }) else { return }
+        snapshot.goals[gi].concludedOn = nil
+        save()
+        Task { await refreshReminders() }
+    }
+
+    /// Marca ou desmarca um hábito hoje na meta aberta (8a.1, item 5), com a regra do Hoje: desmarca se já foi
+    /// marcado hoje; senão, marca se o período ainda pede vez.
+    func toggleHabitToday(goalID: UUID, actionID: UUID) {
+        guard let gi = snapshot.goals.firstIndex(where: { $0.id == goalID }),
+              let ai = snapshot.goals[gi].plan.recurringActions.firstIndex(where: { $0.id == actionID }) else { return }
+        if snapshot.goals[gi].plan.recurringActions[ai].completions.contains(today) {
+            snapshot.goals[gi].plan.recurringActions[ai].unmarkDone(inPeriodOf: today)
+        } else {
+            _ = snapshot.goals[gi].plan.recurringActions[ai].markDone(on: today)
+        }
+        save()
+    }
+
     /// "Apagar": sai das listas, dos lembretes e do widget. Os murais dela continuam em Murais.
     func deleteGoal(_ id: UUID) {
         guard !isDemo else { return }

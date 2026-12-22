@@ -2611,6 +2611,16 @@
         }
       }
     },
+    "Hábitos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Habits"
+          }
+        }
+      }
+    },
     "Ideias para tocar": {
       "localizations": {
         "en": {
@@ -4297,6 +4307,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pay off debt"
+          }
+        }
+      }
+    },
+    "Reabrir": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reopen"
           }
         }
       }

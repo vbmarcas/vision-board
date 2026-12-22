@@ -172,9 +172,15 @@ public struct PlanPick: Codable, Sendable, Equatable, Identifiable {
     /// Prazo da tarefa da biblioteca; `nil` no passo dela (fica sem data, no plano até ela concluir).
     public var days: Int?
     public var when: StepWhen?
+    /// 8a.1, item 4: o passo calculado pelo sonho ("Guardar R$ 833 por mês" até R$ 10.000).
+    public var amountPerOccurrence: Double?
+    public var targetTotal: Double?
+    /// Ela mudou o texto no lápis: a conta do prazo não troca mais o passo.
+    public var renamed: Bool?
 
     public init(id: UUID = UUID(), suggestionID: String? = nil, title: String, group: PlanGroup, timesPerPeriod: Int = 1,
-                days: Int? = nil, when: StepWhen? = nil) {
+                days: Int? = nil, when: StepWhen? = nil, amountPerOccurrence: Double? = nil, targetTotal: Double? = nil,
+                renamed: Bool? = nil) {
         self.id = id
         self.suggestionID = suggestionID
         self.title = title
@@ -182,7 +188,37 @@ public struct PlanPick: Codable, Sendable, Equatable, Identifiable {
         self.timesPerPeriod = max(1, timesPerPeriod)
         self.days = days
         self.when = when
+        self.amountPerOccurrence = amountPerOccurrence
+        self.targetTotal = targetTotal
+        self.renamed = renamed
     }
+}
+
+/// 8a.1, item 4: o hábito com valor que o motor calcula pelo sonho (`Personalization.plan`, regra 8). Entra como a
+/// 1ª sugestão do grupo dele, sem vir marcado, com a linha "Calculado pelo seu sonho".
+public struct CalculatedStep: Codable, Sendable, Equatable {
+    public var title: String
+    public var frequency: RecurrenceFrequency
+    public var timesPerPeriod: Int
+    public var amountPerOccurrence: Double
+    public var targetTotal: Double?
+
+    public init(title: String, frequency: RecurrenceFrequency, timesPerPeriod: Int, amountPerOccurrence: Double, targetTotal: Double?) {
+        self.title = title
+        self.frequency = frequency
+        self.timesPerPeriod = max(1, timesPerPeriod)
+        self.amountPerOccurrence = amountPerOccurrence
+        self.targetTotal = targetTotal
+    }
+
+    public static let id = "calculado"
+
+    public var suggestion: PlanSuggestion {
+        PlanSuggestion(id: Self.id, subtheme: "", title: LocalizedText(ptBR: title, en: title),
+                       kind: .habit(frequency, times: timesPerPeriod, byLevel: []))
+    }
+
+    public static let line = LocalizedText(ptBR: "Calculado pelo seu sonho", en: "Worked out from your dream")
 }
 
 /// O que ela escolheu na tela "Seu plano". Fica nas respostas do onboarding: voltar e avançar não perde nada.
@@ -195,16 +231,20 @@ public struct PlanChoice: Codable, Sendable, Equatable {
     public var picks: [PlanPick]
     /// O sonho acendeu um foco. Sem isso, a tela mostra os chips de foco logo de cara.
     public var recognized: Bool
+    /// 8a.1, item 4: o passo com valor calculado pelo sonho, quando o sonho tem um número.
+    public var calculated: CalculatedStep?
 
-    public init(area: LifeArea, focuses: [String] = [], level: Int? = nil, picks: [PlanPick] = [], recognized: Bool = false) {
+    public init(area: LifeArea, focuses: [String] = [], level: Int? = nil, picks: [PlanPick] = [], recognized: Bool = false,
+                calculated: CalculatedStep? = nil) {
         self.area = area
         self.focuses = focuses
         self.level = level
         self.picks = picks
         self.recognized = recognized
+        self.calculated = calculated
     }
 
-    private enum CodingKeys: String, CodingKey { case area, focuses, level, picks, recognized }
+    private enum CodingKeys: String, CodingKey { case area, focuses, level, picks, recognized, calculated }
 
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -212,13 +252,33 @@ public struct PlanChoice: Codable, Sendable, Equatable {
                   focuses: (try? c.decodeIfPresent([String].self, forKey: .focuses)) ?? [],
                   level: try? c.decodeIfPresent(Int.self, forKey: .level),
                   picks: (try? c.decodeIfPresent([PlanPick].self, forKey: .picks)) ?? [],
-                  recognized: (try? c.decodeIfPresent(Bool.self, forKey: .recognized)) ?? false)
+                  recognized: (try? c.decodeIfPresent(Bool.self, forKey: .recognized)) ?? false,
+                  calculated: try? c.decodeIfPresent(CalculatedStep.self, forKey: .calculated))
+    }
+
+    /// O passo calculado do sonho e do prazo de agora. Se ele já está marcado e ela não mudou o texto, a conta nova
+    /// troca o texto e os valores dele (o "Em quanto tempo?" refaz a conta).
+    public mutating func setCalculated(_ step: CalculatedStep?) {
+        calculated = step
+        guard let step, let i = picks.firstIndex(where: { $0.suggestionID == CalculatedStep.id }), picks[i].renamed != true else { return }
+        picks[i].title = step.title
+        picks[i].group = PlanGroup(step.frequency)
+        picks[i].timesPerPeriod = step.timesPerPeriod
+        picks[i].amountPerOccurrence = step.amountPerOccurrence
+        picks[i].targetTotal = step.targetTotal
     }
 
     /// Começo da tela: o foco que o sonho acende (se houver) e nada marcado.
-    public static func start(dream: String, area: LifeArea, library: PersonalizationLibrary = .bundled) -> PlanChoice {
+    /// Com `horizon`, também o passo calculado pelo valor do sonho (item 4 da 8a.1).
+    public static func start(dream: String, area: LifeArea, horizon: AIHorizon? = nil, language: AILanguage = .ptBR,
+                             today: DayKey? = nil, library: PersonalizationLibrary = .bundled) -> PlanChoice {
         let focus = PlanEngine.recognizedFocus(dream: dream, area: area, library: library)
-        return PlanChoice(area: area, focuses: focus.map { [$0] } ?? [], recognized: focus != nil)
+        var choice = PlanChoice(area: area, focuses: focus.map { [$0] } ?? [], recognized: focus != nil)
+        if let horizon, let today {
+            choice.calculated = PlanEngine.calculated(dream: dream, area: area, horizon: horizon, language: language,
+                                                      today: today, library: library)
+        }
+        return choice
     }
 
     /// Editar uma meta: os passos dela vêm marcados, com os mesmos ids (as marcações continuam).
@@ -229,20 +289,33 @@ public struct PlanChoice: Codable, Sendable, Equatable {
             let key = TextMatch.fold(title)
             return all.first { TextMatch.fold($0.title.ptBR) == key || TextMatch.fold($0.title.en) == key }
         }
+        var calculated: CalculatedStep?
         var picks: [PlanPick] = goal.plan.recurringActions.map { action in
+            // O passo com valor (o calculado pelo sonho) aparece marcado e guarda o valor e o que já foi somado.
+            if calculated == nil, let amount = action.amountPerOccurrence {
+                calculated = CalculatedStep(title: action.title, frequency: action.frequency, timesPerPeriod: action.timesPerPeriod,
+                                            amountPerOccurrence: amount, targetTotal: action.targetTotal)
+                return PlanPick(id: action.id, suggestionID: CalculatedStep.id, title: action.title,
+                                group: PlanGroup(action.frequency), timesPerPeriod: action.timesPerPeriod, when: action.when,
+                                amountPerOccurrence: amount, targetTotal: action.targetTotal, renamed: true)
+            }
             let found = match(action.title)
             return PlanPick(id: action.id, suggestionID: found?.group == PlanGroup(action.frequency) ? found?.id : nil,
                             title: action.title, group: PlanGroup(action.frequency), timesPerPeriod: action.timesPerPeriod,
-                            when: action.when)
+                            when: action.when, amountPerOccurrence: action.amountPerOccurrence, targetTotal: action.targetTotal)
         }
         picks += goal.plan.oneTimeActions.map { action in
             let found = match(action.title)
             return PlanPick(id: action.id, suggestionID: found?.group == .once ? found?.id : nil, title: action.title,
                             group: .once, days: found?.days)
         }
-        let focuses = Array(Set(picks.compactMap { $0.suggestionID.flatMap(content.suggestion)?.subtheme }))
+        var focuses = Array(Set(picks.compactMap { $0.suggestionID.flatMap(content.suggestion)?.subtheme }))
             .sorted { a, b in (content.focuses.firstIndex { $0.subtheme == a } ?? 0) < (content.focuses.firstIndex { $0.subtheme == b } ?? 0) }
-        return PlanChoice(area: goal.area, focuses: focuses, picks: picks, recognized: !focuses.isEmpty)
+        // 8a.1, item 9: sem passo da biblioteca (meta sem passos), o foco vem do texto da meta.
+        if focuses.isEmpty, let focus = PlanEngine.recognizedFocus(dream: goal.text, area: goal.area, library: library) {
+            focuses = [focus]
+        }
+        return PlanChoice(area: goal.area, focuses: focuses, picks: picks, recognized: !focuses.isEmpty, calculated: calculated)
     }
 
     public var canContinue: Bool { !picks.isEmpty }
@@ -264,8 +337,10 @@ public struct PlanChoice: Codable, Sendable, Equatable {
             return .removed
         }
         guard !isFull else { return .full }
+        let calc = suggestion.id == CalculatedStep.id ? calculated : nil
         picks.append(PlanPick(suggestionID: suggestion.id, title: language.pick(suggestion.title), group: suggestion.group,
-                              timesPerPeriod: suggestion.times(level: level), days: suggestion.days))
+                              timesPerPeriod: suggestion.times(level: level), days: suggestion.days,
+                              amountPerOccurrence: calc?.amountPerOccurrence, targetTotal: calc?.targetTotal))
         return .added
     }
 
@@ -284,8 +359,9 @@ public struct PlanChoice: Codable, Sendable, Equatable {
     /// O lápis: o texto novo (vazio não troca).
     public mutating func rename(_ id: UUID, to title: String) {
         let text = title.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !text.isEmpty, let i = picks.firstIndex(where: { $0.id == id }) else { return }
+        guard !text.isEmpty, let i = picks.firstIndex(where: { $0.id == id }), picks[i].title != text else { return }
         picks[i].title = text
+        picks[i].renamed = true
     }
 
     public mutating func setWhen(_ id: UUID, _ when: StepWhen?) {
@@ -316,6 +392,7 @@ public struct PlanChoice: Codable, Sendable, Equatable {
         focuses = []
         level = nil
         recognized = false
+        calculated = nil
         picks.removeAll { $0.suggestionID != nil }
     }
 }
@@ -328,6 +405,18 @@ public struct PlanSuggestionGroups: Sendable, Equatable {
     /// Até 4 por grupo; o resto fica em "Ver mais".
     public func visible(_ group: PlanGroup) -> [PlanSuggestion] { Array(all(group).prefix(PlanEngine.visiblePerGroup)) }
     public func more(_ group: PlanGroup) -> [PlanSuggestion] { Array(all(group).dropFirst(PlanEngine.visiblePerGroup)) }
+
+    /// 8a.1, item 3: o que a tela mostra sem "Ver mais": os 4 primeiros e todos os marcados (um passo marcado nunca
+    /// fica escondido). Com "Ver mais" aberto, todos.
+    public func shown(_ group: PlanGroup, picked: Set<String>, expanded: Bool) -> [PlanSuggestion] {
+        if expanded { return all(group) }
+        return visible(group) + more(group).filter { picked.contains($0.id) }
+    }
+
+    /// Ainda há o que mostrar em "Ver mais".
+    public func hasMore(_ group: PlanGroup, picked: Set<String>) -> Bool {
+        more(group).contains { !picked.contains($0.id) }
+    }
 }
 
 /// A regra do "Seu plano".
@@ -355,21 +444,14 @@ public enum PlanEngine {
     /// "+" de Metas: a área do sonho enquanto ela escreve (a receita com mais palavras entre todas as áreas).
     /// No empate, ganha a receita com a expressão mais longa ("falar inglês" vale mais que "aprender" solto); depois,
     /// a ordem das áreas. Nenhuma palavra, `nil`.
-    public static func detectArea(dream: String, library: PersonalizationLibrary = .bundled) -> LifeArea? {
-        let tokens = TextMatch.tokens(dream)
-        guard !tokens.isEmpty else { return nil }
-        var best: (area: LifeArea?, count: Int, length: Int) = (nil, 0, 0)
-        for area in LifeArea.allCases {
-            let areaLibrary = library.area(area)
-            for recipe in [areaLibrary.generic] + areaLibrary.recipes {
-                let found = recipe.allWords.filter { TextMatch.contains($0, in: tokens) }
-                let length = found.reduce(0) { $0 + TextMatch.tokens($1).count }
-                if found.count > best.count || (found.count == best.count && found.count > 0 && length > best.length) {
-                    best = (area, found.count, length)
-                }
-            }
-        }
-        return best.area
+    ///
+    /// Roda a cada tecla (8a.1, item 14): as palavras da biblioteca do app ficam já normalizadas (`KeywordIndex.bundled`).
+    public static func detectArea(dream: String) -> LifeArea? {
+        KeywordIndex.bundled.detectArea(dream: dream)
+    }
+
+    public static func detectArea(dream: String, library: PersonalizationLibrary) -> LifeArea? {
+        KeywordIndex(library: library).detectArea(dream: dream)
     }
 
     /// As sugestões dos focos acesos (todos, quando nenhum está aceso), misturadas foco a foco, sem título repetido.
@@ -394,7 +476,35 @@ public enum PlanEngine {
     }
 
     public static func suggestions(for choice: PlanChoice, library: PersonalizationLibrary = .bundled) -> PlanSuggestionGroups {
-        suggestions(area: choice.area, focuses: choice.focuses, library: library)
+        var groups = suggestions(area: choice.area, focuses: choice.focuses, library: library)
+        if let step = choice.calculated?.suggestion {
+            let key = TextMatch.fold(step.title.ptBR)
+            groups.byGroup[step.group] = [step] + groups.all(step.group).filter { TextMatch.fold($0.title.ptBR) != key }
+        }
+        return groups
+    }
+
+    /// 8a.1, item 4: o hábito com valor que o motor calcula pelo sonho e pelo prazo ("Guardar R$ 833 por mês" para
+    /// "Juntar R$ 10 mil" em 1 ano). `nil` quando o sonho não tem número ou a receita não tem parcela.
+    public static func calculated(dream: String, area: LifeArea, horizon: AIHorizon, language: AILanguage, today: DayKey,
+                                  library: PersonalizationLibrary = .bundled) -> CalculatedStep? {
+        let made = Personalization.plan(dream: dream, area: area, horizon: horizon, language: language, today: today, library: library)
+        let goal = PlanMapper.goal(from: made.response, area: area, dreamID: nil, today: today, priorityRank: 1)
+        guard let habit = goal.plan.recurringActions.first(where: { $0.amountPerOccurrence != nil }),
+              let amount = habit.amountPerOccurrence else { return nil }
+        return CalculatedStep(title: habit.title, frequency: habit.frequency, timesPerPeriod: habit.timesPerPeriod,
+                              amountPerOccurrence: amount, targetTotal: habit.targetTotal)
+    }
+
+    /// 8a.1, item 8: o prazo escrito no sonho ("em outubro de 2027"), se couber em 1 ano. Ele manda: a tela troca as
+    /// 3 opções por "Até outubro de 2027" e a meta usa o prazo de 1 ano, em que ele cabe.
+    public static func writtenDeadline(dream: String, today: DayKey) -> Deadline? {
+        DeadlineFinder.written(tokens: TextMatch.tokens(dream), today: today, maxDays: AIHorizon.year.days)
+    }
+
+    /// O texto "outubro de 2027" / "October 2027".
+    public static func monthText(_ deadline: Deadline, _ language: AILanguage) -> String {
+        Formatting.month(deadline.month, language)
     }
 
     /// O plano da meta com os passos escolhidos.
@@ -412,7 +522,9 @@ public enum PlanEngine {
                     result.recurringActions.append(action)
                 } else {
                     result.recurringActions.append(RecurringAction(id: pick.id, title: pick.title, frequency: frequency,
-                                                                   timesPerPeriod: pick.timesPerPeriod, when: pick.when))
+                                                                   timesPerPeriod: pick.timesPerPeriod,
+                                                                   amountPerOccurrence: pick.amountPerOccurrence,
+                                                                   targetTotal: pick.targetTotal, when: pick.when))
                 }
             } else if var action = old.oneTimeActions.first(where: { $0.id == pick.id }) {
                 action.title = pick.title
@@ -423,5 +535,58 @@ public enum PlanEngine {
             }
         }
         return result
+    }
+}
+
+/// As palavras de todas as receitas, já em pedaços normalizados, para achar a área a cada tecla sem refazer o
+/// trabalho (8a.1, item 14).
+struct KeywordIndex: Sendable {
+    /// Por área, na ordem das áreas: por receita, as expressões (cada uma em palavras).
+    let areas: [(area: LifeArea, recipes: [[[String]]])]
+
+    static let bundled = KeywordIndex(library: .bundled)
+
+    init(library: PersonalizationLibrary) {
+        areas = LifeArea.allCases.map { area in
+            let areaLibrary = library.area(area)
+            let recipes = ([areaLibrary.generic] + areaLibrary.recipes).map { recipe in
+                recipe.allWords.map(TextMatch.tokens).filter { !$0.isEmpty }
+            }
+            return (area, recipes)
+        }
+    }
+
+    /// A receita com mais palavras; no empate, a de expressões mais longas; depois, a ordem das áreas.
+    func detectArea(dream: String) -> LifeArea? {
+        let tokens = TextMatch.tokens(dream)
+        guard !tokens.isEmpty else { return nil }
+        // Os começos de cada palavra do sonho ("econom" pega "economia") e as palavras inteiras: a maioria das palavras
+        // da biblioteca se resolve numa consulta, sem percorrer o sonho.
+        var prefixes = Set<String>()
+        for token in tokens {
+            var prefix = ""
+            for character in token { prefix.append(character); prefixes.insert(prefix) }
+        }
+        let whole = Set(tokens)
+        func matches(_ parts: [String]) -> Bool {
+            if parts.count == 1 { return prefixes.contains(parts[0]) }
+            guard parts.dropLast().allSatisfy(whole.contains), prefixes.contains(parts[parts.count - 1]) else { return false }
+            return TextMatch.contains(parts: parts, in: tokens)
+        }
+        var best: (area: LifeArea?, count: Int, length: Int) = (nil, 0, 0)
+        for (area, recipes) in areas {
+            for words in recipes {
+                var count = 0
+                var length = 0
+                for parts in words where matches(parts) {
+                    count += 1
+                    length += parts.count
+                }
+                if count > best.count || (count == best.count && count > 0 && length > best.length) {
+                    best = (area, count, length)
+                }
+            }
+        }
+        return best.area
     }
 }

@@ -692,6 +692,9 @@ TRADUCOES = {
     'Apagar a meta': 'Delete the goal',
     'A meta sai das listas, dos lembretes e do widget. Os murais dela continuam em Murais.': 'The goal leaves your lists, reminders and widget. Its boards stay in Boards.',
     'Editar a meta': 'Edit the goal',
+    # 8a.1: hábitos na meta aberta e "Reabrir"
+    'Hábitos': 'Habits',
+    'Reabrir': 'Reopen',
 }
 
 # Literais que não são texto para a pessoa (motivo ao lado).
