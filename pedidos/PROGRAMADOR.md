@@ -117,6 +117,37 @@ Dono: "eu já aprovei, já verifiquei aqui e aprovo as telas. Então, já pode i
 - Revisão de compilação por leitura, como na 7c. O app só compila no Mac.
 - Relato em `.relatos/programador-rodada8a.md`, com o que ficou para conferir no iPhone. Commit na main local, sem push.
 
+### 8a.1 · Correções da revisão do Gerente (22/12/2026)
+
+Base: e83bdad mais o meu commit de conteúdo (ver o fim). Os números 1, 2 e 4 são os mais graves.
+
+1. **O que ela digita não pode se perder** (`PlanPickerContent`). No SwiftUI, tocar num botão não tira o foco do campo: com o teclado aberto, "Salvar" e "Continuar" não passam pelo `commit`, e o texto some. Sem nenhum passo marcado, o botão ainda fica apagado enquanto ela escreve.
+   - Grave enquanto ela digita: a primeira letra em "+ Escrever o meu" já cria o passo (e acende o botão), e apagar tudo o tira. O lápis e o "Quando?" também gravam na hora. O foco serve só para fechar o campo.
+   - Com 6 passos, "+ Escrever o meu" não abre: mostra o aviso.
+2. **O campo novo pode fechar sozinho.** `focusedField` é ligado antes de o campo existir; o SwiftUI pode devolver `nil`, e o `onChange` fecha o campo na hora. O mesmo ao passar de um grupo para outro.
+   - Ligue o foco no `.onAppear` do campo.
+   - `Field` com identidade: `own(PlanGroup)`, `edit(UUID)`, `when(UUID)`. Fechar só vale para o campo que perdeu o foco.
+3. **Passo marcado nunca fica escondido em "Ver mais".** No Editar, um passo que é a 5ª sugestão não aparece. Mostre os 4 primeiros e todos os marcados.
+4. **O valor do sonho voltou a faltar (falha do meu pedido).** "Juntar R$ 10 mil" perdeu o passo calculado ("Guardar R$ 833 por mês") e, com ele, o cartão de progresso. São 12 receitas com `{parcela}`, em Finanças, Casa, Amor e Viagens.
+   - O hábito com valor que o motor calcula (`Personalization.plan`) entra como a 1ª sugestão do grupo dele, sem vir marcado, com a linha "Calculado pelo seu sonho" / "Worked out from your dream".
+   - Marcado, vira o hábito com `amountPerOccurrence` e `targetTotal`, como era antes da 8a.
+   - Mudar "Em quanto tempo?" refaz a conta, também do passo já marcado, a não ser que ela tenha mudado o texto.
+   - No Editar, ele aparece marcado e guarda o valor e o que já foi somado.
+5. **Os hábitos escolhidos aparecem na meta aberta.** Hoje a tela mostra só as tarefas e o de guardar dinheiro: ela marca 3 hábitos, abre a meta e não os acha. Um cartão "Hábitos" com `CheckRow`: o texto, "Depois do café · 2 de 3 nesta semana" e o marcar de hoje, com a mesma regra do Hoje. Hábitos primeiro, depois as tarefas.
+6. **No onboarding, "trocar" muda só o foco.** Lá, a área vem da tela 2 e os murais já estão prontos. Com outra área, `applyPlan` não muda a área da meta, e a escolha salva é descartada na volta. No "+" e no Editar, a folha continua com as áreas.
+7. **No "+", a área trocada na tela 2 vale na tela 1.** Sem isso, voltar e avançar apaga o que ela marcou (`openPlan` compara as áreas).
+8. **O prazo escrito no sonho manda.** Com "em outubro de 2027", o motor ignora as 3 opções. No lugar delas, mostre "Até outubro de 2027".
+9. **Editar uma meta sem passos** usa o foco do texto da meta (`recognizedFocus`): a de inglês abre em Idiomas.
+10. **"Concluir" tem volta:** "Reabrir" / "Reopen" no menu da meta concluída. "Concluir" não aparece na que já foi sozinha para Concluídas.
+11. **Apagar sem tela vazia:** feche o detalhe e só depois apague.
+12. **Resumo do onboarding** (`ResultScreen`): o primeiro passo é o primeiro que ela marcou, hábito ou tarefa.
+13. **Revisão da semana:** metas concluídas e metas sem hábito ficam de fora.
+14. **`detectArea` roda a cada tecla.** Meça numa frase de 60 letras; se pesar, guarde as palavras já normalizadas.
+
+**Conteúdo, já corrigido por mim** (não mexa em `conteudo/`): "inglês", "espanhol", "idioma" e "aprender" saíram de `career.curso`, e o passaporte entrou em Cidades e Aventura. Acerte o teste do passaporte: "emitir o passaporte", com o foco aceso, tem que trazer o passo em "Uma vez".
+
+**Prova:** testes no Core para 3, 4, 8, 9 e 13 (o 4 com "juntar 10 mil", nos 3 prazos, e ida e volta no JSON); todos passando; os 3 verificadores com saída 0; compilação revisada por leitura. Acrescente uma seção "8a.1" no relato. Commit na main local, sem push.
+
 ## Rodada 7c · Achados do 1º teste no iPhone (decisão 50, 21/12/2026)
 
 - **Origem:** a Vanessa começou do zero no iPhone, com a versão da 7b, e mandou prints. Prioridade: antes de ela voltar ao Mac.

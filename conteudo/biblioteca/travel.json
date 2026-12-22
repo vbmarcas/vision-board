@@ -1630,6 +1630,14 @@
             "tipo": "tarefa",
             "prazoDias": 14,
             "titulo": {
+              "pt-BR": "Tirar ou renovar o passaporte",
+              "en": "Get or renew my passport"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 14,
+            "titulo": {
               "pt-BR": "Conferir se meus documentos de viagem estão em dia",
               "en": "Check my travel documents are up to date"
             }
@@ -1667,6 +1675,14 @@
             "titulo": {
               "pt-BR": "Fazer algo novo perto de casa",
               "en": "Do something new near home"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 14,
+            "titulo": {
+              "pt-BR": "Tirar ou renovar o passaporte",
+              "en": "Get or renew my passport"
             }
           },
           {
