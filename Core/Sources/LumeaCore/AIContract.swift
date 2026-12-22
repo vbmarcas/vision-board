@@ -19,9 +19,17 @@ public enum AILanguage: String, Codable, Sendable, CaseIterable {
 /// Prazo da meta: 90 dias ou o ano.
 public enum AIHorizon: String, Codable, Sendable, CaseIterable {
     case ninetyDays = "90d"
+    /// Rodada 8a: "6 meses" no "+" de Metas. Só o motor do app usa (o servidor da IA não está em uso na 1.0).
+    case sixMonths = "180d"
     case year = "ano"
 
-    public var days: Int { self == .ninetyDays ? 90 : 365 }
+    public var days: Int {
+        switch self {
+        case .ninetyDays: 90
+        case .sixMonths: 180
+        case .year: 365
+        }
+    }
 }
 
 /// Frequência de hábito no contrato.

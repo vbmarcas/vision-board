@@ -30,7 +30,6 @@ TRADUCOES = {
     'Todo dia': 'Every day',
     'Toda semana': 'Every week',
     'Todo mês': 'Every month',
-    'De vez em quando': 'Now and then',
     'até %@': 'by %@',
     'sem data': 'no date',
     'feito em %@': 'done on %@',
@@ -82,8 +81,6 @@ TRADUCOES = {
     'Mais natureza': 'More nature',
 
     # 4 · Plano montado
-    'Seu plano está pronto': 'Your plan is ready',
-        '%@ · Meta': '%@ · Goal',
 
     # 5 · Primeiro mural
 
@@ -182,28 +179,12 @@ TRADUCOES = {
     # Rodada 4
     'Tudo bem. Você ainda pode baixar ou compartilhar cada mural e usar como fundo de tela quando quiser. Se mudar de ideia, é só ligar em Ajustes.': 'No problem. You can still download or share any board and set it as your wallpaper whenever you like. If you change your mind, you can turn it on in Settings.',
     'Qual é o seu novo sonho?': 'What is your new dream?',
-    'Em que área da vida ele mora?': 'Which area of life does it belong to?',
-    'Escolha uma. Dá para mudar depois.': 'Choose one. You can change it later.',
     'Em quanto tempo?': 'How soon?',
-    'O plano se ajusta ao prazo que você escolher.': 'The plan adapts to the timeframe you choose.',
     '90 dias': '90 days',
-    'Um passo grande e próximo': 'A big step, close at hand',
     '1 ano': '1 year',
-    'Um sonho maior, com calma': 'A bigger dream, at a gentle pace',
-    'Montar o plano': 'Build the plan',
-    'Montamos a partir do que você escreveu. Revise no próximo passo.': 'We built it from what you wrote. Review it in the next step.',
-    'Mudar o sonho': 'Change the dream',
-    'Revisar': 'Review',
-    'Revise antes de salvar': 'Review before saving',
-    'Mude o que quiser. Tudo continua editável depois.': 'Change anything you like. Everything stays editable later.',
     'Apelido': 'Nickname',
     'Até 2 palavras, aparece no Hoje e nos widgets': 'Up to 2 words, shown in Today and in widgets',
     'Meta': 'Goal',
-    'Hábitos': 'Habits',
-    'Tarefas': 'Tasks',
-    'Adicionar tarefa': 'Add task',
-    'Salvar meta': 'Save goal',
-    'Remover': 'Remove',
     'Horário do lembrete': 'Reminder time',
     'Assinar o anual': 'Subscribe yearly',
     'Não deu para falar com a App Store agora. Tente de novo em instantes.': "We couldn't reach the App Store right now. Try again in a moment.",
@@ -626,10 +607,6 @@ TRADUCOES = {
     'Todo dia ele muda sozinho.': 'Every day it changes by itself.',
     'Mural de exemplo com as suas fotos e a frase de hoje.': "Sample board with your photos and today's phrase.",
     'Seu primeiro passo': 'Your first step',
-    'Para %@, comece por aqui.': 'For %@, start here.',
-    'Primeiro passo': 'First step',
-    'Hábito': 'Habit',
-    'Fica assim': 'Looks good',
     'Some outras áreas ao seu ano': 'Add other areas to your year',
     'Por enquanto, só essas': 'Just these for now',
     'Um compromisso leve com você': 'A gentle promise to yourself',
@@ -675,6 +652,46 @@ TRADUCOES = {
     'As metas, os murais e as cópias das fotos saem do app, e ele abre como no primeiro dia. Não dá para desfazer.':
         "Your goals, your boards and the copies of your photos leave the app, and it opens like on day one. This can't be undone.",
     'Apagar tudo e começar': 'Erase everything and start',
+    # Rodada 8a: "Seu plano" (AJUSTES_TESTE_IPHONE.md, seções 5, 6 e 9; "Quando?" e prazo pela seção 8a do PROGRAMADOR.md)
+    'Seu plano': 'Your plan',
+    'Escolha por onde começar.': 'Choose where to start.',
+    'Escolha seus passos': 'Choose your steps',
+    'Marque os que cabem na sua rotina. Dá para mudar o texto.': 'Tick the ones that fit your routine. You can edit the text.',
+    'Não achou o seu? Escreva do seu jeito.': "Can't find yours? Write it your way.",
+    'Seu foco principal': 'Your main focus',
+    'Toque em quantos quiser.': 'Tap as many as you like.',
+    'Onde você está hoje?': 'Where are you today?',
+    '6 meses': '6 months',
+    'Uma vez': 'Once',
+    'Fica no plano até você concluir.': 'Stays in your plan until you finish it.',
+    'Comece com até 6. Dá para somar depois.': 'Start with up to 6. You can add more later.',
+    '+ Escrever o meu': '+ Write my own',
+    'O que você quer fazer?': 'What do you want to do?',
+    'Escolher depois': 'Choose later',
+    'Sua meta fica salva sem passos. Você escolhe quando quiser.': 'Your goal is saved without steps. You choose whenever you like.',
+    'Salvar': 'Save',
+    'Ver mais': 'See more',
+    'Até %@': 'By %@',
+    '%lld vezes por semana': '%lld times a week',
+    '%lld vezes por mês': '%lld times a month',
+    'Quando?': 'When?',
+    'Sem horário': 'No set time',
+    'trocar': 'change',
+    'Trocar a área e o foco': 'Change the area and focus',
+    'Trocar a área': 'Change the area',
+    'Área': 'Area',
+    'Área: %@': 'Area: %@',
+    'Marcado': 'Ticked',
+    'Não marcado': 'Not ticked',
+    'Texto do passo': 'Step text',
+    'Mudar o texto': 'Edit the text',
+    'Escolher passos': 'Choose steps',
+    # Menu "…" da meta
+    'Mais opções da meta': 'More goal options',
+    'Apagar': 'Delete',
+    'Apagar a meta': 'Delete the goal',
+    'A meta sai das listas, dos lembretes e do widget. Os murais dela continuam em Murais.': 'The goal leaves your lists, reminders and widget. Its boards stay in Boards.',
+    'Editar a meta': 'Edit the goal',
 }
 
 # Literais que não são texto para a pessoa (motivo ao lado).
@@ -767,3 +784,6 @@ INTEIROS |= {'chip.count', 'queue.number', 'queue.total', 'chip.count'}
 IGNORAR['square'] = 'nome interno'
 IGNORAR['photo'] = 'nome interno'
 INTEIROS |= {'photoCount', 'tipNumber', 'tipTotal', 'photoMax', 'boardCount'}
+
+# Rodada 8a: símbolo do sistema do botão "Escolher passos".
+IGNORAR['checklist'] = 'nome interno'

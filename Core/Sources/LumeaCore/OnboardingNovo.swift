@@ -119,6 +119,8 @@ public struct OnboardingAnswers: Codable, Equatable, Sendable {
     public var boardPhotos: BoardPhotoChoice?
     /// A meta criada no "montando", para trocar se ela voltar e montar de novo.
     public var goalID: UUID?
+    /// Rodada 8a, tela 10 "Seu plano": o que ela marcou (a meta nasce sem passos no "montando").
+    public var plan: PlanChoice?
     /// Os murais criados no "montando".
     public var boardIDs: [UUID]
     /// O "montando" terminou: a meta e os murais existem.
@@ -140,7 +142,7 @@ public struct OnboardingAnswers: Codable, Equatable, Sendable {
     public init(areas: [LifeArea] = [], faithImages: Bool? = nil, dream: String? = nil,
                 obstacles: [OnboardingObstacle] = [], obstacleOther: String? = nil, tried: [OnboardingTried] = [],
                 photoIDs: [UUID] = [], albumTitle: String? = nil, boardPhotos: BoardPhotoChoice? = nil,
-                goalID: UUID? = nil, boardIDs: [UUID] = [], boardsReady: Bool = false, moreAreas: [LifeArea] = [],
+                goalID: UUID? = nil, plan: PlanChoice? = nil, boardIDs: [UUID] = [], boardsReady: Bool = false, moreAreas: [LifeArea] = [],
                 committed: Bool? = nil, purchased: Bool = false, restoredAtWelcome: Bool = false,
                 reminderStepDone: Bool = false, lockStepDone: Bool = false) {
         self.areas = areas
@@ -153,6 +155,7 @@ public struct OnboardingAnswers: Codable, Equatable, Sendable {
         self.albumTitle = albumTitle
         self.boardPhotos = boardPhotos
         self.goalID = goalID
+        self.plan = plan
         self.boardIDs = boardIDs
         self.boardsReady = boardsReady
         self.moreAreas = moreAreas
@@ -164,7 +167,7 @@ public struct OnboardingAnswers: Codable, Equatable, Sendable {
     }
 
     private enum CodingKeys: String, CodingKey {
-        case areas, faithImages, dream, obstacles, obstacleOther, tried, photoIDs, albumTitle, boardPhotos, goalID, boardIDs, boardsReady
+        case areas, faithImages, dream, obstacles, obstacleOther, tried, photoIDs, albumTitle, boardPhotos, goalID, plan, boardIDs, boardsReady
         case moreAreas
         case committed, purchased, restoredAtWelcome, reminderStepDone, lockStepDone
     }
@@ -183,6 +186,7 @@ public struct OnboardingAnswers: Codable, Equatable, Sendable {
             albumTitle: try? c.decodeIfPresent(String.self, forKey: .albumTitle),
             boardPhotos: try? c.decodeIfPresent(BoardPhotoChoice.self, forKey: .boardPhotos),
             goalID: try? c.decodeIfPresent(UUID.self, forKey: .goalID),
+            plan: try? c.decodeIfPresent(PlanChoice.self, forKey: .plan),
             boardIDs: (try? c.decodeIfPresent([UUID].self, forKey: .boardIDs)) ?? [],
             boardsReady: (try? c.decodeIfPresent(Bool.self, forKey: .boardsReady)) ?? false,
             moreAreas: (try? c.decodeIfPresent([LifeArea].self, forKey: .moreAreas)) ?? [],

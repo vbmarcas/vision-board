@@ -189,6 +189,9 @@ struct GoalDetailView: View {
     @State private var generating = false
     @State private var boardLimit = false
     @State private var showPaywall = false
+    /// Rodada 8a: o menu "…" (Editar, Concluir, Apagar).
+    @State private var editingGoal = false
+    @State private var confirmDelete = false
 
     var body: some View {
         if let goal = model.goal(goalID) {
@@ -218,6 +221,12 @@ struct GoalDetailView: View {
                     .padding(.bottom, 60)
 
                     VStack(spacing: 12) {
+                        if goal.plan.isEmpty {
+                            // Meta sem passos ("Escolher depois"): o caminho para "Seu plano".
+                            WideButton(title: "Escolher passos", icon: "checklist", style: .outline, height: 48, fontSize: 12.5) {
+                                editingGoal = true
+                            }
+                        }
                         ForEach(goal.plan.recurringActions.filter { $0.targetTotal != nil }) { habit in
                             savingsCard(habit, goal: goal)
                         }
@@ -258,6 +267,23 @@ struct GoalDetailView: View {
                     .padding(.leading, 18)
                     .padding(.top, 8)
             }
+            .overlay(alignment: .topTrailing) {
+                goalMenu(goal)
+                    .padding(.trailing, 18)
+                    .padding(.top, 8)
+            }
+            .fullScreenCover(isPresented: $editingGoal) {
+                EditGoalView(goal: goal).environment(model)
+            }
+            .confirmationDialog(Text("Apagar a meta"), isPresented: $confirmDelete, titleVisibility: .visible) {
+                Button(role: .destructive) {
+                    model.deleteGoal(goal.id)
+                    dismiss()
+                } label: { Text("Apagar") }
+                Button(role: .cancel) { confirmDelete = false } label: { Text("Cancelar") }
+            } message: {
+                Text("A meta sai das listas, dos lembretes e do widget. Os murais dela continuam em Murais.")
+            }
             .fullScreenCover(isPresented: $playing) {
                 PlayerView(topic: .area(goal.area), title: goal.text, length: .seven, photoKey: GoalArt.key(for: goal))
             }
@@ -273,6 +299,31 @@ struct GoalDetailView: View {
                     .environment(model)
             }
         }
+    }
+
+    // MARK: Menu "…" (rodada 8a, item 76)
+
+    private func goalMenu(_ goal: Goal) -> some View {
+        Menu {
+            Button { editingGoal = true } label: { Label { Text("Editar") } icon: { Image(systemName: "pencil") } }
+            if goal.concludedOn == nil {
+                Button { model.concludeGoal(goal.id) } label: {
+                    Label { Text("Concluir") } icon: { Image(systemName: "checkmark.circle") }
+                }
+            }
+            Button(role: .destructive) { confirmDelete = true } label: {
+                Label { Text("Apagar") } icon: { Image(systemName: "trash") }
+            }
+        } label: {
+            Image(systemName: "ellipsis")
+                .font(.system(size: 17, weight: .semibold))
+                .foregroundStyle(Palette.ink)
+                .frame(width: 42, height: 42)
+                .glass(Circle())
+                .frame(width: 44, height: 44)
+                .contentShape(Rectangle())
+        }
+        .accessibilityLabel(Text("Mais opções da meta"))
     }
 
     // MARK: Murais desta meta (rodada 7a, item 57; seção 8.6 do AJUSTES_FOTOS_E_MURAIS.md)
@@ -545,6 +596,78 @@ struct NewGoalBoardsSheet: View {
             onSeeBoards()
         } else {
             dismiss()
+        }
+    }
+}
+
+/// Editar a meta (rodada 8a, item 76): o texto, o apelido e "Seu plano" com os passos atuais marcados.
+/// As marcações de um passo que continua não se perdem (`PlanEngine.plan` guarda o mesmo id).
+struct EditGoalView: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.dismiss) private var dismiss
+    let goal: Goal
+    @State private var text = ""
+    @State private var nickname = ""
+    @State private var choice = PlanChoice(area: .finances)
+    @State private var ready = false
+
+    var body: some View {
+        ZStack(alignment: .top) {
+            Palette.background.ignoresSafeArea()
+            OnboardingPage(scrolls: true) {
+                if ready {
+                    ScreenHeading(title: "Editar a meta")
+                    field("Meta", hint: nil) {
+                        TextField("", text: $text, axis: .vertical).lineLimit(2...4)
+                            .returnClosesKeyboard($text)
+                    }
+                    .padding(.top, 20)
+                    field("Apelido", hint: "Até 2 palavras, aparece no Hoje e nos widgets") {
+                        TextField(model.areaName(choice.area), text: $nickname)
+                            .accessibilityIdentifier("meta.apelido")
+                    }
+                    .padding(.top, 16)
+                    Text("Seu plano").font(Typo.serif(24)).foregroundStyle(Palette.ink).padding(.top, 26)
+                    PlanPickerContent(choice: $choice, dream: "", showsHeading: false)
+                }
+            } bottom: {
+                let empty = text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                WideButton(title: "Salvar") {
+                    model.updateGoal(goal.id, text: text, nickname: nickname, choice: choice)
+                    dismiss()
+                }
+                .disabled(empty)
+                .opacity(empty ? 0.5 : 1)
+            }
+            HStack {
+                Spacer()
+                GlassCircleButton(systemImage: "xmark", label: "Fechar", plain: true) { dismiss() }
+            }
+            .padding(.horizontal, 14)
+            .frame(height: 44)
+        }
+        .keyboardOKBar()
+        .onAppear {
+            guard !ready else { return }
+            text = goal.text
+            nickname = goal.nickname ?? ""
+            choice = PlanChoice.editing(goal, language: model.language)
+            ready = true
+        }
+    }
+
+    private func field<F: View>(_ title: LocalizedStringKey, hint: LocalizedStringKey?, @ViewBuilder input: () -> F) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(title).capsLabel(12, color: Palette.muted)
+            input()
+                .font(Typo.sans(16))
+                .foregroundStyle(Palette.ink)
+                .padding(14)
+                .background(Palette.card, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(Palette.line, lineWidth: 1.5))
+            if let hint {
+                Text(hint).font(Typo.sans(12)).foregroundStyle(Palette.muted)
+            }
         }
     }
 }

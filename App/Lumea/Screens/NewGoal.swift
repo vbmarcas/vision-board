@@ -1,10 +1,12 @@
 import SwiftUI
 import LumeaCore
 
-/// Meta nova pelo "+" de Metas (item 15, decisão 34): sonho, área, prazo, plano e revisão.
-/// Usa as mesmas peças do onboarding (cartão do plano, consentimento da IA, plano B).
+/// Meta nova pelo "+" de Metas. Rodada 8a (item 76): 2 telas no lugar das 5.
+/// 1. O sonho: o campo, as ideias que ligam e desligam e a área achada enquanto ela escreve ("Área: Estudos · trocar").
+/// 2. "Seu plano" (a mesma peça da tela 10 do onboarding), com "Em quanto tempo?" e "Salvar".
+/// O apelido o app sugere, como antes (dá para mudar no Editar da meta). Depois de salvar, tudo segue como estava.
 enum NewGoalStep: Int, CaseIterable {
-    case dream, area, deadline, plan, review
+    case dream, plan
 }
 
 @MainActor
@@ -12,11 +14,12 @@ enum NewGoalStep: Int, CaseIterable {
 final class NewGoalState {
     var step: NewGoalStep
     var dream = ""
+    /// A área achada pelas palavras do sonho, ou a que ela tocou.
     var area: LifeArea?
+    /// Ela tocou numa área: a detecção para de trocar sozinha.
+    var areaByHand = false
     var horizon: AIHorizon = .year
-    var goal: Goal?
-    var isBuilding = false
-    var refusal: String?
+    var choice: PlanChoice?
 
     init(step: NewGoalStep = .dream) { self.step = step }
 }
@@ -40,7 +43,7 @@ struct NewGoalFlow: View {
             content.transition(.opacity)
             HStack(spacing: 14) {
                 if state.step != .dream {
-                    GlassCircleButton(systemImage: "chevron.left", label: "Voltar", plain: true) { back() }
+                    GlassCircleButton(systemImage: "chevron.left", label: "Voltar", plain: true) { state.step = .dream }
                 }
                 StepsBar(done: state.step.rawValue + 1, total: NewGoalStep.allCases.count)
                 GlassCircleButton(systemImage: "xmark", label: "Fechar", plain: true, action: onClose)
@@ -50,61 +53,61 @@ struct NewGoalFlow: View {
         }
         .animation(.easeInOut(duration: 0.25), value: state.step)
         .keyboardOKBar()
-        .task { await prepareDemoIfNeeded() }
+        .task { prepareDemoIfNeeded() }
     }
 
     @ViewBuilder
     private var content: some View {
         switch state.step {
-        case .dream: NewGoalDreamScreen(state: state) { go(.area) }
-        case .area: NewGoalAreaScreen(state: state) { go(.deadline) }
-        case .deadline: NewGoalDeadlineScreen(state: state) { buildPlan(); go(.plan) }
-        case .plan: NewGoalPlanScreen(state: state) { go(.review) }
-        case .review: NewGoalReviewScreen(state: state) { save() }
+        case .dream: NewGoalDreamScreen(state: state) { openPlan() }
+        case .plan: NewGoalPlanScreen(state: state, onSave: { save(withSteps: true) }, onLater: { save(withSteps: false) })
         }
     }
 
-    private func go(_ step: NewGoalStep) { state.step = step }
-
-    private func back() {
-        guard let previous = NewGoalStep(rawValue: state.step.rawValue - 1) else { return }
-        state.step = previous
-    }
-
-    /// Plano pelo motor de personalização (sem IA, decisão 36): na hora, no iPhone, nunca trava.
-    func buildPlan() {
+    /// Para "Seu plano": a escolha nova quando a área mudou (ou ainda não existe). Na mesma área, o que ela já marcou
+    /// fica; sem nada marcado, o foco segue o sonho (ela pode ter mudado o texto).
+    private func openPlan() {
         guard let area = state.area else { return }
-        state.refusal = nil
-        state.goal = model.makeGoal(dream: state.dream, area: area, horizon: state.horizon)
+        if state.choice?.area != area || state.choice?.picks.isEmpty == true {
+            state.choice = PlanChoice.start(dream: state.dream, area: area)
+        }
+        state.step = .plan
     }
 
-    private func save() {
-        guard var goal = state.goal else { return }
-        goal.text = goal.text.trimmingCharacters(in: .whitespacesAndNewlines)
-        goal.nickname = GoalNickname.clean(goal.nickname)
-        goal.plan.recurringActions.removeAll { $0.title.trimmingCharacters(in: .whitespaces).isEmpty }
-        goal.plan.oneTimeActions.removeAll { $0.title.trimmingCharacters(in: .whitespaces).isEmpty }
-        guard !goal.text.isEmpty else { return }
+    /// Salvar (com os passos marcados) ou "Escolher depois" (a meta fica sem passos).
+    private func save(withSteps: Bool) {
+        guard var choice = state.choice else { return }
+        if !withSteps { choice.picks = [] }
+        let dream = state.dream.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !dream.isEmpty else { return }
+        let goal = model.makeGoal(dream: dream, horizon: state.horizon, choice: choice)
         if model.isDemo || model.addGoal(goal) {
             onSaved(model.goal(goal.id) ?? goal)
         }
     }
 
-    /// Foto da tela (modo de demonstração): o formulário no passo do plano montado.
-    private func prepareDemoIfNeeded() async {
-        guard model.isDemo, state.step == .plan, state.goal == nil else { return }
+    /// Foto da tela (modo de demonstração): "Seu plano" já montado, com 2 passos marcados.
+    private func prepareDemoIfNeeded() {
+        guard model.isDemo, state.step == .plan, state.choice == nil else { return }
         state.dream = model.language == .ptBR ? "Me sentir leve e com energia" : "Feel light and full of energy"
         state.area = .healthAndBody
-        state.horizon = .ninetyDays
-        buildPlan()
+        state.horizon = .sixMonths
+        var choice = PlanChoice.start(dream: state.dream, area: .healthAndBody)
+        let groups = PlanEngine.suggestions(for: choice)
+        for step in [groups.all(.daily).first, groups.all(.once).first].compactMap({ $0 }) {
+            choice.toggle(step, language: model.language)
+        }
+        state.choice = choice
     }
 }
 
 // MARK: - 1 · Sonho
 
 struct NewGoalDreamScreen: View {
+    @Environment(AppModel.self) private var model
     @Bindable var state: NewGoalState
     let onContinue: () -> Void
+    @State private var showAreas = false
 
     var body: some View {
         let empty = state.dream.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
@@ -123,228 +126,95 @@ struct NewGoalDreamScreen: View {
                 .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Palette.accent, lineWidth: 1.5))
                 .accessibilityLabel(Text("Seu sonho"))
                 .padding(.top, 22)
-        } bottom: {
-            WideButton(title: "Continuar", action: onContinue)
-                .disabled(empty)
-                .opacity(empty ? 0.5 : 1)
-        }
-    }
-}
-
-// MARK: - 2 · Área
-
-struct NewGoalAreaScreen: View {
-    @Environment(AppModel.self) private var model
-    @Bindable var state: NewGoalState
-    let onContinue: () -> Void
-
-    var body: some View {
-        OnboardingPage {
-            ScreenHeading(title: "Em que área da vida ele mora?", subtitle: "Escolha uma. Dá para mudar depois.")
-            FlowLayout(spacing: 10) {
-                ForEach(LifeArea.allCases, id: \.self) { area in
-                    Button { state.area = area } label: {
-                        Chip(title: model.areaName(area), isOn: state.area == area)
+            Text("Ideias para tocar").capsLabel(12.5, color: Palette.muted).padding(.top, 18)
+            FlowLayout(spacing: 8) {
+                ForEach(ideas, id: \.self) { idea in
+                    // Item 63: cada ideia liga e desliga; as ligadas entram no texto, sem apagar o dela.
+                    let on = DreamIdeaText.contains(L(idea), in: state.dream)
+                    Button {
+                        state.dream = DreamIdeaText.toggle(L(idea), in: state.dream)
+                    } label: {
+                        Chip(title: L(idea), isOn: on)
                     }
                     .buttonStyle(PressStyle())
-                    .accessibilityAddTraits(state.area == area ? .isSelected : [])
+                    .accessibilityAddTraits(on ? .isSelected : [])
                 }
             }
-            .padding(.top, 26)
-        } bottom: {
-            WideButton(title: "Continuar", action: onContinue)
-                .disabled(state.area == nil)
-                .opacity(state.area == nil ? 0.5 : 1)
-        }
-    }
-}
-
-// MARK: - 3 · Prazo
-
-struct NewGoalDeadlineScreen: View {
-    @Bindable var state: NewGoalState
-    let onContinue: () -> Void
-
-    var body: some View {
-        OnboardingPage {
-            ScreenHeading(title: "Em quanto tempo?", subtitle: "O plano se ajusta ao prazo que você escolher.")
-            VStack(spacing: 12) {
-                option(.ninetyDays, title: "90 dias", detail: "Um passo grande e próximo")
-                option(.year, title: "1 ano", detail: "Um sonho maior, com calma")
-            }
-            .padding(.top, 26)
-        } bottom: {
-            WideButton(title: "Montar o plano", action: onContinue)
-        }
-    }
-
-    private func option(_ horizon: AIHorizon, title: LocalizedStringKey, detail: LocalizedStringKey) -> some View {
-        let on = state.horizon == horizon
-        return Button { state.horizon = horizon } label: {
-            HStack(spacing: 14) {
-                ZStack {
-                    if on {
-                        Circle().fill(Color(hex: 0xDDE6DC))
-                        Circle().fill(Palette.accent).padding(6)
-                    } else {
-                        Circle().strokeBorder(Palette.circleOff, lineWidth: 1.5)
+            .padding(.top, 8)
+            if let area = state.area, !showAreas {
+                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                    Text("Área: \(model.areaName(area))").font(Typo.sans(14.5, .semibold)).foregroundStyle(Palette.ink)
+                    Button { showAreas = true } label: {
+                        Text("trocar").font(Typo.sans(14.5, .semibold)).foregroundStyle(Palette.accent)
+                            .frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
+                    }
+                    .buttonStyle(PressStyle())
+                    .accessibilityLabel(Text("Trocar a área"))
+                    Spacer(minLength: 0)
+                }
+                .padding(.top, 18)
+            } else if !empty || showAreas {
+                // Sem área achada: os chips de área aqui mesmo, e o Continuar espera a escolha.
+                Text("Área").capsLabel(12.5, color: Palette.muted).padding(.top, 18)
+                FlowLayout(spacing: 8) {
+                    ForEach(LifeArea.allCases, id: \.self) { area in
+                        let on = state.area == area
+                        Button {
+                            state.area = area
+                            state.areaByHand = true
+                            showAreas = false
+                        } label: {
+                            Chip(title: model.areaName(area), isOn: on).frame(minHeight: 44).contentShape(Rectangle())
+                        }
+                        .buttonStyle(PressStyle())
+                        .accessibilityAddTraits(on ? .isSelected : [])
                     }
                 }
-                .frame(width: 22, height: 22)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(title).font(Typo.sans(15.5, .semibold))
-                    Text(detail).font(Typo.sans(12.5)).foregroundStyle(Palette.muted)
-                }
-                Spacer(minLength: 0)
+                .padding(.top, 8)
             }
-            .foregroundStyle(Palette.ink)
-            .padding(16)
-            .background(Palette.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous)
-                .stroke(on ? Palette.accent : Palette.line, lineWidth: on ? 2 : 1.5))
+        } bottom: {
+            let ready = !empty && state.area != nil
+            WideButton(title: "Continuar", action: onContinue)
+                .disabled(!ready)
+                .opacity(ready ? 1 : 0.5)
         }
-        .buttonStyle(PressStyle())
-        .accessibilityAddTraits(on ? .isSelected : [])
+        // A área é achada enquanto ela escreve (até ela tocar numa).
+        .onChange(of: state.dream) { _, dream in
+            guard !state.areaByHand else { return }
+            state.area = PlanEngine.detectArea(dream: dream)
+        }
+    }
+
+    /// As ideias da área achada; sem área ainda, uma de cada área.
+    private var ideas: [String] {
+        if let area = state.area { return DreamIdeas.ideas(for: area) }
+        return LifeArea.allCases.compactMap { DreamIdeas.ideas(for: $0).first }
     }
 }
 
-// MARK: - 4 · Plano montado
+// MARK: - 2 · Seu plano
 
 struct NewGoalPlanScreen: View {
-    @Environment(AppModel.self) private var model
-    @Bindable var state: NewGoalState
-    let onContinue: () -> Void
-
-    var body: some View {
-        OnboardingPage(scrolls: true) {
-            ScreenHeading(title: "Seu plano está pronto",
-                          subtitle: "Montamos a partir do que você escreveu. Revise no próximo passo.")
-            VStack(alignment: .leading, spacing: 12) {
-                if state.isBuilding {
-                    ProgressView().tint(Palette.accent).frame(maxWidth: .infinity, minHeight: 120)
-                }
-                if let refusal = state.refusal {
-                    Text(verbatim: refusal).font(Typo.sans(14)).foregroundStyle(Palette.muted)
-                        .padding(16).frame(maxWidth: .infinity, alignment: .leading).card()
-                }
-                if let goal = state.goal {
-                    GoalPlanCard(goal: goal)
-                }
-            }
-            .padding(.top, 24)
-        } bottom: {
-            if state.refusal != nil {
-                WideButton(title: "Mudar o sonho") { state.step = .dream }
-            } else {
-                WideButton(title: "Revisar", action: onContinue)
-                    .disabled(state.goal == nil)
-                    .opacity(state.goal == nil ? 0.5 : 1)
-            }
-        }
-    }
-}
-
-// MARK: - 5 · Revisar e salvar
-
-struct NewGoalReviewScreen: View {
-    @Environment(AppModel.self) private var model
     @Bindable var state: NewGoalState
     let onSave: () -> Void
+    let onLater: () -> Void
 
     var body: some View {
         OnboardingPage(scrolls: true) {
-            ScreenHeading(title: "Revise antes de salvar", subtitle: "Mude o que quiser. Tudo continua editável depois.")
-            if state.goal != nil {
-                VStack(alignment: .leading, spacing: 18) {
-                    field("Apelido", hint: "Até 2 palavras, aparece no Hoje e nos widgets") {
-                        TextField(model.areaName(state.area ?? .finances), text: nickname)
-                            .accessibilityIdentifier("meta.apelido")
-                    }
-                    field("Meta", hint: nil) {
-                        TextField("", text: goalBinding(\.text), axis: .vertical).lineLimit(2...4)
-                            .returnClosesKeyboard(goalBinding(\.text))
-                    }
-                    if !(state.goal?.plan.recurringActions.isEmpty ?? true) {
-                        Text("Hábitos").capsLabel(12, color: Palette.muted)
-                        ForEach(Array((state.goal?.plan.recurringActions ?? []).enumerated()), id: \.element.id) { i, _ in
-                            editableRow(text: habitTitle(i)) { _ = state.goal?.plan.recurringActions.remove(at: i) }
-                        }
-                    }
-                    Text("Tarefas").capsLabel(12, color: Palette.muted)
-                    ForEach(Array((state.goal?.plan.oneTimeActions ?? []).enumerated()), id: \.element.id) { i, _ in
-                        editableRow(text: taskTitle(i)) { _ = state.goal?.plan.oneTimeActions.remove(at: i) }
-                    }
-                    Button {
-                        state.goal?.plan.oneTimeActions.append(OneTimeAction(title: ""))
-                    } label: {
-                        Label { Text("Adicionar tarefa").font(Typo.sans(14, .semibold)) } icon: {
-                            Image(systemName: "plus").font(.system(size: 15))
-                        }
-                        .foregroundStyle(Palette.accent)
-                        .frame(minHeight: 44)
-                    }
-                    .buttonStyle(.plain)
-                }
-                .padding(.top, 22)
+            if state.choice != nil {
+                PlanPickerContent(choice: choice, dream: state.dream, horizon: $state.horizon)
             }
         } bottom: {
-            let empty = (state.goal?.text ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-            WideButton(title: "Salvar meta", action: onSave)
-                .disabled(empty)
-                .opacity(empty ? 0.5 : 1)
+            let ready = state.choice?.canContinue ?? false
+            WideButton(title: "Salvar", action: onSave)
+                .disabled(!ready)
+                .opacity(ready ? 1 : 0.5)
+            TextLink(title: "Escolher depois", action: onLater)
         }
     }
 
-    private var nickname: Binding<String> {
-        Binding(get: { state.goal?.nickname ?? "" },
-                set: { state.goal?.nickname = String($0.prefix(GoalNickname.maxLength)) })
-    }
-
-    private func goalBinding(_ path: WritableKeyPath<Goal, String>) -> Binding<String> {
-        Binding(get: { state.goal?[keyPath: path] ?? "" }, set: { state.goal?[keyPath: path] = $0 })
-    }
-
-    private func habitTitle(_ i: Int) -> Binding<String> {
-        Binding(get: { state.goal?.plan.recurringActions[safe: i]?.title ?? "" },
-                set: { if state.goal?.plan.recurringActions.indices.contains(i) == true { state.goal?.plan.recurringActions[i].title = $0 } })
-    }
-
-    private func taskTitle(_ i: Int) -> Binding<String> {
-        Binding(get: { state.goal?.plan.oneTimeActions[safe: i]?.title ?? "" },
-                set: { if state.goal?.plan.oneTimeActions.indices.contains(i) == true { state.goal?.plan.oneTimeActions[i].title = $0 } })
-    }
-
-    private func field<F: View>(_ title: LocalizedStringKey, hint: LocalizedStringKey?, @ViewBuilder input: () -> F) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text(title).capsLabel(12, color: Palette.muted)
-            input()
-                .font(Typo.sans(16))
-                .foregroundStyle(Palette.ink)
-                .padding(14)
-                .background(Palette.card, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-                .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(Palette.line, lineWidth: 1.5))
-            if let hint {
-                Text(hint).font(Typo.sans(12)).foregroundStyle(Palette.muted)
-            }
-        }
-    }
-
-    private func editableRow(text: Binding<String>, onRemove: @escaping () -> Void) -> some View {
-        HStack(spacing: 10) {
-            TextField("", text: text, axis: .vertical)
-                .font(Typo.sans(15))
-                .foregroundStyle(Palette.ink)
-                .returnClosesKeyboard(text)
-            Button(action: onRemove) {
-                Image(systemName: "minus.circle").font(.system(size: 18)).foregroundStyle(Palette.muted)
-                    .frame(width: 44, height: 44)
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel(Text("Remover"))
-        }
-        .padding(.leading, 14)
-        .background(Palette.card, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(Palette.line, lineWidth: 1.5))
+    private var choice: Binding<PlanChoice> {
+        Binding(get: { state.choice ?? PlanChoice(area: state.area ?? .finances) }, set: { state.choice = $0 })
     }
 }
 

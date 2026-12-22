@@ -322,6 +322,52 @@ final class AppModel {
         return true
     }
 
+    // MARK: - Seu plano (rodada 8a)
+
+    /// A meta nova do "+": o texto, o apelido e o prazo vêm do motor (como antes); os passos, só os que ela marcou.
+    /// Sem marcos prontos. "Escolher depois" passa a escolha sem passos.
+    func makeGoal(dream: String, horizon: AIHorizon, choice: PlanChoice) -> Goal {
+        var goal = makeGoal(dream: dream, area: choice.area, horizon: horizon)
+        goal.plan = PlanEngine.plan(choice, replacing: ActionPlan(), today: today)
+        return goal
+    }
+
+    /// Troca os passos da meta pelos da escolha. Os que continuam guardam as marcações.
+    func applyPlan(_ choice: PlanChoice, toGoal id: UUID) {
+        guard !isDemo, let gi = snapshot.goals.firstIndex(where: { $0.id == id }) else { return }
+        snapshot.goals[gi].plan = PlanEngine.plan(choice, replacing: snapshot.goals[gi].plan, today: today)
+        save()
+        Task { await refreshReminders() }
+    }
+
+    /// Editar (menu "…" da meta): o texto, o apelido, a área e os passos.
+    func updateGoal(_ id: UUID, text: String, nickname: String?, choice: PlanChoice) {
+        guard !isDemo, let gi = snapshot.goals.firstIndex(where: { $0.id == id }) else { return }
+        let clean = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !clean.isEmpty { snapshot.goals[gi].text = clean }
+        snapshot.goals[gi].nickname = GoalNickname.clean(nickname)
+        snapshot.goals[gi].area = choice.area
+        snapshot.goals[gi].plan = PlanEngine.plan(choice, replacing: snapshot.goals[gi].plan, today: today)
+        save()
+        Task { await refreshReminders() }
+    }
+
+    /// "Concluir": vai para Concluídas e deixa de contar no limite do grátis.
+    func concludeGoal(_ id: UUID) {
+        guard !isDemo, let gi = snapshot.goals.firstIndex(where: { $0.id == id }) else { return }
+        snapshot.goals[gi].concludedOn = today
+        save()
+        Task { await refreshReminders() }
+    }
+
+    /// "Apagar": sai das listas, dos lembretes e do widget. Os murais dela continuam em Murais.
+    func deleteGoal(_ id: UUID) {
+        guard !isDemo else { return }
+        snapshot.goals.removeAll { $0.id == id }
+        save()
+        Task { await refreshReminders() }
+    }
+
     // MARK: - Metas e foco
 
     var goals: [Goal] { GoalRanking.ordered(snapshot.goals) }
@@ -365,14 +411,17 @@ final class AppModel {
 
     var todayActions: [TodayAction] {
         var rows: [TodayAction] = []
-        for goal in goals {
+        // Rodada 8a: a meta que ela concluiu sai do dia a dia.
+        for goal in goals where goal.concludedOn == nil {
             for action in goal.plan.recurringActions {
                 let done = action.completions.contains(today)
                 let full = action.isDone(inPeriodOf: today)
                 guard done || !full else { continue }
-                // Só o apelido na linha de baixo, como no esboço Tela9 (rodada 4d, item 28).
+                // Só o apelido na linha de baixo, como no esboço Tela9 (rodada 4d, item 28); com o "Quando?" na frente
+                // (rodada 8a): "Depois do café · Inglês".
+                let subtitle = [action.when?.label(language), goal.shortName(language)].compactMap { $0 }.joined(separator: " · ")
                 rows.append(TodayAction(id: action.id, goalID: goal.id, kind: .recurring, title: action.title,
-                                        subtitle: goal.shortName(language), isDone: done))
+                                        subtitle: subtitle, isDone: done))
             }
             for action in goal.plan.oneTimeActions where !action.isDone {
                 guard let date = action.date, date <= today else { continue }
@@ -1076,6 +1125,10 @@ final class AppModel {
         answers.boardIDs = []
         if let area = answers.mainArea, let dream = answers.dreamText {
             var goal = makeGoal(dream: dream, area: area, horizon: .year, priorityRank: 1)
+            // Rodada 8a: a meta nasce sem passos (e sem marcos); os passos vêm da tela 10 "Seu plano". Se ela voltou
+            // e montou de novo, os que já tinha marcado continuam.
+            let choice = answers.plan?.area == area ? answers.plan : nil
+            goal.plan = choice.map { PlanEngine.plan($0, replacing: ActionPlan(), today: today) } ?? ActionPlan()
             goal.priorityRank = (snapshot.goals.map(\.priorityRank).max() ?? 0) + 1
             snapshot.goals.append(goal)
             answers.goalID = goal.id
@@ -1117,21 +1170,6 @@ final class AppModel {
     func onboardingGoal(_ answers: OnboardingAnswers) -> Goal? {
         if isDemo { return snapshot.goals.first { $0.area == .finances } }
         return answers.goalID.flatMap { goal($0) }
-    }
-
-    /// 10 · "Editar": o novo nome do primeiro passo e do hábito.
-    func renameFirstSteps(goalID: UUID, step: String?, habit: String?) {
-        guard !isDemo, let gi = snapshot.goals.firstIndex(where: { $0.id == goalID }) else { return }
-        if let step = step?.trimmingCharacters(in: .whitespacesAndNewlines), !step.isEmpty,
-           !snapshot.goals[gi].plan.oneTimeActions.isEmpty {
-            snapshot.goals[gi].plan.oneTimeActions[0].title = step
-        }
-        if let habit = habit?.trimmingCharacters(in: .whitespacesAndNewlines), !habit.isEmpty,
-           !snapshot.goals[gi].plan.recurringActions.isEmpty {
-            snapshot.goals[gi].plan.recurringActions[0].title = habit
-        }
-        save()
-        Task { await refreshReminders() }
     }
 
     /// Fim: o app abre na aba Metas, com a meta e os murais. O onboarding não aparece de novo.

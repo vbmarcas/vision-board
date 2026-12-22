@@ -57,7 +57,7 @@ final class MetasOrganizadasTests: XCTestCase {
     func testContagemEConcluida() {
         let open = goal([OneTimeAction(title: "A", isDone: true), OneTimeAction(title: "B")],
                         marks: [Milestone(title: "M", isReached: true)])
-        XCTAssertTrue(GoalAgenda.stepCount(open) == (2, 3))
+        XCTAssertTrue(GoalAgenda.stepCount(open) == (1, 2), "rodada 8a: os marcos não contam (o app não os mostra)")
         XCTAssertFalse(GoalAgenda.isConcluded(open))
         let finished = goal([OneTimeAction(title: "A", isDone: true)])
         XCTAssertTrue(GoalAgenda.isConcluded(finished))

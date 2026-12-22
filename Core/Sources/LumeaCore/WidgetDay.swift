@@ -22,7 +22,8 @@ public struct WidgetDay: Sendable, Equatable {
         let pool = Entitlements.boardsInDailyRotation(plan: plan, boards: snapshot.boards,
                                                       choice: snapshot.settings.boardPhotos)
         let board = DailyBoardEngine.resolve(on: today, pool: pool, goals: snapshot.goals, log: snapshot.log).result.board
-        let ordered = GoalRanking.ordered(snapshot.goals)
+        // Rodada 8a: a meta que ela concluiu sai do widget (como sai do Hoje).
+        let ordered = GoalRanking.ordered(snapshot.goals.filter { $0.concludedOn == nil })
         let focus = snapshot.focus.focus(on: today)
         let goal = ordered.first { $0.area == focus } ?? ordered.first
         var done = 0, total = 0

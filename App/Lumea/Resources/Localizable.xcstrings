@@ -61,16 +61,6 @@
         }
       }
     },
-    "%@ · Meta": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ · Goal"
-          }
-        }
-      }
-    },
     "%lld de %lld": {
       "localizations": {
         "en": {
@@ -311,6 +301,26 @@
         }
       }
     },
+    "%lld vezes por mês": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld times a month"
+          }
+        }
+      }
+    },
+    "%lld vezes por semana": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld times a week"
+          }
+        }
+      }
+    },
     "%lldx por dia": {
       "localizations": {
         "en": {
@@ -337,6 +347,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lldx a week"
+          }
+        }
+      }
+    },
+    "+ Escrever o meu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+ Write my own"
           }
         }
       }
@@ -461,6 +481,16 @@
         }
       }
     },
+    "6 meses": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "6 months"
+          }
+        }
+      }
+    },
     "7 dias grátis · %@ por mês": {
       "localizations": {
         "en": {
@@ -537,6 +567,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Today's board as an image, the size of your screen, to use as a wallpaper."
+          }
+        }
+      }
+    },
+    "A meta sai das listas, dos lembretes e do widget. Os murais dela continuam em Murais.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The goal leaves your lists, reminders and widget. Its boards stay in Boards."
           }
         }
       }
@@ -731,16 +771,6 @@
         }
       }
     },
-    "Adicionar tarefa": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Add task"
-          }
-        }
-      }
-    },
     "Adicione fotos suas, da família e de viagens. Elas aparecem primeiro nos seus murais.": {
       "localizations": {
         "en": {
@@ -867,6 +897,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Erases the goals, boards and photos stored in the app. The photos on your iPhone don't change."
+          }
+        }
+      }
+    },
+    "Apagar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete"
+          }
+        }
+      }
+    },
+    "Apagar a meta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete the goal"
           }
         }
       }
@@ -1031,6 +1081,16 @@
         }
       }
     },
+    "Até %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "By %@"
+          }
+        }
+      }
+    },
     "Até 2 palavras, aparece no Hoje e nos widgets": {
       "localizations": {
         "en": {
@@ -1167,6 +1227,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Done."
+          }
+        }
+      }
+    },
+    "Comece com até 6. Dá para somar depois.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start with up to 6. You can add more later."
           }
         }
       }
@@ -1521,16 +1591,6 @@
         }
       }
     },
-    "De vez em quando": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Now and then"
-          }
-        }
-      }
-    },
     "Definir Foto do Papel de Parede": {
       "localizations": {
         "en": {
@@ -1711,6 +1771,16 @@
         }
       }
     },
+    "Editar a meta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit the goal"
+          }
+        }
+      }
+    },
     "Editar mural": {
       "localizations": {
         "en": {
@@ -1747,16 +1817,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "How soon?"
-          }
-        }
-      }
-    },
-    "Em que área da vida ele mora?": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Which area of life does it belong to?"
           }
         }
       }
@@ -1861,6 +1921,26 @@
         }
       }
     },
+    "Escolha por onde começar.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose where to start."
+          }
+        }
+      }
+    },
+    "Escolha seus passos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose your steps"
+          }
+        }
+      }
+    },
     "Escolha uma foto": {
       "localizations": {
         "en": {
@@ -1887,16 +1967,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Choose one or more. The first is your focus now."
-          }
-        }
-      }
-    },
-    "Escolha uma. Dá para mudar depois.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choose one. You can change it later."
           }
         }
       }
@@ -1931,6 +2001,16 @@
         }
       }
     },
+    "Escolher depois": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose later"
+          }
+        }
+      }
+    },
     "Escolher fotos uma a uma": {
       "localizations": {
         "en": {
@@ -1957,6 +2037,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Choose another album"
+          }
+        }
+      }
+    },
+    "Escolher passos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose steps"
           }
         }
       }
@@ -2251,12 +2341,12 @@
         }
       }
     },
-    "Fica assim": {
+    "Fica no plano até você concluir.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Looks good"
+            "value": "Stays in your plan until you finish it."
           }
         }
       }
@@ -2521,26 +2611,6 @@
         }
       }
     },
-    "Hábito": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Habit"
-          }
-        }
-      }
-    },
-    "Hábitos": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Habits"
-          }
-        }
-      }
-    },
     "Ideias para tocar": {
       "localizations": {
         "en": {
@@ -2781,6 +2851,16 @@
         }
       }
     },
+    "Mais opções da meta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More goal options"
+          }
+        }
+      }
+    },
     "Mais paz": {
       "localizations": {
         "en": {
@@ -2851,6 +2931,16 @@
         }
       }
     },
+    "Marcado": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ticked"
+          }
+        }
+      }
+    },
     "Marcar %@ · + %@": {
       "localizations": {
         "en": {
@@ -2867,6 +2957,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Select what you've tried. There's no right or wrong."
+          }
+        }
+      }
+    },
+    "Marque os que cabem na sua rotina. Dá para mudar o texto.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tick the ones that fit your routine. You can edit the text."
           }
         }
       }
@@ -3011,32 +3111,12 @@
         }
       }
     },
-    "Montamos a partir do que você escreveu. Revise no próximo passo.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "We built it from what you wrote. Review it in the next step."
-          }
-        }
-      }
-    },
     "Montando seu primeiro mural": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Building your first board"
-          }
-        }
-      }
-    },
-    "Montar o plano": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Build the plan"
           }
         }
       }
@@ -3061,12 +3141,12 @@
         }
       }
     },
-    "Mudar o sonho": {
+    "Mudar o texto": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change the dream"
+            "value": "Edit the text"
           }
         }
       }
@@ -3077,16 +3157,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Change area"
-          }
-        }
-      }
-    },
-    "Mude o que quiser. Tudo continua editável depois.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Change anything you like. Everything stays editable later."
           }
         }
       }
@@ -3481,6 +3551,16 @@
         }
       }
     },
+    "Não achou o seu? Escreva do seu jeito.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Can't find yours? Write it your way."
+          }
+        }
+      }
+    },
     "Não deu certo agora. Tente de novo em instantes.": {
       "localizations": {
         "en": {
@@ -3547,6 +3627,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "We couldn't sort the photos right now. They're still saved. Try again next time you open the app."
+          }
+        }
+      }
+    },
+    "Não marcado": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not ticked"
           }
         }
       }
@@ -3631,16 +3721,6 @@
         }
       }
     },
-    "O plano se ajusta ao prazo que você escolher.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The plan adapts to the timeframe you choose."
-          }
-        }
-      }
-    },
     "O que mais pesa hoje": {
       "localizations": {
         "en": {
@@ -3681,6 +3761,16 @@
         }
       }
     },
+    "O que você quer fazer?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What do you want to do?"
+          }
+        }
+      }
+    },
     "O álbum %@ guarda seus murais no Fotos, para a tela de bloqueio trocá-los sozinha.": {
       "localizations": {
         "en": {
@@ -3707,6 +3797,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Thank you for being here."
+          }
+        }
+      }
+    },
+    "Onde você está hoje?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Where are you today?"
           }
         }
       }
@@ -3827,16 +3927,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Listen 7 min"
-          }
-        }
-      }
-    },
-    "Para %@, comece por aqui.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "For %@, start here."
           }
         }
       }
@@ -4121,16 +4211,6 @@
         }
       }
     },
-    "Primeiro passo": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "First step"
-          }
-        }
-      }
-    },
     "Privacidade": {
       "localizations": {
         "en": {
@@ -4167,6 +4247,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "What is your new dream?"
+          }
+        }
+      }
+    },
+    "Quando?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When?"
           }
         }
       }
@@ -4231,16 +4321,6 @@
         }
       }
     },
-    "Remover": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Remove"
-          }
-        }
-      }
-    },
     "Remover dos favoritos": {
       "localizations": {
         "en": {
@@ -4271,32 +4351,12 @@
         }
       }
     },
-    "Revisar": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Review"
-          }
-        }
-      }
-    },
     "Revisar a semana": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Review your week"
-          }
-        }
-      }
-    },
-    "Revise antes de salvar": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Review before saving"
           }
         }
       }
@@ -4321,12 +4381,12 @@
         }
       }
     },
-    "Salvar meta": {
+    "Salvar": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Save goal"
+            "value": "Save"
           }
         }
       }
@@ -4461,6 +4521,16 @@
         }
       }
     },
+    "Sem horário": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No set time"
+          }
+        }
+      }
+    },
     "Sem lembretes, tudo bem: seu mural do dia continua te esperando na aba Murais. Se quiser avisos depois, ligue em Você.": {
       "localizations": {
         "en": {
@@ -4571,6 +4641,16 @@
         }
       }
     },
+    "Seu foco principal": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your main focus"
+          }
+        }
+      }
+    },
     "Seu maior sonho em %@": {
       "localizations": {
         "en": {
@@ -4621,6 +4701,16 @@
         }
       }
     },
+    "Seu plano": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your plan"
+          }
+        }
+      }
+    },
     "Seu plano cria um vision board novo todo dia.": {
       "localizations": {
         "en": {
@@ -4637,16 +4727,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Your plan for next week is ready."
-          }
-        }
-      }
-    },
-    "Seu plano está pronto": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your plan is ready"
           }
         }
       }
@@ -4801,6 +4881,16 @@
         }
       }
     },
+    "Sua meta fica salva sem passos. Você escolhe quando quiser.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your goal is saved without steps. You choose whenever you like."
+          }
+        }
+      }
+    },
     "Suas fotos": {
       "localizations": {
         "en": {
@@ -4931,16 +5021,6 @@
         }
       }
     },
-    "Tarefas": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tasks"
-          }
-        }
-      }
-    },
     "Tela de bloqueio": {
       "localizations": {
         "en": {
@@ -5067,6 +5147,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Free for 7 days."
+          }
+        }
+      }
+    },
+    "Texto do passo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Step text"
           }
         }
       }
@@ -5221,6 +5311,16 @@
         }
       }
     },
+    "Toque em quantos quiser.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap as many as you like."
+          }
+        }
+      }
+    },
     "Toque em uma foto para trocar.": {
       "localizations": {
         "en": {
@@ -5347,6 +5447,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Swap this action"
+          }
+        }
+      }
+    },
+    "Trocar a área": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change the area"
+          }
+        }
+      }
+    },
+    "Trocar a área e o foco": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change the area and focus"
           }
         }
       }
@@ -5551,32 +5671,22 @@
         }
       }
     },
-    "Um passo grande e próximo": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A big step, close at hand"
-          }
-        }
-      }
-    },
-    "Um sonho maior, com calma": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A bigger dream, at a gentle pace"
-          }
-        }
-      }
-    },
     "Uma nova função": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "A new role"
+          }
+        }
+      }
+    },
+    "Uma vez": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Once"
           }
         }
       }
@@ -5687,6 +5797,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "View as grid"
+          }
+        }
+      }
+    },
+    "Ver mais": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See more"
           }
         }
       }
@@ -6041,6 +6161,16 @@
         }
       }
     },
+    "trocar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "change"
+          }
+        }
+      }
+    },
     "Álbum %@ criado no Fotos, com %lld murais.": {
       "localizations": {
         "en": {
@@ -6121,12 +6251,32 @@
         }
       }
     },
+    "Área": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Area"
+          }
+        }
+      }
+    },
     "Área da foto": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Photo area"
+          }
+        }
+      }
+    },
+    "Área: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Area: %@"
           }
         }
       }

@@ -100,7 +100,7 @@ struct OnboardingFlow: View {
         case .photos: OnboardingPhotosScreen(answers: $progress.answers, onContinue: advance)
         case .building: BuildingScreen(answers: $progress.answers, onDone: advance)
         case .demo: LockDemoScreen(answers: progress.answers, onContinue: advance)
-        case .firstStep: FirstStepScreen(answers: progress.answers, onContinue: advance)
+        case .firstStep: PlanStepScreen(answers: $progress.answers, onContinue: advance)
         case .moreDreams: MoreDreamsScreen(answers: $progress.answers, onContinue: advance)
         case .commitment: CommitmentScreen(answers: $progress.answers, onContinue: advance)
         case .result: ResultScreen(answers: progress.answers, onContinue: advance)
@@ -281,13 +281,9 @@ enum OnboardingCopy {
     static func demoCount(_ tipNumber: Int, _ tipTotal: Int) -> LocalizedStringKey { "\(tipNumber) de \(tipTotal)" }
     static let demoLabel: LocalizedStringKey = "Mural de exemplo com as suas fotos e a frase de hoje."
 
-    // 10 · Primeiro passo
-    static let firstStepTitle: LocalizedStringKey = "Seu primeiro passo"
-    static func firstStepSubtitle(_ dream: String) -> LocalizedStringKey { "Para \(dream), comece por aqui." }
-    static let firstStepLabel: LocalizedStringKey = "Primeiro passo"
-    static let habitLabel: LocalizedStringKey = "Hábito"
-    static let looksGood: LocalizedStringKey = "Fica assim"
-    static let edit: LocalizedStringKey = "Editar"
+    // 10 · Seu plano (rodada 8a): os textos da peça estão em SeuPlano.swift.
+    static let planLater: LocalizedStringKey = "Escolher depois"
+    static let planLaterLine: LocalizedStringKey = "Sua meta fica salva sem passos. Você escolhe quando quiser."
 
     // 11 · Mais sonhos
     static let moreTitle: LocalizedStringKey = "Some outras áreas ao seu ano"
@@ -1288,74 +1284,54 @@ struct LockDemoScreen: View {
     }
 }
 
-// MARK: - 10 · Primeiro passo
+// MARK: - 10 · Seu plano
 
-/// O primeiro passo e o hábito da meta da área 1. "Fica assim" aceita; "Editar" troca os nomes.
-struct FirstStepScreen: View {
+/// Rodada 8a (item 76): no lugar de "Seu primeiro passo". A meta criada no "montando" nasce sem passos e os
+/// escolhidos entram aqui. As escolhas ficam nas respostas salvas (voltar e avançar não perde). No ensaio, nada é gravado.
+struct PlanStepScreen: View {
     @Environment(AppModel.self) private var model
     @Environment(\.onboardingRehearsal) private var rehearsal
-    let answers: OnboardingAnswers
+    @Binding var answers: OnboardingAnswers
     let onContinue: () -> Void
-    @State private var editing = false
-    @State private var step = ""
-    @State private var habit = ""
+    @State private var choice = PlanChoice(area: .finances)
+    @State private var ready = false
 
     var body: some View {
         let goal = model.onboardingGoal(answers)
-        let firstStep = goal?.plan.oneTimeActions.first
-        let firstHabit = goal?.plan.recurringActions.first
         let dream = answers.dreamText ?? goal?.text ?? ""
         OnboardingPage(scrolls: true) {
-            ScreenHeading(title: OnboardingCopy.firstStepTitle, subtitle: OnboardingCopy.firstStepSubtitle(dream))
-            VStack(alignment: .leading, spacing: 12) {
-                if firstStep != nil {
-                    stepCard(label: OnboardingCopy.firstStepLabel, detail: nil, text: $step)
-                }
-                if let firstHabit {
-                    stepCard(label: OnboardingCopy.habitLabel, detail: FrequencyText.header(firstHabit.frequency), text: $habit)
-                }
+            if ready {
+                PlanPickerContent(choice: $choice, dream: dream)
             }
-            .padding(.top, 22)
         } bottom: {
-            WideButton(title: OnboardingCopy.looksGood) {
-                if editing, !rehearsal, let goal { model.renameFirstSteps(goalID: goal.id, step: step, habit: habit) }
-                onContinue()
+            ContinueButton(enabled: choice.canContinue) { finish(goal, choice: choice) }
+            TextLink(title: OnboardingCopy.planLater) {
+                var empty = choice
+                empty.picks = []
+                choice = empty
+                finish(goal, choice: empty)
             }
-            if !editing {
-                TextLink(title: OnboardingCopy.edit) { editing = true }
-            }
+            Text(OnboardingCopy.planLaterLine).font(Typo.sans(12)).foregroundStyle(Palette.muted)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .onAppear {
-            step = firstStep?.title ?? ""
-            habit = firstHabit?.title ?? ""
+            let area = answers.mainArea ?? goal?.area ?? .finances
+            if let saved = answers.plan, saved.area == area || saved.area == goal?.area {
+                choice = saved
+            } else {
+                choice = PlanChoice.start(dream: dream, area: area)
+            }
+            ready = true
         }
+        // Cada toque fica nas respostas (que o onboarding grava): voltar e avançar não perde nada.
+        .onChange(of: choice) { _, new in if ready { answers.plan = new } }
     }
 
-    private func stepCard(label: LocalizedStringKey, detail: LocalizedStringKey?, text: Binding<String>) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
-            HStack {
-                Text(label).capsLabel(12, color: Palette.accent)
-                Spacer()
-                if let detail { Text(detail).font(Typo.sans(12)).foregroundStyle(Palette.muted) }
-            }
-            if editing {
-                TextField("", text: text, axis: .vertical)
-                    .font(Typo.sans(16, .medium))
-                    .foregroundStyle(Palette.ink)
-                    .lineLimit(1...3)
-                    .returnClosesKeyboard(text)
-                    .padding(10)
-                    .background(Palette.background, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
-                    .accessibilityLabel(Text(label))
-            } else {
-                Text(verbatim: text.wrappedValue)
-                    .font(Typo.sans(16, .medium)).foregroundStyle(Palette.ink)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-        }
-        .padding(16)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .card()
+    private func finish(_ goal: Goal?, choice: PlanChoice) {
+        answers.plan = choice
+        if !rehearsal, let goal { model.applyPlan(choice, toGoal: goal.id) }
+        onContinue()
     }
 }
 
@@ -1834,68 +1810,6 @@ struct NextStepsScreen: View {
         .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous)
             .stroke(isCurrent ? Palette.accent : Palette.line, lineWidth: isCurrent ? 2 : 1))
         .accessibilityElement(children: .contain)
-    }
-}
-
-// MARK: - Plano (usado também em Meta nova)
-
-/// Cartão do plano de uma meta (área, prazo, ações pontuais e hábitos).
-struct GoalPlanCard: View {
-    @Environment(AppModel.self) private var model
-    let goal: Goal
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            HStack(alignment: .firstTextBaseline) {
-                Text("\(model.areaName(goal.area)) · Meta").capsLabel(12, color: Palette.accent)
-                Spacer()
-                if let target = goal.targetDate {
-                    Text("até \(Formats.monthYear(target, model.language))")
-                        .font(Typo.sans(12)).foregroundStyle(Palette.muted)
-                }
-            }
-            Text(goal.text)
-                .font(Typo.serif(21))
-                .foregroundStyle(Palette.ink)
-                .lineSpacing(2)
-                .padding(.top, 6)
-                .padding(.bottom, 4)
-                .fixedSize(horizontal: false, vertical: true)
-            if !goal.plan.oneTimeActions.isEmpty {
-                Text("De vez em quando").capsLabel(12, color: Palette.muted).padding(.top, 10)
-                ForEach(goal.plan.oneTimeActions) { action in
-                    CheckRow(title: action.title,
-                             subtitle: action.date.map { String(localized: "até \(Formats.monthOnly($0, model.language))") }
-                                ?? String(localized: "sem data"),
-                             isDone: action.isDone)
-                }
-            }
-            ForEach(RecurrenceFrequency.allCases, id: \.self) { frequency in
-                let habits = goal.plan.recurringActions.filter { $0.frequency == frequency }
-                if !habits.isEmpty {
-                    Text(FrequencyText.header(frequency)).capsLabel(12, color: Palette.muted).padding(.top, 12)
-                    ForEach(Array(habits.enumerated()), id: \.element.id) { i, habit in
-                        CheckRow(title: habit.title, subtitle: model.subtitle(for: habit, in: goal)
-                                    .components(separatedBy: " · ").dropFirst().joined(separator: " · "),
-                                 isDone: false, showsDivider: i < habits.count - 1)
-                    }
-                }
-            }
-        }
-        .padding(.horizontal, 16)
-        .padding(.top, 16)
-        .padding(.bottom, 6)
-        .card()
-    }
-}
-
-enum FrequencyText {
-    static func header(_ f: RecurrenceFrequency) -> LocalizedStringKey {
-        switch f {
-        case .daily: "Todo dia"
-        case .weekly: "Toda semana"
-        case .monthly: "Todo mês"
-        }
     }
 }
 

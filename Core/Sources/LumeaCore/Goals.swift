@@ -27,6 +27,8 @@ public struct Goal: Codable, Sendable, Equatable, Identifiable {
     /// Apelido da meta (decisão 34): 1 ou 2 palavras, até 16 caracteres ("Japão", "Corpo").
     /// `nil` em dados antigos ou quando a IA mandou algo fora da regra: aí vale o nome curto da área.
     public var nickname: String?
+    /// Rodada 8a: o dia em que ela tocou em "Concluir". `nil` em dado antigo e nas metas em andamento.
+    public var concludedOn: DayKey?
 
     public init(
         id: UUID = UUID(),
@@ -36,7 +38,8 @@ public struct Goal: Codable, Sendable, Equatable, Identifiable {
         priorityRank: Int,
         targetDate: DayKey? = nil,
         plan: ActionPlan = ActionPlan(),
-        nickname: String? = nil
+        nickname: String? = nil,
+        concludedOn: DayKey? = nil
     ) {
         self.id = id
         self.dreamID = dreamID
@@ -46,6 +49,7 @@ public struct Goal: Codable, Sendable, Equatable, Identifiable {
         self.targetDate = targetDate
         self.plan = plan
         self.nickname = GoalNickname.clean(nickname)
+        self.concludedOn = concludedOn
     }
 
     /// O nome curto que a pessoa lê: o apelido ou, sem ele, o nome curto da área.
@@ -157,6 +161,8 @@ public struct RecurringAction: Codable, Sendable, Equatable, Identifiable {
     /// Uma entrada por marcação (o mesmo dia pode aparecer mais de uma vez);
     /// no máximo `timesPerPeriod` por período.
     public private(set) var completions: [DayKey]
+    /// Rodada 8a, "Quando?": opcional ("Depois do café"). Os lembretes ainda não usam.
+    public var when: StepWhen?
 
     public init(
         id: UUID = UUID(),
@@ -165,7 +171,8 @@ public struct RecurringAction: Codable, Sendable, Equatable, Identifiable {
         timesPerPeriod: Int = 1,
         amountPerOccurrence: Double? = nil,
         targetTotal: Double? = nil,
-        completions: [DayKey] = []
+        completions: [DayKey] = [],
+        when: StepWhen? = nil
     ) {
         self.id = id
         self.title = title
@@ -174,11 +181,12 @@ public struct RecurringAction: Codable, Sendable, Equatable, Identifiable {
         self.amountPerOccurrence = amountPerOccurrence
         self.targetTotal = targetTotal
         self.completions = []
+        self.when = when
         for day in completions { markDone(on: day) }
     }
 
     private enum CodingKeys: String, CodingKey {
-        case id, title, frequency, timesPerPeriod, amountPerOccurrence, targetTotal, completions
+        case id, title, frequency, timesPerPeriod, amountPerOccurrence, targetTotal, completions, when
     }
 
     /// Lê dados salvos. Campo ausente (dado antigo) usa o padrão; marcações além do limite do
@@ -192,7 +200,8 @@ public struct RecurringAction: Codable, Sendable, Equatable, Identifiable {
             timesPerPeriod: try c.decodeIfPresent(Int.self, forKey: .timesPerPeriod) ?? 1,
             amountPerOccurrence: try c.decodeIfPresent(Double.self, forKey: .amountPerOccurrence),
             targetTotal: try c.decodeIfPresent(Double.self, forKey: .targetTotal),
-            completions: try c.decodeIfPresent([DayKey].self, forKey: .completions) ?? []
+            completions: try c.decodeIfPresent([DayKey].self, forKey: .completions) ?? [],
+            when: try? c.decodeIfPresent(StepWhen.self, forKey: .when)
         )
     }
 

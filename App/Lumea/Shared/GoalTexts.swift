@@ -18,8 +18,10 @@ enum GoalTexts {
 
     /// Linha de baixo de uma ação na aba Hoje: apelido da meta e o andamento (decisão 34).
     /// "Japão · R$ 3.500 de R$ 9.000", "Corpo · 2 de 3 nesta semana".
+    /// Rodada 8a: com o "Quando?" na frente ("Depois do café · Inglês · todo dia").
     static func subtitle(for action: RecurringAction, in goal: Goal, today: DayKey, language: AILanguage) -> String {
-        "\(goal.shortName(language)) · " + detail(for: action, today: today, language: language)
+        let when = action.when?.label(language).map { "\($0) · " } ?? ""
+        return when + "\(goal.shortName(language)) · " + detail(for: action, today: today, language: language)
     }
 
     /// Andamento de um hábito, sem o apelido.
@@ -44,6 +46,8 @@ enum GoalTexts {
 
     /// Andamento da meta em poucas palavras (lista de metas e widget médio).
     static func status(of goal: Goal, today: DayKey, language: AILanguage) -> String {
+        // Rodada 8a: meta sem passos ("Escolher depois") nunca diz "0 de 0 ações".
+        if goal.plan.isEmpty { return String(localized: "Escolher passos") }
         guard let habit = goal.plan.recurringActions.first else {
             let done = goal.plan.oneTimeActions.filter(\.isDone).count
             return String(localized: "\(done) de \(goal.plan.oneTimeActions.count) ações")

@@ -63,18 +63,22 @@ public enum GoalAgenda {
         return byDay.keys.sorted().map { Day(day: $0, steps: byDay[$0]!) }
     }
 
-    /// "3 de 8 passos": os passos pontuais e os marcos da meta (os hábitos se repetem e não contam aqui).
+    /// "3 de 8 passos": os passos pontuais da meta. Os hábitos se repetem e não contam aqui; os marcos também não
+    /// (rodada 8a: o app não os mostra em lugar nenhum, então não entram na conta).
     public static func stepCount(_ goal: Goal) -> (done: Int, total: Int) {
         let tasks = goal.plan.oneTimeActions
-        let marks = goal.plan.milestones
-        return (tasks.filter(\.isDone).count + marks.filter(\.isReached).count, tasks.count + marks.count)
+        return (tasks.filter(\.isDone).count, tasks.count)
     }
 
-    /// Concluída: tem passos, todos feitos, e os hábitos com alvo chegaram ao alvo.
+    /// Concluída (rodada 8a):
+    /// - ela tocou em "Concluir" (`concludedOn`); ou
+    /// - sozinha: tem tarefas, todas feitas, e nenhum hábito sem alvo; os hábitos com alvo chegaram nele.
+    ///   Com 1 tarefa feita e 2 hábitos sem alvo, a meta continua ativa.
     public static func isConcluded(_ goal: Goal) -> Bool {
-        let count = stepCount(goal)
-        guard count.total > 0, count.done == count.total else { return false }
-        return goal.plan.recurringActions.allSatisfy { ($0.progress ?? 1) >= 1 }
+        if goal.concludedOn != nil { return true }
+        let tasks = goal.plan.oneTimeActions
+        guard !tasks.isEmpty, tasks.allSatisfy(\.isDone) else { return false }
+        return goal.plan.recurringActions.allSatisfy { ($0.progress ?? 0) >= 1 }
     }
 
     /// O rótulo do dia em "Esta semana": amanhã, o nome do dia (2 a 6 dias) ou a data (7 dias).

@@ -67,6 +67,8 @@ public struct LibraryArea: Sendable, Equatable {
     public var area: LifeArea
     public var generic: LibraryRecipe
     public var recipes: [LibraryRecipe]
+    /// Rodada 8a: o "Seu plano" da área (`plano` no arquivo). `nil`: valem as receitas (`AreaPlanContent.fromRecipes`).
+    public var plan: AreaPlanContent? = nil
 }
 
 /// Um destino de `lugares.json`.
@@ -142,7 +144,8 @@ public struct PersonalizationLibrary: Sendable, Equatable {
         if let area = LifeArea(rawValue: name) {
             let raw = try decoder.decode(RawArea.self, from: data)
             guard raw.area == area.rawValue else { throw LibraryError.file(name, "campo area diferente do nome do arquivo") }
-            areas[area] = LibraryArea(area: area, generic: raw.generica.recipe, recipes: raw.receitas.map(\.recipe))
+            areas[area] = LibraryArea(area: area, generic: raw.generica.recipe, recipes: raw.receitas.map(\.recipe),
+                                      plan: try raw.plano?.content(area: area))
         } else if name == "lugares" {
             places = try decoder.decode([RawPlace].self, from: data).map(\.place)
         } else if name == "afirmacoes" {
@@ -191,6 +194,45 @@ struct RawArea: Decodable {
     let area: String
     let generica: RawRecipe
     let receitas: [RawRecipe]
+    let plano: RawPlan?
+}
+
+/// `plano` de um arquivo de área (rodada 8a): as 3 opções de "onde" e os focos com os passos.
+struct RawPlan: Decodable {
+    struct Option: Decodable { let id: String; let texto: LibText }
+    struct Step: Decodable {
+        let tipo: String
+        let frequencia: AIFrequency?
+        let vezesPorPeriodo: Int?
+        let vezesPorNivel: [Int]?
+        let prazoDias: Int?
+        let titulo: LibText
+    }
+    struct Focus: Decodable { let subtema: String; let chip: LibText; let passos: [Step] }
+    let onde: [Option]
+    let focos: [Focus]
+
+    func content(area: LifeArea) throws -> AreaPlanContent {
+        let focuses = try focos.map { focus in
+            let steps = try focus.passos.enumerated().map { index, step -> PlanSuggestion in
+                let id = "\(focus.subtema)#\(index)"
+                switch step.tipo {
+                case "habito":
+                    guard let frequency = step.frequencia else { throw LibraryError.file(area.rawValue, "passo sem frequencia: \(id)") }
+                    return PlanSuggestion(id: id, subtheme: focus.subtema, title: step.titulo.text,
+                                          kind: .habit(frequency.recurrence, times: max(1, step.vezesPorPeriodo ?? 1),
+                                                       byLevel: step.vezesPorNivel ?? []))
+                case "tarefa":
+                    return PlanSuggestion(id: id, subtheme: focus.subtema, title: step.titulo.text,
+                                          kind: .task(days: max(0, step.prazoDias ?? 0)))
+                default:
+                    throw LibraryError.file(area.rawValue, "tipo de passo desconhecido: \(step.tipo)")
+                }
+            }
+            return PlanFocus(subtheme: focus.subtema, chip: focus.chip.text, steps: steps)
+        }
+        return AreaPlanContent(area: area, levels: onde.map { PlanLevel(id: $0.id, text: $0.texto.text) }, focuses: focuses)
+    }
 }
 
 struct RawRecipe: Decodable {
