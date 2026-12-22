@@ -75,4 +75,12 @@ final class SnapshotStore {
         }
         try? context.save()
     }
+
+    /// "Começar do zero (teste)": o único caminho que apaga, e só porque ela pediu. Saem todos os pacotes,
+    /// inclusive os antigos e os ilegíveis.
+    func eraseAll() {
+        let records = (try? context.fetch(FetchDescriptor<StoredSnapshot>())) ?? []
+        for record in records { context.delete(record) }
+        try? context.save()
+    }
 }

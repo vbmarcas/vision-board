@@ -109,6 +109,7 @@ O código fica num repositório privado do GitHub. Escolha um dos dois jeitos.
 2. Rode o script de novo: `bash App/scripts/preparar_mac.sh`
 3. No Xcode, escolha **Lumea no iPhone** e o iPhone da Vanessa e aperte ▶.
 4. O app novo entra por cima do antigo. As metas e os murais que a Vanessa já criou continuam lá.
+5. Para testar o início de novo, não apague o app: ele só voltaria pelo Mac. No Lumea, abra **Você > Começar do zero (teste)**. Ele apaga as metas, os murais e as fotos que estão no app e abre como no primeiro dia. As fotos do iPhone não mudam.
 
 ## 9. Quanto tempo o app dura no iPhone
 

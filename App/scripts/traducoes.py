@@ -668,6 +668,13 @@ TRADUCOES = {
     'Seus murais prontos': 'Your boards, ready',
     'Ver o onboarding de novo (teste)': 'See the onboarding again (test)',
     'Só para olhar: nada é gravado, pedido ou comprado.': 'Just to look: nothing is saved, requested or bought.',
+    'Começar do zero (teste)': 'Start from scratch (test)',
+    'Apaga as metas, os murais e as fotos que estão no app. As fotos do iPhone não mudam.':
+        "Erases the goals, boards and photos stored in the app. The photos on your iPhone don't change.",
+    'Começar do zero?': 'Start from scratch?',
+    'As metas, os murais e as cópias das fotos saem do app, e ele abre como no primeiro dia. Não dá para desfazer.':
+        "Your goals, your boards and the copies of your photos leave the app, and it opens like on day one. This can't be undone.",
+    'Apagar tudo e começar': 'Erase everything and start',
 }
 
 # Literais que não são texto para a pessoa (motivo ao lado).

@@ -149,6 +149,40 @@ final class AppModel {
         if snapshot.settings.photoEngineVersion < PhotoAreaEngine.version { await reclassifyPhotos() }
     }
 
+    #if DEBUG || PERSONAL
+    /// "Começar do zero (teste)" (Você, 22/12): o app volta ao estado de recém-instalado, para ela testar o início
+    /// quantas vezes quiser sem apagar o app e instalar de novo pelo Mac.
+    /// - Sai tudo o que o app guarda: respostas, metas, murais, as cópias das fotos dela (a galeria do iPhone não
+    ///   muda), o álbum ligado, os lembretes agendados e o que o widget lê.
+    /// - Fica a chave "Tudo liberado (teste)", para dar para ver o início também como no plano grátis. As permissões
+    ///   só o iPhone muda.
+    /// - O álbum Lumea do Fotos fica como está. Ao tocar de novo em "Criar o álbum", o app o reaproveita e tira
+    ///   dele as imagens antigas (`LockAlbumMirror`).
+    func startOver() async {
+        guard !isDemo else { return }
+        store?.eraseAll()
+        UserPhotoFiles.deleteAll()
+        PhotoVectorStore.deleteAll()
+        let defaults = UserDefaults.standard
+        for key in Array(defaults.dictionaryRepresentation().keys) {
+            // Só as chaves do app: o idioma escolhido nos Ajustes do iPhone também mora aqui.
+            let isOurs = ["lumea.", "metas.", "murais."].contains(where: { key.hasPrefix($0) })
+            if isOurs && key != AppModel.testPlanKey { defaults.removeObject(forKey: key) }
+        }
+        photoVectorsCache = nil
+        photoSorting = nil
+        lockAlbumCount = nil
+        requestedTab = nil
+        requestedBoardID = nil
+        requestedBoardFilter = nil
+        snapshot = AppSnapshot()
+        save()
+        // O mesmo da 1ª abertura: widgets vazios, lembretes refeitos e as versões do motor de fotos em dia (sem isso,
+        // o app organizaria de novo todas as fotos que ela trouxer no início).
+        await becameActive()
+    }
+    #endif
+
     /// Retrato do dia no App Group para o widget, e o pedido para ele se redesenhar.
     private func publishForWidgets() {
         guard !isDemo else { return }
@@ -606,6 +640,11 @@ final class AppModel {
                 guard !reading.failed else { return nil }
                 return (PhotoClassifier.classify(reading, examples: known, photoID: id), reading.vector)
             }.value
+            // As fotos saíram do app no meio (ela tirou todas, ou começou do zero): não há mais o que organizar.
+            guard !snapshot.userPhotos.isEmpty else {
+                photoSorting = nil
+                return false
+            }
             photoSorting = .running(done: i + 1, total: pending.count)
             guard let read else { failed += 1; continue }
             if let vector = read.1 { vectors[id] = vector }
@@ -910,6 +949,11 @@ final class AppModel {
         defer { syncingAlbum = false }
         guard let result = await AlbumImporter.importNew(albumID: linked.id, existing: snapshot.userPhotos,
                                                          examples: learnedExamples) else { return }
+        // Ela desligou o álbum (ou começou do zero) enquanto as fotos vinham: elas não entram.
+        guard snapshot.linkedAlbum?.id == linked.id else {
+            result.drafts.forEach { UserPhotoFiles.delete($0.id) }
+            return
+        }
         if !result.drafts.isEmpty { addUserPhotos(result.drafts) }
         if snapshot.linkedAlbum?.photoCount != result.album.count || snapshot.linkedAlbum?.title != result.album.title {
             snapshot.linkedAlbum = LinkedAlbum(id: linked.id, title: result.album.title, photoCount: result.album.count)

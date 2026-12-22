@@ -861,6 +861,26 @@
         }
       }
     },
+    "Apaga as metas, os murais e as fotos que estão no app. As fotos do iPhone não mudam.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erases the goals, boards and photos stored in the app. The photos on your iPhone don't change."
+          }
+        }
+      }
+    },
+    "Apagar tudo e começar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erase everything and start"
+          }
+        }
+      }
+    },
     "Apelido": {
       "localizations": {
         "en": {
@@ -927,6 +947,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Photos already imported stay in the app. Remove each one in Your photos."
+          }
+        }
+      }
+    },
+    "As metas, os murais e as cópias das fotos saem do app, e ele abre como no primeiro dia. Não dá para desfazer.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your goals, your boards and the copies of your photos leave the app, and it opens like on day one. This can't be undone."
           }
         }
       }
@@ -1167,6 +1197,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Start 7 days free"
+          }
+        }
+      }
+    },
+    "Começar do zero (teste)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start from scratch (test)"
+          }
+        }
+      }
+    },
+    "Começar do zero?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start from scratch?"
           }
         }
       }

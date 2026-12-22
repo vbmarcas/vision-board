@@ -75,8 +75,10 @@ enum PhotoLibrary {
 
     static func forget(_ photoID: String) {
         // As miniaturas são poucas por foto; limpar tudo é mais simples que achar as chaves.
-        cache.removeAllObjects()
+        forgetAll()
     }
+
+    static func forgetAll() { cache.removeAllObjects() }
 }
 
 /// As fotos da própria pessoa: uma cópia de até 1600 px, sem metadados (sem localização), na pasta do app.
@@ -120,6 +122,12 @@ enum UserPhotoFiles {
     static func delete(_ id: UUID) {
         try? FileManager.default.removeItem(at: url(id))
         PhotoLibrary.forget(PhotoSource.userPhotoID(id))
+    }
+
+    /// Todas as cópias de uma vez ("Começar do zero"). A pasta nasce de novo no próximo `save`.
+    static func deleteAll() {
+        try? FileManager.default.removeItem(at: folder)
+        PhotoLibrary.forgetAll()
     }
 }
 
@@ -321,6 +329,8 @@ enum PhotoVectorStore {
         try? FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
         try? data.write(to: url, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
     }
+
+    static func deleteAll() { try? FileManager.default.removeItem(at: url) }
 }
 
 /// Uma foto escolhida, ainda na tela de conferência.
