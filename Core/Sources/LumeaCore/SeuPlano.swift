@@ -499,11 +499,8 @@ public enum PlanEngine {
         return recipe.subthemes.sorted { $0.weight > $1.weight }.first { ids.contains($0.id) }?.id
     }
 
-    /// "+" de Metas: a área do sonho enquanto ela escreve (a receita com mais palavras entre todas as áreas).
-    /// No empate, ganha a receita com a expressão mais longa ("falar inglês" vale mais que "aprender" solto); depois,
-    /// a ordem das áreas. Nenhuma palavra, `nil`.
-    ///
-    /// Roda a cada tecla (8a.1, item 14): as palavras da biblioteca do app ficam já normalizadas (`KeywordIndex.bundled`).
+    /// "+" de Metas: a área do sonho enquanto ela escreve. As regras estão em `KeywordIndex` (AreaDoSonho.swift).
+    /// Sem palavra conhecida, `nil`: a tela mostra as áreas para ela escolher.
     public static func detectArea(dream: String) -> LifeArea? {
         KeywordIndex.bundled.detectArea(dream: dream)
     }
@@ -544,8 +541,21 @@ public enum PlanEngine {
 
     /// 8a.1, item 4: o hábito com valor que o motor calcula pelo sonho e pelo prazo ("Guardar R$ 833 por mês" para
     /// "Juntar R$ 10 mil" em 1 ano). `nil` quando o sonho não tem número ou a receita não tem parcela.
+    ///
+    /// Se o sonho fala em guardar um valor e a receita dele não tem parcela ("juntar R$ 5 mil para um curso"), vale a
+    /// de Finanças: "Guardar R$ 417 por mês".
     public static func calculated(dream: String, area: LifeArea, horizon: AIHorizon, language: AILanguage, today: DayKey,
                                   library: PersonalizationLibrary = .bundled) -> CalculatedStep? {
+        func step(in area: LifeArea) -> CalculatedStep? {
+            amountStep(dream: dream, area: area, horizon: horizon, language: language, today: today, library: library)
+        }
+        if let own = step(in: area) { return own }
+        guard area != .finances, KeywordIndex.mentionsSaving(dream) else { return nil }
+        return step(in: .finances)
+    }
+
+    private static func amountStep(dream: String, area: LifeArea, horizon: AIHorizon, language: AILanguage, today: DayKey,
+                                   library: PersonalizationLibrary) -> CalculatedStep? {
         let made = Personalization.plan(dream: dream, area: area, horizon: horizon, language: language, today: today, library: library)
         let goal = PlanMapper.goal(from: made.response, area: area, dreamID: nil, today: today, priorityRank: 1)
         guard let habit = goal.plan.recurringActions.first(where: { $0.amountPerOccurrence != nil }),
@@ -593,58 +603,5 @@ public enum PlanEngine {
             }
         }
         return result
-    }
-}
-
-/// As palavras de todas as receitas, já em pedaços normalizados, para achar a área a cada tecla sem refazer o
-/// trabalho (8a.1, item 14).
-struct KeywordIndex: Sendable {
-    /// Por área, na ordem das áreas: por receita, as expressões (cada uma em palavras).
-    let areas: [(area: LifeArea, recipes: [[[String]]])]
-
-    static let bundled = KeywordIndex(library: .bundled)
-
-    init(library: PersonalizationLibrary) {
-        areas = LifeArea.allCases.map { area in
-            let areaLibrary = library.area(area)
-            let recipes = ([areaLibrary.generic] + areaLibrary.recipes).map { recipe in
-                recipe.allWords.map(TextMatch.tokens).filter { !$0.isEmpty }
-            }
-            return (area, recipes)
-        }
-    }
-
-    /// A receita com mais palavras; no empate, a de expressões mais longas; depois, a ordem das áreas.
-    func detectArea(dream: String) -> LifeArea? {
-        let tokens = TextMatch.tokens(dream)
-        guard !tokens.isEmpty else { return nil }
-        // Os começos de cada palavra do sonho ("econom" pega "economia") e as palavras inteiras: a maioria das palavras
-        // da biblioteca se resolve numa consulta, sem percorrer o sonho.
-        var prefixes = Set<String>()
-        for token in tokens {
-            var prefix = ""
-            for character in token { prefix.append(character); prefixes.insert(prefix) }
-        }
-        let whole = Set(tokens)
-        func matches(_ parts: [String]) -> Bool {
-            if parts.count == 1 { return prefixes.contains(parts[0]) }
-            guard parts.dropLast().allSatisfy(whole.contains), prefixes.contains(parts[parts.count - 1]) else { return false }
-            return TextMatch.contains(parts: parts, in: tokens)
-        }
-        var best: (area: LifeArea?, count: Int, length: Int) = (nil, 0, 0)
-        for (area, recipes) in areas {
-            for words in recipes {
-                var count = 0
-                var length = 0
-                for parts in words where matches(parts) {
-                    count += 1
-                    length += parts.count
-                }
-                if count > best.count || (count == best.count && count > 0 && length > best.length) {
-                    best = (area, count, length)
-                }
-            }
-        }
-        return best.area
     }
 }

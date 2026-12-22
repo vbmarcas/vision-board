@@ -269,6 +269,8 @@
       "id": "personal_growth.rotina",
       "palavras": {
         "pt-BR": [
+          "organizada",
+          "organizado",
           "rotina",
           "disciplina",
           "habito",
@@ -288,6 +290,7 @@
           "cumprir"
         ],
         "en": [
+          "more organized",
           "routine",
           "discipline",
           "habit",
@@ -428,6 +431,7 @@
       "id": "personal_growth.habilidade",
       "palavras": {
         "pt-BR": [
+          "carteira de motorista",
           "aprender a",
           "instrumento",
           "violao",
@@ -449,6 +453,7 @@
           "habilidade"
         ],
         "en": [
+          "driver",
           "learn to",
           "instrument",
           "guitar",
@@ -610,6 +615,7 @@
           "comparar"
         ],
         "en": [
+          "confident",
           "confidence",
           "shy",
           "shyness",
@@ -753,6 +759,8 @@
       "id": "personal_growth.largar",
       "palavras": {
         "pt-BR": [
+          "menos o celular",
+          "menos celular",
           "largar",
           "parar de",
           "deixar de",
@@ -779,6 +787,7 @@
           "compras por impulso"
         ],
         "en": [
+          "less phone",
           "quit",
           "stop smoking",
           "smoking",
@@ -1252,6 +1261,8 @@
       "id": "personal_growth.melhor",
       "palavras": {
         "pt-BR": [
+          "recomecar",
+          "pessoa melhor",
           "melhor versao",
           "evoluir",
           "evolucao",

@@ -275,6 +275,7 @@
       "id": "health_body.massa",
       "palavras": {
         "pt-BR": [
+          "treinar",
           "massa",
           "musculo",
           "muscul",
@@ -291,6 +292,7 @@
           "flexao"
         ],
         "en": [
+          "work out",
           "muscle",
           "strength",
           "gym",
@@ -436,6 +438,11 @@
       "id": "health_body.correr",
       "palavras": {
         "pt-BR": [
+          "tenis",
+          "futebol",
+          "volei",
+          "jogar bola",
+          "caminhar",
           "corr",
           "corrida",
           "maratona",
@@ -456,6 +463,8 @@
           "trilha"
         ],
         "en": [
+          "tennis",
+          "soccer",
           "run",
           "running",
           "marathon",
@@ -601,6 +610,9 @@
       "id": "health_body.alimentacao",
       "palavras": {
         "pt-BR": [
+          "beber agua",
+          "beber mais agua",
+          "tomar agua",
           "aliment",
           "comer",
           "comida",
@@ -620,6 +632,8 @@
           "jejum"
         ],
         "en": [
+          "drink water",
+          "drink more water",
           "eat",
           "eating",
           "food",

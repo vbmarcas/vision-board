@@ -280,7 +280,7 @@ final class Rodada8aTests: XCTestCase {
     func testJuntar10MilTemOPassoCalculadoNosTresPrazos() throws {
         var amounts: [Double] = []
         for horizon in [AIHorizon.ninetyDays, .sixMonths, .year] {
-            let choice = PlanChoice.start(dream: "Juntar R$ 10 mil de reserva", area: .finances, horizon: horizon, language: .ptBR, today: today)
+            let choice = PlanChoice.start(dream: "Juntar R$ 10 mil", area: .finances, horizon: horizon, language: .ptBR, today: today)
             let step = try XCTUnwrap(choice.calculated, "\(horizon)")
             XCTAssertEqual(step.targetTotal, 10_000)
             XCTAssertTrue(choice.picks.isEmpty, "não vem marcado")
@@ -296,14 +296,14 @@ final class Rodada8aTests: XCTestCase {
     }
 
     func testPassoCalculadoMarcadoViraOHabitoComValorERefazAConta() throws {
-        var choice = PlanChoice.start(dream: "Juntar R$ 10 mil de reserva", area: .finances, horizon: .year, language: .ptBR, today: today)
+        var choice = PlanChoice.start(dream: "Juntar R$ 10 mil", area: .finances, horizon: .year, language: .ptBR, today: today)
         let year = try XCTUnwrap(choice.calculated)
         XCTAssertEqual(choice.toggle(year.suggestion, language: .ptBR), .added)
         var plan = PlanEngine.plan(choice, replacing: ActionPlan(), today: today)
         XCTAssertEqual(plan.recurringActions[0].amountPerOccurrence, year.amountPerOccurrence)
         XCTAssertEqual(plan.recurringActions[0].targetTotal, 10_000, "o cartão de progresso volta")
         // Mudar o prazo refaz a conta do passo marcado.
-        let ninety = try XCTUnwrap(PlanEngine.calculated(dream: "Juntar R$ 10 mil de reserva", area: .finances, horizon: .ninetyDays,
+        let ninety = try XCTUnwrap(PlanEngine.calculated(dream: "Juntar R$ 10 mil", area: .finances, horizon: .ninetyDays,
                                                          language: .ptBR, today: today))
         choice.setCalculated(ninety)
         XCTAssertEqual(choice.picks[0].amountPerOccurrence, ninety.amountPerOccurrence)
@@ -317,7 +317,7 @@ final class Rodada8aTests: XCTestCase {
         let back = try JSONDecoder().decode(PlanChoice.self, from: JSONEncoder().encode(choice))
         XCTAssertEqual(back, choice)
         // No Editar: marcado, com o valor e o que já foi somado.
-        var goal = Goal(area: .finances, text: "Juntar R$ 10 mil de reserva", priorityRank: 1)
+        var goal = Goal(area: .finances, text: "Juntar R$ 10 mil", priorityRank: 1)
         plan = PlanEngine.plan(back, replacing: ActionPlan(), today: today)
         goal.plan = plan
         _ = goal.plan.recurringActions[0].markDone(on: today)
@@ -386,12 +386,28 @@ final class Rodada8aTests: XCTestCase {
         XCTAssertEqual(PlanGroup.allCases.filter(\.asksWhen), [.daily, .weekly])
     }
 
+    /// O valor do sonho vira passo também fora de Finanças.
+    func testOValorDoSonhoViraPassoEmOutrasAreas() throws {
+        let dreams: [(String, LifeArea, Double)] = [
+            ("Juntar R$ 30 mil para o casamento", .love, 30_000), ("Juntar R$ 15 mil para viajar para o Japão", .travel, 15_000),
+            ("Juntar R$ 5 mil para um curso", .studies, 5_000), ("Save $5,000 for a course", .studies, 5_000),
+        ]
+        for (dream, area, total) in dreams {
+            let step = try XCTUnwrap(PlanEngine.calculated(dream: dream, area: area, horizon: .year,
+                                                           language: dream.hasPrefix("Save") ? .en : .ptBR, today: today), dream)
+            XCTAssertEqual(step.targetTotal, total, dream)
+            print("calculado: \(dream) -> \(step.title)")
+        }
+        XCTAssertNil(PlanEngine.calculated(dream: "Estudar 2 horas por dia", area: .studies, horizon: .year, language: .ptBR, today: today))
+        XCTAssertNil(PlanEngine.calculated(dream: "Juntar a família toda", area: .family, horizon: .year, language: .ptBR, today: today))
+    }
+
     /// Item 8: o prazo escrito no sonho manda.
     func testPrazoEscritoNoSonhoManda() throws {
         let deadline = try XCTUnwrap(PlanEngine.writtenDeadline(dream: "Juntar R$ 10 mil até outubro de 2027", today: today))
         XCTAssertEqual(PlanEngine.monthText(deadline, .ptBR), "outubro de 2027")
         XCTAssertEqual(PlanEngine.monthText(deadline, .en), "October 2027")
-        XCTAssertNil(PlanEngine.writtenDeadline(dream: "Juntar R$ 10 mil de reserva", today: today))
+        XCTAssertNil(PlanEngine.writtenDeadline(dream: "Juntar R$ 10 mil", today: today))
         let made = Personalization.plan(dream: "Juntar R$ 10 mil até outubro de 2027", area: .finances, horizon: .year,
                                         language: .ptBR, today: today)
         XCTAssertEqual(made.response.goal.days, deadline.days, "a meta usa o prazo escrito")

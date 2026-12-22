@@ -115,6 +115,7 @@
       "id": "finances.dividas",
       "palavras": {
         "pt-BR": [
+          "sair do vermelho",
           "divid",
           "devendo",
           "deve",
@@ -130,6 +131,7 @@
           "juros"
         ],
         "en": [
+          "out of the red",
           "debt",
           "owe",
           "pay off",
@@ -429,6 +431,7 @@
       "id": "finances.aposentadoria",
       "palavras": {
         "pt-BR": [
+          "viver de renda",
           "aposent",
           "previdencia",
           "velhice",
@@ -887,6 +890,8 @@
       "id": "finances.investir",
       "palavras": {
         "pt-BR": [
+          "ficar rica",
+          "ficar rico",
           "invest",
           "aplicar",
           "aplicacao",
@@ -902,6 +907,7 @@
           "comecar a investir"
         ],
         "en": [
+          "get rich",
           "invest",
           "investing",
           "stocks",
@@ -1200,6 +1206,8 @@
           "imprevisto",
           "tranquilidade financeira",
           "juntar dinheiro",
+          "juntar",
+          "grana",
           "caixinha"
         ],
         "en": [

@@ -278,6 +278,10 @@
       "id": "family.tempofilhos",
       "palavras": {
         "pt-BR": [
+          "mae melhor",
+          "pai melhor",
+          "mae mais presente",
+          "pai mais presente",
           "filhos",
           "filhas",
           "meus filhos",
@@ -301,6 +305,10 @@
           "crianca"
         ],
         "en": [
+          "better mom",
+          "better mother",
+          "better dad",
+          "better parent",
           "my kids",
           "my children",
           "my son",
@@ -756,6 +764,7 @@
       "id": "family.reunir",
       "palavras": {
         "pt-BR": [
+          "juntar a familia",
           "reunir",
           "reunir a familia",
           "almoco",
@@ -774,6 +783,7 @@
           "ceia"
         ],
         "en": [
+          "get the family together",
           "gather",
           "get together",
           "family dinner",

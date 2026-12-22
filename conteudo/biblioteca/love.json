@@ -282,6 +282,7 @@
       "id": "love.relacao",
       "palavras": {
         "pt-BR": [
+          "relacionamento",
           "nosso relacionamento",
           "minha relacao",
           "reconectar",
@@ -301,6 +302,7 @@
           "a dois"
         ],
         "en": [
+          "relationship",
           "our relationship",
           "my relationship",
           "reconnect",
@@ -603,6 +605,8 @@
       "id": "love.amorproprio",
       "palavras": {
         "pt-BR": [
+          "cuidar de mim",
+          "cuidar mais de mim",
           "amor proprio",
           "amorproprio",
           "autoestima",
@@ -622,6 +626,7 @@
           "espelho"
         ],
         "en": [
+          "take care of myself",
           "self love",
           "selflove",
           "self esteem",

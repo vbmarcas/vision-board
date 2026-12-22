@@ -230,3 +230,8 @@ Fotos de verdade nos murais, fotos da própria pessoa (seletor sem permissão, �
   - O "+" foi de 5 telas para 2, e a área é achada enquanto ela escreve.
 - A revisão do Gerente devolveu 14 correções e fez mais 3: trocar a área no Editar não apaga os passos, desmarcar e marcar de novo não perde as marcações, e o "Quando?" não aparece em hábito do mês.
 - 350 testes do Core passam. Falta o Mac: compilar, rodar os testes do app e instalar.
+- **A área do sonho ficou mais esperta** (`AreaDoSonho.swift`): "Juntar R$ 10 mil" caía em Viagens, e "Fazer novos amigos" também.
+  - Cada palavra repetida entre áreas tem uma dona; "juntar" e "aprender a" só decidem quando não há mais nada na frase.
+  - Medido em 266 sonhos: 262 certos, 4 sem palpite (ela escolhe) e nenhum errado. Numa lista nunca vista, foram 36 certos, 6 sem palpite e 6 errados em 48; as causas viraram regra.
+  - O valor do sonho vira passo também em viagem, casamento e curso ("Guardar R$ 2.500 por mês para o casamento").
+  - Entraram palavras novas em `conteudo/biblioteca` (só palavras-chave; nenhum texto que ela lê). 354 testes do Core passam.

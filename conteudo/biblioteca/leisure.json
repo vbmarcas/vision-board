@@ -123,6 +123,8 @@
       "id": "leisure.arte",
       "palavras": {
         "pt-BR": [
+          "pintar quadros",
+          "pintar um quadro",
           "arte",
           "pintar",
           "pintura",
@@ -289,6 +291,7 @@
       "id": "leisure.musica",
       "palavras": {
         "pt-BR": [
+          "instrumento",
           "musica",
           "cantar",
           "canto",

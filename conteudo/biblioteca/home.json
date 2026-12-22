@@ -119,6 +119,9 @@
       "id": "home.propria",
       "palavras": {
         "pt-BR": [
+          "primeiro apartamento",
+          "primeira casa",
+          "meu apartamento",
           "casa propria",
           "apartamento proprio",
           "comprar uma casa",
@@ -137,6 +140,7 @@
           "minha casinha"
         ],
         "en": [
+          "first apartment",
           "own home",
           "buy a house",
           "buy a home",
@@ -430,6 +434,9 @@
       "id": "home.decorar",
       "palavras": {
         "pt-BR": [
+          "pintar a",
+          "pintar o",
+          "pintar as",
           "decorar",
           "decoracao",
           "decorar a casa",
@@ -448,6 +455,7 @@
           "cozinha nova"
         ],
         "en": [
+          "paint my",
           "decorate",
           "decor",
           "decoration",
@@ -586,6 +594,8 @@
       "id": "home.reforma",
       "palavras": {
         "pt-BR": [
+          "piso",
+          "azulejo",
           "reforma",
           "reformar",
           "obra",
@@ -604,6 +614,7 @@
           "laje"
         ],
         "en": [
+          "floor",
           "renovate",
           "renovation",
           "remodel",
@@ -902,6 +913,7 @@
       "id": "home.organizar",
       "palavras": {
         "pt-BR": [
+          "organizar a casa",
           "organizar",
           "organizacao",
           "arrumar",
@@ -923,6 +935,7 @@
           "tarefas da casa"
         ],
         "en": [
+          "organize the house",
           "organize",
           "organization",
           "tidy",
