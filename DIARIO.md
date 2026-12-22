@@ -223,3 +223,10 @@ Fotos de verdade nos murais, fotos da própria pessoa (seletor sem permissão, �
 - **"Começar do zero (teste)"** está na main (e26727c), com um teste para o Mac rodar só no simulador. 326 testes do Core passam.
 - **Decisão 53:** o plano com sugestões para marcar sai na frente, como rodada 8a do Programador. O resto do desenho novo e as fotos seguem esperando ela olhar.
 - A conversa do Mac ("Instalar Lumea no iPhone") agora é alcançável daqui: o Gerente pediu a instalação direto a ela.
+- **Rodada 8a pronta** (e83bdad, 6c6bbea e os ajustes do Gerente): "Seu plano" no início e no "+" de Metas.
+  - Sugestões de passos por dia, semana, mês e uma vez, para marcar ou escrever; "Quando?" nos do dia e da semana.
+  - "Juntar R$ 10 mil" sugere quanto guardar por mês, e o cartão de progresso continua.
+  - A meta aberta mostra os hábitos e ganhou Editar, Concluir (com Reabrir) e Apagar.
+  - O "+" foi de 5 telas para 2, e a área é achada enquanto ela escreve.
+- A revisão do Gerente devolveu 14 correções e fez mais 3: trocar a área no Editar não apaga os passos, desmarcar e marcar de novo não perde as marcações, e o "Quando?" não aparece em hábito do mês.
+- 350 testes do Core passam. Falta o Mac: compilar, rodar os testes do app e instalar.

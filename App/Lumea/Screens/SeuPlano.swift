@@ -203,10 +203,9 @@ struct PlanPickerContent: View {
         let shown = groups.shown(group, picked: picked, expanded: expanded.contains(group))
         let listed = Set(groups.all(group).map(\.id))
         // Os passos dela (e os do Editar que não estão nas sugestões de agora) vêm no fim do grupo, marcados.
-        // O que ela está escrevendo agora fica só no campo.
-        let own = choice.picks.filter {
-            $0.group == group && !listed.contains($0.suggestionID ?? "") && !(writing == group && $0.id == writingID)
-        }
+        let own = ownSteps(choice.picks, group: group, listed: listed)
+        // Os dela desmarcados continuam à vista: tocar de novo traz o mesmo passo.
+        let ownOff = ownSteps(choice.unticked, group: group, listed: listed)
         return VStack(alignment: .leading, spacing: 0) {
             Text(groupTitle(group)).capsLabel(12, color: Palette.accent).padding(.top, 14)
             if group == .once {
@@ -226,7 +225,15 @@ struct PlanPickerContent: View {
                 }
             }
             ForEach(own) { pick in
-                row(title: pick.title, detail: nil, pick: pick) { choice.remove(pick.id) }
+                row(title: pick.title, detail: nil, pick: pick) {
+                    choice.untick(pick.id)
+                    warning = nil
+                }
+            }
+            ForEach(ownOff) { pick in
+                row(title: pick.title, detail: nil, pick: nil) {
+                    warning = choice.tickAgain(pick.id) == .full ? group : nil
+                }
             }
             if groups.hasMore(group, picked: picked) && !expanded.contains(group) {
                 Button { expanded.insert(group) } label: {
@@ -241,6 +248,16 @@ struct PlanPickerContent: View {
         .padding(.bottom, 6)
         .frame(maxWidth: .infinity, alignment: .leading)
         .card()
+    }
+
+    /// Os passos do grupo que não são sugestão da lista. O que ela está escrevendo agora fica só no campo.
+    private func ownSteps(_ steps: [PlanPick], group: PlanGroup, listed: Set<String>) -> [PlanPick] {
+        steps.filter { step in
+            guard step.group == group else { return false }
+            if let id = step.suggestionID, listed.contains(id) { return false }
+            if writing == group, step.id == writingID { return false }
+            return true
+        }
     }
 
     private func groupTitle(_ group: PlanGroup) -> LocalizedStringKey {
@@ -335,7 +352,7 @@ struct PlanPickerContent: View {
                     .accessibilityLabel(Text("Mudar o texto"))
                 }
             }
-            if let pick, pick.group != .once {
+            if let pick, pick.group.asksWhen {
                 whenRow(pick).padding(.leading, 34).padding(.bottom, 6)
             }
             Rectangle().fill(Palette.line).frame(height: 1)

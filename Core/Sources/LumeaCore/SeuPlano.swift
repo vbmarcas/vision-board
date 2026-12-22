@@ -27,6 +27,9 @@ public enum PlanGroup: String, Codable, Sendable, CaseIterable {
         case .once: nil
         }
     }
+
+    /// "Quando?" ("Depois do café") só faz sentido no que ela faz no dia ou na semana.
+    public var asksWhen: Bool { self == .daily || self == .weekly }
 }
 
 /// Uma opção de "Onde você está hoje?" (`onde`).
@@ -88,6 +91,17 @@ public struct AreaPlanContent: Sendable, Equatable {
 
     public func suggestion(_ id: String) -> PlanSuggestion? {
         for focus in focuses { if let step = focus.steps.first(where: { $0.id == id }) { return step } }
+        return nil
+    }
+
+    /// A sugestão com este texto, em PT ou EN.
+    func suggestionNamed(_ title: String) -> PlanSuggestion? {
+        let key = TextMatch.fold(title)
+        for focus in focuses {
+            for step in focus.steps where TextMatch.fold(step.title.ptBR) == key || TextMatch.fold(step.title.en) == key {
+                return step
+            }
+        }
         return nil
     }
 
@@ -233,6 +247,11 @@ public struct PlanChoice: Codable, Sendable, Equatable {
     public var recognized: Bool
     /// 8a.1, item 4: o passo com valor calculado pelo sonho, quando o sonho tem um número.
     public var calculated: CalculatedStep?
+    /// Os passos desmarcados nesta tela (não vão para o arquivo). Marcar de novo traz o mesmo passo: o texto, o
+    /// "Quando?" e, no Editar, as marcações (mesmo id). Os que ela escreveu continuam à vista, desmarcados.
+    public private(set) var unticked: [PlanPick] = []
+    /// Editar uma meta: os passos já são dela, com histórico. Trocar a área não os tira.
+    public private(set) var isEditing = false
 
     public init(area: LifeArea, focuses: [String] = [], level: Int? = nil, picks: [PlanPick] = [], recognized: Bool = false,
                 calculated: CalculatedStep? = nil) {
@@ -284,11 +303,7 @@ public struct PlanChoice: Codable, Sendable, Equatable {
     /// Editar uma meta: os passos dela vêm marcados, com os mesmos ids (as marcações continuam).
     public static func editing(_ goal: Goal, language: AILanguage, library: PersonalizationLibrary = .bundled) -> PlanChoice {
         let content = PlanEngine.content(goal.area, library: library)
-        let all = content.focuses.flatMap(\.steps)
-        func match(_ title: String) -> PlanSuggestion? {
-            let key = TextMatch.fold(title)
-            return all.first { TextMatch.fold($0.title.ptBR) == key || TextMatch.fold($0.title.en) == key }
-        }
+        func match(_ title: String) -> PlanSuggestion? { content.suggestionNamed(title) }
         var calculated: CalculatedStep?
         var picks: [PlanPick] = goal.plan.recurringActions.map { action in
             // O passo com valor (o calculado pelo sonho) aparece marcado e guarda o valor e o que já foi somado.
@@ -309,13 +324,20 @@ public struct PlanChoice: Codable, Sendable, Equatable {
             return PlanPick(id: action.id, suggestionID: found?.group == .once ? found?.id : nil, title: action.title,
                             group: .once, days: found?.days)
         }
-        var focuses = Array(Set(picks.compactMap { $0.suggestionID.flatMap(content.suggestion)?.subtheme }))
-            .sorted { a, b in (content.focuses.firstIndex { $0.subtheme == a } ?? 0) < (content.focuses.firstIndex { $0.subtheme == b } ?? 0) }
+        // Os focos dos passos dela, na ordem da biblioteca.
+        var used = Set<String>()
+        for pick in picks {
+            guard let id = pick.suggestionID, let step = content.suggestion(id) else { continue }
+            used.insert(step.subtheme)
+        }
+        var focuses = content.focuses.map(\.subtheme).filter { used.contains($0) }
         // 8a.1, item 9: sem passo da biblioteca (meta sem passos), o foco vem do texto da meta.
         if focuses.isEmpty, let focus = PlanEngine.recognizedFocus(dream: goal.text, area: goal.area, library: library) {
             focuses = [focus]
         }
-        return PlanChoice(area: goal.area, focuses: focuses, picks: picks, recognized: !focuses.isEmpty, calculated: calculated)
+        var choice = PlanChoice(area: goal.area, focuses: focuses, picks: picks, recognized: !focuses.isEmpty, calculated: calculated)
+        choice.isEditing = true
+        return choice
     }
 
     public var canContinue: Bool { !picks.isEmpty }
@@ -333,10 +355,18 @@ public struct PlanChoice: Codable, Sendable, Equatable {
     @discardableResult
     public mutating func toggle(_ suggestion: PlanSuggestion, language: AILanguage) -> Toggle {
         if let i = picks.firstIndex(where: { $0.suggestionID == suggestion.id }) {
-            picks.remove(at: i)
+            unticked.append(picks.remove(at: i))
             return .removed
         }
         guard !isFull else { return .full }
+        if let i = unticked.lastIndex(where: { $0.suggestionID == suggestion.id }) {
+            // O mesmo passo de volta, com as vezes do nível e a conta do prazo de agora.
+            var back = unticked.remove(at: i)
+            if level != nil, suggestion.group != .once { back.timesPerPeriod = suggestion.times(level: level) }
+            picks.append(back)
+            if suggestion.id == CalculatedStep.id { setCalculated(calculated) }
+            return .added
+        }
         let calc = suggestion.id == CalculatedStep.id ? calculated : nil
         picks.append(PlanPick(suggestionID: suggestion.id, title: language.pick(suggestion.title), group: suggestion.group,
                               timesPerPeriod: suggestion.times(level: level), days: suggestion.days,
@@ -354,7 +384,23 @@ public struct PlanChoice: Codable, Sendable, Equatable {
         return .added
     }
 
+    /// Tira de vez (ela apagou o texto que estava escrevendo).
     public mutating func remove(_ id: UUID) { picks.removeAll { $0.id == id } }
+
+    /// Desmarca um passo dela: ele continua na lista, desmarcado.
+    public mutating func untick(_ id: UUID) {
+        guard let i = picks.firstIndex(where: { $0.id == id }) else { return }
+        unticked.append(picks.remove(at: i))
+    }
+
+    /// Marca de novo um passo dela que foi desmarcado nesta tela.
+    @discardableResult
+    public mutating func tickAgain(_ id: UUID) -> Toggle {
+        guard let i = unticked.firstIndex(where: { $0.id == id }) else { return .removed }
+        guard !isFull else { return .full }
+        picks.append(unticked.remove(at: i))
+        return .added
+    }
 
     /// O lápis: o texto novo (vazio não troca).
     public mutating func rename(_ id: UUID, to title: String) {
@@ -385,15 +431,27 @@ public struct PlanChoice: Codable, Sendable, Equatable {
     }
 
     /// Outra área na folha "trocar": os focos e o nível voltam do zero. Os passos que ela escreveu ficam; os da
-    /// biblioteca da área anterior saem (eram de outra área).
-    public mutating func setArea(_ newArea: LifeArea) {
+    /// biblioteca da área anterior saem (eram de outra área). No Editar, todos ficam: já são da meta, com histórico.
+    public mutating func setArea(_ newArea: LifeArea, library: PersonalizationLibrary = .bundled) {
         guard newArea != area else { return }
         area = newArea
         focuses = []
         level = nil
         recognized = false
         calculated = nil
-        picks.removeAll { $0.suggestionID != nil }
+        guard isEditing else {
+            picks.removeAll { $0.suggestionID != nil }
+            unticked.removeAll { $0.suggestionID != nil }
+            return
+        }
+        // O passo com o mesmo texto de uma sugestão da área nova aparece marcado nela; os outros, no fim do grupo.
+        let content = PlanEngine.content(newArea, library: library)
+        func link(_ pick: PlanPick) -> String? {
+            guard let found = content.suggestionNamed(pick.title), found.group == pick.group else { return nil }
+            return found.id
+        }
+        for i in picks.indices { picks[i].suggestionID = link(picks[i]) }
+        for i in unticked.indices { unticked[i].suggestionID = link(unticked[i]) }
     }
 }
 

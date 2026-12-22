@@ -329,6 +329,63 @@ final class Rodada8aTests: XCTestCase {
         XCTAssertEqual(again.recurringActions[0].targetTotal, 10_000)
     }
 
+    /// Revisão do Gerente: desmarcar sem querer e marcar de novo não perde o passo nem as marcações da meta.
+    func testDesmarcarEMarcarDeNovoTrazOMesmoPasso() throws {
+        var choice = PlanChoice.start(dream: "aprender inglês", area: .studies)
+        let daily = try XCTUnwrap(PlanEngine.suggestions(for: choice).all(.daily).first)
+        choice.toggle(daily, language: .ptBR)
+        choice.addOwn("Ver um filme em inglês", group: .weekly)
+        var goal = Goal(area: .studies, text: "Aprender inglês", priorityRank: 1)
+        goal.plan = PlanEngine.plan(choice, replacing: ActionPlan(), today: today)
+        _ = goal.plan.recurringActions[0].markDone(on: today)
+        _ = goal.plan.recurringActions[1].markDone(on: today)
+
+        var edit = PlanChoice.editing(goal, language: .ptBR)
+        XCTAssertEqual(edit.toggle(daily, language: .ptBR), .removed)
+        let own = try XCTUnwrap(edit.picks.first { $0.suggestionID == nil })
+        edit.untick(own.id)
+        XCTAssertTrue(edit.picks.isEmpty)
+        XCTAssertEqual(edit.unticked.count, 2, "continuam à vista, desmarcados")
+        XCTAssertEqual(edit.toggle(daily, language: .ptBR), .added)
+        XCTAssertEqual(edit.tickAgain(own.id), .added)
+        XCTAssertTrue(edit.unticked.isEmpty)
+        let plan = PlanEngine.plan(edit, replacing: goal.plan, today: today)
+        XCTAssertEqual(plan.recurringActions.count, 2)
+        XCTAssertTrue(plan.recurringActions.allSatisfy { $0.completions == [today] }, "as marcações continuam")
+
+        // Com 6 marcados, o desmarcado não volta.
+        edit.untick(own.id)
+        for n in 1...5 { XCTAssertEqual(edit.addOwn("Passo \(n)", group: .once), .added) }
+        XCTAssertEqual(edit.tickAgain(own.id), .full)
+    }
+
+    /// Revisão do Gerente: no Editar, corrigir a área da meta não apaga os passos nem o histórico dela.
+    func testTrocarAAreaNoEditarMantemOsPassos() throws {
+        var choice = PlanChoice.start(dream: "aprender inglês", area: .studies)
+        let daily = try XCTUnwrap(PlanEngine.suggestions(for: choice).all(.daily).first)
+        choice.toggle(daily, language: .ptBR)
+        var goal = Goal(area: .studies, text: "Aprender inglês", priorityRank: 1)
+        goal.plan = PlanEngine.plan(choice, replacing: ActionPlan(), today: today)
+        _ = goal.plan.recurringActions[0].markDone(on: today)
+
+        var edit = PlanChoice.editing(goal, language: .ptBR)
+        edit.setArea(.career)
+        XCTAssertEqual(edit.area, .career)
+        XCTAssertEqual(edit.picks.map(\.title), [daily.title.ptBR])
+        XCTAssertNil(edit.picks[0].suggestionID, "não é sugestão de Carreira: fica no fim do grupo")
+        XCTAssertEqual(PlanEngine.plan(edit, replacing: goal.plan, today: today).recurringActions[0].completions, [today])
+        edit.setArea(.studies)
+        XCTAssertEqual(edit.picks[0].suggestionID, daily.id, "de volta à área, aparece marcado na sugestão")
+
+        // Na meta nova, os da biblioteca da área anterior saem.
+        choice.setArea(.career)
+        XCTAssertTrue(choice.picks.isEmpty)
+    }
+
+    func testQuandoSoNoDiaENaSemana() {
+        XCTAssertEqual(PlanGroup.allCases.filter(\.asksWhen), [.daily, .weekly])
+    }
+
     /// Item 8: o prazo escrito no sonho manda.
     func testPrazoEscritoNoSonhoManda() throws {
         let deadline = try XCTUnwrap(PlanEngine.writtenDeadline(dream: "Juntar R$ 10 mil até outubro de 2027", today: today))
