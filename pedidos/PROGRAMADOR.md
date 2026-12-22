@@ -128,7 +128,7 @@ Base: e83bdad mais o meu commit de conteúdo (ver o fim). Os números 1, 2 e 4 s
    - Ligue o foco no `.onAppear` do campo.
    - `Field` com identidade: `own(PlanGroup)`, `edit(UUID)`, `when(UUID)`. Fechar só vale para o campo que perdeu o foco.
 3. **Passo marcado nunca fica escondido em "Ver mais".** No Editar, um passo que é a 5ª sugestão não aparece. Mostre os 4 primeiros e todos os marcados.
-4. **O valor do sonho voltou a faltar (falha do meu pedido).** "Juntar R$ 10 mil" perdeu o passo calculado ("Guardar R$ 833 por mês") e, com ele, o cartão de progresso. São 12 receitas com `{parcela}`, em Finanças, Casa, Amor e Viagens.
+4. **O valor escrito no sonho se perdeu na 8a (falha do meu pedido).** "Juntar R$ 10 mil" perdeu o passo calculado ("Guardar R$ 833 por mês") e, com ele, o cartão de progresso. São 12 receitas com `{parcela}`, em Finanças, Casa, Amor e Viagens.
    - O hábito com valor que o motor calcula (`Personalization.plan`) entra como a 1ª sugestão do grupo dele, sem vir marcado, com a linha "Calculado pelo seu sonho" / "Worked out from your dream".
    - Marcado, vira o hábito com `amountPerOccurrence` e `targetTotal`, como era antes da 8a.
    - Mudar "Em quanto tempo?" refaz a conta, também do passo já marcado, a não ser que ela tenha mudado o texto.
