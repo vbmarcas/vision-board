@@ -1,6 +1,6 @@
 #!/bin/bash
 # Escolhe os dois iPhones das fotos, no iOS mais novo instalado:
-#  - um de 6,1" (iPhone 16, 15, 16e ou 14);
+#  - um de 6,1" (iPhone 16, 15, 16e ou 14); num Xcode mais novo, sem eles, o primeiro iPhone que houver;
 #  - um pequeno (iPhone SE 3ª geração; se não existir, cria).
 # Escreve SIM_GRANDE e SIM_PEQUENO (UDIDs) no $GITHUB_ENV, ou na saída se não houver.
 set -euo pipefail
@@ -21,6 +21,8 @@ for r in runtimes:
     devs = [x for x in d["devices"].get(r["identifier"], []) if x.get("isAvailable")]
     nomes = {x["name"]: x["udid"] for x in devs}
     grande = next((nomes[n] for n in grandes if n in nomes), None)
+    if not grande:
+        grande = next((u for n, u in nomes.items() if n.startswith("iPhone") and "SE" not in n), None)
     if not grande:
         continue
     pequeno = next((nomes[n] for n in pequenos if n in nomes), None)

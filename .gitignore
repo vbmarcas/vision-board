@@ -36,6 +36,9 @@ desktop.ini
 # Temporários do Swift no Windows
 /.tmp/
 
+# Fotos das telas tiradas no Mac (App/scripts/fotos_das_telas.sh): só vão num ramo próprio
+/telas/
+
 # Servidor da IA (Node / Cloudflare)
 node_modules/
 .wrangler/

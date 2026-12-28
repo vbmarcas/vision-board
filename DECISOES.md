@@ -415,5 +415,4 @@ Vanessa: "Pode finalizar de programação o que está faltando". Era o "sim" que
 - Imagens de fé só quando a meta pede (leitura da 26; confirmar).
 - Nome definitivo (Lumea é de trabalho; busca no USPTO e em Singapura com a Vanessa).
 - Pacote de imagens: 657 fotos nas 12 áreas (decisões 45, 54 e 56).
-- Onboarding novo no molde do Do It For: falta a análise, que só roda no Mac (ramo `mac-onboarding`). Depois, Redator e Programador fazem o do Lumea.
 - Confirmação por escrito do Pexels e do Unsplash para o uso em murais (opcional; a oferecer à Vanessa).

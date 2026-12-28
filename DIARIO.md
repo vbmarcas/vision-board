@@ -287,4 +287,5 @@ Fotos de verdade nos murais, fotos da própria pessoa (seletor sem permissão, �
   - 237 textos em inglês estavam desatualizados e apareceriam em português num iPhone em inglês. O verificador de textos agora reprova quando isso acontece;
   - as boas-vindas prometiam um vision board novo todo dia, e o app troca entre os que a pessoa tem.
 - **Testes neste PC:** os 436 do Core passam (as 46 classes rodaram). A conferência de tipos dá 0 erros na versão de teste e na da loja (54 arquivos cada), no widget e nos testes do Mac (60 arquivos). `textos.py` e `botoes.py` passam; `pronto_para_loja.py` dá 19 certos e 3 faltando, os três da Vanessa.
-- **Falta o Mac:** compilar, rodar os testes no simulador e instalar. Nada das rodadas 8a, 8b, 9 e 10 foi visto num iPhone até aqui.
+- **Fotos das telas num comando só** (`App/scripts/fotos_das_telas.sh`): o Mac abre as 19 telas desta rodada no simulador, com dados de demonstração, e manda as fotos num ramo (`mac-fotos-10`). Assim o Gerente confere o desenho daqui, sem pedir prints a ela. Ensaiado no Windows com comandos de mentira; no Mac ainda não rodou.
+- **Falta o Mac:** compilar, instalar, rodar os testes no simulador e mandar as fotos das telas. Nada das rodadas 8a, 8b, 9 e 10 foi visto num iPhone até aqui.
