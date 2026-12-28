@@ -123,9 +123,14 @@ struct AccountView: View {
     }
 
     /// "Apagar também o que está neste iPhone": só depois de a tela que explica o último passo fechar.
+    /// Esta também fecha antes: o app volta para a primeira tela, e nada pode ficar aberto por cima dela.
     private func finishErasing() {
         guard model.erasePending else { return }
-        Task { await model.eraseEverythingHere() }
+        dismiss()
+        Task {
+            try? await Task.sleep(nanoseconds: 600_000_000)
+            await model.eraseEverythingHere()
+        }
     }
 
     // MARK: Sem conta
@@ -259,7 +264,7 @@ struct AccountStatusCard: View {
 enum AccountTexts {
     static func problem(_ problem: AccountProblem, photosLeft photoCount: Int) -> Text {
         switch problem {
-        case .noICloud:
+        case .noICloud, .otherICloud:
             Text("Este iPhone está sem iCloud. Entre nele em Ajustes, no seu nome, para guardar suas coisas.")
         case .full:
             photoCount > 1
@@ -277,6 +282,8 @@ enum AccountTexts {
         switch problem {
         case .noICloud:
             Text("Este iPhone está sem iCloud. Entre nele em Ajustes, no seu nome, para apagar o que está guardado lá.")
+        case .otherICloud:
+            Text("Este iPhone está com outro iCloud. Entre no seu, em Ajustes, para apagar o que está guardado lá.")
         default: Text("O iCloud não respondeu, e nada foi apagado. Tente de novo em instantes.")
         }
     }

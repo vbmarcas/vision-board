@@ -106,6 +106,25 @@ final class StoreTests: XCTestCase {
         XCTAssertFalse(store.paymentProblem)
     }
 
+    /// Rodada 9: cartão recusado com a tolerância da cobrança ligada. Ela continua com tudo, e a tela avisa.
+    func testCartaoRecusadoNaToleranciaContinuaLiberado() async throws {
+        let store = try await loadedStore()
+        _ = await store.purchase(try XCTUnwrap(store.monthly))
+        session.billingGracePeriodIsEnabled = true
+        session.shouldEnterBillingRetryOnRenewal = true
+        try session.forceRenewalOfSubscription(productIdentifier: StoreConfig.monthlyID)
+        var inGrace = false
+        for _ in 0..<25 where !inGrace {
+            try await Task.sleep(nanoseconds: 200_000_000)
+            let states = try await store.monthly?.subscription?.status.map(\.state) ?? []
+            inGrace = states.contains(.inGracePeriod)
+        }
+        try XCTSkipUnless(inGrace, "a loja local deste Xcode não simulou a tolerância")
+        await store.refresh()
+        XCTAssertEqual(store.status, .paid, "o acesso continua enquanto a Apple tenta cobrar de novo")
+        XCTAssertTrue(store.paymentProblem)
+    }
+
     /// Rodada 9: as situações de "Ferramentas de teste", sem loja e sem cobrança.
     func testAssinaturaDeMentira() async throws {
         let store = StoreService()

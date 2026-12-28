@@ -1721,6 +1721,16 @@
         }
       }
     },
+    "Conta criada, mas ainda não deu para guardar. Veja o motivo em Você, Sua conta.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Account created, but nothing is saved yet. See why in You, Your account."
+          }
+        }
+      }
+    },
     "Conta criada. Suas coisas ficam no seu iCloud.": {
       "localizations": {
         "en": {
@@ -2637,6 +2647,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "This is today's phrase."
+          }
+        }
+      }
+    },
+    "Este iPhone está com outro iCloud. Entre no seu, em Ajustes, para apagar o que está guardado lá.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This iPhone is using a different iCloud. Sign in to yours in Settings to delete what is kept there."
           }
         }
       }
@@ -4827,6 +4847,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Payment pending"
+          }
+        }
+      }
+    },
+    "Para criar mais murais, assine o plano completo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To create more boards, get the full plan."
           }
         }
       }

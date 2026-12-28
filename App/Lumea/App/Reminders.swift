@@ -31,9 +31,12 @@ enum Reminders {
     }
 
     /// Troca os lembretes dos próximos 7 dias pelos novos. Sem permissão, só apaga os antigos.
-    static func reschedule(_ planned: [PlannedNotification], language: AILanguage) async {
+    /// - `keepsTrialNotice`: não se sabe ainda se ela está no teste grátis. O aviso prometido na compra não sai.
+    static func reschedule(_ planned: [PlannedNotification], language: AILanguage, keepsTrialNotice: Bool) async {
         let center = UNUserNotificationCenter.current()
-        let pending = await center.pendingNotificationRequests().map(\.identifier).filter { $0.hasPrefix(prefix) }
+        let pending = await center.pendingNotificationRequests().map(\.identifier).filter { id in
+            id.hasPrefix(prefix) && !(keepsTrialNotice && id.hasPrefix(TrialReminder.idPrefix))
+        }
         center.removePendingNotificationRequests(withIdentifiers: pending)
         let status = await status()
         guard status == .authorized || status == .provisional || status == .ephemeral else { return }

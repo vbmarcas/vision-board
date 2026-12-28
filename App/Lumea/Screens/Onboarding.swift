@@ -338,6 +338,7 @@ enum OnboardingCopy {
     static let accountStep: LocalizedStringKey = "Sua conta"
     static let accountDetail: LocalizedStringKey = "Tudo guardado no seu iCloud, para quando trocar de iPhone."
     static let accountDone: LocalizedStringKey = "Conta criada. Suas coisas ficam no seu iCloud."
+    static let accountPending: LocalizedStringKey = "Conta criada, mas ainda não deu para guardar. Veja o motivo em Você, Sua conta."
     static let doLater: LocalizedStringKey = "Fazer depois"
     static let reminderDone: LocalizedStringKey = "Lembrete pronto."
     // Item 70 (R22.5, seção 7): o álbum Lumea. Nenhum texto diz o que tocar no aviso do iPhone.
@@ -1142,6 +1143,7 @@ struct MyPhotosScreen: View {
             return
         }
         importing = (0, album.count)
+        let turn = nextTurn()
         let previous = answers.photoIDs
         // As que já estavam no app (fora as da vez anterior, que saem) não entram de novo.
         let existing = model.snapshot.userPhotos.filter { !previous.contains($0.id) }
@@ -1154,16 +1156,21 @@ struct MyPhotosScreen: View {
             nothingNew = true
             return
         }
-        guard stillWanted(imported.drafts) else { return }
+        guard stillWanted(imported.drafts, turn) else { return }
         model.replaceOnboardingPhotos(previous, with: imported.drafts)
         model.linkAlbum(imported.album)
         answers.photoIDs = imported.drafts.map(\.id)
         answers.albumTitle = imported.album.title
     }
 
-    /// Ela pode ter voltado e escolhido as fotos do Lumea enquanto estas entravam: aí as cópias saem do app.
-    private func stillWanted(_ drafts: [PhotoDraft]) -> Bool {
-        guard answers.ownPhotos == false else { return true }
+    private func nextTurn() -> Int {
+        model.onboardingPhotosTurn += 1
+        return model.onboardingPhotosTurn
+    }
+
+    /// Ela pode ter voltado e escolhido outras (ou as do Lumea) enquanto estas entravam: aí as cópias saem do app.
+    private func stillWanted(_ drafts: [PhotoDraft], _ turn: Int) -> Bool {
+        guard answers.ownPhotos == false || turn != model.onboardingPhotosTurn else { return true }
         drafts.forEach { UserPhotoFiles.delete($0.id) }
         return false
     }
@@ -1190,6 +1197,7 @@ struct MyPhotosScreen: View {
             return
         }
         importing = (0, items.count)
+        let turn = nextTurn()
         let previous = answers.photoIDs
         let fromAlbum = answers.albumTitle != nil
         let known = Set(model.snapshot.userPhotos.filter { !previous.contains($0.id) }.compactMap(\.sourceHash))
@@ -1203,7 +1211,7 @@ struct MyPhotosScreen: View {
                 nothingNew = true
                 return
             }
-            guard stillWanted(result.drafts) else { return }
+            guard stillWanted(result.drafts, turn) else { return }
             model.replaceOnboardingPhotos(previous, with: result.drafts)
             // Trocou o álbum pelas uma a uma: o álbum deixa de ficar ligado (não traz as fotos de volta sozinho).
             if fromAlbum { model.unlinkAlbum() }
@@ -1862,7 +1870,8 @@ struct NextStepsScreen: View {
                 if answers.lockStepDone && noFullAccess && !rehearsal { saveBoardsRow }
                 if showsAccount {
                     stepRow(.account, number: 3, title: OnboardingCopy.accountStep, detail: OnboardingCopy.accountDetail,
-                            granted: true, doneText: OnboardingCopy.accountDone)
+                            granted: model.account.problem == nil, doneText: OnboardingCopy.accountDone,
+                            pendingText: OnboardingCopy.accountPending)
                 }
             }
             .padding(.top, 26)
@@ -1978,7 +1987,8 @@ struct NextStepsScreen: View {
     }
 
     private func stepRow(_ step: Step, number: Int, title: LocalizedStringKey,
-                         detail: LocalizedStringKey, granted: Bool, doneText: LocalizedStringKey) -> some View {
+                         detail: LocalizedStringKey, granted: Bool, doneText: LocalizedStringKey,
+                         pendingText: LocalizedStringKey = OnboardingCopy.refused) -> some View {
         let isCurrent = current == step
         let done = isDone(step)
         return HStack(alignment: .top, spacing: 14) {
@@ -1998,7 +2008,7 @@ struct NextStepsScreen: View {
                 Text(title).font(Typo.sans(16, .semibold)).foregroundStyle(Palette.ink)
                 if done {
                     Group {
-                        if granted { Text(doneText) } else { Text(OnboardingCopy.refused) }
+                        if granted { Text(doneText) } else { Text(pendingText) }
                     }
                     .font(Typo.sans(13.5)).foregroundStyle(granted ? Palette.accent : Palette.muted)
                     .fixedSize(horizontal: false, vertical: true)

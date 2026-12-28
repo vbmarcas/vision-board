@@ -33,7 +33,12 @@ extension AppSnapshot {
         result.settings.iCloudSync = local.settings.iCloudSync
         result.linkedAlbum = local.linkedAlbum
         let assets = Dictionary(local.userPhotos.map { ($0.id, $0.assetID) }, uniquingKeysWith: { a, _ in a })
-        for i in result.userPhotos.indices { result.userPhotos[i].assetID = assets[result.userPhotos[i].id] ?? nil }
+        // A foto que passou a usar o código da conta (`mergeSamePhotos`) continua sendo a mesma da galeria.
+        let same = Dictionary(local.userPhotos.compactMap { p in p.sourceHash.map { ($0, p.assetID) } }, uniquingKeysWith: { a, _ in a })
+        for i in result.userPhotos.indices {
+            let photo = result.userPhotos[i]
+            result.userPhotos[i].assetID = assets[photo.id] ?? photo.sourceHash.flatMap { same[$0] ?? nil }
+        }
         return result
     }
 
@@ -59,7 +64,9 @@ extension AppSnapshot {
 ///   perdeu os dados recebe tudo de volta e nunca apaga a conta.
 public enum SnapshotMerge {
     public static func merge(base: AppSnapshot?, local: AppSnapshot, remote: AppSnapshot) -> AppSnapshot {
-        let old = (local.isBlank ? AppSnapshot() : base ?? AppSnapshot()).forAccount
+        // Um ponto de partida vazio (`AccountBase.forgotten`) é o mesmo que nenhum.
+        let known = local.isBlank ? nil : base.flatMap { $0.isBlank ? nil : $0 }
+        let old = (known ?? AppSnapshot()).forAccount
         let here = local.forAccount
         let there = remote.forAccount
         var result = here
@@ -72,7 +79,17 @@ public enum SnapshotMerge {
         result.focus = pick(old.focus, here.focus, there.focus)
         result.lastGeneration = [here.lastGeneration, there.lastGeneration].compactMap { $0 }.max()
         result.settings = settings(old.settings, here.settings, there.settings)
-        mergeSamePhotos(&result, mine: Set(here.userPhotos.map(\.id)))
+        // Os consertos de versão (fotos e murais): com tudo vindo da conta, vale o dela; na primeira vez que os dois se juntam,
+        // rodam de novo se um dos lados ainda não passou por eles; depois, valem como o resto. Com o menor sempre, a conta
+        // nunca sairia da versão antiga, e o app refaria tudo a cada abertura.
+        func version(_ key: KeyPath<AppSettings, Int>) -> Int {
+            let a = here.settings[keyPath: key], b = there.settings[keyPath: key]
+            if local.isBlank { return b }
+            return known == nil ? min(a, b) : pick(old.settings[keyPath: key], a, b)
+        }
+        result.settings.areaFixVersion = version(\.areaFixVersion)
+        result.settings.photoEngineVersion = version(\.photoEngineVersion)
+        mergeSamePhotos(&result, account: Set(there.userPhotos.map(\.id)))
         return result.keepingLocalParts(of: local)
     }
 
@@ -113,17 +130,25 @@ public enum SnapshotMerge {
             result.concludedOn = pick(base.concludedOn, here.concludedOn, there.concludedOn)
         }
         let old = base?.plan ?? ActionPlan()
-        result.plan.oneTimeActions = items(old.oneTimeActions, here.plan.oneTimeActions, there.plan.oneTimeActions) { _, a, b in
-            var a = a
-            a.isDone = a.isDone || b.isDone
-            return a
+        result.plan.oneTimeActions = items(old.oneTimeActions, here.plan.oneTimeActions, there.plan.oneTimeActions) { base, a, b in
+            var both = a
+            both.isDone = base.map { pick($0.isDone, a.isDone, b.isDone) } ?? (a.isDone || b.isDone)
+            if let base {
+                both.title = pick(base.title, a.title, b.title)
+                both.date = pick(base.date, a.date, b.date)
+            }
+            return both
         }
         result.plan.recurringActions = items(old.recurringActions, here.plan.recurringActions, there.plan.recurringActions,
                                              both: habit)
-        result.plan.milestones = items(old.milestones, here.plan.milestones, there.plan.milestones) { _, a, b in
-            var a = a
-            a.isReached = a.isReached || b.isReached
-            return a
+        result.plan.milestones = items(old.milestones, here.plan.milestones, there.plan.milestones) { base, a, b in
+            var both = a
+            both.isReached = base.map { pick($0.isReached, a.isReached, b.isReached) } ?? (a.isReached || b.isReached)
+            if let base {
+                both.title = pick(base.title, a.title, b.title)
+                both.date = pick(base.date, a.date, b.date)
+            }
+            return both
         }
         return result
     }
@@ -194,37 +219,38 @@ public enum SnapshotMerge {
         result.faithImages = pick(old.faithImages, here.faithImages, there.faithImages)
         result.yearAreas = pick(old.yearAreas, here.yearAreas, there.yearAreas)
         result.accountPhotos = pick(old.accountPhotos, here.accountPhotos, there.accountPhotos)
-        // Os consertos de versão rodam de novo se um dos lados ainda não passou por eles.
-        result.areaFixVersion = min(here.areaFixVersion, there.areaFixVersion)
-        result.photoEngineVersion = min(here.photoEngineVersion, there.photoEngineVersion)
         return result
     }
 
-    /// A mesma foto trazida nos dois aparelhos antes de a conta existir (mesmo arquivo, ids diferentes) fica uma vez só,
-    /// de preferência a deste iPhone, que já tem o arquivo. Os murais passam a apontar para a que ficou.
-    private static func mergeSamePhotos(_ snapshot: inout AppSnapshot, mine: Set<UUID>) {
+    /// A mesma foto trazida nos dois aparelhos (mesmo arquivo, códigos diferentes) fica uma vez só: a da conta, que os outros
+    /// aparelhos já têm. Os murais daqui passam a apontar para ela, e o app aproveita o arquivo deste iPhone (`sameFiles`).
+    private static func mergeSamePhotos(_ snapshot: inout AppSnapshot, account: Set<UUID>) {
         var kept: [String: Int] = [:]
-        var replaced: [String: String] = [:]
-        var photos: [UserPhoto] = []
-        let ordered = snapshot.userPhotos.filter { mine.contains($0.id) } + snapshot.userPhotos.filter { !mine.contains($0.id) }
-        for photo in ordered {
-            guard let hash = photo.sourceHash, let i = kept[hash] else {
-                if let hash = photo.sourceHash { kept[hash] = photos.count }
-                photos.append(photo)
-                continue
-            }
-            // Duas cópias que já eram dela no mesmo aparelho não são assunto da conta.
-            guard !mine.contains(photo.id) else { photos.append(photo); continue }
-            replaced[photo.photoID] = photos[i].photoID
-            if photo.isChosenByHand && !photos[i].isChosenByHand { photos[i].chooseByHand(photo.area) }
+        for (i, photo) in snapshot.userPhotos.enumerated() where account.contains(photo.id) {
+            if let hash = photo.sourceHash, kept[hash] == nil { kept[hash] = i }
         }
-        guard !replaced.isEmpty else { return }
-        snapshot.userPhotos = photos
+        var replaced: [String: String] = [:]
+        var gone: Set<UUID> = []
+        for photo in snapshot.userPhotos where !account.contains(photo.id) {
+            // Duas cópias que já eram dela no mesmo aparelho não são assunto da conta.
+            guard let hash = photo.sourceHash, let i = kept[hash] else { continue }
+            replaced[photo.photoID] = snapshot.userPhotos[i].photoID
+            gone.insert(photo.id)
+            if photo.isChosenByHand && !snapshot.userPhotos[i].isChosenByHand { snapshot.userPhotos[i].chooseByHand(photo.area) }
+        }
+        guard !gone.isEmpty else { return }
+        snapshot.userPhotos.removeAll { gone.contains($0.id) }
         for b in snapshot.boards.indices {
             for p in snapshot.boards[b].photos.indices {
                 if let id = replaced[snapshot.boards[b].photos[p].id] { snapshot.boards[b].photos[p].id = id }
             }
         }
+    }
+
+    /// Das fotos que saíram deste iPhone ao juntar, quais são iguais a uma que ficou: `[a que ficou: a que tem o arquivo aqui]`.
+    public static func sameFiles(gone: [UserPhoto], now: [UserPhoto]) -> [UUID: UUID] {
+        let files = Dictionary(gone.compactMap { p in p.sourceHash.map { ($0, p.id) } }, uniquingKeysWith: { a, _ in a })
+        return Dictionary(now.compactMap { p in p.sourceHash.flatMap { files[$0] }.map { (p.id, $0) } }, uniquingKeysWith: { a, _ in a })
     }
 }
 
@@ -265,6 +291,8 @@ public enum AccountProblem: String, Error, Codable, Sendable, Equatable {
     case needsUpdate
     /// O pacote da conta não abriu. O app nunca grava por cima dele.
     case unreadable
+    /// O iPhone passou para o iCloud de outra pessoa: nada de lá é apagado.
+    case otherICloud
     case other
 }
 
@@ -298,13 +326,20 @@ public struct AccountPackage: Sendable, Equatable {
 public struct AccountBase: Codable, Sendable, Equatable {
     public var accountID: UUID
     public var snapshot: AppSnapshot
+    /// A lista das fotos, como estava na conta.
     public var photos: Set<UUID>
+    /// As que estão na lista e não estão mais lá: saíram, e a internet caiu antes de a lista ser gravada sem elas.
+    public var removed: Set<UUID>
 
-    public init(accountID: UUID, snapshot: AppSnapshot, photos: Set<UUID>) {
+    public init(accountID: UUID, snapshot: AppSnapshot, photos: Set<UUID>, removed: Set<UUID> = []) {
         self.accountID = accountID
         self.snapshot = snapshot
         self.photos = photos
+        self.removed = removed
     }
+
+    /// Os dados deste iPhone não abriram: fica só de que conta ele era. O que falta aqui não foi apagado por ela.
+    public var forgotten: AccountBase { AccountBase(accountID: accountID, snapshot: AppSnapshot(), photos: []) }
 }
 
 /// O que aconteceu com um pedido de fotos.
@@ -366,16 +401,19 @@ public enum AccountSync {
     /// De quantas em quantas levas a lista das fotos vai para a conta: se o app fechar no meio, as que já subiram não sobem de novo.
     static let tripsPerList = 4
 
+    /// - `joining`: ela acabou de entrar. Se a conta do iCloud não for a de `base` (foi apagada e criada de novo), vale como a
+    ///   primeira vez, e os dois lados se somam. Fora disso, outra conta no lugar quer dizer que a dela não está mais ali.
     /// - `join`: recebe o ponto de partida e o pacote da conta (`nil`: vazia), junta com o deste iPhone na hora, já aplica e
     ///   devolve o que vai para a conta (`forAccount`). Quem junta é o app, na linha principal, com o estado daquele momento.
     /// - `keep`: grava o novo ponto de partida na hora. O app pode fechar a qualquer momento, e subir as fotos leva minutos.
     /// - `photosHere`: as fotos com arquivo neste iPhone. `progress`: quantas fotos faltam.
-    public static func run(cloud: any AccountCloud, base: AccountBase?,
+    public static func run(cloud: any AccountCloud, base: AccountBase?, joining: Bool = false,
                            photosHere: @escaping @Sendable () async -> Set<UUID>,
                            join: @escaping @Sendable (AccountBase?, AppSnapshot?) async -> AppSnapshot,
                            keep: @escaping @Sendable (AccountBase) async -> Void,
                            progress: @escaping @Sendable (Int) async -> Void = { _ in }) async -> AccountSyncResult {
-        var trip = AccountTrip(cloud: cloud, photosHere: photosHere, join: join, keep: keep, progress: progress, base: base)
+        var trip = AccountTrip(cloud: cloud, photosHere: photosHere, join: join, keep: keep, progress: progress, base: base,
+                               joining: joining)
         var problem: AccountProblem? = .offline
         for _ in 0..<attempts {
             do {
@@ -403,6 +441,8 @@ private struct AccountTrip {
     let progress: @Sendable (Int) async -> Void
     /// O último ponto em que este iPhone tinha tudo o que estava na conta.
     var base: AccountBase?
+    /// Acabou de entrar, e nada foi junto ainda.
+    var joining: Bool
     /// As metas e os murais estão na conta.
     var saved = false
     /// Fotos que subiram nesta ida e volta.
@@ -419,11 +459,15 @@ private struct AccountTrip {
             package = try await cloud.load()
         } catch AccountSignal.missing {
             // Já havia conta e o lugar sumiu: ela foi apagada. Nunca criar de novo sozinho.
-            guard base == nil else { throw AccountSignal.missing }
+            guard base == nil || joining else { throw AccountSignal.missing }
+            base = nil
             try await cloud.create()
         }
-        // Outra conta no lugar desta: nada daqui muda por causa dela.
-        if let base, package?.accountID != base.accountID { throw AccountSignal.missing }
+        if let known = base?.accountID, known != package?.accountID {
+            // Outra conta no lugar desta: nada daqui muda por causa dela.
+            guard joining else { throw AccountSignal.missing }
+            base = nil
+        }
         let remote = try package.flatMap(Self.open)
         try Task.checkCancellation()
 
@@ -432,21 +476,38 @@ private struct AccountTrip {
         let accountID = package?.accountID ?? UUID()
         var tag = package?.tag
         var listed = package?.photos ?? []
-        var inAccount = listed.union(sent)
+        var inAccount = listed
+        // Só se ninguém mexeu na lista desde então: outro aparelho pode ter subido a foto de novo.
+        if let base, base.photos == listed { inAccount.subtract(base.removed) }
+        inAccount.formUnion(sent)
+        func point(_ snapshot: AppSnapshot) -> AccountBase {
+            AccountBase(accountID: accountID, snapshot: snapshot, photos: listed, removed: listed.subtracting(inAccount))
+        }
         // Este iPhone já tem tudo o que estava na conta: daqui em diante é dela que se parte, mesmo que a gravação falhe.
-        if let remote { await move(to: AccountBase(accountID: accountID, snapshot: remote.forAccount, photos: listed)) }
+        if let remote { await move(to: point(remote.forAccount)) }
+        let plan = AccountPhotoPlan(photos: merged.userPhotos, here: await photosHere(), inAccount: inAccount,
+                                    keepsPhotos: merged.settings.accountPhotos)
+        var leaving = plan.remove
         let data = merged.encoded()
         if package == nil || remote?.forAccount != merged {
-            tag = try await cloud.store(data, accountID: accountID, photos: inAccount, replacing: tag)
+            do {
+                tag = try await cloud.store(data, accountID: accountID, photos: inAccount, replacing: tag)
+            } catch AccountProblem.full where !leaving.isEmpty {
+                // Sem espaço, e há fotos para tirar da conta: tira antes, que é o que abre o espaço.
+                try await cloud.removePhotos(leaving)
+                sent.subtract(leaving)
+                inAccount.subtract(leaving)
+                leaving = []
+                if let remote { await move(to: point(remote.forAccount)) }
+                tag = try await cloud.store(data, accountID: accountID, photos: inAccount, replacing: tag)
+            }
             listed = inAccount
         }
-        await move(to: AccountBase(accountID: accountID, snapshot: merged, photos: listed))
+        await move(to: point(merged))
         saved = true
 
         // 2. As fotos, aos poucos: primeiro as que faltam aqui, depois as que faltam lá.
         var problem: AccountProblem?
-        let plan = AccountPhotoPlan(photos: merged.userPhotos, here: await photosHere(), inAccount: inAccount,
-                                    keepsPhotos: merged.settings.accountPhotos)
         left = plan.download.count + plan.upload.count
         do {
             if !plan.isEmpty { await progress(left) }
@@ -470,10 +531,11 @@ private struct AccountTrip {
                     listed = inAccount
                 }
             }
-            if !plan.remove.isEmpty {
-                try await cloud.removePhotos(plan.remove)
-                sent.subtract(plan.remove)
-                inAccount.subtract(plan.remove)
+            if !leaving.isEmpty {
+                try await cloud.removePhotos(leaving)
+                sent.subtract(leaving)
+                inAccount.subtract(leaving)
+                await move(to: point(merged))
             }
         } catch let signal as AccountSignal {
             throw signal
@@ -492,11 +554,12 @@ private struct AccountTrip {
                 problem = problem ?? Self.problem(error)
             }
         }
-        await move(to: AccountBase(accountID: accountID, snapshot: merged, photos: listed))
+        await move(to: point(merged))
         return problem ?? (left > 0 ? .other : nil) // alguma foto não foi ou não veio: tenta de novo depois
     }
 
     private mutating func move(to new: AccountBase) async {
+        joining = false
         guard new != base else { return }
         base = new
         await keep(new)

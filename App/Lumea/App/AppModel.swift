@@ -114,10 +114,11 @@ final class AppModel {
         }
         let store = try? SnapshotStore(inMemory: false)
         var snapshot = AppSnapshot()
-        if let store, case .loaded(let saved) = store.load() { snapshot = saved }
+        let account = AccountService.make()
+        if let store, case .loaded(let saved) = store.load() { snapshot = saved } else { account.forgetBase() }
         let today = DayKey(date: Date(), calendar: Calendar.current)
         return AppModel(snapshot: snapshot, today: today, language: language, isDemo: false,
-                        store: store, account: AccountService.make())
+                        store: store, account: account)
     }
 
     func save() {
@@ -136,8 +137,10 @@ final class AppModel {
     func start() async {
         guard !isDemo else { return }
         subscriptions.onChange = { [weak self] status in self?.remember(status) }
+        // Ao lado do resto: um álbum grande leva minutos, e o aviso do fim do teste depende do que a loja diz.
+        let shop = Task { await subscriptions.start() }
         if erasePending { await eraseEverythingHere() } else { await becameActive() }
-        await subscriptions.start()
+        await shop.value
     }
 
     /// Voltou para o app (ou abriu): o dia pode ter mudado, e a pessoa pode ter mexido nos Ajustes.
@@ -151,7 +154,7 @@ final class AppModel {
         publishForWidgets()
         await refreshPermissions()
         // A pessoa pode ter desligado a renovação nos Ajustes: a loja é lida de novo (o aviso do teste depende disso).
-        // Na 1ª abertura a loja ainda não começou; o `start()` cuida dela logo depois.
+        // Na 1ª abertura a loja ainda não respondeu; o `start()` cuida dela.
         if subscriptions.status != nil { await subscriptions.refresh() }
         await refreshReminders()
         // Por último: as fotos novas do álbum ligado podem levar alguns segundos e não atrasam o resto.
@@ -187,7 +190,7 @@ final class AppModel {
     /// `AccountService.deleteAccount`).
     func eraseEverythingHere() async {
         guard !isDemo else { return }
-        await account.signOut()
+        await account.forget()
         store?.eraseAll()
         UserPhotoFiles.deleteAll()
         PhotoVectorStore.deleteAll()
@@ -242,11 +245,34 @@ final class AppModel {
     /// O pacote da conta, já junto com o deste iPhone (`SnapshotMerge`): vale na hora.
     func adopt(_ merged: AppSnapshot) {
         guard !isDemo else { return }
+        let before = snapshot.userPhotos
         snapshot = merged
         isStored = store?.save(snapshot) ?? false
+        tidyPhotoFiles(from: before)
         recordTodayBoard()
         publishForWidgets()
         Task { await refreshReminders() }
+    }
+
+    /// As fotos que saíram ao juntar com a conta. A que já estava lá com outro código aproveita o arquivo daqui; a que ela tirou
+    /// em outro aparelho sai deste também (a galeria do iPhone não muda).
+    private func tidyPhotoFiles(from before: [UserPhoto]) {
+        let now = Set(snapshot.userPhotos.map(\.id))
+        let gone = before.filter { !now.contains($0.id) }
+        guard !gone.isEmpty else { return }
+        // Sem gravar as metas, o app reabriria com as de antes: os arquivos delas ficam.
+        guard isStored else { return }
+        var vectors = photoVectors
+        var stuck: Set<UUID> = []
+        for (kept, old) in SnapshotMerge.sameFiles(gone: gone, now: snapshot.userPhotos) {
+            if !UserPhotoFiles.rename(old, to: kept) { stuck.insert(old) }
+            if vectors[kept] == nil { vectors[kept] = vectors[old] }
+        }
+        for photo in gone where !stuck.contains(photo.id) {
+            vectors[photo.id] = nil
+            UserPhotoFiles.delete(photo.id)
+        }
+        photoVectors = vectors
     }
 
     /// Retrato do dia no App Group para o widget, e o pedido para ele se redesenhar.
@@ -319,8 +345,25 @@ final class AppModel {
         return await PhotoAlbum.saveAllToLibrary(rotationPool)
     }
 
+    /// Uma vez de cada vez, e só a última de várias seguidas (girar o relógio muda o horário muitas vezes por segundo). Duas ao
+    /// mesmo tempo deixariam um lembrete num horário que ela já trocou.
     func refreshReminders() async {
         guard !isDemo else { return }
+        remindersTurn += 1
+        let turn = remindersTurn
+        let previous = remindersTask
+        let task = Task {
+            await previous?.value
+            if turn == remindersTurn { await rescheduleReminders() }
+        }
+        remindersTask = task
+        await task.value
+    }
+
+    @ObservationIgnored private var remindersTurn = 0
+    @ObservationIgnored private var remindersTask: Task<Void, Never>?
+
+    private func rescheduleReminders() async {
         let parts = Calendar.current.dateComponents([.hour, .minute], from: Date())
         let now = TimeOfDay(hour: parts.hour ?? 0, minute: parts.minute ?? 0) ?? NotificationSettings.defaultTime
         var planned = NotificationPlanner.plan(today: today, now: now, settings: snapshot.settings.notifications,
@@ -333,7 +376,8 @@ final class AppModel {
                                           settings: snapshot.settings.notifications) {
             planned.append(trial)
         }
-        await Reminders.reschedule(planned, language: language)
+        // A loja ainda não respondeu: o aviso já agendado fica como está.
+        await Reminders.reschedule(planned, language: language, keepsTrialNotice: subscriptions.status == nil)
     }
 
     /// Horário do lembrete da manhã (o primeiro da lista).
@@ -1202,6 +1246,9 @@ final class AppModel {
     }
 
     /// 9b · As fotos escolhidas (o álbum inteiro ou uma a uma). Escolher de novo troca as da vez anterior.
+    /// Qual escolha de fotos do início está valendo. Ela pode voltar e escolher outro álbum com o primeiro ainda entrando.
+    @ObservationIgnored var onboardingPhotosTurn = 0
+
     /// Item 64: tudo de uma vez (um álbum pode ter 300 fotos; antes era uma gravação por foto).
     func replaceOnboardingPhotos(_ previous: [UUID], with drafts: [PhotoDraft]) {
         guard !isDemo else { return }

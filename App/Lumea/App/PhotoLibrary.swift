@@ -151,6 +151,14 @@ enum UserPhotoFiles {
         return true
     }
 
+    /// A mesma foto com outro código (a conta já a tinha): o arquivo só muda de nome, o que dá certo até com o iPhone cheio.
+    /// `false`: não deu, e o arquivo continua com o nome antigo.
+    static func rename(_ old: UUID, to new: UUID) -> Bool {
+        let files = FileManager.default
+        if files.fileExists(atPath: url(new).path) || !files.fileExists(atPath: url(old).path) { return true }
+        return (try? files.moveItem(at: url(old), to: url(new))) != nil
+    }
+
     /// Todas as cópias de uma vez ("Começar do zero"). A pasta nasce de novo no próximo `save`.
     static func deleteAll() {
         try? FileManager.default.removeItem(at: folder)

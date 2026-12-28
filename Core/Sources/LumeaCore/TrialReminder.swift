@@ -15,6 +15,8 @@ import Foundation
 public enum TrialReminder {
     public static let trialDays = 7
     public static let reminderDay = 5
+    /// Começo do identificador do aviso, para o app não tirar o que está agendado enquanto a loja não responde.
+    public static let idPrefix = "lumea.teste."
     public static var daysLeft: Int { trialDays - reminderDay }
 
     /// A tela de assinatura promete o aviso só quando, começando o teste agora, ele seria agendado.
@@ -31,7 +33,7 @@ public enum TrialReminder {
         let time = settings.effectiveTimes.first ?? NotificationSettings.defaultTime
         guard day > today || (day == today && time > now) else { return nil }
         return PlannedNotification(
-            id: "lumea.teste.\(day)", day: day, time: time, content: .trialEnding, visualizationTopic: nil,
+            id: "\(idPrefix)\(day)", day: day, time: time, content: .trialEnding, visualizationTopic: nil,
             title: NotificationTexts.trialEndingTitle(daysLeft: daysLeft), body: NotificationTexts.trialEndingBody)
     }
 }

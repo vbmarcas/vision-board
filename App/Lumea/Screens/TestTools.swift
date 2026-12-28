@@ -99,7 +99,13 @@ struct TestToolsView: View {
         }
         .accessibilityIdentifier("teste.comecar-do-zero")
         .confirmationDialog(Text("Começar do zero?"), isPresented: $confirmingStartOver, titleVisibility: .visible) {
-            Button("Apagar tudo e começar", role: .destructive) { Task { await model.startOver() } }
+            Button("Apagar tudo e começar", role: .destructive) {
+                dismiss() // esta tela fecha antes de o app voltar para a primeira
+                Task {
+                    try? await Task.sleep(nanoseconds: 600_000_000)
+                    await model.startOver()
+                }
+            }
         } message: {
             Text("As metas, os murais e as cópias das fotos saem do app, e ele abre como no primeiro dia. Não dá para desfazer.")
         }

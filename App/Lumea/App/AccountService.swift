@@ -28,9 +28,16 @@ final class AccountService {
         var lastSync: Date?
         /// O último ponto em que este iPhone e a conta estavam iguais.
         var base: AccountBase?
+        /// Acabou de entrar, e nada foi junto ainda (`AccountSync.run`).
+        var joining = true
+        /// Saiu da conta. O ponto de partida fica guardado: se ela entrar de novo neste iPhone daqui a um mês, o que está aqui
+        /// não passa por cima do que é mais novo, e o que ela apagou no outro não volta.
+        var signedOut = false
     }
 
     private var record: Record?
+    /// A conta de que ela saiu neste iPhone.
+    @ObservationIgnored private var past: Record?
     private(set) var isSyncing = false
     /// Fotos que ainda faltam subir ou descer.
     private(set) var photosLeft = 0
@@ -69,9 +76,20 @@ final class AccountService {
     init(cloud: (any AccountCloud)?, file: URL? = nil) {
         self.cloud = cloud
         self.file = file
-        if cloud != nil, let file, let data = try? Data(contentsOf: file) {
-            record = try? JSONDecoder().decode(Record.self, from: data)
+        if cloud != nil, let file, let data = try? Data(contentsOf: file),
+           let saved = try? JSONDecoder().decode(Record.self, from: data) {
+            if saved.signedOut { past = saved } else { record = saved }
         }
+    }
+
+    /// Os dados do app não abriram neste iPhone (ou são outros): o ponto de partida guardado não vale mais. Com ele, o que falta
+    /// aqui pareceria apagado por ela e sumiria da conta. Vai para o arquivo na hora: ela pode refazer o início e fechar o app
+    /// antes de a conta responder.
+    func forgetBase() {
+        guard var known = record ?? past, let base = known.base else { return }
+        known.base = base.forgotten
+        if known.signedOut { past = known } else { record = known }
+        write(known)
     }
 
     static func make() -> AccountService {
@@ -119,10 +137,11 @@ final class AccountService {
         }
     }
 
+    /// Só quando a Apple respondeu mesmo: um erro (sem internet, por exemplo) não tira ninguém da conta.
     private static func isRevoked(_ userID: String) async -> Bool {
         await withCheckedContinuation { continuation in
-            ASAuthorizationAppleIDProvider().getCredentialState(forUserID: userID) { state, _ in
-                continuation.resume(returning: state == .revoked)
+            ASAuthorizationAppleIDProvider().getCredentialState(forUserID: userID) { state, error in
+                continuation.resume(returning: error == nil && state == .revoked)
             }
         }
     }
@@ -146,7 +165,10 @@ final class AccountService {
         guard cloud != nil else { return .failed }
         packageArrived() // ninguém fica esperando uma entrada anterior
         await stop()
-        record = Record(userID: userID)
+        var new = Record(userID: userID)
+        if let known = record ?? past, known.userID == userID { new.base = known.base } // a mesma pessoa, neste mesmo iPhone
+        record = new
+        past = nil
         problem = nil
         closedElsewhere = false
         foundSaved = false
@@ -170,6 +192,12 @@ final class AccountService {
     /// "Sair da conta": tudo continua neste iPhone, e o que foi guardado continua no iCloud dela.
     func signOut() async {
         await stop()
+        leave()
+    }
+
+    /// "Começar do zero" e "Apagar também o que está neste iPhone": sai da conta e não guarda nada sobre ela.
+    func forget() async {
+        await stop()
         close()
     }
 
@@ -182,6 +210,7 @@ final class AccountService {
         await stop()
         closedElsewhere = false
         do {
+            guard try await isMine(cloud) else { return .otherICloud }
             try await cloud.eraseAll()
         } catch let problem as AccountProblem {
             return problem
@@ -190,6 +219,18 @@ final class AccountService {
         }
         close()
         return nil
+    }
+
+    /// O que está no iCloud deste iPhone é a conta dela? Com o iPhone no iCloud de outra pessoa, apagar tiraria o que é da outra.
+    private func isMine(_ cloud: any AccountCloud) async throws -> Bool {
+        guard let mine = record?.base?.accountID else { return true }
+        do {
+            return try await cloud.load().map { $0.accountID == mine } ?? true
+        } catch AccountSignal.missing {
+            return true // não há nada lá
+        } catch AccountProblem.unreadable {
+            return true // não abre, e ela quer apagar
+        }
     }
 
     private func stop() async {
@@ -202,8 +243,20 @@ final class AccountService {
         if running == current { running = nil }
     }
 
+    /// Sai da conta e guarda de onde parou. Se as metas não puderam ser gravadas neste iPhone (cheio, por exemplo), guarda só de
+    /// que conta ele era, pelo mesmo motivo de `keep()`.
+    private func leave() {
+        guard var left = record else { return }
+        close()
+        left.signedOut = true
+        if model?.isStored == false { left.base = left.base?.forgotten }
+        past = left
+        write(left)
+    }
+
     private func close() {
         record = nil
+        past = nil
         problem = nil
         photosLeft = 0
         if let file { try? FileManager.default.removeItem(at: file) }
@@ -257,7 +310,7 @@ final class AccountService {
             again = false
             let filesBefore = UserPhotoFiles.saved
             let result = await AccountSync.run(
-                cloud: cloud, base: record?.base,
+                cloud: cloud, base: record?.base, joining: record?.joining ?? false,
                 photosHere: { UserPhotoFiles.saved },
                 join: { base, remote in await self.join(remote, base: base) },
                 keep: { base in await self.keep(base) },
@@ -267,12 +320,15 @@ final class AccountService {
             // Saiu da conta, ou pediu para apagar, enquanto isto corria.
             guard record != nil, !Task.isCancelled else { return }
             if result.accountGone {
-                close()
+                leave()
                 closedElsewhere = true
                 return
             }
             if let base = result.base { record?.base = base }
-            if result.saved { record?.lastSync = Date() }
+            if result.saved {
+                record?.lastSync = Date()
+                record?.joining = false // também quando não havia nada a juntar
+            }
             problem = result.problem
             photosLeft = result.photosLeft
             keep()
@@ -301,13 +357,18 @@ final class AccountService {
     private func keep(_ base: AccountBase) {
         guard record != nil else { return }
         record?.base = base
+        record?.joining = false
         keep()
     }
 
     /// Grava com a mesma proteção do resto dos dados do app. Só com as metas deste iPhone já gravadas: um ponto de partida mais
     /// novo que elas faria o que falta aqui parecer apagado por ela, e sumiria da conta.
     private func keep() {
-        guard let file, let record, model?.isStored ?? true, let data = try? JSONEncoder().encode(record) else { return }
+        if let record, model?.isStored ?? true { write(record) }
+    }
+
+    private func write(_ record: Record) {
+        guard let file, let data = try? JSONEncoder().encode(record) else { return }
         try? FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
         try? data.write(to: file, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
     }

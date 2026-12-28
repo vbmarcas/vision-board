@@ -401,6 +401,7 @@ TRADUCOES = {
     'Tentar de novo': 'Try again',
     # Rodada 6b, item 48 (AJUSTES_FOTOS_E_MURAIS.md, seção 5).
     'Seu plano grátis tem 1 mural': 'Your free plan has 1 board',
+    'Para criar mais murais, assine o plano completo.': 'To create more boards, get the full plan.',
     'Para criar mais murais, assine o plano completo. Teste grátis por 7 dias.': 'To create more boards, get the full plan. Free for 7 days.',
     'Murais': 'Boards',
     '%lld de %lld': '%lld of %lld',
@@ -794,6 +795,10 @@ TRADUCOES.update({
     'Passos rápidos. Dá para fazer depois, em Você.': 'Quick steps. You can do them later, in You.',
     'Tudo guardado no seu iCloud, para quando trocar de iPhone.': 'Everything kept in your iCloud, for when you change iPhones.',
     'Conta criada. Suas coisas ficam no seu iCloud.': 'Account created. Your things are kept in your iCloud.',
+    'Conta criada, mas ainda não deu para guardar. Veja o motivo em Você, Sua conta.':
+        'Account created, but nothing is saved yet. See why in You, Your account.',
+    'Este iPhone está com outro iCloud. Entre no seu, em Ajustes, para apagar o que está guardado lá.':
+        'This iPhone is using a different iCloud. Sign in to yours in Settings to delete what is kept there.',
 
     # Sua conta
     'Sua conta': 'Your account',

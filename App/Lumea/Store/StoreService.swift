@@ -78,7 +78,9 @@ final class StoreService {
             guard case .verified(let transaction) = result,
                   StoreConfig.productIDs.contains(transaction.productID),
                   transaction.revocationDate == nil else { continue }
-            if let end = transaction.expirationDate, end < Date() { continue }
+            // Vencida e ainda na lista da Apple: só na tolerância, quando o cartão falhou e a Apple está tentando de novo.
+            if let end = transaction.expirationDate, end < Date(),
+               await transaction.subscriptionStatus?.state != Product.SubscriptionInfo.RenewalState.inGracePeriod { continue }
             let found: LumeaCore.SubscriptionStatus = Self.isTrial(transaction) ? .trial : .paid
             if best == nil || (best?.status == .trial && found == .paid) {
                 best = (found, transaction)

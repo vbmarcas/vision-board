@@ -7,4 +7,7 @@ public class SKTestSession {
     public func clearTransactions() {}
     public func allTransactions() -> [SKTestTransaction] { [] }
     public func refundTransaction(identifier: UInt) throws {}
+    public var billingGracePeriodIsEnabled = false
+    public var shouldEnterBillingRetryOnRenewal = false
+    public func forceRenewalOfSubscription(productIdentifier: String) throws {}
 }

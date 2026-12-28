@@ -207,9 +207,12 @@ extension View {
 
 struct FreeLimitSheet: View {
     enum Kind { case goals, boards }
+    @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     let kind: Kind
     let onPlans: () -> Void
+    /// Quem já usou o teste grátis não ganha outro: a frase não promete.
+    private var offersTrial: Bool { model.isDemo || model.subscriptions.isEligibleForTrial }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
@@ -224,7 +227,13 @@ struct FreeLimitSheet: View {
             .padding(.top, 30)
             if kind == .boards {
                 // Seção 5 do AJUSTES_FOTOS_E_MURAIS.md (o "+" da aba Murais).
-                Text("Para criar mais murais, assine o plano completo. Teste grátis por 7 dias.")
+                Group {
+                    if offersTrial {
+                        Text("Para criar mais murais, assine o plano completo. Teste grátis por 7 dias.")
+                    } else {
+                        Text("Para criar mais murais, assine o plano completo.")
+                    }
+                }
                     .font(Typo.sans(14)).foregroundStyle(Palette.muted)
                     .fixedSize(horizontal: false, vertical: true)
             }

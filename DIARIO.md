@@ -250,6 +250,12 @@ Fotos de verdade nos murais, fotos da própria pessoa (seletor sem permissão, �
 - **Decisão 55:** conta opcional com a Apple e o iCloud da própria pessoa, apagar conta no app, tela da assinatura, lembretes, ajuda, privacidade, ícone e os botões das fotos à vista.
 - **O modelo das fotos estava velho no app:** o arquivo não tinha nenhuma frase de Estudos nem dos 13 assuntos da rodada 8b. Recalibrado, ele acerta 90,4% das 509 fotos do pacote (antes, 57,8%), e 87,6% das que ficaram de fora da calibração.
 - **Revisão da conta antes de subir:** o app só anotava "já guardei" depois de todas as fotos. Se fechasse no meio, uma meta apagada podia voltar e uma marcação podia contar em dobro. Agora ele anota cada passo na hora, e as fotos continuam de onde pararam. Um erro de passagem também não dá mais uma foto por perdida.
+- **Outra pessoa revisou o código da conta e do pagamento** e achou problemas de verdade, todos corrigidos antes de subir. Os que mais pesavam:
+  - sair da conta e entrar de novo num iPhone parado há tempo trazia coisas velhas por cima das novas;
+  - com a conta ligada, o app organizaria todas as fotos de novo a cada abertura;
+  - "Apagar conta" com o iPhone no iCloud de outra pessoa apagaria o que é da outra;
+  - quem está na tolerância da Apple (cartão recusado, cobrança sendo refeita) perdia o acesso;
+  - o aviso do fim do teste grátis podia não chegar, e girar o relógio dos lembretes deixava avisos em horários antigos.
 - **Conferência de tipos no Windows (`ferramentas/tipos/conferir.py`):** lê o app inteiro em 30 segundos contra módulos de mentira com as assinaturas da Apple. App, widget, versão da loja e testes do Mac passam sem erro. Não substitui o Mac, mas pega nome trocado, argumento que falta e opcional sem abrir.
 - **Para a loja:** `docs/loja/PASSO_A_PASSO.md` (o que só o titular da conta faz), `docs/loja/NOTAS_DO_REVISOR.md` e `App/scripts/pronto_para_loja.py`, que diz o que ainda falta. Hoje faltam 3 coisas: o nome de quem responde, o e-mail e o endereço das páginas.
 - **Falta o Mac:** compilar, registrar o login com a Apple e o iCloud, rodar `ContaTests`, `StoreTests`, `ComecarDoZeroTests` e `ClassificadorTests` no simulador, e instalar.

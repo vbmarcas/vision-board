@@ -176,6 +176,18 @@ final class ContaTests: XCTestCase {
         let merged = SnapshotMerge.merge(base: base, local: local, remote: remote).goals[0].plan.oneTimeActions[0]
         XCTAssertEqual(merged.title, "Renovar o passaporte")
         XCTAssertTrue(merged.isDone)
+        // Ao contrário também: feita aqui e com nome novo no outro.
+        let other = SnapshotMerge.merge(base: base, local: remote, remote: local).goals[0].plan.oneTimeActions[0]
+        XCTAssertEqual(other, merged)
+        // Desmarcada aqui e com nome novo no outro: não volta a ficar feita.
+        var done = base, undone = base
+        done.goals[0].plan.oneTimeActions[0].isDone = true
+        var renamed = done
+        renamed.goals[0].plan.oneTimeActions[0].title = "Renovar o passaporte"
+        undone.goals[0].plan.oneTimeActions[0].isDone = false
+        let third = SnapshotMerge.merge(base: done, local: undone, remote: renamed).goals[0].plan.oneTimeActions[0]
+        XCTAssertEqual(third.title, "Renovar o passaporte")
+        XCTAssertFalse(third.isDone)
     }
 
     func testEscolhasSoMudamPeloLadoQueMudou() {
@@ -198,10 +210,51 @@ final class ContaTests: XCTestCase {
         let account = used(boards: [board(3, photos: [PhotoSource.userPhotoID(fixedID(11)), PhotoSource.userPhotoID(fixedID(12)), "c", "d"])],
                            photos: [photo(11, hash: "igual", area: .love, byHand: true), photo(12, hash: "outra")])
         let merged = SnapshotMerge.merge(base: nil, local: local, remote: account)
-        XCTAssertEqual(merged.userPhotos.map(\.id), [fixedID(10), fixedID(12)], "fica a deste iPhone, que já tem o arquivo")
+        XCTAssertEqual(merged.userPhotos.map(\.id), [fixedID(11), fixedID(12)], "fica a da conta, que os outros aparelhos já têm")
         XCTAssertEqual(merged.userPhotos[0].area, .love, "com a área que ela tinha escolhido à mão")
-        XCTAssertEqual(merged.boards[1].photos[0].id, PhotoSource.userPhotoID(fixedID(10)), "o mural da conta aponta para ela")
-        XCTAssertEqual(merged.boards[1].photos[1].id, PhotoSource.userPhotoID(fixedID(12)))
+        XCTAssertEqual(merged.boards[0].photos[0].id, PhotoSource.userPhotoID(fixedID(11)), "o mural daqui aponta para ela")
+        XCTAssertEqual(merged.boards[1], account.boards[0], "o da conta não muda")
+        // O arquivo deste iPhone serve para a que ficou: nada precisa descer.
+        let gone = local.userPhotos.filter { old in !merged.userPhotos.contains { $0.id == old.id } }
+        XCTAssertEqual(SnapshotMerge.sameFiles(gone: gone, now: merged.userPhotos), [fixedID(11): fixedID(10)])
+        // A área escolhida à mão aqui vale para a que ficou, e ela continua sendo a mesma da galeria.
+        var mine = photo(10, hash: "igual", area: .travel, byHand: true)
+        mine.assetID = "galeria"
+        let other = SnapshotMerge.merge(base: nil, local: used(photos: [mine]), remote: used(photos: [photo(11, hash: "igual")]))
+        XCTAssertEqual(other.userPhotos.map(\.id), [fixedID(11)])
+        XCTAssertEqual(other.userPhotos[0].area, .travel)
+        XCTAssertEqual(other.userPhotos[0].assetID, "galeria")
+    }
+
+    func testConsertosDeVersaoNaoVoltamAtras() {
+        var before = used(goals: [goal(1, "Meta")])
+        before.settings.photoEngineVersion = 2
+        before.settings.areaFixVersion = 1
+        var after = before
+        after.settings.photoEngineVersion = 3
+        after.settings.areaFixVersion = 2
+        func versions(_ base: AppSnapshot?, _ local: AppSnapshot, _ remote: AppSnapshot) -> [Int] {
+            let settings = SnapshotMerge.merge(base: base, local: local, remote: remote).settings
+            return [settings.photoEngineVersion, settings.areaFixVersion]
+        }
+        XCTAssertEqual(versions(before, after, before), [3, 2], "feito aqui: a conta passa para a versão nova")
+        XCTAssertEqual(versions(before, before, after), [3, 2], "feito no outro aparelho")
+        XCTAssertEqual(versions(nil, after, before), [2, 1], "a primeira vez: o que veio da conta ainda não passou por eles")
+        var new = AppSnapshot()
+        new.settings.photoEngineVersion = 3
+        new.settings.areaFixVersion = 2
+        XCTAssertEqual(versions(nil, new, before), [2, 1], "iPhone novo: tudo veio da conta")
+    }
+
+    func testDadosDaquiQueNaoAbriramNaoApagamAConta() {
+        let account = used(goals: [goal(1, "Japão")], boards: [board(2)])
+        let base = AccountBase(accountID: fixedID(50), snapshot: account, photos: [])
+        // O banco não abriu, e ela refez o início: já não está em branco, e o que falta não foi apagado por ela.
+        let again = used(goals: [goal(3, "Meta refeita")])
+        let merged = SnapshotMerge.merge(base: base.forgotten.snapshot, local: again, remote: account)
+        XCTAssertEqual(Set(merged.goals.map(\.text)), ["Japão", "Meta refeita"])
+        XCTAssertEqual(merged.boards.count, 1)
+        XCTAssertEqual(base.forgotten.accountID, base.accountID)
     }
 
     // MARK: As fotos
@@ -304,6 +357,42 @@ final class ContaTests: XCTestCase {
         XCTAssertEqual(untouched, ["Meta de outra pessoa"])
     }
 
+    func testEntrarDeNovoNaoTrazCoisaVelhaPorCima() async {
+        let cloud = FakeCloud()
+        let old = Phone(used(goals: [goal(1, "Japão"), goal(2, "Apagada depois")]))
+        _ = await old.sync(cloud)
+        // Saiu da conta neste, usou o outro por um mês, e volta a entrar neste.
+        let new = Phone(AppSnapshot())
+        _ = await new.sync(cloud)
+        await new.change { $0.goals[0].text = "Japão e Coreia"; $0.goals.remove(at: 1) }
+        _ = await new.sync(cloud)
+        let result = await old.sync(cloud, joining: true)
+        XCTAssertNil(result.problem)
+        let texts = await old.snapshot.goals.map(\.text), there = await cloud.goalTexts
+        XCTAssertEqual(texts, ["Japão e Coreia"])
+        XCTAssertEqual(there, ["Japão e Coreia"])
+    }
+
+    func testEntrarDepoisDeAContaTerSidoRefeitaSomaTudo() async {
+        let cloud = FakeCloud()
+        let old = Phone(used(goals: [goal(1, "Daqui")]))
+        _ = await old.sync(cloud)
+        await cloud.erase()
+        let new = Phone(used(goals: [goal(2, "Da conta nova")]))
+        _ = await new.sync(cloud)
+        let result = await old.sync(cloud, joining: true)
+        XCTAssertFalse(result.accountGone, "ela acabou de entrar: não é a hora de sair sozinho")
+        let texts = await cloud.goalTexts
+        XCTAssertEqual(Set(texts), ["Daqui", "Da conta nova"])
+        // Sem nada lá, entrar cria a conta com o que está aqui.
+        await cloud.erase()
+        let again = await old.sync(cloud, joining: true)
+        XCTAssertFalse(again.accountGone)
+        XCTAssertNil(again.problem)
+        let back = await cloud.goalTexts
+        XCTAssertEqual(back.count, 2)
+    }
+
     func testVersaoMaisNovaOuPacoteIlegivelNuncaSaoSobrescritos() async throws {
         let cloud = FakeCloud()
         var newer = used(goals: [goal(1, "Da versão nova")])
@@ -351,6 +440,41 @@ final class ContaTests: XCTestCase {
         XCTAssertTrue(left.isEmpty)
         let files = await phone.files
         XCTAssertEqual(files.count, 2)
+    }
+
+    func testICloudCheioTiraAsFotosAntesDeGuardar() async {
+        let cloud = FakeCloud()
+        let phone = Phone(used(goals: [goal(1, "Japão")], photos: [photo(1), photo(2)]))
+        await phone.keepFiles([fixedID(1), fixedID(2)])
+        _ = await phone.sync(cloud)
+        await cloud.fill() // nada mais cabe, nem o pacote, até sair alguma foto
+        await phone.change { $0.settings.accountPhotos = false; $0.goals[0].text = "Japão em abril" }
+        let result = await phone.sync(cloud)
+        XCTAssertNil(result.problem, "o app sugere desligar as fotos: isso precisa abrir espaço")
+        let left = await cloud.photos, listed = await cloud.listedPhotos, texts = await cloud.goalTexts
+        XCTAssertTrue(left.isEmpty)
+        XCTAssertTrue(listed.isEmpty)
+        XCTAssertEqual(texts, ["Japão em abril"])
+    }
+
+    func testInternetQueCaiDepoisDeApagarNaoDeixaAListaMentir() async {
+        let cloud = FakeCloud()
+        let phone = Phone(used(goals: [goal(1, "Meta")], photos: [photo(1), photo(2)]))
+        await phone.keepFiles([fixedID(1), fixedID(2)])
+        _ = await phone.sync(cloud)
+        await phone.change { $0.settings.accountPhotos = false }
+        await cloud.dropAfterRemoving() // apagou as fotos, e a lista não chegou a ser gravada
+        _ = await phone.sync(cloud, closing: true)
+        let gone = await cloud.photos, listed = await cloud.listedPhotos
+        XCTAssertTrue(gone.isEmpty)
+        XCTAssertEqual(listed.count, 2, "a lista da conta ainda diz que elas estão lá")
+        // Ligou de novo: o app sabe que elas saíram e sobe as duas.
+        await cloud.fail(with: nil)
+        await phone.change { $0.settings.accountPhotos = true }
+        let result = await phone.sync(cloud)
+        XCTAssertNil(result.problem)
+        let back = await cloud.photos
+        XCTAssertEqual(back, [fixedID(1), fixedID(2)], "\"Tudo guardado\" precisa ser verdade")
     }
 
     func testSemInternetFicaParaDepois() async {
@@ -500,9 +624,9 @@ private actor Phone {
 
     /// `closing`: o app fecha antes do fim. Só vale o que foi gravado no caminho (`keep`).
     @discardableResult
-    func sync(_ cloud: FakeCloud, closing: Bool = false) async -> AccountSyncResult {
+    func sync(_ cloud: FakeCloud, closing: Bool = false, joining: Bool = false) async -> AccountSyncResult {
         let mine = PhoneCloud(cloud: cloud) { [weak self] in await self?.received($0) }
-        let result = await AccountSync.run(cloud: mine, base: base, photosHere: { await self.files },
+        let result = await AccountSync.run(cloud: mine, base: base, joining: joining, photosHere: { await self.files },
                                            join: { await self.join($0, $1) }, keep: { await self.keep($0) })
         if !closing { base = result.accountGone ? nil : result.base }
         return result
@@ -542,7 +666,9 @@ private actor FakeCloud {
     private var afterLoad: (@Sendable () async -> Void)?
     private var afterSend: (@Sendable () async -> Void)?
     private var losesAnswer = false
+    private var isFull = false
     private var dropsAfter = Int.max
+    private var dropsAfterRemoving = false
 
     var goalTexts: [String] {
         guard let package, case .loaded(let s) = AppSnapshot.decode(package.data) else { return [] }
@@ -557,8 +683,12 @@ private actor FakeCloud {
     func whenSent(_ action: @escaping @Sendable () async -> Void) { afterSend = action }
     /// A próxima gravação chega, mas quem gravou não fica sabendo.
     func loseNextAnswer() { losesAnswer = true }
+    /// Sem espaço até alguma foto sair.
+    func fill() { isFull = true }
     /// Sem internet depois de `n` fotos enviadas.
     func drop(afterSending n: Int) { dropsAfter = n }
+    /// Sem internet depois de apagar fotos.
+    func dropAfterRemoving() { dropsAfterRemoving = true }
     var listedPhotos: Set<UUID> { package?.photos ?? [] }
     func erase() { exists = false; package = nil; photos = [] }
     func put(_ data: Data) {
@@ -587,6 +717,7 @@ private actor FakeCloud {
         if let failure { throw failure }
         guard exists else { throw AccountSignal.missing }
         guard package?.tag == tag else { throw AccountSignal.changed }
+        if isFull { throw AccountProblem.full }
         version += 1
         stores += 1
         package = AccountPackage(accountID: accountID, data: data, photos: photos, tag: "v\(version)")
@@ -619,5 +750,10 @@ private actor FakeCloud {
     func removePhotos(_ ids: [UUID]) throws {
         if let failure { throw failure }
         photos.subtract(ids)
+        isFull = false
+        if dropsAfterRemoving {
+            dropsAfterRemoving = false
+            failure = .offline
+        }
     }
 }

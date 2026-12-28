@@ -22,7 +22,7 @@ struct LumeaApp: App {
                     started = true
                 }
                 .onChange(of: scenePhase) { _, phase in
-                    guard started else { return }
+                    // Mesmo com a 1ª abertura ainda arrumando as fotos: o que ela mudou precisa ser guardado.
                     if phase == .background {
                         // Item 70: o álbum Lumea se atualiza uma vez, com todas as mudanças juntas.
                         let task = BackgroundTask()
@@ -34,7 +34,7 @@ struct LumeaApp: App {
                         }
                         return
                     }
-                    guard phase == .active else { return }
+                    guard started, phase == .active else { return }
                     Task { await model.becameActive() }
                 }
         }

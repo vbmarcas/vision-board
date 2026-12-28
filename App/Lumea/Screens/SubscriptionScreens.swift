@@ -89,7 +89,11 @@ struct SubscriptionView: View {
                 VStack(alignment: .leading, spacing: 16) {
                     SubscriptionCard()
                     if model.subscriptions.paymentProblem { paymentCard }
-                    if status == .free { whatIsIncluded } else { plan }
+                    if status == .free {
+                        whatIsIncluded
+                    } else if model.isDemo || model.subscriptions.activeProductID != nil {
+                        plan // qual plano é, só depois que a loja disser
+                    }
                     if let note {
                         Text(note).font(Typo.sans(13)).foregroundStyle(Palette.muted)
                             .fixedSize(horizontal: false, vertical: true)
@@ -261,19 +265,16 @@ struct SubscriptionView: View {
     }
 }
 
-/// A folha de reembolso da Apple, que só existe para uma compra de verdade.
+/// A folha de reembolso da Apple, que só abre para uma compra de verdade (sem compra, o botão nem aparece). Fica sempre no lugar:
+/// se ela só entrasse depois da compra, a tela inteira seria refeita por baixo dos planos abertos.
 private struct RefundSheet: ViewModifier {
     let transactionID: UInt64?
     @Binding var isPresented: Bool
     let onSent: (Bool) -> Void
 
     func body(content: Content) -> some View {
-        if let transactionID {
-            content.refundRequestSheet(for: transactionID, isPresented: $isPresented) { result in
-                if case .success(.success) = result { onSent(true) } else { onSent(false) }
-            }
-        } else {
-            content
+        content.refundRequestSheet(for: transactionID ?? 0, isPresented: $isPresented) { result in
+            if case .success(.success) = result { onSent(true) } else { onSent(false) }
         }
     }
 }

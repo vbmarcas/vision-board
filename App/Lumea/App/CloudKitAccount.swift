@@ -185,7 +185,8 @@ actor CloudKitAccount: AccountCloud {
         do { status = try await container.accountStatus() } catch { throw Self.translated(error) }
         switch status {
         case .available: return
-        case .couldNotDetermine, .temporarilyUnavailable: throw AccountProblem.offline
+        case .couldNotDetermine: throw AccountProblem.offline
+        // Sem iCloud, bloqueado, ou à espera de ela confirmar a senha nos Ajustes (`.temporarilyUnavailable`).
         default: throw AccountProblem.noICloud
         }
     }
@@ -202,9 +203,9 @@ actor CloudKitAccount: AccountCloud {
         case .zoneNotFound, .userDeletedZone: return AccountSignal.missing
         case .serverRecordChanged: return AccountSignal.changed
         case .quotaExceeded: return AccountProblem.full
-        case .notAuthenticated, .managedAccountRestricted: return AccountProblem.noICloud
+        case .notAuthenticated, .managedAccountRestricted, .accountTemporarilyUnavailable: return AccountProblem.noICloud
         case .networkUnavailable, .networkFailure, .serviceUnavailable, .requestRateLimited, .zoneBusy, .serverResponseLost,
-             .accountTemporarilyUnavailable, .operationCancelled:
+             .operationCancelled:
             return AccountProblem.offline
         case .incompatibleVersion: return AccountProblem.needsUpdate
         case .partialFailure:
