@@ -53,7 +53,8 @@ extension AppSnapshot {
 /// - criado em um lado só: fica;
 /// - apagado em um lado e sem mudança no outro: sai. Apagado em um e mudado no outro: fica (nada do que ela escreveu
 ///   some sem ela pedir);
-/// - a mesma coisa mudada nos dois: campo a campo; no mesmo campo, vale este iPhone. As marcações dos hábitos se somam.
+/// - a mesma coisa mudada nos dois: campo a campo; no mesmo campo, vale este iPhone. As marcações dos hábitos valem dia a dia.
+/// - juntar de novo o que já foi junto não muda nada: a internet cai no meio, e o app repete.
 /// - sem `base` (a primeira vez neste iPhone): os dois se somam. O mesmo quando o app daqui está em branco: um iPhone que
 ///   perdeu os dados recebe tudo de volta e nunca apaga a conta.
 public enum SnapshotMerge {
@@ -127,7 +128,8 @@ public enum SnapshotMerge {
         return result
     }
 
-    /// As marcações dos dois aparelhos se somam: cada dia fica com o que tinha, mais o que cada lado marcou ou desmarcou.
+    /// Cada dia fica com o que tem o lado que mexeu nele. Se os dois mexeram, fica o maior, e não a soma: a mesma marcação pode
+    /// estar nos dois lados (a gravação chegou à conta e a resposta se perdeu, ou ela marcou o hábito do dia nos dois aparelhos).
     private static func habit(_ base: RecurringAction?, _ here: RecurringAction, _ there: RecurringAction) -> RecurringAction {
         func count(_ action: RecurringAction?) -> [DayKey: Int] {
             (action?.completions ?? []).reduce(into: [:]) { $0[$1, default: 0] += 1 }
@@ -135,8 +137,8 @@ public enum SnapshotMerge {
         let old = count(base), mine = count(here), theirs = count(there)
         var days: [DayKey] = []
         for day in Set(mine.keys).union(theirs.keys) {
-            let a = mine[day] ?? 0, b = theirs[day] ?? 0
-            let total = base == nil ? max(a, b) : max(0, a + b - (old[day] ?? 0))
+            let a = mine[day] ?? 0, b = theirs[day] ?? 0, before = old[day] ?? 0
+            let total = a == before ? b : b == before ? a : max(a, b)
             days += Array(repeating: day, count: total)
         }
         let frequency = base.map { pick($0.frequency, here.frequency, there.frequency) } ?? here.frequency
@@ -344,12 +346,16 @@ public struct AccountSyncResult: Sendable, Equatable {
     public var photosLeft: Int
     /// A conta foi apagada em outro aparelho (ou nos Ajustes): sair dela aqui, sem mexer no que está no iPhone.
     public var accountGone: Bool
+    /// As metas e os murais deste momento estão na conta, mesmo que tenha faltado alguma foto.
+    public var saved: Bool
 
-    public init(base: AccountBase?, problem: AccountProblem? = nil, photosLeft: Int = 0, accountGone: Bool = false) {
+    public init(base: AccountBase?, problem: AccountProblem? = nil, photosLeft: Int = 0, accountGone: Bool = false,
+                saved: Bool = false) {
         self.base = base
         self.problem = problem
         self.photosLeft = photosLeft
         self.accountGone = accountGone
+        self.saved = saved
     }
 }
 
@@ -357,74 +363,94 @@ public struct AccountSyncResult: Sendable, Equatable {
 public enum AccountSync {
     static let attempts = 4
     static let photosPerTrip = 5
+    /// De quantas em quantas levas a lista das fotos vai para a conta: se o app fechar no meio, as que já subiram não sobem de novo.
+    static let tripsPerList = 4
 
-    /// - `join`: recebe o pacote da conta (`nil`: vazia), junta com o deste iPhone na hora, já aplica e devolve o que vai
-    ///   para a conta (`forAccount`). Quem junta é o app, na linha principal, com o estado daquele momento.
+    /// - `join`: recebe o ponto de partida e o pacote da conta (`nil`: vazia), junta com o deste iPhone na hora, já aplica e
+    ///   devolve o que vai para a conta (`forAccount`). Quem junta é o app, na linha principal, com o estado daquele momento.
+    /// - `keep`: grava o novo ponto de partida na hora. O app pode fechar a qualquer momento, e subir as fotos leva minutos.
     /// - `photosHere`: as fotos com arquivo neste iPhone. `progress`: quantas fotos faltam.
     public static func run(cloud: any AccountCloud, base: AccountBase?,
-                           photosHere: @Sendable () async -> Set<UUID>,
-                           join: @Sendable (AppSnapshot?) async -> AppSnapshot,
-                           progress: @Sendable (Int) async -> Void = { _ in }) async -> AccountSyncResult {
+                           photosHere: @escaping @Sendable () async -> Set<UUID>,
+                           join: @escaping @Sendable (AccountBase?, AppSnapshot?) async -> AppSnapshot,
+                           keep: @escaping @Sendable (AccountBase) async -> Void,
+                           progress: @escaping @Sendable (Int) async -> Void = { _ in }) async -> AccountSyncResult {
+        var trip = AccountTrip(cloud: cloud, photosHere: photosHere, join: join, keep: keep, progress: progress, base: base)
+        var problem: AccountProblem? = .offline
         for _ in 0..<attempts {
             do {
-                return try await trip(cloud, base, photosHere, join, progress)
+                problem = try await trip.go()
+                break
             } catch AccountSignal.changed {
                 continue // outro aparelho gravou no meio: lê de novo
             } catch AccountSignal.missing {
-                return AccountSyncResult(base: base, accountGone: true) // apagada no meio do caminho
-            } catch let problem as AccountProblem {
-                return AccountSyncResult(base: base, problem: problem)
+                return AccountSyncResult(base: trip.base, accountGone: true)
             } catch {
-                return AccountSyncResult(base: base, problem: error is CancellationError ? .offline : .other)
+                problem = AccountTrip.problem(error)
+                break
             }
         }
-        return AccountSyncResult(base: base, problem: .offline)
+        return AccountSyncResult(base: trip.base, problem: problem, photosLeft: max(0, trip.left), saved: trip.saved)
     }
+}
 
-    private static func trip(_ cloud: any AccountCloud, _ base: AccountBase?,
-                             _ photosHere: @Sendable () async -> Set<UUID>,
-                             _ join: @Sendable (AppSnapshot?) async -> AppSnapshot,
-                             _ progress: @Sendable (Int) async -> Void) async throws -> AccountSyncResult {
+/// O caminho de uma ida e volta. O que já ficou garantido (`base`, `sent`) continua valendo se ela parar no meio ou recomeçar.
+private struct AccountTrip {
+    let cloud: any AccountCloud
+    let photosHere: @Sendable () async -> Set<UUID>
+    let join: @Sendable (AccountBase?, AppSnapshot?) async -> AppSnapshot
+    let keep: @Sendable (AccountBase) async -> Void
+    let progress: @Sendable (Int) async -> Void
+    /// O último ponto em que este iPhone tinha tudo o que estava na conta.
+    var base: AccountBase?
+    /// As metas e os murais estão na conta.
+    var saved = false
+    /// Fotos que subiram nesta ida e volta.
+    var sent: Set<UUID> = []
+    /// Fotos que ainda faltam subir ou descer.
+    var left = 0
+
+    /// Devolve o que faltou, quando o pacote foi e alguma foto não. Sem o pacote, quem fala é o erro.
+    mutating func go() async throws -> AccountProblem? {
+        left = 0
+        saved = false
         var package: AccountPackage?
         do {
             package = try await cloud.load()
         } catch AccountSignal.missing {
             // Já havia conta e o lugar sumiu: ela foi apagada. Nunca criar de novo sozinho.
-            guard base == nil else { return AccountSyncResult(base: base, accountGone: true) }
+            guard base == nil else { throw AccountSignal.missing }
             try await cloud.create()
         }
-        if let base, package?.accountID != base.accountID { return AccountSyncResult(base: base, accountGone: true) }
-
-        var remote: AppSnapshot?
-        if let package {
-            switch AppSnapshot.decode(package.data) {
-            case .loaded(let saved): remote = saved
-            case .empty: remote = nil
-            case .newerVersion: throw AccountProblem.needsUpdate
-            case .unreadable: throw AccountProblem.unreadable
-            }
-        }
+        // Outra conta no lugar desta: nada daqui muda por causa dela.
+        if let base, package?.accountID != base.accountID { throw AccountSignal.missing }
+        let remote = try package.flatMap(Self.open)
         try Task.checkCancellation()
 
         // 1. O pacote: metas, murais e escolhas. É pequeno e o mais importante.
-        let merged = await join(remote)
-        let data = merged.encoded()
+        let merged = await join(base, remote)
         let accountID = package?.accountID ?? UUID()
-        var inAccount = package?.photos ?? []
         var tag = package?.tag
+        var listed = package?.photos ?? []
+        var inAccount = listed.union(sent)
+        // Este iPhone já tem tudo o que estava na conta: daqui em diante é dela que se parte, mesmo que a gravação falhe.
+        if let remote { await move(to: AccountBase(accountID: accountID, snapshot: remote.forAccount, photos: listed)) }
+        let data = merged.encoded()
         if package == nil || remote?.forAccount != merged {
             tag = try await cloud.store(data, accountID: accountID, photos: inAccount, replacing: tag)
+            listed = inAccount
         }
-        var result = AccountSyncResult(base: AccountBase(accountID: accountID, snapshot: merged, photos: inAccount))
+        await move(to: AccountBase(accountID: accountID, snapshot: merged, photos: listed))
+        saved = true
 
         // 2. As fotos, aos poucos: primeiro as que faltam aqui, depois as que faltam lá.
+        var problem: AccountProblem?
         let plan = AccountPhotoPlan(photos: merged.userPhotos, here: await photosHere(), inAccount: inAccount,
                                     keepsPhotos: merged.settings.accountPhotos)
-        guard !plan.isEmpty else { return result }
-        var left = plan.download.count + plan.upload.count
-        await progress(left)
+        left = plan.download.count + plan.upload.count
         do {
-            for group in plan.download.inGroups(of: photosPerTrip) {
+            if !plan.isEmpty { await progress(left) }
+            for group in plan.download.inGroups(of: AccountSync.photosPerTrip) {
                 try Task.checkCancellation()
                 let result = try await cloud.fetchPhotos(group)
                 // Estava na lista e não na conta: o aparelho que tem o arquivo sobe de novo.
@@ -432,30 +458,61 @@ public enum AccountSync {
                 left -= result.came.count + result.missing.count
                 await progress(left)
             }
-            for group in plan.upload.inGroups(of: photosPerTrip) {
+            for (n, group) in plan.upload.inGroups(of: AccountSync.photosPerTrip).enumerated() {
                 try Task.checkCancellation()
-                let sent = try await cloud.sendPhotos(group)
-                inAccount.formUnion(sent)
-                left -= sent.count
+                let done = try await cloud.sendPhotos(group)
+                sent.formUnion(done)
+                inAccount.formUnion(done)
+                left -= done.count
                 await progress(left)
+                if (n + 1) % AccountSync.tripsPerList == 0 && inAccount != listed {
+                    tag = try await cloud.store(data, accountID: accountID, photos: inAccount, replacing: tag)
+                    listed = inAccount
+                }
             }
             if !plan.remove.isEmpty {
                 try await cloud.removePhotos(plan.remove)
+                sent.subtract(plan.remove)
                 inAccount.subtract(plan.remove)
             }
-        } catch let problem as AccountProblem {
-            result.problem = problem
-        } catch is CancellationError {
-            result.problem = .offline
+        } catch let signal as AccountSignal {
+            throw signal
+        } catch {
+            problem = Self.problem(error)
         }
-        result.photosLeft = max(0, left)
-        if left > 0 && result.problem == nil { result.problem = .other } // alguma foto não foi ou não veio: tenta de novo depois
-        // 3. A lista das fotos que chegaram, mesmo quando faltou alguma.
-        if inAccount != package?.photos ?? [] {
-            _ = try await cloud.store(data, accountID: accountID, photos: inAccount, replacing: tag)
-            result.base?.photos = inAccount
+
+        // 3. A lista das fotos que estão na conta, mesmo quando faltou alguma.
+        if inAccount != listed {
+            do {
+                _ = try await cloud.store(data, accountID: accountID, photos: inAccount, replacing: tag)
+                listed = inAccount
+            } catch let signal as AccountSignal {
+                throw signal
+            } catch {
+                problem = problem ?? Self.problem(error)
+            }
         }
-        return result
+        await move(to: AccountBase(accountID: accountID, snapshot: merged, photos: listed))
+        return problem ?? (left > 0 ? .other : nil) // alguma foto não foi ou não veio: tenta de novo depois
+    }
+
+    private mutating func move(to new: AccountBase) async {
+        guard new != base else { return }
+        base = new
+        await keep(new)
+    }
+
+    private static func open(_ package: AccountPackage) throws -> AppSnapshot? {
+        switch AppSnapshot.decode(package.data) {
+        case .loaded(let saved): return saved
+        case .empty: return nil
+        case .newerVersion: throw AccountProblem.needsUpdate
+        case .unreadable: throw AccountProblem.unreadable
+        }
+    }
+
+    static func problem(_ error: Error) -> AccountProblem {
+        (error as? AccountProblem) ?? (error is CancellationError ? .offline : .other)
     }
 }
 

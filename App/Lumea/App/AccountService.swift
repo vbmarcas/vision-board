@@ -35,7 +35,8 @@ final class AccountService {
     /// Fotos que ainda faltam subir ou descer.
     private(set) var photosLeft = 0
     private(set) var problem: AccountProblem?
-    /// O que estava no iCloud foi apagado em outro aparelho ou nos Ajustes: este saiu da conta sozinho, com tudo o que tinha.
+    /// A conta não está mais no iCloud deste iPhone: foi apagada em outro aparelho ou nos Ajustes, ou o iPhone passou para o
+    /// iCloud de outra pessoa. O app saiu dela sozinho, com tudo o que tinha aqui.
     private(set) var closedElsewhere = false
 
     @ObservationIgnored weak var model: AppModel?
@@ -222,9 +223,13 @@ final class AccountService {
         }
     }
 
-    /// O app foi para o segundo plano: guarda o que estava esperando.
+    /// O app foi para o segundo plano: guarda o que estava esperando, ou usa o tempo que o iOS dá (uns 30 segundos) para
+    /// adiantar o que está no meio.
     func flush() async {
-        guard pending != nil else { return }
+        guard pending != nil else {
+            await running?.value
+            return
+        }
         pending?.cancel()
         pending = nil
         await sync()
@@ -250,12 +255,12 @@ final class AccountService {
         defer { isSyncing = false }
         repeat {
             again = false
-            let base = record?.base
             let filesBefore = UserPhotoFiles.saved
             let result = await AccountSync.run(
-                cloud: cloud, base: base,
+                cloud: cloud, base: record?.base,
                 photosHere: { UserPhotoFiles.saved },
-                join: { remote in await self.join(remote, base: base) },
+                join: { base, remote in await self.join(remote, base: base) },
+                keep: { base in await self.keep(base) },
                 progress: { left in await self.show(photosLeft: left) })
             let arrived = UserPhotoFiles.saved.subtracting(filesBefore)
             if !arrived.isEmpty { model?.photosArrived(arrived) }
@@ -266,10 +271,8 @@ final class AccountService {
                 closedElsewhere = true
                 return
             }
-            if result.base != nil {
-                record?.base = result.base
-                if result.problem == nil || result.problem == .full { record?.lastSync = Date() }
-            }
+            if let base = result.base { record?.base = base }
+            if result.saved { record?.lastSync = Date() }
             problem = result.problem
             photosLeft = result.photosLeft
             keep()
@@ -294,9 +297,17 @@ final class AccountService {
         model?.photosMoved()
     }
 
-    /// Grava com a mesma proteção do resto dos dados do app.
+    /// O novo ponto de partida, gravado na hora: se o app fechar no meio das fotos, a próxima vez continua daqui.
+    private func keep(_ base: AccountBase) {
+        guard record != nil else { return }
+        record?.base = base
+        keep()
+    }
+
+    /// Grava com a mesma proteção do resto dos dados do app. Só com as metas deste iPhone já gravadas: um ponto de partida mais
+    /// novo que elas faria o que falta aqui parecer apagado por ela, e sumiria da conta.
     private func keep() {
-        guard let file, let record, let data = try? JSONEncoder().encode(record) else { return }
+        guard let file, let record, model?.isStored ?? true, let data = try? JSONEncoder().encode(record) else { return }
         try? FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
         try? data.write(to: file, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
     }

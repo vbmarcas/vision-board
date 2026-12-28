@@ -37,6 +37,8 @@ final class AppModel {
     let blockCatalog: BlockCatalog
     let isDemo: Bool
     private let store: SnapshotStore?
+    /// O que está na tela já está gravado neste iPhone. A conta só anda para a frente com isso (`AccountService.keep`).
+    @ObservationIgnored private(set) var isStored: Bool
     /// Aba pedida por um widget ou pelo toque numa notificação (a barra de abas lê e limpa).
     var requestedTab: AppTab?
     /// Compra e direito de uso (StoreKit 2).
@@ -88,6 +90,7 @@ final class AppModel {
         self.language = language
         self.isDemo = isDemo
         self.store = store
+        self.isStored = store != nil
         self.account = account ?? AccountService(cloud: nil)
         self.baseCatalog = PhotoLibrary.pack.catalog(fallback: DemoContent.subthemeCatalog)
         self.blockCatalog = DemoContent.blockCatalog
@@ -118,7 +121,7 @@ final class AppModel {
     }
 
     func save() {
-        store?.save(snapshot)
+        isStored = store?.save(snapshot) ?? false
         // Durante o onboarding, só o snapshot: os widgets recebem tudo de uma vez no `finishOnboarding()`
         // (cada ficha e cada toque grava as respostas).
         if snapshot.settings.onboardingDone {
@@ -240,7 +243,7 @@ final class AppModel {
     func adopt(_ merged: AppSnapshot) {
         guard !isDemo else { return }
         snapshot = merged
-        store?.save(snapshot)
+        isStored = store?.save(snapshot) ?? false
         recordTodayBoard()
         publishForWidgets()
         Task { await refreshReminders() }

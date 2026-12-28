@@ -130,7 +130,7 @@ final class ContaTests: XCTestCase {
         XCTAssertEqual(merged.goals[0].nickname, "Corrida", "o que só o outro mudou entra")
     }
 
-    func testMarcacoesDosHabitosSeSomam() {
+    func testMarcacoesDosHabitosDosDoisLados() {
         var habit = RecurringAction(id: fixedID(20), title: "Treinar", frequency: .weekly, timesPerPeriod: 3)
         habit.markDone(on: day(2026, 12, 21))
         let base = used(goals: [goal(1, "Corpo", plan: ActionPlan(recurringActions: [habit]))])
@@ -149,6 +149,22 @@ final class ContaTests: XCTestCase {
         // Sem ponto de partida, o mesmo dia não conta duas vezes.
         let first = SnapshotMerge.merge(base: nil, local: local, remote: remote).goals[0].plan.recurringActions[0].completions
         XCTAssertEqual(first, [day(2026, 12, 21), day(2026, 12, 22), day(2026, 12, 23)])
+    }
+
+    func testAMesmaMarcacaoNosDoisLadosContaUmaVez() {
+        var habit = RecurringAction(id: fixedID(20), title: "Meditar", frequency: .daily, timesPerPeriod: 1)
+        func plan() -> AppSnapshot { used(goals: [goal(1, "Calma", plan: ActionPlan(recurringActions: [habit]))]) }
+        let base = plan()
+        habit.markDone(on: day(2026, 12, 22))
+        let marked = plan()
+        habit.markDone(on: day(2026, 12, 23))
+        let next = plan()
+        // Marcou no dia 22 nos dois aparelhos (ou a conta recebeu e este iPhone não soube), e no dia 23 só aqui.
+        let merged = SnapshotMerge.merge(base: base, local: next, remote: marked)
+        XCTAssertEqual(merged.goals[0].plan.recurringActions[0].completions, [day(2026, 12, 22), day(2026, 12, 23)])
+        // Juntar de novo o que já foi junto não muda nada.
+        XCTAssertEqual(SnapshotMerge.merge(base: base, local: merged, remote: marked), merged)
+        XCTAssertEqual(SnapshotMerge.merge(base: base, local: merged, remote: merged), merged)
     }
 
     func testTarefaFeitaEmUmAparelhoFicaFeita() {
@@ -370,6 +386,82 @@ final class ContaTests: XCTestCase {
         XCTAssertEqual(files, [fixedID(1), fixedID(2)])
     }
 
+    func testFecharOAppNoMeioDasFotosNaoTrazDeVoltaOQueElaApagou() async {
+        let cloud = FakeCloud()
+        let phone = Phone(used(goals: [goal(1, "Japão")]))
+        _ = await phone.sync(cloud)
+        let mistake = goal(2, "Meta por engano"), picture = photo(5)
+        await phone.change { $0.goals.append(mistake); $0.userPhotos = [picture] }
+        await phone.keepFiles([fixedID(5)])
+        // As metas chegam à conta, e o app fecha enquanto a foto sobe.
+        await phone.sync(cloud, closing: true)
+        let texts = await cloud.goalTexts
+        XCTAssertEqual(texts, ["Japão", "Meta por engano"])
+        await phone.change { $0.goals.removeAll { $0.id == mistake.id } }
+        let result = await phone.sync(cloud)
+        XCTAssertNil(result.problem)
+        let here = await phone.snapshot, there = await cloud.goalTexts
+        XCTAssertEqual(here.goals.map(\.text), ["Japão"], "a meta apagada não volta")
+        XCTAssertEqual(there, ["Japão"])
+    }
+
+    func testRespostaPerdidaNaoContaAMarcacaoEmDobro() async {
+        let cloud = FakeCloud()
+        let habit = RecurringAction(id: fixedID(20), title: "Meditar", frequency: .daily, timesPerPeriod: 1)
+        let phone = Phone(used(goals: [goal(1, "Calma", plan: ActionPlan(recurringActions: [habit]))]))
+        _ = await phone.sync(cloud)
+        let first = day(2026, 12, 22), second = day(2026, 12, 23)
+        await phone.change { $0.goals[0].plan.recurringActions[0].markDone(on: first) }
+        await cloud.loseNextAnswer() // gravou, e a internet caiu antes da resposta
+        let lost = await phone.sync(cloud)
+        XCTAssertEqual(lost.problem, .offline)
+        XCTAssertFalse(lost.saved, "sem a resposta, a tela não diz que guardou")
+        await phone.change { $0.goals[0].plan.recurringActions[0].markDone(on: second) }
+        let result = await phone.sync(cloud)
+        XCTAssertNil(result.problem)
+        XCTAssertTrue(result.saved)
+        let here = await phone.snapshot
+        XCTAssertEqual(here.goals[0].plan.recurringActions[0].completions, [first, second])
+    }
+
+    func testAsFotosContinuamDeOndePararam() async {
+        let cloud = FakeCloud()
+        let all = (100..<160).map { photo($0) }
+        let phone = Phone(used(goals: [goal(1, "Japão")], photos: all))
+        await phone.keepFiles(Set(all.map(\.id)))
+        await cloud.drop(afterSending: 45) // a internet cai com 45 das 60 fotos na conta
+        let result = await phone.sync(cloud, closing: true)
+        XCTAssertEqual(result.problem, .offline)
+        XCTAssertTrue(result.saved, "as metas já estavam guardadas")
+        XCTAssertEqual(result.photosLeft, 15)
+        await cloud.drop(afterSending: .max)
+        await cloud.fail(with: nil)
+        let again = await phone.sync(cloud)
+        XCTAssertNil(again.problem)
+        let sent = await cloud.sent, listed = await cloud.listedPhotos
+        XCTAssertEqual(sent, 65, "a lista tinha ido com 40: só a última leva sobe de novo")
+        XCTAssertEqual(listed.count, 60)
+    }
+
+    func testOutroAparelhoNoMeioDasFotosNaoFazSubirTudoDeNovo() async {
+        let cloud = FakeCloud()
+        let a = Phone(used(goals: [goal(1, "Japão")]))
+        _ = await a.sync(cloud)
+        let b = Phone(AppSnapshot())
+        _ = await b.sync(cloud)
+        let all = (100..<112).map { photo($0) }, fromB = goal(3, "Meta do B")
+        await a.change { $0.userPhotos = all }
+        await a.keepFiles(Set(all.map(\.id)))
+        await b.change { $0.goals.append(fromB) }
+        await cloud.whenSent { _ = await b.sync(cloud) } // o B grava enquanto as fotos do A sobem
+        let result = await a.sync(cloud)
+        XCTAssertNil(result.problem)
+        let sent = await cloud.sent, listed = await cloud.listedPhotos, mine = await a.snapshot
+        XCTAssertEqual(sent, 12, "cada foto sobe uma vez")
+        XCTAssertEqual(listed.count, 12)
+        XCTAssertEqual(mine.goals.map(\.text), ["Japão", "Meta do B"])
+    }
+
     func testFotoQueSumiuDaContaSobeDeNovo() async {
         let cloud = FakeCloud()
         let a = Phone(used(photos: [photo(1)]))
@@ -397,18 +489,22 @@ private actor Phone {
     func keepFiles(_ ids: Set<UUID>) { files = ids }
     func change(_ edit: @Sendable (inout AppSnapshot) -> Void) { edit(&snapshot) }
 
-    private func join(_ remote: AppSnapshot?) -> AppSnapshot {
+    private func keep(_ new: AccountBase) { base = new }
+
+    private func join(_ base: AccountBase?, _ remote: AppSnapshot?) -> AppSnapshot {
         if let remote { snapshot = SnapshotMerge.merge(base: base?.snapshot, local: snapshot, remote: remote) }
         return snapshot.forAccount
     }
 
     private func received(_ ids: Set<UUID>) { files.formUnion(ids) }
 
-    func sync(_ cloud: FakeCloud) async -> AccountSyncResult {
+    /// `closing`: o app fecha antes do fim. Só vale o que foi gravado no caminho (`keep`).
+    @discardableResult
+    func sync(_ cloud: FakeCloud, closing: Bool = false) async -> AccountSyncResult {
         let mine = PhoneCloud(cloud: cloud) { [weak self] in await self?.received($0) }
         let result = await AccountSync.run(cloud: mine, base: base, photosHere: { await self.files },
-                                           join: { await self.join($0) })
-        base = result.accountGone ? nil : result.base
+                                           join: { await self.join($0, $1) }, keep: { await self.keep($0) })
+        if !closing { base = result.accountGone ? nil : result.base }
         return result
     }
 }
@@ -444,6 +540,9 @@ private actor FakeCloud {
     private var failure: AccountProblem?
     private var stumbles: UUID?
     private var afterLoad: (@Sendable () async -> Void)?
+    private var afterSend: (@Sendable () async -> Void)?
+    private var losesAnswer = false
+    private var dropsAfter = Int.max
 
     var goalTexts: [String] {
         guard let package, case .loaded(let s) = AppSnapshot.decode(package.data) else { return [] }
@@ -455,6 +554,11 @@ private actor FakeCloud {
     func whenLoaded(_ action: @escaping @Sendable () async -> Void) { afterLoad = action }
     func losePhoto(_ id: UUID) { photos.remove(id) }
     func stumble(on id: UUID?) { stumbles = id }
+    func whenSent(_ action: @escaping @Sendable () async -> Void) { afterSend = action }
+    /// A próxima gravação chega, mas quem gravou não fica sabendo.
+    func loseNextAnswer() { losesAnswer = true }
+    /// Sem internet depois de `n` fotos enviadas.
+    func drop(afterSending n: Int) { dropsAfter = n }
     var listedPhotos: Set<UUID> { package?.photos ?? [] }
     func erase() { exists = false; package = nil; photos = [] }
     func put(_ data: Data) {
@@ -486,14 +590,23 @@ private actor FakeCloud {
         version += 1
         stores += 1
         package = AccountPackage(accountID: accountID, data: data, photos: photos, tag: "v\(version)")
+        if losesAnswer {
+            losesAnswer = false
+            throw AccountProblem.offline
+        }
         return "v\(version)"
     }
 
-    func sendPhotos(_ ids: [UUID]) throws -> Set<UUID> {
+    func sendPhotos(_ ids: [UUID]) async throws -> Set<UUID> {
         if let failure { throw failure }
         guard photos.count + ids.count <= limit else { throw AccountProblem.full }
         photos.formUnion(ids)
         sent += ids.count
+        if sent >= dropsAfter { failure = .offline }
+        if let action = afterSend {
+            afterSend = nil
+            await action()
+        }
         return Set(ids)
     }
 

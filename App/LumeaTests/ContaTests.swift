@@ -61,6 +61,14 @@ final class ContaTests: XCTestCase {
         XCTAssertTrue(kept, "nem da conta")
     }
 
+    func testSemGravarAsMetasNoIPhoneAContaNaoAndaParaAFrente() async throws {
+        let model = AppModel(snapshot: used("Meta"), today: DemoContent.today, language: .ptBR, isDemo: false, store: nil,
+                             account: AccountService(cloud: MemoryCloud(), file: file))
+        _ = await model.account.open(userID: "pessoa")
+        XCTAssertFalse(FileManager.default.fileExists(atPath: file.path),
+                       "um ponto de partida mais novo que as metas gravadas faria o que falta parecer apagado")
+    }
+
     func testApagarContaTiraDoICloudEDepoisDesteIPhone() async throws {
         let cloud = MemoryCloud()
         let model = try app(used("Meta"), cloud: cloud, file: file)

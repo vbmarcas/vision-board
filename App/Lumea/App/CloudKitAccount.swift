@@ -140,7 +140,13 @@ actor CloudKitAccount: AccountCloud {
         while !rest.isEmpty {
             let group = Array(rest.prefix(Self.deletesPerRequest))
             rest.removeFirst(group.count)
-            _ = try await translating { try await database.modifyRecords(saving: [], deleting: group) }
+            let results = try await translating {
+                try await database.modifyRecords(saving: [], deleting: group, atomically: false).deleteResults
+            }
+            // Só sai da lista o que saiu mesmo do iCloud dela; a que já não estava lá também vale.
+            for case .failure(let error) in results.values where (error as? CKError)?.code != .unknownItem {
+                throw Self.translated(error)
+            }
         }
     }
 

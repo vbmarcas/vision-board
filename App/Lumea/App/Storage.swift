@@ -58,7 +58,9 @@ final class SnapshotStore {
         return sawUnreadable ? .unreadable : .empty
     }
 
-    func save(_ snapshot: AppSnapshot) {
+    /// `false`: não deu para gravar (sem espaço, por exemplo).
+    @discardableResult
+    func save(_ snapshot: AppSnapshot) -> Bool {
         let descriptor = FetchDescriptor<StoredSnapshot>(sortBy: [SortDescriptor(\.updatedAt, order: .reverse)])
         let records = (try? context.fetch(descriptor)) ?? []
         let data = snapshot.encoded()
@@ -69,7 +71,12 @@ final class SnapshotStore {
         } else {
             context.insert(StoredSnapshot(payload: data))
         }
-        try? context.save()
+        do {
+            try context.save()
+            return true
+        } catch {
+            return false
+        }
     }
 
     /// "Começar do zero (teste)": o único caminho que apaga, e só porque ela pediu. Saem todos os pacotes,

@@ -129,6 +129,7 @@ O código fica num repositório privado do GitHub. Escolha um dos dois jeitos.
 
 ## Para quem programa (detalhes)
 
+- **Instalar pelo Terminal:** na primeira vez da rodada 9, use `xcodebuild … -allowProvisioningUpdates`. Sem isso, o Xcode não registra o login com a Apple nem o iCloud, e a montagem para com erro de perfil.
 - **Conta (rodada 9):** login com a Apple e iCloud ficam em `App/Lumea/Lumea.entitlements`; o nome do espaço vem de `LUMEA_ICLOUD` (`Assinatura.xcconfig`). No simulador (Debug, sem assinatura) ele é vazio e a conta não aparece. Na loja, o esquema do CloudKit precisa ir para a produção: `docs/loja/PASSO_A_PASSO.md`, passo 3.
 - **Assinatura:** aberto pelo Xcode, vale a loja de teste local. Aberto pelo ícone, a versão de teste mostra os preços previstos e faz uma compra de mentira. As situações (teste grátis, cancelada, pagamento com problema) ficam em Você > Ferramentas de teste.
 - O esquema **Lumea no iPhone** roda na configuração **Personal** (otimizada), com a loja de teste `Lumea.storekit` e sem os dados de demonstração. A demonstração liga marcando o argumento `-demo` em Product > Scheme > Edit Scheme > Run > Arguments.

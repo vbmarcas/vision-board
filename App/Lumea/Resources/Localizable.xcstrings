@@ -4551,16 +4551,6 @@
         }
       }
     },
-    "O que esta conta tinha no iCloud foi apagado. O que está neste iPhone continua aqui.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "What this account had in iCloud was deleted. What is on this iPhone stays here."
-          }
-        }
-      }
-    },
     "O que funcionou, o que pesou e o que mudar.": {
       "localizations": {
         "en": {
@@ -5987,6 +5977,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Your account"
+          }
+        }
+      }
+    },
+    "Sua conta não está mais neste iCloud, e o app saiu dela. O que está neste iPhone continua aqui.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your account is no longer in this iCloud, so the app signed out of it. What is on this iPhone stays here."
           }
         }
       }

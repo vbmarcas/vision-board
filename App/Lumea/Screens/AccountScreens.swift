@@ -132,7 +132,7 @@ struct AccountView: View {
 
     @ViewBuilder private var signedOut: some View {
         if model.account.closedElsewhere {
-            Text("O que esta conta tinha no iCloud foi apagado. O que está neste iPhone continua aqui.")
+            Text("Sua conta não está mais neste iCloud, e o app saiu dela. O que está neste iPhone continua aqui.")
                 .font(Typo.sans(14)).foregroundStyle(Palette.ink)
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(16)

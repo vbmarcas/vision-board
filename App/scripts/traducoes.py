@@ -809,8 +809,8 @@ TRADUCOES.update({
         'No name, email, goals or photos. Only you can access what is in your iCloud.',
     'É opcional. O app funciona igual sem conta.': "It's optional. The app works the same without an account.",
     'Política de privacidade': 'Privacy Policy',
-    'O que esta conta tinha no iCloud foi apagado. O que está neste iPhone continua aqui.':
-        'What this account had in iCloud was deleted. What is on this iPhone stays here.',
+    'Sua conta não está mais neste iCloud, e o app saiu dela. O que está neste iPhone continua aqui.':
+        'Your account is no longer in this iCloud, so the app signed out of it. What is on this iPhone stays here.',
     'Guardar também as minhas fotos': 'Keep my photos too',
     'São cópias menores e usam o espaço do seu iCloud. Sem elas, vão só as metas e os murais.':
         'They are smaller copies and use your iCloud storage. Without them, only goals and boards are kept.',
