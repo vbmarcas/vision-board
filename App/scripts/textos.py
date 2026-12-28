@@ -4,6 +4,7 @@
 - Lê todo literal de texto dos .swift do app.
 - Cada literal é: traduzido (TRADUCOES), ou ignorado de propósito (IGNORAR, com motivo).
 - Falha (saída 1) se algum literal não estiver em nenhuma das duas listas, ou se sobrar tradução sem uso.
+- Falha também se o .xcstrings estiver atrasado: é ele que o app lê, e o texto novo sairia em português no iPhone em inglês.
 - Com --gerar, escreve o .xcstrings (fonte pt-BR, tradução en).
 """
 import json, os, re, sys
@@ -51,6 +52,16 @@ def literais():
     return achados
 
 
+def no_catalogo():
+    """O que o .xcstrings tem hoje: {texto: tradução}."""
+    try:
+        with open(CATALOGO, encoding='utf-8') as f:
+            strings = json.load(f)['strings']
+    except (OSError, ValueError, KeyError):
+        return {}
+    return {k: v.get('localizations', {}).get('en', {}).get('stringUnit', {}).get('value') for k, v in strings.items()}
+
+
 def main():
     if '--expressoes' in sys.argv:
         vistas = set()
@@ -86,6 +97,11 @@ def main():
             json.dump(dados, f, ensure_ascii=False, indent=2, sort_keys=True)
             f.write('\n')
         print(f'catálogo: {len(strings)} textos')
+    antigo = no_catalogo()
+    atrasados = [k for k in TRADUCOES if antigo.get(k) != TRADUCOES[k]] + [k for k in antigo if k not in TRADUCOES]
+    if atrasados:
+        ok = False
+        print(f'CATÁLOGO ATRASADO: {len(atrasados)} textos (ex.: {atrasados[0]!r}). Rode com --gerar.')
     print('textos ok' if ok else 'textos com problema')
     return 0 if ok else 1
 

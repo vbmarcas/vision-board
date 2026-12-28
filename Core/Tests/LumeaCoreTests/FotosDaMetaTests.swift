@@ -22,53 +22,80 @@ final class FotosDaMetaTests: XCTestCase {
     }
 
     private func subtheme(_ photo: PhotoRef) -> String { Self.pack.item(photoID: photo.id)?.subthemeID ?? "?" }
-    /// O subtema da foto e os outros em que ela também serve.
+    /// O subtema da foto, os outros em que ela também serve e os assuntos exatos dela (rodada 10: `corrida`, `cabelo`).
     private func subthemes(_ photo: PhotoRef) -> Set<String> {
         guard let item = Self.pack.item(photoID: photo.id) else { return [] }
-        return Set([item.subthemeID] + (item.tambem ?? []))
+        return Set([item.subthemeID] + (item.tambem ?? []) + (item.assuntos ?? []))
     }
     private func place(_ photo: PhotoRef) -> String? { Self.pack.item(photoID: photo.id)?.lugar }
 
     // MARK: As metas comuns
 
-    /// A meta, a área, o assunto principal e o que mais pode aparecer. Nada fora disso.
+    /// A meta, a área, o assunto principal e o que mais pode aparecer. Nada fora disso. Subtemas e assuntos exatos: em
+    /// "Correr 5 km", `corrida` e não `health_body.movement`, que também tem piscina e tênis.
     private static let common: [(text: String, area: LifeArea, main: Set<String>, also: Set<String>)] = [
         ("Aprender inglês", .studies, ["studies.languages", "travel.cities"], ["studies.reading"]),
         ("Aprender um idioma novo", .studies, ["studies.languages"], ["studies.reading"]),
         ("Passar no concurso", .studies, ["studies.exams"], ["studies.reading"]),
         ("Passar na OAB", .studies, ["studies.exams"], ["studies.reading"]),
         ("Passar no ENEM", .studies, ["studies.exams"], ["studies.reading"]),
+        ("Passar em medicina", .studies, ["medicina"], ["studies.exams", "studies.reading"]),
         ("Terminar a faculdade", .studies, ["studies.course"], ["studies.exams", "studies.reading"]),
         ("Ler 12 livros", .studies, ["studies.reading"], ["personal_growth.discipline"]),
         ("Ser promovida", .career, ["career.office"], ["career.team", "career.workspace"]),
         ("Conseguir um emprego novo", .career, ["career.office"], ["career.team", "career.workspace"]),
         ("Aprender a programar", .career, ["career.tech"], ["career.office", "career.workspace"]),
-        ("Comprar um carro", .finances, ["finances.car"], []),
-        ("Quitar minhas dívidas", .finances, ["finances.freedom"], ["finances.savings"]),
+        ("Falar em público", .career, ["palco"], ["career.office", "personal_growth.confidence"]),
+        ("Liderar uma equipe", .career, ["career.team"], ["career.office", "career.workspace"]),
+        ("Abrir um salão de beleza", .career, ["cabelo", "unhas"], ["maquiagem", "self_care.skincare", "finances.business"]),
+        ("Comprar um carro", .finances, ["carro"], ["travel.mountains", "finances.freedom"]),
+        ("Comprar uma moto", .finances, ["moto"], ["travel.mountains", "finances.freedom"]),
+        ("Quitar minhas dívidas", .finances, ["contas", "finances.freedom"], ["finances.investing", "personal_growth.discipline"]),
+        ("Juntar minha reserva", .finances, ["contas", "grafico"], ["finances.investing", "finances.freedom", "personal_growth.discipline"]),
         ("Abrir meu negócio", .finances, ["finances.business"], ["career.workspace", "career.office"]),
-        ("Ir à academia 3 vezes por semana", .healthAndBody, ["health_body.gym"], ["health_body.movement", "health_body.food"]),
-        ("Correr 5 km", .healthAndBody, ["health_body.movement"], ["health_body.gym", "leisure.outdoors", "health_body.energy"]),
-        ("Cuidar da pele", .healthAndBody, ["health_body.selfcare", "love.selflove"], ["health_body.rest"]),
-        ("Engravidar", .family, ["family.baby"], ["family.children", "family.care"]),
-        ("Ter um cachorro", .family, ["family.dogs"], ["home.decor"]),
-        ("Adotar um gato", .family, ["family.cats"], ["home.decor"]),
+        ("Ir à academia 3 vezes por semana", .healthAndBody, ["health_body.gym"], ["corrida", "health_body.food"]),
+        ("Correr 5 km", .healthAndBody, ["corrida"], ["health_body.gym", "health_body.energy", "caminhada"]),
+        ("Nadar duas vezes por semana", .healthAndBody, ["natacao", "health_body.energy", "health_body.gym"], ["corrida"]),
+        ("Dormir melhor", .healthAndBody, ["health_body.rest"], ["quarto", "self_care.ritual", "spirituality.calm"]),
+        ("Parar de fumar", .healthAndBody, ["health_body.energy"], ["caminhada", "corrida", "spirituality.calm"]),
+        ("Cuidar da pele", .selfCare, ["self_care.skincare"], ["self_care.ritual", "self_care.selflove"]),
+        ("Cuidar do cabelo", .selfCare, ["cabelo"], ["self_care.ritual", "self_care.skincare"]),
+        ("Fazer as unhas toda semana", .selfCare, ["unhas"], ["self_care.ritual", "self_care.skincare"]),
+        ("Fazer um curso de maquiagem", .selfCare, ["maquiagem"], ["perfume", "self_care.skincare", "self_care.ritual", "cabelo"]),
+        ("Renovar meu guarda-roupa", .selfCare, ["moda"], ["acessorios", "bolsa", "perfume", "maquiagem", "cabelo"]),
+        ("Ter mais amor próprio", .selfCare, ["self_care.selflove", "self_care.ritual"],
+         ["self_care.skincare", "self_care.style", "personal_growth.confidence"]),
+        ("Fazer novos amigos", .family, ["family.friends"], ["family.gathering", "leisure.fun"]),
+        ("Ter mais paz interior", .spirituality, ["spirituality.calm", "spirituality.meditation"], ["spirituality.nature", "spirituality.purpose"]),
+        ("Engravidar", .family, ["family.baby"], ["family.children", "family.play"]),
+        ("Ter um cachorro", .family, ["family.dogs"], ["home.decor", "leisure.outdoors"]),
+        ("Adotar um gato", .family, ["family.cats"], ["home.decor", "home.own_home"]),
         ("Ter um pet", .family, ["family.dogs", "family.cats"], ["home.decor"]),
-        ("Reformar a cozinha", .home, ["home.renovation"], ["home.decor"]),
+        ("Cuidar dos meus pais", .family, ["family.care"], ["family.gathering", "spirituality.gratitude"]),
+        ("Reformar a cozinha", .home, ["cozinha"], ["home.renovation", "home.decor", "home.own_home"]),
+        ("Ter uma horta", .home, ["plantas", "home.garden"], ["home.decor", "home.own_home"]),
         ("Mudar de casa", .home, ["home.renovation", "home.own_home"], ["home.decor"]),
         ("Aprender a cozinhar", .leisure, ["leisure.cooking"], ["health_body.food", "family.gathering"]),
-        ("Fazer aula de dança", .leisure, ["leisure.dance"], ["leisure.music", "leisure.friends"]),
-        ("Aprender fotografia", .leisure, ["leisure.photography"], ["leisure.creativity", "leisure.outdoors"]),
-        ("Pintar quadros", .leisure, ["leisure.creativity"], ["personal_growth.skills"]),
+        ("Fazer aula de dança", .leisure, ["leisure.dance"], ["leisure.music", "career.stage"]),
+        ("Aprender fotografia", .leisure, ["camera"], ["leisure.outdoors", "travel.mountains", "travel.abroad"]),
+        ("Pintar quadros", .leisure, ["pintura"], ["ceramica", "croche"]),
+        ("Ir a mais shows", .leisure, ["show", "festa"], ["family.friends"]),
+        ("Ir ao cinema", .leisure, ["cinema", "family.friends"], ["festa"]),
+        ("Acampar", .leisure, ["acampar"], ["travel.mountains", "leisure.outdoors"]),
         ("Tirar o passaporte", .travel, ["travel.abroad"], ["travel.cities"]),
-        ("Tirar carteira de motorista", .personalGrowth, ["finances.car"], []),
-        ("Tocar violão", .leisure, ["leisure.music"], ["career.stage"]),
+        ("Fazer uma trilha", .travel, ["travel.adventure", "travel.mountains"], ["acampar", "caminhada"]),
+        ("Tirar carteira de motorista", .personalGrowth, ["carro"], ["travel.mountains", "finances.freedom"]),
+        ("Tocar violão", .leisure, ["violao", "leisure.music"], ["show"]),
         ("Fazer yoga", .healthAndBody, ["spirituality.yoga"], ["spirituality.meditation", "health_body.rest"]),
-        ("Escrever um livro", .personalGrowth, ["personal_growth.discipline", "career.workspace"], ["studies.reading"]),
-        ("Beber mais água", .healthAndBody, ["health_body.energy", "health_body.food"], []),
-        ("Melhorar meu casamento", .love, ["love.couple"], ["love.romance"]),
+        ("Escrever um livro", .personalGrowth, ["escrita"], ["career.workspace", "studies.reading"]),
+        ("Beber mais água", .healthAndBody, ["agua"], ["health_body.food", "leisure.cooking"]),
+        ("Melhorar meu casamento", .love, ["love.couple"], ["love.romance", "a_dois", "travel.beach"]),
+        ("Superar o término", .love, ["self_care.selflove", "personal_growth.confidence"], ["self_care.ritual", "spirituality.calm"]),
         ("Casar", .love, ["love.wedding"], ["love.couple", "love.romance"]),
-        ("Fazer uma viagem de carro", .travel, ["finances.car"], ["travel.mountains", "travel.adventure", "travel.abroad"]),
-        ("Comprar um sofá novo", .finances, ["home.decor"], ["home.own_home"]),
+        ("Fazer uma viagem de carro", .travel, ["carro"], ["travel.mountains", "travel.adventure", "travel.abroad"]),
+        ("Comprar um sofá novo", .finances, ["home.decor"], ["home.own_home", "home.order"]),
+        ("Comprar uma bolsa", .finances, ["bolsa", "moda"], ["acessorios", "perfume", "maquiagem"]),
+        ("Comprar um celular novo", .finances, ["celular", "notebook"], ["career.workspace", "career.tech"]),
         ("Ter mais disciplina", .personalGrowth, ["personal_growth.discipline"], ["personal_growth.confidence", "health_body.energy"]),
     ]
 
@@ -94,19 +121,23 @@ final class FotosDaMetaTests: XCTestCase {
 
     /// O assunto principal aparece bem em todos os murais, não só no primeiro.
     func testOAssuntoPrincipalSeEspalhaPelosMurais() {
-        for (text, area, main) in [("Aprender inglês", LifeArea.studies, Set(["studies.languages", "travel.cities"])),
-                                   ("Passar no concurso", .studies, ["studies.exams"]),
-                                   ("Comprar um carro", .finances, ["finances.car"])] {
+        // A parte de cada mural que tem de ser do assunto; na maratona são 8 fotos para 19 quadros.
+        for (text, area, main, least) in [("Aprender inglês", LifeArea.studies, Set(["studies.languages", "travel.cities"]), 0.4),
+                                          ("Passar no concurso", .studies, ["studies.exams"], 0.4),
+                                          ("Correr uma maratona", .healthAndBody, ["corrida"], 0.33),
+                                          ("Comprar um carro", .finances, ["carro"], 0.4)] {
             for seed in 0..<8 as Range<UInt64> {
-                for board in boards([goal(text, area)], seed: seed) {
+                let made = boards([goal(text, area)], seed: seed)
+                XCTAssertFalse(main.isDisjoint(with: subthemes(made[0].photos[0])), "\(text): a 1ª foto é do assunto")
+                for board in made {
                     let count = board.photos.filter { !main.isDisjoint(with: subthemes($0)) }.count
-                    XCTAssertGreaterThanOrEqual(count * 5, board.photos.count * 2, "\(text): só \(count) de \(board.photos.count)")
+                    XCTAssertGreaterThanOrEqual(Double(count), Double(board.photos.count) * least, "\(text): só \(count)")
                 }
             }
         }
     }
 
-    /// Nos 266 sonhos do teste da área: quantas fotos do assunto cada meta tem. Com menos de 9, o mural grande se completa
+    /// Nos sonhos do teste da área: quantas fotos do assunto cada meta tem. Com menos de 9, o mural grande se completa
     /// com outras da área, que podem não combinar.
     func testTodoSonhoComumTemFotosDoAssunto() {
         var few: [String] = []
@@ -177,6 +208,38 @@ final class FotosDaMetaTests: XCTestCase {
         XCTAssertFalse(boards([goal("Viajar mais", .travel)]).flatMap(\.photos).compactMap(place).isEmpty)
     }
 
+    /// A viagem só dela não tem casal; a da família também não (rodada 10).
+    func testQuemVaiJuntoMudaAsFotos() {
+        for text in ["Uma viagem só minha", "Viajar sozinha", "Viajar com meus filhos"] {
+            for seed in 0..<6 as Range<UInt64> {
+                XCTAssertFalse(boards([goal(text, .travel)], seed: seed).flatMap(\.photos).contains { subthemes($0).contains("a_dois") }, text)
+            }
+        }
+        XCTAssertTrue(boards([goal("Fazer uma lua de mel", .travel)]).flatMap(\.photos).contains { subthemes($0).contains("a_dois") })
+    }
+
+    /// Neve e aurora fora de lugar: na Chapada e no sítio, não; na Islândia, sim. Na trilha, a aurora também não.
+    func testNeveEAuroraSoOndeExistem() {
+        for (text, area) in [("Conhecer a Chapada Diamantina", LifeArea.travel), ("Ter um sítio", .home), ("Viajar para a Tailândia", .travel)] {
+            for seed in 0..<6 as Range<UInt64> {
+                let scenes = boards([goal(text, area)], seed: seed).flatMap(\.photos).compactMap(place).filter { PhotoPlaces.scenes[$0] != nil }
+                XCTAssertEqual(scenes, [], text)
+            }
+        }
+        for seed in 0..<6 as Range<UInt64> {
+            XCTAssertFalse(boards([goal("Fazer uma trilha", .travel)], seed: seed).flatMap(\.photos).contains { place($0) == "aurora" })
+        }
+        let pack = Self.source.places
+        func allows(_ scene: String, _ places: [String], _ area: LifeArea) -> Bool {
+            PhotoPlaces.allows(pack.first { $0.value == scene }?.key ?? "", goalPlaces: places, places: pack, area: area)
+        }
+        XCTAssertTrue(allows("aurora", ["islandia"], .travel) && allows("neve", ["suica"], .travel) && allows("neve", [], .travel))
+        XCTAssertFalse(allows("aurora", ["suica"], .travel) || allows("neve", [], .leisure))
+        let known = Set(PersonalizationLibrary.bundled.places.map(\.id))
+        XCTAssertEqual(PhotoPlaces.homes.values.reduce(into: Set()) { $0.formUnion($1) }.subtracting(known), [])
+        XCTAssertEqual(Set(PhotoPlaces.homes.keys), Set(PhotoPlaces.scenes.keys))
+    }
+
     func testNeveEAurora() {
         XCTAssertTrue(boards([goal("Ver a neve", .travel)]).allSatisfy { $0.photos.contains { place($0) == "neve" } })
         for seed in 0..<4 as Range<UInt64> {
@@ -240,9 +303,14 @@ final class FotosDaMetaTests: XCTestCase {
             for pick in subject.picks {
                 XCTAssertNotNil(ImageSubthemes.subtheme(id: pick.id), pick.id)
                 XCTAssertFalse((Self.source.photosBySubtheme[pick.id] ?? []).isEmpty, "\(pick.id) sem foto")
-                XCTAssertTrue((1...3).contains(pick.weight))
+                XCTAssertTrue((0...3).contains(pick.weight))
+                if let topic = pick.topic { XCTAssertFalse((Self.source.photosByTopic[topic] ?? []).isEmpty, "\(topic) sem foto") }
             }
+            XCTAssertTrue(subject.picks.contains { $0.weight > 0 }, "\(subject.words.first?.parts ?? []): só reserva")
         }
+        // E todo assunto marcado numa foto serve a alguma meta.
+        let asked = Set(GoalPhotos.subjects.flatMap { subject in subject.picks.compactMap(\.topic) + subject.also + subject.without })
+        XCTAssertEqual(Set(Self.pack.items.flatMap { $0.assuntos ?? [] }).subtracting(asked), [], "assunto que nenhuma meta usa")
     }
 
     /// A estrada serve a "Liberdade" e a "Carro"; no subtema dela vem primeiro.
@@ -267,6 +335,13 @@ final class FotosDaMetaTests: XCTestCase {
         XCTAssertGreaterThanOrEqual(order.prefix(6).filter { $0.hasPrefix("a") }.count, 3)
         XCTAssertGreaterThanOrEqual(order.dropFirst(10).prefix(9).filter { $0.hasPrefix("a") }.count, 4, "sobra do principal para o último")
         XCTAssertEqual(GoalPhotos.sequence([], slots: 9), [])
+        // A reserva (peso 0) só completa o que falta, espalhada, e o que sobra dela fica no fim.
+        let spare = GoalPhotoGroup(key: "c", weight: 0, photos: (1...6).map { "c\($0)" })
+        XCTAssertFalse(GoalPhotos.sequence([main, spare], slots: 9).prefix(12).contains { $0.hasPrefix("c") }, "o assunto enche sozinho")
+        let filled = GoalPhotos.sequence([other, spare], slots: 12)
+        XCTAssertEqual(filled.prefix(12).filter { $0.hasPrefix("c") }.count, 4)
+        XCTAssertTrue(filled.prefix(6).contains { $0.hasPrefix("c") }, "espalhada, e não toda no último mural")
+        XCTAssertEqual(Array(filled.suffix(2)), ["c5", "c6"])
     }
 
     // MARK: As fotos dela e os murais que já existem

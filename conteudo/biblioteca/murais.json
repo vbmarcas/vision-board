@@ -99,8 +99,8 @@
       "en": "Health & body"
     },
     "finances": {
-      "pt-BR": "Finanças",
-      "en": "Finances"
+      "pt-BR": "Finanças e conquistas",
+      "en": "Money and milestones"
     },
     "career": {
       "pt-BR": "Carreira",
@@ -114,9 +114,13 @@
       "pt-BR": "Amor",
       "en": "Love"
     },
+    "self_care": {
+      "pt-BR": "Autocuidado e beleza",
+      "en": "Self-care and beauty"
+    },
     "family": {
-      "pt-BR": "Família",
-      "en": "Family"
+      "pt-BR": "Família e amigos",
+      "en": "Family and friends"
     },
     "spirituality": {
       "pt-BR": "Espiritualidade",
@@ -131,12 +135,12 @@
       "en": "Travel"
     },
     "personal_growth": {
-      "pt-BR": "Crescimento pessoal",
+      "pt-BR": "Desenvolvimento pessoal",
       "en": "Personal growth"
     },
     "leisure": {
-      "pt-BR": "Lazer",
-      "en": "Leisure"
+      "pt-BR": "Lazer e hobbies",
+      "en": "Leisure and hobbies"
     }
   },
   "pesos": {

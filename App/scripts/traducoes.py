@@ -36,7 +36,6 @@ TRADUCOES = {
 
     # 1 · Boas-vindas
     'Atinja seus objetivos e seus sonhos': 'Reach your goals and your dreams',
-    'Seu plano cria um vision board novo todo dia.': 'Your plan makes a new vision board every day.',
     'Começar': 'Get started',
 
     # 2 · Áreas
@@ -49,8 +48,7 @@ TRADUCOES = {
         'Travel to Japan in October 2027, with the trip already paid for.',
     'Juntar minha reserva': 'Build my savings',
     'Quitar dívidas': 'Pay off debt',
-    'Viagem dos sonhos': 'Dream trip',
-    'Primeiro imóvel': 'My first home',
+    'Começar a investir': 'Start investing',
     'Ter mais energia': 'Have more energy',
     'Treinar com constância': 'Train consistently',
     'Dormir melhor': 'Sleep better',
@@ -59,11 +57,13 @@ TRADUCOES = {
     'Mudar de área': 'Change careers',
     'Terminar um curso': 'Finish a course',  # R21/R22.5
     'Abrir meu negócio': 'Start my business',
+    'Liderar uma equipe': 'Lead a team',
     'Um amor tranquilo': 'A peaceful love',
     'Mais tempo a dois': 'More time together as a couple',
     'Amor-próprio': 'Self-love',
-    'Mais tempo juntos': 'More time together',
-    'Viajar em família': 'Family trips',
+    'Mais tempo em família': 'More family time',
+    'Ter um filho': 'Have a child',
+    'Adotar um bichinho': 'Adopt a pet',
     'Cuidar de quem amo': 'Care for the people I love',
     'Meditar todo dia': 'Meditate every day',
     'Mais paz': 'More peace',
@@ -90,7 +90,6 @@ TRADUCOES = {
     'Manhã': 'Morning',
 
     # 9 · Assinatura
-    'Murais novos todo dia, para todas as suas metas': 'New boards every day, for all your goals',
     'Tudo liberado': 'Everything unlocked',
     'Dia 5': 'Day 5',
     'Lembramos que o teste acaba': "We remind you the trial is ending",
@@ -117,22 +116,14 @@ TRADUCOES = {
 
     # Metas
     'Nova meta': 'New goal',
-    'Arraste para mudar a ordem': 'Drag to reorder',
     '%lld de %lld ações': '%lld of %lld actions',
     '%lld dias seguidos': '%lld days in a row',
     'Ouvir 7 min': 'Listen 7 min',
     'Gerar murais': 'Make boards',
     '%@ por mês': '%@ per month',
     '%lld de %lld meses': '%lld of %lld months',
-    'meta %@': 'goal %@',
     '%@ marcado': '%@ checked',
     'Marcar %@ · + %@': 'Check %@ · + %@',
-    'Meta nova · %@': 'New goal · %@',
-    'Gerar murais com esta meta?': 'Make boards with this goal?',
-    '“%@” entra nas fotos e afirmações dos seus murais.': '“%@” joins the photos and affirmations in your boards.',
-    'Gerar 3 murais': 'Make 3 boards',
-    'Incluir nos murais atuais': 'Add to my current boards',
-    'Correr 5 km': 'Run 5 km',
 
     # Murais e guia da tela de bloqueio
     'Foco: %@': 'Focus: %@',
@@ -164,9 +155,6 @@ TRADUCOES = {
     'Widgets': 'Widgets',
     'Minha voz': 'My voice',
     '3 gravações': '3 recordings',
-    'Revisões': 'Reviews',
-    'Desligados': 'Off',
-    '%lld por dia · %@': '%lld a day · %@',
     '%@ completo': '%@ Complete',
     'Teste grátis até %@': 'Free trial until %@',
     'Depois, %@ por ano': 'Then %@ per year',
@@ -177,6 +165,7 @@ TRADUCOES = {
     'Tudo bem. Você ainda pode baixar ou compartilhar cada mural e usar como fundo de tela quando quiser. Se mudar de ideia, é só ligar em Ajustes.': 'No problem. You can still download or share any board and set it as your wallpaper whenever you like. If you change your mind, you can turn it on in Settings.',
     'Qual é o seu novo sonho?': 'What is your new dream?',
     'Em quanto tempo?': 'How soon?',
+    'Até quando': 'By when',
     '90 dias': '90 days',
     '1 ano': '1 year',
     'Apelido': 'Nickname',
@@ -192,7 +181,6 @@ TRADUCOES = {
     'Teste grátis ativo': 'Free trial active',
     'Assinatura ativa': 'Subscription active',
     'Renova em %@': 'Renews on %@',
-    'Murais novos todo dia': 'New boards every day',
     'Conhecer o completo': 'See the full plan',
     'Abra o app para ver o mural de hoje.': "Open the app to see today's board.",
     'Afirmação de hoje': "Today's affirmation",
@@ -202,12 +190,8 @@ TRADUCOES = {
     'O apelido e o progresso da meta do foco do mês.': "The nickname and progress of this month's focus goal.",
     # Rodada 4b: aba Murais e revisão da semana (PROVISÓRIOS, para o Redator revisar).
     'Mural de hoje': "Today's board",
-    'Esta semana': 'This week',
     'Revisar a semana': 'Review your week',
-    'Planejar algo novo': 'Plan something new',
-    'meta ou ação': 'goal or action',
     'feita nesta semana': 'done this week',
-    '%@ · %lld min': '%@ · %lld min',
     'Como foi a sua semana': 'How your week went',
     'Pelo que você marcou em cada meta.': 'Based on what you checked off for each goal.',
     'Pesou um pouco': 'A bit heavy',
@@ -241,19 +225,14 @@ TRADUCOES = {
     '%lldx por mês': '%lldx a month',
     'Semana revista': 'Week reviewed',
     'Seu plano da próxima semana está pronto.': 'Your plan for next week is ready.',
-    'Voltar às metas': 'Back to goals',
-    'Semanal · %@': 'Weekly · %@',
     'Dia da revisão da semana': 'Weekly review day',
     # Rodada 4c: Metas primeiro (decisão 38).
-    'Suas metas': 'Your goals',
     # Rodada 4d: o foco do mês no título de "Suas metas" (esboço Tela9).
-    'Foco de %@: %@': '%@ focus: %@',
     # Rodada 4e: correções do Auditor (auditor-1). PROVISÓRIOS, para o Redator.
     'Para parar, cancele antes do fim do teste, nos Ajustes do iPhone': 'To stop, cancel before the trial ends, in your iPhone Settings',
     'Vale até %@': 'Active until %@',
     'Suas metas ficam no seu iPhone. O app não as envia para lugar nenhum.': "Your goals stay on your iPhone. The app doesn't send them anywhere.",
     'Salvo': 'Saved',
-    'Sem acesso': 'No access',
     'Abra o app Atalhos': 'Open the Shortcuts app',
     'Entendi': 'Got it',
     'A imagem do mural de hoje, do tamanho da tela, para usar como fundo.': "Today's board as an image, the size of your screen, to use as a wallpaper.",
@@ -306,33 +285,19 @@ TRADUCOES = {
     'Seguinte': 'Next',
     'Fotos que você puser no álbum depois entram sozinhas quando o app abre.': 'Photos you add to the album later join on their own when the app opens.',
     # Rodada 6b: fotos dos murais, os murais criados e o editor (AJUSTES_FOTOS_E_MURAIS.md).
-    'Para usar só as suas, mude em Você → Suas fotos.': 'To use only yours, change it in You → Your photos.',
     'Editar mural': 'Edit board',
     'Toque em uma foto para trocar.': 'Tap a photo to change it.',
     'Frase': 'Phrase',
     'Pronto': 'Done',
     'Escolha uma foto': 'Choose a photo',
     'Criando seus murais…': 'Creating your boards…',
-    '1 mural pronto para %@': '1 board ready for %@',
-    '%lld murais prontos para %@': '%lld boards ready for %@',
     'Editar': 'Edit',
-    'Seu plano grátis tem 1 mural. Os outros ficam no plano completo.': 'Your free plan has 1 board. The others come with the full plan.',
-    'Ver em Murais': 'See in Boards',
-    'Gerar outros': 'Generate others',
     'Fotos dos murais': 'Photos in your boards',
-    'Fotos do %@ e as minhas': '%@ photos and mine',
     'Só as minhas fotos': 'Only my photos',
-    'Os murais usam apenas as fotos que você importou.': 'Boards use only the photos you imported.',
-    'Os murais misturam as fotos do app com as suas.': "Boards mix the app's photos with yours.",
-    'Você ainda não importou fotos. Importe um álbum para usar só as suas.': "You haven't imported photos yet. Import an album to use only yours.",
     # Rodada 6b, item 47 (AJUSTES_FOTOS_E_MURAIS.md, seções 3 e 4).
-    'Com mais de 3 áreas, elas se dividem entre os murais.': 'With more than 3 areas, they are shared across the boards.',  # R21/R22.5
     'Criar o álbum %@ no Fotos': 'Create the %@ album in Photos',  # rodada 7c
     'Toque no “+” e escolha “Fotos Aleatórias”.': 'Tap “+” and choose “Photo Shuffle”.',  # rodada 7c
     'Fotos Aleatórias': 'Photo Shuffle',  # rodada 7c
-    'Álbum %@ · 1 mural': '%@ album · 1 board',  # rodada 7c
-    'Álbum %@ · %lld murais': '%@ album · %lld boards',  # rodada 7c
-    'Tela de bloqueio · Configurar': 'Lock Screen · Set up',  # rodada 7c
     'Escolha uma ou mais. A primeira é o seu foco agora.': 'Choose one or more. The first is your focus now.',  # rodada 7c
     'Agenda ou planner': 'Planner or calendar',  # R21/R22.5
     'Caderno ou diário': 'Notebook or journal',  # R21/R22.5
@@ -353,15 +318,11 @@ TRADUCOES = {
     'Nos seus murais': 'In your boards',  # R21/R22.5
     'As minhas e as do %@': 'Mine and %@’s',  # R21/R22.5
     'Com poucas fotos, os murais ficam com menos quadros.': 'With few photos, boards have fewer frames.',  # R21/R22.5
-    'Poucas fotos por enquanto. Com poucas fotos, os murais ficam com menos quadros.': 'Few photos for now. With few photos, boards have fewer tiles.',  # rodada 7c
     'Aprender com calma': 'Learning at my own pace',  # rodada 7c, item 72a
     'Ler mais livros': 'Read more books',  # R21/R22.5
     'Passar numa prova': 'Pass an exam',  # R21/R22.5
     'Cuidar da mente': 'Care for my mind',  # R21/R22.5
     'Um hábito novo': 'A new habit',  # R21/R22.5
-    'O mural ficou com %lld quadros, porque você tem poucas fotos para estas áreas.': 'The board has %lld frames, because you have few photos for these areas.',  # R21/R22.5
-    'Falta 1 foto para montar este mural. Importe mais fotos ou inclua as do %@.': '1 more photo is needed for this board. Import more, or include %@’s.',  # R21/R22.5
-    'Faltam %lld fotos para montar este mural. Importe mais fotos ou inclua as do %@.': '%lld more photos are needed for this board. Import more, or include %@’s.',  # R21/R22.5
     'Incluir as do %@': 'Include %@’s',  # R21/R22.5
     'Toque numa ideia ou escreva com suas palavras.': 'Tap an idea or write in your own words.',  # R21/R22.5
     'Toque em quantas quiser. Elas entram no seu texto.': 'Tap as many as you like. They go into your text.',  # R21/R22.5
@@ -373,14 +334,10 @@ TRADUCOES = {
     'Sem acesso a todas as fotos, não dá para criar o álbum %@. Você pode salvar os murais no Fotos e escolhê-los à mão.': 'Without access to all photos, the %@ album can’t be created. You can save the boards to Photos and pick them by hand.',  # R21/R22.5
     '1 mural salvo no Fotos.': '1 board saved to Photos.',  # R21/R22.5
     'Trazendo as fotos… %lld de %lld': 'Bringing your photos… %lld of %lld',  # R21/R22.5
-    'Vale para os murais novos. Os que já existem se refazem ao mudar.': 'Applies to new boards. Existing ones are rebuilt when you change it.',  # R21/R22.5
-    'Em “Fotos Aleatórias”, toque em “Selecionar Fotos Manualmente” e escolha seus murais.': 'In “Photo Shuffle”, tap “Select Photos Manually” and choose your boards.',  # R22.4
     'Murais novos precisam ser escolhidos de novo. Dar acesso a todas as fotos evita esse passo.': 'New boards need to be picked again. Allowing access to all photos avoids this step.',  # R22.4
     'Crie o álbum %@': 'Create the %@ album',  # R22.4
     'Escolha “Fotos Aleatórias”': 'Choose “Photo Shuffle”',  # R22.4
     'Toque em “Criar o álbum %@ no Fotos”. Seus murais ficam lá.': 'Tap “Create the %@ album in Photos”. Your boards live there.',  # R22.4
-    'Em álbuns, escolha “%@”. Seus murais entram aqui.': 'Under albums, choose “%@”. Your boards come in here.',  # R22.4
-    'Em “Frequência”, escolha “Diariamente” e toque em “Adicionar”.': 'Under “Frequency”, choose “Daily” and tap “Add”.',  # R22.4
     'Organizando as fotos por área… %lld de %lld': 'Sorting photos by area… %lld of %lld',
     'Pode sair desta tela. Continuamos em segundo plano.': 'You can leave this screen. We keep going in the background.',
     '%lld fotos organizadas por área.': '%lld photos sorted by area.',
@@ -388,7 +345,6 @@ TRADUCOES = {
     'Sem área ainda. Toque para escolher a área.': 'No area yet. Tap to choose one.',
     'Sem área ainda': 'No area yet',
     'Escolha a área para ela entrar nos murais.': 'Choose an area so it can join your boards.',
-    '%lld fotos sem área não entram nos murais. Toque em uma para escolher.': '%lld photos with no area stay out of your boards. Tap one to choose.',
     'Não foi possível organizar as fotos agora. Elas continuam salvas. Tente de novo ao abrir o app.': "We couldn't sort the photos right now. They're still saved. Try again next time you open the app.",
     'Organizar de novo': 'Sort again',
     'Poucas fotos de %@. Completei com fotos do %@.': 'Few photos for %@. I filled in with %@ photos.',
@@ -405,14 +361,12 @@ TRADUCOES = {
     'Para criar mais murais, assine o plano completo. Teste grátis por 7 dias.': 'To create more boards, get the full plan. Free for 7 days.',
     'Murais': 'Boards',
     '%lld de %lld': '%lld of %lld',
-    'Compartilhar': 'Share',
     'Nenhum mural ainda': 'No boards yet',
-    'Crie uma meta e gere murais com as suas fotos.': 'Create a goal and generate boards with your photos.',
     'Criar uma meta': 'Create a goal',
-    'Gere murais a partir das suas metas.': 'Generate boards from your goals.',
     'Gerar murais': 'Generate boards',
-    'Tela de bloqueio: nenhum mural ainda': 'Lock Screen: no boards yet',
     'Mural excluído.': 'Board deleted.',
+    'Não há outras fotos para este mural.': 'There are no other photos for this board.',
+    'Suas fotos ainda estão sem área.': 'Your photos have no area yet.',
     'Mural atualizado.': 'Board updated.',
     'Trocar esta foto': 'Change this photo',
     'Trocar frase': 'Change phrase',
@@ -420,29 +374,14 @@ TRADUCOES = {
     'Sua frase': 'Your phrase',
     'Usar esta frase': 'Use this phrase',
     'Trocar todas as fotos': 'Change all photos',
-    'Escolhemos outras fotos da área %@.': 'We pick other photos from %@.',
     'Excluir este mural': 'Delete this board',
     'Ele sai da sua lista de murais. Suas fotos continuam salvas.': 'It leaves your list of boards. Your photos stay saved.',
     'A tela de bloqueio deixa de trocar até você gerar outro mural.': 'The Lock Screen stops changing until you generate another board.',
     'Excluir': 'Delete',
     # Rodada 6b, item 50 (AJUSTES_FOTOS_E_MURAIS.md, seção 7).
-    'Hoje · 1 passo': 'Today · 1 step',
-    'Hoje · %lld passos': 'Today · %lld steps',
-    'Esta semana · 1 passo': 'This week · 1 step',
-    'Esta semana · %lld passos': 'This week · %lld steps',
-    'Suas metas · 1': 'Your goals · 1',
-    'Suas metas · %lld': 'Your goals · %lld',
     'Concluída · 1': 'Done · 1',
     'Concluídas · %lld': 'Done · %lld',
-    '%lld de %lld passos': '%lld of %lld steps',
-    'Sem passos ainda': 'No steps yet',
-    'Ver todos': 'See all',
-    'Ver menos': 'See less',
     'Amanhã': 'Tomorrow',
-    'Tudo feito por hoje.': 'All done for today.',
-    'Nenhum passo marcado para os próximos dias.': 'No steps planned for the coming days.',
-    'Nenhuma meta ainda': 'No goals yet',
-    'Crie sua primeira meta e o app monta o plano.': 'Create your first goal and the app builds the plan.',
     'Aberta': 'Open',
     'Fechada': 'Closed',
     # Rodada 6b, item 46 (docs/copy/GUIA_BLOQUEIO_VISUAL.md).
@@ -470,26 +409,12 @@ TRADUCOES = {
     'Mural do dia no %@': "Today's board in %@",
     '%@ mural do dia': "%@ today's board",
     # Rodada 7a (itens 51 a 57b): seção 8 do docs/copy/AJUSTES_FOTOS_E_MURAIS.md.
-    'Ver em carrossel': 'View as carousel',
-    'Ver em grade': 'View as grid',
-    'Todos · %lld': 'All · %lld',
-    'Favoritos · %lld': 'Favorites · %lld',
-    'Misturados · %lld': 'Mixed · %lld',
     'Favoritar': 'Add to favorites',
     'Remover dos favoritos': 'Remove from favorites',
-    'Nenhum favorito ainda. Toque no coração de um mural.': 'No favorites yet. Tap the heart on a board.',
-    'Nenhum mural misturado ainda.': 'No mixed boards yet.',
-    'Nenhum mural de %@ ainda.': 'No %@ boards yet.',
-    'Gerar murais de %@': 'Generate %@ boards',
     'Plano completo': 'Full plan',
     'Trocar só entre os favoritos': 'Change only among favorites',
     'A tela de bloqueio usa só os murais com coração.': 'The Lock Screen uses only boards with a heart.',
     'Áreas': 'Areas',
-    'Meu ano': 'My year',
-    'Todas as áreas com meta ativa.': 'All areas with an active goal.',
-    'Você ainda não tem metas ativas.': "You don't have active goals yet.",
-    'Quantos': 'How many',
-    '3 murais': '3 boards',
     'Usar todas as minhas fotos': 'Use all my photos',
     'Gera quantos murais forem precisos, até 12.': 'Generates as many boards as needed, up to 12.',
     'Formato': 'Layout',
@@ -497,10 +422,8 @@ TRADUCOES = {
     '4 fotos': '4 photos',
     '6 fotos': '6 photos',
     '9 fotos': '9 photos',
-    'Gerar': 'Generate',
     '1 mural pronto': '1 board ready',
     '%lld murais prontos': '%lld boards ready',
-    'Trocar fotos': 'Change photos',
     '1 foto sem área': '1 photo with no area',
     '%lld fotos sem área': '%lld photos with no area',
     'Organizar agora': 'Sort now',
@@ -519,19 +442,15 @@ TRADUCOES = {
     'Todas': 'All',
     'Sem área': 'No area',
     'Poucas fotos destas áreas para este formato. Tente um formato menor.': 'Few photos from these areas for this layout. Try a smaller layout.',
-    'Ordem das fotos': 'Photo order',
     'Trocar de lugar': 'Swap places',
     'Toque em duas fotos para trocar de lugar.': 'Tap two photos to swap places.',
     'Título': 'Title',
     'Nome do mural': 'Board name',
     'Escreva a sua': 'Write your own',
-    'Adicionar do iPhone': 'Add from iPhone',
-    'A foto entra com a área do mural.': "The photo joins with the board's area.",
     'Favorito': 'Favorite',
     'Ver na tela de bloqueio': 'Preview on Lock Screen',
     'Assim o mural aparece com o relógio.': 'This is how the board looks with the clock.',
     'Murais desta meta': 'Boards for this goal',
-    'Esta meta ainda não tem murais.': 'This goal has no boards yet.',
     'Licenças': 'Licenses',
     'A separação das fotos por área usa o modelo SigLIP 2, do Google, com licença Apache 2.0. Ele roda no seu iPhone.': 'Sorting photos by area uses the SigLIP 2 model by Google, under the Apache 2.0 license. It runs on your iPhone.',
     'Tudo liberado (teste)': 'Everything unlocked (test)',
@@ -572,7 +491,6 @@ TRADUCOES = {
     'Seu mural passa a ficar no iPhone e muda sozinho na tela de bloqueio.': 'Your board now lives on your iPhone and changes by itself on the Lock Screen.',
     'Suas imagens, ligadas às metas': 'Your images, tied to your goals',
     'No %@, suas fotos viram murais ligados às suas metas e aparecem todo dia.': 'In %@, your photos become boards tied to your goals and show up every day.',
-    'Trocar fotos': 'Change photos',
     'Montando seu primeiro mural': 'Building your first board',
     'Quase pronto.': 'Almost ready.',
     'Seu mural na tela de bloqueio': 'Your board on the Lock Screen',
@@ -607,7 +525,7 @@ TRADUCOES = {
     'Lembrete pronto.': 'Reminder set.',
     'Lembrete': 'Reminder',
     'Sem problema. Dá para ligar depois em Você.': 'No problem. You can turn it on later in You.',
-    'Ir para minhas metas': 'Go to my goals',
+    'Ir para o meu dia': 'Go to my day',
     'Um lembrete por dia': 'One reminder a day',
     'Receba o passo de hoje no horário que você escolher.': "Get today's step at the time you choose.",
     'Murais na tela de bloqueio': 'Boards on your Lock Screen',
@@ -628,7 +546,6 @@ TRADUCOES = {
     'Usar as minhas fotos': 'Use my photos',
     'Usar as fotos do %@': 'Use %@’s photos',
     'Já prontas, escolhidas pelo assunto do seu sonho.': 'Ready to use, chosen to match your dream.',
-    'Dá para mudar depois em Você, em Suas fotos.': 'You can change this later in You, under Your photos.',
     'Traga o seu álbum': 'Bring in your album',
     '1 foto escolhida.': '1 photo chosen.',
     '%lld fotos escolhidas.': '%lld photos chosen.',
@@ -785,7 +702,6 @@ INTEIROS |= {'photoCount', 'tipNumber', 'tipTotal', 'boardCount', 'stepNumber'}
 IGNORAR['checklist'] = 'nome interno'
 
 # Rodada 9 (decisão 55): conta, assinatura, lembretes, privacidade, ajuda e as fotos do início.
-IGNORAR['rodada 9'] = 'marca da versão de teste (AppVersion.round): só aparece fora da loja'
 TRADUCOES.update({
     # As fotos do início, com os botões à vista
     'Um álbum inteiro ou uma a uma. Nós não recebemos as suas fotos.': "A whole album or one by one. We don't receive your photos.",
@@ -899,7 +815,6 @@ TRADUCOES.update({
     'Metas sem limite': 'Unlimited goals',
     'No grátis, até 3.': 'Up to 3 on the free plan.',
     'Murais sem limite': 'Unlimited boards',
-    'Novos todo dia, com uma área ou várias juntas. No grátis, 1.': 'New every day, with one area or several together. 1 on the free plan.',
     'Revisão guiada da semana': 'Guided weekly review',
     'O que funcionou, o que pesou e o que mudar.': 'What worked, what felt heavy and what to change.',
     'Ver os planos': 'See the plans',
@@ -914,25 +829,17 @@ TRADUCOES.update({
     'Sua assinatura está ativa neste iPhone.': 'Your subscription is active on this iPhone.',
 
     # Lembretes
-    'Um aviso com o mural e o passo do dia, na hora que você escolher.': "A notification with the day's board and step, at the time you choose.",
     'Receber lembretes': 'Get reminders',
     'Tirar este horário': 'Remove this time',
     'Adicionar horário': 'Add a time',
-    'Sem lembretes, tudo bem: seu mural do dia continua te esperando na aba Murais. Se quiser avisos depois, ligue nos Ajustes do iPhone.':
-        "No reminders, no problem: today's board is always waiting for you in Boards. If you want them later, turn them on in iPhone Settings.",
 
     # Você
-    'Configurar': 'Set up',
-    '1 mural no álbum': '1 board in the album',
-    '%lld murais no álbum': '%lld boards in the album',
     'Suas metas ficam no seu iPhone e no seu iCloud. Nós não as recebemos.': "Your goals live on your iPhone and your iCloud. We don't receive them.",
     'Versão %@': 'Version %@',
 
     # Ajuda
     'Ajuda': 'Help',
     'Como coloco os murais na tela de bloqueio?': 'How do I put my boards on the Lock Screen?',
-    'Em Você, toque em Tela de bloqueio. O passo a passo cria o álbum %@ no Fotos e mostra onde escolher esse álbum no iPhone.':
-        'In You, tap Lock Screen. The step-by-step creates the %@ album in Photos and shows where to pick it on your iPhone.',
     'Como uso as minhas fotos?': 'How do I use my own photos?',
     'Em Você, toque em Suas fotos. Dá para trazer um álbum inteiro ou escolher uma a uma, e trocar a área de cada foto.':
         "In You, tap Your photos. You can bring a whole album or pick them one by one, and change each photo's area.",
@@ -943,8 +850,6 @@ TRADUCOES.update({
     'Crie sua conta em Você, Sua conta. No iPhone novo, toque em Já tenho conta na primeira tela.':
         'Create your account in You, Your account. On the new iPhone, tap I already have an account on the first screen.',
     'Como cancelo a assinatura?': 'How do I cancel the subscription?',
-    'Em Você, toque no cartão da assinatura e em Gerenciar ou cancelar. Quem cobra é a Apple.':
-        'In You, tap the subscription card and then Manage or cancel. Apple handles the billing.',
     'Como apago meus dados?': 'How do I delete my data?',
     'Em Você, Sua conta, toque em Apagar conta. Sem conta, basta desinstalar o app.':
         'In You, Your account, tap Delete account. Without an account, just delete the app.',
@@ -983,3 +888,187 @@ for _nome in ('LumeaICloud', 'iCloud.', 'Conta', 'lumea.conta.apagarAqui', 'cont
               '{{app}}', '{{responsavel}}', '{{email}}', '{{data}}', 'creditcard', 'ticket', 'hammer', 'CFBundleShortVersionString', 'CFBundleVersion',
               '%@ (%@) · %@', '%@ (%@)'):
     IGNORAR[_nome] = 'nome interno'
+
+# Rodada 10 (decisão 56): o desenho novo. Hoje, Metas, a meta nova até o "Pronto", Murais em grade, Gerar e Você em grupos.
+for _nome in ('rodada 10', 'MMMMyyyy', 'scope', 'lumea://hoje'):
+    IGNORAR[_nome] = 'nome interno'
+INTEIROS |= {'concluded.count', 'paused.count', 'week.done', 'week.total', 'ids.count', 'layout.photoCount', 'one.photoCount',
+             'albumCount', 'areas.count', 'doneCount', 'steps.count'}
+TRADUCOES.update({
+    # Hoje
+    'Bom dia': 'Good morning',
+    'Boa tarde': 'Good afternoon',
+    'Boa noite': 'Good evening',
+    'Seu mural do dia aparece aqui': "Your board of the day shows up here",
+    'Gere murais com as suas fotos, e cada dia mostra um.': 'Generate boards with your photos, and each day shows one.',
+    'Seus passos de hoje': "Today's steps",
+    'Dia completo. Até amanhã.': 'Day complete. See you tomorrow.',
+    'Escolha os passos da sua meta': 'Choose the steps for your goal',
+    'Próximo passo: %@ · %@': 'Next step: %@ · %@',
+    'Crie sua primeira meta': 'Create your first goal',
+    'Nenhuma meta em andamento': 'No goals in progress',
+    'Escreva o sonho, e o app sugere os passos. Eles aparecem aqui todo dia.':
+        'Write down the dream, and the app suggests the steps. They show up here every day.',
+    'Feito: %@': 'Done: %@',
+    'Desfazer': 'Undo',
+    '%lld min · o que deu certo e o que ajustar': '%lld min · what worked and what to adjust',
+    'Seus murais na tela de bloqueio': 'Your boards on the Lock Screen',
+    'Leva 1 minuto · Ver como': 'Takes 1 minute · See how',
+    'Qual meta vem primeiro em %@?': 'Which goal comes first in %@?',
+    'Ela aparece mais no seu mural do dia.': 'It shows up more often in your board of the day.',
+    'Próximos 7 dias · 1 passo': 'Next 7 days · 1 step',
+    'Próximos 7 dias · %lld passos': 'Next 7 days · %lld steps',
+    'Abre a meta': 'Opens the goal',
+    'desde %@': 'since %@',
+
+    # Metas e a meta aberta
+    'Escreva o sonho, e o app sugere os passos. Eles aparecem em Hoje.':
+        'Write down the dream, and the app suggests the steps. They show up in Today.',
+    'Pausada · 1': 'Paused · 1',
+    'Pausadas · %lld': 'Paused · %lld',
+    'Foco': 'Focus',
+    '%@ · até %@': '%@ · by %@',
+    '%lld de 1 passo nesta semana': '%lld of 1 step this week',
+    '%lld de %lld passos nesta semana': '%lld of %lld steps this week',
+    'Deixar em foco': 'Make it the focus',
+    'Agora esta meta é o foco.': 'This goal is now your focus.',
+    'Retomar': 'Resume',
+    'Meta pausada.': 'Goal paused.',
+    'Meta concluída. Parabéns!': 'Goal done. Congratulations!',
+    'De volta às metas em andamento.': 'Back with your goals in progress.',
+    'Gerar mais': 'Generate more',
+    'Abrir o mural': 'Open the board',
+
+    # Meta nova: "Pronto"
+    'Sua meta está pronta': 'Your goal is ready',
+    'Os passos aparecem em Hoje, na hora de cada um.': 'The steps show up in Today, each at its time.',
+    'Os passos, você escolhe quando quiser.': 'You can choose the steps whenever you like.',
+    'Ver minha meta': 'See my goal',
+    'Montando o mural desta meta…': 'Making the board for this goal…',
+    'Um mural pronto para cada meta é do plano completo.': 'A ready-made board for each goal is part of the full plan.',
+    'Trocar as fotos': 'Change the photos',
+    'Adicionar fotos': 'Add photos',
+
+    # Murais em grade
+    'Todos': 'All',
+    'Favoritos': 'Favorites',
+    'Misturados': 'Mixed',
+    'Misturado · %lld áreas': 'Mixed · %lld areas',
+    'Filtrar por área': 'Filter by area',
+    'Crie uma meta, e o mural dela sai pronto com as suas fotos.': 'Create a goal, and its board comes ready with your photos.',
+    'Escolha as áreas, e o app monta os murais com as suas fotos.': 'Choose the areas, and the app makes the boards with your photos.',
+    'Nenhum favorito ainda. Abra um mural e toque no coração.': 'No favorites yet. Open a board and tap the heart.',
+    'Nenhum mural com mais de uma área ainda.': 'No boards with more than one area yet.',
+    'Nenhum mural com esta área ainda.': 'No boards with this area yet.',
+    'Gerar um': 'Generate one',
+
+    # Gerar murais
+    'Com quais áreas?': 'Which areas?',
+    'Pode juntar mais de uma no mesmo mural.': 'You can put more than one on the same board.',
+    'Meu ano · todas as metas': 'My year · all goals',
+    '+ Outras áreas': '+ Other areas',
+    'Quais fotos?': 'Which photos?',
+    'Só as minhas': 'Only mine',
+    'Minhas + do %@': 'Mine + %@’s',
+    'Você ainda não trouxe fotos.': "You haven't added photos yet.",
+    'Usa as suas primeiro e completa com imagens do %@ quando faltar.':
+        'Uses yours first and fills in with %@ images when needed.',
+    'Mais opções': 'More options',
+    'Quantos murais': 'How many boards',
+    '1 mural': '1 board',
+    '%lld murais': '%lld boards',
+    'Todas as minhas fotos': 'All my photos',
+    '%lld fotos': '%lld photos',
+    'São muitas áreas para um mural só: elas se dividem entre os murais.':
+        "That's a lot of areas for a single board, so they're split across the boards.",
+    'Escolha pelo menos 1 área': 'Choose at least 1 area',
+    'Gerar 1 mural': 'Generate 1 board',
+    'Gerar %lld murais': 'Generate %lld boards',
+    'Ver os murais': 'See the boards',
+    'Falta 1 foto para montar este mural. Traga mais fotos ou inclua as do %@.':
+        '1 more photo is needed for this board. Add more, or include %@’s.',
+    'Faltam %lld fotos para montar este mural. Traga mais fotos ou inclua as do %@.':
+        '%lld more photos are needed for this board. Add more, or include %@’s.',
+
+    # Editar mural
+    'Mais opções do mural': 'More board options',
+    'Terminar': 'Finish',
+    'Escolher uma frase': 'Choose a phrase',
+    'Escolher do iPhone': 'Choose from iPhone',
+
+    # Você em grupos, lembretes e widgets
+    'Álbum %@': '%@ album',
+    'Lembrete do dia': 'Daily reminder',
+    'Desligado': 'Off',
+    '%lld por dia': '%lld a day',
+    'Revisão da semana': 'Weekly review',
+    'No completo': 'In the full plan',
+    'Fotos': 'Photos',
+    'Adicionar': 'Add',
+    'Plano e conta': 'Plan and account',
+    'Conhecer': 'Take a look',
+    'Com “Só as minhas fotos”, os murais que já existem também mudam.':
+        'With “Only my photos”, the boards you already have change too.',
+    'Avisar às %@': 'Remind me at %@',
+    '%lld minutos para ver o que deu certo e o que ajustar. Aparece em Hoje nesse dia.':
+        '%lld minutes to see what worked and what to adjust. It shows up in Today on that day.',
+    'Sem lembretes, tudo bem: seu mural do dia continua te esperando em Hoje. Se quiser avisos depois, ligue nos Ajustes do iPhone.':
+        "No reminders, no problem: your board of the day is still waiting for you in Today. If you want alerts later, turn them on in the iPhone's Settings.",
+    'Na tela de início': 'On the Home Screen',
+    'Segure um espaço vazio até os apps tremerem. No alto, toque em Editar e em “Adicionar Widget”. Procure %@.':
+        'Hold an empty spot until the apps jiggle. At the top, tap Edit, then “Add Widget”. Look for %@.',
+    'Na tela de bloqueio': 'On the Lock Screen',
+    'Segure a tela de bloqueio, toque em “Personalizar” e no espaço embaixo da hora.':
+        'Hold the Lock Screen, tap “Customize”, then the space below the time.',
+    'Ainda fora dos murais.': 'Not in any board yet.',
+    'Para usar só as suas, mude em Você, em Fotos dos murais.': 'To use only yours, change it in You, under Photos in your boards.',
+    'Dá para mudar depois em Você, em Fotos dos murais.': 'You can change this later in You, under Photos in your boards.',
+    'Um tempo só meu': 'Time just for me',
+
+    # Ideias de sonho das áreas novas
+    'Comprar um carro': 'Buy a car',
+    'Planejar o casamento': 'Plan the wedding',
+    'Cuidar da pele': 'Take care of my skin',
+    'Renovar meu estilo': 'Refresh my style',
+    'Ir a mais shows': 'Go to more concerts',
+
+    # Guia da tela de bloqueio (nomes do iPhone conferidos no site da Apple) e Ajuda
+    'Em “Fotos Aleatórias”, toque em “Selecionar Fotos Manualmente” e escolha seus murais. Nos três pontos, escolha “Diariamente”.':
+        'In “Photo Shuffle”, tap “Select Photos Manually” and choose your boards. Under the three dots, choose “Daily”.',
+    'Escolha “%@” na lista de álbuns. Seus murais entram aqui.': 'Choose “%@” from the list of albums. Your boards come in here.',
+    'Escolha “Diariamente” e toque em “Usar Álbum”.': 'Choose “Daily” and tap “Use Album”.',
+    'Em Você, toque em Álbum %@. O passo a passo cria o álbum no Fotos e mostra onde escolher esse álbum no iPhone.':
+        'In You, tap %@ album. The step-by-step creates the album in Photos and shows where to pick it on your iPhone.',
+    'Como uso só as minhas fotos nos murais?': 'How do I use only my photos in the boards?',
+    'Em Você, toque em Fotos dos murais e escolha Só as minhas fotos. Os murais que já existem também mudam.':
+        'In You, tap Photos in your boards and choose Only my photos. The boards you already have change too.',
+    'Em Você, toque em %@ completo e em Gerenciar ou cancelar. Quem cobra é a Apple.':
+        'In You, tap %@ Complete, then Manage or cancel. Apple handles the billing.',
+})
+
+# Rodada 10: o que a revisão independente achou.
+IGNORAR['gearshape'] = 'nome de símbolo do sistema'
+INTEIROS |= {'roomInOneBoard', 'result.ids.count', 'MyPhotosOnly.fewPhotosThreshold'}
+TRADUCOES.update({
+    # Boas-vindas, assinatura e lembretes: só o que o app faz
+    'Suas metas viram um plano e um vision board para ver todo dia.': 'Your goals become a plan and a vision board to see every day.',
+    'Um mural para cada meta sua': 'A board for every goal you have',
+    'Um mural para cada meta': 'A board for every goal',
+    'Com uma área ou várias juntas. No grátis, 1.': 'One area or several together. 1 on the free plan.',
+    'Um aviso com o passo do dia, na hora que você escolher.': "A reminder with the day's step, at the time you choose.",
+
+    # Gerar murais
+    'Só as fotos que você trouxe, sem repetir foto no mesmo mural.': 'Only the photos you brought, never the same one twice on a board.',
+    'Falta 1 foto para um mural só com as suas.': 'You need 1 more photo for a board with only yours.',
+    'Faltam %lld fotos para um mural só com as suas.': 'You need %lld more photos for a board with only yours.',
+    'Um mural só com as suas precisa de pelo menos %lld fotos.': 'A board with only yours needs at least %lld photos.',
+    'Num mural cabem até %lld áreas. As outras ficam de fora.': "One board fits up to %lld areas. The others are left out.",
+    '%lld murais prontos': '%lld boards ready',
+    'Com as fotos que você tem, os outros sairiam iguais.': 'With the photos you have, the others would look the same.',
+    'Com as fotos que você tem, sairia um mural igual a outro que já está em Murais.':
+        'With the photos you have, this board would match one already in Boards.',
+
+    # Editar e baixar
+    'Esta foto já está neste mural.': 'This photo is already on this board.',
+    'Ajustes': 'Settings',
+})

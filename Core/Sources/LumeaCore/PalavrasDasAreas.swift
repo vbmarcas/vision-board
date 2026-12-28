@@ -4,7 +4,8 @@
 // Em 21/12/2026 (R22.1) entrou a área "studies" (Estudos) e saíram de Carreira e Desenvolvimento pessoal as palavras que passaram para ela.
 // Regras: minúsculo e sem acento; "*" no fim vale como começo de palavra; expressão com espaço vale inteira.
 // Evite palavras curtas que aparecem em qualquer frase ("time", "free", "show", "light").
-// O teste PalavrasDasAreasTests confere o formato, as 10 áreas e os subtemas.
+// Em 28/12/2026 (rodada 10, decisão 56) entrou "self_care" (Autocuidado e beleza), e amigos passou para Família.
+// O teste PalavrasDasAreasTests confere o formato, as áreas e os subtemas.
 
 enum PalavrasDasAreas {
     static let json = #"""
@@ -146,32 +147,6 @@ enum PalavrasDasAreas {
             "dumbbell*",
             "deadlift*"
           ]
-        },
-        {
-          "id": "health_body.selfcare",
-          "pt": [
-            "autocuidado",
-            "skincare",
-            "pele",
-            "cuidar de mim",
-            "spa",
-            "cuidado comigo",
-            "cabelo*",
-            "unhas",
-            "beleza"
-          ],
-          "en": [
-            "self care",
-            "selfcare",
-            "skincare",
-            "skin",
-            "spa",
-            "glow up",
-            "self care sunday",
-            "hair care",
-            "nails",
-            "beauty routine"
-          ]
         }
       ]
     },
@@ -307,6 +282,37 @@ enum PalavrasDasAreas {
             "my car",
             "motorcycle*"
           ]
+        },
+        {
+          "id": "finances.purchases",
+          "pt": [
+            "luxo",
+            "vida de luxo",
+            "sonho de consumo",
+            "compras",
+            "fazer compras",
+            "dia de compras",
+            "comprar",
+            "bolsa de grife",
+            "bolsa nova",
+            "relogio novo",
+            "celular novo",
+            "presente para mim",
+            "me dei de presente"
+          ],
+          "en": [
+            "luxury",
+            "luxury life",
+            "luxury lifestyle",
+            "shopping",
+            "shopping spree",
+            "wishlist",
+            "wish list",
+            "designer bag",
+            "new phone",
+            "new watch",
+            "big purchase"
+          ]
         }
       ]
     },
@@ -436,6 +442,708 @@ enum PalavrasDasAreas {
             "developer*",
             "software",
             "tech"
+          ]
+        }
+      ]
+    },
+    {
+      "area": "love",
+      "pt": [
+        "amar",
+        "amor da minha vida",
+        "amor verdadeiro"
+      ],
+      "en": [
+        "love of my life",
+        "true love"
+      ],
+      "subtemas": [
+        {
+          "id": "love.couple",
+          "pt": [
+            "namor*",
+            "casal",
+            "parceiro",
+            "parceira",
+            "relacionamento",
+            "beijo",
+            "abraco",
+            "marido",
+            "esposa",
+            "amor da minha vida",
+            "amor verdadeiro",
+            "dia dos namorados"
+          ],
+          "en": [
+            "couple",
+            "partner",
+            "relationship",
+            "soulmate",
+            "kiss",
+            "hug",
+            "boyfriend",
+            "girlfriend",
+            "husband",
+            "wife",
+            "love of my life",
+            "true love",
+            "couple goals",
+            "couples"
+          ]
+        },
+        {
+          "id": "love.romance",
+          "pt": [
+            "encontro",
+            "romance",
+            "romantic*",
+            "paixao",
+            "jantar romantico"
+          ],
+          "en": [
+            "date night",
+            "romance",
+            "romantic",
+            "valentine"
+          ]
+        },
+        {
+          "id": "love.wedding",
+          "pt": [
+            "casamento",
+            "casar",
+            "noiva",
+            "noivo",
+            "noivado",
+            "alianca",
+            "pedido de casamento",
+            "anel de noivado"
+          ],
+          "en": [
+            "wedding",
+            "marry",
+            "married",
+            "bride",
+            "groom",
+            "proposal",
+            "engagement ring",
+            "wedding day"
+          ]
+        }
+      ]
+    },
+    {
+      "area": "travel",
+      "pt": [
+        "viag*",
+        "viajar",
+        "ferias",
+        "conhecer o mundo",
+        "viagem dos sonhos",
+        "dar a volta ao mundo",
+        "pelo mundo"
+      ],
+      "en": [
+        "travel*",
+        "trip",
+        "trips",
+        "vacation",
+        "wanderlust",
+        "abroad",
+        "around the world",
+        "travel goals",
+        "bucket list trip"
+      ],
+      "subtemas": [
+        {
+          "id": "travel.beach",
+          "pt": [
+            "praia",
+            "mar",
+            "ilha",
+            "verao",
+            "oceano",
+            "caribe",
+            "maldivas",
+            "resort"
+          ],
+          "en": [
+            "beach",
+            "sea",
+            "ocean",
+            "island",
+            "summer",
+            "tropical",
+            "caribbean",
+            "maldives",
+            "resort",
+            "paradise"
+          ]
+        },
+        {
+          "id": "travel.mountains",
+          "pt": [
+            "montanha*",
+            "trilha",
+            "neve",
+            "serra",
+            "patagonia"
+          ],
+          "en": [
+            "mountain*",
+            "hiking",
+            "hike",
+            "snow",
+            "alps",
+            "patagonia",
+            "cabin",
+            "glacier"
+          ]
+        },
+        {
+          "id": "travel.cities",
+          "pt": [
+            "paris",
+            "nova york",
+            "toquio",
+            "londres",
+            "roma",
+            "europa",
+            "japao",
+            "bali",
+            "dubai",
+            "italia",
+            "grecia",
+            "santorini",
+            "lisboa",
+            "portugal",
+            "istambul"
+          ],
+          "en": [
+            "paris",
+            "new york",
+            "tokyo",
+            "london",
+            "rome",
+            "europe",
+            "japan",
+            "bali",
+            "dubai",
+            "italy",
+            "greece",
+            "santorini",
+            "lisbon",
+            "portugal",
+            "istanbul"
+          ]
+        },
+        {
+          "id": "travel.adventure",
+          "pt": [
+            "aventura*",
+            "mochil*",
+            "explorar",
+            "viagem dos sonhos",
+            "destino*",
+            "cruzeiro",
+            "safari",
+            "pousada",
+            "hotel"
+          ],
+          "en": [
+            "adventure*",
+            "backpack*",
+            "dream destination",
+            "destination*",
+            "cruise",
+            "safari",
+            "road trip",
+            "hotel"
+          ]
+        },
+        {
+          "id": "travel.abroad",
+          "pt": [
+            "passaporte",
+            "aviao",
+            "aeroporto",
+            "mala pronta",
+            "intercambio no exterior",
+            "morar fora",
+            "visto"
+          ],
+          "en": [
+            "passport",
+            "flight",
+            "airport",
+            "suitcase",
+            "luggage",
+            "study abroad",
+            "visa",
+            "plane"
+          ]
+        }
+      ]
+    },
+    {
+      "area": "self_care",
+      "pt": [
+        "autocuidado",
+        "cuidar de mim",
+        "cuidado comigo",
+        "me cuidar",
+        "cuide de voce",
+        "hora de se cuidar",
+        "tempo para mim",
+        "beleza"
+      ],
+      "en": [
+        "self care",
+        "selfcare",
+        "self care sunday",
+        "glow up",
+        "beauty routine",
+        "natural beauty",
+        "take care of yourself",
+        "taking care of myself"
+      ],
+      "subtemas": [
+        {
+          "id": "self_care.skincare",
+          "pt": [
+            "skincare",
+            "pele",
+            "cuidar da pele",
+            "cuidados com a pele",
+            "rotina de pele",
+            "limpeza de pele",
+            "protetor solar",
+            "hidratante",
+            "creme hidratante",
+            "mascara facial"
+          ],
+          "en": [
+            "skincare",
+            "skin",
+            "skin care",
+            "sunscreen",
+            "spf",
+            "moisturizer",
+            "face mask",
+            "serum",
+            "cleanser",
+            "glowing skin",
+            "healthy skin"
+          ]
+        },
+        {
+          "id": "self_care.hair",
+          "pt": [
+            "cabelo*",
+            "cachos",
+            "cachead*",
+            "trancas",
+            "penteado*",
+            "cabeleireir*",
+            "salao de beleza",
+            "cronograma capilar",
+            "unha*",
+            "esmalte*",
+            "manicure"
+          ],
+          "en": [
+            "hair",
+            "hairstyle*",
+            "haircut*",
+            "hair care",
+            "good hair day",
+            "curls",
+            "curly",
+            "braid*",
+            "nails",
+            "nail art",
+            "nail polish",
+            "manicure"
+          ]
+        },
+        {
+          "id": "self_care.style",
+          "pt": [
+            "look do dia",
+            "meu look",
+            "meu estilo",
+            "com estilo",
+            "moda",
+            "guarda roupa",
+            "closet",
+            "roupa nova",
+            "sapato*",
+            "joias",
+            "perfume*",
+            "maquiagem",
+            "batom"
+          ],
+          "en": [
+            "outfit*",
+            "ootd",
+            "wardrobe",
+            "closet",
+            "style",
+            "fashion",
+            "high heels",
+            "handbag*",
+            "jewelry",
+            "perfume",
+            "makeup",
+            "lipstick"
+          ]
+        },
+        {
+          "id": "self_care.ritual",
+          "pt": [
+            "spa",
+            "dia de spa",
+            "banheira",
+            "banho quente",
+            "banho relaxante",
+            "banho de espuma",
+            "massagem",
+            "escalda pes",
+            "velas aromaticas",
+            "tempo so meu",
+            "momento so meu",
+            "me mimar"
+          ],
+          "en": [
+            "spa",
+            "spa day",
+            "spa night",
+            "bath",
+            "bubble bath",
+            "bathtub",
+            "massage",
+            "candles",
+            "pamper*",
+            "treat yourself",
+            "me time",
+            "alone time",
+            "time for myself"
+          ]
+        },
+        {
+          "id": "self_care.selflove",
+          "pt": [
+            "amor proprio",
+            "me amo",
+            "eu me amo",
+            "autoestima",
+            "me valorizo",
+            "me aceito",
+            "me escolho",
+            "me respeito",
+            "gosto de mim",
+            "sou suficiente",
+            "voce e suficiente",
+            "ame se",
+            "se ame mais",
+            "se ame primeiro"
+          ],
+          "en": [
+            "self love",
+            "selflove",
+            "love yourself",
+            "love myself",
+            "self worth",
+            "self esteem",
+            "i am enough",
+            "you are enough",
+            "choose yourself",
+            "put yourself first",
+            "be kind to yourself",
+            "be gentle with yourself"
+          ]
+        }
+      ]
+    },
+    {
+      "area": "family",
+      "pt": [
+        "familia",
+        "familiar*",
+        "familia unida",
+        "tempo em familia"
+      ],
+      "en": [
+        "family",
+        "families",
+        "family time"
+      ],
+      "subtemas": [
+        {
+          "id": "family.children",
+          "pt": [
+            "filho*",
+            "filha*",
+            "crianca*",
+            "mae de",
+            "filhos"
+          ],
+          "en": [
+            "kid",
+            "kids",
+            "child",
+            "children",
+            "son",
+            "daughter",
+            "mom life"
+          ]
+        },
+        {
+          "id": "family.gathering",
+          "pt": [
+            "reuniao de familia",
+            "almoco de domingo",
+            "natal",
+            "momento em familia",
+            "tempo em familia",
+            "familia reunida"
+          ],
+          "en": [
+            "reunion",
+            "sunday lunch",
+            "christmas",
+            "family time",
+            "family dinner",
+            "family photo*"
+          ]
+        },
+        {
+          "id": "family.play",
+          "pt": [
+            "brincar",
+            "brincadeira*",
+            "parquinho"
+          ],
+          "en": [
+            "playtime",
+            "playground"
+          ]
+        },
+        {
+          "id": "family.care",
+          "pt": [
+            "meus pais",
+            "avo",
+            "avos",
+            "mae",
+            "pai",
+            "irma",
+            "irmao",
+            "sobrinh*"
+          ],
+          "en": [
+            "parents",
+            "grandma",
+            "grandpa",
+            "grandparents",
+            "mom",
+            "mother",
+            "dad",
+            "father",
+            "sister",
+            "brother"
+          ]
+        },
+        {
+          "id": "family.baby",
+          "pt": [
+            "bebe",
+            "maternidade",
+            "gravidez",
+            "gravida",
+            "bebes",
+            "cha de bebe",
+            "recem nascido"
+          ],
+          "en": [
+            "baby",
+            "babies",
+            "motherhood",
+            "pregnan*",
+            "newborn",
+            "baby shower",
+            "mom to be"
+          ]
+        },
+        {
+          "id": "family.dogs",
+          "pt": [
+            "cachorr*",
+            "pet",
+            "filhote*",
+            "bicho de estimacao"
+          ],
+          "en": [
+            "dog",
+            "dogs",
+            "puppy",
+            "puppies",
+            "pet",
+            "pets",
+            "dog mom"
+          ]
+        },
+        {
+          "id": "family.cats",
+          "pt": [
+            "gatinho*",
+            "gatinha*",
+            "mae de gato"
+          ],
+          "en": [
+            "kitten*",
+            "cat",
+            "cats",
+            "cat mom"
+          ]
+        },
+        {
+          "id": "family.friends",
+          "pt": [
+            "amig*",
+            "amizade*",
+            "encontro de amigas",
+            "melhores amigas",
+            "brunch",
+            "happy hour",
+            "churrasco",
+            "brinde",
+            "vinho",
+            "risada*"
+          ],
+          "en": [
+            "friend*",
+            "friendship*",
+            "best friends",
+            "good friends",
+            "girls night",
+            "brunch",
+            "happy hour",
+            "bbq",
+            "wine night",
+            "cheers",
+            "laugh*"
+          ]
+        }
+      ]
+    },
+    {
+      "area": "home",
+      "pt": [
+        "lar",
+        "minha casa",
+        "casa dos sonhos",
+        "meu lar"
+      ],
+      "en": [
+        "my home",
+        "dream home",
+        "sweet home"
+      ],
+      "subtemas": [
+        {
+          "id": "home.own_home",
+          "pt": [
+            "casa propria",
+            "casa dos sonhos",
+            "apartamento",
+            "imovel",
+            "minha casa"
+          ],
+          "en": [
+            "dream home",
+            "dream house",
+            "apartment",
+            "new home",
+            "real estate",
+            "my home",
+            "first home",
+            "keys to"
+          ]
+        },
+        {
+          "id": "home.decor",
+          "pt": [
+            "decoracao",
+            "decor",
+            "sala de estar",
+            "quarto",
+            "cozinha",
+            "aconchego",
+            "aconchegante",
+            "varanda",
+            "banheiro",
+            "cortina*",
+            "sala"
+          ],
+          "en": [
+            "decor",
+            "living room",
+            "bedroom",
+            "kitchen",
+            "furniture",
+            "balcony",
+            "bathroom",
+            "boho",
+            "scandinavian"
+          ]
+        },
+        {
+          "id": "home.garden",
+          "pt": [
+            "jardim",
+            "plantas",
+            "horta",
+            "quintal"
+          ],
+          "en": [
+            "garden*",
+            "plants",
+            "houseplant*",
+            "backyard",
+            "herb garden"
+          ]
+        },
+        {
+          "id": "home.order",
+          "pt": [
+            "organiza*",
+            "limpeza",
+            "arrumar",
+            "minimalis*",
+            "faxina"
+          ],
+          "en": [
+            "organiz*",
+            "declutter*",
+            "tidy",
+            "cleaning",
+            "minimalis*"
+          ]
+        },
+        {
+          "id": "home.renovation",
+          "pt": [
+            "mudanca",
+            "reforma*",
+            "casa nova",
+            "obra"
+          ],
+          "en": [
+            "renovat*",
+            "remodel*",
+            "moving day",
+            "makeover"
           ]
         }
       ]
@@ -602,254 +1310,6 @@ enum PalavrasDasAreas {
       ]
     },
     {
-      "area": "love",
-      "pt": [
-        "amar",
-        "amor da minha vida",
-        "amor verdadeiro"
-      ],
-      "en": [
-        "love of my life",
-        "true love"
-      ],
-      "subtemas": [
-        {
-          "id": "love.couple",
-          "pt": [
-            "namor*",
-            "casal",
-            "parceiro",
-            "parceira",
-            "relacionamento",
-            "beijo",
-            "abraco",
-            "marido",
-            "esposa",
-            "amor da minha vida",
-            "amor verdadeiro",
-            "dia dos namorados"
-          ],
-          "en": [
-            "couple",
-            "partner",
-            "relationship",
-            "soulmate",
-            "kiss",
-            "hug",
-            "boyfriend",
-            "girlfriend",
-            "husband",
-            "wife",
-            "love of my life",
-            "true love",
-            "couple goals",
-            "couples"
-          ]
-        },
-        {
-          "id": "love.romance",
-          "pt": [
-            "encontro",
-            "romance",
-            "romantic*",
-            "paixao",
-            "jantar romantico"
-          ],
-          "en": [
-            "date night",
-            "romance",
-            "romantic",
-            "valentine"
-          ]
-        },
-        {
-          "id": "love.wedding",
-          "pt": [
-            "casamento",
-            "casar",
-            "noiva",
-            "noivo",
-            "noivado",
-            "alianca",
-            "pedido de casamento",
-            "anel de noivado"
-          ],
-          "en": [
-            "wedding",
-            "marry",
-            "married",
-            "bride",
-            "groom",
-            "proposal",
-            "engagement ring",
-            "wedding day"
-          ]
-        },
-        {
-          "id": "love.selflove",
-          "pt": [
-            "amor proprio",
-            "me amo",
-            "autoestima",
-            "eu me amo",
-            "me valorizo"
-          ],
-          "en": [
-            "self love",
-            "selflove",
-            "love yourself",
-            "self worth",
-            "self esteem"
-          ]
-        }
-      ]
-    },
-    {
-      "area": "family",
-      "pt": [
-        "familia",
-        "familiar*",
-        "familia unida",
-        "tempo em familia"
-      ],
-      "en": [
-        "family",
-        "families",
-        "family time"
-      ],
-      "subtemas": [
-        {
-          "id": "family.children",
-          "pt": [
-            "filho*",
-            "filha*",
-            "crianca*",
-            "mae de",
-            "filhos"
-          ],
-          "en": [
-            "kid",
-            "kids",
-            "child",
-            "children",
-            "son",
-            "daughter",
-            "mom life"
-          ]
-        },
-        {
-          "id": "family.gathering",
-          "pt": [
-            "reuniao de familia",
-            "almoco de domingo",
-            "natal",
-            "momento em familia",
-            "tempo em familia",
-            "familia reunida"
-          ],
-          "en": [
-            "reunion",
-            "sunday lunch",
-            "christmas",
-            "family time",
-            "family dinner",
-            "family photo*"
-          ]
-        },
-        {
-          "id": "family.play",
-          "pt": [
-            "brincar",
-            "brincadeira*",
-            "diversao",
-            "parquinho"
-          ],
-          "en": [
-            "playtime",
-            "playground"
-          ]
-        },
-        {
-          "id": "family.care",
-          "pt": [
-            "meus pais",
-            "avo",
-            "avos",
-            "mae",
-            "pai",
-            "irma",
-            "irmao",
-            "sobrinh*"
-          ],
-          "en": [
-            "parents",
-            "grandma",
-            "grandpa",
-            "grandparents",
-            "mom",
-            "mother",
-            "dad",
-            "father",
-            "sister",
-            "brother"
-          ]
-        },
-        {
-          "id": "family.baby",
-          "pt": [
-            "bebe",
-            "maternidade",
-            "gravidez",
-            "gravida",
-            "bebes",
-            "cha de bebe",
-            "recem nascido"
-          ],
-          "en": [
-            "baby",
-            "babies",
-            "motherhood",
-            "pregnan*",
-            "newborn",
-            "baby shower",
-            "mom to be"
-          ]
-        },
-        {
-          "id": "family.dogs",
-          "pt": [
-            "cachorr*",
-            "pet",
-            "filhote*",
-            "bicho de estimacao"
-          ],
-          "en": [
-            "dog",
-            "dogs",
-            "puppy",
-            "puppies",
-            "pet",
-            "pets",
-            "dog mom"
-          ]
-        },
-        {
-          "id": "family.cats",
-          "pt": [
-            "gatinho*",
-            "gatinha*",
-            "mae de gato"
-          ],
-          "en": [
-            "kitten*",
-            "cat",
-            "cats",
-            "cat mom"
-          ]
-        }
-      ]
-    },
-    {
       "area": "spirituality",
       "pt": [
         "espiritual*",
@@ -877,16 +1337,12 @@ enum PalavrasDasAreas {
           "id": "spirituality.meditation",
           "pt": [
             "medit*",
-            "paz interior",
-            "mente calma",
             "mindfulness",
             "respirar",
-            "respiracao",
-            "mente em paz"
+            "respiracao"
           ],
           "en": [
             "meditat*",
-            "inner peace",
             "mindful*",
             "breathe",
             "breathwork",
@@ -978,271 +1434,71 @@ enum PalavrasDasAreas {
             "psalm*",
             "divine"
           ]
-        }
-      ]
-    },
-    {
-      "area": "home",
-      "pt": [
-        "lar",
-        "minha casa",
-        "casa dos sonhos",
-        "meu lar"
-      ],
-      "en": [
-        "my home",
-        "dream home",
-        "sweet home"
-      ],
-      "subtemas": [
+        },
         {
-          "id": "home.own_home",
+          "id": "spirituality.calm",
           "pt": [
-            "casa propria",
-            "casa dos sonhos",
-            "apartamento",
-            "imovel",
-            "minha casa"
+            "paz",
+            "paz interior",
+            "mente em paz",
+            "mente calma",
+            "mais calma",
+            "com calma",
+            "tenha calma",
+            "acalmar",
+            "serenidade",
+            "leveza",
+            "emocoes",
+            "um dia de cada vez",
+            "deixar ir"
           ],
           "en": [
-            "dream home",
-            "dream house",
-            "apartment",
-            "new home",
-            "real estate",
-            "my home",
-            "first home",
-            "keys to"
+            "peace",
+            "inner peace",
+            "peace of mind",
+            "calm mind",
+            "stay calm",
+            "be calm",
+            "calmness",
+            "serenity",
+            "let go",
+            "let it go",
+            "one day at a time",
+            "emotions",
+            "feelings"
           ]
         },
         {
-          "id": "home.decor",
+          "id": "spirituality.purpose",
           "pt": [
-            "decoracao",
-            "decor",
-            "sala de estar",
-            "quarto",
-            "cozinha",
-            "aconchego",
-            "aconchegante",
-            "varanda",
-            "closet",
-            "banheiro",
-            "cortina*",
-            "sala"
+            "proposito",
+            "meu proposito",
+            "minha missao",
+            "sentido da vida",
+            "fazer o bem",
+            "faca o bem",
+            "ajudar pessoas",
+            "ajudar o proximo",
+            "fazer a diferenca",
+            "faca a diferenca",
+            "voluntari*",
+            "gentileza",
+            "solidariedade"
           ],
           "en": [
-            "decor",
-            "living room",
-            "bedroom",
-            "kitchen",
-            "furniture",
-            "balcony",
-            "closet",
-            "bathroom",
-            "boho",
-            "scandinavian"
-          ]
-        },
-        {
-          "id": "home.garden",
-          "pt": [
-            "jardim",
-            "plantas",
-            "horta",
-            "quintal"
-          ],
-          "en": [
-            "garden*",
-            "plants",
-            "houseplant*",
-            "backyard",
-            "herb garden"
-          ]
-        },
-        {
-          "id": "home.order",
-          "pt": [
-            "organiza*",
-            "limpeza",
-            "arrumar",
-            "minimalis*",
-            "faxina"
-          ],
-          "en": [
-            "organiz*",
-            "declutter*",
-            "tidy",
-            "cleaning",
-            "minimalis*"
-          ]
-        },
-        {
-          "id": "home.renovation",
-          "pt": [
-            "mudanca",
-            "reforma*",
-            "casa nova",
-            "obra"
-          ],
-          "en": [
-            "renovat*",
-            "remodel*",
-            "moving day",
-            "makeover"
-          ]
-        }
-      ]
-    },
-    {
-      "area": "travel",
-      "pt": [
-        "viag*",
-        "viajar",
-        "ferias",
-        "conhecer o mundo",
-        "viagem dos sonhos",
-        "dar a volta ao mundo",
-        "pelo mundo"
-      ],
-      "en": [
-        "travel*",
-        "trip",
-        "trips",
-        "vacation",
-        "wanderlust",
-        "abroad",
-        "around the world",
-        "travel goals",
-        "bucket list trip"
-      ],
-      "subtemas": [
-        {
-          "id": "travel.beach",
-          "pt": [
-            "praia",
-            "mar",
-            "ilha",
-            "verao",
-            "oceano",
-            "caribe",
-            "maldivas",
-            "resort"
-          ],
-          "en": [
-            "beach",
-            "sea",
-            "ocean",
-            "island",
-            "summer",
-            "tropical",
-            "caribbean",
-            "maldives",
-            "resort",
-            "paradise"
-          ]
-        },
-        {
-          "id": "travel.mountains",
-          "pt": [
-            "montanha*",
-            "trilha",
-            "neve",
-            "serra",
-            "patagonia"
-          ],
-          "en": [
-            "mountain*",
-            "hiking",
-            "hike",
-            "snow",
-            "alps",
-            "patagonia",
-            "cabin",
-            "glacier"
-          ]
-        },
-        {
-          "id": "travel.cities",
-          "pt": [
-            "paris",
-            "nova york",
-            "toquio",
-            "londres",
-            "roma",
-            "europa",
-            "japao",
-            "bali",
-            "dubai",
-            "italia",
-            "grecia",
-            "santorini",
-            "lisboa",
-            "portugal",
-            "istambul"
-          ],
-          "en": [
-            "paris",
-            "new york",
-            "tokyo",
-            "london",
-            "rome",
-            "europe",
-            "japan",
-            "bali",
-            "dubai",
-            "italy",
-            "greece",
-            "santorini",
-            "lisbon",
-            "portugal",
-            "istanbul"
-          ]
-        },
-        {
-          "id": "travel.adventure",
-          "pt": [
-            "aventura*",
-            "mochil*",
-            "explorar",
-            "viagem dos sonhos",
-            "destino*",
-            "cruzeiro",
-            "safari",
-            "pousada",
-            "hotel"
-          ],
-          "en": [
-            "adventure*",
-            "backpack*",
-            "dream destination",
-            "destination*",
-            "cruise",
-            "safari",
-            "road trip",
-            "hotel"
-          ]
-        },
-        {
-          "id": "travel.abroad",
-          "pt": [
-            "passaporte",
-            "aviao",
-            "aeroporto",
-            "mala pronta",
-            "intercambio no exterior",
-            "morar fora",
-            "visto"
-          ],
-          "en": [
-            "passport",
-            "flight",
-            "airport",
-            "suitcase",
-            "luggage",
-            "study abroad",
-            "visa",
-            "plane"
+            "purpose",
+            "my purpose",
+            "life purpose",
+            "my calling",
+            "your calling",
+            "my mission",
+            "make a difference",
+            "volunteer*",
+            "give back",
+            "giving back",
+            "help others",
+            "helping others",
+            "kindness"
           ]
         }
       ]
@@ -1371,9 +1627,7 @@ enum PalavrasDasAreas {
             "ceramica",
             "bordado",
             "croche",
-            "tricot",
-            "cinema",
-            "filme*"
+            "tricot"
           ],
           "en": [
             "art",
@@ -1389,9 +1643,7 @@ enum PalavrasDasAreas {
             "ceramic*",
             "embroider*",
             "crochet",
-            "knit*",
-            "movie*",
-            "film"
+            "knit*"
           ]
         },
         {
@@ -1400,9 +1652,7 @@ enum PalavrasDasAreas {
             "musica",
             "cantar",
             "violao",
-            "piano",
-            "show de musica",
-            "festival"
+            "piano"
           ],
           "en": [
             "music",
@@ -1411,37 +1661,7 @@ enum PalavrasDasAreas {
             "song",
             "songs",
             "guitar",
-            "piano",
-            "concert",
-            "live music",
-            "festival"
-          ]
-        },
-        {
-          "id": "leisure.friends",
-          "pt": [
-            "amig*",
-            "amizade",
-            "festa",
-            "risada",
-            "brinde",
-            "brunch",
-            "happy hour",
-            "churrasco",
-            "vinho",
-            "encontro de amigas"
-          ],
-          "en": [
-            "friend*",
-            "friendship",
-            "party",
-            "laugh*",
-            "cheers",
-            "girls night",
-            "brunch",
-            "happy hour",
-            "bbq",
-            "wine night"
+            "piano"
           ]
         },
         {
@@ -1509,6 +1729,39 @@ enum PalavrasDasAreas {
             "photography",
             "photographer",
             "camera"
+          ]
+        },
+        {
+          "id": "leisure.fun",
+          "pt": [
+            "festa",
+            "show de musica",
+            "ir ao show",
+            "noite de show",
+            "ingresso*",
+            "festival",
+            "cinema",
+            "filme*",
+            "balada",
+            "diversao",
+            "parque de diversoes",
+            "noite de jogos",
+            "carnaval"
+          ],
+          "en": [
+            "party",
+            "parties",
+            "concert*",
+            "festival*",
+            "live music",
+            "movie*",
+            "movie night",
+            "film",
+            "game night",
+            "night out",
+            "amusement park",
+            "theme park",
+            "fireworks"
           ]
         }
       ]

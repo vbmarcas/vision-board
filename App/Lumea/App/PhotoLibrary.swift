@@ -201,12 +201,14 @@ enum PhotoClassifier {
         var confidence: Float
     }
 
+    static var areaVectorsURL: URL? {
+        Bundle.main.url(forResource: "areas_siglip", withExtension: "json", subdirectory: "Classificador")
+            ?? Bundle.main.url(forResource: "areas_siglip", withExtension: "json")
+    }
+
     /// As frases das áreas com os vetores e os limites (`areas_siglip.json`), se o arquivo e o modelo estiverem no app.
     static let areaVectors: AreaVectors? = {
-        guard SigLIPModel.isAvailable else { return nil }
-        let url = Bundle.main.url(forResource: "areas_siglip", withExtension: "json", subdirectory: "Classificador")
-            ?? Bundle.main.url(forResource: "areas_siglip", withExtension: "json")
-        guard let url, let data = try? Data(contentsOf: url) else { return nil }
+        guard SigLIPModel.isAvailable, let url = areaVectorsURL, let data = try? Data(contentsOf: url) else { return nil }
         return AreaVectors(data: data)
     }()
 
@@ -270,11 +272,6 @@ enum PhotoClassifier {
             verdicts.append(PhotoAreaSuggester.verdict(reading.labels.map { (identifier: $0.identifier, confidence: $0.confidence) }))
         }
         return PhotoAreaEngine.combine(verdicts)
-    }
-
-    /// A sugestão de antes (só a área), para quem ainda usa.
-    static func suggestArea(_ image: CGImage) -> LifeArea? {
-        classify(read(image), examples: []).area
     }
 
     private static func cpuOnlyInSimulator(_ request: VNRequest) {

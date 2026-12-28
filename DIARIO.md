@@ -259,3 +259,32 @@ Fotos de verdade nos murais, fotos da própria pessoa (seletor sem permissão, �
 - **Conferência de tipos no Windows (`ferramentas/tipos/conferir.py`):** lê o app inteiro em 30 segundos contra módulos de mentira com as assinaturas da Apple. App, widget, versão da loja e testes do Mac passam sem erro. Não substitui o Mac, mas pega nome trocado, argumento que falta e opcional sem abrir.
 - **Para a loja:** `docs/loja/PASSO_A_PASSO.md` (o que só o titular da conta faz), `docs/loja/NOTAS_DO_REVISOR.md` e `App/scripts/pronto_para_loja.py`, que diz o que ainda falta. Hoje faltam 3 coisas: o nome de quem responde, o e-mail e o endereço das páginas.
 - **Falta o Mac:** compilar, registrar o login com a Apple e o iCloud, rodar `ContaTests`, `StoreTests`, `ComecarDoZeroTests` e `ClassificadorTests` no simulador, e instalar.
+
+## 28 e 29/12/2026 · O desenho novo no app e as 12 áreas (rodada 10, feita pelo Gerente)
+
+- Ela disse "Pode finalizar de programação o que está faltando". Era o "sim" que o desenho da rodada 8 e as fotos das áreas novas esperavam. **Decisão 56.**
+- **Telas:** Hoje, Metas, a meta aberta, a meta nova até o "Pronto", Murais em grade, a folha de gerar, o editor de mural e Você em grupos foram reescritos. Saíram os botões repetidos: eram 3 para criar meta e 5 jeitos de gerar mural; ficaram 1 e 1.
+- **Regras novas no Core:** passos de hoje e da semana, pausar meta, foco do mês, revisão da semana com lembrete, filtro de murais, gerar com qualquer número de áreas, e o widget com o mesmo mural e a mesma meta de Hoje.
+- **12 áreas:** Autocuidado e beleza entrou; amigos passou para Família; compras foi para Finanças. As metas e os murais que já existem ficam na área em que estavam.
+- **Fotos:** 72 novas do Pexels, escolhidas em dois grupos e olhadas uma a uma pelo Gerente. O pacote foi de 509 para 581 (82 MB). Três ficaram de fora: um jogo de tabuleiro que dá para reconhecer, uma poltrona que parece decoração e um barco no pôr do sol, que pela regra dela é Viagens. Numa foto dava para ler a página de um livro: a página foi desfocada.
+- **O mural segue o assunto exato da meta.** O Gerente desenhou os murais de 197 metas comuns e olhou todos: a maratona trazia piscina e quadra de tênis, a trilha trazia o Big Ben, o salão de beleza trazia feira de frutas. Agora 213 fotos têm o assunto delas marcado (51 assuntos), e a meta que cita o assunto usa primeiro as dele e nenhuma de outro (`AssuntosDasMetas.swift`). Quando faltam, completam as de temas vizinhos.
+- **Mais 76 fotos do Pexels** para esses assuntos: o pacote foi de 581 para 657 (90 MB). Olhadas uma a uma; oito ficaram de fora (cotações na tela, atlas de anatomia, logotipo, bola de desenho conhecido, alguém que pode ser menor de idade, entre outras).
+- **O teste novo achou um mural de "Reformar a cozinha" sem cozinha:** as 5 fotos do assunto podiam cair todas em outros murais. Agora elas têm lugar marcado, a passos iguais, e todo mural ganha a sua.
+- **Neve e aurora boreal** só entram na meta que fala delas, no destino que as tem ou em Viagens sem destino. Apareciam na Chapada e no sítio.
+- **Textos:** passos sugeridos, frases e palavras das áreas novas em português e inglês (44 sonhos de teste; o motor tem de acertar a receita em pelo menos 9 de cada 10).
+- **Separação das fotos dela:** o arquivo não conhecia Autocuidado nem os assuntos novos. As frases foram refeitas pela tabela de cenas e a conta foi recalibrada nas 657 fotos: 90,1% caem na área certa (com o arquivo da rodada 9, 76,3%), e 84,5% das 206 que ficaram de fora da calibração (antes, 73,3%). O gabarito mudou: antes media se a foto voltava para a meta que ela ilustra no pacote; agora mede onde deveria cair uma foto assim, subida pela pessoa (`gabarito_cena.json`).
+- **Nomes da tela de bloqueio** conferidos no site da Apple: o print que o Gerente tinha pedido a ela não é mais preciso.
+- **As ideias do início acendem um passo sugerido.** Várias levavam a "Seu plano" sem nenhum foco marcado, ou com o foco do vizinho. Cada ideia agora tem teste em português e em inglês (`testCadaIdeiaDoInicioAcendeUmFoco`).
+- **Prazo da meta:** não dava para mudar depois de salvar. Agora está em Editar meta.
+- **Último botão do início:** dizia "Ir para minhas metas" e abria Hoje. Virou "Ir para o meu dia".
+- **O que a mudança de ordem das áreas quebrou e o teste pegou:** "aprender francês" caiu em Viagens, porque Praia do Francês também é um lugar e o empate seguia a ordem das telas. O empate agora tem ordem própria (`KeywordIndex.tieOrder`).
+- **Outra pessoa revisou o código das telas novas** e achou problemas de verdade, corrigidos antes de subir. Os que mais pesavam:
+  - passo sem data nunca aparecia em Hoje;
+  - o lembrete do dia não dizia o passo;
+  - "Só as minhas fotos" ligava com 1 foto só e depois não saía mural nenhum;
+  - com 5 fotos, "usar todas as minhas fotos" deixava 1 de fora;
+  - duas telas abrindo ao mesmo tempo (o iPhone descarta a segunda): agora a próxima só abre quando a anterior fecha;
+  - 237 textos em inglês estavam desatualizados e apareceriam em português num iPhone em inglês. O verificador de textos agora reprova quando isso acontece;
+  - as boas-vindas prometiam um vision board novo todo dia, e o app troca entre os que a pessoa tem.
+- **Testes neste PC:** os 436 do Core passam (as 46 classes rodaram). A conferência de tipos dá 0 erros na versão de teste e na da loja (54 arquivos cada), no widget e nos testes do Mac (60 arquivos). `textos.py` e `botoes.py` passam; `pronto_para_loja.py` dá 19 certos e 3 faltando, os três da Vanessa.
+- **Falta o Mac:** compilar, rodar os testes no simulador e instalar. Nada das rodadas 8a, 8b, 9 e 10 foi visto num iPhone até aqui.

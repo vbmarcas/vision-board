@@ -21,14 +21,15 @@ import Foundation
 public enum AreaBoards {
     /// A versão do conserto que o app roda uma vez ao abrir (`AppSettings.areaFixVersion`).
     /// 1: cada mural com fotos da sua área (`repair`). 2: fotos do assunto das metas (`refit`, rodada 8b).
-    public static let fixVersion = 2
+    /// 3: fotos do assunto exato (`refit` de novo, rodada 10): a maratona sem piscina.
+    public static let fixVersion = 3
 
     /// Os subtemas das metas da área, do mais forte para o mais fraco (o assunto ou a receita do texto da meta).
     public static func subthemes(area: LifeArea, goals: [Goal], library: PersonalizationLibrary = .bundled) -> [String] {
         var result: [String] = []
         for goal in GoalRanking.ordered(goals.filter { $0.area == area }) {
             for pick in GoalPhotos.picks(for: goal, library: library).sorted(by: { $0.weight > $1.weight })
-            where !result.contains(pick.id) {
+            where pick.weight > 0 && !result.contains(pick.id) {
                 result.append(pick.id)
             }
         }
@@ -43,6 +44,7 @@ public enum AreaBoards {
         let fit = packPhotos(area: area, goals: goals, source: source, library: library)
         var pack = GoalPhotos.sequence(fit.groups, slots: BoardLayout.nine.photoCount)
         if withRest || pack.count < BoardLayout.nine.photoCount { pack += fit.rest }
+        if withRest || pack.count < BoardLayout.nine.photoCount { pack += fit.apart }
         let mine = matchingFirst(source.userPhotosByArea[area] ?? [], area: area, goals: goals, source: source, library: library)
         let photos = mine + pack
         return PhotoCatalog(photos.isEmpty ? [:] : [area: photos], repeatsToFill: source.repeatsToFill)
@@ -50,8 +52,9 @@ public enum AreaBoards {
 
     /// As fotos do pacote para a área: os grupos do assunto das metas dela e o resto da área (sem os lugares que não
     /// são os das metas). Sem meta na área, tudo é resto.
-    static func packPhotos(area: LifeArea, goals: [Goal], source: SubthemeCatalog,
-                           library: PersonalizationLibrary = .bundled) -> (groups: [GoalPhotoGroup], rest: [String]) {
+    /// `apart`: as da área que são de outro assunto exato (a piscina, para quem corre). Só quando não sobra mais nenhuma.
+    static func packPhotos(area: LifeArea, goals: [Goal], source: SubthemeCatalog, library: PersonalizationLibrary = .bundled)
+        -> (groups: [GoalPhotoGroup], rest: [String], apart: [String]) {
         let faith = source.allowsFaith(for: goals)
         let areaGoals = goals.filter { $0.area == area }
         let groups = GoalPhotos.groups(for: areaGoals, source: source, faith: faith, library: library)
@@ -60,10 +63,16 @@ public enum AreaBoards {
         let rest = ImageSubthemes.of(area, includingFaith: faith)
             .flatMap { source.photosBySubtheme[$0.id] ?? [] }
             .filter { id in
-                (places.isEmpty || places.contains { PhotoPlaces.allows(id, goalPlaces: $0, places: source.places) })
+                (places.isEmpty || places.contains { PhotoPlaces.allows(id, goalPlaces: $0, places: source.places, area: area) })
                     && seen.insert(id).inserted
             }
-        return (groups, rest)
+        let choices = areaGoals.map { GoalPhotos.choice(for: $0, library: library) }
+        func fits(_ id: String) -> Bool {
+            let topics = source.topicsByPhoto[id] ?? []
+            return choices.isEmpty ? topics.isDisjoint(with: GoalPhotos.narrowTopics)
+                : choices.contains { $0.fits(topics) && !$0.excludes(place: source.places[id]) }
+        }
+        return (groups, rest.filter(fits), rest.filter { !fits($0) })
     }
 
     /// As fotos dela com as do assunto da meta na frente (o subtema que o motor achou); a ordem de cada parte não muda.
@@ -106,20 +115,16 @@ public enum AreaBoards {
         }
     }
 
-    /// O aviso do mural da área (textos do Redator, seção 3 do AJUSTES_FOTOS_E_MURAIS.md).
-    public static func notice(area: LifeArea, layout: BoardLayout, choice: BoardPhotoChoice,
-                              userPhotos: [UserPhoto]) -> BoardPhotoNotice? {
-        let mine = userPhotos.filter { $0.belongs(to: area) }.count
-        switch choice {
-        case .mixed:
-            return mine > 0 && mine < layout.photoCount ? .filledWithPack(area) : nil
-        case .onlyMine:
-            if mine == 0 { return .noPhotos(area) }
-            guard mine < layout.photoCount else { return nil }
-            // Item 71: o formato que cabe nas fotos dela (o Redator diz "ficou com N quadros").
-            let tiles = BoardLayout.allCases.sorted(by: >).first { $0.photoCount <= mine }?.photoCount ?? mine
-            return .fewerTiles(area, tiles: tiles)
+    /// O aviso sob o mural, pelo que está nele (rodada 10): as fotos dela de uma das áreas já entraram todas, e as do pacote
+    /// completaram. Num mural só com fotos dela, ou numa área em que ela não tem foto, não há o que avisar.
+    public static func notice(for board: Board, userPhotos: [UserPhoto]) -> BoardPhotoNotice? {
+        let inBoard = Set(board.photos.map(\.id))
+        let short = BoardLibrary.areas(of: board).first { area in
+            let mine = userPhotos.filter { $0.belongs(to: area) }
+            return !mine.isEmpty && mine.allSatisfy { inBoard.contains($0.photoID) }
+                && board.photos.contains { $0.area == area && !PhotoSource(photoID: $0.id).isUser }
         }
+        return short.map { .filledWithPack($0) }
     }
 
     /// A área de um mural antigo (sem `area`): pela frase (bibliotecas de frases das áreas), pelo nome do
@@ -130,7 +135,9 @@ public enum AreaBoards {
             for area in LifeArea.allCases where affirmationTexts(area, library: library).contains(text) { return area }
         }
         if let title = board.title,
-           let area = LifeArea.allCases.first(where: { $0.name.ptBR == title || $0.name.en == title }) {
+           let area = LifeArea.allCases.first(where: { area in
+               ([area.name] + area.formerNames).contains { $0.ptBR == title || $0.en == title }
+           }) {
             return area
         }
         var count: [LifeArea: Int] = [:]
@@ -182,8 +189,6 @@ public enum AreaBoards {
 public enum BoardPhotoNotice: Sendable, Equatable {
     /// "Poucas fotos de {área}. Completei com fotos do Lumea."
     case filledWithPack(LifeArea)
-    /// Item 71: "Com poucas fotos, os murais ficam com menos quadros." (antes: "repete as que você tem").
-    case fewerTiles(LifeArea, tiles: Int)
     /// "Você ainda não tem fotos de {área}. Importe um álbum para montar este mural." (o mural não é criado)
     case noPhotos(LifeArea)
 }

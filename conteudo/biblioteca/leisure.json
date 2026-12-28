@@ -8,7 +8,7 @@
     },
     "subtemas": [
       {
-        "id": "leisure.friends",
+        "id": "leisure.fun",
         "peso": 1
       },
       {
@@ -148,7 +148,8 @@
           "caligrafia",
           "escrever poemas",
           "ilustracao",
-          "costura"
+          "costura",
+          "hobby"
         ],
         "en": [
           "arts",
@@ -170,7 +171,8 @@
           "diy",
           "calligraphy",
           "illustration",
-          "sewing"
+          "sewing",
+          "hobby"
         ]
       },
       "subtemas": [
@@ -292,6 +294,173 @@
       ]
     },
     {
+      "id": "leisure.festas",
+      "palavras": {
+        "pt-BR": [
+          "festa",
+          "show",
+          "ir ao show",
+          "ir a um show",
+          "ir num show",
+          "ver o show",
+          "ver um show",
+          "ingresso",
+          "festival",
+          "festival de music",
+          "cinema",
+          "filme",
+          "jogos",
+          "tabuleiro",
+          "parque de divers",
+          "parque tematico",
+          "sair a noite",
+          "comemorar",
+          "carnaval",
+          "programa diferente"
+        ],
+        "en": [
+          "party",
+          "parties",
+          "concert",
+          "festival",
+          "music festival",
+          "ticket",
+          "live show",
+          "movie",
+          "cinema",
+          "games",
+          "game night",
+          "board game",
+          "amusement park",
+          "theme park",
+          "night out",
+          "go out more",
+          "celebrate"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "leisure.fun",
+          "peso": 3
+        },
+        {
+          "id": "leisure.music",
+          "peso": 1
+        },
+        {
+          "id": "family.friends",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Diversão",
+        "en": "Good times"
+      },
+      "meta": {
+        "pt-BR": "Viver mais shows, festas e programas divertidos até {mes}",
+        "en": "Enjoy more shows, parties and fun plans by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Viver mais shows, festas e programas divertidos até {mes}",
+        "en": "Enjoy more shows, parties and fun plans by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Ir a um show, cinema, festa ou parque",
+            "en": "Go to a show, a movie, a party or a park"
+          },
+          "frequencia": "mensal",
+          "vezesPorPeriodo": 2
+        },
+        {
+          "titulo": {
+            "pt-BR": "Olhar o que vai ter de bom na cidade",
+            "en": "Check what's happening in town"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Fazer uma noite de filme ou de jogo em casa",
+            "en": "Have a movie or game night at home"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Listar 5 programas que eu quero fazer",
+            "en": "List 5 fun things I want to do"
+          },
+          "prazoDias": 7
+        },
+        {
+          "titulo": {
+            "pt-BR": "Escolher o próximo programa e chamar companhia",
+            "en": "Pick the next one and invite someone along"
+          },
+          "prazoDias": 21
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Lista de programas pronta",
+            "en": "My fun list is ready"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Primeiro programa feito",
+            "en": "First one checked off"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Um programa marcado todo mês",
+            "en": "Something on the calendar every month"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Mais histórias boas para contar",
+            "en": "More good stories to tell"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu digo sim para a diversão.",
+          "en": "I say yes to fun."
+        },
+        {
+          "pt-BR": "Eu canto junto, danço e aproveito.",
+          "en": "I sing along, dance and enjoy it."
+        },
+        {
+          "pt-BR": "Eu mereço me divertir sem culpa.",
+          "en": "I deserve to have fun without guilt."
+        },
+        {
+          "pt-BR": "Eu coleciono bons momentos.",
+          "en": "I collect good moments."
+        },
+        {
+          "pt-BR": "Eu estou aqui, vivendo este momento.",
+          "en": "I am right here, living this moment."
+        }
+      ]
+    },
+    {
       "id": "leisure.musica",
       "palavras": {
         "pt-BR": [
@@ -305,8 +474,6 @@
           "bateria",
           "tocar",
           "instrumento musical",
-          "show",
-          "festival",
           "coral",
           "banda",
           "playlist",
@@ -315,7 +482,9 @@
           "dj",
           "compor",
           "aulas de musica",
-          "ouvir musica"
+          "ouvir musica",
+          "tocar num show",
+          "tocar em um show"
         ],
         "en": [
           "music",
@@ -325,8 +494,6 @@
           "piano",
           "drums",
           "play an instrument",
-          "concert",
-          "festival",
           "choir",
           "band",
           "playlist",
@@ -457,170 +624,6 @@
       ]
     },
     {
-      "id": "leisure.amigos",
-      "palavras": {
-        "pt-BR": [
-          "amigos",
-          "amigas",
-          "amizade",
-          "encontrar os amigos",
-          "sair com amigos",
-          "reencontrar",
-          "reunir os amigos",
-          "role",
-          "churrasco com amigos",
-          "festa",
-          "comemorar",
-          "aniversario com amigos",
-          "happy hour",
-          "vida social",
-          "fazer amizades",
-          "novas amizades",
-          "turma",
-          "grupo de amigos",
-          "saudade dos amigos"
-        ],
-        "en": [
-          "friends",
-          "friendship",
-          "hang out",
-          "meet friends",
-          "reconnect",
-          "social life",
-          "party",
-          "celebrate",
-          "birthday with friends",
-          "make friends",
-          "new friends",
-          "girls night",
-          "game night",
-          "brunch",
-          "catch up"
-        ]
-      },
-      "subtemas": [
-        {
-          "id": "leisure.friends",
-          "peso": 3
-        },
-        {
-          "id": "family.gathering",
-          "peso": 1
-        },
-        {
-          "id": "leisure.outdoors",
-          "peso": 1
-        }
-      ],
-      "tipoNumero": "nenhum",
-      "apelido": {
-        "pt-BR": "Amizades",
-        "en": "Friends"
-      },
-      "meta": {
-        "pt-BR": "Ter mais momentos com amigos até {mes}",
-        "en": "Have more time with friends by {mes}"
-      },
-      "metaSemNumero": {
-        "pt-BR": "Ter mais momentos com amigos até {mes}",
-        "en": "Have more time with friends by {mes}"
-      },
-      "habitos": [
-        {
-          "titulo": {
-            "pt-BR": "Mandar mensagem para um amigo",
-            "en": "Message a friend"
-          },
-          "frequencia": "semanal",
-          "vezesPorPeriodo": 2
-        },
-        {
-          "titulo": {
-            "pt-BR": "Marcar um encontro, um café ou um programa",
-            "en": "Plan a get-together, coffee or outing"
-          },
-          "frequencia": "mensal",
-          "vezesPorPeriodo": 2
-        },
-        {
-          "titulo": {
-            "pt-BR": "Estar presente, sem olhar o celular, quando estou com eles",
-            "en": "Be fully present, phone away, when I am with them"
-          },
-          "frequencia": "semanal",
-          "vezesPorPeriodo": 1
-        }
-      ],
-      "tarefas": [
-        {
-          "titulo": {
-            "pt-BR": "Listar quem eu gostaria de ver mais",
-            "en": "List who I would like to see more of"
-          },
-          "prazoDias": 7
-        },
-        {
-          "titulo": {
-            "pt-BR": "Marcar um encontro simples para este mês",
-            "en": "Plan one simple get-together this month"
-          },
-          "prazoDias": 14
-        }
-      ],
-      "marcos": [
-        {
-          "titulo": {
-            "pt-BR": "Primeiros reencontros",
-            "en": "First reunions"
-          },
-          "fracaoDoPrazo": 0.25
-        },
-        {
-          "titulo": {
-            "pt-BR": "Encontros viraram rotina",
-            "en": "Get-togethers became routine"
-          },
-          "fracaoDoPrazo": 0.5
-        },
-        {
-          "titulo": {
-            "pt-BR": "Laços mais fortes",
-            "en": "Stronger bonds"
-          },
-          "fracaoDoPrazo": 0.75
-        },
-        {
-          "titulo": {
-            "pt-BR": "Vida social mais cheia",
-            "en": "A fuller social life"
-          },
-          "fracaoDoPrazo": 1.0
-        }
-      ],
-      "afirmacoes": [
-        {
-          "pt-BR": "Eu celebro os bons momentos com amigos.",
-          "en": "I celebrate good moments with friends."
-        },
-        {
-          "pt-BR": "Eu cultivo amizades que me fazem bem.",
-          "en": "I nurture friendships that are good for me."
-        },
-        {
-          "pt-BR": "Eu me permito rir e relaxar com quem eu gosto.",
-          "en": "I allow myself to laugh and relax with the people I like."
-        },
-        {
-          "pt-BR": "Eu reservo tempo para quem importa.",
-          "en": "I make time for the people who matter."
-        },
-        {
-          "pt-BR": "Eu sou uma amizade presente e sincera.",
-          "en": "I am a present, honest friend."
-        }
-      ]
-    },
-    {
       "id": "leisure.arlivre",
       "palavras": {
         "pt-BR": [
@@ -663,7 +666,8 @@
           "volleyball",
           "surf",
           "fresh air",
-          "nature walk"
+          "nature walk",
+          "nature"
         ]
       },
       "subtemas": [
@@ -1008,7 +1012,7 @@
           "peso": 1
         },
         {
-          "id": "leisure.friends",
+          "id": "leisure.fun",
           "peso": 1
         }
       ],
@@ -1130,20 +1134,14 @@
           "tempo para mim",
           "ferias do trabalho",
           "folga",
-          "filmes",
-          "filme",
           "series",
-          "cinema",
-          "jogos",
           "videogame",
-          "tabuleiro",
           "quebra cabeca",
           "quebracabeca",
           "dia de spa",
           "spa",
           "massagem",
           "preguica boa",
-          "hobby",
           "lazer",
           "diversao",
           "me divertir",
@@ -1155,17 +1153,11 @@
           "free time",
           "time for myself",
           "days off",
-          "movies",
-          "movie",
           "series",
-          "cinema",
-          "games",
           "video games",
-          "board games",
           "puzzle",
           "spa",
           "massage",
-          "hobby",
           "leisure",
           "have fun",
           "play"
@@ -1177,11 +1169,11 @@
           "peso": 1
         },
         {
-          "id": "leisure.friends",
+          "id": "leisure.outdoors",
           "peso": 1
         },
         {
-          "id": "leisure.outdoors",
+          "id": "leisure.fun",
           "peso": 1
         },
         {
@@ -1597,24 +1589,52 @@
         ]
       },
       {
-        "subtema": "leisure.friends",
+        "subtema": "leisure.fun",
         "chip": {
-          "pt-BR": "Amigos",
-          "en": "Friends"
+          "pt-BR": "Shows e festas",
+          "en": "Shows and parties"
         },
         "passos": [
           {
             "tipo": "habito",
-            "frequencia": "semanal",
-            "vezesPorPeriodo": 2,
+            "frequencia": "diaria",
+            "vezesPorPeriodo": 1,
             "vezesPorNivel": [
               1,
-              2,
-              3
+              1,
+              1
             ],
             "titulo": {
-              "pt-BR": "Mandar mensagem para um amigo",
-              "en": "Message a friend"
+              "pt-BR": "Colocar para tocar 1 música que me anima",
+              "en": "Play 1 song that lifts my mood"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "semanal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              2
+            ],
+            "titulo": {
+              "pt-BR": "Fazer 1 noite de filme ou de jogo",
+              "en": "Have 1 movie or game night"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "semanal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Ver o que vai ter na cidade no fim de semana",
+              "en": "Check what's on in town this weekend"
             }
           },
           {
@@ -1625,8 +1645,8 @@
               1
             ],
             "titulo": {
-              "pt-BR": "Marcar um encontro com amigos",
-              "en": "Plan a get-together with friends"
+              "pt-BR": "Ir a 1 show, festa, cinema ou parque",
+              "en": "Go to 1 show, party, movie or park"
             }
           },
           {
@@ -1637,16 +1657,24 @@
               1
             ],
             "titulo": {
-              "pt-BR": "Convidar alguém para um programa",
-              "en": "Invite someone to do something"
+              "pt-BR": "Chamar gente querida para 1 programa diferente",
+              "en": "Invite people I love to try something different"
             }
           },
           {
             "tipo": "tarefa",
-            "prazoDias": 14,
+            "prazoDias": 7,
             "titulo": {
-              "pt-BR": "Reencontrar alguém que está distante",
-              "en": "Reconnect with someone who is far away"
+              "pt-BR": "Listar 5 programas que quero fazer este ano",
+              "en": "List 5 fun things I want to do this year"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 21,
+            "titulo": {
+              "pt-BR": "Escolher 1 show ou evento e guardar para o ingresso",
+              "en": "Pick 1 show or event and save up for the ticket"
             }
           }
         ]
@@ -1704,6 +1732,97 @@
             "titulo": {
               "pt-BR": "Escolher um lugar para um piquenique",
               "en": "Choose a place for a picnic"
+            }
+          }
+        ]
+      },
+      {
+        "subtema": "leisure.cooking",
+        "chip": {
+          "pt-BR": "Cozinhar",
+          "en": "Cooking"
+        },
+        "passos": [
+          {
+            "tipo": "habito",
+            "frequencia": "diaria",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Preparar 1 refeição simples em casa",
+              "en": "Make 1 simple meal at home"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "semanal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              2
+            ],
+            "titulo": {
+              "pt-BR": "Testar 1 receita nova",
+              "en": "Try 1 new recipe"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "semanal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Cozinhar 1 prato sem pressa, com música",
+              "en": "Cook 1 dish slowly, with music on"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "mensal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Cozinhar para alguém de quem gosto",
+              "en": "Cook for someone I care about"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "mensal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Repetir a melhor receita do mês e anotar os truques",
+              "en": "Remake the month's best recipe and write down the tricks"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 7,
+            "titulo": {
+              "pt-BR": "Separar 5 receitas que quero aprender",
+              "en": "Pick 5 recipes I want to learn"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 14,
+            "titulo": {
+              "pt-BR": "Começar um caderno de receitas",
+              "en": "Start a recipe notebook"
             }
           }
         ]

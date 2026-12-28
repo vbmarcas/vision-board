@@ -37,11 +37,11 @@ struct LockCircularView: View {
     let day: WidgetDay
 
     var body: some View {
-        let value = day.focusGoal.flatMap { GoalTexts.progress($0, today: day.day) } ?? 0
-        Gauge(value: value) {
+        let percent = day.focusGoal.map { GoalTexts.percent($0, today: day.day) } ?? 0
+        Gauge(value: Double(percent) / 100) {
             Image(systemName: "sun.max")
         } currentValueLabel: {
-            Text(verbatim: "\(Int((value * 100).rounded()))")
+            Text(verbatim: "\(percent)")
         }
         .gaugeStyle(.accessoryCircularCapacity)
     }

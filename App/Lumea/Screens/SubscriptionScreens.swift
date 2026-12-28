@@ -50,7 +50,7 @@ struct SubscriptionCard: View {
                             .font(Typo.sans(12.5)).foregroundStyle(.white.opacity(0.9))
                         }
                     case .free:
-                        Text("Murais novos todo dia").font(Typo.serif(22)).foregroundStyle(.white)
+                        Text("Um mural para cada meta").font(Typo.serif(22)).foregroundStyle(.white)
                         Text("Conhecer o completo").font(Typo.sans(12.5, .semibold)).foregroundStyle(.white.opacity(0.9))
                     }
                 }
@@ -59,6 +59,27 @@ struct SubscriptionCard: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+    }
+}
+
+/// O estado da assinatura numa linha (Você → "Lumea completo").
+enum SubscriptionLine {
+    @MainActor static func text(_ model: AppModel) -> String {
+        let store = model.subscriptions
+        if store.paymentProblem { return String(localized: "Pagamento pendente") }
+        let end: DayKey? = model.isDemo ? model.today.adding(days: 7) : store.expiration.map { DayKey(date: $0, calendar: Calendar.current) }
+        switch model.isDemo ? .trial : (store.status ?? model.snapshot.settings.lastKnownSubscription ?? .free) {
+        case .trial:
+            guard let end else { return String(localized: "Teste grátis ativo") }
+            return String(localized: "Teste grátis até \(Formats.dayMonth(end, model.language))")
+        case .paid:
+            guard let end else { return String(localized: "Assinatura ativa") }
+            // Renovação desligada: a assinatura termina nessa data.
+            return store.willAutoRenew != false ? String(localized: "Renova em \(Formats.dayMonth(end, model.language))")
+                                                : String(localized: "Vale até \(Formats.dayMonth(end, model.language))")
+        case .free:
+            return String(localized: "Conhecer")
+        }
     }
 }
 
@@ -150,7 +171,7 @@ struct SubscriptionView: View {
         VStack(alignment: .leading, spacing: 14) {
             Text("O que entra no completo").font(Typo.sans(16, .semibold)).foregroundStyle(Palette.ink)
             included("target", "Metas sem limite", "No grátis, até 3.")
-            included("square.grid.2x2", "Murais sem limite", "Novos todo dia, com uma área ou várias juntas. No grátis, 1.")
+            included("square.grid.2x2", "Murais sem limite", "Com uma área ou várias juntas. No grátis, 1.")
             included("calendar", "Revisão guiada da semana", "O que funcionou, o que pesou e o que mudar.")
             WideButton(title: "Ver os planos") { showPlans = true }
                 .accessibilityIdentifier("assinatura.planos")

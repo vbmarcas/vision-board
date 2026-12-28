@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "nota": "Frases para o SigLIP 2 comparar com a foto (zero-shot). Áreas e subtemas de Core/Sources/LumeaCore/LifeArea.swift e ImageSubthemes.swift. Cada área tem frases gerais; cada subtema, frases próprias. Descreva o que se VÊ: frase abstrata (\"dona do meu tempo\") atrai foto de tudo. A nota é a média das 3 frases mais parecidas da área, então cada assunto precisa de mais de uma. career.study e personal_growth.reading não têm frases: as fotos deles foram para Estudos (retag_pacote.json). Os vetores saem de ferramentas/siglip/calibrar.py.",
+  "nota": "Frases para o SigLIP 2 comparar com a foto (zero-shot). Áreas e subtemas de Core/Sources/LumeaCore/LifeArea.swift e ImageSubthemes.swift. Cada área tem frases gerais; cada subtema, frases próprias. Descreva o que se VÊ: frase abstrata (\"dona do meu tempo\") atrai foto de tudo. A nota é a média das 3 frases mais parecidas da área, então cada assunto precisa de mais de uma. Siga a tabela de cenas (docs/pesquisa/AREAS_E_FOTOS.md, seção 5): notebook na mesa é Carreira e estrada com paisagem é Viagens, mesmo que a meta seja abrir um negócio ou ter um carro. career.study e personal_growth.reading não têm frases: as fotos deles foram para Estudos (retag_pacote.json). Os vetores saem de ferramentas/siglip/calibrar.py.",
   "areas": {
     "health_body": {
       "pt": [
@@ -10,9 +10,7 @@
         "pessoa correndo ou caminhando ao ar livre",
         "treino na academia e corpo em movimento",
         "copo de água com limão e bem-estar",
-        "quarto tranquilo e uma boa noite de sono",
-        "cuidar da pele e do cabelo",
-        "massagem facial e máscara no rosto"
+        "pessoa dormindo bem na cama"
       ],
       "en": [
         "a vision board photo about health and fitness",
@@ -20,10 +18,8 @@
         "a person running or walking outdoors for exercise",
         "a workout at the gym, an active body",
         "a glass of water with lemon, wellness",
-        "a calm bedroom and a good night of sleep",
-        "a healthy lifestyle aesthetic photo",
-        "taking care of skin and hair",
-        "a facial massage and a face mask"
+        "a person sleeping well in bed",
+        "a healthy lifestyle aesthetic photo"
       ]
     },
     "finances": {
@@ -36,7 +32,8 @@
         "planilha de orçamento e contas organizadas",
         "uma planta brotando, símbolo de dinheiro que cresce",
         "carteira com dinheiro e calculadora",
-        "balcão de uma lojinha própria"
+        "balcão de uma lojinha própria",
+        "sacolas de compras e um presente para mim"
       ],
       "en": [
         "a vision board photo about money and financial abundance",
@@ -46,7 +43,8 @@
         "a budget planner and organized bills",
         "a small sprout growing, a symbol of growing wealth",
         "a wallet with money and a calculator",
-        "the counter of my own small shop"
+        "the counter of my own small shop",
+        "shopping bags and a gift to myself"
       ]
     },
     "career": {
@@ -56,7 +54,8 @@
         "mesa de trabalho com notebook e caderno",
         "palestra em um palco com microfone e plateia",
         "reunião de equipe no escritório",
-        "mulher de negócios confiante no trabalho"
+        "mulher de negócios confiante no trabalho",
+        "jaleco branco e estetoscópio"
       ],
       "en": [
         "a vision board photo about career success",
@@ -64,7 +63,8 @@
         "speaking on a stage with a microphone and an audience",
         "a team meeting at the office",
         "a confident businesswoman at work",
-        "professional achievement and recognition"
+        "professional achievement and recognition",
+        "a white coat and a stethoscope"
       ]
     },
     "love": {
@@ -74,7 +74,6 @@
         "casal apaixonado de mãos dadas",
         "jantar romântico à luz de velas",
         "casamento, noiva com buquê e alianças",
-        "amor-próprio, banho relaxante e velas",
         "casal abraçado no pôr do sol"
       ],
       "en": [
@@ -82,9 +81,30 @@
         "a couple in love holding hands",
         "a romantic candlelit dinner for two",
         "a wedding, a bride with a bouquet and wedding rings",
-        "self-love, a relaxing bath with candles",
         "a couple hugging at sunset",
         "a romantic date aesthetic"
+      ]
+    },
+    "self_care": {
+      "pt": [
+        "foto de inspiração de autocuidado e beleza",
+        "uma foto de vision board sobre cuidar de si",
+        "rotina de skincare na bancada do banheiro",
+        "mulher elegante com um look bonito",
+        "unhas feitas e mãos bem cuidadas",
+        "banho de banheira com velas e flores",
+        "closet com roupas, sapatos e bolsas",
+        "cabelo bonito e bem cuidado"
+      ],
+      "en": [
+        "a vision board photo about self-care and beauty",
+        "a skincare routine on the bathroom counter",
+        "an elegant woman in a stylish outfit",
+        "a fresh manicure and well cared for hands",
+        "a bubble bath with candles and flowers",
+        "a closet with clothes, shoes and handbags",
+        "beautiful, healthy hair",
+        "a feminine beauty aesthetic"
       ]
     },
     "family": {
@@ -95,7 +115,9 @@
         "família reunida à mesa para o almoço",
         "pai e filha brincando na praia",
         "mãos dos avós segurando as mãos dos netos",
-        "família caminhando junta de mãos dadas"
+        "família caminhando junta de mãos dadas",
+        "grupo de amigas rindo juntas",
+        "amigos brindando em volta da mesa"
       ],
       "en": [
         "a vision board photo about family",
@@ -104,7 +126,9 @@
         "a father and daughter playing on the beach",
         "grandparents holding hands with their grandchildren",
         "a family walking together holding hands",
-        "a happy family moment"
+        "a happy family moment",
+        "a group of friends laughing together",
+        "friends toasting around the table"
       ]
     },
     "spirituality": {
@@ -115,7 +139,8 @@
         "pose de yoga ao pôr do sol",
         "velas acesas e um momento de calma",
         "gratidão, mãos segurando uma flor",
-        "fé, oração, igreja e vitral"
+        "fé, oração, igreja e vitral",
+        "mãos ajudando e doando"
       ],
       "en": [
         "a vision board photo about spirituality and inner peace",
@@ -124,7 +149,8 @@
         "lit candles and a calm moment",
         "gratitude, hands holding a flower",
         "faith, prayer, a church and stained glass",
-        "a mindful and peaceful aesthetic"
+        "a mindful and peaceful aesthetic",
+        "helping hands, volunteering and giving"
       ]
     },
     "home": {
@@ -209,24 +235,24 @@
       "pt": [
         "foto de inspiração de lazer e diversão",
         "uma foto de vision board sobre aproveitar a vida",
-        "amigos rindo juntos na praia",
+        "plateia de um show com as mãos para cima",
         "piquenique ao ar livre",
         "tocar um instrumento musical",
         "fazer cerâmica com as mãos",
         "acampar com fogueira e barraca",
         "andar de bicicleta no campo",
-        "celebrar com os amigos"
+        "festa com balões e confete"
       ],
       "en": [
         "a vision board photo about fun and leisure",
-        "friends laughing together on the beach",
+        "a concert crowd with hands in the air",
         "an outdoor picnic",
         "playing a musical instrument",
         "making pottery with my hands",
         "camping with a bonfire and a tent",
         "riding a bicycle in the countryside",
         "a joyful weekend aesthetic",
-        "celebrating with friends"
+        "a party with balloons and confetti"
       ]
     },
     "studies": {
@@ -270,25 +296,35 @@
         "pessoa correndo ao pôr do sol",
         "caminhada e trilha ao ar livre",
         "nadar e se exercitar",
-        "quadra de esportes e bola"
+        "quadra de esportes e bola",
+        "piscina com raias, nadar",
+        "bola de futebol na grama e gol",
+        "raquete e bolinha de tênis",
+        "bola e cesta de basquete",
+        "rede e bola de vôlei"
       ],
       "en": [
         "a person jogging at sunset",
         "walking and hiking outdoors",
         "swimming and exercising",
-        "a sports court and a ball"
+        "a sports court and a ball",
+        "a swimming pool with lanes",
+        "a soccer ball on the grass and a goal",
+        "a tennis racket and ball",
+        "a basketball and a hoop",
+        "a volleyball and a net"
       ]
     },
     "health_body.rest": {
       "pt": [
-        "cama arrumada com luz da manhã",
         "descansar e dormir bem",
-        "relaxar numa rede"
+        "relaxar numa rede",
+        "lençóis bagunçados na luz da manhã"
       ],
       "en": [
-        "a tidy bed in soft morning light",
         "resting and sleeping well",
-        "relaxing in a hammock"
+        "relaxing in a hammock",
+        "messy bed sheets in the morning light"
       ]
     },
     "health_body.energy": {
@@ -321,40 +357,20 @@
         "boxing gloves and a jump rope"
       ]
     },
-    "health_body.selfcare": {
-      "pt": [
-        "rotina de skincare com sérum e creme",
-        "mãos com as unhas feitas",
-        "cabelo comprido, brilhante e bem cuidado",
-        "dia de spa com toalhas brancas enroladas",
-        "passar hidratante na pele",
-        "maquiagem e produtos de beleza"
-      ],
-      "en": [
-        "a skincare routine with serum and cream",
-        "hands with a fresh manicure",
-        "long, shiny, healthy hair",
-        "a spa day with rolled white towels",
-        "applying moisturizer to the skin",
-        "makeup and beauty products"
-      ]
-    },
     "finances.savings": {
       "pt": [
         "guardar dinheiro no cofrinho",
         "orçamento organizado com caneta e papel",
         "pote de vidro cheio de moedas",
-        "caderno e caneta para planejar os gastos",
-        "uma casa simples e minimalista, viver com menos",
-        "uma chave na mão, segurança financeira"
+        "calculadora e contas em cima da mesa",
+        "envelopes com dinheiro separado"
       ],
       "en": [
         "saving money in a piggy bank",
         "an organized budget with pen and paper",
         "a glass jar full of coins",
-        "a notebook and a pen to plan expenses",
-        "a simple minimalist home, living with less",
-        "a key in hand, financial security"
+        "a calculator and bills on a table",
+        "envelopes with cash savings"
       ]
     },
     "finances.investing": {
@@ -362,47 +378,47 @@
         "broto de planta crescendo na terra",
         "plantar uma semente",
         "investimentos que crescem",
-        "trigo e grãos na mão, a colheita"
+        "trigo e grãos na mão, a colheita",
+        "gráfico da bolsa na tela"
       ],
       "en": [
         "a plant sprout growing in soil",
         "planting a seed",
         "investments that grow",
-        "wheat and grains in hand, the harvest"
+        "wheat and grains in hand, the harvest",
+        "a stock market chart on a screen"
       ]
     },
     "finances.freedom": {
       "pt": [
-        "mão para fora da janela do carro",
-        "trabalhar no notebook de frente para o mar"
+        "um maço de notas de dinheiro na mão",
+        "jatinho particular",
+        "taça de champanhe num terraço de luxo"
       ],
       "en": [
-        "a hand out of a car window",
-        "working on a laptop by the sea"
+        "a hand holding a stack of banknotes",
+        "a private jet",
+        "a glass of champagne on a luxury terrace"
       ]
     },
     "finances.business": {
       "pt": [
-        "notebook e café para empreender",
-        "pequeno negócio artesanal",
         "minha própria loja e meus clientes",
         "florista embrulhando um buquê para vender",
-        "ceramista fazendo peças para vender",
-        "trabalhar para mim mesma no notebook",
         "balcão de um café ou padaria",
         "barraca de feira com produtos à venda",
-        "embalar pedidos em caixas para enviar aos clientes"
+        "embalar pedidos em caixas para enviar aos clientes",
+        "placa de aberto na porta da loja",
+        "vitrine de uma loja"
       ],
       "en": [
-        "a laptop and coffee, being an entrepreneur",
-        "a small handmade business",
         "my own shop and my customers",
         "a florist wrapping a bouquet to sell",
-        "a potter making ceramics to sell",
-        "working for myself on a laptop",
         "the counter of a small coffee shop",
         "a market stall selling goods",
-        "packing customer orders into boxes to ship"
+        "packing customer orders into boxes to ship",
+        "an open sign on a shop door",
+        "a shop window display"
       ]
     },
     "finances.car": {
@@ -410,29 +426,53 @@
         "um carro novo",
         "chave do carro na mão",
         "mãos no volante, dirigindo",
-        "a estrada vista de dentro do carro",
         "pessoa andando de moto",
-        "carro numa estrada aberta"
+        "painel e volante de um carro",
+        "carro bonito estacionado",
+        "moto estacionada e capacete"
       ],
       "en": [
         "a new car",
         "car keys in hand",
         "hands on the steering wheel, driving",
-        "the road seen from inside a car",
         "a person riding a motorcycle",
-        "a car on an open road"
+        "a car dashboard and steering wheel",
+        "a beautiful parked car",
+        "a parked motorcycle and a helmet"
+      ]
+    },
+    "finances.purchases": {
+      "pt": [
+        "caixa de presente com laço",
+        "sacolas de compras nas mãos",
+        "iate ou lancha no mar",
+        "abrir uma caixa com uma compra nova",
+        "celular novo na caixa",
+        "mão segurando um celular com a tela vazia"
+      ],
+      "en": [
+        "a gift box with a ribbon",
+        "shopping bags in hands",
+        "a yacht or a motorboat at sea",
+        "unboxing a new purchase",
+        "a new phone in its box",
+        "a hand holding a smartphone with a blank screen"
       ]
     },
     "career.workspace": {
       "pt": [
         "mesa de trabalho aconchegante com notebook",
         "escrivaninha com luminária e livros",
-        "home office bonito"
+        "home office bonito",
+        "notebook e xícara de café na mesa",
+        "mesa minimalista com notebook"
       ],
       "en": [
         "a cozy desk setup with a laptop",
         "a desk with a lamp and books",
-        "a beautiful home office"
+        "a beautiful home office",
+        "a laptop and a cup of coffee on a desk",
+        "a minimalist desk with a laptop"
       ]
     },
     "career.stage": {
@@ -468,7 +508,8 @@
         "apresentação de trabalho num quadro branco",
         "colegas trabalhando juntos na mesa do escritório",
         "prédio comercial de vidro",
-        "escritório com vista para a cidade"
+        "escritório com vista para a cidade",
+        "silhueta olhando a cidade pela janela do escritório"
       ],
       "en": [
         "a meeting room in a modern office",
@@ -476,7 +517,8 @@
         "a work presentation on a whiteboard",
         "coworkers working together at an office table",
         "a glass office building",
-        "an office with a view of the city"
+        "an office with a view of the city",
+        "a silhouette looking at the city through an office window"
       ]
     },
     "career.tech": {
@@ -529,16 +571,112 @@
         "a bride and groom on their wedding day"
       ]
     },
-    "love.selflove": {
+    "self_care.skincare": {
       "pt": [
-        "autocuidado com velas e banho",
-        "mãos segurando uma vela acesa",
-        "momento de carinho comigo mesma"
+        "rotina de skincare com sérum e creme",
+        "passar hidratante na pele",
+        "mulher com máscara facial no rosto",
+        "rolo de jade e massagem no rosto",
+        "frascos de cosméticos na bancada",
+        "pele limpa e iluminada",
+        "escovas de dente num copo"
       ],
       "en": [
-        "self-care with candles and a bath",
-        "hands holding a lit candle",
-        "a gentle moment for myself"
+        "a skincare routine with serum and cream",
+        "applying moisturizer to the skin",
+        "a woman with a face mask on",
+        "a jade roller and a facial massage",
+        "cosmetic bottles on a counter",
+        "clean, glowing skin",
+        "toothbrushes in a cup"
+      ]
+    },
+    "self_care.hair": {
+      "pt": [
+        "cabelo comprido, brilhante e bem cuidado",
+        "cabelo cacheado e volumoso",
+        "tranças no cabelo",
+        "mãos com as unhas feitas",
+        "manicure com esmalte",
+        "escova de cabelo e secador",
+        "cabeleireira cuidando do cabelo no salão"
+      ],
+      "en": [
+        "long, shiny, healthy hair",
+        "curly, voluminous hair",
+        "braided hair",
+        "hands with a fresh manicure",
+        "nail polish and painted nails",
+        "a hairbrush and a hair dryer",
+        "a hairdresser styling hair at a salon"
+      ]
+    },
+    "self_care.style": {
+      "pt": [
+        "arara com roupas em tons neutros",
+        "closet com roupas e sapatos",
+        "look elegante com blazer",
+        "vestido pendurado no cabide",
+        "sapatos de salto",
+        "bolsa de couro",
+        "colar, brincos e anéis",
+        "frasco de perfume",
+        "batom e pincéis de maquiagem",
+        "relógio de pulso elegante",
+        "pilha de blusas de tricô dobradas"
+      ],
+      "en": [
+        "a clothing rack with neutral clothes",
+        "a closet with clothes and shoes",
+        "an elegant outfit with a blazer",
+        "a dress on a hanger",
+        "high heel shoes",
+        "a leather handbag",
+        "a necklace, earrings and rings",
+        "a perfume bottle",
+        "lipstick and makeup brushes",
+        "an elegant wristwatch",
+        "a pile of folded knit sweaters"
+      ]
+    },
+    "self_care.ritual": {
+      "pt": [
+        "banheira com velas e flores",
+        "dia de spa com toalhas brancas enroladas",
+        "mãos segurando uma bacia com velas e pétalas",
+        "sal de banho e lavanda",
+        "massagem relaxante com pedras quentes",
+        "roupão depois do banho",
+        "flores boiando na água do banho"
+      ],
+      "en": [
+        "a bathtub with candles and flowers",
+        "a spa day with rolled white towels",
+        "hands holding a bowl with candles and petals",
+        "bath salts and lavender",
+        "a relaxing hot stone massage",
+        "a bathrobe after a bath",
+        "flowers floating in bath water"
+      ]
+    },
+    "self_care.selflove": {
+      "pt": [
+        "mulher abraçando a si mesma",
+        "buquê de flores comprado para mim",
+        "mulher sorrindo sozinha ao sol",
+        "mãos formando um coração",
+        "bilhete carinhoso no espelho",
+        "dançar sozinha na sala",
+        "arrumando flores num vaso"
+      ],
+      "en": [
+        "a woman hugging herself",
+        "a bouquet of flowers bought for myself",
+        "a woman smiling alone in the sun",
+        "hands making a heart shape",
+        "a kind note on the mirror",
+        "dancing alone in the living room",
+        "arranging fresh flowers in a vase"
       ]
     },
     "family.children": {
@@ -637,6 +775,30 @@
         "a cat by the window"
       ]
     },
+    "family.friends": {
+      "pt": [
+        "amigas sentadas na praia",
+        "amigos brindando com champanhe",
+        "piquenique com amigos",
+        "amigos brindando com taças",
+        "amigas dançando na praia ao pôr do sol",
+        "pés na areia com os amigos",
+        "tábua de pães, uvas e vinho para dividir",
+        "amigas abraçadas de costas",
+        "café entre amigas"
+      ],
+      "en": [
+        "friends sitting on the beach",
+        "friends toasting with champagne",
+        "a picnic with friends",
+        "friends toasting with glasses",
+        "friends dancing on the beach at sunset",
+        "bare feet in the sand with friends",
+        "a board of bread, grapes and wine to share",
+        "friends hugging, seen from behind",
+        "coffee with a friend"
+      ]
+    },
     "spirituality.meditation": {
       "pt": [
         "pessoa meditando sentada",
@@ -689,6 +851,46 @@
         "practicing yoga"
       ]
     },
+    "spirituality.calm": {
+      "pt": [
+        "poltrona de terapia em uma sala calma",
+        "mão no peito, respirando fundo",
+        "cortina branca balançando na janela aberta",
+        "pessoa sozinha olhando o céu em silêncio",
+        "escrever o que sinto em um caderno com luz suave",
+        "pessoa sentada na janela, pensando",
+        "pés descalços na grama"
+      ],
+      "en": [
+        "a therapy armchair in a calm room",
+        "a hand on the chest, breathing deeply",
+        "a white curtain moving in an open window",
+        "a person alone looking at the sky in silence",
+        "writing feelings in a notebook in soft light",
+        "a person sitting by the window, thinking",
+        "bare feet on the grass"
+      ]
+    },
+    "spirituality.purpose": {
+      "pt": [
+        "mãos entregando uma caixa de doações",
+        "voluntários ajudando",
+        "mãos plantando uma muda de árvore",
+        "muitas mãos unidas",
+        "mãos segurando uma luz ou lanterna",
+        "voluntários servindo comida",
+        "caixa de roupas para doação"
+      ],
+      "en": [
+        "hands giving a donation box",
+        "volunteers helping",
+        "hands planting a tree seedling",
+        "many hands together",
+        "hands holding a light or a lantern",
+        "volunteers serving food to people in need",
+        "a box of clothes for donation"
+      ]
+    },
     "spirituality.faith": {
       "pt": [
         "pintura religiosa de Jesus",
@@ -712,7 +914,8 @@
         "casa dos sonhos",
         "fachada de uma casa bonita",
         "porta de entrada de uma casa",
-        "prédio de apartamentos com varandas"
+        "prédio de apartamentos com varandas",
+        "molho de chaves na mão"
       ],
       "en": [
         "a key in a door lock",
@@ -720,7 +923,8 @@
         "my dream house",
         "the front of a beautiful house",
         "the front door of a house",
-        "an apartment building with balconies"
+        "an apartment building with balconies",
+        "a hand holding a bunch of keys"
       ]
     },
     "home.decor": {
@@ -728,25 +932,37 @@
         "sala de estar decorada",
         "flores num vaso sobre a mesa",
         "decoração aconchegante",
-        "cozinha bonita e moderna"
+        "cozinha bonita e moderna",
+        "quarto bonito com a cama arrumada",
+        "mesa de jantar com cadeiras perto da janela",
+        "casa minimalista com prateleiras e plantas",
+        "cozinha branca com geladeira"
       ],
       "en": [
         "a decorated living room",
         "flowers in a vase on a table",
         "cozy home decor",
-        "a beautiful modern kitchen"
+        "a beautiful modern kitchen",
+        "a beautiful bedroom with a made bed",
+        "a dining table and chairs by the window",
+        "a minimalist home with shelves and plants",
+        "a white kitchen with a fridge"
       ]
     },
     "home.garden": {
       "pt": [
         "jardim com flores",
         "rosas no jardim",
-        "flores desabrochando ao sol"
+        "flores desabrochando ao sol",
+        "vasos de plantas e temperos na janela",
+        "mãos plantando uma muda na terra"
       ],
       "en": [
         "a garden with flowers",
         "roses in the garden",
-        "flowers blooming in the sun"
+        "flowers blooming in the sun",
+        "potted plants and herbs on a windowsill",
+        "hands planting a seedling in the soil"
       ]
     },
     "home.order": {
@@ -786,7 +1002,10 @@
         "chapéu de palha na areia",
         "ondas do mar e o horizonte",
         "pessoas pequenas na praia ao pôr do sol",
-        "mulher de chapéu de palha olhando o mar"
+        "mulher de chapéu de palha olhando o mar",
+        "pessoa caminhando sozinha na praia ao pôr do sol",
+        "navio de cruzeiro no mar",
+        "o mar visto do convés de um navio"
       ],
       "en": [
         "waves on a sandy beach",
@@ -794,7 +1013,10 @@
         "a straw hat on the sand",
         "ocean waves and the horizon",
         "tiny people on a beach at sunset",
-        "a woman in a straw hat looking at the sea"
+        "a woman in a straw hat looking at the sea",
+        "a person walking alone on the beach at sunset",
+        "a cruise ship at sea",
+        "the ocean seen from a ship deck"
       ]
     },
     "travel.mountains": {
@@ -829,7 +1051,8 @@
         "rua antiga e estreita com prédios históricos",
         "casas brancas à beira-mar na Grécia",
         "arranha-céus no horizonte da cidade",
-        "casas coloridas de uma cidade histórica"
+        "casas coloridas de uma cidade histórica",
+        "cabine telefônica vermelha em Londres"
       ],
       "en": [
         "the Eiffel Tower in Paris",
@@ -842,7 +1065,8 @@
         "an old narrow street with historic buildings",
         "white houses by the sea in Greece",
         "skyscrapers on the city skyline",
-        "colorful houses in a historic town"
+        "colorful houses in a historic town",
+        "a red telephone booth in London"
       ]
     },
     "travel.adventure": {
@@ -852,7 +1076,12 @@
         "balões no céu",
         "vista da janela do avião acima das nuvens",
         "árvore sozinha numa paisagem aberta",
-        "trilha numa montanha verde"
+        "trilha numa montanha verde",
+        "estrada no meio da paisagem",
+        "carro numa estrada com montanhas",
+        "a estrada vista de dentro do carro, viagem de carro",
+        "mão para fora da janela do carro em movimento",
+        "pessoa caminhando ao longe numa trilha na mata"
       ],
       "en": [
         "a hiker on top of a mountain",
@@ -860,7 +1089,12 @@
         "hot air balloons in the sky",
         "the view from an airplane window above the clouds",
         "a lone tree in an open landscape",
-        "a trail on a green mountain"
+        "a trail on a green mountain",
+        "a road through the landscape",
+        "a car on an open road with mountains",
+        "the road seen from inside a car, a road trip",
+        "a hand out of a car window in the wind",
+        "a person walking far away on a forest trail"
       ]
     },
     "travel.abroad": {
@@ -886,13 +1120,17 @@
         "caderno e café da manhã",
         "escrever no planner",
         "rotina matinal organizada",
-        "despertador para acordar cedo"
+        "despertador para acordar cedo",
+        "mão escrevendo num caderno em branco",
+        "café em cima de um caderno aberto"
       ],
       "en": [
         "a notebook and breakfast",
         "writing in a planner",
         "an organized morning routine",
-        "an alarm clock to wake up early"
+        "an alarm clock to wake up early",
+        "a hand writing in a blank notebook",
+        "a cup of coffee on an open notebook"
       ]
     },
     "personal_growth.skills": {
@@ -961,26 +1199,6 @@
         "a violin or a cello"
       ]
     },
-    "leisure.friends": {
-      "pt": [
-        "amigas sentadas na praia",
-        "amigos brindando com champanhe",
-        "piquenique com amigos",
-        "amigos brindando com taças",
-        "amigas dançando na praia ao pôr do sol",
-        "pés na areia com os amigos",
-        "tábua de pães, uvas e vinho para dividir"
-      ],
-      "en": [
-        "friends sitting on the beach",
-        "friends toasting with champagne",
-        "a picnic with friends",
-        "friends toasting with glasses",
-        "friends dancing on the beach at sunset",
-        "bare feet in the sand with friends",
-        "a board of bread, grapes and wine to share"
-      ]
-    },
     "leisure.outdoors": {
       "pt": [
         "bicicleta num campo de lavanda",
@@ -1045,6 +1263,30 @@
         "a photographer taking pictures",
         "a vintage film camera",
         "photographing nature as a hobby"
+      ]
+    },
+    "leisure.fun": {
+      "pt": [
+        "plateia de show com luzes no palco",
+        "luzes de festa e globo de espelhos",
+        "bolo de aniversário com velas acesas",
+        "balões coloridos",
+        "confete no ar",
+        "roda-gigante de parque de diversões",
+        "pipoca e sala de cinema",
+        "jogo de cartas ou de tabuleiro na mesa",
+        "projetor de cinema e claquete"
+      ],
+      "en": [
+        "a concert crowd and stage lights",
+        "party lights and a disco ball",
+        "a birthday cake with lit candles",
+        "colorful balloons",
+        "confetti in the air",
+        "a ferris wheel at an amusement park",
+        "popcorn and a movie theater",
+        "a card game or a board game on a table",
+        "a film projector and a clapperboard"
       ]
     },
     "studies.languages": {

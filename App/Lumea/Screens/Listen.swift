@@ -14,12 +14,13 @@ enum VisualizationTitles {
         case .spirituality: "Silêncio interior"
         case .home: "Minha casa em paz"
         case .travel: "A viagem dos sonhos"
+        case .selfCare: "Um tempo só meu"
         case .personalGrowth: "Quem estou me tornando"
         case .leisure: "Tempo para mim"
         }
     }
 
-    static func photoKey(for area: LifeArea) -> String { GoalArt.key(for: Goal(area: area, text: "", priorityRank: 1)) }
+    static func photoKey(for area: LifeArea) -> String { GoalArt.key(for: area) }
 }
 
 /// Ouvir (esboço 6): ritual da manhã, as visualizações das metas e as gerais.
@@ -94,7 +95,7 @@ struct ListenView: View {
 
     private var ritualCard: some View {
         Button {
-            playing = PlayerItem(topic: .area(model.focusArea ?? .healthAndBody), title: String(localized: "Ritual da manhã"),
+            playing = PlayerItem(topic: .area(model.focusGoal?.area ?? .healthAndBody), title: String(localized: "Ritual da manhã"),
                                  photoKey: "dawn")
         } label: {
             ZStack(alignment: .topLeading) {

@@ -146,18 +146,19 @@ Resposta 200:
 - `ajustes` pode vir vazio.
 - A pessoa aceita ou ignora a sugestão. Nada muda sozinho.
 
-## Subtemas de imagem (PROVISÓRIO; a lista que vale é a de `ImageSubthemes.swift`; última cópia em 23/12/2026)
+## Subtemas de imagem (PROVISÓRIO; a lista que vale é a de `ImageSubthemes.swift`; última cópia em 28/12/2026)
 
 | Área (`LifeArea`) | Subtemas (`<area>.<id>`) |
 |---|---|
-| `health_body` | `food` alimentação saudável · `movement` atividade física · `rest` descanso e sono · `energy` bem-estar e energia · `gym` academia e treino · `selfcare` beleza e autocuidado |
-| `finances` | `savings` reserva e organização · `investing` investimentos · `freedom` liberdade · `business` negócio próprio · `car` carro e moto |
+| `health_body` | `food` alimentação saudável · `movement` atividade física · `rest` descanso e sono · `energy` bem-estar e energia · `gym` academia e treino |
+| `finances` | `savings` reserva e organização · `investing` investimentos · `freedom` liberdade · `business` negócio próprio · `car` carro e moto · `purchases` conquistas |
 | `career` | `workspace` espaço de trabalho · `stage` palco e reconhecimento · `study` estudo e diploma · `team` equipe e liderança · `office` escritório e reuniões · `tech` tecnologia |
-| `studies` | `languages` idiomas · `reading` leitura · `course` curso e faculdade · `exams` provas e concursos |
-| `love` | `couple` casal · `romance` encontros · `wedding` casamento · `selflove` amor-próprio |
-| `family` | `children` filhos · `gathering` família reunida · `play` brincar · `care` cuidar de quem amamos · `baby` bebê e gravidez · `dogs` cachorro · `cats` gato |
-| `spirituality` | `meditation` meditação · `nature` natureza e silêncio · `gratitude` gratidão · `yoga` yoga · `faith` fé (só quando a meta fala de fé) |
-| `home` | `own_home` casa própria · `decor` decoração · `garden` jardim · `order` organização · `renovation` reforma e mudança |
+| `love` | `couple` casal · `romance` encontros · `wedding` casamento |
 | `travel` | `beach` praia · `mountains` montanha · `cities` cidades · `adventure` aventura · `abroad` passaporte, mala e avião |
+| `self_care` | `skincare` pele · `hair` cabelo e unhas · `style` roupa e estilo · `ritual` momento só meu · `selflove` amor-próprio |
+| `family` | `children` filhos · `gathering` família reunida · `play` brincar · `care` cuidar de quem amamos · `baby` bebê e gravidez · `dogs` cachorro · `cats` gato · `friends` amigos |
+| `home` | `own_home` casa própria · `decor` decoração · `garden` jardim · `order` organização · `renovation` reforma e mudança |
+| `studies` | `languages` idiomas · `reading` leitura · `course` curso e faculdade · `exams` provas e concursos |
+| `spirituality` | `meditation` meditação · `nature` natureza e silêncio · `gratitude` gratidão · `yoga` yoga · `calm` paz e emoções · `purpose` propósito e ajudar · `faith` fé (só quando a meta fala de fé) |
 | `personal_growth` | `reading` leitura · `discipline` rotina e disciplina · `skills` novas habilidades · `confidence` confiança |
-| `leisure` | `creativity` arte e criatividade · `music` música · `friends` amigos · `outdoors` ar livre · `cooking` cozinhar · `dance` dança · `photography` fotografia |
+| `leisure` | `creativity` arte e criatividade · `music` música · `outdoors` ar livre · `cooking` cozinhar · `dance` dança · `photography` fotografia · `fun` shows, festas e diversão |

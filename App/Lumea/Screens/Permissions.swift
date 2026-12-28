@@ -215,34 +215,36 @@ struct FreeLimitSheet: View {
     private var offersTrial: Bool { model.isDemo || model.subscriptions.isEligibleForTrial }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            Group {
-                switch kind {
-                case .goals: Text("Seu plano grátis chegou a 3 metas.")
-                case .boards: Text("Seu plano grátis tem 1 mural")
-                }
-            }
-            .font(Typo.serif(23)).foregroundStyle(Palette.ink)
-            .fixedSize(horizontal: false, vertical: true)
-            .padding(.top, 30)
-            if kind == .boards {
-                // Seção 5 do AJUSTES_FOTOS_E_MURAIS.md (o "+" da aba Murais).
+        ScrollView(showsIndicators: false) {
+            VStack(alignment: .leading, spacing: 14) {
                 Group {
-                    if offersTrial {
-                        Text("Para criar mais murais, assine o plano completo. Teste grátis por 7 dias.")
-                    } else {
-                        Text("Para criar mais murais, assine o plano completo.")
+                    switch kind {
+                    case .goals: Text("Seu plano grátis chegou a 3 metas.")
+                    case .boards: Text("Seu plano grátis tem 1 mural")
                     }
                 }
-                    .font(Typo.sans(14)).foregroundStyle(Palette.muted)
-                    .fixedSize(horizontal: false, vertical: true)
+                .font(Typo.serif(23)).foregroundStyle(Palette.ink)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.top, 30)
+                if kind == .boards {
+                    // Seção 5 do AJUSTES_FOTOS_E_MURAIS.md (o "+" da aba Murais).
+                    Group {
+                        if offersTrial {
+                            Text("Para criar mais murais, assine o plano completo. Teste grátis por 7 dias.")
+                        } else {
+                            Text("Para criar mais murais, assine o plano completo.")
+                        }
+                    }
+                        .font(Typo.sans(14)).foregroundStyle(Palette.muted)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                WideButton(title: "Ver planos", action: onPlans)
+                    .accessibilityIdentifier("limite.planos")
+                TextLink(title: "Agora não") { dismiss() }
             }
-            WideButton(title: "Ver planos", action: onPlans)
-                .accessibilityIdentifier("limite.planos")
-            TextLink(title: "Agora não") { dismiss() }
+            .padding(.horizontal, 22)
         }
-        .padding(.horizontal, 22)
-        .frame(maxHeight: .infinity, alignment: .top)
+        .scrollBounceBehavior(.basedOnSize) // só rola com a letra grande
         .presentationDetents([.height(kind == .boards ? 300 : 250)])
         .presentationDragIndicator(.visible)
         .presentationCornerRadius(30)
@@ -326,7 +328,7 @@ struct PaywallScreen: View {
             // No onboarding (rodada 7b, tela 14), com os murais dela no topo.
             VStack(alignment: .leading, spacing: 6) {
                 if boards.isEmpty {
-                    Text("Murais novos todo dia, para todas as suas metas")
+                    Text("Um mural para cada meta sua")
                 } else {
                     Text("Seus murais já estão prontos")
                 }

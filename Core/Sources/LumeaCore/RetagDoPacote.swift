@@ -35,7 +35,6 @@ public enum PackRetag {
         "finances.freedom-04": ("travel", "travel.adventure"),
         "finances.investing-06": ("travel", "travel.adventure"),
         "love.couple-03": ("travel", "travel.beach"),
-        "leisure.friends-06": ("travel", "travel.beach"),
         "leisure.outdoors-06": ("travel", "travel.beach"),
         "finances.freedom-01": ("travel", "travel.beach"),
         "finances.freedom-02": ("travel", "travel.beach"),

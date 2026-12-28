@@ -47,7 +47,9 @@ public struct NotificationSettings: Codable, Sendable, Equatable {
 
 /// O que a notificação leva.
 public enum NotificationContent: Sendable, Equatable {
-    /// O mural do dia, com o convite para a visualização da área principal dele.
+    /// Os passos do dia (rodada 10): o da vez e quantos mais há.
+    case dailySteps(title: String, others: Int)
+    /// Sem passo por fazer no dia: o mural do dia.
     case dailyBoard(boardID: UUID, area: LifeArea)
     /// Sem mural (reserva vazia): convite geral para uma visualização.
     case generalInvite
@@ -55,6 +57,8 @@ public enum NotificationContent: Sendable, Equatable {
     case monthlyFocusQuestion
     /// Dia 5 do teste grátis: o teste acaba em 2 dias (`TrialReminder`, rodada 4e).
     case trialEnding
+    /// O dia da revisão da semana (`ReviewReminder`, rodada 10).
+    case weeklyReview
 }
 
 public struct PlannedNotification: Sendable, Equatable {
@@ -74,6 +78,19 @@ public struct PlannedNotification: Sendable, Equatable {
 public enum NotificationTexts {
     public static let isProvisional = true
 
+    // PROVISÓRIO. Rodada 10: o lembrete diz o passo (era o que a tela dos lembretes prometia). Com a pré-visualização desligada nos
+    // Ajustes, o iPhone esconde o texto.
+    public static func dailyStepsTitle(others: Int) -> LocalizedText {
+        others == 0 ? LocalizedText(ptBR: "Seu passo de hoje", en: "Today's step")
+                    : LocalizedText(ptBR: "Seus passos de hoje", en: "Today's steps")
+    }
+
+    // PROVISÓRIO
+    public static func dailyStepsBody(_ title: String, others: Int) -> LocalizedText {
+        others == 0 ? LocalizedText(ptBR: title, en: title)
+                    : LocalizedText(ptBR: "\(title) e mais \(others)", en: "\(title) and \(others) more")
+    }
+
     // PROVISÓRIO
     public static func dailyBoardTitle() -> LocalizedText {
         LocalizedText(ptBR: "Seu mural de hoje", en: "Today's board")
@@ -89,10 +106,10 @@ public enum NotificationTexts {
             ? LocalizedText(
                 ptBR: "Uma imagem nova do seu mural de \(area.name.ptBR) está na sua tela. Quer viver isso numa visualização?",
                 en: "A new image from your \(area.name.en) board is on your screen. Want to live it in a visualization?")
-            // Texto do Redator (R19): sem pergunta e sem visualização.
+            // Rodada 10: só aparece no dia sem passo por fazer. O mural troca, a imagem não é nova.
             : LocalizedText(
-                ptBR: "Seu mural de \(area.name.ptBR) tem uma imagem nova. Veja e escolha o seu passo de hoje.",
-                en: "Your \(area.name.en) board has a new image. Take a look and pick today's step.")
+                ptBR: "Hoje é dia do seu mural de \(area.name.ptBR).",
+                en: "Today it's your \(area.name.en) board.")
     }
 
     // PROVISÓRIO
@@ -126,10 +143,18 @@ public enum NotificationTexts {
 
     // PROVISÓRIO
     public static let monthlyFocusTitle = LocalizedText(ptBR: "Qual o foco deste mês?", en: "What is your focus this month?")
-    // PROVISÓRIO
+    // PROVISÓRIO. Rodada 10: o foco é uma meta dela, e os murais da primeira meta saem mais no mural do dia.
     public static let monthlyFocusBody = LocalizedText(
-        ptBR: "Escolha a área da vida que vai ganhar mais espaço nos seus murais.",
-        en: "Choose the life area that gets more space on your boards."
+        ptBR: "Escolha a meta que vem primeiro. Ela aparece mais no seu mural do dia.",
+        en: "Choose the goal that comes first. It shows up more on your board of the day."
+    )
+
+    // PROVISÓRIO
+    public static let weeklyReviewTitle = LocalizedText(ptBR: "Como foi a sua semana?", en: "How was your week?")
+    // PROVISÓRIO
+    public static let weeklyReviewBody = LocalizedText(
+        ptBR: "Veja o que você marcou e ajuste o que precisar. Leva \(WeeklyReview.minutes) minutos.",
+        en: "See what you checked off and adjust what you need. It takes \(WeeklyReview.minutes) minutes."
     )
 }
 
@@ -150,9 +175,12 @@ extension Board {
 
 /// Calcula as notificações dos próximos 7 dias (decisões 15 e 29). Não agenda nada: isso é do app.
 ///
+/// - Cada lembrete traz um passo por fazer do dia, na ordem de Hoje (com 2 ou 3 por dia, cada um traz o seguinte). Sem passo no
+///   dia, o mural.
 /// - O mural de cada notificação é o mesmo do app: vem do `DailyBoardEngine` (hoje, do registro
 ///   guardado; dias seguintes, da prévia).
-/// - No dia 1 do mês, a primeira notificação do dia vira "Qual o foco deste mês?".
+/// - No dia 1 do mês, a primeira notificação do dia vira "Qual o foco deste mês?", enquanto o mês não tem foco e só com mais de
+///   uma meta em andamento (com uma só, não há o que escolher).
 /// - Horários de hoje que já passaram ficam de fora.
 /// - Máximo: 3 por dia × 7 dias = 21, abaixo do limite de 64 pendentes do iPhone.
 public enum NotificationPlanner {
@@ -160,21 +188,29 @@ public enum NotificationPlanner {
 
     public static func plan(
         today: DayKey, now: TimeOfDay, settings: NotificationSettings,
-        pool: [Board], goals: [Goal], log: DailyBoardLog
+        pool: [Board], goals: [Goal], log: DailyBoardLog, focus: FocusSchedule = FocusSchedule()
     ) -> [PlannedNotification] {
         let times = settings.effectiveTimes
         guard !times.isEmpty else { return [] }
+        let hasChoice = goals.filter(GoalAgenda.isActive).count > 1
         let boards = DailyBoardEngine.preview(from: today, through: today.adding(days: daysAhead - 1),
                                               pool: pool, goals: goals, log: log)
         var result: [PlannedNotification] = []
         for (day, dailyResult) in boards {
-            let dayTimes = times.filter { day != today || $0 > now }
-            for (index, time) in dayTimes.enumerated() {
+            let steps = GoalAgenda.today(GoalRanking.ordered(goals), today: day).filter { !$0.isDone }
+            for (turn, time) in times.enumerated() where day != today || time > now {
                 let id = "lumea.daily.\(day).\(String(format: "%02d%02d", time.hour, time.minute))"
-                if day.day == 1 && index == 0 {
+                if day.day == 1, time == times.first, hasChoice, focus.focus(on: day) == nil {
                     result.append(PlannedNotification(
                         id: id, day: day, time: time, content: .monthlyFocusQuestion, visualizationTopic: nil,
                         title: NotificationTexts.monthlyFocusTitle, body: NotificationTexts.monthlyFocusBody))
+                } else if !Recursos.visualizacoes, !steps.isEmpty {
+                    let step = steps[turn % steps.count], others = steps.count - 1
+                    result.append(PlannedNotification(
+                        id: id, day: day, time: time, content: .dailySteps(title: step.title, others: others),
+                        visualizationTopic: nil,
+                        title: NotificationTexts.dailyStepsTitle(others: others),
+                        body: NotificationTexts.dailyStepsBody(step.title, others: others)))
                 } else if let board = dailyResult.board, let area = board.mainArea(goals: goals) {
                     result.append(PlannedNotification(
                         id: id, day: day, time: time, content: .dailyBoard(boardID: board.id, area: area),
@@ -188,5 +224,25 @@ public enum NotificationPlanner {
             }
         }
         return result
+    }
+}
+
+/// O lembrete da revisão da semana (rodada 10): no dia escolhido, às 19h. Um só por semana, além dos lembretes do dia.
+/// Não existe sem os lembretes ligados, sem o plano que tem a revisão e sem hábito para rever.
+public enum ReviewReminder {
+    public static let idPrefix = "lumea.review."
+    public static let time = TimeOfDay(hour: 19, minute: 0)!
+
+    public static func plan(today: DayKey, now: TimeOfDay, settings: AppSettings, goals: [Goal],
+                            canReview: Bool) -> PlannedNotification? {
+        guard canReview, settings.reviewReminder, !settings.notifications.effectiveTimes.isEmpty else { return nil }
+        var day = today.adding(days: (WeeklyReview.weekday(settings) - today.weekday + 7) % 7)
+        // Já passou da hora, ou ela já reviu esta semana: o da próxima.
+        if (day == today && now >= time) || WeeklyReview.isDone(settings, today: day) { day = day.adding(days: 7) }
+        // A meta nasceu nesta semana: ainda não há o que rever, então vale o da próxima.
+        if WeeklyReview.goals(goals, today: day).isEmpty { day = day.adding(days: 7) }
+        guard !WeeklyReview.goals(goals, today: day).isEmpty else { return nil }
+        return PlannedNotification(id: "\(idPrefix)\(day)", day: day, time: time, content: .weeklyReview, visualizationTopic: nil,
+                                   title: NotificationTexts.weeklyReviewTitle, body: NotificationTexts.weeklyReviewBody)
     }
 }

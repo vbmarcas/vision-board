@@ -8,14 +8,13 @@ import LumeaCore
 /// o aviso pela mesma regra, `TrialReminder.willRemind`).
 enum Reminders {
     static let prefix = "lumea."
-    /// Aba que o toque abre (decisão 38): o mural do dia e o ritual abrem Murais; o foco do mês abre Metas;
-    /// o fim do teste abre Você (onde está a assinatura).
+    /// Aba que o toque abre (decisão 56): o mural do dia, o foco do mês e a revisão da semana abrem Hoje, onde estão os três; o fim
+    /// do teste abre Você (onde está a assinatura).
     static let linkKey = "aba"
 
     static func link(for content: NotificationContent) -> String {
         switch content {
-        case .dailyBoard, .generalInvite: AppLink.boardsHost
-        case .monthlyFocusQuestion: AppLink.goalsHost
+        case .dailySteps, .dailyBoard, .generalInvite, .monthlyFocusQuestion, .weeklyReview: AppLink.todayHost
         case .trialEnding: AppLink.youHost
         }
     }

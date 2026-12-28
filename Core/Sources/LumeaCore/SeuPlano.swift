@@ -489,13 +489,18 @@ public enum PlanEngine {
         return areaLibrary.plan ?? AreaPlanContent.fromRecipes(areaLibrary)
     }
 
-    /// O foco que o sonho acende: o subtema mais forte da receita reconhecida (`Personalization.chooseRecipe`).
+    /// O foco que o sonho acende: o que tem o nome da receita reconhecida (`love.superar`); o assunto das fotos da meta
+    /// ("comprar um carro" acende Carro, e não Conquistas); ou o subtema mais forte da receita.
     /// Sem palavra conhecida, `nil` (nenhum foco aceso).
     public static func recognizedFocus(dream: String, area: LifeArea, library: PersonalizationLibrary = .bundled) -> String? {
-        let tokens = TextMatch.tokens(dream)
-        let (recipe, score) = Personalization.chooseRecipe(tokens: tokens, in: library.area(area))
-        guard score > 0 else { return nil }
+        let words = DreamWords(dream)
         let ids = Set(content(area, library: library).focuses.map(\.subtheme))
+        let (recipe, score) = Personalization.chooseRecipe(tokens: words.tokens, in: library.area(area))
+        if score > 0, ids.contains(recipe.id) { return recipe.id }
+        if let main = GoalPhotos.subject(of: words, in: area)?.picks.max(by: { $0.weight < $1.weight }), ids.contains(main.id) {
+            return main.id
+        }
+        guard score > 0 else { return nil }
         return recipe.subthemes.sorted { $0.weight > $1.weight }.first { ids.contains($0.id) }?.id
     }
 

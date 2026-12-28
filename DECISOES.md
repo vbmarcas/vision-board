@@ -368,6 +368,42 @@ A numeração nunca reinicia. Decisão que muda é riscada e aponta para a nova.
 - **Separação das fotos dela:** ela autorizou baixar o modelo ("pode baixar o modelo"). O modelo aprendeu os 13 assuntos novos.
 - **Continuam esperando ela olhar o desenho da rodada 8:** as 4 abas, o Hoje, a grade de Murais e as 12 áreas.
 
+## Decisão 56 · O desenho novo no app, e as 12 áreas (28/12/2026)
+Vanessa: "Pode finalizar de programação o que está faltando". Era o "sim" que faltava para o desenho da rodada 8 (https://claude.ai/artifact/8tw8p94BvrQ6CBwPjn1HoM) e para as fotos das áreas novas. É a **rodada 10**.
+
+**As 4 abas**
+- **Hoje** é a primeira tela: o mural do dia, os passos de hoje e, no máximo, um convite por vez (foco do mês, depois revisão da semana, depois tela de bloqueio). Tocar no círculo marca; tocar no texto abre a meta. Passo de outro dia diz "desde 20/12", nunca "atrasado".
+- **Metas**: um "+" só, cartões com o progresso da semana, e um "…" em cada meta (deixar em foco, editar, pausar, concluir, apagar). Antes havia 3 botões para criar meta.
+- **Murais**: grade com Todos, Favoritos e Área. Tocar abre em tela cheia, e arrastar passa para o próximo. Gerar tem um caminho só: áreas (quantas quiser juntas), fotos e, em "Mais opções", quantidade e formato. O mural da meta nova sai sozinho e já aparece aqui.
+- **Você** em grupos: tela de bloqueio, lembretes, fotos, plano e conta, ajuda. Cada linha diz o estado de verdade. "Fotos dos murais" e as imagens de fé ficam aqui.
+
+**12 áreas** (antes 11)
+- Entra **Autocuidado e beleza** (pele, cabelo, estilo, ritual, amor-próprio).
+- Mudam de nome e de tamanho: **Finanças e conquistas** (ganha compras), **Família e amigos** (ganha amigos, que saiu de Lazer) e **Lazer e hobbies** (ganha shows e festas). Espiritualidade ganha paz e propósito.
+- Quem já usa não perde nada: as metas e os murais continuam na área em que estavam.
+
+**Regras das fotos, na ordem:** quem aparece; o que a pessoa faz; o objeto principal; horizonte (mar, rio, cachoeira, montanha, cidade) é Viagens; empate vai para a área de uma meta dela; sem nada disso, "Organizar fotos". Pessoa meditando na praia fica em Espiritualidade (escolha minha; ela pode trocar).
+
+**Tela de bloqueio:** os nomes dos botões do iPhone foram conferidos no site da Apple em 28/12/2026. O print que eu tinha pedido não é mais preciso.
+
+**O que a revisão independente mudou:**
+- Em "Gerar murais", "Só as minhas" vale para os murais daquela vez e não mexe nos outros. A escolha geral continua em Você.
+- "Só as minhas" só liga com 4 fotos dela, com área. Antes disso, a tela diz quantas faltam ou leva a "Organizar fotos".
+- O lembrete do dia traz um passo da meta. Sem passo naquele dia, fala do mural.
+- Passo sem data aparece um por dia em Hoje, na ordem.
+- "Um vision board novo todo dia" saiu dos textos: o app troca entre os murais que a pessoa tem.
+
+**O mural segue o assunto exato da meta** (o que faltava no pedido dela de "algo mais inteligente", decisão 54)
+- Antes, a meta puxava as fotos do tema: "correr uma maratona" trazia também piscina e quadra de tênis. Agora cada foto do pacote pode ter um assunto exato (`assuntos` no manifest: corrida, natação, cabelo, unhas, moto), e a meta que cita o assunto usa primeiro as dele e nenhuma de outro.
+- Todo mural da meta ganha a sua parte do assunto principal, mesmo quando são poucas fotos. Quando faltam, completam as de temas vizinhos. As de outro assunto só entram se não sobrar mais nenhuma, e aparecem em "Trocar foto".
+- Entraram **76 fotos** do Pexels para o que faltava: corrida, natação, bicicleta, bola, luta, água, maquiagem, dentes, moto, celular, contas, cozinha, plantas, costura, crochê, xadrez, barraca, palco, cinema, dança, medicina e cruzeiro. Todas olhadas uma a uma; sem rosto reconhecível e sem marca.
+- Conferi a olho os murais de 197 metas comuns, e o que vi virou teste (`FotosDaMetaTests`).
+- Os murais que ela já tem se corrigem uma vez, ao abrir a versão nova. Os favoritos não mudam.
+
+**Separação das fotos dela, com as 12 áreas:** 90,1% das 657 fotos do pacote caem na área certa pela tabela de cenas (`docs/pesquisa/AREAS_E_FOTOS.md`, seção 5), e 84,5% das que ficaram de fora da calibração. Com o arquivo da rodada 9 seriam 76,3% e 73,3%. Detalhes em `ferramentas/siglip/README.md`.
+
+**Escolhas minhas, para ela mudar se quiser:** "usar todas as minhas fotos" fica em "Mais opções"; depois de gerar, os murais novos abrem em tela cheia; meta pausada continua podendo aparecer no mural do dia, mas não cobra passo nem lembrete; o dia da revisão da semana fica em Lembretes.
+
 ## Em aberto
 - **Para mandar à Apple, só ela ou o namorado podem resolver** (`docs/loja/PASSO_A_PASSO.md`; `App/scripts/pronto_para_loja.py` diz o que falta):
   - nome de quem responde pelo app (o titular da conta) e e-mail de contato;
@@ -378,6 +414,6 @@ A numeração nunca reinicia. Decisão que muda é riscada e aponta para a nova.
 - Voz e visualizações: ficam para a 1.1 (decisão 46).
 - Imagens de fé só quando a meta pede (leitura da 26; confirmar).
 - Nome definitivo (Lumea é de trabalho; busca no USPTO e em Singapura com a Vanessa).
-- Pacote de imagens: 509 fotos nas 11 áreas (decisões 45 e 54).
+- Pacote de imagens: 657 fotos nas 12 áreas (decisões 45, 54 e 56).
 - Onboarding novo no molde do Do It For: falta a análise, que só roda no Mac (ramo `mac-onboarding`). Depois, Redator e Programador fazem o do Lumea.
 - Confirmação por escrito do Pexels e do Unsplash para o uso em murais (opcional; a oferecer à Vanessa).

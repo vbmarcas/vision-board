@@ -74,7 +74,10 @@
     "autor": "NHP&Co",
     "pagina": "https://www.pexels.com/photo/silhouette-of-a-man-jogging-at-sunset-16949283/",
     "licenca": "Free to use (Pexels License, pexels.com/license)",
-    "numeroNoPiloto": "S7"
+    "numeroNoPiloto": "S7",
+    "assuntos": [
+      "corrida"
+    ]
   },
   {
     "id": "health_body.movement-02",
@@ -85,7 +88,10 @@
     "autor": "Ona Freeseed",
     "pagina": "https://www.pexels.com/photo/a-couple-of-people-walking-on-the-beach-with-a-surfboard-27782356/",
     "licenca": "Free to use (Pexels License, pexels.com/license)",
-    "numeroNoPiloto": "S8"
+    "numeroNoPiloto": "S8",
+    "assuntos": [
+      "a_dois"
+    ]
   },
   {
     "id": "health_body.movement-03",
@@ -96,7 +102,10 @@
     "autor": "Kseniya Budko",
     "pagina": "https://www.pexels.com/photo/a-woman-in-printed-skirt-walking-on-the-beach-barefooted-8900126/",
     "licenca": "Free to use (Pexels License, pexels.com/license)",
-    "numeroNoPiloto": "S9"
+    "numeroNoPiloto": "S9",
+    "assuntos": [
+      "caminhada"
+    ]
   },
   {
     "id": "health_body.movement-04",
@@ -118,7 +127,10 @@
     "autor": "Artsiom Horsky",
     "pagina": "https://www.pexels.com/photo/woman-walking-in-autumn-forest-path-40942427/",
     "licenca": "Free to use (Pexels License, pexels.com/license)",
-    "numeroNoPiloto": "S11"
+    "numeroNoPiloto": "S11",
+    "assuntos": [
+      "caminhada"
+    ]
   },
   {
     "id": "health_body.movement-06",
@@ -129,7 +141,10 @@
     "autor": "Kindel Media",
     "pagina": "https://www.pexels.com/photo/blue-swimming-pool-floater-on-water-8688165/",
     "licenca": "Free to use (Pexels License, pexels.com/license)",
-    "numeroNoPiloto": "S12"
+    "numeroNoPiloto": "S12",
+    "assuntos": [
+      "natacao"
+    ]
   },
   {
     "id": "health_body.rest-01",
@@ -162,7 +177,10 @@
     "autor": "Letícia Alvares",
     "pagina": "https://www.pexels.com/photo/cozy-minimalist-bedroom-with-soft-morning-light-31145679/",
     "licenca": "Free to use (Pexels License, pexels.com/license)",
-    "numeroNoPiloto": "S15"
+    "numeroNoPiloto": "S15",
+    "assuntos": [
+      "quarto"
+    ]
   },
   {
     "id": "health_body.rest-04",
@@ -173,7 +191,10 @@
     "autor": "Diana ✨",
     "pagina": "https://www.pexels.com/photo/cozy-morning-sunlight-on-a-tidy-bed-28513847/",
     "licenca": "Free to use (Pexels License, pexels.com/license)",
-    "numeroNoPiloto": "S16"
+    "numeroNoPiloto": "S16",
+    "assuntos": [
+      "quarto"
+    ]
   },
   {
     "id": "health_body.rest-05",
@@ -250,7 +271,10 @@
     "autor": "Viktoriia Kondratiuk",
     "pagina": "https://www.pexels.com/photo/a-glass-of-water-on-a-tiled-floor-18526028/",
     "licenca": "Free to use (Pexels License, pexels.com/license)",
-    "numeroNoPiloto": "S23"
+    "numeroNoPiloto": "S23",
+    "assuntos": [
+      "agua"
+    ]
   },
   {
     "id": "health_body.energy-06",
@@ -261,7 +285,10 @@
     "autor": "Unaizat Abdulgamidova",
     "pagina": "https://www.pexels.com/photo/drinking-glass-with-water-and-lemon-10344149/",
     "licenca": "Free to use (Pexels License, pexels.com/license)",
-    "numeroNoPiloto": "S24"
+    "numeroNoPiloto": "S24",
+    "assuntos": [
+      "agua"
+    ]
   },
   {
     "id": "spirituality.meditation-01",
@@ -847,6 +874,9 @@
     "numeroNoPiloto": "F17",
     "tambem": [
       "finances.car"
+    ],
+    "assuntos": [
+      "carro"
     ]
   },
   {
@@ -861,6 +891,9 @@
     "numeroNoPiloto": "F18",
     "tambem": [
       "finances.car"
+    ],
+    "assuntos": [
+      "carro"
     ]
   },
   {
@@ -872,7 +905,10 @@
     "autor": "Pexels User",
     "pagina": "https://www.pexels.com/photo/close-up-of-hands-shaping-clay-on-pottery-wheel-30909747/",
     "licenca": "Free to use (Pexels License, pexels.com/license)",
-    "numeroNoPiloto": "F19"
+    "numeroNoPiloto": "F19",
+    "assuntos": [
+      "ceramica"
+    ]
   },
   {
     "id": "finances.business-02",
@@ -883,7 +919,10 @@
     "autor": "Cup of  Couple",
     "pagina": "https://www.pexels.com/photo/rounded-clay-on-a-plate-7302586/",
     "licenca": "Free to use (Pexels License, pexels.com/license)",
-    "numeroNoPiloto": "F20"
+    "numeroNoPiloto": "F20",
+    "assuntos": [
+      "ceramica"
+    ]
   },
   {
     "id": "finances.business-03",
@@ -894,7 +933,10 @@
     "autor": "Sergei Bezborodov",
     "pagina": "https://www.pexels.com/photo/laptop-and-coffee-cup-15373269/",
     "licenca": "Free to use (Pexels License, pexels.com/license)",
-    "numeroNoPiloto": "F21"
+    "numeroNoPiloto": "F21",
+    "assuntos": [
+      "notebook"
+    ]
   },
   {
     "id": "finances.business-04",
@@ -938,7 +980,10 @@
     "autor": "Vova Kras",
     "pagina": "https://www.pexels.com/photo/macbook-pro-on-brown-wooden-table-3673513/",
     "licenca": "Free to use (Pexels License, pexels.com/license)",
-    "numeroNoPiloto": "C1"
+    "numeroNoPiloto": "C1",
+    "assuntos": [
+      "notebook"
+    ]
   },
   {
     "id": "career.workspace-02",
@@ -960,7 +1005,10 @@
     "autor": "Vlada Karpovich",
     "pagina": "https://www.pexels.com/photo/notebook-beside-a-laptop-9969252/",
     "licenca": "Free to use (Pexels License, pexels.com/license)",
-    "numeroNoPiloto": "C3"
+    "numeroNoPiloto": "C3",
+    "assuntos": [
+      "notebook"
+    ]
   },
   {
     "id": "career.workspace-04",
@@ -1004,7 +1052,11 @@
     "autor": "Hayk Paytyan",
     "pagina": "https://www.pexels.com/photo/silhouette-of-a-person-standing-in-front-of-drummers-on-stage-18319250/",
     "licenca": "Free to use (Pexels License, pexels.com/license)",
-    "numeroNoPiloto": "C7"
+    "numeroNoPiloto": "C7",
+    "assuntos": [
+      "show",
+      "palco"
+    ]
   },
   {
     "id": "career.stage-02",
@@ -1015,7 +1067,11 @@
     "autor": "cottonbro studio",
     "pagina": "https://www.pexels.com/photo/spot-lights-from-above-10140708/",
     "licenca": "Free to use (Pexels License, pexels.com/license)",
-    "numeroNoPiloto": "C8"
+    "numeroNoPiloto": "C8",
+    "assuntos": [
+      "show",
+      "palco"
+    ]
   },
   {
     "id": "career.stage-03",
@@ -1026,7 +1082,10 @@
     "autor": "Otavio",
     "pagina": "https://www.pexels.com/photo/microphone-stand-on-the-dark-stage-6324813/",
     "licenca": "Free to use (Pexels License, pexels.com/license)",
-    "numeroNoPiloto": "C9"
+    "numeroNoPiloto": "C9",
+    "assuntos": [
+      "palco"
+    ]
   },
   {
     "id": "career.stage-04",
@@ -1037,7 +1096,10 @@
     "autor": "Martin de Arriba",
     "pagina": "https://www.pexels.com/photo/dimly-lit-theater-stage-with-red-curtains-29858812/",
     "licenca": "Free to use (Pexels License, pexels.com/license)",
-    "numeroNoPiloto": "C10"
+    "numeroNoPiloto": "C10",
+    "assuntos": [
+      "palco"
+    ]
   },
   {
     "id": "career.stage-05",
@@ -1048,7 +1110,10 @@
     "autor": "Faruk Tokluoğlu",
     "pagina": "https://www.pexels.com/photo/a-silhouette-of-a-person-holding-a-microphone-14440540/",
     "licenca": "Free to use (Pexels License, pexels.com/license)",
-    "numeroNoPiloto": "C11"
+    "numeroNoPiloto": "C11",
+    "assuntos": [
+      "show"
+    ]
   },
   {
     "id": "career.stage-06",
@@ -1059,7 +1124,10 @@
     "autor": "Caleb Oquendo",
     "pagina": "https://www.pexels.com/photo/silhouetted-concert-audience-applauding-neon-lights-39004930/",
     "licenca": "Free to use (Pexels License, pexels.com/license)",
-    "numeroNoPiloto": "C12"
+    "numeroNoPiloto": "C12",
+    "assuntos": [
+      "show"
+    ]
   },
   {
     "id": "career.study-01",
@@ -1224,7 +1292,10 @@
     "autor": "Ola Ayeni",
     "pagina": "https://www.pexels.com/photo/romantic-couple-walking-at-sunset-on-ottawa-beach-36102444/",
     "licenca": "Free to use (Pexels License, pexels.com/license)",
-    "numeroNoPiloto": "A3"
+    "numeroNoPiloto": "A3",
+    "assuntos": [
+      "a_dois"
+    ]
   },
   {
     "id": "love.couple-04",
@@ -1393,8 +1464,8 @@
   },
   {
     "id": "love.selflove-01",
-    "area": "love",
-    "subtema": "selflove",
+    "area": "self_care",
+    "subtema": "ritual",
     "arquivo": "love.selflove-01.jpg",
     "fonte": "Pexels",
     "autor": "Cup of  Couple",
@@ -1404,8 +1475,8 @@
   },
   {
     "id": "love.selflove-02",
-    "area": "love",
-    "subtema": "selflove",
+    "area": "self_care",
+    "subtema": "ritual",
     "arquivo": "love.selflove-02.jpg",
     "fonte": "Pexels",
     "autor": "Vlada Karpovich",
@@ -1415,8 +1486,8 @@
   },
   {
     "id": "love.selflove-03",
-    "area": "love",
-    "subtema": "selflove",
+    "area": "self_care",
+    "subtema": "ritual",
     "arquivo": "love.selflove-03.jpg",
     "fonte": "Pexels",
     "autor": "Lisa Fotios",
@@ -1426,8 +1497,8 @@
   },
   {
     "id": "love.selflove-04",
-    "area": "love",
-    "subtema": "selflove",
+    "area": "spirituality",
+    "subtema": "meditation",
     "arquivo": "love.selflove-04.jpg",
     "fonte": "Pexels",
     "autor": "Alena Darmel",
@@ -1437,8 +1508,8 @@
   },
   {
     "id": "love.selflove-05",
-    "area": "love",
-    "subtema": "selflove",
+    "area": "spirituality",
+    "subtema": "meditation",
     "arquivo": "love.selflove-05.jpg",
     "fonte": "Pexels",
     "autor": "Kevin  Malik",
@@ -1448,8 +1519,8 @@
   },
   {
     "id": "love.selflove-06",
-    "area": "love",
-    "subtema": "selflove",
+    "area": "self_care",
+    "subtema": "ritual",
     "arquivo": "love.selflove-06.jpg",
     "fonte": "Pexels",
     "autor": "Monstera Production",
@@ -2162,7 +2233,10 @@
     "pagina": "https://www.pexels.com/photo/sunset-silhouettes-at-louvre-museum-in-paris-38265058/",
     "licenca": "Free to use (Pexels License, pexels.com/license)",
     "numeroNoPiloto": "V16",
-    "lugar": "paris"
+    "lugar": "paris",
+    "assuntos": [
+      "a_dois"
+    ]
   },
   {
     "id": "travel.cities-05",
@@ -2197,7 +2271,10 @@
     "autor": "Sinan Serin",
     "pagina": "https://www.pexels.com/photo/clear-sky-and-clouds-below-over-camping-in-mountains-16186703/",
     "licenca": "Free to use (Pexels License, pexels.com/license)",
-    "numeroNoPiloto": "V19"
+    "numeroNoPiloto": "V19",
+    "assuntos": [
+      "acampar"
+    ]
   },
   {
     "id": "travel.adventure-02",
@@ -2351,7 +2428,10 @@
     "autor": "Anna Tarazevich",
     "pagina": "https://www.pexels.com/photo/woman-drinking-coffee-and-writing-a-note-5390693/",
     "licenca": "Free to use (Pexels License, pexels.com/license)",
-    "numeroNoPiloto": "D9"
+    "numeroNoPiloto": "D9",
+    "assuntos": [
+      "escrita"
+    ]
   },
   {
     "id": "personal_growth.discipline-04",
@@ -2384,7 +2464,10 @@
     "autor": "Gülcan Bulut",
     "pagina": "https://www.pexels.com/photo/a-notebook-and-a-coffee-20035788/",
     "licenca": "Free to use (Pexels License, pexels.com/license)",
-    "numeroNoPiloto": "D12"
+    "numeroNoPiloto": "D12",
+    "assuntos": [
+      "escrita"
+    ]
   },
   {
     "id": "personal_growth.skills-01",
@@ -2395,7 +2478,10 @@
     "autor": "Greta Hoffman",
     "pagina": "https://www.pexels.com/photo/person-using-watercolor-palette-7859206/",
     "licenca": "Free to use (Pexels License, pexels.com/license)",
-    "numeroNoPiloto": "D13"
+    "numeroNoPiloto": "D13",
+    "assuntos": [
+      "pintura"
+    ]
   },
   {
     "id": "personal_growth.skills-02",
@@ -2406,7 +2492,10 @@
     "autor": "Greta Hoffman",
     "pagina": "https://www.pexels.com/photo/person-painting-an-artwork-7859194/",
     "licenca": "Free to use (Pexels License, pexels.com/license)",
-    "numeroNoPiloto": "D14"
+    "numeroNoPiloto": "D14",
+    "assuntos": [
+      "pintura"
+    ]
   },
   {
     "id": "personal_growth.skills-03",
@@ -2417,7 +2506,10 @@
     "autor": "Greta Hoffman",
     "pagina": "https://www.pexels.com/photo/a-used-watercolor-palette-7859288/",
     "licenca": "Free to use (Pexels License, pexels.com/license)",
-    "numeroNoPiloto": "D15"
+    "numeroNoPiloto": "D15",
+    "assuntos": [
+      "pintura"
+    ]
   },
   {
     "id": "personal_growth.skills-04",
@@ -2428,7 +2520,10 @@
     "autor": "Greta Hoffman",
     "pagina": "https://www.pexels.com/photo/person-painting-an-artwork-7859522/",
     "licenca": "Free to use (Pexels License, pexels.com/license)",
-    "numeroNoPiloto": "D16"
+    "numeroNoPiloto": "D16",
+    "assuntos": [
+      "pintura"
+    ]
   },
   {
     "id": "personal_growth.skills-05",
@@ -2439,7 +2534,10 @@
     "autor": "Greta Hoffman",
     "pagina": "https://www.pexels.com/photo/person-painting-on-a-canvas-7859195/",
     "licenca": "Free to use (Pexels License, pexels.com/license)",
-    "numeroNoPiloto": "D17"
+    "numeroNoPiloto": "D17",
+    "assuntos": [
+      "pintura"
+    ]
   },
   {
     "id": "personal_growth.skills-06",
@@ -2450,7 +2548,10 @@
     "autor": "Pavel Danilyuk",
     "pagina": "https://www.pexels.com/photo/a-woman-painting-a-flowers-6925334/",
     "licenca": "Free to use (Pexels License, pexels.com/license)",
-    "numeroNoPiloto": "D18"
+    "numeroNoPiloto": "D18",
+    "assuntos": [
+      "pintura"
+    ]
   },
   {
     "id": "personal_growth.confidence-01",
@@ -2527,7 +2628,10 @@
     "autor": "Marafaphotos",
     "pagina": "https://www.pexels.com/photo/woman-making-clay-vase-20362430/",
     "licenca": "Free to use (Pexels License, pexels.com/license)",
-    "numeroNoPiloto": "Z1"
+    "numeroNoPiloto": "Z1",
+    "assuntos": [
+      "ceramica"
+    ]
   },
   {
     "id": "leisure.creativity-02",
@@ -2538,7 +2642,10 @@
     "autor": "cottonbro studio",
     "pagina": "https://www.pexels.com/photo/close-up-of-person-sculpting-pottery-6694753/",
     "licenca": "Free to use (Pexels License, pexels.com/license)",
-    "numeroNoPiloto": "Z2"
+    "numeroNoPiloto": "Z2",
+    "assuntos": [
+      "ceramica"
+    ]
   },
   {
     "id": "leisure.creativity-03",
@@ -2549,7 +2656,10 @@
     "autor": "Vansh Sharma",
     "pagina": "https://www.pexels.com/photo/person-molding-brown-clay-pot-3692083/",
     "licenca": "Free to use (Pexels License, pexels.com/license)",
-    "numeroNoPiloto": "Z3"
+    "numeroNoPiloto": "Z3",
+    "assuntos": [
+      "ceramica"
+    ]
   },
   {
     "id": "leisure.creativity-04",
@@ -2560,7 +2670,10 @@
     "autor": "Farman Ansari",
     "pagina": "https://www.pexels.com/photo/potter-crafting-clay-pot-on-spinning-wheel-40840118/",
     "licenca": "Free to use (Pexels License, pexels.com/license)",
-    "numeroNoPiloto": "Z4"
+    "numeroNoPiloto": "Z4",
+    "assuntos": [
+      "ceramica"
+    ]
   },
   {
     "id": "leisure.creativity-05",
@@ -2571,7 +2684,10 @@
     "autor": "Cup of  Couple",
     "pagina": "https://www.pexels.com/photo/hands-crafting-a-clay-bowl-on-table-7302649/",
     "licenca": "Free to use (Pexels License, pexels.com/license)",
-    "numeroNoPiloto": "Z5"
+    "numeroNoPiloto": "Z5",
+    "assuntos": [
+      "ceramica"
+    ]
   },
   {
     "id": "leisure.creativity-06",
@@ -2582,7 +2698,10 @@
     "autor": "Merve Kurban",
     "pagina": "https://www.pexels.com/photo/hands-shaping-clay-pottery-on-a-wheel-34532155/",
     "licenca": "Free to use (Pexels License, pexels.com/license)",
-    "numeroNoPiloto": "Z6"
+    "numeroNoPiloto": "Z6",
+    "assuntos": [
+      "ceramica"
+    ]
   },
   {
     "id": "leisure.music-01",
@@ -2593,7 +2712,10 @@
     "autor": "cottonbro studio",
     "pagina": "https://www.pexels.com/photo/a-person-playing-violin-using-fingers-7095514/",
     "licenca": "Free to use (Pexels License, pexels.com/license)",
-    "numeroNoPiloto": "Z7"
+    "numeroNoPiloto": "Z7",
+    "assuntos": [
+      "violino"
+    ]
   },
   {
     "id": "leisure.music-02",
@@ -2604,7 +2726,10 @@
     "autor": "Svet Svet",
     "pagina": "https://www.pexels.com/photo/close-up-of-hands-playing-a-grand-piano-37540753/",
     "licenca": "Free to use (Pexels License, pexels.com/license)",
-    "numeroNoPiloto": "Z8"
+    "numeroNoPiloto": "Z8",
+    "assuntos": [
+      "piano"
+    ]
   },
   {
     "id": "leisure.music-03",
@@ -2615,7 +2740,10 @@
     "autor": "Andreus Ribeiro",
     "pagina": "https://www.pexels.com/photo/elegant-cello-in-dramatic-shadow-lighting-29665871/",
     "licenca": "Free to use (Pexels License, pexels.com/license)",
-    "numeroNoPiloto": "Z9"
+    "numeroNoPiloto": "Z9",
+    "assuntos": [
+      "violino"
+    ]
   },
   {
     "id": "leisure.music-04",
@@ -2637,7 +2765,10 @@
     "autor": "Zariflavin 🌼",
     "pagina": "https://www.pexels.com/photo/close-up-of-hand-playing-classical-guitar-outdoors-38027493/",
     "licenca": "Free to use (Pexels License, pexels.com/license)",
-    "numeroNoPiloto": "Z11"
+    "numeroNoPiloto": "Z11",
+    "assuntos": [
+      "violao"
+    ]
   },
   {
     "id": "leisure.music-06",
@@ -2652,7 +2783,7 @@
   },
   {
     "id": "leisure.friends-01",
-    "area": "leisure",
+    "area": "family",
     "subtema": "friends",
     "arquivo": "leisure.friends-01.jpg",
     "fonte": "Pexels",
@@ -2663,18 +2794,21 @@
   },
   {
     "id": "leisure.friends-02",
-    "area": "leisure",
+    "area": "family",
     "subtema": "friends",
     "arquivo": "leisure.friends-02.jpg",
     "fonte": "Pexels",
     "autor": "cottonbro studio",
     "pagina": "https://www.pexels.com/photo/close-up-photo-of-people-celebrating-with-champagne-6288730/",
     "licenca": "Free to use (Pexels License, pexels.com/license)",
-    "numeroNoPiloto": "Z14"
+    "numeroNoPiloto": "Z14",
+    "assuntos": [
+      "festa"
+    ]
   },
   {
     "id": "leisure.friends-03",
-    "area": "leisure",
+    "area": "family",
     "subtema": "friends",
     "arquivo": "leisure.friends-03.jpg",
     "fonte": "Pexels",
@@ -2685,7 +2819,7 @@
   },
   {
     "id": "leisure.friends-04",
-    "area": "leisure",
+    "area": "family",
     "subtema": "friends",
     "arquivo": "leisure.friends-04.jpg",
     "fonte": "Pexels",
@@ -2696,7 +2830,7 @@
   },
   {
     "id": "leisure.friends-05",
-    "area": "leisure",
+    "area": "family",
     "subtema": "friends",
     "arquivo": "leisure.friends-05.jpg",
     "fonte": "Pexels",
@@ -2707,7 +2841,7 @@
   },
   {
     "id": "leisure.friends-06",
-    "area": "leisure",
+    "area": "family",
     "subtema": "friends",
     "arquivo": "leisure.friends-06.jpg",
     "fonte": "Pexels",
@@ -2725,7 +2859,10 @@
     "autor": "Sayefotograf",
     "pagina": "https://www.pexels.com/photo/a-bicycle-is-parked-in-a-field-of-lavender-27636890/",
     "licenca": "Free to use (Pexels License, pexels.com/license)",
-    "numeroNoPiloto": "Z19"
+    "numeroNoPiloto": "Z19",
+    "assuntos": [
+      "bicicleta"
+    ]
   },
   {
     "id": "leisure.outdoors-02",
@@ -2736,7 +2873,10 @@
     "autor": "Gautham Krishnan",
     "pagina": "https://www.pexels.com/photo/a-person-carrying-backpack-walking-on-green-grass-field-6801787/",
     "licenca": "Free to use (Pexels License, pexels.com/license)",
-    "numeroNoPiloto": "Z20"
+    "numeroNoPiloto": "Z20",
+    "assuntos": [
+      "caminhada"
+    ]
   },
   {
     "id": "leisure.outdoors-03",
@@ -2758,7 +2898,10 @@
     "autor": "Priscila Almeida",
     "pagina": "https://www.pexels.com/photo/a-bonfire-near-the-camping-tents-at-night-13670994/",
     "licenca": "Free to use (Pexels License, pexels.com/license)",
-    "numeroNoPiloto": "Z22"
+    "numeroNoPiloto": "Z22",
+    "assuntos": [
+      "acampar"
+    ]
   },
   {
     "id": "leisure.outdoors-05",
@@ -2780,7 +2923,10 @@
     "autor": "Jonathan Borba",
     "pagina": "https://www.pexels.com/photo/surfboards-on-a-beach-19563441/",
     "licenca": "Free to use (Pexels License, pexels.com/license)",
-    "numeroNoPiloto": "Z24"
+    "numeroNoPiloto": "Z24",
+    "assuntos": [
+      "surfe"
+    ]
   },
   {
     "id": "career.office-01",
@@ -2810,7 +2956,10 @@
     "fonte": "Pexels",
     "autor": "MART  PRODUCTION",
     "pagina": "https://www.pexels.com/photo/a-person-drawing-a-graph-on-a-whiteboard-7256451/",
-    "licenca": "Free to use (Pexels License, pexels.com/license)"
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "aula"
+    ]
   },
   {
     "id": "career.office-04",
@@ -2940,7 +3089,10 @@
     "fonte": "Pexels",
     "autor": "Mikhail Nilov",
     "pagina": "https://www.pexels.com/photo/a-laptop-and-a-notebook-on-a-table-7583951/",
-    "licenca": "Free to use (Pexels License, pexels.com/license)"
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "notebook"
+    ]
   },
   {
     "id": "career.workspace-08",
@@ -3250,7 +3402,10 @@
     "fonte": "Pexels",
     "autor": "Cristiano Junior",
     "pagina": "https://www.pexels.com/photo/abundance-of-fruit-at-bazaar-27173521/",
-    "licenca": "Free to use (Pexels License, pexels.com/license)"
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "restaurante"
+    ]
   },
   {
     "id": "finances.business-08",
@@ -3260,7 +3415,10 @@
     "fonte": "Pexels",
     "autor": "Nurgül  Kelebek",
     "pagina": "https://www.pexels.com/photo/counter-in-coffee-shop-13328498/",
-    "licenca": "Free to use (Pexels License, pexels.com/license)"
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "restaurante"
+    ]
   },
   {
     "id": "finances.business-09",
@@ -3280,7 +3438,10 @@
     "fonte": "Pexels",
     "autor": "Yunus Tuğ",
     "pagina": "https://www.pexels.com/photo/classic-car-on-a-scenic-country-road-at-sunset-37895717/",
-    "licenca": "Free to use (Pexels License, pexels.com/license)"
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "carro"
+    ]
   },
   {
     "id": "finances.car-02",
@@ -3290,7 +3451,10 @@
     "fonte": "Pexels",
     "autor": "Ali Kazal",
     "pagina": "https://www.pexels.com/photo/car-side-mirror-showing-car-on-road-during-sunset-11827599/",
-    "licenca": "Free to use (Pexels License, pexels.com/license)"
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "carro"
+    ]
   },
   {
     "id": "finances.car-03",
@@ -3300,7 +3464,10 @@
     "fonte": "Pexels",
     "autor": "Катерина пешиć",
     "pagina": "https://www.pexels.com/photo/vintage-convertible-on-scenic-mountain-road-31175534/",
-    "licenca": "Free to use (Pexels License, pexels.com/license)"
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "carro"
+    ]
   },
   {
     "id": "finances.car-04",
@@ -3310,7 +3477,10 @@
     "fonte": "Pexels",
     "autor": "Vikesh zen",
     "pagina": "https://www.pexels.com/photo/close-up-of-hand-on-vehicle-steering-wheel-41117683/",
-    "licenca": "Free to use (Pexels License, pexels.com/license)"
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "carro"
+    ]
   },
   {
     "id": "finances.car-05",
@@ -3320,7 +3490,10 @@
     "fonte": "Pexels",
     "autor": "Ramazan Ataş",
     "pagina": "https://www.pexels.com/photo/scenic-drive-in-convertible-overlooking-bursa-coastline-37310620/",
-    "licenca": "Free to use (Pexels License, pexels.com/license)"
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "carro"
+    ]
   },
   {
     "id": "finances.car-06",
@@ -3330,7 +3503,10 @@
     "fonte": "Pexels",
     "autor": "Erik Mclean",
     "pagina": "https://www.pexels.com/photo/black-steering-wheel-of-a-vehicle-10040651/",
-    "licenca": "Free to use (Pexels License, pexels.com/license)"
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "carro"
+    ]
   },
   {
     "id": "finances.car-07",
@@ -3340,7 +3516,10 @@
     "fonte": "Pexels",
     "autor": "Thirdman",
     "pagina": "https://www.pexels.com/photo/a-person-handing-out-a-key-8482859/",
-    "licenca": "Free to use (Pexels License, pexels.com/license)"
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "carro"
+    ]
   },
   {
     "id": "finances.car-08",
@@ -3350,7 +3529,10 @@
     "fonte": "Pexels",
     "autor": "Gael Juarez",
     "pagina": "https://www.pexels.com/photo/biker-on-motorcycle-on-meadow-19842608/",
-    "licenca": "Free to use (Pexels License, pexels.com/license)"
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "moto"
+    ]
   },
   {
     "id": "finances.car-09",
@@ -3360,7 +3542,10 @@
     "fonte": "Pexels",
     "autor": "Diana ✨",
     "pagina": "https://www.pexels.com/photo/motorcyclist-riding-down-a-tree-lined-road-37210743/",
-    "licenca": "Free to use (Pexels License, pexels.com/license)"
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "moto"
+    ]
   },
   {
     "id": "finances.car-10",
@@ -3370,7 +3555,10 @@
     "fonte": "Pexels",
     "autor": "Yassin Doukhane",
     "pagina": "https://www.pexels.com/photo/vehicle-on-road-2801679/",
-    "licenca": "Free to use (Pexels License, pexels.com/license)"
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "carro"
+    ]
   },
   {
     "id": "finances.car-11",
@@ -3380,7 +3568,10 @@
     "fonte": "Pexels",
     "autor": "Dinara Guseinova",
     "pagina": "https://www.pexels.com/photo/a-car-driving-down-a-winding-road-in-the-mountains-27906146/",
-    "licenca": "Free to use (Pexels License, pexels.com/license)"
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "carro"
+    ]
   },
   {
     "id": "finances.car-12",
@@ -3390,7 +3581,10 @@
     "fonte": "Pexels",
     "autor": "Alexander Mass",
     "pagina": "https://www.pexels.com/photo/vintage-car-in-serene-rural-landscape-40271728/",
-    "licenca": "Free to use (Pexels License, pexels.com/license)"
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "carro"
+    ]
   },
   {
     "id": "finances.car-13",
@@ -3400,7 +3594,10 @@
     "fonte": "Pexels",
     "autor": "Matias Mango",
     "pagina": "https://www.pexels.com/photo/car-running-with-light-on-at-dusk-17314356/",
-    "licenca": "Free to use (Pexels License, pexels.com/license)"
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "carro"
+    ]
   },
   {
     "id": "finances.car-14",
@@ -3410,7 +3607,10 @@
     "fonte": "Pexels",
     "autor": "Guilherme Rossi",
     "pagina": "https://www.pexels.com/photo/vehicles-on-a-road-through-the-forest-1681392/",
-    "licenca": "Free to use (Pexels License, pexels.com/license)"
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "carro"
+    ]
   },
   {
     "id": "finances.freedom-07",
@@ -3453,6 +3653,9 @@
     "licenca": "Free to use (Pexels License, pexels.com/license)",
     "tambem": [
       "finances.car"
+    ],
+    "assuntos": [
+      "carro"
     ]
   },
   {
@@ -3523,7 +3726,11 @@
     "fonte": "Pexels",
     "autor": "Mikhail Nilov",
     "pagina": "https://www.pexels.com/photo/person-in-black-and-white-sneakers-tying-laces-8454917/",
-    "licenca": "Free to use (Pexels License, pexels.com/license)"
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "corrida",
+      "calcado"
+    ]
   },
   {
     "id": "health_body.gym-06",
@@ -3533,7 +3740,10 @@
     "fonte": "Pexels",
     "autor": "Pavel Danilyuk",
     "pagina": "https://www.pexels.com/photo/white-boxing-gloves-on-big-tire-6296058/",
-    "licenca": "Free to use (Pexels License, pexels.com/license)"
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "luta"
+    ]
   },
   {
     "id": "health_body.gym-07",
@@ -3573,7 +3783,11 @@
     "fonte": "Pexels",
     "autor": "MART  PRODUCTION",
     "pagina": "https://www.pexels.com/photo/a-person-in-black-shorts-walking-on-gray-concrete-road-7880198/",
-    "licenca": "Free to use (Pexels License, pexels.com/license)"
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "caminhada",
+      "calcado"
+    ]
   },
   {
     "id": "health_body.movement-08",
@@ -3583,7 +3797,11 @@
     "fonte": "Pexels",
     "autor": "Mikhail Nilov",
     "pagina": "https://www.pexels.com/photo/a-person-running-8455980/",
-    "licenca": "Free to use (Pexels License, pexels.com/license)"
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "corrida",
+      "calcado"
+    ]
   },
   {
     "id": "health_body.movement-09",
@@ -3593,7 +3811,11 @@
     "fonte": "Pexels",
     "autor": "Maksim Goncharenok",
     "pagina": "https://www.pexels.com/photo/woman-in-shorts-and-sneakers-on-steps-4422910/",
-    "licenca": "Free to use (Pexels License, pexels.com/license)"
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "corrida",
+      "calcado"
+    ]
   },
   {
     "id": "health_body.movement-10",
@@ -3603,7 +3825,10 @@
     "fonte": "Pexels",
     "autor": "Stefan",
     "pagina": "https://www.pexels.com/photo/red-bicycle-in-front-of-historic-building-33262917/",
-    "licenca": "Free to use (Pexels License, pexels.com/license)"
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "bicicleta"
+    ]
   },
   {
     "id": "health_body.movement-11",
@@ -3613,12 +3838,15 @@
     "fonte": "Pexels",
     "autor": "Daniel Neves Cotta",
     "pagina": "https://www.pexels.com/photo/tennis-ball-on-clay-court-close-up-38380408/",
-    "licenca": "Free to use (Pexels License, pexels.com/license)"
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "tenis"
+    ]
   },
   {
     "id": "health_body.selfcare-01",
-    "area": "health_body",
-    "subtema": "selfcare",
+    "area": "self_care",
+    "subtema": "skincare",
     "arquivo": "health_body.selfcare-01.jpg",
     "fonte": "Pexels",
     "autor": "Alesia  Kozik",
@@ -3627,8 +3855,8 @@
   },
   {
     "id": "health_body.selfcare-02",
-    "area": "health_body",
-    "subtema": "selfcare",
+    "area": "self_care",
+    "subtema": "ritual",
     "arquivo": "health_body.selfcare-02.jpg",
     "fonte": "Pexels",
     "autor": "Rachel Claire",
@@ -3637,28 +3865,34 @@
   },
   {
     "id": "health_body.selfcare-03",
-    "area": "health_body",
-    "subtema": "selfcare",
+    "area": "self_care",
+    "subtema": "hair",
     "arquivo": "health_body.selfcare-03.jpg",
     "fonte": "Pexels",
     "autor": "Alina Vilchenko",
     "pagina": "https://www.pexels.com/photo/woman-standing-on-brown-grass-field-3953268/",
-    "licenca": "Free to use (Pexels License, pexels.com/license)"
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "cabelo"
+    ]
   },
   {
     "id": "health_body.selfcare-04",
-    "area": "health_body",
-    "subtema": "selfcare",
+    "area": "self_care",
+    "subtema": "hair",
     "arquivo": "health_body.selfcare-04.jpg",
     "fonte": "Pexels",
     "autor": "Adrianna CA",
     "pagina": "https://www.pexels.com/photo/beautiful-long-hair-of-woman-23384615/",
-    "licenca": "Free to use (Pexels License, pexels.com/license)"
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "cabelo"
+    ]
   },
   {
     "id": "health_body.selfcare-05",
-    "area": "health_body",
-    "subtema": "selfcare",
+    "area": "self_care",
+    "subtema": "skincare",
     "arquivo": "health_body.selfcare-05.jpg",
     "fonte": "Pexels",
     "autor": "Shiny Diamond",
@@ -3667,18 +3901,21 @@
   },
   {
     "id": "health_body.selfcare-06",
-    "area": "health_body",
-    "subtema": "selfcare",
+    "area": "self_care",
+    "subtema": "hair",
     "arquivo": "health_body.selfcare-06.jpg",
     "fonte": "Pexels",
     "autor": "cottonbro studio",
     "pagina": "https://www.pexels.com/photo/person-with-red-nail-polish-3997381/",
-    "licenca": "Free to use (Pexels License, pexels.com/license)"
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "unhas"
+    ]
   },
   {
     "id": "health_body.selfcare-07",
-    "area": "health_body",
-    "subtema": "selfcare",
+    "area": "self_care",
+    "subtema": "skincare",
     "arquivo": "health_body.selfcare-07.jpg",
     "fonte": "Pexels",
     "autor": "Mikhail Nilov",
@@ -3783,7 +4020,10 @@
     "fonte": "Pexels",
     "autor": "Keegan Checks",
     "pagina": "https://www.pexels.com/photo/interior-of-a-kitchen-10117721/",
-    "licenca": "Free to use (Pexels License, pexels.com/license)"
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "cozinha"
+    ]
   },
   {
     "id": "home.renovation-08",
@@ -3893,7 +4133,10 @@
     "fonte": "Pexels",
     "autor": "Miriam Alonso",
     "pagina": "https://www.pexels.com/photo/close-up-of-a-woman-knitting-7585583/",
-    "licenca": "Free to use (Pexels License, pexels.com/license)"
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "croche"
+    ]
   },
   {
     "id": "leisure.creativity-08",
@@ -3903,7 +4146,10 @@
     "fonte": "Pexels",
     "autor": "Kevin  Malik",
     "pagina": "https://www.pexels.com/photo/a-person-holding-white-round-cloth-9031663/",
-    "licenca": "Free to use (Pexels License, pexels.com/license)"
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "costura"
+    ]
   },
   {
     "id": "leisure.creativity-09",
@@ -3913,7 +4159,10 @@
     "fonte": "Pexels",
     "autor": "RDNE Stock project",
     "pagina": "https://www.pexels.com/photo/artist-sketching-in-spiral-notebook-10474349/",
-    "licenca": "Free to use (Pexels License, pexels.com/license)"
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "pintura"
+    ]
   },
   {
     "id": "leisure.creativity-10",
@@ -3923,7 +4172,10 @@
     "fonte": "Pexels",
     "autor": "Antoni Shkraba",
     "pagina": "https://www.pexels.com/photo/a-person-holding-a-paint-brush-4442073/",
-    "licenca": "Free to use (Pexels License, pexels.com/license)"
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "pintura"
+    ]
   },
   {
     "id": "leisure.dance-01",
@@ -3993,7 +4245,10 @@
     "fonte": "Pexels",
     "autor": "Bùi Hoàng Long",
     "pagina": "https://www.pexels.com/photo/brown-acoustic-guitars-on-white-wall-12941989/",
-    "licenca": "Free to use (Pexels License, pexels.com/license)"
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "violao"
+    ]
   },
   {
     "id": "leisure.music-08",
@@ -4003,7 +4258,10 @@
     "fonte": "Pexels",
     "autor": "Yuliia Tretynychenko",
     "pagina": "https://www.pexels.com/photo/woman-playing-a-piano-11895469/",
-    "licenca": "Free to use (Pexels License, pexels.com/license)"
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "piano"
+    ]
   },
   {
     "id": "leisure.music-09",
@@ -4013,7 +4271,10 @@
     "fonte": "Pexels",
     "autor": "Caique Araujo",
     "pagina": "https://www.pexels.com/photo/violin-in-case-on-grass-15967605/",
-    "licenca": "Free to use (Pexels License, pexels.com/license)"
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "violino"
+    ]
   },
   {
     "id": "leisure.music-10",
@@ -4023,7 +4284,10 @@
     "fonte": "Pexels",
     "autor": "Isidora Cornejo",
     "pagina": "https://www.pexels.com/photo/a-stringed-instruments-near-the-potted-plant-on-a-wooden-table-13095269/",
-    "licenca": "Free to use (Pexels License, pexels.com/license)"
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "violao"
+    ]
   },
   {
     "id": "leisure.music-11",
@@ -4033,7 +4297,10 @@
     "fonte": "Pexels",
     "autor": "Charles Parker",
     "pagina": "https://www.pexels.com/photo/woman-playing-piano-at-concert-hall-6647607/",
-    "licenca": "Free to use (Pexels License, pexels.com/license)"
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "piano"
+    ]
   },
   {
     "id": "leisure.music-12",
@@ -4043,7 +4310,10 @@
     "fonte": "Pexels",
     "autor": "Loft of SAX",
     "pagina": "https://www.pexels.com/photo/guitar-near-wall-15039564/",
-    "licenca": "Free to use (Pexels License, pexels.com/license)"
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "violao"
+    ]
   },
   {
     "id": "leisure.music-13",
@@ -4053,7 +4323,10 @@
     "fonte": "Pexels",
     "autor": "Alina  Rossoshanska",
     "pagina": "https://www.pexels.com/photo/music-notes-on-an-instrument-16791352/",
-    "licenca": "Free to use (Pexels License, pexels.com/license)"
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "piano"
+    ]
   },
   {
     "id": "leisure.music-14",
@@ -4073,7 +4346,10 @@
     "fonte": "Pexels",
     "autor": "Ron Lach",
     "pagina": "https://www.pexels.com/photo/man-holding-a-camera-10213906/",
-    "licenca": "Free to use (Pexels License, pexels.com/license)"
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "camera"
+    ]
   },
   {
     "id": "leisure.photography-02",
@@ -4083,7 +4359,10 @@
     "fonte": "Pexels",
     "autor": "Tembela Bohle",
     "pagina": "https://www.pexels.com/photo/person-holding-slr-camera-1196827/",
-    "licenca": "Free to use (Pexels License, pexels.com/license)"
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "camera"
+    ]
   },
   {
     "id": "leisure.photography-03",
@@ -4094,7 +4373,10 @@
     "autor": "George Pak",
     "pagina": "https://www.pexels.com/photo/a-man-in-gray-long-sleeves-taking-photos-using-a-camera-7969167/",
     "licenca": "Free to use (Pexels License, pexels.com/license)",
-    "lugar": "tailandia"
+    "lugar": "tailandia",
+    "assuntos": [
+      "camera"
+    ]
   },
   {
     "id": "leisure.photography-04",
@@ -4104,7 +4386,10 @@
     "fonte": "Pexels",
     "autor": "Beyzaa",
     "pagina": "https://www.pexels.com/photo/close-up-of-a-person-holding-a-professional-slr-camera-17733586/",
-    "licenca": "Free to use (Pexels License, pexels.com/license)"
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "camera"
+    ]
   },
   {
     "id": "leisure.photography-05",
@@ -4114,7 +4399,10 @@
     "fonte": "Pexels",
     "autor": "Amar  Preciado",
     "pagina": "https://www.pexels.com/photo/man-taking-pictures-in-a-valley-during-sunset-21338049/",
-    "licenca": "Free to use (Pexels License, pexels.com/license)"
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "camera"
+    ]
   },
   {
     "id": "love.wedding-07",
@@ -4144,7 +4432,10 @@
     "fonte": "Pexels",
     "autor": "Ron Lach",
     "pagina": "https://www.pexels.com/photo/person-writing-a-to-do-list-8487200/",
-    "licenca": "Free to use (Pexels License, pexels.com/license)"
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "escrita"
+    ]
   },
   {
     "id": "personal_growth.discipline-09",
@@ -4154,7 +4445,10 @@
     "fonte": "Pexels",
     "autor": "Moussa Idrissi",
     "pagina": "https://www.pexels.com/photo/elegant-hotel-room-interior-with-cozy-details-34688212/",
-    "licenca": "Free to use (Pexels License, pexels.com/license)"
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "quarto"
+    ]
   },
   {
     "id": "personal_growth.skills-07",
@@ -4164,7 +4458,10 @@
     "fonte": "Pexels",
     "autor": "Vlada Karpovich",
     "pagina": "https://www.pexels.com/photo/chess-pieces-on-the-board-6114955/",
-    "licenca": "Free to use (Pexels License, pexels.com/license)"
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "xadrez"
+    ]
   },
   {
     "id": "personal_growth.skills-08",
@@ -4174,7 +4471,10 @@
     "fonte": "Pexels",
     "autor": "Aakash  Chary",
     "pagina": "https://www.pexels.com/photo/rustic-vintage-typewriter-on-wooden-desk-37703243/",
-    "licenca": "Free to use (Pexels License, pexels.com/license)"
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "escrita"
+    ]
   },
   {
     "id": "personal_growth.skills-09",
@@ -4194,7 +4494,10 @@
     "fonte": "Pexels",
     "autor": "cottonbro studio",
     "pagina": "https://www.pexels.com/photo/person-sewing-white-sewing-machine-4622215/",
-    "licenca": "Free to use (Pexels License, pexels.com/license)"
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "costura"
+    ]
   },
   {
     "id": "personal_growth.skills-11",
@@ -4254,7 +4557,10 @@
     "fonte": "Pexels",
     "autor": "Camille Lemiale",
     "pagina": "https://www.pexels.com/photo/an-empty-classroom-10036827/",
-    "licenca": "Free to use (Pexels License, pexels.com/license)"
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "aula"
+    ]
   },
   {
     "id": "studies.course-02",
@@ -4264,7 +4570,10 @@
     "fonte": "Pexels",
     "autor": "Marina Zvada",
     "pagina": "https://www.pexels.com/photo/symmetrical-view-of-bookshelves-in-a-library-20097687/",
-    "licenca": "Free to use (Pexels License, pexels.com/license)"
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "aula"
+    ]
   },
   {
     "id": "studies.course-03",
@@ -4274,7 +4583,10 @@
     "fonte": "Pexels",
     "autor": "Katerina Holmes",
     "pagina": "https://www.pexels.com/photo/school-desk-with-stationery-and-backpacks-on-chairs-5905436/",
-    "licenca": "Free to use (Pexels License, pexels.com/license)"
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "aula"
+    ]
   },
   {
     "id": "studies.course-04",
@@ -4384,7 +4696,10 @@
     "fonte": "Pexels",
     "autor": "Mikhail Nilov",
     "pagina": "https://www.pexels.com/photo/a-law-book-on-a-wooden-desk-beside-papers-8731036/",
-    "licenca": "Free to use (Pexels License, pexels.com/license)"
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "direito"
+    ]
   },
   {
     "id": "studies.exams-11",
@@ -4394,7 +4709,10 @@
     "fonte": "Pexels",
     "autor": "Sora Shimazaki",
     "pagina": "https://www.pexels.com/photo/judgement-scale-and-gavel-in-judge-office-5669602/",
-    "licenca": "Free to use (Pexels License, pexels.com/license)"
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "direito"
+    ]
   },
   {
     "id": "studies.exams-12",
@@ -4575,7 +4893,10 @@
     "fonte": "Pexels",
     "autor": "Vlada Karpovich",
     "pagina": "https://www.pexels.com/photo/person-holding-pen-over-a-map-7368314/",
-    "licenca": "Free to use (Pexels License, pexels.com/license)"
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "camera"
+    ]
   },
   {
     "id": "travel.abroad-03",
@@ -4585,7 +4906,10 @@
     "fonte": "Pexels",
     "autor": "chickenbunny",
     "pagina": "https://www.pexels.com/photo/woman-in-brown-t-shirt-pushing-her-pink-luggage-and-man-in-black-long-sleeves-pushing-trolley-10028387/",
-    "licenca": "Free to use (Pexels License, pexels.com/license)"
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "a_dois"
+    ]
   },
   {
     "id": "travel.abroad-04",
@@ -4656,7 +4980,10 @@
     "fonte": "Pexels",
     "autor": "Nataliya Vaitkevich",
     "pagina": "https://www.pexels.com/photo/maps-and-a-compass-7235808/",
-    "licenca": "Free to use (Pexels License, pexels.com/license)"
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "camera"
+    ]
   },
   {
     "id": "travel.cities-07",
@@ -5427,5 +5754,1850 @@
     "pagina": "https://www.pexels.com/photo/stunning-aurora-borealis-over-winter-landscape-40937323/",
     "licenca": "Free to use (Pexels License, pexels.com/license)",
     "lugar": "aurora"
+  },
+  {
+    "id": "finances.purchases-01",
+    "area": "finances",
+    "subtema": "purchases",
+    "arquivo": "finances.purchases-01.jpg",
+    "fonte": "Pexels",
+    "autor": "Max Fischer",
+    "pagina": "https://www.pexels.com/photo/a-hand-holding-shopping-bags-on-a-yellow-background-5868241/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "moda"
+    ]
+  },
+  {
+    "id": "finances.purchases-02",
+    "area": "finances",
+    "subtema": "purchases",
+    "arquivo": "finances.purchases-02.jpg",
+    "fonte": "Pexels",
+    "autor": "Pegah Sharifi",
+    "pagina": "https://www.pexels.com/photo/leather-bag-with-golden-chain-on-the-car-seat-18819275/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "bolsa"
+    ]
+  },
+  {
+    "id": "finances.purchases-03",
+    "area": "finances",
+    "subtema": "purchases",
+    "arquivo": "finances.purchases-03.jpg",
+    "fonte": "Pexels",
+    "autor": "Mariia Stepanova",
+    "pagina": "https://www.pexels.com/photo/vintage-bicycle-against-rustic-wall-outdoors-38836915/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "bicicleta"
+    ]
+  },
+  {
+    "id": "finances.purchases-04",
+    "area": "finances",
+    "subtema": "purchases",
+    "arquivo": "finances.purchases-04.jpg",
+    "fonte": "Pexels",
+    "autor": "Kader D. Kahraman",
+    "pagina": "https://www.pexels.com/photo/close-up-of-watch-10419336/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "acessorios"
+    ]
+  },
+  {
+    "id": "finances.purchases-05",
+    "area": "finances",
+    "subtema": "purchases",
+    "arquivo": "finances.purchases-05.jpg",
+    "fonte": "Pexels",
+    "autor": "gravity cut",
+    "pagina": "https://www.pexels.com/photo/laptop-on-a-wooden-desk-6446680/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "tambem": [
+      "career.workspace"
+    ],
+    "assuntos": [
+      "notebook"
+    ]
+  },
+  {
+    "id": "finances.purchases-06",
+    "area": "finances",
+    "subtema": "purchases",
+    "arquivo": "finances.purchases-06.jpg",
+    "fonte": "Pexels",
+    "autor": "hello aesthe",
+    "pagina": "https://www.pexels.com/photo/cozy-flat-lay-sweater-headphones-and-bag-31078829/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "bolsa"
+    ]
+  },
+  {
+    "id": "finances.purchases-07",
+    "area": "finances",
+    "subtema": "purchases",
+    "arquivo": "finances.purchases-07.jpg",
+    "fonte": "Pexels",
+    "autor": "Pavel Danilyuk",
+    "pagina": "https://www.pexels.com/photo/white-fridge-beside-kitchen-cabinet-with-sink-6996088/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "tambem": [
+      "home.renovation"
+    ],
+    "assuntos": [
+      "cozinha"
+    ]
+  },
+  {
+    "id": "spirituality.calm-01",
+    "area": "spirituality",
+    "subtema": "calm",
+    "arquivo": "spirituality.calm-01.jpg",
+    "fonte": "Pexels",
+    "autor": "Bruno Abdiel",
+    "pagina": "https://www.pexels.com/photo/a-woman-standing-in-a-wheat-field-in-sunlight-14412247/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "spirituality.calm-02",
+    "area": "spirituality",
+    "subtema": "calm",
+    "arquivo": "spirituality.calm-02.jpg",
+    "fonte": "Pexels",
+    "autor": "Ala J Graczyk",
+    "pagina": "https://www.pexels.com/photo/window-with-wooden-shutters-18725369/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "spirituality.calm-03",
+    "area": "spirituality",
+    "subtema": "calm",
+    "arquivo": "spirituality.calm-03.jpg",
+    "fonte": "Pexels",
+    "autor": "Ilya Komov",
+    "pagina": "https://www.pexels.com/photo/close-up-photo-of-a-woman-s-hand-with-white-manicured-nails-9947837/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "spirituality.calm-04",
+    "area": "spirituality",
+    "subtema": "calm",
+    "arquivo": "spirituality.calm-04.jpg",
+    "fonte": "Pexels",
+    "autor": "Anete Lusina",
+    "pagina": "https://www.pexels.com/photo/a-person-writing-on-notebook-7269395/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "tambem": [
+      "spirituality.gratitude"
+    ]
+  },
+  {
+    "id": "spirituality.calm-05",
+    "area": "spirituality",
+    "subtema": "calm",
+    "arquivo": "spirituality.calm-05.jpg",
+    "fonte": "Pexels",
+    "autor": "Jess Loiterton",
+    "pagina": "https://www.pexels.com/photo/cirrus-clouds-in-sky-at-sunset-6389435/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "spirituality.calm-06",
+    "area": "spirituality",
+    "subtema": "calm",
+    "arquivo": "spirituality.calm-06.jpg",
+    "fonte": "Pexels",
+    "autor": "Olga Shenderova",
+    "pagina": "https://www.pexels.com/photo/ripples-on-the-water-surface-9302825/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "spirituality.purpose-01",
+    "area": "spirituality",
+    "subtema": "purpose",
+    "arquivo": "spirituality.purpose-01.jpg",
+    "fonte": "Pexels",
+    "autor": "Diva Plavalaguna",
+    "pagina": "https://www.pexels.com/photo/unity-hands-6146693/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "spirituality.purpose-02",
+    "area": "spirituality",
+    "subtema": "purpose",
+    "arquivo": "spirituality.purpose-02.jpg",
+    "fonte": "Pexels",
+    "autor": "Blackcurrant Great",
+    "pagina": "https://www.pexels.com/photo/street-vendor-serving-hot-steaming-dish-39185948/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "spirituality.purpose-03",
+    "area": "spirituality",
+    "subtema": "purpose",
+    "arquivo": "spirituality.purpose-03.jpg",
+    "fonte": "Pexels",
+    "autor": "Mikhail Nilov",
+    "pagina": "https://www.pexels.com/photo/person-with-gloves-planting-a-tree-8543577/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "spirituality.purpose-04",
+    "area": "spirituality",
+    "subtema": "purpose",
+    "arquivo": "spirituality.purpose-04.jpg",
+    "fonte": "Pexels",
+    "autor": "cottonbro studio",
+    "pagina": "https://www.pexels.com/photo/person-holding-a-brown-box-with-clothing-6591155/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "spirituality.purpose-05",
+    "area": "spirituality",
+    "subtema": "purpose",
+    "arquivo": "spirituality.purpose-05.jpg",
+    "fonte": "Pexels",
+    "autor": "Lensation Photography",
+    "pagina": "https://www.pexels.com/photo/elegant-woman-holding-lantern-in-pink-dress-36528205/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "spirituality.purpose-06",
+    "area": "spirituality",
+    "subtema": "purpose",
+    "arquivo": "spirituality.purpose-06.jpg",
+    "fonte": "Pexels",
+    "autor": "Angela Roma",
+    "pagina": "https://www.pexels.com/photo/crop-unrecognizable-woman-placing-blank-paper-in-envelope-7319305/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "spirituality.purpose-07",
+    "area": "spirituality",
+    "subtema": "purpose",
+    "arquivo": "spirituality.purpose-07.jpg",
+    "fonte": "Pexels",
+    "autor": "ilayda 0700",
+    "pagina": "https://www.pexels.com/photo/tender-moment-of-support-between-generations-36706840/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "family.friends-01",
+    "area": "family",
+    "subtema": "friends",
+    "arquivo": "family.friends-01.jpg",
+    "fonte": "Pexels",
+    "autor": "David Eluwole",
+    "pagina": "https://www.pexels.com/photo/women-embracing-at-sunset-16686922/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "family.friends-02",
+    "area": "family",
+    "subtema": "friends",
+    "arquivo": "family.friends-02.jpg",
+    "fonte": "Pexels",
+    "autor": "Blanco Studio",
+    "pagina": "https://www.pexels.com/photo/unity-and-friendship-in-nature-setting-29908226/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "family.friends-03",
+    "area": "family",
+    "subtema": "friends",
+    "arquivo": "family.friends-03.jpg",
+    "fonte": "Pexels",
+    "autor": "Ron Lach",
+    "pagina": "https://www.pexels.com/photo/women-running-on-a-field-while-holding-hands-9586538/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "family.friends-04",
+    "area": "family",
+    "subtema": "friends",
+    "arquivo": "family.friends-04.jpg",
+    "fonte": "Pexels",
+    "autor": "Saliha Sevim",
+    "pagina": "https://www.pexels.com/photo/friends-drinking-coffee-in-cafe-9229147/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "family.friends-05",
+    "area": "family",
+    "subtema": "friends",
+    "arquivo": "family.friends-05.jpg",
+    "fonte": "Pexels",
+    "autor": "ArtHouse Studio",
+    "pagina": "https://www.pexels.com/photo/people-eating-fruits-4639047/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "family.friends-06",
+    "area": "family",
+    "subtema": "friends",
+    "arquivo": "family.friends-06.jpg",
+    "fonte": "Pexels",
+    "autor": "Şeyma Ferhan",
+    "pagina": "https://www.pexels.com/photo/two-women-walking-on-the-sidewalk-7833389/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "leisure.fun-01",
+    "area": "leisure",
+    "subtema": "fun",
+    "arquivo": "leisure.fun-01.jpg",
+    "fonte": "Pexels",
+    "autor": "Laura Beauty Designer | Brasil",
+    "pagina": "https://www.pexels.com/photo/elegant-white-birthday-cake-with-candles-lit-40341187/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "festa"
+    ]
+  },
+  {
+    "id": "leisure.fun-02",
+    "area": "leisure",
+    "subtema": "fun",
+    "arquivo": "leisure.fun-02.jpg",
+    "fonte": "Pexels",
+    "autor": "Maksim Goncharenok",
+    "pagina": "https://www.pexels.com/photo/a-floating-balloons-under-the-blue-sky-5046357/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "festa"
+    ]
+  },
+  {
+    "id": "leisure.fun-03",
+    "area": "leisure",
+    "subtema": "fun",
+    "arquivo": "leisure.fun-03.jpg",
+    "fonte": "Pexels",
+    "autor": "Vizi Kata",
+    "pagina": "https://www.pexels.com/photo/electrifying-night-concert-with-stage-lights-38780318/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "show"
+    ]
+  },
+  {
+    "id": "leisure.fun-04",
+    "area": "leisure",
+    "subtema": "fun",
+    "arquivo": "leisure.fun-04.jpg",
+    "fonte": "Pexels",
+    "autor": "Iril An",
+    "pagina": "https://www.pexels.com/photo/cabins-of-ferris-wheel-23885373/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "parque"
+    ]
+  },
+  {
+    "id": "leisure.fun-05",
+    "area": "leisure",
+    "subtema": "fun",
+    "arquivo": "leisure.fun-05.jpg",
+    "fonte": "Pexels",
+    "autor": "cottonbro studio",
+    "pagina": "https://www.pexels.com/photo/people-sitting-on-chairs-near-building-during-night-time-4881679/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "tambem": [
+      "family.friends"
+    ],
+    "assuntos": [
+      "cinema"
+    ]
+  },
+  {
+    "id": "leisure.fun-06",
+    "area": "leisure",
+    "subtema": "fun",
+    "arquivo": "leisure.fun-06.jpg",
+    "fonte": "Pexels",
+    "autor": "kaboompics",
+    "pagina": "https://www.pexels.com/photo/a-person-holding-a-disco-ball-5717649/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "festa"
+    ]
+  },
+  {
+    "id": "leisure.fun-07",
+    "area": "leisure",
+    "subtema": "fun",
+    "arquivo": "leisure.fun-07.jpg",
+    "fonte": "Pexels",
+    "autor": "Jenny Mavimiro",
+    "pagina": "https://www.pexels.com/photo/colorful-flags-and-christmas-lights-14714015/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "festa"
+    ]
+  },
+  {
+    "id": "leisure.fun-08",
+    "area": "leisure",
+    "subtema": "fun",
+    "arquivo": "leisure.fun-08.jpg",
+    "fonte": "Pexels",
+    "autor": "Daniel Cardoso",
+    "pagina": "https://www.pexels.com/photo/red-seats-in-cinema-18501410/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "cinema"
+    ]
+  },
+  {
+    "id": "self_care.skincare-01",
+    "area": "self_care",
+    "subtema": "skincare",
+    "arquivo": "self_care.skincare-01.jpg",
+    "fonte": "Pexels",
+    "autor": "Monstera Production",
+    "pagina": "https://www.pexels.com/photo/sink-with-skincare-products-in-bathroom-6781117/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "self_care.skincare-02",
+    "area": "self_care",
+    "subtema": "skincare",
+    "arquivo": "self_care.skincare-02.jpg",
+    "fonte": "Pexels",
+    "autor": "Anete Lusina",
+    "pagina": "https://www.pexels.com/photo/crop-black-woman-applying-nourishing-cream-on-hand-7269475/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "self_care.skincare-03",
+    "area": "self_care",
+    "subtema": "skincare",
+    "arquivo": "self_care.skincare-03.jpg",
+    "fonte": "Pexels",
+    "autor": "Polina",
+    "pagina": "https://www.pexels.com/photo/cosmetic-containers-on-white-textile-8101673/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "self_care.skincare-04",
+    "area": "self_care",
+    "subtema": "skincare",
+    "arquivo": "self_care.skincare-04.jpg",
+    "fonte": "Pexels",
+    "autor": "Ivan S",
+    "pagina": "https://www.pexels.com/photo/hands-of-a-person-holding-a-saucer-with-cream-and-a-makeup-brush-4491165/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "self_care.skincare-05",
+    "area": "self_care",
+    "subtema": "skincare",
+    "arquivo": "self_care.skincare-05.jpg",
+    "fonte": "Pexels",
+    "autor": "kaboompics",
+    "pagina": "https://www.pexels.com/photo/person-holding-flowers-near-tube-hand-cream-4938332/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "self_care.skincare-06",
+    "area": "self_care",
+    "subtema": "skincare",
+    "arquivo": "self_care.skincare-06.jpg",
+    "fonte": "Pexels",
+    "autor": "Polina",
+    "pagina": "https://www.pexels.com/photo/clay-mask-on-a-bowl-5928016/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "self_care.skincare-07",
+    "area": "self_care",
+    "subtema": "skincare",
+    "arquivo": "self_care.skincare-07.jpg",
+    "fonte": "Pexels",
+    "autor": "Alesia  Kozik",
+    "pagina": "https://www.pexels.com/photo/glass-bottle-next-to-natural-sponge-7796316/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "self_care.hair-01",
+    "area": "self_care",
+    "subtema": "hair",
+    "arquivo": "self_care.hair-01.jpg",
+    "fonte": "Pexels",
+    "autor": "Letícia Alvares",
+    "pagina": "https://www.pexels.com/photo/woman-styling-her-curly-hair-indoors-33359334/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "cabelo"
+    ]
+  },
+  {
+    "id": "self_care.hair-02",
+    "area": "self_care",
+    "subtema": "hair",
+    "arquivo": "self_care.hair-02.jpg",
+    "fonte": "Pexels",
+    "autor": "kaboompics",
+    "pagina": "https://www.pexels.com/photo/applying-nail-polish-5238013/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "unhas"
+    ]
+  },
+  {
+    "id": "self_care.hair-03",
+    "area": "self_care",
+    "subtema": "hair",
+    "arquivo": "self_care.hair-03.jpg",
+    "fonte": "Pexels",
+    "autor": "John Diez",
+    "pagina": "https://www.pexels.com/photo/anonymous-black-man-in-studio-7389001/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "cabelo"
+    ]
+  },
+  {
+    "id": "self_care.hair-04",
+    "area": "self_care",
+    "subtema": "hair",
+    "arquivo": "self_care.hair-04.jpg",
+    "fonte": "Pexels",
+    "autor": "Kristina Paukshtite",
+    "pagina": "https://www.pexels.com/photo/photo-of-person-s-hand-3557600/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "unhas"
+    ]
+  },
+  {
+    "id": "self_care.hair-05",
+    "area": "self_care",
+    "subtema": "hair",
+    "arquivo": "self_care.hair-05.jpg",
+    "fonte": "Pexels",
+    "autor": "Eze Joshua",
+    "pagina": "https://www.pexels.com/photo/woman-with-red-braided-hair-posing-4800598/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "cabelo"
+    ]
+  },
+  {
+    "id": "self_care.hair-06",
+    "area": "self_care",
+    "subtema": "hair",
+    "arquivo": "self_care.hair-06.jpg",
+    "fonte": "Pexels",
+    "autor": "RDNE Stock project",
+    "pagina": "https://www.pexels.com/photo/a-woman-in-white-long-sleeve-shirt-holding-a-hair-dryer-7755528/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "cabelo"
+    ]
+  },
+  {
+    "id": "self_care.hair-07",
+    "area": "self_care",
+    "subtema": "hair",
+    "arquivo": "self_care.hair-07.jpg",
+    "fonte": "Pexels",
+    "autor": "PNW Production",
+    "pagina": "https://www.pexels.com/photo/hands-with-manicured-nails-in-close-up-photography-8377206/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "unhas"
+    ]
+  },
+  {
+    "id": "self_care.style-01",
+    "area": "self_care",
+    "subtema": "style",
+    "arquivo": "self_care.style-01.jpg",
+    "fonte": "Pexels",
+    "autor": "RDNE Stock project",
+    "pagina": "https://www.pexels.com/photo/garments-and-clothes-hanging-on-a-clothing-rack-8581381/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "tambem": [
+      "home.order"
+    ],
+    "assuntos": [
+      "moda"
+    ]
+  },
+  {
+    "id": "self_care.style-02",
+    "area": "self_care",
+    "subtema": "style",
+    "arquivo": "self_care.style-02.jpg",
+    "fonte": "Pexels",
+    "autor": "Maksim Goncharenok",
+    "pagina": "https://www.pexels.com/photo/a-person-wearing-a-pleated-skirt-4663319/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "moda"
+    ]
+  },
+  {
+    "id": "self_care.style-03",
+    "area": "self_care",
+    "subtema": "style",
+    "arquivo": "self_care.style-03.jpg",
+    "fonte": "Pexels",
+    "autor": "Gizem Gökce",
+    "pagina": "https://www.pexels.com/photo/fashionable-woman-holding-chic-handbag-outdoors-38270321/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "moda",
+      "bolsa"
+    ]
+  },
+  {
+    "id": "self_care.style-04",
+    "area": "self_care",
+    "subtema": "style",
+    "arquivo": "self_care.style-04.jpg",
+    "fonte": "Pexels",
+    "autor": "Arina Krasnikova",
+    "pagina": "https://www.pexels.com/photo/a-person-sitting-holding-a-stack-of-folded-knitted-fabrics-5710038/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "moda"
+    ]
+  },
+  {
+    "id": "self_care.style-05",
+    "area": "self_care",
+    "subtema": "style",
+    "arquivo": "self_care.style-05.jpg",
+    "fonte": "Pexels",
+    "autor": "Kha Ruxury",
+    "pagina": "https://www.pexels.com/photo/summer-dress-and-straw-hat-17151139/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "moda"
+    ]
+  },
+  {
+    "id": "self_care.style-06",
+    "area": "self_care",
+    "subtema": "style",
+    "arquivo": "self_care.style-06.jpg",
+    "fonte": "Pexels",
+    "autor": "Ron Lach",
+    "pagina": "https://www.pexels.com/photo/person-holding-round-gray-stone-saucer-with-jewelries-8274716/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "acessorios"
+    ]
+  },
+  {
+    "id": "self_care.style-07",
+    "area": "self_care",
+    "subtema": "style",
+    "arquivo": "self_care.style-07.jpg",
+    "fonte": "Pexels",
+    "autor": "Shuttercraftsman",
+    "pagina": "https://www.pexels.com/photo/stylish-gold-watch-on-woman-s-wrist-in-ankara-34203400/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "acessorios"
+    ]
+  },
+  {
+    "id": "self_care.style-08",
+    "area": "self_care",
+    "subtema": "style",
+    "arquivo": "self_care.style-08.jpg",
+    "fonte": "Pexels",
+    "autor": "Anastasia  Shuraeva",
+    "pagina": "https://www.pexels.com/photo/clothes-and-high-heel-shoes-inside-a-closet-5704839/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "tambem": [
+      "home.order"
+    ],
+    "assuntos": [
+      "moda"
+    ]
+  },
+  {
+    "id": "self_care.style-09",
+    "area": "self_care",
+    "subtema": "style",
+    "arquivo": "self_care.style-09.jpg",
+    "fonte": "Pexels",
+    "autor": "Alesia  Kozik",
+    "pagina": "https://www.pexels.com/photo/clear-glass-perfume-bottle-on-a-white-surface-7796497/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "perfume"
+    ]
+  },
+  {
+    "id": "self_care.style-10",
+    "area": "self_care",
+    "subtema": "style",
+    "arquivo": "self_care.style-10.jpg",
+    "fonte": "Pexels",
+    "autor": "Polina Tankilevitch",
+    "pagina": "https://www.pexels.com/photo/round-mirror-on-brown-wooden-table-7383150/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "maquiagem"
+    ]
+  },
+  {
+    "id": "self_care.ritual-01",
+    "area": "self_care",
+    "subtema": "ritual",
+    "arquivo": "self_care.ritual-01.jpg",
+    "fonte": "Pexels",
+    "autor": "Taryn Elliott",
+    "pagina": "https://www.pexels.com/photo/a-romantic-setting-in-the-bathroom-4099354/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "tambem": [
+      "health_body.rest"
+    ]
+  },
+  {
+    "id": "self_care.ritual-02",
+    "area": "self_care",
+    "subtema": "ritual",
+    "arquivo": "self_care.ritual-02.jpg",
+    "fonte": "Pexels",
+    "autor": "Bangkok Spa",
+    "pagina": "https://www.pexels.com/photo/person-holding-clear-glass-bottle-near-black-pebbles-on-a-woven-tray-10554856/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "self_care.ritual-03",
+    "area": "self_care",
+    "subtema": "ritual",
+    "arquivo": "self_care.ritual-03.jpg",
+    "fonte": "Pexels",
+    "autor": "مآمثلي آحد",
+    "pagina": "https://www.pexels.com/photo/bathrobes-hanging-on-a-wooden-rack-27135366/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "self_care.ritual-04",
+    "area": "self_care",
+    "subtema": "ritual",
+    "arquivo": "self_care.ritual-04.jpg",
+    "fonte": "Pexels",
+    "autor": "Flávia Vicentini",
+    "pagina": "https://www.pexels.com/photo/cozy-indoor-bathtub-with-lush-green-plants-32203052/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "self_care.ritual-05",
+    "area": "self_care",
+    "subtema": "ritual",
+    "arquivo": "self_care.ritual-05.jpg",
+    "fonte": "Pexels",
+    "autor": "Dasha",
+    "pagina": "https://www.pexels.com/photo/close-up-photo-of-feet-in-a-bowl-15949785/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "self_care.selflove-01",
+    "area": "self_care",
+    "subtema": "selflove",
+    "arquivo": "self_care.selflove-01.jpg",
+    "fonte": "Pexels",
+    "autor": "Ravi Kant",
+    "pagina": "https://www.pexels.com/photo/woman-holding-vibrant-bouquet-indoors-36658095/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "self_care.selflove-02",
+    "area": "self_care",
+    "subtema": "selflove",
+    "arquivo": "self_care.selflove-02.jpg",
+    "fonte": "Pexels",
+    "autor": "RAHEEM OLUWADAMILARE",
+    "pagina": "https://www.pexels.com/photo/young-woman-relaxing-at-the-beach-38373224/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "tambem": [
+      "personal_growth.confidence"
+    ]
+  },
+  {
+    "id": "self_care.selflove-03",
+    "area": "self_care",
+    "subtema": "selflove",
+    "arquivo": "self_care.selflove-03.jpg",
+    "fonte": "Pexels",
+    "autor": "Alena Shekhovtcova",
+    "pagina": "https://www.pexels.com/photo/woman-in-sweater-embracing-herself-in-bed-6996076/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "self_care.selflove-04",
+    "area": "self_care",
+    "subtema": "selflove",
+    "arquivo": "self_care.selflove-04.jpg",
+    "fonte": "Pexels",
+    "autor": "Kevin  Malik",
+    "pagina": "https://www.pexels.com/photo/hands-in-heart-shape-9017573/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "self_care.selflove-05",
+    "area": "self_care",
+    "subtema": "selflove",
+    "arquivo": "self_care.selflove-05.jpg",
+    "fonte": "Pexels",
+    "autor": "Büşra İnce",
+    "pagina": "https://www.pexels.com/photo/a-woman-in-a-hat-and-sunflower-field-27697058/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "self_care.selflove-06",
+    "area": "self_care",
+    "subtema": "selflove",
+    "arquivo": "self_care.selflove-06.jpg",
+    "fonte": "Pexels",
+    "autor": "khezez  | خزاز",
+    "pagina": "https://www.pexels.com/photo/woman-writing-journal-26664913/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "tambem": [
+      "spirituality.gratitude"
+    ],
+    "assuntos": [
+      "escrita"
+    ]
+  },
+  {
+    "id": "self_care.selflove-07",
+    "area": "self_care",
+    "subtema": "selflove",
+    "arquivo": "self_care.selflove-07.jpg",
+    "fonte": "Pexels",
+    "autor": "John Diez",
+    "pagina": "https://www.pexels.com/photo/woman-touching-shoulder-while-standing-near-mirror-7578243/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "self_care.selflove-08",
+    "area": "self_care",
+    "subtema": "selflove",
+    "arquivo": "self_care.selflove-08.jpg",
+    "fonte": "Pexels",
+    "autor": "Letícia Alvares",
+    "pagina": "https://www.pexels.com/photo/woman-arranging-yellow-flowers-in-glass-vase-32832332/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "self_care.selflove-09",
+    "area": "self_care",
+    "subtema": "selflove",
+    "arquivo": "self_care.selflove-09.jpg",
+    "fonte": "Pexels",
+    "autor": "Alena Darmel",
+    "pagina": "https://www.pexels.com/photo/a-woman-wearing-a-denim-jacket-and-a-skirt-8989565/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "finances.savings-07",
+    "area": "finances",
+    "subtema": "savings",
+    "arquivo": "finances.savings-07.jpg",
+    "fonte": "Pexels",
+    "autor": "Nataliya Vaitkevich",
+    "pagina": "https://www.pexels.com/photo/notebook-beside-a-leather-wallet-8062363/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "contas"
+    ]
+  },
+  {
+    "id": "finances.savings-08",
+    "area": "finances",
+    "subtema": "savings",
+    "arquivo": "finances.savings-08.jpg",
+    "fonte": "Pexels",
+    "autor": "kaboompics",
+    "pagina": "https://www.pexels.com/photo/a-close-up-shot-of-a-person-using-a-calculator-7680743/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "contas"
+    ]
+  },
+  {
+    "id": "finances.savings-09",
+    "area": "finances",
+    "subtema": "savings",
+    "arquivo": "finances.savings-09.jpg",
+    "fonte": "Pexels",
+    "autor": "Mikhail Nilov",
+    "pagina": "https://www.pexels.com/photo/a-person-using-a-calculator-8296966/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "contas"
+    ]
+  },
+  {
+    "id": "finances.savings-10",
+    "area": "finances",
+    "subtema": "savings",
+    "arquivo": "finances.savings-10.jpg",
+    "fonte": "Pexels",
+    "autor": "Mikhail Nilov",
+    "pagina": "https://www.pexels.com/photo/a-person-holding-black-pen-writing-on-a-white-paper-7735778/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "contas"
+    ]
+  },
+  {
+    "id": "finances.savings-11",
+    "area": "finances",
+    "subtema": "savings",
+    "arquivo": "finances.savings-11.jpg",
+    "fonte": "Pexels",
+    "autor": "Mohamed hamdi",
+    "pagina": "https://www.pexels.com/photo/a-person-using-a-calculator-16282306/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "contas"
+    ]
+  },
+  {
+    "id": "finances.investing-07",
+    "area": "finances",
+    "subtema": "investing",
+    "arquivo": "finances.investing-07.jpg",
+    "fonte": "Pexels",
+    "autor": "Artem Podrez",
+    "pagina": "https://www.pexels.com/photo/person-holding-white-printer-paper-8518626/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "grafico"
+    ]
+  },
+  {
+    "id": "finances.investing-08",
+    "area": "finances",
+    "subtema": "investing",
+    "arquivo": "finances.investing-08.jpg",
+    "fonte": "Pexels",
+    "autor": "Leeloo The First",
+    "pagina": "https://www.pexels.com/photo/a-person-in-brown-coat-holding-documents-7247411/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "grafico"
+    ]
+  },
+  {
+    "id": "finances.purchases-08",
+    "area": "finances",
+    "subtema": "purchases",
+    "arquivo": "finances.purchases-08.jpg",
+    "fonte": "Pexels",
+    "autor": "kaboompics",
+    "pagina": "https://www.pexels.com/photo/phone-with-a-case-8947141/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "celular"
+    ]
+  },
+  {
+    "id": "finances.purchases-09",
+    "area": "finances",
+    "subtema": "purchases",
+    "arquivo": "finances.purchases-09.jpg",
+    "fonte": "Pexels",
+    "autor": "Luis Quintero",
+    "pagina": "https://www.pexels.com/photo/person-holding-a-smartphone-13570135/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "celular"
+    ]
+  },
+  {
+    "id": "finances.car-15",
+    "area": "finances",
+    "subtema": "car",
+    "arquivo": "finances.car-15.jpg",
+    "fonte": "Pexels",
+    "autor": "Daniel Dolidze",
+    "pagina": "https://www.pexels.com/photo/motorcyclist-on-empty-road-during-sunset-29837591/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "moto"
+    ]
+  },
+  {
+    "id": "finances.car-16",
+    "area": "finances",
+    "subtema": "car",
+    "arquivo": "finances.car-16.jpg",
+    "fonte": "Pexels",
+    "autor": "Rick Welter",
+    "pagina": "https://www.pexels.com/photo/vintage-motorcycle-handlebar-close-up-with-bokeh-36680613/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "moto"
+    ]
+  },
+  {
+    "id": "finances.car-17",
+    "area": "finances",
+    "subtema": "car",
+    "arquivo": "finances.car-17.jpg",
+    "fonte": "Pexels",
+    "autor": "Sai Krishna Sudevan",
+    "pagina": "https://www.pexels.com/photo/close-up-of-a-helmet-lying-on-a-motorcycle-seat-17533722/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "moto"
+    ]
+  },
+  {
+    "id": "home.renovation-09",
+    "area": "home",
+    "subtema": "renovation",
+    "arquivo": "home.renovation-09.jpg",
+    "fonte": "Pexels",
+    "autor": "Anna Ansone",
+    "pagina": "https://www.pexels.com/photo/modern-minimalist-kitchen-interior-design-39917978/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "tambem": [
+      "home.own_home"
+    ],
+    "assuntos": [
+      "cozinha"
+    ]
+  },
+  {
+    "id": "home.renovation-10",
+    "area": "home",
+    "subtema": "renovation",
+    "arquivo": "home.renovation-10.jpg",
+    "fonte": "Pexels",
+    "autor": "Mateusz Pielech",
+    "pagina": "https://www.pexels.com/photo/luxury-modern-kitchen-20348123/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "cozinha"
+    ]
+  },
+  {
+    "id": "home.renovation-11",
+    "area": "home",
+    "subtema": "renovation",
+    "arquivo": "home.renovation-11.jpg",
+    "fonte": "Pexels",
+    "autor": "GStr810",
+    "pagina": "https://www.pexels.com/photo/cozy-vintage-kitchen-sink-with-dishes-by-window-33375679/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "cozinha"
+    ]
+  },
+  {
+    "id": "home.garden-07",
+    "area": "home",
+    "subtema": "garden",
+    "arquivo": "home.garden-07.jpg",
+    "fonte": "Pexels",
+    "autor": "LOUISE strømstad brinkmann",
+    "pagina": "https://www.pexels.com/photo/basil-in-pots-standing-on-a-shelf-18177222/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "plantas"
+    ]
+  },
+  {
+    "id": "home.garden-08",
+    "area": "home",
+    "subtema": "garden",
+    "arquivo": "home.garden-08.jpg",
+    "fonte": "Pexels",
+    "autor": "cottonbro studio",
+    "pagina": "https://www.pexels.com/photo/person-holding-beige-shovel-9709223/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "plantas"
+    ]
+  },
+  {
+    "id": "home.garden-09",
+    "area": "home",
+    "subtema": "garden",
+    "arquivo": "home.garden-09.jpg",
+    "fonte": "Pexels",
+    "autor": "BOB oj",
+    "pagina": "https://www.pexels.com/photo/woman-watering-plants-in-a-summer-garden-32541186/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "plantas"
+    ]
+  },
+  {
+    "id": "home.garden-10",
+    "area": "home",
+    "subtema": "garden",
+    "arquivo": "home.garden-10.jpg",
+    "fonte": "Pexels",
+    "autor": "Rov Camato",
+    "pagina": "https://www.pexels.com/photo/shallow-focus-photography-of-green-plants-1201792/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "plantas"
+    ]
+  },
+  {
+    "id": "self_care.style-11",
+    "area": "self_care",
+    "subtema": "style",
+    "arquivo": "self_care.style-11.jpg",
+    "fonte": "Pexels",
+    "autor": "Pegah Sharifi",
+    "pagina": "https://www.pexels.com/photo/make-up-brushes-on-top-of-an-eyeshadow-pallete-4774061/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "maquiagem"
+    ]
+  },
+  {
+    "id": "self_care.style-12",
+    "area": "self_care",
+    "subtema": "style",
+    "arquivo": "self_care.style-12.jpg",
+    "fonte": "Pexels",
+    "autor": "RDNE Stock project",
+    "pagina": "https://www.pexels.com/photo/woman-holding-makeup-brush-12322980/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "maquiagem"
+    ]
+  },
+  {
+    "id": "self_care.style-13",
+    "area": "self_care",
+    "subtema": "style",
+    "arquivo": "self_care.style-13.jpg",
+    "fonte": "Pexels",
+    "autor": "caffeine",
+    "pagina": "https://www.pexels.com/photo/elegant-makeup-brushes-in-transparent-holder-29512614/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "maquiagem"
+    ]
+  },
+  {
+    "id": "self_care.style-14",
+    "area": "self_care",
+    "subtema": "style",
+    "arquivo": "self_care.style-14.jpg",
+    "fonte": "Pexels",
+    "autor": "kaboompics",
+    "pagina": "https://www.pexels.com/photo/three-lipsticks-on-white-background-4889718/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "maquiagem"
+    ]
+  },
+  {
+    "id": "self_care.style-15",
+    "area": "self_care",
+    "subtema": "style",
+    "arquivo": "self_care.style-15.jpg",
+    "fonte": "Pexels",
+    "autor": "RDNE Stock project",
+    "pagina": "https://www.pexels.com/photo/minimalistic-vanity-table-8581374/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "maquiagem"
+    ]
+  },
+  {
+    "id": "health_body.energy-07",
+    "area": "health_body",
+    "subtema": "energy",
+    "arquivo": "health_body.energy-07.jpg",
+    "fonte": "Pexels",
+    "autor": "Julia Zolotova",
+    "pagina": "https://www.pexels.com/photo/clear-glass-pitcher-filled-with-clear-liquid-and-slices-of-lemon-1320997/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "tambem": [
+      "health_body.food"
+    ],
+    "assuntos": [
+      "agua"
+    ]
+  },
+  {
+    "id": "health_body.energy-08",
+    "area": "health_body",
+    "subtema": "energy",
+    "arquivo": "health_body.energy-08.jpg",
+    "fonte": "Pexels",
+    "autor": "Ksenia Chernaya",
+    "pagina": "https://www.pexels.com/photo/a-person-pouring-water-in-the-glass-7299859/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "agua"
+    ]
+  },
+  {
+    "id": "health_body.energy-09",
+    "area": "health_body",
+    "subtema": "energy",
+    "arquivo": "health_body.energy-09.jpg",
+    "fonte": "Pexels",
+    "autor": "cottonbro studio",
+    "pagina": "https://www.pexels.com/photo/white-stainless-water-bottle-on-the-brown-ground-5274793/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "agua"
+    ]
+  },
+  {
+    "id": "health_body.energy-10",
+    "area": "health_body",
+    "subtema": "energy",
+    "arquivo": "health_body.energy-10.jpg",
+    "fonte": "Pexels",
+    "autor": "Vova Kras",
+    "pagina": "https://www.pexels.com/photo/crop-person-with-faceted-glass-of-water-in-hand-4324239/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "agua"
+    ]
+  },
+  {
+    "id": "health_body.movement-12",
+    "area": "health_body",
+    "subtema": "movement",
+    "arquivo": "health_body.movement-12.jpg",
+    "fonte": "Pexels",
+    "autor": "Mikhail Nilov",
+    "pagina": "https://www.pexels.com/photo/woman-wearing-a-hoodie-jacket-running-on-track-field-8454900/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "corrida"
+    ]
+  },
+  {
+    "id": "health_body.movement-13",
+    "area": "health_body",
+    "subtema": "movement",
+    "arquivo": "health_body.movement-13.jpg",
+    "fonte": "Pexels",
+    "autor": "Prateek Katyal",
+    "pagina": "https://www.pexels.com/photo/long-shadow-on-track-field-at-sunset-38207923/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "corrida"
+    ]
+  },
+  {
+    "id": "health_body.movement-14",
+    "area": "health_body",
+    "subtema": "movement",
+    "arquivo": "health_body.movement-14.jpg",
+    "fonte": "Pexels",
+    "autor": "Maurice Engelen",
+    "pagina": "https://www.pexels.com/photo/back-view-of-a-woman-jogging-14104072/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "corrida"
+    ]
+  },
+  {
+    "id": "health_body.movement-15",
+    "area": "health_body",
+    "subtema": "movement",
+    "arquivo": "health_body.movement-15.jpg",
+    "fonte": "Pexels",
+    "autor": "Alin Serban",
+    "pagina": "https://www.pexels.com/photo/man-trail-running-through-forest-path-in-summer-32798746/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "corrida"
+    ]
+  },
+  {
+    "id": "health_body.movement-16",
+    "area": "health_body",
+    "subtema": "movement",
+    "arquivo": "health_body.movement-16.jpg",
+    "fonte": "Pexels",
+    "autor": "Kindel Media",
+    "pagina": "https://www.pexels.com/photo/drone-shot-of-a-person-swimming-in-a-pool-8688610/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "natacao"
+    ]
+  },
+  {
+    "id": "health_body.movement-17",
+    "area": "health_body",
+    "subtema": "movement",
+    "arquivo": "health_body.movement-17.jpg",
+    "fonte": "Pexels",
+    "autor": "Thamyres Silva",
+    "pagina": "https://www.pexels.com/photo/swimmer-in-lake-20523203/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "natacao"
+    ]
+  },
+  {
+    "id": "health_body.movement-18",
+    "area": "health_body",
+    "subtema": "movement",
+    "arquivo": "health_body.movement-18.jpg",
+    "fonte": "Pexels",
+    "autor": "Ellie Burgin",
+    "pagina": "https://www.pexels.com/photo/close-up-of-wet-swimming-goggles-on-sandy-beach-29266554/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "natacao"
+    ]
+  },
+  {
+    "id": "health_body.movement-19",
+    "area": "health_body",
+    "subtema": "movement",
+    "arquivo": "health_body.movement-19.jpg",
+    "fonte": "Pexels",
+    "autor": "Abdul Rafay",
+    "pagina": "https://www.pexels.com/photo/cyclist-riding-through-green-park-pathway-40631275/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "tambem": [
+      "leisure.outdoors"
+    ],
+    "assuntos": [
+      "bicicleta"
+    ]
+  },
+  {
+    "id": "health_body.movement-20",
+    "area": "health_body",
+    "subtema": "movement",
+    "arquivo": "health_body.movement-20.jpg",
+    "fonte": "Pexels",
+    "autor": "Ilkin Abdullaev",
+    "pagina": "https://www.pexels.com/photo/bicycle-handle-bar-in-close-up-shot-14161833/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "bicicleta"
+    ]
+  },
+  {
+    "id": "health_body.movement-21",
+    "area": "health_body",
+    "subtema": "movement",
+    "arquivo": "health_body.movement-21.jpg",
+    "fonte": "Pexels",
+    "autor": "Han",
+    "pagina": "https://www.pexels.com/photo/aerial-view-of-empty-outdoor-tennis-court-31128424/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "tenis"
+    ]
+  },
+  {
+    "id": "health_body.movement-22",
+    "area": "health_body",
+    "subtema": "movement",
+    "arquivo": "health_body.movement-22.jpg",
+    "fonte": "Pexels",
+    "autor": "George Elizabeth",
+    "pagina": "https://www.pexels.com/photo/pair-of-tennis-rackets-with-tennis-balls-on-court-32201684/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "tenis"
+    ]
+  },
+  {
+    "id": "health_body.movement-23",
+    "area": "health_body",
+    "subtema": "movement",
+    "arquivo": "health_body.movement-23.jpg",
+    "fonte": "Pexels",
+    "autor": "Daniil Kondrashin",
+    "pagina": "https://www.pexels.com/photo/sunset-sunlight-over-goal-on-football-pitch-17580155/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "futebol"
+    ]
+  },
+  {
+    "id": "health_body.movement-24",
+    "area": "health_body",
+    "subtema": "movement",
+    "arquivo": "health_body.movement-24.jpg",
+    "fonte": "Pexels",
+    "autor": "Olumide Adekunle",
+    "pagina": "https://www.pexels.com/photo/soccer-player-s-foot-on-ball-in-grass-field-38468661/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "futebol"
+    ]
+  },
+  {
+    "id": "health_body.movement-25",
+    "area": "health_body",
+    "subtema": "movement",
+    "arquivo": "health_body.movement-25.jpg",
+    "fonte": "Pexels",
+    "autor": "Gabriel Dalton",
+    "pagina": "https://www.pexels.com/photo/a-silhouette-of-women-playing-beach-volleyball-during-the-golden-hour-13673444/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "volei"
+    ]
+  },
+  {
+    "id": "health_body.movement-26",
+    "area": "health_body",
+    "subtema": "movement",
+    "arquivo": "health_body.movement-26.jpg",
+    "fonte": "Pexels",
+    "autor": "Critical Smith",
+    "pagina": "https://www.pexels.com/photo/indoor-volleyball-on-a-court-line-32602955/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "volei"
+    ]
+  },
+  {
+    "id": "leisure.outdoors-07",
+    "area": "leisure",
+    "subtema": "outdoors",
+    "arquivo": "leisure.outdoors-07.jpg",
+    "fonte": "Pexels",
+    "autor": "Shubham Mahitkar",
+    "pagina": "https://www.pexels.com/photo/person-inside-green-tent-5076002/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "tambem": [
+      "travel.adventure"
+    ],
+    "assuntos": [
+      "acampar"
+    ]
+  },
+  {
+    "id": "leisure.outdoors-08",
+    "area": "leisure",
+    "subtema": "outdoors",
+    "arquivo": "leisure.outdoors-08.jpg",
+    "fonte": "Pexels",
+    "autor": "Shreyas Sane",
+    "pagina": "https://www.pexels.com/photo/camping-tents-under-a-starry-sky-7823014/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "tambem": [
+      "travel.adventure"
+    ],
+    "assuntos": [
+      "acampar"
+    ]
+  },
+  {
+    "id": "leisure.outdoors-09",
+    "area": "leisure",
+    "subtema": "outdoors",
+    "arquivo": "leisure.outdoors-09.jpg",
+    "fonte": "Pexels",
+    "autor": "Daka",
+    "pagina": "https://www.pexels.com/photo/serene-camping-scene-in-sile-forest-38653337/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "tambem": [
+      "travel.adventure"
+    ],
+    "assuntos": [
+      "acampar"
+    ]
+  },
+  {
+    "id": "leisure.outdoors-10",
+    "area": "leisure",
+    "subtema": "outdoors",
+    "arquivo": "leisure.outdoors-10.jpg",
+    "fonte": "Pexels",
+    "autor": "Life Folk",
+    "pagina": "https://www.pexels.com/photo/bonfire-burning-in-night-11633821/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "acampar"
+    ]
+  },
+  {
+    "id": "personal_growth.skills-12",
+    "area": "personal_growth",
+    "subtema": "skills",
+    "arquivo": "personal_growth.skills-12.jpg",
+    "fonte": "Pexels",
+    "autor": "Jueon Kim 김주언",
+    "pagina": "https://www.pexels.com/photo/wooden-chess-pieces-on-checkered-board-focus-37303761/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "xadrez"
+    ]
+  },
+  {
+    "id": "personal_growth.skills-13",
+    "area": "personal_growth",
+    "subtema": "skills",
+    "arquivo": "personal_growth.skills-13.jpg",
+    "fonte": "Pexels",
+    "autor": "Lom Doudou",
+    "pagina": "https://www.pexels.com/photo/close-up-of-hand-playing-chess-with-pawn-move-31043676/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "xadrez"
+    ]
+  },
+  {
+    "id": "personal_growth.skills-14",
+    "area": "personal_growth",
+    "subtema": "skills",
+    "arquivo": "personal_growth.skills-14.jpg",
+    "fonte": "Pexels",
+    "autor": "Teona Swift",
+    "pagina": "https://www.pexels.com/photo/thread-bobbins-with-scissors-and-needles-placed-on-table-in-atelier-6850731/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "costura"
+    ]
+  },
+  {
+    "id": "personal_growth.skills-15",
+    "area": "personal_growth",
+    "subtema": "skills",
+    "arquivo": "personal_growth.skills-15.jpg",
+    "fonte": "Pexels",
+    "autor": "Anna Shvets",
+    "pagina": "https://www.pexels.com/photo/man-cutting-out-a-circle-from-fabric-5830644/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "costura"
+    ]
+  },
+  {
+    "id": "leisure.creativity-11",
+    "area": "leisure",
+    "subtema": "creativity",
+    "arquivo": "leisure.creativity-11.jpg",
+    "fonte": "Pexels",
+    "autor": "Dilara Hazıroğlu",
+    "pagina": "https://www.pexels.com/photo/cozy-yarn-and-knitting-needles-in-woven-basket-29928815/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "croche"
+    ]
+  },
+  {
+    "id": "leisure.creativity-12",
+    "area": "leisure",
+    "subtema": "creativity",
+    "arquivo": "leisure.creativity-12.jpg",
+    "fonte": "Pexels",
+    "autor": "Rahime Gül",
+    "pagina": "https://www.pexels.com/photo/close-up-of-hand-crocheting-colorful-yarn-squares-29889874/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "croche"
+    ]
+  },
+  {
+    "id": "career.stage-07",
+    "area": "career",
+    "subtema": "stage",
+    "arquivo": "career.stage-07.jpg",
+    "fonte": "Pexels",
+    "autor": "Robin Godefridi",
+    "pagina": "https://www.pexels.com/photo/solo-performer-on-stage-under-spotlight-37260262/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "palco"
+    ]
+  },
+  {
+    "id": "career.stage-08",
+    "area": "career",
+    "subtema": "stage",
+    "arquivo": "career.stage-08.jpg",
+    "fonte": "Pexels",
+    "autor": "Caleb Oquendo",
+    "pagina": "https://www.pexels.com/photo/shallow-focus-photo-of-camera-man-in-red-jacket-3143850/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "palco"
+    ]
+  },
+  {
+    "id": "career.stage-09",
+    "area": "career",
+    "subtema": "stage",
+    "arquivo": "career.stage-09.jpg",
+    "fonte": "Pexels",
+    "autor": "Caleb Oquendo",
+    "pagina": "https://www.pexels.com/photo/a-crowd-of-people-attending-an-event-13169914/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "palco",
+      "show"
+    ]
+  },
+  {
+    "id": "leisure.fun-09",
+    "area": "leisure",
+    "subtema": "fun",
+    "arquivo": "leisure.fun-09.jpg",
+    "fonte": "Pexels",
+    "autor": "Ron Lach",
+    "pagina": "https://www.pexels.com/photo/person-holding-a-bucket-of-popcorn-8590230/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "cinema"
+    ]
+  },
+  {
+    "id": "leisure.fun-10",
+    "area": "leisure",
+    "subtema": "fun",
+    "arquivo": "leisure.fun-10.jpg",
+    "fonte": "Pexels",
+    "autor": "DS stories",
+    "pagina": "https://www.pexels.com/photo/video-cassettes-and-clapper-on-white-studio-background-9227661/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "cinema"
+    ]
+  },
+  {
+    "id": "leisure.fun-11",
+    "area": "leisure",
+    "subtema": "fun",
+    "arquivo": "leisure.fun-11.jpg",
+    "fonte": "Pexels",
+    "autor": "UMUT   🆁🅰🆆",
+    "pagina": "https://www.pexels.com/photo/vintage-analogue-camera-17397812/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "cinema"
+    ]
+  },
+  {
+    "id": "leisure.dance-07",
+    "area": "leisure",
+    "subtema": "dance",
+    "arquivo": "leisure.dance-07.jpg",
+    "fonte": "Pexels",
+    "autor": "Alexander Mass",
+    "pagina": "https://www.pexels.com/photo/close-up-of-couple-dancing-indoors-33941931/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "leisure.dance-08",
+    "area": "leisure",
+    "subtema": "dance",
+    "arquivo": "leisure.dance-08.jpg",
+    "fonte": "Pexels",
+    "autor": "YI REN",
+    "pagina": "https://www.pexels.com/photo/photo-of-woman-wearing-red-dress-14863034/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "leisure.dance-09",
+    "area": "leisure",
+    "subtema": "dance",
+    "arquivo": "leisure.dance-09.jpg",
+    "fonte": "Pexels",
+    "autor": "Vincent Pelletier",
+    "pagina": "https://www.pexels.com/photo/man-and-woman-dancing-in-middle-of-alleyway-1709920/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)"
+  },
+  {
+    "id": "studies.course-05",
+    "area": "studies",
+    "subtema": "course",
+    "arquivo": "studies.course-05.jpg",
+    "fonte": "Pexels",
+    "autor": "Thirdman",
+    "pagina": "https://www.pexels.com/photo/a-person-holding-a-stethoscope-5327579/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "medicina"
+    ]
+  },
+  {
+    "id": "studies.course-06",
+    "area": "studies",
+    "subtema": "course",
+    "arquivo": "studies.course-06.jpg",
+    "fonte": "Pexels",
+    "autor": "Ivan S",
+    "pagina": "https://www.pexels.com/photo/a-doctor-typing-on-laptop-4989171/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "medicina"
+    ]
+  },
+  {
+    "id": "studies.course-07",
+    "area": "studies",
+    "subtema": "course",
+    "arquivo": "studies.course-07.jpg",
+    "fonte": "Pexels",
+    "autor": "Ali",
+    "pagina": "https://www.pexels.com/photo/close-up-of-stethoscope-on-white-coat-in-hospital-setting-33474165/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "medicina"
+    ]
+  },
+  {
+    "id": "health_body.gym-10",
+    "area": "health_body",
+    "subtema": "gym",
+    "arquivo": "health_body.gym-10.jpg",
+    "fonte": "Pexels",
+    "autor": "Muhammad Shamaoon Malik",
+    "pagina": "https://www.pexels.com/photo/close-up-of-hand-wrapping-boxing-tape-35331039/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "luta"
+    ]
+  },
+  {
+    "id": "health_body.gym-11",
+    "area": "health_body",
+    "subtema": "gym",
+    "arquivo": "health_body.gym-11.jpg",
+    "fonte": "Pexels",
+    "autor": "RDNE Stock project",
+    "pagina": "https://www.pexels.com/photo/punching-bags-at-the-gym-8612522/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "luta"
+    ]
+  },
+  {
+    "id": "health_body.movement-27",
+    "area": "health_body",
+    "subtema": "movement",
+    "arquivo": "health_body.movement-27.jpg",
+    "fonte": "Pexels",
+    "autor": "𝓢𝓱𝓪𝓷𝓮 𝓦𝓮𝓼𝓽 ™",
+    "pagina": "https://www.pexels.com/photo/outdoor-basketball-hoop-under-blue-sky-30944087/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "basquete"
+    ]
+  },
+  {
+    "id": "health_body.movement-28",
+    "area": "health_body",
+    "subtema": "movement",
+    "arquivo": "health_body.movement-28.jpg",
+    "fonte": "Pexels",
+    "autor": "Sera",
+    "pagina": "https://www.pexels.com/photo/streetball-ball-placed-on-ground-in-park-4192454/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "basquete"
+    ]
+  },
+  {
+    "id": "health_body.movement-29",
+    "area": "health_body",
+    "subtema": "movement",
+    "arquivo": "health_body.movement-29.jpg",
+    "fonte": "Pexels",
+    "autor": "ROMAN ODINTSOV",
+    "pagina": "https://www.pexels.com/photo/person-holding-a-tennis-racket-and-a-tennis-ball-8542682/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "tenis"
+    ]
+  },
+  {
+    "id": "health_body.movement-30",
+    "area": "health_body",
+    "subtema": "movement",
+    "arquivo": "health_body.movement-30.jpg",
+    "fonte": "Pexels",
+    "autor": "Pranav Sankar s",
+    "pagina": "https://www.pexels.com/photo/dirty-soccer-ball-on-lawn-16793971/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "futebol"
+    ]
+  },
+  {
+    "id": "self_care.skincare-08",
+    "area": "self_care",
+    "subtema": "skincare",
+    "arquivo": "self_care.skincare-08.jpg",
+    "fonte": "Pexels",
+    "autor": "cottonbro studio",
+    "pagina": "https://www.pexels.com/photo/brown-toothbrush-3737579/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "dentes"
+    ]
+  },
+  {
+    "id": "self_care.skincare-09",
+    "area": "self_care",
+    "subtema": "skincare",
+    "arquivo": "self_care.skincare-09.jpg",
+    "fonte": "Pexels",
+    "autor": "Pietro Jeng",
+    "pagina": "https://www.pexels.com/photo/two-white-toothbrush-inside-the-white-ceramic-cup-65055/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "dentes"
+    ]
+  },
+  {
+    "id": "travel.beach-07",
+    "area": "travel",
+    "subtema": "beach",
+    "arquivo": "travel.beach-07.jpg",
+    "fonte": "Pexels",
+    "autor": "Vinícius Vieira ft",
+    "pagina": "https://www.pexels.com/photo/ocean-view-from-cruise-ship-deck-29863939/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "cruzeiro"
+    ]
+  },
+  {
+    "id": "travel.beach-08",
+    "area": "travel",
+    "subtema": "beach",
+    "arquivo": "travel.beach-08.jpg",
+    "fonte": "Pexels",
+    "autor": "Max Avans",
+    "pagina": "https://www.pexels.com/photo/ship-in-the-ocean-5072396/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "cruzeiro"
+    ]
+  },
+  {
+    "id": "finances.purchases-10",
+    "area": "finances",
+    "subtema": "purchases",
+    "arquivo": "finances.purchases-10.jpg",
+    "fonte": "Pexels",
+    "autor": "Vie Studio",
+    "pagina": "https://www.pexels.com/photo/black-mobile-phone-on-white-wooden-table-8148741/",
+    "licenca": "Free to use (Pexels License, pexels.com/license)",
+    "assuntos": [
+      "celular"
+    ]
   }
 ]

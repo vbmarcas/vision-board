@@ -35,6 +35,8 @@ public struct AppSettings: Codable, Sendable, Equatable {
     /// "Guardar também as minhas fotos" (rodada 9): com a conta, as cópias das fotos dela vão para o iCloud dela. Desligar
     /// deixa só as metas e os murais (para quem está com o iCloud cheio). Sem conta, não faz nada.
     public var accountPhotos: Bool
+    /// O lembrete da revisão da semana (rodada 10): no dia escolhido, às 19h. Padrão: ligado, para quem recebe lembretes.
+    public var reviewReminder: Bool
 
     public init(aiConsent: Bool = false, installationID: UUID = UUID(), onboardingDone: Bool = false,
                 notifications: NotificationSettings = .default, iCloudSync: Bool = false,
@@ -42,7 +44,7 @@ public struct AppSettings: Codable, Sendable, Equatable {
                 lastReviewWeek: Int? = nil, boardPhotos: BoardPhotoChoice = .mixed,
                 areaFixVersion: Int = 0, rotateOnlyFavorites: Bool = false, photoEngineVersion: Int = 0,
                 onboarding: OnboardingProgress? = nil, faithImages: Bool? = nil, yearAreas: [LifeArea] = [],
-                accountPhotos: Bool = true) {
+                accountPhotos: Bool = true, reviewReminder: Bool = true) {
         self.aiConsent = aiConsent
         self.installationID = installationID
         self.onboardingDone = onboardingDone
@@ -59,12 +61,13 @@ public struct AppSettings: Codable, Sendable, Equatable {
         self.faithImages = faithImages
         self.yearAreas = yearAreas
         self.accountPhotos = accountPhotos
+        self.reviewReminder = reviewReminder
     }
 
     private enum CodingKeys: String, CodingKey {
         case aiConsent, installationID, onboardingDone, notifications, iCloudSync, lastKnownSubscription
         case reviewWeekday, lastReviewWeek, boardPhotos, areaFixVersion, rotateOnlyFavorites, photoEngineVersion
-        case onboarding, faithImages, yearAreas, accountPhotos
+        case onboarding, faithImages, yearAreas, accountPhotos, reviewReminder
     }
 
     /// Campo ausente (dado antigo) usa o padrão. Sem id salvo, cria um novo.
@@ -86,7 +89,8 @@ public struct AppSettings: Codable, Sendable, Equatable {
             onboarding: try? c.decodeIfPresent(OnboardingProgress.self, forKey: .onboarding),
             faithImages: try? c.decodeIfPresent(Bool.self, forKey: .faithImages),
             yearAreas: (try? c.decodeIfPresent([LifeArea].self, forKey: .yearAreas)) ?? [],
-            accountPhotos: (try? c.decodeIfPresent(Bool.self, forKey: .accountPhotos)) ?? true
+            accountPhotos: (try? c.decodeIfPresent(Bool.self, forKey: .accountPhotos)) ?? true,
+            reviewReminder: (try? c.decodeIfPresent(Bool.self, forKey: .reviewReminder)) ?? true
         )
     }
 }

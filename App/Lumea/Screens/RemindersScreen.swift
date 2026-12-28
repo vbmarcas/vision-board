@@ -1,8 +1,7 @@
 import SwiftUI
 import LumeaCore
 
-/// Você → Lembretes (rodada 9): ligar, desligar e escolher os horários, até 3 por dia. Antes a linha só pedia a permissão; quem
-/// já tinha lembretes tocava nela e nada acontecia.
+/// Você → Lembretes (rodadas 9 e 10): ligar, desligar e escolher os horários, até 3 por dia, e o dia da revisão da semana.
 struct RemindersView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
@@ -21,11 +20,12 @@ struct RemindersView: View {
                 GlassCircleButton(systemImage: "xmark", label: "Fechar", plain: true) { dismiss() }
             }
             .padding(.top, 10)
-            ScreenHeading(title: "Lembretes", subtitle: "Um aviso com o mural e o passo do dia, na hora que você escolher.", size: 30)
+            ScreenHeading(title: "Lembretes", subtitle: "Um aviso com o passo do dia, na hora que você escolher.", size: 30)
             ScrollView(showsIndicators: false) {
                 VStack(spacing: 14) {
                     if model.remindersRefused { refused } else { onOff }
                     if isOn { hours }
+                    if model.canReview { review }
                 }
                 .padding(.top, 20)
                 .padding(.bottom, 24)
@@ -103,10 +103,48 @@ struct RemindersView: View {
         .card()
     }
 
+    /// A revisão da semana: em que dia ela aparece em Hoje e se o iPhone avisa.
+    private var review: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            HStack {
+                Text("Revisão da semana").font(Typo.sans(15.5, .medium)).foregroundStyle(Palette.ink)
+                Spacer(minLength: 8)
+                Picker(selection: Binding(get: { model.reviewWeekday }, set: { model.setReviewWeekday($0) })) {
+                    // Ordem da semana de segunda a domingo; o domingo é o padrão.
+                    ForEach([2, 3, 4, 5, 6, 7, 1], id: \.self) { weekday in
+                        Text(verbatim: Formats.weekdayName(weekday, model.language).capitalized(with: Formats.locale(model.language)))
+                            .tag(weekday)
+                    }
+                } label: {
+                    Text("Dia da revisão da semana")
+                }
+                .labelsHidden()
+                .tint(Palette.accent)
+                .accessibilityIdentifier("lembretes.dia-da-revisao")
+            }
+            .frame(minHeight: 54)
+            if isOn {
+                Rectangle().fill(Palette.line).frame(height: 1)
+                Toggle(isOn: Binding(get: { model.snapshot.settings.reviewReminder }, set: { model.setReviewReminder($0) })) {
+                    Text("Avisar às \(Formats.time(ReviewReminder.time, model.language))").font(Typo.sans(15)).foregroundStyle(Palette.ink)
+                }
+                .tint(Palette.accent)
+                .frame(minHeight: 54)
+                .accessibilityIdentifier("lembretes.avisar-revisao")
+            }
+            Text("\(WeeklyReview.minutes) minutos para ver o que deu certo e o que ajustar. Aparece em Hoje nesse dia.")
+                .font(Typo.sans(13)).foregroundStyle(Palette.muted)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.bottom, 14)
+        }
+        .padding(.horizontal, 16)
+        .card()
+    }
+
     /// Recusados no aviso do iPhone: só os Ajustes ligam de novo.
     private var refused: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Sem lembretes, tudo bem: seu mural do dia continua te esperando na aba Murais. Se quiser avisos depois, ligue nos Ajustes do iPhone.")
+            Text("Sem lembretes, tudo bem: seu mural do dia continua te esperando em Hoje. Se quiser avisos depois, ligue nos Ajustes do iPhone.")
                 .font(Typo.sans(14)).foregroundStyle(Palette.muted)
                 .fixedSize(horizontal: false, vertical: true)
             Button {

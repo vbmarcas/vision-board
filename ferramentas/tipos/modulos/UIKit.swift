@@ -7,8 +7,13 @@ public final class CGImage: @unchecked Sendable { public var width: Int { 0 }; p
 public struct Selector { public init(_ s: String) {} }
 public struct UIEdgeInsets { public var top = 0.0, left = 0.0, bottom = 0.0, right = 0.0 }
 @preconcurrency @MainActor open class UIResponder: NSObject { public override nonisolated init() {} ; open func resignFirstResponder() -> Bool { true } }
+public class UIColor: @unchecked Sendable { public init() {} }
 public class UIImage: @unchecked Sendable {
+    public enum RenderingMode: Int, Sendable { case automatic, alwaysOriginal, alwaysTemplate }
+    public init() {}
     public init(cgImage: CGImage) {}
+    public init?(systemName name: String) {}
+    public func withTintColor(_ color: UIColor, renderingMode: RenderingMode) -> UIImage { self }
     public init?(data: Data) {}
     public init?(contentsOfFile path: String) {}
     public var size: CGSize { .zero }

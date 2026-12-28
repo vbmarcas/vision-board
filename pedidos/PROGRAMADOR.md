@@ -5,6 +5,8 @@ Este arquivo é a verdade do momento.
 - Releia este arquivo antes de começar cada item, antes de cada commit e antes de relatar.
 - Se uma mensagem antiga divergir deste arquivo, vale este arquivo.
 
+> **29/12/2026: nada em aberto aqui.** As rodadas 8a, 8b, 9 e 10 foram feitas pelo Gerente (decisões 53 a 56) e já estão na `main`. O texto abaixo é o histórico: não comece nenhum item dele. Antes de mexer no app, leia as decisões 53 a 56.
+
 Atualizado: 21/12/2026, noite. **Rodada 7c: os achados dela no 1º teste do onboarding novo no iPhone (decisão 50).** Valem a 36, a 45, a 46, a 48 e a 49.
 
 ## Contexto

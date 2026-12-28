@@ -30,16 +30,14 @@ struct RootView: View {
     }
 }
 
-/// As 4 abas com a barra de vidro flutuando por cima. O app abre em Metas (decisão 38).
+/// As 4 abas com a barra de vidro flutuando por cima. O app abre em Hoje (decisão 56; antes, em Metas).
 struct MainView: View {
     @Environment(AppModel.self) private var model
     @State private var tab: AppTab
-    private let sheetGoal: Goal?
     private let scrollToEnd: Bool
 
-    init(tab: AppTab = .goals, sheetGoal: Goal? = nil, scrollToEnd: Bool = false) {
+    init(tab: AppTab = .today, scrollToEnd: Bool = false) {
         _tab = State(initialValue: tab)
-        self.sheetGoal = sheetGoal
         self.scrollToEnd = scrollToEnd
     }
 
@@ -47,7 +45,8 @@ struct MainView: View {
         ZStack(alignment: .bottom) {
             Group {
                 switch tab {
-                case .goals: GoalsView(sheetGoal: sheetGoal, scrollToEnd: scrollToEnd)
+                case .today: TodayView(scrollToEnd: scrollToEnd)
+                case .goals: GoalsView(scrollToEnd: scrollToEnd)
                 case .boards: MuraisView(scrollToEnd: scrollToEnd)
                 case .listen: ListenView()
                 case .you: YouView()
@@ -64,7 +63,7 @@ struct MainView: View {
         .background(Palette.background.ignoresSafeArea())
         .keyboardOKBar()
         // Rodada 8b (decisão 54): o guia das fotos não abre mais sozinho aqui. O onboarding já pergunta, uma vez só; quem
-        // ficou com as fotos do Lumea acha o guia em Você e em Suas fotos.
+        // ficou com as fotos do Lumea acha o guia em Você, em Suas fotos.
     }
 
     private func takeRequestedTab() {
@@ -87,14 +86,19 @@ struct DemoScreenView: View {
         case .photosAccess: PermissionPrimer(kind: .photos, onContinue: {})  // botoes.py: só a foto 07
         case .reminder: PermissionPrimer(kind: .notifications, onContinue: {})  // botoes.py: só a foto 08
         case .boards: MainView(tab: .boards)
+        case .day: MainView(tab: .today)
+        case .dayEnd: MainView(tab: .today, scrollToEnd: true)
         case .boardOpen:
-            if let board = model.todayBoard { BoardFullView(board: board) }
+            if let board = model.todayBoard { BoardViewer(BoardsToView(boards: model.boards(.all), start: board.id)) }
+        case .boardEdit:
+            if let board = model.todayBoard { BoardEditView(boardID: board.id) }
         case .goals: MainView(tab: .goals)
         case .goalsEnd: MainView(tab: .goals, scrollToEnd: true)
         case .goalDetail: GoalDetailView(goalID: DemoContent.japanGoalID)
-        case .newGoalSheet:
-            MainView(tab: .goals, sheetGoal: Goal(id: DemoContent.runGoalID, area: .healthAndBody,
-                                                 text: String(localized: "Correr 5 km"), priorityRank: 4))
+        case .generateSheet:
+            MainView(tab: .boards).sheet(isPresented: .constant(true)) {
+                GenerateBoardsSheet(areas: model.myYearAreas, onDone: { _ in }).environment(model)
+            }
         case .boardsEnd: MainView(tab: .boards, scrollToEnd: true)
         case .lockGuide: LockGuideView()
         case .shortcutGuide: ShortcutGuideSheet().background(Palette.background.ignoresSafeArea())
@@ -107,7 +111,10 @@ struct DemoScreenView: View {
         case .lockScreen: LockScreenPreview()
         case .lockWidgets: LockWidgetsPreview()
         case .lockWidgetsHidden: LockWidgetsPreview(hidden: true)
-        case .newGoalForm: NewGoalFlow(start: .plan, onSaved: { _ in }, onClose: {}) // botoes.py: só a foto 22
+        case .newGoalForm: NewGoalFlow(start: .plan, onOpenGoal: { _ in }, onClose: {}) // botoes.py: só a foto 22
+        case .newGoalReady: NewGoalFlow(start: .ready, onOpenGoal: { _ in }, onClose: {}) // botoes.py: só a foto 22
+        case .goalEdit:
+            if let goal = model.goal(DemoContent.trainGoalID) { EditGoalView(goal: goal) }
         case .review: WeeklyReviewFlow()
         case .reviewAdjust: WeeklyReviewFlow(start: .adjust, motive: "tempo")
         case .reviewDone: WeeklyReviewFlow(start: .done)
@@ -134,12 +141,12 @@ struct DemoScreenView: View {
         case .step1, .step2, .step3:
             PhotoStepsView(onImport: {}, start: screen.stepIndex ?? 0)  // botoes.py: só as fotos 35
         case .boardOpenNoAccess:
-            if let board = model.todayBoard { BoardFullView(board: board, download: .refused) }
-        case .areaHealth, .areaFinances, .areaCareer, .areaLove, .areaFamily, .areaSpirituality, .areaHome,
-             .areaTravel, .areaGrowth, .areaLeisure:
+            if let board = model.todayBoard { BoardViewer(board: board, download: .refused) }
+        case .areaHealth, .areaFinances, .areaCareer, .areaStudies, .areaLove, .areaFamily, .areaSpirituality, .areaHome,
+             .areaTravel, .areaSelfCare, .areaGrowth, .areaLeisure:
             if let area = screen.area,
                let board = DemoContent.areaBoard(area, language: model.language, catalog: model.catalog) {
-                BoardFullView(board: board)
+                BoardViewer(board: board)
             }
         }
     }

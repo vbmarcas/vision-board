@@ -67,7 +67,7 @@ struct WeeklyReviewFlow: View {
             ScreenHeading(title: "Como foi a sua semana", subtitle: "Pelo que você marcou em cada meta.")
             VStack(spacing: 12) {
                 // 8a.1, item 13: sem as concluídas e as sem hábito.
-                ForEach(WeeklyReview.goals(model.goals)) { goal in
+                ForEach(WeeklyReview.goals(model.goals, today: model.today)) { goal in
                     goalWeekCard(goal, week: WeeklyReview.week(of: goal, today: model.today))
                 }
             }
@@ -183,7 +183,7 @@ struct WeeklyReviewFlow: View {
 
     /// Metas com hábito diário ou semanal (o mensal de valor fica como está).
     private var reviewable: [(goal: Goal, week: WeeklyReview.GoalWeek)] {
-        WeeklyReview.goals(model.goals)
+        WeeklyReview.goals(model.goals, today: model.today)
             .map { (goal: $0, week: WeeklyReview.week(of: $0, today: model.today)) }
             .filter { !$0.week.adjustable.isEmpty }
     }
@@ -328,11 +328,9 @@ struct WeeklyReviewFlow: View {
                           alignment: .center)
                 .padding(.top, 20)
         } bottom: {
-            // A revisão abre em Metas desde a decisão 38, então o fim volta para lá (rodada 4f).
-            WideButton(title: "Voltar às metas") {
-                model.requestedTab = .goals
-                dismiss()
-            }
+            // Ela abre de Hoje ou de Metas: o fim só fecha e deixa a pessoa onde estava (rodada 10).
+            WideButton(title: "Pronto") { dismiss() }
+                .accessibilityIdentifier("revisao.pronto")
         }
     }
 }

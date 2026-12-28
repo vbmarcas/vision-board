@@ -16,7 +16,7 @@
         "peso": 2
       },
       {
-        "id": "personal_growth.skills",
+        "id": "spirituality.calm",
         "peso": 1
       }
     ],
@@ -655,7 +655,7 @@
           "peso": 3
         },
         {
-          "id": "love.selflove",
+          "id": "self_care.selflove",
           "peso": 1
         },
         {
@@ -829,7 +829,8 @@
           "give up",
           "break the habit",
           "bad habit",
-          "impulse"
+          "impulse",
+          "biting my nails"
         ]
       },
       "subtemas": [

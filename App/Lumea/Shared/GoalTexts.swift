@@ -3,25 +3,28 @@ import LumeaCore
 
 /// Textos e números de uma meta, iguais no app e no widget.
 enum GoalTexts {
-    /// Progresso mostrado: o do total guardado quando existe, senão o do período, senão o das ações.
-    static func progress(_ goal: Goal, today: DayKey) -> Double? {
-        if let money = goal.plan.recurringActions.first(where: { $0.progress != nil }) { return money.progress }
-        if let habit = goal.plan.recurringActions.first {
-            return min(1, Double(habit.count(inPeriodOf: today)) / Double(habit.timesPerPeriod))
+    /// O caminho da meta ("35%"), a mesma conta em Metas, no widget e na tela de bloqueio (rodada 10, `GoalProgress`).
+    static func progress(_ goal: Goal, today: DayKey) -> Double? { GoalProgress.overall(goal, today: today) }
+
+    static func percent(_ goal: Goal, today: DayKey) -> Int { GoalProgress.percent(goal, today: today) }
+
+    /// A linha de cima de um passo em Hoje (rodada 10): o "Quando?" ou, sem ele, o nome curto da meta; depois, o que já foi feito
+    /// no período. "Depois do café", "Ao chegar em casa · 2 de 3 nesta semana", "Japão · R$ 3.500 de R$ 9.000".
+    static func line(for step: GoalAgenda.Step, goal: Goal?, today: DayKey, language: AILanguage) -> String {
+        let name = goal?.shortName(language) ?? ""
+        switch step.kind {
+        case .oneTime:
+            // O atrasado diz desde quando, sem cobrar.
+            guard let date = step.date, date < today, !step.isDone else { return name }
+            return [name, String(localized: "desde \(Formats.dayMonth(date, language))")].filter { !$0.isEmpty }.joined(separator: " · ")
+        case .recurring:
+            var parts = [step.when?.label(language) ?? name]
+            if let action = goal?.plan.recurringActions.first(where: { $0.id == step.id }),
+               action.timesPerPeriod > 1 || action.targetTotal != nil {
+                parts.append(detail(for: action, today: today, language: language))
+            }
+            return parts.filter { !$0.isEmpty }.joined(separator: " · ")
         }
-        return goal.progress
-    }
-
-    static func percent(_ goal: Goal, today: DayKey) -> Int {
-        Int(((progress(goal, today: today) ?? 0) * 100).rounded())
-    }
-
-    /// Linha de baixo de uma ação na aba Hoje: apelido da meta e o andamento (decisão 34).
-    /// "Japão · R$ 3.500 de R$ 9.000", "Corpo · 2 de 3 nesta semana".
-    /// Rodada 8a: com o "Quando?" na frente ("Depois do café · Inglês · todo dia").
-    static func subtitle(for action: RecurringAction, in goal: Goal, today: DayKey, language: AILanguage) -> String {
-        let when = action.when?.label(language).map { "\($0) · " } ?? ""
-        return when + "\(goal.shortName(language)) · " + detail(for: action, today: today, language: language)
     }
 
     /// Andamento de um hábito, sem o apelido.

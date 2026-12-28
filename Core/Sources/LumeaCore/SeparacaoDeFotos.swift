@@ -19,8 +19,9 @@ import Foundation
 public enum PhotoAreaEngine {
     /// Sobe quando o motor muda: as fotos já importadas passam de novo pelo motor (`AppSettings.photoEngineVersion`).
     /// 1 = só as etiquetas da Vision (rodada 6b); 2 = as camadas da rodada 7a; 3 = os assuntos da rodada 8b
-    /// (academia, carro, bebê, cachorro...) e a área Estudos nas frases do SigLIP.
-    public static let version = 3
+    /// (academia, carro, bebê, cachorro...) e a área Estudos nas frases do SigLIP; 4 = as 12 áreas da rodada 10 e as
+    /// frases acertadas pela tabela de cenas (estrada com paisagem é Viagens, notebook na mesa é Carreira...).
+    public static let version = 4
 
     /// A ordem das camadas: a primeira com certeza decide.
     public static let order: [PhotoAreaLayer] = [.text, .learned, .siglip, .vision]
@@ -101,7 +102,7 @@ public struct AreaScore: Sendable, Equatable {
 /// O que uma camada acha de uma foto: as áreas da maior para a menor nota e a regra de aceitar dela.
 public struct LayerVerdict: Sendable, Equatable {
     public var layer: PhotoAreaLayer
-    /// Da maior para a menor nota; empate pela ordem das 10 áreas.
+    /// Da maior para a menor nota; empate pela ordem das áreas.
     public var ranked: [AreaScore]
     /// Nota mínima da 1ª área.
     public var limit: Double

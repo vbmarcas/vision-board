@@ -10,7 +10,7 @@ O que mudou desde 19/12:
 Regras seguidas:
 - Sem pergunta na tela. Sem culpa. Ilustrações genéricas, sem marca e sem rostos.
 - **Nenhum texto diz o que tocar no aviso de acesso do iPhone** (diretriz 5.1.1(iv)).
-- Nomes de botão: confirmados **"Fotos Aleatórias"** (print dela) e, pelo Programador no simulador, "Nova Automação", "Hora do Dia", "Diariamente", "Executar Imediatamente". **[conferir]** em todos os outros, até a Vanessa mandar o print da tela seguinte.
+- Nomes de botão das telas 1 a 5 e A a C: **conferidos em 28/12/2026 nas páginas oficiais da Apple**, em português e em inglês (support.apple.com/pt-br/102638 e /en-us/102638). O print que faltava não é mais preciso. No caminho dos Atalhos, o Programador viu no simulador "Nova Automação", "Hora do Dia", "Diariamente" e "Executar Imediatamente"; o que ainda tem **[conferir]** só dá para ver no iPhone.
 - O app nunca diz "ativa": ele não sabe se a pessoa trocou o fundo.
 
 ## Caminho principal: Fotos Aleatórias (sem Atalhos)
@@ -32,8 +32,8 @@ Regras seguidas:
 ### Tela 2
 | | Título | Linha |
 |---|---|---|
-| PT-BR | Segure a tela de bloqueio | Com o iPhone desbloqueado, toque e segure a tela de bloqueio. [conferir] |
-| EN | Hold the Lock Screen | With your iPhone unlocked, touch and hold the Lock Screen. [conferir] |
+| PT-BR | Segure a tela de bloqueio | Com o iPhone desbloqueado, toque e segure a tela de bloqueio. |
+| EN | Hold the Lock Screen | With your iPhone unlocked, touch and hold the Lock Screen. |
 
 **Ilustração:** Tela de bloqueio genérica (hora grande, sem foto reconhecível) com um dedo apertando o centro.
 
@@ -41,23 +41,23 @@ Regras seguidas:
 | | Título | Linha |
 |---|---|---|
 | PT-BR | Escolha “Fotos Aleatórias” | Toque no “+” e escolha “Fotos Aleatórias”. |
-| EN | Choose “Photo Shuffle” | Tap “+” and choose “Photo Shuffle”. [conferir o nome em inglês] |
+| EN | Choose “Photo Shuffle” | Tap “+” and choose “Photo Shuffle”. |
 
 **Ilustração:** Galeria de fundos genérica com um “+” destacado e um cartão “Fotos Aleatórias” com 4 miniaturas.
 
 ### Tela 4
 | | Título | Linha |
 |---|---|---|
-| PT-BR | Escolha o álbum Lumea | Em álbuns, escolha “Lumea”. Seus murais entram aqui. [conferir] |
-| EN | Pick the Lumea album | Under albums, choose “Lumea”. Your boards come in here. [conferir] |
+| PT-BR | Escolha o álbum Lumea | Escolha “Lumea” na lista de álbuns. Seus murais entram aqui. |
+| EN | Pick the Lumea album | Choose “Lumea” from the list of albums. Your boards come in here. |
 
 **Ilustração:** Lista de álbuns genérica com um álbum chamado “Lumea” marcado e um visto ao lado.
 
 ### Tela 5
 | | Título | Linha |
 |---|---|---|
-| PT-BR | Troca todo dia | Em “Frequência”, escolha “Diariamente” e toque em “Adicionar”. [conferir] |
-| EN | Changes every day | Under “Frequency”, choose “Daily” and tap “Add”. [conferir] |
+| PT-BR | Troca todo dia | Escolha “Diariamente” e toque em “Usar Álbum”. |
+| EN | Changes every day | Choose “Daily” and tap “Use Album”. |
 
 **Ilustração:** Seletor com 4 opções, “Diariamente” marcada; ao lado, duas telas de bloqueio (hoje e amanhã) com fotos diferentes.
 
@@ -80,16 +80,16 @@ Para quem deixou o acesso **limitado** ou **negado**, ou quando o álbum não p�
 ### Tela B
 | | Título | Linha |
 |---|---|---|
-| PT-BR | Escolha as fotos à mão | Em “Fotos Aleatórias”, toque em “Selecionar Fotos Manualmente” e escolha seus murais. [conferir] |
-| EN | Pick the photos by hand | In “Photo Shuffle”, tap “Select Photos Manually” and choose your boards. [conferir] |
+| PT-BR | Escolha as fotos à mão | Em “Fotos Aleatórias”, toque em “Selecionar Fotos Manualmente” e escolha seus murais. |
+| EN | Pick the photos by hand | In “Photo Shuffle”, tap “Select Photos Manually” and choose your boards. |
 
 **Ilustração:** Grade de fotos com os 3 murais marcados e um contador “3 selecionadas”.
 
 ### Tela C
 | | Título | Linha |
 |---|---|---|
-| PT-BR | Troca todo dia | Em “Frequência”, escolha “Diariamente” e toque em “Adicionar”. [conferir] |
-| EN | Changes every day | Under “Frequency”, choose “Daily” and tap “Add”. [conferir] |
+| PT-BR | Troca todo dia | Nos três pontos, escolha “Diariamente”. Depois, toque em “Adicionar”. |
+| EN | Changes every day | Under the three dots, choose “Daily”. Then tap “Add”. |
 
 **Ilustração:** Igual à tela 5 do caminho principal.
 

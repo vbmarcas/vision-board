@@ -1,13 +1,14 @@
 import SwiftUI
 import LumeaCore
 
-/// As 4 abas (decisão 38): Metas · Murais · Ouvir · Você. O app abre em Metas.
+/// As abas (decisão 56): Hoje · Metas · Murais · Você, e Ouvir na 1.1. O app abre em Hoje.
 enum AppTab: String, CaseIterable, Identifiable {
-    case goals, boards, listen, you
+    case today, goals, boards, listen, you
 
     /// Aba de um link do app (`AppLink`, widget ou notificação).
     init?(link: URL) {
         switch link.host() ?? "" {
+        case AppLink.todayHost: self = .today
         case AppLink.boardsHost: self = .boards
         case AppLink.goalsHost: self = .goals
         case AppLink.youHost: self = .you
@@ -15,7 +16,7 @@ enum AppTab: String, CaseIterable, Identifiable {
         }
     }
 
-    /// Aba pelo nome guardado na notificação ("murais" / "metas").
+    /// Aba pelo nome guardado na notificação ("hoje" / "murais" / "metas").
     init?(linkName: String) {
         guard let url = URL(string: AppLink.scheme + "://" + linkName) else { return nil }
         self.init(link: url)
@@ -23,11 +24,12 @@ enum AppTab: String, CaseIterable, Identifiable {
 
     var id: String { rawValue }
 
-    /// As abas que aparecem: sem as visualizações (1.0, decisão 46), Metas · Murais · Você.
+    /// As abas que aparecem: sem as visualizações (1.0, decisão 46), Hoje · Metas · Murais · Você.
     static var visible: [AppTab] { allCases.filter { $0 != .listen || Recursos.visualizacoes } }
 
     var title: LocalizedStringKey {
         switch self {
+        case .today: "Hoje"
         case .goals: "Metas"
         case .boards: "Murais"
         case .listen: "Ouvir"
@@ -37,6 +39,7 @@ enum AppTab: String, CaseIterable, Identifiable {
 
     var icon: String {
         switch self {
+        case .today: "sun.max"
         case .goals: "target"
         case .boards: "square.grid.2x2"
         case .listen: "waveform"

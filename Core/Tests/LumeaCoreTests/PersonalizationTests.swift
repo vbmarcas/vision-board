@@ -49,7 +49,11 @@ final class LibraryFilesTests: XCTestCase {
                 problems.append("\(area.rawValue).json: falta o arquivo")
                 continue
             }
-            if file.recipes.count != 8 { problems.append("\(area.rawValue): \(file.recipes.count) receitas (são 8)") }
+            // Família tem mais 2, de amigos e de bichos (rodada 10).
+            let expected = area == .family ? 10 : 8
+            if file.recipes.count != expected {
+                problems.append("\(area.rawValue): \(file.recipes.count) receitas (são \(expected))")
+            }
             var ids = Set<String>()
             for recipe in [file.generic] + file.recipes {
                 if !ids.insert(recipe.id).inserted { problems.append("\(recipe.id): id repetido") }
@@ -497,7 +501,7 @@ final class PersonalizationRulesTests: XCTestCase {
     }
 }
 
-/// Item 21: os 40 sonhos do Redator (`sonhos_teste.json`). O motor acerta a receita em pelo menos 36.
+/// Item 21: os sonhos do Redator (`sonhos_teste.json`; 44 com as áreas da rodada 10). O motor acerta a receita em 9 de cada 10.
 final class DreamSetTests: XCTestCase {
     struct Case: Decodable {
         let sonho: String
@@ -506,7 +510,7 @@ final class DreamSetTests: XCTestCase {
         let receitaEsperada: String
     }
 
-    func testOsQuarentaSonhos() throws {
+    func testOsSonhosDoRedator() throws {
         let url = LibraryFolder.url.appendingPathComponent("sonhos_teste.json")
         guard FileManager.default.fileExists(atPath: url.path) else {
             throw XCTSkip("AVISO: conteudo/biblioteca/sonhos_teste.json ainda não existe (R5 do Redator)")
@@ -525,8 +529,8 @@ final class DreamSetTests: XCTestCase {
         }
         let hits = cases.count - misses.count
         print("SONHOS: \(hits) de \(cases.count) certos")
-        XCTAssertEqual(cases.count, 40, "o conjunto tem 40 sonhos")
-        XCTAssertGreaterThanOrEqual(hits, 36, "acertos: \(hits) de \(cases.count)\n" + misses.joined(separator: "\n"))
+        XCTAssertEqual(cases.count, 44, "o conjunto tem 44 sonhos")
+        XCTAssertGreaterThanOrEqual(hits, 40, "acertos: \(hits) de \(cases.count)\n" + misses.joined(separator: "\n"))
     }
 }
 

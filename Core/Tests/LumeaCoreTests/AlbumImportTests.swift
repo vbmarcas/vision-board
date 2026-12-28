@@ -103,18 +103,22 @@ final class PassoDeHojeTests: XCTestCase {
         XCTAssertEqual(WidgetDay.nextStep(of: goal, today: today), "Caminhar 20 min")
     }
 
-    func testSemAcaoRepetidaVemAUnicaDeDataMaisProxima() {
+    /// Só o que é para hoje (rodada 10): o passo de outro mês não é "Passo de hoje".
+    func testSemAcaoRepetidaVemAUnicaDoDia() {
         let today = DayKey(year: 2026, month: 12, day: 19)!
         var feita = RecurringAction(title: "Guardar R$ 500", frequency: .monthly)
         _ = feita.markDone(on: today)
         let goal = Goal(area: .finances, text: "Japão", priorityRank: 1,
                         plan: ActionPlan(oneTimeActions: [
-                            OneTimeAction(title: "Sem data"),
                             OneTimeAction(title: "Passaporte", date: DayKey(year: 2027, month: 2, day: 1)!),
                             OneTimeAction(title: "Pesquisar voos", date: DayKey(year: 2027, month: 1, day: 10)!),
                             OneTimeAction(title: "Já feita", date: DayKey(year: 2026, month: 12, day: 1)!, isDone: true),
                         ], recurringActions: [feita]))
-        XCTAssertEqual(WidgetDay.nextStep(of: goal, today: today), "Pesquisar voos")
+        XCTAssertNil(WidgetDay.nextStep(of: goal, today: today))
+        let day = DayKey(year: 2027, month: 1, day: 10)!
+        var january = goal
+        _ = january.plan.recurringActions[0].markDone(on: day)
+        XCTAssertEqual(WidgetDay.nextStep(of: january, today: day), "Pesquisar voos")
         XCTAssertNil(WidgetDay.nextStep(of: nil, today: today))
     }
 

@@ -914,7 +914,16 @@
           "despertar",
           "caminho",
           "alma",
-          "intuicao"
+          "intuicao",
+          "voluntari",
+          "ajudar pessoas",
+          "ajudar as pessoas",
+          "ajudar os outros",
+          "ajudar quem precisa",
+          "fazer o bem",
+          "projeto social",
+          "fazer a diferenca",
+          "doar sangue"
         ],
         "en": [
           "purpose",
@@ -932,20 +941,27 @@
           "intuition",
           "path",
           "spiritual growth",
-          "calling"
+          "calling",
+          "volunteer",
+          "help other",
+          "help people",
+          "give back",
+          "make a difference",
+          "charity",
+          "good cause"
         ]
       },
       "subtemas": [
         {
-          "id": "spirituality.meditation",
-          "peso": 2
+          "id": "spirituality.purpose",
+          "peso": 3
         },
         {
           "id": "spirituality.gratitude",
-          "peso": 2
+          "peso": 1
         },
         {
-          "id": "spirituality.nature",
+          "id": "spirituality.meditation",
           "peso": 1
         }
       ],
@@ -1081,7 +1097,17 @@
           "intencao",
           "manifestar",
           "manifestacao",
-          "lua nova"
+          "lua nova",
+          "calma",
+          "ter mais calma",
+          "ser mais calm",
+          "ficar mais calm",
+          "viver com mais calma",
+          "acalmar",
+          "emocoes",
+          "minhas emocoes",
+          "controlar as emocoes",
+          "lidar com as emocoes"
         ],
         "en": [
           "peace",
@@ -1099,17 +1125,24 @@
           "intention",
           "manifest",
           "manifesting",
-          "new moon"
+          "new moon",
+          "calm",
+          "stay calm",
+          "be calmer",
+          "feel calmer",
+          "calm my mind",
+          "emotions",
+          "my emotions"
         ]
       },
       "subtemas": [
         {
-          "id": "spirituality.meditation",
-          "peso": 2
+          "id": "spirituality.calm",
+          "peso": 3
         },
         {
-          "id": "spirituality.gratitude",
-          "peso": 2
+          "id": "spirituality.meditation",
+          "peso": 1
         },
         {
           "id": "spirituality.nature",
@@ -1638,6 +1671,178 @@
             "titulo": {
               "pt-BR": "Separar um tapete e um espaço",
               "en": "Set aside a mat and a space"
+            }
+          }
+        ]
+      },
+      {
+        "subtema": "spirituality.calm",
+        "chip": {
+          "pt-BR": "Paz e emoções",
+          "en": "Peace and emotions"
+        },
+        "passos": [
+          {
+            "tipo": "habito",
+            "frequencia": "diaria",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Respirar fundo 5 vezes antes de dormir",
+              "en": "Take 5 deep breaths before bed"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "diaria",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Dar um nome ao que estou sentindo",
+              "en": "Put a name to what I'm feeling"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "semanal",
+            "vezesPorPeriodo": 2,
+            "vezesPorNivel": [
+              1,
+              2,
+              3
+            ],
+            "titulo": {
+              "pt-BR": "Escrever 1 preocupação e deixar no papel",
+              "en": "Write down 1 worry and leave it on the page"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "semanal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              2
+            ],
+            "titulo": {
+              "pt-BR": "Fazer 20 minutos de algo que me acalma",
+              "en": "Do 20 minutes of something that calms me"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "mensal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Conversar com alguém de confiança sobre como estou",
+              "en": "Talk to someone I trust about how I'm doing"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 7,
+            "titulo": {
+              "pt-BR": "Listar 5 coisas que me acalmam",
+              "en": "List 5 things that calm me down"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 14,
+            "titulo": {
+              "pt-BR": "Escolher 1 hábito que me agita e diminuir aos poucos",
+              "en": "Pick 1 habit that winds me up and ease off it"
+            }
+          }
+        ]
+      },
+      {
+        "subtema": "spirituality.purpose",
+        "chip": {
+          "pt-BR": "Propósito",
+          "en": "Purpose"
+        },
+        "passos": [
+          {
+            "tipo": "habito",
+            "frequencia": "diaria",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Fazer 1 gentileza para alguém",
+              "en": "Do 1 kind thing for someone"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "semanal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              2
+            ],
+            "titulo": {
+              "pt-BR": "Escrever 10 minutos sobre o que importa para mim",
+              "en": "Write for 10 minutes about what matters to me"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "semanal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Dedicar 1 hora a ajudar alguém",
+              "en": "Spend 1 hour helping someone"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "mensal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Doar algo: tempo, roupa ou comida",
+              "en": "Give something: time, clothes or food"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 7,
+            "titulo": {
+              "pt-BR": "Listar 3 causas que me tocam",
+              "en": "List 3 causes I care about"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 14,
+            "titulo": {
+              "pt-BR": "Falar com 1 projeto que precisa de voluntários",
+              "en": "Reach out to 1 project that needs volunteers"
             }
           }
         ]

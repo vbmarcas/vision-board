@@ -107,7 +107,7 @@ struct AlbumImportView: View {
                     .font(Typo.sans(13)).foregroundStyle(Palette.muted)
                     .fixedSize(horizontal: false, vertical: true)
                 if model.boardPhotos == .mixed {
-                    Text("Para usar só as suas, mude em Você → Suas fotos.")
+                    Text("Para usar só as suas, mude em Você, em Fotos dos murais.")
                         .font(Typo.sans(13)).foregroundStyle(Palette.muted)
                         .fixedSize(horizontal: false, vertical: true)
                 }

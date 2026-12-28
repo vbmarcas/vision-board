@@ -131,7 +131,9 @@
           "gerente",
           "diretor",
           "senioridade",
-          "evoluir na"
+          "evoluir na",
+          "nova funcao",
+          "funcao nova"
         ],
         "en": [
           "promotion",
@@ -144,7 +146,8 @@
           "grow in my",
           "move up",
           "director",
-          "manager"
+          "manager",
+          "new role"
         ]
       },
       "subtemas": [
@@ -1104,7 +1107,7 @@
           "peso": 2
         },
         {
-          "id": "career.stage",
+          "id": "career.workspace",
           "peso": 1
         }
       ],

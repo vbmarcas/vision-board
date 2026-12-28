@@ -1,0 +1,116 @@
+{
+  "nota": "Gabarito de CENA, só para medir (rodada 10, decisão 56). Responde: se a pessoa subisse uma foto como esta, em que área ela deveria cair pela tabela de docs/pesquisa/AREAS_E_FOTOS.md, seção 5? No pacote, algumas fotos servem a outra meta (a bolsa ilustra 'comprar uma bolsa' em Finanças), e isso não muda: os murais seguem o manifest.json e o retag_pacote.json. Escolhido a olho nas 657 fotos, regra por regra, sem olhar a resposta do modelo; na dúvida, ficou a área do pacote. calibrar.py mede com os dois gabaritos.",
+  "regras": [
+    {
+      "regra": "Caderno, planner ou diário sem números, e mão escrevendo num caderno: Desenvolvimento pessoal",
+      "area": "personal_growth",
+      "fotos": [
+        "finances.savings-01",
+        "finances.savings-02",
+        "studies.exams-02",
+        "studies.exams-04",
+        "spirituality.calm-04",
+        "self_care.selflove-06"
+      ]
+    },
+    {
+      "regra": "Sala, cozinha, quarto arrumado e vazio: Casa. Molho de chaves na mão: Casa",
+      "area": "home",
+      "fotos": [
+        "finances.savings-03",
+        "finances.savings-04",
+        "finances.savings-06",
+        "finances.purchases-07",
+        "personal_growth.discipline-09"
+      ]
+    },
+    {
+      "regra": "Pessoa parada contemplando, ou meditando mesmo na paisagem; céu sozinho; pés na grama: Espiritualidade",
+      "area": "spirituality",
+      "fotos": [
+        "finances.savings-05",
+        "finances.freedom-09",
+        "finances.freedom-12",
+        "spirituality.meditation-02"
+      ]
+    },
+    {
+      "regra": "Estrada com paisagem, mão para fora da janela do carro, trilha com a pessoa ao longe, ponto turístico: Viagens",
+      "area": "travel",
+      "fotos": [
+        "finances.freedom-05",
+        "finances.freedom-06",
+        "finances.freedom-10",
+        "finances.car-01",
+        "finances.car-03",
+        "finances.car-05",
+        "finances.car-10",
+        "finances.car-11",
+        "finances.car-13",
+        "finances.car-14",
+        "health_body.movement-05",
+        "leisure.outdoors-02",
+        "studies.languages-07"
+      ]
+    },
+    {
+      "regra": "Artesanato: Lazer e hobbies",
+      "area": "leisure",
+      "fotos": [
+        "finances.business-01",
+        "finances.business-02"
+      ]
+    },
+    {
+      "regra": "Notebook na mesa: Carreira",
+      "area": "career",
+      "fotos": [
+        "finances.business-03",
+        "finances.business-04",
+        "finances.purchases-05"
+      ]
+    },
+    {
+      "regra": "Braços abertos ao sol ou no campo (energia) e rede (descanso): Saúde e corpo",
+      "area": "health_body",
+      "fotos": [
+        "finances.freedom-07",
+        "finances.freedom-08",
+        "finances.freedom-11"
+      ]
+    },
+    {
+      "regra": "Bolsa, relógio, joia: Autocuidado e beleza",
+      "area": "self_care",
+      "fotos": [
+        "finances.purchases-02",
+        "finances.purchases-04"
+      ]
+    },
+    {
+      "regra": "Mãos de duas gerações: Família e amigos",
+      "area": "family",
+      "fotos": [
+        "spirituality.purpose-07"
+      ]
+    },
+    {
+      "regra": "Barraca na paisagem, com montanha, mata ou céu aberto: Viagens",
+      "area": "travel",
+      "fotos": [
+        "leisure.outdoors-07",
+        "leisure.outdoors-08",
+        "leisure.outdoors-09"
+      ]
+    },
+    {
+      "regra": "Jaleco e estetoscópio: Carreira (a profissão)",
+      "area": "career",
+      "fotos": [
+        "studies.course-05",
+        "studies.course-06",
+        "studies.course-07"
+      ]
+    }
+  ]
+}

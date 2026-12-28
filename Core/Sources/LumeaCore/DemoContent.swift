@@ -140,6 +140,7 @@ public enum DemoContent {
             .finances: ("Guardar dinheiro todo mês", "Save money every month"),
             .career: ("Crescer no meu trabalho", "Grow in my work"),
             .love: ("Viver um amor leve", "Live a light-hearted love"),
+            .selfCare: ("Cuidar mais de mim", "Take better care of myself"),
             .family: ("Ter mais tempo com a família", "Spend more time with my family"),
             .spirituality: ("Meditar todo dia", "Meditate every day"),
             .home: ("Deixar minha casa aconchegante", "Make my home cozy"),

@@ -18,7 +18,7 @@ Botão de voltar (acessibilidade): "Voltar" / "Back". Fechar: "Fechar" / "Close"
 | | PT-BR | EN |
 |---|---|---|
 | Título | Atinja seus objetivos e seus sonhos | Reach your goals and your dreams |
-| Linha | Seu plano cria um vision board novo todo dia. | Your plan creates a new vision board every day. |
+| Linha | Suas metas viram um plano e um vision board para ver todo dia. | Your goals become a plan and a vision board to see every day. |
 | Botão | Começar | Start |
 | Link | Já tenho conta | I already have an account |
 | Apoio do link (ao tocar) | Verificando sua assinatura… | Checking your subscription… |

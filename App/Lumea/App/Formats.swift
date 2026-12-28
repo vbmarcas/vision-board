@@ -45,12 +45,15 @@ enum Formats {
         return f.string(from: date(day))
     }
 
-    /// "out/2027" / "Oct 2027".
-    static func monthYear(_ day: DayKey, _ language: AILanguage) -> String {
-        let f = DateFormatter()
-        f.locale = locale(language)
-        f.dateFormat = language == .ptBR ? "MMM/yyyy" : "MMM yyyy"
-        return f.string(from: date(day)).replacingOccurrences(of: ".", with: "")
+    /// "junho de 2027" / "June 2027" (o prazo da meta).
+    static func fullMonthYear(_ day: DayKey, _ language: AILanguage) -> String {
+        formatter("MMMMyyyy", language).string(from: date(day))
+    }
+
+    /// "Segunda, 21 de dezembro" / "Monday, December 21": o dia no alto de Hoje.
+    static func todayTitle(_ day: DayKey, _ language: AILanguage) -> String {
+        let text = weekdayDayMonth(day, language)
+        return text.prefix(1).uppercased() + text.dropFirst()
     }
 
     /// "Quinta · 24" / "Thursday · 24" (rodada 6b, item 50: Esta semana).
@@ -72,11 +75,6 @@ enum Formats {
     /// "02/12" / "12/02".
     static func dayMonth(_ day: DayKey, _ language: AILanguage) -> String {
         formatter("ddMM", language).string(from: date(day))
-    }
-
-    /// "março" / "March" (prazo de tarefa no plano).
-    static func monthOnly(_ day: DayKey, _ language: AILanguage) -> String {
-        monthName(day, language)
     }
 
     /// "R$ 3.500" / "$3,500".

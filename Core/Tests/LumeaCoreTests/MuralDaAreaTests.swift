@@ -29,17 +29,17 @@ final class MuralDaAreaTests: XCTestCase {
         let source = packCatalog.withUserPhotos(mine, choice: .mixed)
         let mineIDs = Set(mine.map(\.photoID))
 
-        // "Gerar 3 murais" da meta nova.
-        let outcome = NewGoalBoardsPlanner.apply(
-            .generateThree, newGoal: study, existingGoals: [health], boards: [], focusArea: .healthAndBody,
-            catalog: source.fullCatalog(includingFaith: false), today: today,
-            affirmations: ["Cada dia de estudo amplia meus caminhos"])
-        XCTAssertEqual(outcome.addedBoardIDs.count, 3)
+        // Os murais da meta nova.
+        let outcome = BoardGeneration.generate(BoardGeneration.Request(
+            areas: [.career], goals: [study, health], source: source, existingBoards: [], today: today,
+            affirmations: [.career: ["Cada dia de estudo amplia meus caminhos"]], seed: 3))
+        XCTAssertEqual(outcome.boards.count, 3)
         for board in outcome.boards {
             XCTAssertEqual(board.area, .career)
             XCTAssertEqual(Set(board.photos.map(\.area)), [.career])
             XCTAssertTrue(board.photos.allSatisfy { !mineIDs.contains($0.id) }, "nem saúde nem Sem área")
-            XCTAssertTrue(board.photos.allSatisfy { area(of: $0.id) == .career })
+            // Concurso puxa as fotos de prova, de Estudos (rodada 8b).
+            XCTAssertTrue(board.photos.allSatisfy { [.career, .studies].contains(area(of: $0.id)) })
         }
 
         // Plano B (primeiros murais): cada mural é de uma área, e as fotos combinam com a frase.
@@ -77,10 +77,18 @@ final class MuralDaAreaTests: XCTestCase {
         let ids = catalog.photos(in: .finances).map(\.id)
         XCTAssertEqual(ids.first, mine[0].photoID)
         XCTAssertFalse(ids.contains(mine[1].photoID))
-        XCTAssertTrue(ids.dropFirst().allSatisfy { area(of: $0) == .finances })
-        XCTAssertEqual(AreaBoards.notice(area: .finances, layout: .six, choice: .mixed, userPhotos: mine),
-                       .filledWithPack(.finances))
-        XCTAssertNil(AreaBoards.notice(area: .love, layout: .six, choice: .mixed, userPhotos: mine), "sem foto dela, sem aviso")
+        // Da área, ou da reserva do assunto (o planner, em "guardar dinheiro").
+        XCTAssertTrue(ids.dropFirst().allSatisfy { area(of: $0) == .finances || $0.hasPrefix("pack:personal_growth.discipline-") })
+        // O aviso sai do que está no mural (rodada 10).
+        func board(_ ids: [String]) -> Board {
+            Board(layout: .four, photos: ids.map { PhotoRef(id: $0, area: $0 == mine[1].photoID ? .travel : .finances) }, goalIDs: [],
+                  createdOn: today, areas: [.finances, .travel])
+        }
+        let pack = Array(ids.dropFirst().prefix(3))
+        XCTAssertEqual(AreaBoards.notice(for: board([mine[0].photoID] + pack), userPhotos: mine), .filledWithPack(.finances))
+        XCTAssertNil(AreaBoards.notice(for: board(pack), userPhotos: mine), "ela tem uma foto que não entrou: não faltou foto dela")
+        XCTAssertNil(AreaBoards.notice(for: board([mine[0].photoID, mine[1].photoID]), userPhotos: mine), "só com as dela")
+        XCTAssertNil(AreaBoards.notice(for: board(pack), userPhotos: [mine[1]]), "sem foto dela na área, sem aviso")
     }
 
     /// Item 71 (decisão 51): "Só as minhas" nunca repete; com poucas fotos o mural sai menor; com menos de 4, não sai.
@@ -105,15 +113,11 @@ final class MuralDaAreaTests: XCTestCase {
             XCTAssertEqual(Set(board.photos.map(\.id)).count, board.photos.count, "sem foto repetida")
             XCTAssertTrue(Set(board.photos.map(\.id)).isSubset(of: allowed))
         }
-        XCTAssertEqual(AreaBoards.notice(area: .finances, layout: .six, choice: .onlyMine, userPhotos: mine),
-                       .fewerTiles(.finances, tiles: 4))
-        XCTAssertEqual(AreaBoards.notice(area: .travel, layout: .six, choice: .onlyMine, userPhotos: mine), .noPhotos(.travel))
 
-        let outcome = NewGoalBoardsPlanner.apply(.generateThree, newGoal: trip, existingGoals: [money], boards: boards,
-                                                 focusArea: .finances, catalog: source.fullCatalog(includingFaith: false),
-                                                 today: today, affirmations: ["Eu viajo com leveza."])
-        XCTAssertTrue(outcome.addedBoardIDs.isEmpty)
-        XCTAssertTrue(outcome.issues.contains(.noPhotosForArea(.travel)))
+        let outcome = BoardGeneration.generate(BoardGeneration.Request(
+            areas: [.travel], goals: [money, trip], source: source, existingBoards: boards, today: today, seed: 3))
+        XCTAssertTrue(outcome.boards.isEmpty)
+        XCTAssertEqual(outcome.areasWithoutPhotos, [.travel])
     }
 
     /// A Fé continua com a regra dela: só entra quando a meta fala de fé.

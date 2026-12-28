@@ -59,8 +59,8 @@ Em **Monetização > Assinaturas (Subscriptions)**:
 | Oferta inicial | **Grátis por 1 semana** (Introductory Offer > Free > 1 week), para quem nunca assinou | nenhuma |
 | Nome em português | Anual | Mensal |
 | Nome em inglês | Yearly | Monthly |
-| Descrição em português | Murais novos todo dia, para todas as metas | igual |
-| Descrição em inglês | New boards every day, for all your goals | igual |
+| Descrição em português | Metas e murais sem limite | igual |
+| Descrição em inglês | Unlimited goals and boards | igual |
 
 3. Na ordem do grupo (Edit Order), deixe a **Anual** em cima.
 4. Em cada uma, suba uma foto da tela da assinatura (Review Screenshot).

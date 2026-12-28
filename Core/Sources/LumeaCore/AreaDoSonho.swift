@@ -8,7 +8,7 @@ import Foundation
 // - há palavras que dizem o jeito, não o assunto ("juntar", "aprender a"): só decidem quando não há mais nada (`hints`);
 // - em Viagens, com quem ela vai não conta; em Finanças, "celular" só conta com "comprar" (`notSubject`, `boughtObjects`);
 // - "viajar" e o nome de um lugar puxam para Viagens.
-// `AreaDoSonhoTests` mede o acerto em 266 sonhos. Mexeu aqui ou nas palavras da biblioteca: rode o teste.
+// `AreaDoSonhoTests` mede o acerto em 287 sonhos. Mexeu aqui ou nas palavras da biblioteca: rode o teste.
 
 struct KeywordIndex: Sendable {
     struct Word: Sendable {
@@ -18,11 +18,16 @@ struct KeywordIndex: Sendable {
         var isRunDistance: Bool
     }
 
-    /// Por área, na ordem das áreas: por receita, as expressões que contam.
+    /// Por área, na ordem do empate (`tieOrder`): por receita, as expressões que contam.
     let areas: [(area: LifeArea, recipes: [[Word]])]
     let places: [[String]]
 
     static let bundled = KeywordIndex(library: .bundled)
+
+    /// Quem ganha no empate. É fixa, e não a ordem das telas: "francês" também é nome de praia, e "aprender francês" é Estudos.
+    static let tieOrder: [LifeArea] = [
+        .healthAndBody, .finances, .career, .studies, .love, .selfCare, .family, .spirituality, .home, .travel, .personalGrowth, .leisure,
+    ]
 
     // MARK: As regras
 
@@ -35,19 +40,25 @@ struct KeywordIndex: Sendable {
                         "frances", "italiano", "bar exam", "bootcamp", "certificate", "certification", "college", "degree",
                         "english", "entrance exam", "exam", "french", "italian", "language", "phd", "spanish", "thesis",
                         "training", "university", "study"]),
-            (.leisure, ["acampar", "amigos", "bicicleta", "camping", "cozinhar", "desenhar", "danca", "fotografar", "fotografia",
+            (.leisure, ["jogos", "games", "game night", "acampar", "bicicleta", "camping", "cozinhar", "desenhar", "danca", "fotografar", "fotografia",
                         "gastronomia", "piano", "violao", "pintar", "pintura", "show", "surf", "trilha", "passeio", "natureza",
-                        "instrumento", "cook", "cooking", "dance", "draw", "friends", "guitar", "hike", "paint", "painting",
+                        "instrumento", "nature", "cook", "cooking", "dance", "draw", "guitar", "hike", "paint", "painting",
                         "photography"]),
             (.healthAndBody, ["esporte", "ciclismo", "nadar", "pedalar", "energia", "exame", "swim", "sport", "cycling", "food"]),
-            (.family, ["aniversario", "avos", "filhos", "brincar", "birthday", "grandparents", "holiday"]),
-            (.love, ["bodas", "casal", "namorad", "romance", "autocuidado", "couple", "partner", "romantic", "self care", "selfcare"]),
+            (.family, ["aniversario", "avos", "filhos", "brincar", "amigos", "amigas", "amizade", "birthday", "grandparents", "holiday",
+                       "friends", "friendship"]),
+            (.love, ["bodas", "casal", "namorad", "romance", "couple", "partner", "romantic"]),
+            // Decisão 56: cuidar de si é uma área; antes, estas palavras ficavam entre Amor e Saúde.
+            (.selfCare, ["autocuidado", "cuidar de mim", "cuidar mais de mim", "me cuidar", "amor proprio", "autoestima", "beleza", "pele",
+                         "cabelo", "unha", "maquiagem", "massagem", "spa", "self care", "selfcare", "self love", "selflove",
+                         "self esteem", "selfesteem", "take care of myself", "skin", "skincare", "hair", "nails", "beauty", "makeup",
+                         "massage", "tempo para mim", "time for myself", "dia de spa"]),
             (.personalGrowth, ["acordar cedo", "confianca", "autoconfianca", "autoconhecimento", "diario", "journaling", "evoluir",
                                "foco", "me conhecer", "mente", "terapia", "rotina da manha", "recomecar", "confidence", "focus",
                                "journal", "know myself", "therapy", "morning routine", "routine", "wake up early"]),
-            (.home, ["desapego", "organizacao", "organize", "down payment", "relocate", "chores"]),
+            (.home, ["imovel", "first home", "desapego", "organizacao", "organize", "down payment", "relocate", "chores"]),
             (.career, ["home office", "programar", "habilidade", "falar em publico", "skill", "public speaking", "balance", "burnout"]),
-            (.spirituality, ["proposito", "respirar", "ritual", "presente", "presenca", "perdao", "perdoar", "purpose", "forgive"]),
+            (.spirituality, ["emocoes", "emotions", "proposito", "respirar", "ritual", "presente", "presenca", "perdao", "perdoar", "purpose", "forgive"]),
             (.travel, ["cachoeira", "lua de mel", "intercambio", "waterfall", "honeymoon", "ocean", "visit", "exchange"]),
             (.finances, ["orcamento", "budget", "afford"]),
         ]
@@ -93,18 +104,18 @@ struct KeywordIndex: Sendable {
     static let extras: [LifeArea: [String]] = [
         .family: ["familia", "family", "cachorro", "cachorra", "gato", "gata", "pet", "dog", "cat", "puppy"],
         .spirituality: ["mais fe"],
-        .healthAndBody: ["pele", "skin", "skincare"],
     ]
 
-    /// Só a palavra inteira (ou o plural): "bebe" não é "beber", "moto" não é "motorista". As de até 3 letras também.
-    static let wholeWords: Set<String> = ["bebe", "baby", "moto"]
+    /// Só a palavra inteira (ou o plural): "bebe" não é "beber", "moto" não é "motorista", "skin" não é "skinny", "massa" não é
+    /// "massagem". As de até 3 letras também.
+    static let wholeWords: Set<String> = ["bebe", "baby", "moto", "skin", "massa"]
 
     static let travelWords = ["viaj", "viagem", "viagens", "travel", "trip", "mochil"]
 
     // MARK: Montar
 
     init(library: PersonalizationLibrary) {
-        areas = LifeArea.allCases.map { area in
+        areas = Self.tieOrder.map { area in
             let areaLibrary = library.area(area)
             var lists: [[String]] = ([areaLibrary.generic] + areaLibrary.recipes).map(\.allWords)
             lists += (Self.extras[area] ?? []).map { [$0] }
@@ -130,7 +141,7 @@ struct KeywordIndex: Sendable {
 
     // MARK: Achar
 
-    /// A área com mais palavras numa receita só; no empate, a de expressões mais longas; depois, a ordem das áreas.
+    /// A área com mais palavras numa receita só; no empate, a de expressões mais longas; depois, `tieOrder`.
     func detectArea(dream text: String) -> LifeArea? {
         let dream = DreamWords(text)
         guard !dream.tokens.isEmpty else { return nil }

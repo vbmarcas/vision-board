@@ -43,10 +43,13 @@ public struct ImagePackItem: Codable, Sendable, Equatable, Identifiable {
     public var lugar: String?
     /// Outros subtemas em que a foto também serve (rodada 8b): a estrada é "Liberdade" e também "Carro".
     public var tambem: [String]?
+    /// O assunto exato da foto (rodada 10): `corrida`, `natacao`, `cabelo`. Uma foto pode ter mais de um; `nil`: serve ao
+    /// subtema inteiro. A meta usa primeiro as do assunto dela (`GoalPhotos`).
+    public var assuntos: [String]?
 
     public init(id: String, area: String, subtema: String, arquivo: String, fonte: String? = nil, autor: String? = nil,
                 pagina: String? = nil, licenca: String? = nil, numeroNoPiloto: String? = nil, lugar: String? = nil,
-                tambem: [String]? = nil) {
+                tambem: [String]? = nil, assuntos: [String]? = nil) {
         self.id = id
         self.area = area
         self.subtema = subtema
@@ -58,6 +61,7 @@ public struct ImagePackItem: Codable, Sendable, Equatable, Identifiable {
         self.numeroNoPiloto = numeroNoPiloto
         self.lugar = lugar
         self.tambem = tambem
+        self.assuntos = assuntos
     }
 
     /// Id completo do subtema (`health_body.food`). Aceita o subtema curto ou já completo.
@@ -135,7 +139,9 @@ public struct ImagePack: Sendable, Equatable {
             map[sub.id] = !pack.isEmpty ? pack : borrows ? [] : (fallback.photosBySubtheme[sub.id] ?? [])
         }
         let places = Dictionary(items.compactMap { item in item.lugar.map { (item.photoID, $0) } }, uniquingKeysWith: { a, _ in a })
-        return SubthemeCatalog(map, userPhotosByArea: fallback.userPhotosByArea, places: places)
+        var topics: [String: [String]] = [:]
+        for item in items { for topic in item.assuntos ?? [] { topics[topic, default: []].append(item.photoID) } }
+        return SubthemeCatalog(map, userPhotosByArea: fallback.userPhotosByArea, places: places, photosByTopic: topics)
     }
 
     /// A lista dos créditos: na ordem das áreas, dos subtemas e do manifest.
@@ -296,7 +302,7 @@ extension SubthemeCatalog {
     /// O mesmo catálogo com as fotos da pessoa por área (as "Sem área" ficam de fora).
     public func withUserPhotos(_ photos: [UserPhoto]) -> SubthemeCatalog {
         SubthemeCatalog(photosBySubtheme, userPhotosByArea: photos.photoIDsByArea(), faithChoice: faithChoice, places: places,
-                        userPhotoSubthemes: photos.subthemesByPhotoID())
+                        userPhotoSubthemes: photos.subthemesByPhotoID(), photosByTopic: photosByTopic)
     }
 }
 

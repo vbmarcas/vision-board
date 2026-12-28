@@ -1,4 +1,4 @@
-"""Teste "estilo Pinterest": 50 imagens (11 áreas) feitas das fotos de RESERVA do pacote (nada de terceiros),
+"""Teste "estilo Pinterest": 54 imagens (12 áreas) feitas das fotos de RESERVA do pacote (nada de terceiros),
 com recorte vertical e filtro, frase por cima, colagem e cartão só de frase. Sem rosto: só fotos de
 objetos, paisagens, mãos, costas ou silhuetas (lista abaixo, conferida a olho na folha de contato).
 
@@ -25,16 +25,17 @@ FONTES = Path("C:/Windows/Fonts")
 # Fotos de reserva (3ª e 6ª de cada subtema) sem rosto. 1ª = recorte, 2ª = frase por cima, as 3 = colagem.
 FOTOS = {
     "health_body": ["health_body.food-03", "health_body.energy-06", "health_body.rest-03"],
-    "finances": ["finances.business-03", "finances.investing-06", "finances.savings-03"],
-    "career": ["career.workspace-03", "career.stage-03", "career.workspace-06"],
+    "finances": ["finances.investing-03", "finances.car-12", "finances.car-06"],
+    "career": ["career.workspace-03", "career.stage-03", "career.team-03"],
     "love": ["love.romance-03", "love.wedding-03", "love.romance-06"],
     "family": ["family.gathering-06", "family.play-06", "family.care-03"],
     "spirituality": ["spirituality.meditation-06", "spirituality.gratitude-03", "spirituality.faith-12"],
     "home": ["home.decor-03", "home.garden-06", "home.order-03"],
     "travel": ["travel.mountains-03", "travel.cities-06", "travel.beach-03"],
-    "personal_growth": ["personal_growth.discipline-03", "personal_growth.discipline-06", "personal_growth.skills-03"],
+    "personal_growth": ["personal_growth.discipline-03", "personal_growth.discipline-06", "personal_growth.skills-09"],
     "leisure": ["leisure.music-06", "leisure.outdoors-03", "leisure.creativity-03"],
     "studies": ["personal_growth.reading-06", "career.study-03", "career.workspace-06"],
+    "self_care": ["self_care.skincare-03", "self_care.style-06", "self_care.style-09"],
 }
 
 FRASES = {
@@ -49,6 +50,7 @@ FRASES = {
     "personal_growth": ("Todo dia um pouco melhor", "Become the best version of you"),
     "leisure": ("Mais domingos, mais risadas", "Good times and tan lines"),
     "studies": ("Um idioma novo por ano", "Study hard, dream big"),
+    "self_care": ("Hoje eu cuido de mim", "Take care of yourself first"),
 }
 
 FUNDOS = [(244, 228, 220), (226, 236, 228), (232, 226, 244), (250, 240, 214), (222, 232, 242)]

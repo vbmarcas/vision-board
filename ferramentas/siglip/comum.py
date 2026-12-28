@@ -24,7 +24,7 @@ MODELO_PADRAO = "google/siglip2-base-patch16-256"
 TAMANHO = 256
 
 AREAS = ["health_body", "finances", "career", "love", "family",
-         "spirituality", "home", "travel", "personal_growth", "leisure", "studies"]
+         "spirituality", "home", "travel", "personal_growth", "leisure", "studies", "self_care"]
 
 
 def manifesto() -> list[dict]:
@@ -37,9 +37,18 @@ def ajustes_do_gabarito() -> dict[str, str]:
     return {foto: area for area, d in aj.items() if isinstance(d, dict) for foto in d["fotos"]}
 
 
-def gabarito(itens: list[dict], ajustar: bool = True) -> list[str]:
-    """Área certa de cada foto: a do manifest, com os ajustes das rodadas 2 e 8b (a mesma que o app usa)."""
+def cena() -> dict[str, str]:
+    """id da foto → área pela tabela de cenas (gabarito_cena.json), nas fotos do pacote que servem a outra meta."""
+    return {foto: r["area"] for r in json.loads((PASTA / "gabarito_cena.json").read_text(encoding="utf-8"))["regras"]
+            for foto in r["fotos"]}
+
+
+def gabarito(itens: list[dict], ajustar: bool = True, pela_cena: bool = True) -> list[str]:
+    """Área certa de cada foto. `pela_cena`: a área em que cairia uma foto assim, subida pela pessoa.
+    Sem ela, a área que o app usa nos murais (a do manifest, com os ajustes das rodadas 2 e 8b)."""
     aj = ajustes_do_gabarito() if ajustar else {}
+    if pela_cena:
+        aj = aj | cena()
     return [aj.get(x["id"], x["area"]) for x in itens]
 
 
@@ -57,6 +66,10 @@ def conferir_gabarito() -> None:
         dif = sorted(f for f in set(app) | set(aqui) if app.get(f) != aqui.get(f))
         raise SystemExit(f"gabarito_ajustes.json e retag_pacote.json não batem em {len(dif)} fotos: {', '.join(dif)}. "
                          "Acerte gabarito_ajustes.json, rode retag.py e copie a lista para RetagDoPacote.swift.")
+    pacote = {x["id"]: aqui.get(x["id"], x["area"]) for x in manifesto()}
+    ruins = sorted(f for f, a in cena().items() if f not in pacote or a not in AREAS or pacote[f] == a)
+    if ruins:
+        raise SystemExit(f"gabarito_cena.json: foto que não existe, área errada ou igual à do pacote: {', '.join(ruins)}")
 
 
 def frases() -> dict:
@@ -143,17 +156,23 @@ def vetores_de_textos(m, p, textos: list[str], lote: int = 32) -> np.ndarray:
 
 
 def vetores_do_pacote(m, modelo: str) -> tuple[list[dict], np.ndarray]:
-    """Vetores de todas as fotos do pacote, guardados em .tmp/siglip/cache."""
+    """Um vetor por foto, guardado em .tmp/siglip/cache pelo conteúdo do arquivo: só a foto nova ou trocada é calculada."""
     itens = manifesto()
     CACHE.mkdir(parents=True, exist_ok=True)
-    chave = hashlib.sha1((modelo + "|" + "|".join(x["arquivo"] for x in itens)).encode()).hexdigest()[:12]
-    arquivo = CACHE / f"pacote-{chave}.npy"
+    arquivo = CACHE / f"fotos-{hashlib.sha1(modelo.encode()).hexdigest()[:12]}.npz"
+    guardados: dict[str, np.ndarray] = {}
     if arquivo.exists():
-        return itens, np.load(arquivo)
-    imgs = [Image.open(IMAGENS / x["arquivo"]) for x in itens]
-    v = vetores_de_imagens(m, imgs)
-    np.save(arquivo, v)
-    return itens, v
+        z = np.load(arquivo, allow_pickle=False)
+        guardados = dict(zip(z["f"].tolist(), z["v"]))
+    chaves = [hashlib.sha1((IMAGENS / x["arquivo"]).read_bytes()).hexdigest() for x in itens]
+    faltam = [i for i, k in enumerate(chaves) if k not in guardados]
+    for n in range(0, len(faltam), 48):  # grava aos poucos, como nas frases
+        parte = faltam[n:n + 48]
+        v = vetores_de_imagens(m, [Image.open(IMAGENS / itens[i]["arquivo"]) for i in parte])
+        guardados.update(zip((chaves[i] for i in parte), v))
+        np.savez(arquivo, f=np.array(list(guardados)), v=np.stack(list(guardados.values())))
+        print(f"  {min(n + 48, len(faltam))} de {len(faltam)} fotos novas", flush=True)
+    return itens, np.stack([guardados[k] for k in chaves])
 
 
 def normalizar(v: np.ndarray) -> np.ndarray:

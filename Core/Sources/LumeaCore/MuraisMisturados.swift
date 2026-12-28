@@ -2,8 +2,8 @@ import Foundation
 
 /// Rodada 7a, item 53 (decisão 48): gerar murais de uma ou várias áreas.
 ///
-/// A folha "Gerar murais" escolhe 1 ou mais áreas (decisão 50; ou "Meu ano": todas as áreas com meta ativa), quantos
-/// ("3 murais" ou "Usar todas as minhas fotos", até 12) e o formato (automático, 4, 6 ou 9).
+/// A folha "Gerar murais" escolhe 1 ou mais áreas (decisão 50; ou "Meu ano": todas as áreas com meta em andamento), quantos
+/// (1, 3 ou 5, ou "Usar todas as minhas fotos", até 12) e o formato (automático, 4, 6 ou 9).
 ///
 /// Regras (a 47 continua valendo para todo o resto):
 /// - O mural só usa fotos das áreas escolhidas. Nunca área de fora, nunca "Sem área".
@@ -14,22 +14,31 @@ import Foundation
 ///   novos antes de todas terem entrado.
 /// - "Usar todas as minhas fotos": quantos murais forem precisos para usar todas as fotos dela das áreas,
 ///   até 12 (12 murais de 9 = 108 fotos; o que passar disso entra na próxima geração, que começa pelas que
-///   ficaram de fora).
-/// - Mais de 3 áreas ("Meu ano" com 5 áreas): cada mural fica com 3, em rodízio, para todas aparecerem.
+///   ficaram de fora). Cada mural fica com as áreas que ainda têm foto dela para entrar.
+/// - Nunca dois murais com as mesmas fotos (rodada 10): com poucas fotos dela, saem menos murais do que ela pediu.
+/// - Muitas áreas ("Meu ano" com 6 metas): num mural só, cabem todas (até 9, uma por foto); em vários, cada um fica com até 4,
+///   em rodízio, para todas aparecerem e cada mural continuar com cara de um tema.
 public enum BoardGeneration {
     /// O máximo de murais de uma vez.
     public static let maxBoards = 12
-    /// Os formatos do "3 murais" automático, um de cada para variar.
+    /// Com vários murais, até quantas áreas em cada um.
+    public static let areasPerBoard = 4
+    /// Os formatos do automático, em rodízio, para variar.
     public static let automaticLayouts: [BoardLayout] = [.six, .four, .nine]
 
     public enum Count: Sendable, Equatable {
-        /// "3 murais" (padrão).
-        case three
+        /// Tantos murais (1, 3 ou 5 na folha).
+        case boards(Int)
         /// "Usar todas as minhas fotos" (até 12 murais).
         case allMyPhotos
+
+        /// O padrão.
+        public static let three = Count.boards(3)
+        /// As opções da folha.
+        public static let options = [1, 3, 5]
     }
 
-    public enum LayoutChoice: Sendable, Equatable {
+    public enum LayoutChoice: Sendable, Hashable {
         /// Automático (padrão).
         case automatic
         case fixed(BoardLayout)
@@ -74,30 +83,44 @@ public enum BoardGeneration {
         public var areasWithoutPhotos: [LifeArea]
         /// Item 71: nenhum mural saiu porque as áreas têm menos de 4 fotos; quantas faltam para o menor (0: não faltou).
         public var missingPhotos: Int
+        /// Quantos ficaram de fora porque sairiam com as mesmas fotos de outro.
+        public var repeated: Int
 
-        public init(boards: [Board], areasWithoutPhotos: [LifeArea], missingPhotos: Int = 0) {
+        public init(boards: [Board], areasWithoutPhotos: [LifeArea], missingPhotos: Int = 0, repeated: Int = 0) {
             self.boards = boards
             self.areasWithoutPhotos = areasWithoutPhotos
             self.missingPhotos = missingPhotos
+            self.repeated = repeated
         }
     }
 
-    /// "Meu ano": as áreas que têm meta ativa, na ordem das metas.
+    /// "Meu ano": as áreas que têm meta em andamento (nem concluída, nem pausada), na ordem das metas.
     /// `extra`: as áreas que ela escolheu no onboarding e ainda não têm meta (rodada 7b, tela 11). Vêm depois.
     public static func myYearAreas(_ goals: [Goal], extra: [LifeArea] = []) -> [LifeArea] {
         var result: [LifeArea] = []
-        for goal in GoalRanking.ordered(Entitlements.ownGoals(goals)) where !result.contains(goal.area) {
+        for goal in GoalRanking.ordered(Entitlements.ownGoals(goals).filter(GoalAgenda.isActive)) where !result.contains(goal.area) {
             result.append(goal.area)
         }
         for area in extra where !result.contains(area) { result.append(area) }
         return result
     }
 
-    /// As áreas de cada mural: todas, quando são até 3; com mais, grupos de 3 em rodízio.
-    public static func areaGroups(_ areas: [LifeArea], boards: Int) -> [[LifeArea]] {
+    /// As áreas de cada mural: todas, quando cabem; senão, em rodízio, começando onde o mural anterior parou.
+    public static func areaGroups(_ areas: [LifeArea], layouts: [BoardLayout]) -> [[LifeArea]] {
         guard !areas.isEmpty else { return [] }
-        guard areas.count > Board.maxAreas else { return Array(repeating: areas, count: boards) }
-        return (0..<boards).map { i in (0..<Board.maxAreas).map { areas[(i * Board.maxAreas + $0) % areas.count] } }
+        var next = 0
+        return layouts.map { layout in
+            let limit = min(layout.photoCount, layouts.count == 1 ? Board.maxAreas : areasPerBoard)
+            guard areas.count > limit else { return areas }
+            defer { next += limit }
+            return (0..<limit).map { areas[(next + $0) % areas.count] }
+        }
+    }
+
+    /// Cabem todas as áreas escolhidas em cada mural? A folha avisa quando não cabem.
+    public static func fitsAllAreas(_ count: Int, boards: Int, layout: LayoutChoice) -> Bool {
+        let photos: Int = { if case .fixed(let l) = layout { return l.photoCount } else { return Board.maxAreas } }()
+        return count <= min(photos, boards == 1 ? Board.maxAreas : areasPerBoard)
     }
 
     public static func generate(_ request: Request) -> Outcome {
@@ -109,7 +132,7 @@ public enum BoardGeneration {
         let inBoards = Set(request.existingBoards.flatMap { $0.photos.map(\.id) })
         var mineFresh: [LifeArea: [String]] = [:]
         var mineUsed: [LifeArea: [String]] = [:]
-        var fits: [LifeArea: (groups: [GoalPhotoGroup], rest: [String])] = [:]
+        var fits: [LifeArea: (groups: [GoalPhotoGroup], rest: [String], apart: [String])] = [:]
         for area in areas {
             var seen = Set<String>()
             let mine = (request.source.userPhotosByArea[area] ?? []).filter { seen.insert($0).inserted }
@@ -120,14 +143,19 @@ public enum BoardGeneration {
             mineUsed[area] = ordered(mine.filter { inBoards.contains($0) })
             fits[area] = AreaBoards.packPhotos(area: area, goals: request.goals, source: request.source)
         }
-        func hasPack(_ area: LifeArea) -> Bool { fits[area].map { !$0.groups.isEmpty || !$0.rest.isEmpty } ?? false }
+        func hasPack(_ area: LifeArea) -> Bool {
+            fits[area].map { !$0.groups.isEmpty || !$0.rest.isEmpty || !$0.apart.isEmpty } ?? false
+        }
         let usable = areas.filter { !(mineFresh[$0] ?? []).isEmpty || !(mineUsed[$0] ?? []).isEmpty || hasPack($0) }
         let without = areas.filter { !usable.contains($0) }
         guard !usable.isEmpty else { return Outcome(boards: [], areasWithoutPhotos: without) }
 
+        /// "Usar todas" começa pelas fotos dela que ainda não estão em mural; com todas em mural, vale todas.
+        let hasFresh = usable.contains { !(mineFresh[$0] ?? []).isEmpty }
+
         // Quantos murais e de que formato.
         let layouts = plannedLayouts(request, areas: usable, mineFresh: mineFresh, mineUsed: mineUsed)
-        let groups = areaGroups(usable, boards: layouts.count)
+        let groups = areaGroups(usable, layouts: layouts)
 
         // O pacote (rodada 8b): só as do assunto das metas, espalhadas pelo peso entre os murais novos; as que ainda não
         // estão em mural primeiro. O resto da área (`rest`) fica para quando elas não enchem o mural.
@@ -141,8 +169,9 @@ public enum BoardGeneration {
                     GoalPhotoGroup(key: group.key, weight: group.weight, photos: random.shuffled(group.photos.filter(keep)))
                 }, slots: slotsPerArea)
             }
-            let others = random.shuffled(fit.rest.filter { !inBoards.contains($0) })
-                + random.shuffled(fit.rest.filter { inBoards.contains($0) })
+            let others = [fit.rest, fit.apart].flatMap { list in
+                random.shuffled(list.filter { !inBoards.contains($0) }) + random.shuffled(list.filter { inBoards.contains($0) })
+            }
             if fit.groups.isEmpty {
                 pack[area] = others
             } else {
@@ -156,20 +185,21 @@ public enum BoardGeneration {
         var phraseIndex: [LifeArea: Int] = [:]
         var boards: [Board] = []
         var shortBy = 0
+        var repeated = 0
+        var photoSets = Set(request.existingBoards.map { Set($0.photos.map(\.id)) })
         for (i, layout) in layouts.enumerated() {
-            var group = groups[i]
+            /// As fotos dela da área que ainda não entraram em nenhum mural novo ("Usar todas").
+            func left(_ area: LifeArea) -> Int {
+                let fresh = (mineFresh[area] ?? []).filter { usedNow[$0] == nil }.count
+                return hasFresh ? fresh : (mineUsed[area] ?? []).filter { usedNow[$0] == nil }.count
+            }
+            let useAll = request.count == .allMyPhotos
+            var group = useAll ? areasWithPhotosLeft(usable, slots: layout.photoCount, left: left) ?? groups[i] : groups[i]
             // A frase alterna entre as áreas: a do mural i fica em 1º.
             let phraseArea = group[i % group.count]
             group = [phraseArea] + group.filter { $0 != phraseArea }
-            // "3 murais": por igual. "Usar todas": pelo que cada área ainda tem de fotos dela fora dos murais novos,
-            // para nenhuma sobrar.
-            let slots: [Int]
-            if request.count == .allMyPhotos {
-                let left = group.map { a in Double((mineFresh[a] ?? []).filter { usedNow[$0] == nil }.count) }
-                slots = left.contains { $0 > 0 } ? share(layout.photoCount, weights: left) : share(layout.photoCount, among: group, start: i)
-            } else {
-                slots = share(layout.photoCount, among: group, start: i)
-            }
+            // Número certo de murais: por igual. "Usar todas": pelo que cada área ainda tem de fotos dela, para nenhuma sobrar.
+            let slots = useAll ? share(layout.photoCount, left: group.map(left)) : share(layout.photoCount, among: group, start: i)
             var chosen: [[PhotoRef]] = Array(repeating: [], count: group.count)
             var inThis = Set<String>()
             func mark(_ ref: PhotoRef) {
@@ -244,11 +274,25 @@ public enum BoardGeneration {
                 // menos de 4, o mural não é criado (a tela diz quantas faltam: `Outcome.missingPhotos`).
                 if let smaller = BoardLayout.allCases.sorted(by: >).first(where: { $0.photoCount <= photos.count }) {
                     finalLayout = smaller
+                    // As que sobraram voltam para a fila do próximo mural.
+                    for ref in photos.dropFirst(smaller.photoCount) {
+                        if PhotoSource(photoID: ref.id).isUser {
+                            let times = (usedNow[ref.id] ?? 1) - 1
+                            usedNow[ref.id] = times > 0 ? times : nil
+                        } else {
+                            packNow.remove(ref.id)
+                        }
+                    }
                     photos = Array(photos.prefix(smaller.photoCount))
                 } else {
                     shortBy = max(shortBy, BoardLayout.four.photoCount - photos.count)
                     continue
                 }
+            }
+            // Com poucas fotos dela, este sairia igual a outro mural: um a menos é melhor que um repetido.
+            guard photoSets.insert(Set(photos.map(\.id))).inserted else {
+                repeated += 1
+                continue
             }
             let usedAreas = group.filter { area in photos.contains { $0.area == area } }
             let goalIDs = GoalRanking.ordered(request.goals.filter { usedAreas.contains($0.area) }).map(\.id)
@@ -260,27 +304,52 @@ public enum BoardGeneration {
                                 affirmation: phrases.isEmpty ? nil : phrases[k % phrases.count],
                                 createdOn: request.today, areas: usedAreas.isEmpty ? [phraseArea] : usedAreas))
         }
-        return Outcome(boards: boards, areasWithoutPhotos: without, missingPhotos: boards.isEmpty ? shortBy : 0)
+        return Outcome(boards: boards, areasWithoutPhotos: without, missingPhotos: boards.isEmpty ? shortBy : 0, repeated: repeated)
+    }
+
+    /// As áreas do próximo mural de "Usar todas": as que têm mais foto dela para entrar, até encherem o mural, e as que têm menos
+    /// entram junto (até 4), para não ficarem para trás. `nil`: nenhuma área tem mais foto dela por entrar.
+    static func areasWithPhotosLeft(_ areas: [LifeArea], slots: Int, left: (LifeArea) -> Int) -> [LifeArea]? {
+        let queue = areas.map { (area: $0, count: left($0)) }.filter { $0.count > 0 }
+        let sorted = queue.enumerated().sorted { a, b in
+            a.element.count != b.element.count ? a.element.count > b.element.count : a.offset < b.offset
+        }.map(\.element)
+        guard !sorted.isEmpty else { return nil }
+        var chosen: [LifeArea] = []
+        var photos = 0
+        for item in sorted where photos < slots && chosen.count < min(slots, Board.maxAreas) {
+            chosen.append(item.area)
+            photos += item.count
+        }
+        for item in sorted.reversed() where chosen.count < min(slots, areasPerBoard) && !chosen.contains(item.area) {
+            chosen.append(item.area)
+        }
+        return areas.filter { chosen.contains($0) }
     }
 
     /// Os formatos dos murais.
-    /// - "3 murais": 3, automático (6, 4, 9) ou o escolhido.
+    /// - 1, 3 ou 5: automático (6, 4, 9, em rodízio) ou o escolhido. Um mural só com mais de 3 áreas: o de 9, para cada uma
+    ///   ter lugar.
     /// - "Usar todas": murais de 9 (ou do formato escolhido) até caberem as fotos dela que ainda não estão em
     ///   mural (todas, se já estiverem todas em mural); o último no menor formato que as comporta. Até 12.
     static func plannedLayouts(_ request: Request, areas: [LifeArea], mineFresh: [LifeArea: [String]],
                                mineUsed: [LifeArea: [String]]) -> [BoardLayout] {
         let fixed: BoardLayout? = { if case .fixed(let l) = request.layout { return l } else { return nil } }()
         switch request.count {
-        case .three:
+        case .boards(let count):
+            let boards = min(maxBoards, max(1, count))
             // O primeiro mural do onboarding é o maior (item 64).
-            let automatic: [BoardLayout] = request.firstBoardInOrder ? [.nine, .six, .four] : automaticLayouts
-            return (0..<3).map { fixed ?? automatic[$0] }
+            let bigFirst = request.firstBoardInOrder || (boards == 1 && areas.count > 3)
+            let automatic: [BoardLayout] = bigFirst ? [.nine, .six, .four] : automaticLayouts
+            return (0..<boards).map { fixed ?? automatic[$0 % automatic.count] }
         case .allMyPhotos:
             // A mesma foto pode valer em 2 áreas (2ª área): conta uma vez.
             let fresh = Set(areas.flatMap { mineFresh[$0] ?? [] })
             let all = fresh.union(areas.flatMap { mineUsed[$0] ?? [] })
             let total = fresh.isEmpty ? all.count : fresh.count
             guard total > 0 else { return (0..<3).map { fixed ?? automaticLayouts[$0] } }
+            // Só as dela: a soma dos formatos é o número de fotos, para nenhuma ficar de fora. Com o pacote, ele completa.
+            if request.source.repeatsToFill, fixed == nil || total < fixed!.photoCount { return exactLayouts(total) }
             let size = (fixed ?? .nine).photoCount
             let count = min(maxBoards, (total + size - 1) / size)
             var layouts = Array(repeating: fixed ?? .nine, count: count)
@@ -292,6 +361,46 @@ public enum BoardGeneration {
             }
             return layouts
         }
+    }
+
+    /// Os formatos que somam `total` fotos, com o menor número de murais (até 12). Sem soma exata (5, 7 e 11), a que passa menos: o
+    /// último mural completa com fotos que já estão nos outros. Nenhum formato é maior que `total`: o mesmo mural não repete foto (com
+    /// 5, são dois de 4, e não um de 6 que encolheria para 4 e deixaria uma de fora).
+    static func exactLayouts(_ total: Int) -> [BoardLayout] {
+        guard total < maxBoards * BoardLayout.nine.photoCount else { return Array(repeating: .nine, count: maxBoards) }
+        guard total > BoardLayout.four.photoCount else { return [.four] }
+        var best: (over: Int, boards: Int, layouts: [BoardLayout])?
+        for nines in 0...maxBoards {
+            for sixes in 0...(maxBoards - nines) {
+                for fours in 0...(maxBoards - nines - sixes) where nines + sixes + fours > 0 {
+                    let over = nines * 9 + sixes * 6 + fours * 4 - total
+                    let boards = nines + sixes + fours
+                    guard over >= 0, nines == 0 || total >= 9, sixes == 0 || total >= 6 else { continue }
+                    if let best, (best.over, best.boards) <= (over, boards) { continue }
+                    best = (over, boards, Array(repeating: .nine, count: nines) + Array(repeating: .six, count: sixes)
+                        + Array(repeating: .four, count: fours))
+                }
+            }
+        }
+        return best?.layouts ?? [.four]
+    }
+
+    /// Divide `n` quadros pelas fotos que cada área ainda tem: pelo menos 1 para cada, e depois sempre para a que tem mais por
+    /// entrar. O que passar das fotos dela se divide por igual (o pacote completa).
+    static func share(_ n: Int, left: [Int]) -> [Int] {
+        guard !left.isEmpty else { return [] }
+        var result = Array(repeating: 0, count: left.count)
+        var free = n
+        for k in left.indices where free > 0 && left[k] > 0 { result[k] = 1; free -= 1 }
+        while free > 0, let next = left.indices.filter({ result[$0] < left[$0] }).max(by: { a, b in
+            let x = left[a] - result[a], y = left[b] - result[b]
+            return x != y ? x < y : a > b
+        }) {
+            result[next] += 1
+            free -= 1
+        }
+        for k in 0..<max(0, free) { result[k % left.count] += 1 }
+        return result
     }
 
     /// Divide `n` quadros entre as áreas, o mais igual possível; a sobra vai começando pela área `start`.
@@ -326,13 +435,6 @@ public enum BoardGeneration {
         bytes[8] = (bytes[8] & 0x3F) | 0x80
         return UUID(uuid: (bytes[0], bytes[1], bytes[2], bytes[3], bytes[4], bytes[5], bytes[6], bytes[7],
                            bytes[8], bytes[9], bytes[10], bytes[11], bytes[12], bytes[13], bytes[14], bytes[15]))
-    }
-
-    /// O filtro que a aba Murais mostra depois de gerar: a área, ou "Misturados".
-    public static func filterAfterGenerating(_ boards: [Board]) -> BoardFilter {
-        let areas = Set(boards.flatMap(\.areas))
-        if boards.contains(where: \.isMixed) || areas.count > 1 { return .mixed }
-        return areas.first.map { .area($0) } ?? .all
     }
 }
 

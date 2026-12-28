@@ -121,11 +121,11 @@ final class AIContractTests: XCTestCase {
         XCTAssertTrue(ImageSubthemes.mentionsFaith("Pray every morning"))
         XCTAssertFalse(ImageSubthemes.mentionsFaith("Meditar 10 minutos e ter paz"))
         XCTAssertFalse(ImageSubthemes.mentionsFaith("Feliz com a família"), "'fe' dentro de outra palavra não conta")
-        XCTAssertEqual(ImageSubthemes.of(.spirituality).count, 4)
-        XCTAssertEqual(ImageSubthemes.of(.spirituality, includingFaith: true).count, 5)
-        XCTAssertEqual(ImageSubthemes.all.count, 58, "45 e os 13 assuntos da rodada 8b")
-        XCTAssertEqual(Set(ImageSubthemes.all.map(\.id)).count, 58)
-        for area in LifeArea.allCases { XCTAssertGreaterThanOrEqual(ImageSubthemes.of(area).count, 4, "\(area)") }
+        XCTAssertEqual(ImageSubthemes.of(.spirituality).count, 6)
+        XCTAssertEqual(ImageSubthemes.of(.spirituality, includingFaith: true).count, 7)
+        XCTAssertEqual(ImageSubthemes.all.count, 65, "58, menos 3 que mudaram de área, mais os 10 da rodada 10")
+        XCTAssertEqual(Set(ImageSubthemes.all.map(\.id)).count, 65)
+        for area in LifeArea.allCases { XCTAssertGreaterThanOrEqual(ImageSubthemes.of(area).count, 3, "\(area)") }
     }
 
     func testTabelaDeErrosDoContrato() {

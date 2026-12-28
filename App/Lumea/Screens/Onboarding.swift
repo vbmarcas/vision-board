@@ -166,7 +166,7 @@ enum OnboardingDemo {
 enum OnboardingCopy {
     // 1 · Boas-vindas
     static let welcomeTitle: LocalizedStringKey = "Atinja seus objetivos e seus sonhos"
-    static let welcomeSubtitle: LocalizedStringKey = "Seu plano cria um vision board novo todo dia."
+    static let welcomeSubtitle: LocalizedStringKey = "Suas metas viram um plano e um vision board para ver todo dia."
     static let start: LocalizedStringKey = "Começar"
     static let haveAccount: LocalizedStringKey = "Já tenho conta"
     static let checking: LocalizedStringKey = "Verificando sua assinatura…"
@@ -263,7 +263,7 @@ enum OnboardingCopy {
     static let sourceUsePack: LocalizedStringKey = "Usar estas"
     static var sourcePack: LocalizedStringKey { "Usar as fotos do \(AppIdentity.name)" }
     static let sourcePackLine: LocalizedStringKey = "Já prontas, escolhidas pelo assunto do seu sonho."
-    static let sourceNote: LocalizedStringKey = "Dá para mudar depois em Você, em Suas fotos."
+    static let sourceNote: LocalizedStringKey = "Dá para mudar depois em Você, em Fotos dos murais."
 
     // 9b · O seu álbum (só com "Usar as minhas fotos"). As 3 páginas do passo a passo estão em PhotoSteps.swift.
     static let albumTitle: LocalizedStringKey = "Traga o seu álbum"
@@ -358,9 +358,8 @@ enum OnboardingCopy {
         boardCount == 1 ? "1 mural salvo no Fotos." : "\(boardCount) murais salvos no Fotos."
     }
     static let refused: LocalizedStringKey = "Sem problema. Dá para ligar depois em Você."
-    // "Tudo pronto. Abra seus murais." e "Ver meus murais" ficaram fora: o pedido manda abrir na aba Metas
-    // (item 60). Até o Gerente decidir, o botão final é o do Programador.
-    static let goToGoals: LocalizedStringKey = "Ir para minhas metas"
+    // Rodada 10: o fim abre em Hoje, com o mural e os passos do dia (`finishOnboarding`).
+    static let goToDay: LocalizedStringKey = "Ir para o meu dia"
 }
 
 // MARK: - 1 · Boas-vindas
@@ -374,6 +373,8 @@ struct WelcomeScreen: View {
     @State private var restoring = false
     @State private var notFound = false
     @State private var showAccount = false
+    /// O que fazer quando "Já tenho conta" terminar de fechar.
+    @State private var afterAccount: (() -> Void)?
 
     /// "Já tenho conta" (rodada 9): entrar com a Apple e trazer tudo do iCloud. Nas versões sem a conta e no ensaio, fica o
     /// caminho de antes, que só procura a assinatura.
@@ -446,8 +447,12 @@ struct WelcomeScreen: View {
                 .padding(.bottom, Metrics.bottomExtra)
             }
         }
-        .sheet(isPresented: $showAccount) {
-            HaveAccountSheet(onStart: onStart, onRestoredSubscription: onRestored).environment(model)
+        .sheet(isPresented: $showAccount, onDismiss: {
+            let next = afterAccount
+            afterAccount = nil
+            next?()
+        }) {
+            HaveAccountSheet(onStart: { afterAccount = onStart }, onRestoredSubscription: { afterAccount = onRestored }).environment(model)
         }
     }
 }
@@ -601,23 +606,25 @@ struct DreamScreen: View {
     }
 }
 
-/// Ideias para tocar no passo do sonho. PROVISÓRIAS (o Redator revisa).
+/// Ideias para tocar no passo do sonho. Cada uma cai na própria área e numa receita dela, em PT e EN (`Rodada10Tests` confere):
+/// é o que dá passos e fotos do assunto, e a área não muda sozinha quando ela toca.
 enum DreamIdeas {
     /// Chaves do catálogo de textos (traduzidas por `L`).
     static func ideas(for area: LifeArea) -> [String] {
         switch area {
-        case .finances: ["Juntar minha reserva", "Quitar dívidas", "Viagem dos sonhos", "Primeiro imóvel"]
+        case .finances: ["Juntar minha reserva", "Quitar dívidas", "Abrir meu negócio", "Comprar um carro", "Começar a investir"]
         case .healthAndBody: ["Ter mais energia", "Treinar com constância", "Dormir melhor", "Comer bem"]
-        case .career: ["Uma nova função", "Mudar de área", "Abrir meu negócio"]
-        case .love: ["Um amor tranquilo", "Mais tempo a dois", "Amor-próprio"]
-        case .family: ["Mais tempo juntos", "Viajar em família", "Cuidar de quem amo"]
+        case .career: ["Uma nova função", "Mudar de área", "Liderar uma equipe"]
+        case .love: ["Um amor tranquilo", "Mais tempo a dois", "Planejar o casamento"]
+        case .family: ["Mais tempo em família", "Mais tempo com amigos", "Ter um filho", "Cuidar de quem amo", "Adotar um bichinho"]
         case .spirituality: ["Meditar todo dia", "Mais paz", "Gratidão diária"]
         case .home: ["Minha casa própria", "Casa organizada", "Um cantinho meu"]
         case .travel: ["Conhecer outro país", "Uma viagem por ano", "Uma viagem só minha"]
+        case .selfCare: ["Cuidar da pele", "Renovar meu estilo", "Um tempo só meu", "Amor-próprio"]
         // Item 72 (PROVISÓRIO): o que é de estudo passou para Estudos.
         case .studies: ["Aprender um idioma", "Ler mais livros", "Terminar um curso", "Passar numa prova"]
         case .personalGrowth: ["Ter mais disciplina", "Cuidar da mente", "Um hábito novo"]
-        case .leisure: ["Um hobby novo", "Mais tempo com amigos", "Mais natureza"]
+        case .leisure: ["Um hobby novo", "Ir a mais shows", "Mais natureza"]
         }
     }
 }
@@ -1879,7 +1886,7 @@ struct NextStepsScreen: View {
                        value: answers)
             .animation(.easeInOut(duration: 0.2), value: later)
         } bottom: {
-            WideButton(title: OnboardingCopy.goToGoals, action: onFinish)
+            WideButton(title: OnboardingCopy.goToDay, action: onFinish)
         }
         .fullScreenCover(item: $asking) { kind in
             PermissionPrimer(kind: kind) { Task { await ask(kind) } }

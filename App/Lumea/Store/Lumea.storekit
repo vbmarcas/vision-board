@@ -40,12 +40,12 @@
           },
           "localizations" : [
             {
-              "description" : "Murais novos todo dia, para todas as suas metas",
+              "description" : "Metas e murais sem limite",
               "displayName" : "Anual",
               "locale" : "pt_BR"
             },
             {
-              "description" : "New boards every day, for all your goals",
+              "description" : "Unlimited goals and boards",
               "displayName" : "Yearly",
               "locale" : "en_US"
             }
@@ -72,12 +72,12 @@
           "internalID" : "6740000002",
           "localizations" : [
             {
-              "description" : "Murais novos todo dia, para todas as suas metas",
+              "description" : "Metas e murais sem limite",
               "displayName" : "Mensal",
               "locale" : "pt_BR"
             },
             {
-              "description" : "New boards every day, for all your goals",
+              "description" : "Unlimited goals and boards",
               "displayName" : "Monthly",
               "locale" : "en_US"
             }

@@ -21,7 +21,7 @@ final class MetasOrganizadasTests: XCTestCase {
         weekly.markDone(on: today.adding(days: -1)) // sexta, a mesma semana do sábado 19/12
         let g = goal([late, now, tomorrow, undated, done], habits: [daily, weekly])
         let rows = GoalAgenda.today([g], today: today)
-        XCTAssertEqual(rows.map(\.title), ["Meditar", "Atrasado", "Hoje"], "o hábito da semana já feito sai de Hoje")
+        XCTAssertEqual(rows.map(\.title), ["Meditar", "Atrasado", "Hoje", "Sem data"], "o hábito da semana já feito sai de Hoje")
         var doneToday = daily
         doneToday.markDone(on: today)
         XCTAssertEqual(GoalAgenda.today([goal([], habits: [doneToday])], today: today).map(\.isDone), [true],
@@ -45,13 +45,14 @@ final class MetasOrganizadasTests: XCTestCase {
         XCTAssertFalse(week.flatMap(\.steps).contains { $0.title == "D8" }, "além de 7 dias fica só na meta")
     }
 
-    /// Decisão 47: passo sem data fica só dentro da própria meta (nem em Hoje, nem em Esta semana).
-    func testSemDataFicaSoNaMeta() {
-        let g = goal([OneTimeAction(title: "Sem data"), OneTimeAction(title: "Longe", date: today.adding(days: 40))],
+    /// Decisão 56 (troca a 47): o passo sem data aparece em Hoje um por dia, na ordem da meta; nunca em Esta semana.
+    func testSemDataApareceUmPorDiaEmHoje() {
+        let g = goal([OneTimeAction(title: "Sem data"), OneTimeAction(title: "Outro sem data"),
+                      OneTimeAction(title: "Longe", date: today.adding(days: 40))],
                      habits: [RecurringAction(title: "Meditar", frequency: .daily)])
-        XCTAssertEqual(GoalAgenda.today([g], today: today).map(\.title), ["Meditar"], "só o hábito")
+        XCTAssertEqual(GoalAgenda.today([g], today: today).map(\.title), ["Meditar", "Sem data"], "um só, e o 1º")
         XCTAssertTrue(GoalAgenda.week([g], today: today).isEmpty)
-        XCTAssertTrue(GoalAgenda.stepCount(g) == (0, 2), "na meta, os dois continuam contando")
+        XCTAssertTrue(GoalAgenda.stepCount(g) == (0, 3), "na meta, todos contam")
     }
 
     func testContagemEConcluida() {

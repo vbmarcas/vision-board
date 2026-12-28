@@ -459,7 +459,11 @@
           "formacao",
           "capacitacao",
           "treinamento",
-          "mba"
+          "mba",
+          "terminar um curso",
+          "terminar meu curso",
+          "concluir um curso",
+          "concluir o curso"
         ],
         "en": [
           "course",
@@ -475,7 +479,10 @@
           "online course",
           "training",
           "mba",
-          "bootcamp"
+          "bootcamp",
+          "finish a course",
+          "finish my course",
+          "complete a course"
         ]
       },
       "subtemas": [

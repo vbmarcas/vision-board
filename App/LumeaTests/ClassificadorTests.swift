@@ -2,9 +2,10 @@ import XCTest
 import LumeaCore
 @testable import Lumea
 
-/// Rodada 7a, item 54 (antes 6b, item 47): quantas das fotos do pacote o motor acerta, com a área que o app usa como gabarito
-/// (a do manifest, já com as trocas do `PackRetag`), no total e por camada (texto, o que ela ensinou, SigLIP, Vision).
-/// Rodada 9: voltou a medir as 509. As da rodada 8b entraram na calibração, com os 13 assuntos novos.
+/// Rodada 7a, item 54 (antes 6b, item 47): quantas das fotos do pacote o motor acerta, no total e por camada (texto, o que ela
+/// ensinou, SigLIP, Vision). O gabarito é a área em que cairia uma foto assim, subida pela pessoa: a do pacote (`PackRetag`),
+/// menos nas fotos que ilustram a meta de outra área (`calibracao.cena` do arquivo, feito por ferramentas/siglip/calibrar.py).
+/// Mede todas as fotos do pacote: as das 12 áreas (rodada 10) também entraram na calibração.
 /// A Vision e o Core ML só rodam no iPhone ou no simulador: este teste roda no Mac.
 /// O resultado sai no log ("CLASSIFICADOR: …") e como anexo do teste.
 /// Meta da rodada 7a: 85% certas e no máximo 10% sem área (com o `SigLIPImagem.mlpackage` no app).
@@ -12,6 +13,7 @@ final class ClassificadorTests: XCTestCase {
     func testAcertosNasFotosDoPacote() throws {
         let items = PhotoLibrary.pack.items
         try XCTSkipIf(items.isEmpty, "o pacote de imagens não está no app")
+        let scene = try Self.sceneAreas()
         var right = 0, noArea = 0, failed = 0
         /// Por camada que decidiu: (certas, decididas).
         var byLayer: [PhotoAreaLayer: (right: Int, total: Int)] = [:]
@@ -28,7 +30,7 @@ final class ClassificadorTests: XCTestCase {
                 misses.append("\(item.id) → sem área")
                 continue
             }
-            let ok = area.rawValue == item.area
+            let ok = area.rawValue == scene[item.id] ?? item.area
             if ok { right += 1 } else { misses.append("\(item.id) → \(area.rawValue) (\(layer.rawValue))") }
             let old = byLayer[layer] ?? (0, 0)
             byLayer[layer] = (old.right + (ok ? 1 : 0), old.total + 1)
@@ -53,5 +55,12 @@ final class ClassificadorTests: XCTestCase {
             XCTAssertGreaterThanOrEqual(Double(right) / Double(total), 0.85, "meta da rodada 7a: 85% certas")
             XCTAssertLessThanOrEqual(Double(noArea) / Double(total), 0.10, "meta da rodada 7a: no máximo 10% sem área")
         }
+    }
+
+    /// Foto do pacote → a área da cena, quando não é a do pacote.
+    private static func sceneAreas() throws -> [String: String] {
+        let url = try XCTUnwrap(PhotoClassifier.areaVectorsURL, "areas_siglip.json não está no app")
+        let file = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
+        return try XCTUnwrap((file["calibracao"] as? [String: Any])?["cena"] as? [String: String], "sem o gabarito de cena")
     }
 }

@@ -453,7 +453,8 @@ struct DeleteAccountView: View {
 struct HaveAccountSheet: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
-    /// Entrou, e a conta ainda estava vazia: segue o início, já com a conta ligada.
+    /// Entrou, e a conta ainda estava vazia: segue o início, já com a conta ligada. Quem abriu a folha só muda de tela quando ela
+    /// terminar de fechar (`onDismiss`).
     let onStart: () -> Void
     /// A assinatura voltou, sem conta: segue o caminho de antes.
     let onRestoredSubscription: () -> Void
@@ -533,10 +534,9 @@ struct HaveAccountSheet: View {
         }
     }
 
-    /// A tela só muda depois que a folha terminou de fechar.
-    private func close(then action: @escaping () -> Void) {
+    private func close(then action: () -> Void) {
+        action()
         dismiss()
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { action() }
     }
 }
 

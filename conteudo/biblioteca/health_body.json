@@ -313,7 +313,11 @@
           "push up",
           "pushup",
           "pull up",
-          "pullup"
+          "pullup",
+          "train consistently",
+          "train regularly",
+          "train more",
+          "start training"
         ]
       },
       "subtemas": [
@@ -327,7 +331,7 @@
         },
         {
           "id": "health_body.movement",
-          "peso": 1
+          "peso": 2
         }
       ],
       "tipoNumero": "peso",
@@ -668,11 +672,7 @@
         },
         {
           "id": "leisure.cooking",
-          "peso": 1
-        },
-        {
-          "id": "health_body.energy",
-          "peso": 1
+          "peso": 2
         }
       ],
       "tipoNumero": "nenhum",

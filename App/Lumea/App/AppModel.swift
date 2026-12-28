@@ -5,17 +5,6 @@ import UserNotifications
 import WidgetKit
 import LumeaCore
 
-/// Uma linha da lista "Hoje": ação pontual ou hábito de uma meta.
-struct TodayAction: Identifiable, Equatable {
-    enum Kind: Equatable { case recurring, oneTime }
-    let id: UUID
-    let goalID: UUID
-    let kind: Kind
-    let title: String
-    let subtitle: String
-    let isDone: Bool
-}
-
 /// Estado do app e as regras do LumeaCore ligadas às telas.
 @MainActor
 @Observable
@@ -28,8 +17,10 @@ final class AppModel {
     let baseCatalog: SubthemeCatalog
     /// O catálogo do motor, com as fotos da pessoa na frente nas áreas delas; com "Só as minhas fotos"
     /// (rodada 6b), só as dela ou, sem nenhuma, os gradientes.
-    var catalog: SubthemeCatalog {
-        var catalog = baseCatalog.withUserPhotos(snapshot.userPhotos, choice: snapshot.settings.boardPhotos)
+    var catalog: SubthemeCatalog { catalog(for: snapshot.settings.boardPhotos) }
+
+    private func catalog(for choice: BoardPhotoChoice) -> SubthemeCatalog {
+        var catalog = baseCatalog.withUserPhotos(snapshot.userPhotos, choice: choice)
         // Rodada 7b, tela 2b: a resposta dela sobre imagens de fé vale mais que o texto das metas.
         catalog.faithChoice = snapshot.settings.faithImages
         return catalog
@@ -48,9 +39,6 @@ final class AppModel {
     /// Permissões de verdade (rodada 4). `nil` = ainda não perguntou ao sistema.
     private(set) var remindersStatus: UNAuthorizationStatus?
     private(set) var photosStatus: PHAuthorizationStatus?
-    /// "Ver em Murais" (rodada 7a, item 51): o mural que a aba Murais abre e o filtro que ela mostra.
-    var requestedBoardID: UUID?
-    var requestedBoardFilter: BoardFilter?
     /// Os vetores das fotos dela (item 54.3), num arquivo do app; carregados na primeira vez que precisa.
     @ObservationIgnored private var photoVectorsCache: [UUID: PhotoVector]?
     /// Sobe quando a chave de teste muda, para as telas lerem de novo (fica fora do `#if`: o `@Observable` só
@@ -205,8 +193,7 @@ final class AppModel {
         photoSorting = nil
         lockAlbumCount = nil
         requestedTab = nil
-        requestedBoardID = nil
-        requestedBoardFilter = nil
+        lastGenerateChoice = nil
         snapshot = AppSnapshot()
         save()
         // O mesmo da 1ª abertura: widgets vazios, lembretes refeitos e as versões do motor de fotos em dia (sem isso,
@@ -278,7 +265,13 @@ final class AppModel {
     /// Retrato do dia no App Group para o widget, e o pedido para ele se redesenhar.
     private func publishForWidgets() {
         guard !isDemo else { return }
-        SharedStore.write(snapshot)
+        // O widget e o atalho "Mural do dia" seguem o plano que vale aqui, inclusive com "Tudo liberado (teste)". Só com o que a loja
+        // disse por último, o mural deles seria outro.
+        var shared = snapshot
+        if Plan.resolve(current: nil, lastKnown: shared.settings.lastKnownSubscription) != plan {
+            shared.settings.lastKnownSubscription = plan == .paid ? .paid : .free
+        }
+        SharedStore.write(shared)
         WidgetBoardImages.write(snapshot.boards.filter { !$0.isHidden })
         WidgetCenter.shared.reloadAllTimelines()
     }
@@ -308,7 +301,6 @@ final class AppModel {
         if isDemo { return DemoLaunch.screen != .paywallNoReminders }
         return remindersStatus == .authorized || remindersStatus == .provisional || remindersStatus == .ephemeral
     }
-    var photosRefused: Bool { photosStatus == .denied || photosStatus == .restricted }
 
     /// Depois da tela própria "Lembrete": o aviso do sistema.
     func askReminders() async {
@@ -367,7 +359,11 @@ final class AppModel {
         let parts = Calendar.current.dateComponents([.hour, .minute], from: Date())
         let now = TimeOfDay(hour: parts.hour ?? 0, minute: parts.minute ?? 0) ?? NotificationSettings.defaultTime
         var planned = NotificationPlanner.plan(today: today, now: now, settings: snapshot.settings.notifications,
-                                               pool: rotationPool, goals: snapshot.goals, log: snapshot.log)
+                                               pool: rotationPool, goals: snapshot.goals, log: snapshot.log, focus: snapshot.focus)
+        if let review = ReviewReminder.plan(today: today, now: now, settings: snapshot.settings, goals: snapshot.goals,
+                                            canReview: canReview) {
+            planned.append(review)
+        }
         // Dia 5 do teste grátis (só com lembretes permitidos e renovação ligada; senão, nada é agendado).
         if subscriptions.status == .trial, let start = subscriptions.trialStart,
            let trial = TrialReminder.plan(trialStart: DayKey(date: start, calendar: Calendar.current),
@@ -398,7 +394,15 @@ final class AppModel {
         Task { await refreshReminders() }
     }
 
-    /// Link de um widget (`lumea://murais`, `lumea://metas`).
+    /// "Lembrar de rever a semana" (Você → Lembretes, rodada 10).
+    func setReviewReminder(_ on: Bool) {
+        guard !isDemo, snapshot.settings.reviewReminder != on else { return }
+        snapshot.settings.reviewReminder = on
+        save()
+        Task { await refreshReminders() }
+    }
+
+    /// Link de um widget (`lumea://hoje`, `lumea://murais`, `lumea://metas`).
     func open(_ url: URL) {
         if let tab = AppTab(link: url) { requestedTab = tab }
     }
@@ -459,12 +463,13 @@ final class AppModel {
         Task { await refreshReminders() }
     }
 
-    /// Editar (menu "…" da meta): o texto, o apelido, a área e os passos.
-    func updateGoal(_ id: UUID, text: String, nickname: String?, choice: PlanChoice) {
+    /// Editar (menu "…" da meta): o texto, o apelido, a data, a área e os passos. Sem `targetDate`, a data fica como está.
+    func updateGoal(_ id: UUID, text: String, nickname: String?, targetDate: DayKey? = nil, choice: PlanChoice) {
         guard !isDemo, let gi = snapshot.goals.firstIndex(where: { $0.id == id }) else { return }
         let clean = text.trimmingCharacters(in: .whitespacesAndNewlines)
         if !clean.isEmpty { snapshot.goals[gi].text = clean }
         snapshot.goals[gi].nickname = GoalNickname.clean(nickname)
+        if let targetDate { snapshot.goals[gi].targetDate = targetDate }
         snapshot.goals[gi].area = choice.area
         snapshot.goals[gi].plan = PlanEngine.plan(choice, replacing: snapshot.goals[gi].plan, today: today)
         save()
@@ -473,31 +478,43 @@ final class AppModel {
 
     /// "Concluir": vai para Concluídas e deixa de contar no limite do grátis.
     func concludeGoal(_ id: UUID) {
+        change(id) {
+            $0.concludedOn = today
+            $0.pausedOn = nil
+        }
+    }
+
+    /// "Pausar" (rodada 10): sai de Hoje, dos lembretes e do widget. Nada se perde: os passos e as marcações ficam.
+    func pauseGoal(_ id: UUID) { change(id) { $0.pausedOn = today } }
+
+    /// "Retomar": volta para as metas em andamento, do ponto em que parou.
+    func resumeGoal(_ id: UUID) { change(id) { $0.pausedOn = nil } }
+
+    /// Muda uma meta, salva e refaz os lembretes.
+    private func change(_ id: UUID, _ edit: (inout Goal) -> Void) {
         guard !isDemo, let gi = snapshot.goals.firstIndex(where: { $0.id == id }) else { return }
-        snapshot.goals[gi].concludedOn = today
+        edit(&snapshot.goals[gi])
         save()
         Task { await refreshReminders() }
     }
 
     /// "Reabrir" (8a.1, item 10): a meta que ela concluiu volta para as metas em andamento.
     func reopenGoal(_ id: UUID) {
-        guard !isDemo, let gi = snapshot.goals.firstIndex(where: { $0.id == id }) else { return }
-        snapshot.goals[gi].concludedOn = nil
-        save()
-        Task { await refreshReminders() }
+        change(id) { $0.concludedOn = nil }
     }
 
-    /// Marca ou desmarca um hábito hoje na meta aberta (8a.1, item 5), com a regra do Hoje: desmarca se já foi
-    /// marcado hoje; senão, marca se o período ainda pede vez.
+    /// Marca ou desmarca um hábito, em Hoje e na meta aberta (8a.1, item 5). Marcado hoje: desmarca. Se o período ainda pede vez:
+    /// marca. Semana ou mês completos em outro dia: o toque desfaz a última marcação.
     func toggleHabitToday(goalID: UUID, actionID: UUID) {
         guard let gi = snapshot.goals.firstIndex(where: { $0.id == goalID }),
               let ai = snapshot.goals[gi].plan.recurringActions.firstIndex(where: { $0.id == actionID }) else { return }
-        if snapshot.goals[gi].plan.recurringActions[ai].completions.contains(today) {
+        if snapshot.goals[gi].plan.recurringActions[ai].completions.contains(today)
+            || !snapshot.goals[gi].plan.recurringActions[ai].markDone(on: today) {
             snapshot.goals[gi].plan.recurringActions[ai].unmarkDone(inPeriodOf: today)
-        } else {
-            _ = snapshot.goals[gi].plan.recurringActions[ai].markDone(on: today)
         }
         save()
+        // O lembrete de mais tarde diz o passo que falta, não o que ela acabou de marcar.
+        Task { await refreshReminders() }
     }
 
     /// "Apagar": sai das listas, dos lembretes e do widget. Os murais dela continuam em Murais.
@@ -512,20 +529,33 @@ final class AppModel {
 
     var goals: [Goal] { GoalRanking.ordered(snapshot.goals) }
 
-    var focusArea: LifeArea? { snapshot.focus.focus(on: today) }
-
     func goal(_ id: UUID) -> Goal? { snapshot.goals.first { $0.id == id } }
 
-    /// Progresso da meta de foco (a de maior prioridade na área do foco).
-    var focusProgress: Double? {
-        guard let area = focusArea else { return nil }
-        return goals.first { $0.area == area }.flatMap { progress(of: $0) }
+    /// As metas em andamento, na ordem dela.
+    var activeGoals: [Goal] { goals.filter(GoalAgenda.isActive) }
+
+    /// A meta em foco (rodada 10): a do foco do mês ou, sem foco escolhido, a primeira. A mesma do widget.
+    var focusGoal: Goal? { WidgetDay.focusGoal(goals, focus: snapshot.focus, today: today) }
+
+    /// "Deixar em foco": a meta vira a primeira (os murais dela saem mais no mural do dia), e a área dela é o foco do mês.
+    func setFocus(goal id: UUID) {
+        guard !isDemo, let goal = goal(id) else { return }
+        snapshot.goals = GoalRanking.puttingFirst(id, in: snapshot.goals)
+        snapshot.focus.setFocus(goal.area, for: today.monthKey)
+        save()
+        Task { await refreshReminders() }
     }
 
-    /// Progresso mostrado na tela (o mesmo do widget).
-    func progress(of goal: Goal) -> Double? { GoalTexts.progress(goal, today: today) }
+    /// "Qual o foco deste mês?" em Hoje: nos primeiros dias do mês, com mais de uma meta em andamento.
+    var asksMonthFocus: Bool { snapshot.focus.asks(on: today) && activeGoals.count > 1 }
+
+    /// Progresso mostrado na tela (o mesmo do widget). `nil`: a meta ainda não tem passos.
+    func progress(of goal: Goal) -> Double? { GoalProgress.overall(goal, today: today) }
 
     func areaName(_ area: LifeArea) -> String { language.pick(area.name) }
+
+    /// O nome curto, para onde o espaço é pouco: "Finanças", "Autocuidado".
+    func areaShortName(_ area: LifeArea) -> String { language.pick(area.shortName) }
 
     // MARK: - Mural do dia (DailyBoardEngine)
 
@@ -547,76 +577,35 @@ final class AppModel {
         }
     }
 
-    // MARK: - Ações de hoje
+    // MARK: - Passos de hoje
 
-    var todayActions: [TodayAction] {
-        var rows: [TodayAction] = []
-        // Rodada 8a: a meta que ela concluiu sai do dia a dia.
-        for goal in goals where goal.concludedOn == nil {
-            for action in goal.plan.recurringActions {
-                let done = action.completions.contains(today)
-                let full = action.isDone(inPeriodOf: today)
-                guard done || !full else { continue }
-                // Só o apelido na linha de baixo, como no esboço Tela9 (rodada 4d, item 28); com o "Quando?" na frente
-                // (rodada 8a): "Depois do café · Inglês".
-                let subtitle = [action.when?.label(language), goal.shortName(language)].compactMap { $0 }.joined(separator: " · ")
-                rows.append(TodayAction(id: action.id, goalID: goal.id, kind: .recurring, title: action.title,
-                                        subtitle: subtitle, isDone: done))
-            }
-            for action in goal.plan.oneTimeActions where !action.isDone {
-                guard let date = action.date, date <= today else { continue }
-                rows.append(TodayAction(id: action.id, goalID: goal.id, kind: .oneTime, title: action.title,
-                                        subtitle: goal.shortName(language), isDone: false))
-            }
-        }
-        return rows
-    }
+    /// Os passos de hoje, na ordem do dia. Os marcados hoje continuam na lista.
+    var todaySteps: [GoalAgenda.Step] { GoalAgenda.today(goals, today: today) }
 
-    func subtitle(for action: RecurringAction, in goal: Goal) -> String {
-        GoalTexts.subtitle(for: action, in: goal, today: today, language: language)
-    }
+    /// Os passos com data nos próximos 7 dias.
+    var nextDays: [GoalAgenda.Day] { GoalAgenda.week(goals, today: today) }
 
-    func toggle(_ row: TodayAction) {
-        guard let gi = snapshot.goals.firstIndex(where: { $0.id == row.goalID }) else { return }
-        switch row.kind {
-        case .recurring:
-            guard let ai = snapshot.goals[gi].plan.recurringActions.firstIndex(where: { $0.id == row.id }) else { return }
-            if row.isDone {
-                snapshot.goals[gi].plan.recurringActions[ai].unmarkDone(inPeriodOf: today)
-            } else {
-                _ = snapshot.goals[gi].plan.recurringActions[ai].markDone(on: today)
-            }
-        case .oneTime:
-            guard let oi = snapshot.goals[gi].plan.oneTimeActions.firstIndex(where: { $0.id == row.id }) else { return }
-            snapshot.goals[gi].plan.oneTimeActions[oi].isDone.toggle()
-        }
-        save()
-    }
-
-    /// Marca ou desmarca um passo das seções de Metas (rodada 6b, item 50).
+    /// Marca ou desmarca um passo de hoje (ou o "Desfazer" do aviso).
     func toggle(step: GoalAgenda.Step) {
-        toggle(TodayAction(id: step.id, goalID: step.goalID, kind: step.kind == .recurring ? .recurring : .oneTime,
-                           title: step.title, subtitle: "", isDone: step.isDone))
+        switch step.kind {
+        case .recurring: toggleHabitToday(goalID: step.goalID, actionID: step.id)
+        case .oneTime: toggleOneTime(goalID: step.goalID, actionID: step.id)
+        }
     }
 
     func toggleOneTime(goalID: UUID, actionID: UUID) {
         guard let gi = snapshot.goals.firstIndex(where: { $0.id == goalID }),
               let oi = snapshot.goals[gi].plan.oneTimeActions.firstIndex(where: { $0.id == actionID }) else { return }
-        snapshot.goals[gi].plan.oneTimeActions[oi].isDone.toggle()
+        let done = snapshot.goals[gi].plan.oneTimeActions[oi].isDone
+        snapshot.goals[gi].plan.oneTimeActions[oi].setDone(!done, on: today)
         save()
+        Task { await refreshReminders() }
     }
 
     // MARK: - Murais (biblioteca, rodada 7a, item 52)
 
-    /// Favoritos primeiro, depois os mais novos (rodada 7a, item 51: antes os novos iam para o fim).
-    var boardsNewestFirst: [Board] { BoardLibrary.ordered(snapshot.boards) }
-
-    /// Os murais do filtro; em "Todos", o de hoje primeiro. No grátis, os bloqueados aparecem (com cadeado).
-    func boards(_ filter: BoardFilter) -> [Board] {
-        BoardLibrary.boards(snapshot.boards, filter: filter, todayID: todayBoard?.id)
-    }
-
-    var boardChips: [BoardFilterChip] { BoardLibrary.chips(snapshot.boards) }
+    /// Os murais do filtro, os mais novos primeiro. No grátis, os bloqueados aparecem (com cadeado).
+    func boards(_ filter: BoardFilter) -> [Board] { BoardLibrary.boards(snapshot.boards, filter: filter) }
 
     /// No grátis, o mural fora da troca do dia fica com cadeado.
     func isLocked(_ board: Board) -> Bool { BoardLibrary.isLocked(board, plan: plan, rotation: rotationPool) }
@@ -628,13 +617,10 @@ final class AppModel {
         recordTodayBoard()
     }
 
-    /// O alfinete da tela cheia é o mesmo coração.
-    func togglePin(_ id: UUID) { toggleFavorite(id) }
-
     /// "Trocar só entre os favoritos" (Você → Tela de bloqueio).
     var rotateOnlyFavorites: Bool { snapshot.settings.rotateOnlyFavorites }
 
-    /// Rodada 7b, tela 2b: "Imagens de fé nos seus murais", que dá para mudar depois em Você (Suas fotos).
+    /// Rodada 7b, tela 2b: "Imagens de fé nos seus murais", que dá para mudar depois em Você, em Fotos.
     /// Aparece para quem tem Espiritualidade. Vale para os murais novos; os de agora ficam como estão.
     var showsFaithChoice: Bool {
         snapshot.settings.faithImages != nil || snapshot.goals.contains { $0.area == .spirituality }
@@ -656,21 +642,41 @@ final class AppModel {
         publishForWidgets()
     }
 
-    /// O nome das áreas do mural ("Viagens + Carreira").
+    /// As áreas do mural: "Viagens", "Viagens + Carreira" ou, a partir de 4, "Misturado · 4 áreas".
     func areasLabel(_ board: Board) -> String? {
         let areas = BoardLibrary.areas(of: board)
-        return areas.isEmpty ? nil : areas.map(areaName).joined(separator: " + ")
+        switch areas.count {
+        case 0: return nil
+        case 1: return areaName(areas[0])
+        case 2, 3: return areas.map { areaShortName($0) }.joined(separator: " + ")
+        default: return String(localized: "Misturado · \(areas.count) áreas")
+        }
     }
 
-    /// "Ver em Murais": a aba abre no 1º mural criado, com o filtro da área gerada.
-    func showInBoards(_ ids: [UUID]) {
-        let created = snapshot.boards.filter { ids.contains($0.id) }
-        requestedBoardFilter = created.isEmpty ? nil : BoardGeneration.filterAfterGenerating(created)
-        requestedBoardID = ids.first
-        requestedTab = .boards
+    /// O nome do mural na grade: o título dela ou, sem ele, as áreas.
+    func boardName(_ board: Board) -> String {
+        if let title = board.title, !title.isEmpty { return title }
+        return areasLabel(board) ?? String(localized: "Mural")
     }
 
-    var canGenerateBoards: Bool { Entitlements.canUse(.readyMadeBoards, plan: plan) }
+    /// A linha de baixo na grade: "Mural de hoje", as áreas (quando em cima está o título) ou o dia em que ele saiu.
+    func boardDetail(_ board: Board, isToday: Bool) -> String {
+        if isToday { return String(localized: "Mural de hoje") }
+        if board.title?.isEmpty == false, let areas = areasLabel(board) { return areas }
+        return Formats.dayAndMonth(board.createdOn, language)
+    }
+
+    /// Os murais pedidos, na ordem pedida, para a tela cheia (os que ela acabou de gerar, os de uma meta).
+    func viewer(_ ids: [UUID], start: UUID? = nil) -> BoardsToView? {
+        let boards = ids.compactMap { id in snapshot.boards.first { $0.id == id } }
+        guard let first = start ?? boards.first?.id, boards.contains(where: { $0.id == first }) else { return nil }
+        return BoardsToView(boards: boards, start: first)
+    }
+
+    /// No grátis, só enquanto ela não tem nenhum (aí sai 1).
+    var canGenerateBoards: Bool { Entitlements.canCreateBoard(plan: plan, boards: snapshot.boards) }
+    /// Quantos quiser: do plano completo.
+    var hasUnlimitedBoards: Bool { Entitlements.canUse(.readyMadeBoards, plan: plan) }
 
     /// O que a folha "Gerar murais" mostra depois de gerar.
     struct GenerationResult: Equatable {
@@ -679,16 +685,21 @@ final class AppModel {
         var areasWithoutPhotos: [LifeArea]
         /// Item 71: nenhum mural saiu por ter menos de 4 fotos dela; quantas faltam.
         var missingPhotos: Int = 0
+        /// Quantos ficaram de fora por sair com as mesmas fotos de outro.
+        var repeated: Int = 0
     }
 
     /// "Gerar murais" (rodada 7a, item 53): 1 ou mais áreas (decisão 50; ou "Meu ano"), "3 murais" ou "Usar todas as minhas
     /// fotos", e o formato. Os murais novos entram na reserva do dia e vêm primeiro na aba Murais.
     /// `goals` (rodada 8b): as metas que dizem o assunto das fotos e da frase; `nil`: todas as das áreas.
+    /// `photos` (rodada 10): com quais fotos sair desta vez. "Só as minhas" aqui vale para os murais novos e não mexe nos outros;
+    /// misturar com as do Lumea muda também a escolha de Você (senão as do Lumea sairiam sozinhas depois). `nil`: a de Você.
     @discardableResult
     func generateBoards(areas: [LifeArea], count: BoardGeneration.Count = .three,
                         layout: BoardGeneration.LayoutChoice = .automatic, goals: [Goal]? = nil,
-                        firstBoardInOrder: Bool = false) -> GenerationResult {
+                        photos: BoardPhotoChoice? = nil, firstBoardInOrder: Bool = false) -> GenerationResult {
         guard !isDemo, !areas.isEmpty else { return GenerationResult(ids: [], areasWithoutPhotos: []) }
+        if photos == .mixed { setBoardPhotos(.mixed) }
         let goals = goals ?? snapshot.goals
         var phrases: [LifeArea: [String]] = [:]
         for area in areas {
@@ -700,7 +711,7 @@ final class AppModel {
         }
         let seed = StableHash.fnv1a("lumea.gerar.\(today.dayNumber).\(snapshot.boards.count).\(Date().timeIntervalSince1970)")
         let outcome = BoardGeneration.generate(BoardGeneration.Request(
-            areas: areas, count: count, layout: layout, goals: goals, source: catalog,
+            areas: areas, count: count, layout: layout, goals: goals, source: catalog(for: photos ?? boardPhotos),
             existingBoards: snapshot.boards, today: today, affirmations: phrases, seed: seed,
             firstBoardInOrder: firstBoardInOrder))
         let existing = Set(snapshot.boards.map(\.id))
@@ -713,43 +724,17 @@ final class AppModel {
             Task { await refreshReminders() }
         }
         return GenerationResult(ids: added.map(\.id), areasWithoutPhotos: outcome.areasWithoutPhotos,
-                                missingPhotos: outcome.missingPhotos)
+                                missingPhotos: outcome.missingPhotos, repeated: outcome.repeated)
     }
 
     /// "Meu ano": as áreas com meta ativa.
     var myYearAreas: [LifeArea] { BoardGeneration.myYearAreas(snapshot.goals, extra: snapshot.settings.yearAreas) }
 
-    /// Folha "Gerar murais com esta meta?" (NewGoalBoardsPlanner). Devolve o resultado para a folha mostrar
-    /// os murais criados (rodada 6b, item 45). A variação pelo número de murais faz "Gerar outros" no mesmo
-    /// dia dar murais novos, com outros ids.
-    @discardableResult
-    func applyNewGoal(_ goalID: UUID, choice: NewGoalBoardsChoice) -> NewGoalBoardsOutcome? {
-        guard let goal = goal(goalID) else { return nil }
-        // Rodada 7a, item 53: "Gerar 3 murais" usa o mesmo gerador da folha "Gerar murais", com a área da meta.
-        // Rodada 8b: só esta meta diz o assunto; as outras da mesma área não entram (inglês sem fotos de concurso).
-        if choice == .generateThree {
-            let result = generateBoards(areas: [goal.area], goals: [goal])
-            publishForWidgets()
-            return NewGoalBoardsOutcome(boards: snapshot.boards, addedBoardIDs: result.ids, changedBoardIDs: [],
-                                        issues: result.ids.isEmpty ? [.noPhotosForArea(goal.area)] : [])
-        }
-        let others = snapshot.goals.filter { $0.id != goalID }
-        let before = Set(snapshot.boards.map(\.id))
-        var outcome = NewGoalBoardsPlanner.apply(choice, newGoal: goal, existingGoals: others, boards: snapshot.boards,
-                                                 focusArea: focusArea,
-                                                 catalog: AreaBoards.catalog(area: goal.area, goals: [goal], source: catalog),
-                                                 today: today,
-                                                 affirmations: AffirmationLibrary.affirmations(for: goal.area, language: language),
-                                                 variant: snapshot.boards.count)
-        // Nunca dois murais com o mesmo id.
-        var seen = Set<UUID>()
-        outcome.boards = outcome.boards.filter { seen.insert($0.id).inserted }
-        outcome.addedBoardIDs = outcome.addedBoardIDs.filter { !before.contains($0) }
-        snapshot.boards = outcome.boards
-        save()
-        publishForWidgets()
-        Task { await refreshReminders() }
-        return outcome
+    /// O mural da meta nova (tela "Pronto", rodada 10): sai sozinho, com as fotos do assunto dela. No grátis, só se ela ainda não
+    /// tem mural.
+    func makeBoard(forGoal id: UUID) -> GenerationResult? {
+        guard canGenerateBoards, let goal = goal(id) else { return nil }
+        return generateBoards(areas: [goal.area], count: .boards(1), goals: [goal])
     }
 
     /// O catálogo de fotos dos murais pela escolha da pessoa (fotos do pacote ou só as dela).
@@ -772,7 +757,14 @@ final class AppModel {
 
     var boardPhotos: BoardPhotoChoice { snapshot.settings.boardPhotos }
 
-    /// "Só as minhas fotos" só liga com foto importada (com área); devolve `false` quando não ligou.
+    /// Por que "Só as minhas" não liga agora (`nil`: liga).
+    var ownPhotosBlocker: MyPhotosOnly.Blocker? { MyPhotosOnly.blocker(snapshot.userPhotos) }
+    /// Há fotos dela esperando uma área.
+    var hasPhotosWithoutArea: Bool { !isDemo && snapshot.userPhotos.contains { $0.area == nil } }
+    /// A última escolha em "Quais fotos?" da folha de gerar murais, enquanto o app está aberto.
+    @ObservationIgnored var lastGenerateChoice: BoardPhotoChoice?
+
+    /// "Só as minhas fotos" só liga com fotos dela para um mural (4, com área); devolve `false` quando não ligou.
     @discardableResult
     func setBoardPhotos(_ choice: BoardPhotoChoice) -> Bool {
         guard !isDemo else { return false }
@@ -959,10 +951,8 @@ final class AppModel {
     /// As fotos dela que ainda não têm área (não entram nos murais).
     var photosWithoutArea: Int { snapshot.userPhotos.filter { $0.area == nil }.count }
 
-    /// O aviso do mural da área (seção 3 do AJUSTES_FOTOS_E_MURAIS.md).
-    func photoNotice(area: LifeArea, layout: BoardLayout = .six) -> BoardPhotoNotice? {
-        AreaBoards.notice(area: area, layout: layout, choice: snapshot.settings.boardPhotos, userPhotos: snapshot.userPhotos)
-    }
+    /// O aviso sob o mural: as fotos dela acabaram e as do Lumea completaram.
+    func photoNotice(for board: Board) -> BoardPhotoNotice? { AreaBoards.notice(for: board, userPhotos: snapshot.userPhotos) }
 
     // MARK: - Editar um mural (rodada 6b, item 45)
 
@@ -1021,12 +1011,13 @@ final class AppModel {
         return BoardEditing.phraseSuggestions(for: board, goals: goals(of: board), language: language)
     }
 
-    /// "Trocar todas as fotos". Devolve `false` quando as áreas não têm fotos para o mural.
+    /// "Trocar todas as fotos". Devolve `false` quando não há outras fotos para o mural (a tela avisa).
     @discardableResult
     func remountBoard(_ id: UUID) -> Bool {
         guard let board = snapshot.boards.first(where: { $0.id == id }) else { return false }
         let seed = StableHash.fnv1a(id.uuidString + String(Date().timeIntervalSince1970))
-        guard let remounted = BoardEditing.remountingAll(board, catalog: editCatalog(board), seed: seed) else { return false }
+        guard let remounted = BoardEditing.remountingAll(board, catalog: editCatalog(board), seed: seed),
+              Set(remounted.photos.map(\.id)) != Set(board.photos.map(\.id)) else { return false }
         updateBoard(remounted)
         return true
     }
@@ -1049,6 +1040,29 @@ final class AppModel {
         snapshot.boards = snapshot.boards.map { $0.id == id ? edited : $0 }
         save()
         publishForWidgets()
+    }
+
+    /// "Escolher do iPhone" com uma foto que já está no app: a mesma vai para o quadro, e a área do quadro passa a ser a dela (a de
+    /// antes vira a 2ª: a foto não sai dos outros murais). Área que ela já tinha escolhido à mão continua a principal. `false`: a foto
+    /// já está neste mural.
+    func placePhoto(withHash hash: String, inBoard id: UUID, slot: Int) -> Bool {
+        guard !isDemo, let board = snapshot.boards.first(where: { $0.id == id }), board.photos.indices.contains(slot),
+              let index = snapshot.userPhotos.firstIndex(where: { $0.sourceHash == hash }) else { return false }
+        let photoID = snapshot.userPhotos[index].photoID, area = board.photos[slot].area
+        guard !board.photos.contains(where: { $0.id == photoID }) else { return false }
+        if !snapshot.userPhotos[index].belongs(to: area) {
+            let before = snapshot.userPhotos[index].area
+            if before != nil, snapshot.userPhotos[index].isChosenByHand {
+                snapshot.userPhotos[index].secondaryArea = area
+            } else {
+                snapshot.userPhotos[index].chooseByHand(area)
+                snapshot.userPhotos[index].secondaryArea = before
+            }
+        }
+        var edited = board
+        edited.photos[slot] = PhotoRef(id: photoID, area: area)
+        updateBoard(edited)
+        return true
     }
 
     /// "Excluir este mural", inclusive o único. As fotos dela continuam no app; o álbum "Lumea" não recebe
@@ -1199,10 +1213,17 @@ final class AppModel {
 
     var reviewDoneThisWeek: Bool { WeeklyReview.isDone(snapshot.settings, today: today) }
 
+    /// Há hábito para rever (de meta em andamento).
+    var hasHabitsToReview: Bool { !WeeklyReview.goals(snapshot.goals, today: today).isEmpty }
+
+    /// O convite "Revisar a semana" em Hoje: no dia dela e nos 2 seguintes, enquanto ela não reviu.
+    var isReviewDue: Bool { canReview && hasHabitsToReview && WeeklyReview.isDue(snapshot.settings, today: today) }
+
     func setReviewWeekday(_ weekday: Int) {
-        guard (1...7).contains(weekday) else { return }
+        guard !isDemo, (1...7).contains(weekday) else { return }
         snapshot.settings.reviewWeekday = weekday
         save()
+        Task { await refreshReminders() }
     }
 
     /// Frase e ajustes do motor (`revisao.json`) para a semana revista. Nada sai do iPhone.
@@ -1353,10 +1374,10 @@ final class AppModel {
         return answers.goalID.flatMap { goal($0) }
     }
 
-    /// Fim: o app abre na aba Metas, com a meta e os murais. O onboarding não aparece de novo.
+    /// Fim: o app abre em Hoje, com o mural do dia e os passos. O onboarding não aparece de novo.
     func finishOnboarding() {
         snapshot.settings.finishOnboarding()
-        requestedTab = .goals
+        requestedTab = .today
         guard !isDemo else { return }
         save() // com `onboardingDone`, publica os widgets: a meta, os murais e o mural de hoje
         Task { await refreshReminders() }

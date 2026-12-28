@@ -40,6 +40,14 @@ public enum WeeklyReview {
         settings.lastReviewWeek = reviewedDay(today: today).weekIndex
     }
 
+    /// O cartão "Revisar a semana" em Hoje (rodada 10): no dia escolhido e nos 2 seguintes, enquanto ela não reviu.
+    public static func isDue(_ settings: AppSettings, today: DayKey) -> Bool {
+        let late = (today.weekday - weekday(settings) + 7) % 7
+        guard late <= 2, !isDone(settings, today: today) else { return false }
+        // De quinta para sexta a semana que se revê já é outra: o cartão do dia escolhido não vale para ela.
+        return reviewedDay(today: today.adding(days: -late)).weekIndex == reviewedDay(today: today).weekIndex
+    }
+
     // MARK: - Resumo da semana
 
     /// Um hábito na semana: feitas × esperadas (no diário, os dias da semana até o dia revisto).
@@ -66,23 +74,36 @@ public enum WeeklyReview {
         public var adjustable: [HabitWeek] { habits.filter { $0.frequency != .monthly } }
     }
 
-    /// 8a.1, item 13: as metas da revisão. As concluídas e as sem hábito ficam de fora (não há semana para rever).
-    public static func goals(_ goals: [Goal]) -> [Goal] {
-        goals.filter { !GoalAgenda.isConcluded($0) && !$0.plan.recurringActions.isEmpty }
+    /// A meta entra na revisão com pelo menos estes dias de vida na semana revista.
+    public static let minimumDays = 3
+
+    /// 8a.1, item 13: as metas da revisão. As concluídas, as pausadas e as sem hábito ficam de fora (não há semana para rever).
+    /// Rodada 10: a que acabou de nascer também, até ter `minimumDays` dias.
+    public static func goals(_ goals: [Goal], today: DayKey) -> [Goal] {
+        let day = reviewedDay(today: today)
+        return goals.filter { goal in
+            guard GoalAgenda.isActive(goal), !goal.plan.recurringActions.isEmpty else { return false }
+            guard let created = goal.createdOn else { return true }
+            return created.days(until: day) >= minimumDays - 1
+        }
     }
 
     public static func week(of goal: Goal, today: DayKey) -> GoalWeek {
         let day = reviewedDay(today: today)
-        let into = day.daysIntoWeek
-        let monday = day.adding(days: 1 - into)
+        let monday = day.adding(days: 1 - day.daysIntoWeek)
+        // Na semana em que a meta nasceu, a conta começa no dia dela.
+        let days = max(1, max(monday, goal.createdOn ?? monday).days(until: day) + 1)
         let habits = goal.plan.recurringActions.map { habit -> HabitWeek in
             let done: Int
             let expected: Int
             switch habit.frequency {
             case .daily:
                 done = Set(habit.completions.filter { $0 >= monday && $0 <= day }).count
-                expected = into
-            case .weekly, .monthly:
+                expected = days
+            case .weekly:
+                done = habit.count(inPeriodOf: day)
+                expected = min(habit.timesPerPeriod, days)
+            case .monthly:
                 done = habit.count(inPeriodOf: day)
                 expected = habit.timesPerPeriod
             }

@@ -2,7 +2,7 @@ import SwiftUI
 import LumeaCore
 
 /// "Organizar fotos" (rodada 7a, item 55; textos da seção 8.4 do AJUSTES_FOTOS_E_MURAIS.md): as fotos sem
-/// área, uma por vez. A foto grande; as 3 áreas mais prováveis em botões grandes e "Outra área" (as 10);
+/// área, uma por vez. A foto grande; as 3 áreas mais prováveis em botões grandes e "Outra área" (todas);
 /// passar para o lado (ou "Pular") deixa a foto sem área; "Desfazer" volta um passo; "12 de 40" no topo.
 /// A escolha dela vale para sempre e ensina o motor, só neste iPhone. Os murais que já existem não mudam.
 struct OrganizePhotosView: View {

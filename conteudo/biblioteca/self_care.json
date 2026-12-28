@@ -1,0 +1,1905 @@
+{
+  "area": "self_care",
+  "generica": {
+    "id": "self_care.generica",
+    "palavras": {
+      "pt-BR": [],
+      "en": []
+    },
+    "subtemas": [
+      {
+        "id": "self_care.ritual",
+        "peso": 2
+      },
+      {
+        "id": "self_care.skincare",
+        "peso": 2
+      },
+      {
+        "id": "self_care.selflove",
+        "peso": 1
+      },
+      {
+        "id": "self_care.hair",
+        "peso": 1
+      },
+      {
+        "id": "self_care.style",
+        "peso": 1
+      }
+    ],
+    "tipoNumero": "nenhum",
+    "apelido": {
+      "pt-BR": "Autocuidado",
+      "en": "Self-care"
+    },
+    "meta": {
+      "pt-BR": "Cuidar mais de mim até {mes}",
+      "en": "Take better care of myself by {mes}"
+    },
+    "metaSemNumero": {
+      "pt-BR": "Cuidar mais de mim até {mes}",
+      "en": "Take better care of myself by {mes}"
+    },
+    "habitos": [
+      {
+        "titulo": {
+          "pt-BR": "Tirar 10 minutos só para mim",
+          "en": "Take 10 minutes just for me"
+        },
+        "frequencia": "diaria",
+        "vezesPorPeriodo": 1
+      },
+      {
+        "titulo": {
+          "pt-BR": "Cuidar da pele, do cabelo ou das mãos, sem pressa",
+          "en": "Care for my skin, hair or hands, with no rush"
+        },
+        "frequencia": "semanal",
+        "vezesPorPeriodo": 2
+      },
+      {
+        "titulo": {
+          "pt-BR": "Fazer algo que me deixa bem",
+          "en": "Do something that makes me feel good"
+        },
+        "frequencia": "semanal",
+        "vezesPorPeriodo": 1
+      }
+    ],
+    "tarefas": [
+      {
+        "titulo": {
+          "pt-BR": "Escolher um horário da semana que vai ser só meu",
+          "en": "Pick a time in the week that is just mine"
+        },
+        "prazoDias": 7
+      }
+    ],
+    "marcos": [
+      {
+        "titulo": {
+          "pt-BR": "Primeiro mês cumprido",
+          "en": "First month done"
+        },
+        "fracaoDoPrazo": 0.25
+      },
+      {
+        "titulo": {
+          "pt-BR": "Metade do caminho",
+          "en": "Halfway there"
+        },
+        "fracaoDoPrazo": 0.5
+      },
+      {
+        "titulo": {
+          "pt-BR": "Mais carinho comigo no dia a dia",
+          "en": "More kindness to myself in daily life"
+        },
+        "fracaoDoPrazo": 1.0
+      }
+    ],
+    "afirmacoes": [
+      {
+        "pt-BR": "Cuidar de mim cabe no meu dia.",
+        "en": "Taking care of myself fits into my day."
+      },
+      {
+        "pt-BR": "Eu me trato com carinho.",
+        "en": "I treat myself with tenderness."
+      },
+      {
+        "pt-BR": "Eu mereço um tempo só meu.",
+        "en": "I deserve time that is all mine."
+      },
+      {
+        "pt-BR": "Eu me dou atenção todos os dias.",
+        "en": "I give myself attention every day."
+      },
+      {
+        "pt-BR": "Eu aproveito os meus rituais com calma.",
+        "en": "I take my time and enjoy my little rituals."
+      }
+    ]
+  },
+  "receitas": [
+    {
+      "id": "self_care.pele",
+      "palavras": {
+        "pt-BR": [
+          "pele",
+          "skincare",
+          "cuidar da pele",
+          "rotina de pele",
+          "protetor solar",
+          "hidratante",
+          "limpeza de pele",
+          "mascara facial",
+          "rosto",
+          "acne",
+          "espinhas",
+          "beleza",
+          "rotina de beleza"
+        ],
+        "en": [
+          "skin",
+          "skincare",
+          "skin care",
+          "sunscreen",
+          "moisturizer",
+          "face mask",
+          "facial",
+          "wash my face",
+          "beauty",
+          "beauty routine",
+          "take care of my skin"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "self_care.skincare",
+          "peso": 3
+        },
+        {
+          "id": "self_care.ritual",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Pele",
+        "en": "Skincare"
+      },
+      "meta": {
+        "pt-BR": "Criar uma rotina simples para a minha pele até {mes}",
+        "en": "Build a simple skincare routine by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Criar uma rotina simples para a minha pele até {mes}",
+        "en": "Build a simple skincare routine by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Passar protetor solar de manhã",
+            "en": "Put on sunscreen in the morning"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Lavar o rosto e hidratar antes de dormir",
+            "en": "Wash my face and moisturize before bed"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Tirar 15 minutos para cuidar da pele com calma",
+            "en": "Take 15 slow minutes to care for my skin"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Juntar os produtos que já tenho e conferir a validade",
+            "en": "Gather the products I already have and check the dates"
+          },
+          "prazoDias": 7
+        },
+        {
+          "titulo": {
+            "pt-BR": "Deixar tudo à vista, perto da pia",
+            "en": "Keep everything in sight, by the sink"
+          },
+          "prazoDias": 7
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Produtos separados e à mão",
+            "en": "Products sorted and within reach"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Rotina de manhã e de noite criada",
+            "en": "Morning and night routine set"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Um cuidado que já virou hábito",
+            "en": "Care that has become a habit"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Um momento gostoso no começo e no fim do dia",
+            "en": "A nice moment at the start and end of the day"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu cuido da minha pele com carinho.",
+          "en": "I care for my skin with kindness."
+        },
+        {
+          "pt-BR": "Minha pele conta a minha história, e eu gosto dela.",
+          "en": "My skin tells my story, and I like it."
+        },
+        {
+          "pt-BR": "Eu começo e termino o dia com um gesto de cuidado.",
+          "en": "I start and end my day with a small act of care."
+        },
+        {
+          "pt-BR": "Eu cuido de mim no meu ritmo.",
+          "en": "I take care of myself at my own pace."
+        },
+        {
+          "pt-BR": "Um cuidado simples já é um carinho.",
+          "en": "One simple bit of care is already an act of love."
+        }
+      ]
+    },
+    {
+      "id": "self_care.cabelo",
+      "palavras": {
+        "pt-BR": [
+          "cabelo",
+          "cuidar do cabelo",
+          "cachos",
+          "cachead",
+          "cronograma capilar",
+          "transicao capilar",
+          "hidratar o cabelo",
+          "pintar o cabelo",
+          "cor do cabelo",
+          "corte de cabelo",
+          "cortar o cabelo",
+          "cabeleireir",
+          "ir ao salao",
+          "ir no salao",
+          "ir ao salao de beleza",
+          "ir no salao de beleza",
+          "penteado",
+          "fazer trancas"
+        ],
+        "en": [
+          "hair",
+          "my hair",
+          "haircut",
+          "curls",
+          "curly",
+          "hair mask",
+          "hairstyle",
+          "hairdresser",
+          "grow my hair",
+          "dye my hair",
+          "hair salon",
+          "braids"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "self_care.hair",
+          "peso": 3
+        },
+        {
+          "id": "self_care.ritual",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Cabelo",
+        "en": "Hair"
+      },
+      "meta": {
+        "pt-BR": "Cuidar do meu cabelo com mais carinho até {mes}",
+        "en": "Give my hair more love by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Cuidar do meu cabelo com mais carinho até {mes}",
+        "en": "Give my hair more love by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Fazer uma hidratação no cabelo em casa",
+            "en": "Do a hair mask at home"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Lavar o cabelo sem pressa, massageando de leve",
+            "en": "Wash my hair slowly, with a gentle scalp massage"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 2
+        },
+        {
+          "titulo": {
+            "pt-BR": "Tirar 5 minutos para o cabelo antes de dormir",
+            "en": "Take 5 minutes for my hair before bed"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Separar os produtos que combinam com o meu cabelo",
+            "en": "Set aside the products that work for my hair"
+          },
+          "prazoDias": 7
+        },
+        {
+          "titulo": {
+            "pt-BR": "Marcar um corte ou um cuidado no salão",
+            "en": "Book a trim or a visit to the salon"
+          },
+          "prazoDias": 21
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Primeira hidratação feita",
+            "en": "First hair mask done"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Um dia fixo para o cabelo",
+            "en": "A set hair day"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Produtos que eu gosto de usar",
+            "en": "Products I enjoy using"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Cuidar do cabelo virou um prazer",
+            "en": "Hair care I look forward to"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu gosto do meu cabelo do jeito que ele é.",
+          "en": "I like my hair just the way it is."
+        },
+        {
+          "pt-BR": "Eu cuido do meu cabelo com paciência.",
+          "en": "I care for my hair with patience."
+        },
+        {
+          "pt-BR": "Meu cabelo tem a minha personalidade.",
+          "en": "My hair has my personality."
+        },
+        {
+          "pt-BR": "Eu mudo o cabelo quando tenho vontade.",
+          "en": "I change my hair whenever I feel like it."
+        },
+        {
+          "pt-BR": "Esse tempo comigo me faz bem.",
+          "en": "This time with myself feels good."
+        }
+      ]
+    },
+    {
+      "id": "self_care.unhas",
+      "palavras": {
+        "pt-BR": [
+          "unha",
+          "fazer as unhas",
+          "manicure",
+          "pedicure",
+          "esmalte",
+          "cuticula",
+          "unhas em gel",
+          "cuidar das unhas",
+          "creme para as maos",
+          "cuidar das maos",
+          "cuidar das minhas maos"
+        ],
+        "en": [
+          "nails",
+          "do my nails",
+          "my own nails",
+          "paint my nails",
+          "manicure",
+          "pedicure",
+          "nail polish",
+          "nail art",
+          "nail salon",
+          "hand cream"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "self_care.hair",
+          "peso": 3
+        },
+        {
+          "id": "self_care.ritual",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Unhas",
+        "en": "Nails"
+      },
+      "meta": {
+        "pt-BR": "Ter um tempo fixo para cuidar das unhas até {mes}",
+        "en": "Get into a nail care routine by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Ter um tempo fixo para cuidar das unhas até {mes}",
+        "en": "Get into a nail care routine by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Tirar 20 minutos para cuidar das unhas",
+            "en": "Take 20 minutes for my nails"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Passar creme nas mãos antes de dormir",
+            "en": "Put on hand cream before bed"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Experimentar uma cor ou um desenho novo",
+            "en": "Try a new color or design"
+          },
+          "frequencia": "mensal",
+          "vezesPorPeriodo": 1
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Montar uma caixinha com lixa, creme e esmalte",
+            "en": "Put together a little kit with a file, cream and polish"
+          },
+          "prazoDias": 7
+        },
+        {
+          "titulo": {
+            "pt-BR": "Escolher o dia das unhas e pôr na agenda",
+            "en": "Pick a nail day and put it on the calendar"
+          },
+          "prazoDias": 14
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Caixinha pronta",
+            "en": "Kit ready"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Um mês com o dia das unhas na agenda",
+            "en": "A month of nail days"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Uma cor que eu nunca tinha usado",
+            "en": "A color I had never tried"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Um tempinho gostoso que se repete",
+            "en": "A little treat that keeps coming back"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu cuido das minhas mãos, que fazem tanto por mim.",
+          "en": "I care for my hands, which do so much for me."
+        },
+        {
+          "pt-BR": "Eu me dou esse tempinho sem culpa.",
+          "en": "I give myself this little break, guilt-free."
+        },
+        {
+          "pt-BR": "Eu escolho as cores que combinam comigo.",
+          "en": "I choose the colors that feel like me."
+        },
+        {
+          "pt-BR": "Um detalhe alegra o meu dia.",
+          "en": "One small detail brightens my day."
+        },
+        {
+          "pt-BR": "Eu paro, respiro e cuido de mim.",
+          "en": "I stop, breathe and take care of myself."
+        }
+      ]
+    },
+    {
+      "id": "self_care.estilo",
+      "palavras": {
+        "pt-BR": [
+          "guarda roupa",
+          "renovar o guarda roupa",
+          "renovar meu guarda roupa",
+          "renovar todo o guarda roupa",
+          "renovar todo o meu guarda roupa",
+          "guarda roupa capsula",
+          "renovar meu estilo",
+          "descobrir meu estilo",
+          "montar meu estilo",
+          "estilo pessoal",
+          "estilo proprio",
+          "mais estilo",
+          "roupas novas",
+          "comprar roupa",
+          "me vestir",
+          "me arrumar",
+          "looks",
+          "look novo",
+          "brecho",
+          "armario capsula",
+          "mudar o visual",
+          "mudar meu visual",
+          "sapato",
+          "closet"
+        ],
+        "en": [
+          "wardrobe",
+          "refresh my wardrobe",
+          "capsule wardrobe",
+          "my style",
+          "personal style",
+          "new clothes",
+          "buy clothes",
+          "better clothes",
+          "outfit",
+          "closet",
+          "shoes",
+          "dress better",
+          "thrift",
+          "new look"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "self_care.style",
+          "peso": 3
+        },
+        {
+          "id": "self_care.hair",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "dinheiro",
+      "apelido": {
+        "pt-BR": "Meu estilo",
+        "en": "My style"
+      },
+      "meta": {
+        "pt-BR": "Juntar {valor} para renovar meu guarda-roupa até {mes}",
+        "en": "Save {valor} to refresh my wardrobe by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Montar um estilo com a minha cara até {mes}",
+        "en": "Find a style that feels like me by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Guardar {parcela} para o guarda-roupa",
+            "en": "Set aside {parcela} for my wardrobe"
+          },
+          "frequencia": "mensal",
+          "vezesPorPeriodo": 1,
+          "precisaNumero": true
+        },
+        {
+          "titulo": {
+            "pt-BR": "Montar 2 looks com o que já tenho",
+            "en": "Put together 2 outfits with what I already own"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Escolher a roupa de amanhã antes de dormir",
+            "en": "Pick tomorrow's outfit before bed"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Separar 10 peças que não uso, para doar ou vender",
+            "en": "Pick 10 pieces I don't wear, to donate or sell"
+          },
+          "prazoDias": 14
+        },
+        {
+          "titulo": {
+            "pt-BR": "Listar as 5 peças que fazem falta de verdade",
+            "en": "List the 5 pieces I'm really missing"
+          },
+          "prazoDias": 21
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Armário visto peça por peça",
+            "en": "Closet checked piece by piece"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Lista do que falta pronta",
+            "en": "Shopping list ready"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Looks que eu repito com gosto",
+            "en": "Outfits I love to repeat"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Guarda-roupa com a minha cara",
+            "en": "A wardrobe that feels like me"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu me visto para mim.",
+          "en": "I dress for myself."
+        },
+        {
+          "pt-BR": "Meu estilo tem a minha cara.",
+          "en": "My style is all me."
+        },
+        {
+          "pt-BR": "Eu escolho roupas em que me sinto à vontade.",
+          "en": "I choose clothes I feel at ease in."
+        },
+        {
+          "pt-BR": "Eu compro com calma e uso com gosto.",
+          "en": "I shop slowly and wear what I love."
+        },
+        {
+          "pt-BR": "Meu corpo merece roupa confortável hoje.",
+          "en": "My body deserves comfortable clothes today."
+        }
+      ]
+    },
+    {
+      "id": "self_care.spa",
+      "palavras": {
+        "pt-BR": [
+          "spa",
+          "dia de spa",
+          "massagem",
+          "uma massagem",
+          "fazer massagem",
+          "receber massagem",
+          "banho demorado",
+          "banho gostoso",
+          "banho quente",
+          "banho relaxante",
+          "banho sem pressa",
+          "banho de banheira",
+          "banho de espuma",
+          "hidromassagem",
+          "ofuro",
+          "escalda pes",
+          "velas aromaticas",
+          "luz de velas",
+          "sauna",
+          "aromaterapia",
+          "oleos essenciais",
+          "me mimar"
+        ],
+        "en": [
+          "spa",
+          "spa day",
+          "massage",
+          "a massage",
+          "get massages",
+          "bubble bath",
+          "hot bath",
+          "long bath",
+          "warm bath",
+          "hot tub",
+          "scented candle",
+          "sauna",
+          "foot soak",
+          "aromatherapy",
+          "essential oils",
+          "pamper",
+          "treat myself"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "self_care.ritual",
+          "peso": 3
+        },
+        {
+          "id": "self_care.skincare",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Meu spa",
+        "en": "My spa"
+      },
+      "meta": {
+        "pt-BR": "Ter um momento de spa toda semana até {mes}",
+        "en": "Have a spa moment every week by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Ter um momento de spa toda semana até {mes}",
+        "en": "Have a spa moment every week by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Tomar um banho sem pressa, com vela e música",
+            "en": "Take an unhurried bath or shower, with a candle and music"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Fazer 5 minutos de massagem nos pés ou nas mãos",
+            "en": "Give my feet or hands a 5-minute massage"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 2
+        },
+        {
+          "titulo": {
+            "pt-BR": "Tirar uma tarde de spa, em casa ou fora",
+            "en": "Take a spa afternoon, at home or out"
+          },
+          "frequencia": "mensal",
+          "vezesPorPeriodo": 1
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Montar uma cestinha com toalha, vela e creme",
+            "en": "Fill a little basket with a towel, a candle and cream"
+          },
+          "prazoDias": 7
+        },
+        {
+          "titulo": {
+            "pt-BR": "Escolher um dia de spa e colocar na agenda",
+            "en": "Pick a spa day and put it on the calendar"
+          },
+          "prazoDias": 21
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Cestinha pronta",
+            "en": "Basket ready"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Primeira tarde de spa",
+            "en": "First spa afternoon"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Um mês de banhos sem pressa",
+            "en": "A month of unhurried baths"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Um descanso que já faz parte da semana",
+            "en": "A rest that is part of my week"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu desacelero e aproveito.",
+          "en": "I slow down and enjoy it."
+        },
+        {
+          "pt-BR": "Eu acendo uma vela e diminuo o ritmo.",
+          "en": "I light a candle and slow down."
+        },
+        {
+          "pt-BR": "Meu corpo merece descanso e carinho.",
+          "en": "My body deserves rest and tenderness."
+        },
+        {
+          "pt-BR": "Eu solto os ombros e deixo o dia ir embora.",
+          "en": "I drop my shoulders and let the day go."
+        },
+        {
+          "pt-BR": "Eu me dou esse mimo de coração leve.",
+          "en": "I give myself this treat with a light heart."
+        }
+      ]
+    },
+    {
+      "id": "self_care.amorproprio",
+      "palavras": {
+        "pt-BR": [
+          "amor proprio",
+          "amorproprio",
+          "autoestima",
+          "autoconfianca",
+          "me amar",
+          "me valorizar",
+          "me aceitar",
+          "me respeitar",
+          "me priorizar",
+          "gostar de mim",
+          "gostar mais de mim",
+          "gentil comigo",
+          "carinho comigo",
+          "carinhosa comigo",
+          "carinhoso comigo",
+          "ficar bem comigo",
+          "me sentir bem comigo",
+          "me sentir bonit",
+          "na minha pele",
+          "bem na minha pele",
+          "em primeiro lugar",
+          "autoconhecimento",
+          "terapia",
+          "limites",
+          "dizer nao",
+          "insegur",
+          "no espelho"
+        ],
+        "en": [
+          "self love",
+          "selflove",
+          "self esteem",
+          "selfesteem",
+          "self worth",
+          "love myself",
+          "like myself",
+          "accept myself",
+          "believe in myself",
+          "kind to myself",
+          "kinder to myself",
+          "put myself first",
+          "my own skin",
+          "in my own skin",
+          "feel beautiful",
+          "boundaries",
+          "say no",
+          "therapy",
+          "confidence",
+          "insecure",
+          "in the mirror"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "self_care.selflove",
+          "peso": 3
+        },
+        {
+          "id": "self_care.ritual",
+          "peso": 1
+        },
+        {
+          "id": "personal_growth.confidence",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Amor-próprio",
+        "en": "Self-love"
+      },
+      "meta": {
+        "pt-BR": "Me tratar com mais carinho e respeito até {mes}",
+        "en": "Treat myself with more kindness and respect by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Me tratar com mais carinho e respeito até {mes}",
+        "en": "Treat myself with more kindness and respect by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Dizer uma frase gentil para mim",
+            "en": "Say one kind thing to myself"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Anotar uma coisa que fiz bem",
+            "en": "Write down one thing I did well"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Fazer algo só por mim",
+            "en": "Do something just for me"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 2
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Listar 10 coisas de que gosto em mim",
+            "en": "List 10 things I like about myself"
+          },
+          "prazoDias": 7
+        },
+        {
+          "titulo": {
+            "pt-BR": "Escolher um limite que preciso colocar e como vou dizer",
+            "en": "Choose a boundary I need and how I'll say it"
+          },
+          "prazoDias": 14
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Mais gentileza quando falo comigo",
+            "en": "A kinder inner voice"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Um limite colocado com calma",
+            "en": "One boundary set calmly"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Mais tempo só para mim",
+            "en": "More time just for me"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Mais confiança em quem eu sou",
+            "en": "More confidence in who I am"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu falo comigo como falo com quem amo.",
+          "en": "I talk to myself the way I talk to someone I love."
+        },
+        {
+          "pt-BR": "Eu mereço respeito, começando por mim.",
+          "en": "I deserve respect, starting with myself."
+        },
+        {
+          "pt-BR": "Eu me aceito como sou, e sigo crescendo.",
+          "en": "I accept myself as I am, and keep growing."
+        },
+        {
+          "pt-BR": "Eu posso dizer não com tranquilidade.",
+          "en": "I can say no with ease."
+        },
+        {
+          "pt-BR": "Meu valor não depende da opinião dos outros.",
+          "en": "My worth does not depend on other people's opinions."
+        },
+        {
+          "pt-BR": "Eu gosto da minha companhia.",
+          "en": "I enjoy my own company."
+        }
+      ]
+    },
+    {
+      "id": "self_care.maquiagem",
+      "palavras": {
+        "pt-BR": [
+          "maquiagem",
+          "automaquiagem",
+          "maquiar",
+          "batom",
+          "rimel",
+          "delineado",
+          "sobrancelha",
+          "perfume",
+          "fragrancia",
+          "necessaire"
+        ],
+        "en": [
+          "makeup",
+          "do my makeup",
+          "lipstick",
+          "eyeliner",
+          "eyebrows",
+          "perfume",
+          "fragrance",
+          "scent"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "self_care.style",
+          "peso": 3
+        },
+        {
+          "id": "self_care.skincare",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Maquiagem",
+        "en": "Makeup"
+      },
+      "meta": {
+        "pt-BR": "Encontrar a maquiagem e o perfume com a minha cara até {mes}",
+        "en": "Find the makeup and scent that feel like me by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Encontrar a maquiagem e o perfume com a minha cara até {mes}",
+        "en": "Find the makeup and scent that feel like me by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Brincar com a maquiagem por 15 minutos, sem cobrança",
+            "en": "Play with makeup for 15 minutes, no pressure"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 2
+        },
+        {
+          "titulo": {
+            "pt-BR": "Passar meu perfume antes de começar o dia",
+            "en": "Put on my perfume before starting the day"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Tirar a maquiagem antes de dormir",
+            "en": "Take my makeup off before bed"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Arrumar a nécessaire e tirar o que venceu",
+            "en": "Sort my makeup bag and toss what's expired"
+          },
+          "prazoDias": 7
+        },
+        {
+          "titulo": {
+            "pt-BR": "Provar 3 perfumes e anotar do que gostei",
+            "en": "Try 3 perfumes and note what I liked"
+          },
+          "prazoDias": 21
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Nécessaire em ordem",
+            "en": "Makeup bag sorted"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Uma maquiagem que eu faço sem pressa",
+            "en": "A look I can do without rushing"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Uma cor nova que eu gostei de usar",
+            "en": "A new color I enjoyed wearing"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Um perfume que lembra quem eu sou",
+            "en": "A scent that feels like me"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu brinco com as cores e me divirto.",
+          "en": "I play with color and have fun."
+        },
+        {
+          "pt-BR": "Eu me arrumo do meu jeito.",
+          "en": "I get ready my own way."
+        },
+        {
+          "pt-BR": "Eu gosto de mim com e sem maquiagem.",
+          "en": "I like myself with and without makeup."
+        },
+        {
+          "pt-BR": "Meu perfume me lembra de quem eu sou.",
+          "en": "My scent reminds me of who I am."
+        },
+        {
+          "pt-BR": "Eu me olho no espelho com gentileza.",
+          "en": "I look in the mirror with kindness."
+        }
+      ]
+    },
+    {
+      "id": "self_care.tempo",
+      "palavras": {
+        "pt-BR": [
+          "autocuidado",
+          "cuidar de mim",
+          "cuidar mais de mim",
+          "me cuidar",
+          "tempo para mim",
+          "tempo pra mim",
+          "mais tempo para mim",
+          "mais tempo pra mim",
+          "tempo so para mim",
+          "tempo so pra mim",
+          "tempo so meu",
+          "tempinho so meu",
+          "tempinho para mim",
+          "tempinho pra mim",
+          "momento so meu",
+          "dia so meu",
+          "dia so para mim",
+          "dia so pra mim",
+          "dia para mim",
+          "dia pra mim",
+          "domingo so meu",
+          "tarde so minha",
+          "tempo comigo",
+          "pausa para mim"
+        ],
+        "en": [
+          "self care",
+          "selfcare",
+          "take care of myself",
+          "take better care of myself",
+          "care for myself",
+          "look after myself",
+          "time for myself",
+          "time to myself",
+          "time just for me",
+          "me time",
+          "alone time",
+          "time alone",
+          "day for myself"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "self_care.ritual",
+          "peso": 3
+        },
+        {
+          "id": "self_care.selflove",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Meu momento",
+        "en": "Me time"
+      },
+      "meta": {
+        "pt-BR": "Ter um tempo só meu toda semana até {mes}",
+        "en": "Have time just for me every week by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Ter um tempo só meu toda semana até {mes}",
+        "en": "Have time just for me every week by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Tirar 1 hora só para mim",
+            "en": "Take 1 hour just for me"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Fazer uma pausa de 10 minutos sem celular",
+            "en": "Take a 10-minute break with no phone"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Fazer um programa na minha própria companhia",
+            "en": "Take myself out, just me"
+          },
+          "frequencia": "mensal",
+          "vezesPorPeriodo": 1
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Marcar meu horário na agenda, como um compromisso",
+            "en": "Put my time on the calendar, like an appointment"
+          },
+          "prazoDias": 3
+        },
+        {
+          "titulo": {
+            "pt-BR": "Avisar em casa quando é a minha hora",
+            "en": "Let everyone at home know when it's my time"
+          },
+          "prazoDias": 7
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Horário marcado e respeitado",
+            "en": "Time booked and kept"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Quatro semanas com o meu momento",
+            "en": "Four weeks of me time"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Menos culpa ao parar",
+            "en": "Less guilt when I pause"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Um tempo só meu, toda semana",
+            "en": "Time of my own, every week"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu mereço um tempo só meu.",
+          "en": "I deserve time that is all mine."
+        },
+        {
+          "pt-BR": "Eu paro sem culpa.",
+          "en": "I pause without guilt."
+        },
+        {
+          "pt-BR": "Eu deixo o celular de lado e fico comigo.",
+          "en": "I put my phone down and spend time with myself."
+        },
+        {
+          "pt-BR": "O resto pode esperar alguns minutos.",
+          "en": "The rest can wait a few minutes."
+        },
+        {
+          "pt-BR": "Eu entro na minha própria lista de prioridades.",
+          "en": "I am on my own list of priorities."
+        }
+      ]
+    }
+  ],
+  "ideias": [
+    {
+      "pt-BR": "Cuidar da pele",
+      "en": "Take care of my skin"
+    },
+    {
+      "pt-BR": "Um tempo só meu",
+      "en": "Time just for me"
+    },
+    {
+      "pt-BR": "Renovar meu estilo",
+      "en": "Refresh my style"
+    },
+    {
+      "pt-BR": "Gostar mais de mim",
+      "en": "Like myself more"
+    }
+  ],
+  "plano": {
+    "onde": [
+      {
+        "id": "comecando",
+        "texto": {
+          "pt-BR": "Quase não paro para mim",
+          "en": "I rarely make time for me"
+        }
+      },
+      {
+        "id": "as_vezes",
+        "texto": {
+          "pt-BR": "Cuido de mim às vezes",
+          "en": "I make time sometimes"
+        }
+      },
+      {
+        "id": "frequente",
+        "texto": {
+          "pt-BR": "Já tenho meus rituais",
+          "en": "I already have my rituals"
+        }
+      }
+    ],
+    "focos": [
+      {
+        "subtema": "self_care.skincare",
+        "chip": {
+          "pt-BR": "Pele",
+          "en": "Skin"
+        },
+        "passos": [
+          {
+            "tipo": "habito",
+            "frequencia": "diaria",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Passar protetor solar de manhã",
+              "en": "Put on sunscreen in the morning"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "diaria",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Lavar o rosto antes de dormir",
+              "en": "Wash my face before bed"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "semanal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              2
+            ],
+            "titulo": {
+              "pt-BR": "Cuidar do rosto por 10 minutos, com calma",
+              "en": "Give my face 10 unhurried minutes"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "semanal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Trocar a fronha do travesseiro",
+              "en": "Change my pillowcase"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "mensal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Conferir a validade dos meus produtos",
+              "en": "Check the expiration dates on my products"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 3,
+            "titulo": {
+              "pt-BR": "Deixar o protetor solar ao lado da escova de dentes",
+              "en": "Keep my sunscreen next to my toothbrush"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 7,
+            "titulo": {
+              "pt-BR": "Montar uma rotina com 3 produtos que já tenho",
+              "en": "Build a routine with 3 products I already have"
+            }
+          }
+        ]
+      },
+      {
+        "subtema": "self_care.hair",
+        "chip": {
+          "pt-BR": "Cabelo e unhas",
+          "en": "Hair and nails"
+        },
+        "passos": [
+          {
+            "tipo": "habito",
+            "frequencia": "diaria",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Passar creme nas mãos antes de dormir",
+              "en": "Put on hand cream before bed"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "diaria",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Tirar 5 minutos para o cabelo",
+              "en": "Take 5 minutes for my hair"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "semanal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              2
+            ],
+            "titulo": {
+              "pt-BR": "Fazer 1 hidratação no cabelo em casa",
+              "en": "Do 1 hair mask at home"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "semanal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Tirar 20 minutos para as unhas",
+              "en": "Take 20 minutes for my nails"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "mensal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Testar 1 penteado ou 1 cor de esmalte",
+              "en": "Try 1 new hairstyle or nail color"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 7,
+            "titulo": {
+              "pt-BR": "Separar os produtos de cabelo que eu uso de verdade",
+              "en": "Set aside the hair products I actually use"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 21,
+            "titulo": {
+              "pt-BR": "Marcar um horário para o cabelo ou as unhas",
+              "en": "Book a hair or nail appointment"
+            }
+          }
+        ]
+      },
+      {
+        "subtema": "self_care.style",
+        "chip": {
+          "pt-BR": "Estilo",
+          "en": "Style"
+        },
+        "passos": [
+          {
+            "tipo": "habito",
+            "frequencia": "diaria",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Separar a roupa do dia seguinte",
+              "en": "Lay out my clothes for the next day"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "semanal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              2
+            ],
+            "titulo": {
+              "pt-BR": "Montar 1 look novo com o que já tenho",
+              "en": "Put together 1 new outfit from what I own"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "semanal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Usar 1 peça que está parada no armário",
+              "en": "Wear 1 piece that's been sitting in my closet"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "mensal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Arrumar 1 gaveta ou prateleira de roupas",
+              "en": "Tidy 1 drawer or shelf of clothes"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "mensal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Consertar ou ajustar 1 peça de que gosto",
+              "en": "Mend or alter 1 piece I like"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 7,
+            "titulo": {
+              "pt-BR": "Salvar 10 fotos de looks que combinam comigo",
+              "en": "Save 10 photos of outfits that feel like me"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 14,
+            "titulo": {
+              "pt-BR": "Separar 10 peças que não uso",
+              "en": "Set aside 10 pieces I don't wear"
+            }
+          }
+        ]
+      },
+      {
+        "subtema": "self_care.ritual",
+        "chip": {
+          "pt-BR": "Momento só meu",
+          "en": "Me time"
+        },
+        "passos": [
+          {
+            "tipo": "habito",
+            "frequencia": "diaria",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Ficar 10 minutos sem celular e sem tarefa",
+              "en": "Spend 10 minutes with no phone and no chores"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "semanal",
+            "vezesPorPeriodo": 2,
+            "vezesPorNivel": [
+              1,
+              2,
+              3
+            ],
+            "titulo": {
+              "pt-BR": "Tirar 30 minutos só para mim",
+              "en": "Take 30 minutes just for me"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "semanal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Fazer 1 spa em casa, com vela e música",
+              "en": "Have 1 spa moment at home, with a candle and music"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "mensal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Reservar 1 tarde só minha",
+              "en": "Set aside 1 afternoon all to myself"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "mensal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Fazer 1 escalda-pés ou massagem em casa",
+              "en": "Do 1 foot soak or massage at home"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 3,
+            "titulo": {
+              "pt-BR": "Colocar o meu horário na agenda da semana",
+              "en": "Put my own time on this week's calendar"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 7,
+            "titulo": {
+              "pt-BR": "Combinar em casa 1 hora em que ninguém me chama",
+              "en": "Agree on 1 hour when no one at home interrupts me"
+            }
+          }
+        ]
+      },
+      {
+        "subtema": "self_care.selflove",
+        "chip": {
+          "pt-BR": "Amor-próprio",
+          "en": "Self-love"
+        },
+        "passos": [
+          {
+            "tipo": "habito",
+            "frequencia": "diaria",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Escrever 1 qualidade minha",
+              "en": "Write down 1 thing I like about myself"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "diaria",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Trocar 1 crítica a mim por uma frase gentil",
+              "en": "Swap 1 harsh thought about myself for a kind one"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "semanal",
+            "vezesPorPeriodo": 2,
+            "vezesPorNivel": [
+              1,
+              2,
+              3
+            ],
+            "titulo": {
+              "pt-BR": "Fazer 30 minutos de algo só por prazer",
+              "en": "Spend 30 minutes on something just for fun"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "semanal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Dizer não para 1 coisa que me pesa",
+              "en": "Say no to 1 thing that weighs on me"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "mensal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Escrever uma carta carinhosa para mim",
+              "en": "Write myself a kind letter"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 7,
+            "titulo": {
+              "pt-BR": "Listar o que quero me permitir",
+              "en": "List what I want to allow myself"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 14,
+            "titulo": {
+              "pt-BR": "Combinar 1 limite com alguém, com calma",
+              "en": "Calmly set 1 boundary with someone"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

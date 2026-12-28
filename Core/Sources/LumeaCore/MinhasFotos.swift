@@ -31,8 +31,26 @@ public enum MyPhotosOnly {
     /// As fotos da pessoa que podem ir para um mural (as que têm área).
     public static func usable(_ photos: [UserPhoto]) -> [UserPhoto] { photos.filter { $0.area != nil } }
 
-    /// A opção só liga com ao menos uma foto importada com área.
-    public static func canTurnOn(_ photos: [UserPhoto]) -> Bool { !usable(photos).isEmpty }
+    /// A opção só liga com fotos para o menor mural (4, com área): com menos, nenhum mural sairia só com as dela.
+    public static func canTurnOn(_ photos: [UserPhoto]) -> Bool { usable(photos).count >= fewPhotosThreshold }
+
+    /// Por que "Só as minhas" não liga agora.
+    public enum Blocker: Equatable, Sendable {
+        /// Ela ainda não trouxe nenhuma.
+        case noPhotos
+        /// Trouxe, mas estão sem área.
+        case withoutArea
+        /// Tem algumas com área; faltam estas para o menor mural.
+        case few(missing: Int)
+    }
+
+    /// `nil`: pode ligar.
+    public static func blocker(_ photos: [UserPhoto]) -> Blocker? {
+        if canTurnOn(photos) { return nil }
+        if photos.isEmpty { return .noPhotos }
+        let count = usable(photos).count
+        return count == 0 ? .withoutArea : .few(missing: fewPhotosThreshold - count)
+    }
 
     /// Mostra "Poucas fotos por enquanto": a opção ligada e menos fotos que o menor mural.
     public static func fewPhotos(_ photos: [UserPhoto]) -> Bool {

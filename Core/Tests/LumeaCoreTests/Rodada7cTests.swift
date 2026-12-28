@@ -232,10 +232,7 @@ final class Rodada7cTests: XCTestCase {
 
     // MARK: - Item 72a: a área Estudos
 
-    func testEstudosEntraLogoDepoisDeCarreira() {
-        XCTAssertEqual(LifeArea.allCases.count, 11)
-        let list = LifeArea.allCases
-        XCTAssertEqual(list[list.firstIndex(of: .career)! + 1], .studies)
+    func testEstudosTemNomeEAssuntos() {
         XCTAssertEqual(LifeArea.studies.rawValue, "studies")
         XCTAssertEqual(LifeArea.studies.name.ptBR, "Estudos")
         XCTAssertEqual(LifeArea.studies.name.en, "Studies")
@@ -271,13 +268,13 @@ final class Rodada7cTests: XCTestCase {
         XCTAssertTrue(plan.response.isValid)
     }
 
-    func testSigLIPSemVetorDeEstudosContinuaValendo() {
-        // O arquivo de vetores das 10 áreas antigas (sem Estudos) não desliga a camada.
-        let rows = LifeArea.allCases.filter { $0 != .studies }.map { area in
+    func testSigLIPSemVetorDeAreaNovaContinuaValendo() {
+        // Área nova que ainda não foi calibrada (`withoutVectorYet`) não desliga a camada para as outras.
+        let rows = LifeArea.allCases.filter { !LifeArea.withoutVectorYet.contains($0) }.map { area in
             #"{"area":"\#(area.rawValue)","vetor":[1,0,0]}"#
         }.joined(separator: ",")
         let json = #"{"modelo":"teste","dimensao":3,"limites":{"nota":0.06,"folga":0.002},"frases":[\#(rows)]}"#
-        XCTAssertNotNil(AreaVectors(data: Data(json.utf8)), "sem Estudos nos vetores, as outras áreas seguem")
+        XCTAssertNotNil(AreaVectors(data: Data(json.utf8)), "as outras áreas seguem")
     }
 }
 

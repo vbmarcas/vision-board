@@ -14,10 +14,6 @@
       {
         "id": "love.romance",
         "peso": 2
-      },
-      {
-        "id": "love.selflove",
-        "peso": 1
       }
     ],
     "tipoNumero": "nenhum",
@@ -133,7 +129,9 @@
           "atrair",
           "par ideal",
           "companheir",
-          "crush"
+          "crush",
+          "amor tranquilo",
+          "amor leve"
         ],
         "en": [
           "find love",
@@ -149,7 +147,8 @@
           "relationship",
           "soulmate",
           "special someone",
-          "companion"
+          "companion",
+          "peaceful love"
         ]
       },
       "subtemas": [
@@ -160,10 +159,6 @@
         {
           "id": "love.couple",
           "peso": 2
-        },
-        {
-          "id": "love.selflove",
-          "peso": 1
         }
       ],
       "tipoNumero": "nenhum",
@@ -443,16 +438,166 @@
       ]
     },
     {
+      "id": "love.noivado",
+      "palavras": {
+        "pt-BR": [
+          "noiv",
+          "ficar noiv",
+          "pedido de casamento",
+          "pedir em casamento",
+          "pedida em casamento",
+          "pedido em casamento",
+          "pedir minha namorada",
+          "pedir meu namorado",
+          "namorada em casamento",
+          "namorado em casamento",
+          "alianca",
+          "anel de noivado",
+          "festa de noivado"
+        ],
+        "en": [
+          "engaged",
+          "engagement",
+          "get engaged",
+          "propose",
+          "propose to",
+          "proposal",
+          "ring",
+          "engagement ring",
+          "fiance",
+          "ask her to marry",
+          "ask him to marry",
+          "pop the question"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "love.wedding",
+          "peso": 3
+        },
+        {
+          "id": "love.couple",
+          "peso": 2
+        },
+        {
+          "id": "love.romance",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Noivado",
+        "en": "Engagement"
+      },
+      "meta": {
+        "pt-BR": "Planejar o nosso noivado até {mes}",
+        "en": "Plan our engagement by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Planejar o nosso noivado até {mes}",
+        "en": "Plan our engagement by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Conversar sobre o futuro que queremos viver",
+            "en": "Talk about the future we want"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Guardar 1 ideia para o pedido ou para a festa",
+            "en": "Save 1 idea for the proposal or the party"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Fazer um programa só nosso",
+            "en": "Do something just the two of us"
+          },
+          "frequencia": "mensal",
+          "vezesPorPeriodo": 2
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Pensar no pedido: o lugar, o dia e quem vai saber",
+            "en": "Think through the proposal: the place, the day and who will know"
+          },
+          "prazoDias": 14
+        },
+        {
+          "titulo": {
+            "pt-BR": "Olhar alianças e anotar o que combina com a gente",
+            "en": "Look at rings and note what feels like us"
+          },
+          "prazoDias": 21
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Conversa sobre o futuro feita",
+            "en": "Talk about the future done"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Ideia do pedido escolhida",
+            "en": "Proposal idea chosen"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Alianças escolhidas",
+            "en": "Rings chosen"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "O nosso sim",
+            "en": "Our yes"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu digo sim ao amor que construímos.",
+          "en": "I say yes to the love we have built."
+        },
+        {
+          "pt-BR": "Eu planejo esse momento com alegria.",
+          "en": "I plan this moment with joy."
+        },
+        {
+          "pt-BR": "Nosso jeito de amar é só nosso.",
+          "en": "The way we love is ours alone."
+        },
+        {
+          "pt-BR": "Eu falo do futuro com tranquilidade.",
+          "en": "I talk about the future with ease."
+        },
+        {
+          "pt-BR": "Eu aproveito cada passo ao lado de quem eu amo.",
+          "en": "I enjoy every step beside the person I love."
+        }
+      ]
+    },
+    {
       "id": "love.casamento",
       "palavras": {
         "pt-BR": [
           "casar",
           "casamento",
-          "noivad",
-          "noivo",
-          "noiva",
-          "pedido de casamento",
-          "alianca",
           "cerimonia",
           "festa de casamento",
           "vestido de noiva",
@@ -460,22 +605,24 @@
           "altar",
           "buque",
           "madrinha",
-          "lua de mel"
+          "lua de mel",
+          "casar com",
+          "de noiva"
         ],
         "en": [
           "wedding",
           "marry",
           "married",
-          "engaged",
-          "engagement",
-          "propose",
-          "proposal",
           "bride",
           "groom",
           "ceremony",
           "honeymoon",
-          "ring",
-          "vows"
+          "vows",
+          "get married",
+          "getting married",
+          "marry my",
+          "wedding dress",
+          "tie the knot"
         ]
       },
       "subtemas": [
@@ -602,175 +749,6 @@
       ]
     },
     {
-      "id": "love.amorproprio",
-      "palavras": {
-        "pt-BR": [
-          "cuidar de mim",
-          "cuidar mais de mim",
-          "amor proprio",
-          "amorproprio",
-          "autoestima",
-          "autoconfianca",
-          "me amar",
-          "me valorizar",
-          "me aceitar",
-          "me cuidar",
-          "autocuidado",
-          "autoconhecimento",
-          "terapia",
-          "me respeitar",
-          "limites",
-          "dizer nao",
-          "me priorizar",
-          "insegur",
-          "espelho"
-        ],
-        "en": [
-          "take care of myself",
-          "self love",
-          "selflove",
-          "self esteem",
-          "selfesteem",
-          "love myself",
-          "accept myself",
-          "self care",
-          "selfcare",
-          "boundaries",
-          "say no",
-          "therapy",
-          "confidence",
-          "worth",
-          "insecure",
-          "mirror"
-        ]
-      },
-      "subtemas": [
-        {
-          "id": "love.selflove",
-          "peso": 3
-        },
-        {
-          "id": "health_body.selfcare",
-          "peso": 2
-        },
-        {
-          "id": "personal_growth.confidence",
-          "peso": 1
-        }
-      ],
-      "tipoNumero": "nenhum",
-      "apelido": {
-        "pt-BR": "Amor-próprio",
-        "en": "Self-love"
-      },
-      "meta": {
-        "pt-BR": "Me tratar com mais carinho e respeito até {mes}",
-        "en": "Treat myself with more kindness and respect by {mes}"
-      },
-      "metaSemNumero": {
-        "pt-BR": "Me tratar com mais carinho e respeito até {mes}",
-        "en": "Treat myself with more kindness and respect by {mes}"
-      },
-      "habitos": [
-        {
-          "titulo": {
-            "pt-BR": "Dizer algo gentil para mim",
-            "en": "Say something kind to myself"
-          },
-          "frequencia": "diaria",
-          "vezesPorPeriodo": 1
-        },
-        {
-          "titulo": {
-            "pt-BR": "Fazer algo só por mim",
-            "en": "Do something just for me"
-          },
-          "frequencia": "semanal",
-          "vezesPorPeriodo": 2
-        },
-        {
-          "titulo": {
-            "pt-BR": "Anotar uma coisa que fiz bem",
-            "en": "Write down one thing I did well"
-          },
-          "frequencia": "diaria",
-          "vezesPorPeriodo": 1
-        }
-      ],
-      "tarefas": [
-        {
-          "titulo": {
-            "pt-BR": "Listar o que eu gosto em mim",
-            "en": "List what I like about myself"
-          },
-          "prazoDias": 7
-        },
-        {
-          "titulo": {
-            "pt-BR": "Definir um limite que preciso colocar e como vou comunicá-lo",
-            "en": "Define a boundary I need and how I will express it"
-          },
-          "prazoDias": 14
-        }
-      ],
-      "marcos": [
-        {
-          "titulo": {
-            "pt-BR": "Mais gentileza no meu diálogo interno",
-            "en": "More gentleness in my inner voice"
-          },
-          "fracaoDoPrazo": 0.25
-        },
-        {
-          "titulo": {
-            "pt-BR": "Um limite colocado com calma",
-            "en": "One boundary set with calm"
-          },
-          "fracaoDoPrazo": 0.5
-        },
-        {
-          "titulo": {
-            "pt-BR": "Mais tempo só para mim",
-            "en": "More time just for me"
-          },
-          "fracaoDoPrazo": 0.75
-        },
-        {
-          "titulo": {
-            "pt-BR": "Mais confiança em quem eu sou",
-            "en": "More confidence in who I am"
-          },
-          "fracaoDoPrazo": 1.0
-        }
-      ],
-      "afirmacoes": [
-        {
-          "pt-BR": "Eu me trato com o mesmo carinho que ofereço a quem amo.",
-          "en": "I treat myself with the same kindness I offer the people I love."
-        },
-        {
-          "pt-BR": "Eu mereço respeito, começando por mim.",
-          "en": "I deserve respect, starting with myself."
-        },
-        {
-          "pt-BR": "Eu me aceito como sou, e sigo crescendo.",
-          "en": "I accept myself as I am, and keep growing."
-        },
-        {
-          "pt-BR": "Eu posso dizer não com tranquilidade.",
-          "en": "I can say no with ease."
-        },
-        {
-          "pt-BR": "Meu valor não depende da opinião dos outros.",
-          "en": "My worth does not depend on other people's opinions."
-        },
-        {
-          "pt-BR": "Eu me escolho todos os dias.",
-          "en": "I choose myself every day."
-        }
-      ]
-    },
-    {
       "id": "love.superar",
       "palavras": {
         "pt-BR": [
@@ -804,12 +782,14 @@
           "heartbreak",
           "heartbroken",
           "get over",
-          "betrayal"
+          "betrayal",
+          "start over",
+          "starting over"
         ]
       },
       "subtemas": [
         {
-          "id": "love.selflove",
+          "id": "self_care.selflove",
           "peso": 3
         },
         {
@@ -1580,10 +1560,10 @@
         ]
       },
       {
-        "subtema": "love.selflove",
+        "subtema": "love.superar",
         "chip": {
-          "pt-BR": "Amor-próprio",
-          "en": "Self-love"
+          "pt-BR": "Recomeçar",
+          "en": "Starting over"
         },
         "passos": [
           {
@@ -1596,8 +1576,8 @@
               1
             ],
             "titulo": {
-              "pt-BR": "Escrever 1 qualidade minha",
-              "en": "Write 1 quality of mine"
+              "pt-BR": "Escrever em 3 linhas o que estou sentindo",
+              "en": "Write 3 lines about how I feel"
             }
           },
           {
@@ -1610,8 +1590,22 @@
               3
             ],
             "titulo": {
-              "pt-BR": "Fazer 30 minutos de algo só por prazer",
-              "en": "Do 30 minutes of something just for pleasure"
+              "pt-BR": "Caminhar 20 minutos ao ar livre",
+              "en": "Walk outside for 20 minutes"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "semanal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              2
+            ],
+            "titulo": {
+              "pt-BR": "Encontrar ou ligar para alguém que me faz bem",
+              "en": "See or call someone who does me good"
             }
           },
           {
@@ -1622,16 +1616,24 @@
               1
             ],
             "titulo": {
-              "pt-BR": "Escrever uma carta carinhosa para mim",
-              "en": "Write a kind letter to myself"
+              "pt-BR": "Aceitar 1 convite para sair e conhecer gente",
+              "en": "Say yes to 1 invitation to go out and meet people"
             }
           },
           {
             "tipo": "tarefa",
             "prazoDias": 7,
             "titulo": {
-              "pt-BR": "Listar o que quero me permitir",
-              "en": "List what I want to allow myself"
+              "pt-BR": "Guardar numa caixa as lembranças que ainda doem",
+              "en": "Box up the keepsakes that still hurt"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 14,
+            "titulo": {
+              "pt-BR": "Listar 5 coisas que quero viver daqui para a frente",
+              "en": "List 5 things I want to experience from here on"
             }
           }
         ]

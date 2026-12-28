@@ -24,16 +24,22 @@ enum Palette {
         case .healthAndBody: Color(hex: 0x7FA37A)
         case .finances: Color(hex: 0x5E8C9A)
         case .career: Color(hex: 0x8A8478)
-        case .studies: Color(hex: 0xA48C6A)
         case .love: Color(hex: 0xC58B8B)
-        case .family: Color(hex: 0xC9A774)
-        case .spirituality: Color(hex: 0x9A93B8)
-        case .home: Color(hex: 0x8C9A6A)
         case .travel: Color(hex: 0x6E9FB8)
+        case .selfCare: Color(hex: 0xC490B0)
+        case .family: Color(hex: 0xC9A774)
+        case .home: Color(hex: 0x8C9A6A)
+        case .studies: Color(hex: 0xA48C6A)
+        case .spirituality: Color(hex: 0x9A93B8)
         case .personalGrowth: Color(hex: 0xD19A6A)
         case .leisure: Color(hex: 0x7CB0A6)
         }
     }
+
+    /// Fundo dos convites de Hoje (tela de bloqueio, foco do mês, revisão).
+    static let invite = Color(hex: 0xE3E9E2)
+    /// O coração de favorito.
+    static let heart = Color(hex: 0xC5596B)
 }
 
 extension Color {

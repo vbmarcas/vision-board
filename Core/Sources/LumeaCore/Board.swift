@@ -59,7 +59,7 @@ public struct Board: Codable, Sendable, Equatable, Identifiable {
     public var isHidden: Bool
     /// Nome do mural ("Japão e corpo forte"). Opcional: murais antigos não têm.
     public var title: String?
-    /// As áreas do mural (rodada 7a, item 53, decisão 48): de 1 a 3. Todas as fotos são dessas áreas; nunca de
+    /// As áreas do mural (rodada 7a, item 53, decisão 48): 1 ou mais. Todas as fotos são dessas áreas; nunca de
     /// outra, nunca "Sem área". Vazia em murais antigos, que o app conserta uma vez ao abrir (`AreaBoards.repair`).
     /// Murais da 6b guardavam uma só (`area`) e passam a ter `[area]` (`init(from:)`).
     public var areas: [LifeArea]
@@ -78,14 +78,14 @@ public struct Board: Codable, Sendable, Equatable, Identifiable {
     public var isMixed: Bool { areas.count > 1 }
 
     /// Favorito (rodada 7a, item 52): é o mesmo "fixar" de antes. O coração e o alfinete são a mesma coisa:
-    /// as regras automáticas não mexem no mural, e ele vem primeiro na lista.
+    /// as regras automáticas não mexem no mural.
     public var isFavorite: Bool {
         get { isPinned }
         set { isPinned = newValue }
     }
 
-    /// O máximo de áreas num mural misturado.
-    public static let maxAreas = 3
+    /// O máximo de áreas num mural misturado: uma por foto do maior formato (rodada 10; antes, 3).
+    public static let maxAreas = BoardLayout.nine.photoCount
 
     public init(
         id: UUID = UUID(),
@@ -112,7 +112,7 @@ public struct Board: Codable, Sendable, Equatable, Identifiable {
         self.areas = Board.cleanAreas(areas.isEmpty ? (area.map { [$0] } ?? []) : areas)
     }
 
-    /// Sem repetir e no máximo 3, na ordem dada.
+    /// Sem repetir e até o máximo, na ordem dada.
     public static func cleanAreas(_ areas: [LifeArea]) -> [LifeArea] {
         var seen = Set<LifeArea>()
         return Array(areas.filter { seen.insert($0).inserted }.prefix(maxAreas))

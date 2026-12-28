@@ -2,31 +2,34 @@ import SwiftUI
 import PhotosUI
 import LumeaCore
 
-/// "Editar mural" (rodada 6b, itens 45 e 48; rodada 7a, item 56; textos da seção 8.5 do
-/// AJUSTES_FOTOS_E_MURAIS.md). De cima para baixo: as fotos (tocar troca a foto; em "Trocar de lugar", tocar
-/// em duas troca as duas de lugar), o formato (4, 6 ou 9), "Adicionar do iPhone", o título, a frase, o
-/// favorito, "Ver na tela de bloqueio", "Trocar todas as fotos" e "Excluir este mural". Tudo salva na hora (a
-/// troca de hoje usa a versão editada). As fotos para escolher são só das áreas do mural (decisões 47 e 48).
-/// A ordem muda por toque, não por arrastar: o arrastar numa grade precisa de teste no aparelho (sem Mac
-/// nesta rodada), e o toque é mais fácil de acertar com uma mão.
+/// "Editar mural" (rodada 10, decisão 56: só o essencial à vista): as fotos, o formato, a frase e o título. Tocar numa foto
+/// abre as outras da mesma área, com "Escolher do iPhone" no alto. No "…", o que se usa pouco: trocar de lugar, trocar todas,
+/// ver na tela de bloqueio e excluir. Tudo salva na hora (a troca de hoje usa a versão editada).
+/// A ordem muda por toque, não por arrastar: o toque é mais fácil de acertar com uma mão.
 struct BoardEditView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     let boardID: UUID
-    /// Depois de excluir: quem abriu mostra "Mural excluído." (a aba Murais).
+    /// Excluiu: quem abriu segue para o próximo mural quando esta tela fechar.
     var onDeleted: (() -> Void)? = nil
-    @State private var choosingSlot: Int?
+    @State private var choosing: Slot?
+    /// "Escolher do iPhone": o quadro que vai receber a foto. O seletor só abre depois de a folha fechar.
+    @State private var phoneSlot: Int?
+    @State private var wantsPhone = false
+    @State private var picking = false
+    @State private var picked: [PhotosPickerItem] = []
     @State private var changingPhrase = false
     @State private var confirmingDelete = false
-    @State private var toast = false
+    @State private var toast: Toast?
+    private enum Toast { case updated, noOther }
+    /// O quadro tocado.
+    private struct Slot: Identifiable { let id: Int }
     /// "Trocar de lugar": ligado, o 1º toque marca uma foto e o 2º troca as duas.
     @State private var swapping = false
     @State private var firstSwap: Int?
     @State private var title = ""
     @FocusState private var typingTitle: Bool
     @State private var previewing = false
-    @State private var picking = false
-    @State private var picked: [PhotosPickerItem] = []
     @State private var adding = false
     @State private var alreadyHere = false
     @State private var layoutShort = false
@@ -36,35 +39,33 @@ struct BoardEditView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             HStack {
+                Text("Editar mural").font(Typo.serif(30)).foregroundStyle(Palette.ink)
+                    .accessibilityAddTraits(.isHeader)
                 Spacer()
-                GlassCircleButton(systemImage: "xmark", label: "Fechar", plain: true) { finish() }
+                moreMenu
             }
-            .padding(.top, 6)
-            Text("Editar mural").font(Typo.serif(30)).foregroundStyle(Palette.ink)
-            Group {
-                if swapping {
-                    Text("Toque em duas fotos para trocar de lugar.")
-                } else {
-                    Text("Toque em uma foto para trocar.")
-                }
-            }
-            .font(Typo.sans(13.5)).foregroundStyle(Palette.muted)
-            .padding(.top, 4)
+            .padding(.top, 14)
+            hint
             ScrollView(showsIndicators: false) {
-                if let board {
-                    content(board)
-                }
+                if let board { content(board) }
             }
             .scrollDismissesKeyboard(.interactively)
             WideButton(title: "Pronto") { finish() }
                 .padding(.bottom, Metrics.bottomExtra)
+                .accessibilityIdentifier("editar.pronto")
         }
         .padding(.horizontal, Metrics.screenPadding)
         .background(Palette.background.ignoresSafeArea())
         .keyboardOKBar()
         .overlay(alignment: .bottom) {
-            if toast {
-                Text("Mural atualizado.").font(Typo.sans(13, .medium)).foregroundStyle(Palette.ink)
+            if let toast {
+                Group {
+                    switch toast {
+                    case .updated: Text("Mural atualizado.")
+                    case .noOther: Text("Não há outras fotos para este mural.")
+                    }
+                }
+                .font(Typo.sans(13, .medium)).foregroundStyle(Palette.ink)
                     .padding(.vertical, 10).padding(.horizontal, 16).glass(Capsule())
                     .padding(.bottom, 90)
                     .transition(.opacity)
@@ -79,19 +80,36 @@ struct BoardEditView: View {
             }
         }
         .onAppear { title = board?.title ?? "" }
-        .sheet(isPresented: Binding(get: { choosingSlot != nil }, set: { if !$0 { choosingSlot = nil } })) {
-            if let slot = choosingSlot, let board, board.photos.indices.contains(slot) {
-                PhotoChoiceSheet(current: board.photos[slot].id,
-                                 choices: model.editChoices(forBoard: boardID, at: slot)) { photoID in
-                    model.replacePhoto(inBoard: boardID, at: slot, with: photoID)
-                    choosingSlot = nil
-                    showToast()
-                }
+        .sheet(item: $choosing, onDismiss: {
+            guard wantsPhone else { return }
+            wantsPhone = false
+            picking = true
+        }) { slot in
+            if let board, board.photos.indices.contains(slot.id) {
+                PhotoChoiceSheet(current: board.photos[slot.id].id,
+                                 choices: model.editChoices(forBoard: boardID, at: slot.id),
+                                 onPick: { photoID in
+                                     model.replacePhoto(inBoard: boardID, at: slot.id, with: photoID)
+                                     choosing = nil
+                                     showToast()
+                                 },
+                                 onPhone: {
+                                     phoneSlot = slot.id
+                                     wantsPhone = true
+                                     choosing = nil
+                                 })
                 .environment(model)
                 .presentationDetents([.medium, .large])
                 .presentationDragIndicator(.visible)
                 .presentationBackground(Palette.background)
             }
+        }
+        .photosPicker(isPresented: $picking, selection: $picked, maxSelectionCount: 1,
+                      matching: .images, preferredItemEncoding: .compatible)
+        .onChange(of: picked) { _, items in
+            guard let slot = phoneSlot, !items.isEmpty else { return }
+            picked = []
+            addFromPhone(items, slot: slot)
         }
         .sheet(isPresented: $changingPhrase) {
             PhraseSheet(boardID: boardID) { showToast() }
@@ -103,10 +121,7 @@ struct BoardEditView: View {
         .fullScreenCover(isPresented: $previewing) {
             if let board { BoardLockPreview(board: board).environment(model) }
         }
-        .photosPicker(isPresented: $picking, selection: $picked, maxSelectionCount: 1,
-                      matching: .images, preferredItemEncoding: .compatible)
-        .onChange(of: picked) { _, items in addFromPhone(items) }
-        .alert(Text("Esta foto já está nos seus murais."), isPresented: $alreadyHere) {
+        .alert(Text("Esta foto já está neste mural."), isPresented: $alreadyHere) {
             Button("Entendi", role: .cancel) {} // botoes.py: o botão de cancelar fecha o aviso
         }
         .confirmationDialog(Text("Excluir este mural"), isPresented: $confirmingDelete, titleVisibility: .visible) {
@@ -126,20 +141,60 @@ struct BoardEditView: View {
         }
     }
 
+    private var moreMenu: some View {
+        Menu {
+            Button { setSwapping(true) } label: { Label("Trocar de lugar", systemImage: "arrow.left.arrow.right") }
+            Button { showToast(model.remountBoard(boardID) ? .updated : .noOther) } label: {
+                Label("Trocar todas as fotos", systemImage: "arrow.triangle.2.circlepath")
+            }
+            Button { previewing = true } label: { Label("Ver na tela de bloqueio", systemImage: "lock.iphone") }
+            Divider()
+            Button(role: .destructive) { confirmingDelete = true } label: { Label("Excluir este mural", systemImage: "trash") }
+        } label: {
+            Image(systemName: "ellipsis")
+                .font(.system(size: 16, weight: .semibold)).foregroundStyle(Palette.ink)
+                .frame(width: 42, height: 42)
+                .background(Palette.card, in: Circle())
+                .frame(width: 44, height: 44)
+                .contentShape(Rectangle())
+        }
+        .accessibilityLabel(Text("Mais opções do mural"))
+        .accessibilityIdentifier("editar.mais")
+    }
+
+    @ViewBuilder private var hint: some View {
+        HStack(alignment: .firstTextBaseline) {
+            Group {
+                if swapping { Text("Toque em duas fotos para trocar de lugar.") } else { Text("Toque em uma foto para trocar.") }
+            }
+            .font(Typo.sans(14)).foregroundStyle(Palette.muted)
+            Spacer(minLength: 8)
+            if swapping {
+                Button { setSwapping(false) } label: {
+                    Text("Terminar").font(Typo.sans(14, .semibold)).foregroundStyle(Palette.accent)
+                        .frame(minHeight: 44)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(PressStyle())
+                .accessibilityIdentifier("editar.terminar-troca")
+            }
+        }
+        .padding(.top, swapping ? 0 : 4)
+    }
+
     /// Em partes pequenas, para o compilador conferir os tipos depressa.
     private func content(_ board: Board) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             photosPart(board)
             layoutPart(board)
             textPart(board)
-            morePart(board)
         }
+        .padding(.bottom, 20)
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     @ViewBuilder
     private func photosPart(_ board: Board) -> some View {
-        let area = BoardEditing.area(of: board)
         LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: 3), spacing: 6) {
             ForEach(Array(board.photos.enumerated()), id: \.offset) { index, photo in
                 Button { tapPhoto(index) } label: {
@@ -152,35 +207,21 @@ struct BoardEditView: View {
                                 RoundedRectangle(cornerRadius: 10, style: .continuous).stroke(Palette.accent, lineWidth: 3)
                             }
                         }
-                        .overlay(alignment: .bottomTrailing) {
-                            Image(systemName: swapping ? "arrow.left.arrow.right" : "arrow.triangle.2.circlepath")
-                                .font(.system(size: 11, weight: .semibold)).foregroundStyle(Palette.ink)
-                                .frame(width: 24, height: 24).glass(Circle()).padding(5)
-                        }
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(swapping ? Text("Trocar de lugar") : Text("Trocar esta foto"))
                 .accessibilityAddTraits(firstSwap == index ? .isSelected : [])
+                .accessibilityIdentifier("editar.foto")
             }
         }
-        .padding(.top, 16)
-        if let area, let notice = model.photoNotice(area: area, layout: board.layout) {
+        .padding(.top, 14)
+        if let notice = model.photoNotice(for: board) {
             BoardPhotoNoticeText(notice: notice).padding(.top, 8)
         }
     }
 
     @ViewBuilder
     private func layoutPart(_ board: Board) -> some View {
-        section("Ordem das fotos")
-        Group {
-            if swapping {
-                editAction("Pronto", icon: "checkmark") { toggleSwapping() }
-            } else {
-                editAction("Trocar de lugar", icon: "arrow.left.arrow.right") { toggleSwapping() }
-            }
-        }
-        .accessibilityIdentifier("editar.trocar-lugar")
-
         section("Formato")
         HStack(spacing: 6) {
             layoutChip(.four, board: board) { Text("4 fotos") }
@@ -193,18 +234,34 @@ struct BoardEditView: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.top, 6)
         }
-
-        VStack(alignment: .leading, spacing: 2) {
-            editAction("Adicionar do iPhone", icon: "photo.badge.plus") { picking = true }
-                .accessibilityIdentifier("editar.adicionar")
-            Text("A foto entra com a área do mural.")
-                .font(Typo.sans(12.5)).foregroundStyle(Palette.muted)
-        }
-        .padding(.top, 14)
     }
 
     @ViewBuilder
     private func textPart(_ board: Board) -> some View {
+        section("Frase")
+        Button { changingPhrase = true } label: {
+            HStack(spacing: 10) {
+                Group {
+                    if let text = board.affirmation {
+                        Text(verbatim: text).font(Typo.serifItalic(18)).foregroundStyle(Palette.ink)
+                    } else {
+                        Text("Escolher uma frase").font(Typo.sans(15)).foregroundStyle(Palette.muted)
+                    }
+                }
+                .multilineTextAlignment(.leading)
+                .fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 0)
+                Image(systemName: "pencil").font(.system(size: 14, weight: .regular)).foregroundStyle(Palette.accent)
+            }
+            .padding(14)
+            .frame(minHeight: 48)
+            .card(14)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(PressStyle())
+        .accessibilityHint(Text("Trocar frase"))
+        .accessibilityIdentifier("editar.frase")
+
         section("Título")
         TextField("Nome do mural", text: $title)
             .font(Typo.sans(15)).foregroundStyle(Palette.ink)
@@ -216,74 +273,12 @@ struct BoardEditView: View {
             .frame(minHeight: 48)
             .card(14)
             .accessibilityIdentifier("editar.titulo")
-
-        section("Frase")
-        if let text = board.affirmation {
-            Text(text).font(Typo.serifItalic(19)).foregroundStyle(Palette.ink)
-                .fixedSize(horizontal: false, vertical: true)
-        }
-        editAction("Trocar frase", icon: "text.quote") { changingPhrase = true }
-            .accessibilityIdentifier("editar.frase")
-    }
-
-    @ViewBuilder
-    private func morePart(_ board: Board) -> some View {
-        VStack(spacing: 0) {
-            Button { withAnimation(.easeOut(duration: 0.15)) { model.toggleFavorite(boardID) } } label: {
-                HStack(spacing: 10) {
-                    Image(systemName: board.isFavorite ? "heart.fill" : "heart")
-                        .font(.system(size: 16, weight: .regular))
-                        .foregroundStyle(board.isFavorite ? Color(hex: 0xC5596B) : Palette.accent)
-                    Text("Favorito").font(Typo.sans(14.5, .semibold)).foregroundStyle(Palette.ink)
-                    Spacer(minLength: 0)
-                    Image(systemName: board.isFavorite ? "checkmark.circle.fill" : "circle")
-                        .font(.system(size: 20, weight: .regular))
-                        .foregroundStyle(board.isFavorite ? Palette.accent : Palette.handle)
-                }
-                .frame(minHeight: 48)
-                .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel(board.isFavorite ? Text("Remover dos favoritos") : Text("Favoritar"))
-            .accessibilityIdentifier("editar.favorito")
-        }
-        .padding(.top, 18)
-
-        VStack(alignment: .leading, spacing: 2) {
-            editAction("Ver na tela de bloqueio", icon: "lock.iphone") { previewing = true }
-                .accessibilityIdentifier("editar.previa")
-            Text("Assim o mural aparece com o relógio.")
-                .font(Typo.sans(12.5)).foregroundStyle(Palette.muted)
-        }
-        .padding(.top, 6)
-
-        VStack(alignment: .leading, spacing: 2) {
-            editAction("Trocar todas as fotos", icon: "arrow.triangle.2.circlepath") {
-                if model.remountBoard(boardID) { showToast() }
-            }
-            .accessibilityIdentifier("editar.todas")
-            if let areas = model.areasLabel(board) {
-                Text("Escolhemos outras fotos da área \(areas).")
-                    .font(Typo.sans(12.5)).foregroundStyle(Palette.muted)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-        }
-        .padding(.top, 14)
-        Button(role: .destructive) { confirmingDelete = true } label: {
-            Text("Excluir este mural").font(Typo.sans(14.5, .semibold)).foregroundStyle(Color.red)
-                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-                .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .padding(.top, 22)
-        .padding(.bottom, 16)
-        .accessibilityIdentifier("editar.excluir")
     }
 
     private func section(_ title: LocalizedStringKey) -> some View {
         Text(title).capsLabel(11, color: Palette.muted, tracking: 0.12)
             .padding(.top, 22)
-            .padding(.bottom, 6)
+            .padding(.bottom, 8)
     }
 
     private func layoutChip(_ layout: BoardLayout, board: Board, @ViewBuilder label: () -> Text) -> some View {
@@ -297,42 +292,28 @@ struct BoardEditView: View {
             if !layoutShort { showToast() }
         } label: {
             label()
-                .font(Typo.sans(13, on ? .semibold : .regular))
+                .font(Typo.sans(13.5, on ? .semibold : .regular))
                 .foregroundStyle(on ? Color.white : Palette.ink)
                 .frame(maxWidth: .infinity, minHeight: 44)
-                .background(on ? Palette.accent : Color.clear, in: Capsule())
-                .overlay(Capsule().stroke(on ? Palette.accent : Palette.line, lineWidth: 1))
+                .background(on ? Palette.accent : Palette.card, in: Capsule())
                 .contentShape(Capsule())
         }
         .buttonStyle(PressStyle())
         .accessibilityAddTraits(on ? .isSelected : [])
     }
 
-    private func editAction(_ title: LocalizedStringKey, icon: String, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            HStack(spacing: 8) {
-                Image(systemName: icon).font(.system(size: 13, weight: .regular)).foregroundStyle(Palette.accent)
-                Text(title).font(Typo.sans(14.5, .semibold)).foregroundStyle(Palette.accent)
-                Spacer(minLength: 0)
-            }
-            .frame(minHeight: 44)
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(PressStyle())
-    }
-
     // MARK: - Ações
 
-    private func toggleSwapping() {
+    private func setSwapping(_ on: Bool) {
         withAnimation(.easeOut(duration: 0.15)) {
-            swapping.toggle()
+            swapping = on
             firstSwap = nil
         }
     }
 
     private func tapPhoto(_ index: Int) {
         guard swapping else {
-            choosingSlot = index
+            choosing = Slot(id: index)
             return
         }
         if let first = firstSwap {
@@ -354,30 +335,29 @@ struct BoardEditView: View {
         dismiss()
     }
 
-    /// "Adicionar do iPhone": a cópia sem metadados, como em "Adicionar suas fotos"; a área é a do mural.
-    private func addFromPhone(_ items: [PhotosPickerItem]) {
+    /// "Escolher do iPhone": a cópia sem metadados, como em "Adicionar suas fotos"; a área é a do quadro. Se a foto já está no app, vai
+    /// para o quadro a que já existe, sem copiar de novo.
+    private func addFromPhone(_ items: [PhotosPickerItem], slot: Int) {
         guard !items.isEmpty else { return }
-        picked = []
         adding = true
         let known = Set(model.snapshot.userPhotos.compactMap(\.sourceHash))
         Task {
             let result = await AddPhotosFlow.prepare(items, known: known)
             adding = false
             if let draft = result.drafts.first {
-                model.addPhoto(draft, toBoard: boardID, slot: firstSwap)
-                firstSwap = nil
+                model.addPhoto(draft, toBoard: boardID, slot: slot)
                 showToast()
-            } else if result.repeated > 0 {
-                alreadyHere = true
+            } else if let hash = result.repeated.first {
+                if model.placePhoto(withHash: hash, inBoard: boardID, slot: slot) { showToast() } else { alreadyHere = true }
             }
         }
     }
 
-    private func showToast() {
-        withAnimation(.easeOut(duration: 0.2)) { toast = true }
+    private func showToast(_ new: Toast = .updated) {
+        withAnimation(.easeOut(duration: 0.2)) { toast = new }
         Task {
             try? await Task.sleep(for: .seconds(1.6))
-            withAnimation(.easeIn(duration: 0.2)) { toast = false }
+            withAnimation(.easeIn(duration: 0.2)) { toast = nil }
         }
     }
 }
@@ -491,16 +471,32 @@ private struct PhraseSheet: View {
     }
 }
 
-/// As fotos da área do quadro, para escolher uma.
+/// As fotos da área do quadro, para escolher uma, ou outra do iPhone.
 private struct PhotoChoiceSheet: View {
     let current: String
     let choices: [String]
     let onPick: (String) -> Void
+    let onPhone: () -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Escolha uma foto").font(Typo.serif(24)).foregroundStyle(Palette.ink).padding(.top, 24)
             ScrollView(showsIndicators: false) {
+                Button(action: onPhone) {
+                    HStack(spacing: 10) {
+                        Image(systemName: "photo.badge.plus").font(.system(size: 16, weight: .regular))
+                        Text("Escolher do iPhone").font(Typo.sans(15, .semibold))
+                        Spacer(minLength: 0)
+                    }
+                    .foregroundStyle(Palette.accent)
+                    .padding(.horizontal, 14)
+                    .frame(minHeight: 50)
+                    .card(14)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(PressStyle())
+                .accessibilityIdentifier("editar.adicionar")
+                .padding(.bottom, 8)
                 LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: 3), spacing: 6) {
                     ForEach(choices, id: \.self) { photoID in
                         Button { onPick(photoID) } label: {
@@ -538,9 +534,6 @@ struct BoardPhotoNoticeText: View {
             switch notice {
             case .filledWithPack(let area):
                 Text("Poucas fotos de \(model.areaName(area)). Completei com fotos do \(AppIdentity.name).")
-            case .fewerTiles(_, let tiles):
-                // Item 71 (decisão 51): o mural nunca repete foto; com poucas, fica com menos quadros (R22.5, seção 8).
-                Text("O mural ficou com \(tiles) quadros, porque você tem poucas fotos para estas áreas.")
             case .noPhotos(let area):
                 Text("Você ainda não tem fotos de \(model.areaName(area)). Importe um álbum para montar este mural.")
             }

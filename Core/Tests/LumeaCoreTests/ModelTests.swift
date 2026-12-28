@@ -2,10 +2,11 @@ import XCTest
 @testable import LumeaCore
 
 final class LifeAreaTests: XCTestCase {
-    func testDezAreasNaOrdemDaDecisao29() {
+    /// Rodada 10 (decisão 56): 12 áreas, das metas mais comuns às menos comuns.
+    func testDozeAreasNaOrdemDaDecisao56() {
         XCTAssertEqual(LifeArea.allCases.map(\.name.ptBR), [
-            "Saúde e corpo", "Finanças", "Carreira", "Estudos", "Amor", "Família",
-            "Espiritualidade", "Casa", "Viagens", "Desenvolvimento pessoal", "Lazer",
+            "Saúde e corpo", "Finanças e conquistas", "Carreira", "Amor", "Viagens", "Autocuidado e beleza",
+            "Família e amigos", "Casa", "Estudos", "Espiritualidade", "Desenvolvimento pessoal", "Lazer e hobbies",
         ])
     }
 
@@ -20,8 +21,8 @@ final class LifeAreaTests: XCTestCase {
     /// Os ids ficam salvos nos dados da pessoa: este teste trava a identidade.
     func testIdsSalvosNaoMudam() {
         XCTAssertEqual(LifeArea.allCases.map(\.rawValue), [
-            "health_body", "finances", "career", "studies", "love", "family",
-            "spirituality", "home", "travel", "personal_growth", "leisure",
+            "health_body", "finances", "career", "love", "travel", "self_care",
+            "family", "home", "studies", "spirituality", "personal_growth", "leisure",
         ])
     }
 }

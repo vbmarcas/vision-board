@@ -25,12 +25,18 @@ public enum ImageSubthemes {
         s(.healthAndBody, "energy", "Bem-estar e energia", "Well-being and energy"),
         // Rodada 8b (decisão 54): os assuntos das metas comuns que ainda não tinham foto própria.
         s(.healthAndBody, "gym", "Academia e treino", "Gym and training"),
-        s(.healthAndBody, "selfcare", "Beleza e autocuidado", "Beauty and self-care"),
+        // Decisão 56: a área Autocuidado e beleza. As fotos vieram de Saúde e de Amor, mais as da rodada 10.
+        s(.selfCare, "skincare", "Pele", "Skin"),
+        s(.selfCare, "hair", "Cabelo e unhas", "Hair and nails"),
+        s(.selfCare, "style", "Roupa e estilo", "Clothes and style"),
+        s(.selfCare, "ritual", "Momento só meu", "Me time"),
+        s(.selfCare, "selflove", "Amor-próprio", "Self-love"),
         s(.finances, "savings", "Reserva e organização", "Savings and order"),
         s(.finances, "investing", "Investimentos", "Investing"),
         s(.finances, "freedom", "Liberdade", "Freedom"),
         s(.finances, "business", "Negócio próprio", "Own business"),
         s(.finances, "car", "Carro e moto", "Car and motorcycle"),
+        s(.finances, "purchases", "Conquistas", "Milestones"),
         s(.career, "workspace", "Espaço de trabalho", "Workspace"),
         s(.career, "stage", "Palco e reconhecimento", "Stage and recognition"),
         s(.career, "study", "Estudo e diploma", "Study and degree"),
@@ -45,7 +51,6 @@ public enum ImageSubthemes {
         s(.love, "couple", "Casal", "Couple"),
         s(.love, "romance", "Encontros", "Dates"),
         s(.love, "wedding", "Casamento", "Wedding"),
-        s(.love, "selflove", "Amor-próprio", "Self-love"),
         s(.family, "children", "Filhos", "Children"),
         s(.family, "gathering", "Família reunida", "Family together"),
         s(.family, "play", "Brincar", "Play"),
@@ -53,10 +58,13 @@ public enum ImageSubthemes {
         s(.family, "baby", "Bebê e gravidez", "Baby and pregnancy"),
         s(.family, "dogs", "Cachorro", "Dogs"),
         s(.family, "cats", "Gato", "Cats"),
+        s(.family, "friends", "Amigos", "Friends"),
         s(.spirituality, "meditation", "Meditação", "Meditation"),
         s(.spirituality, "nature", "Natureza e silêncio", "Nature and silence"),
         s(.spirituality, "gratitude", "Gratidão", "Gratitude"),
         s(.spirituality, "yoga", "Yoga", "Yoga"),
+        s(.spirituality, "calm", "Paz e emoções", "Peace and emotions"),
+        s(.spirituality, "purpose", "Propósito e ajudar", "Purpose and giving"),
         ImageSubtheme(id: "spirituality.faith", area: .spirituality,
                       name: LocalizedText(ptBR: "Fé", en: "Faith"), needsFaithMention: true),
         s(.home, "own_home", "Casa própria", "Own home"),
@@ -75,11 +83,11 @@ public enum ImageSubthemes {
         s(.personalGrowth, "confidence", "Confiança", "Confidence"),
         s(.leisure, "creativity", "Arte e criatividade", "Art and creativity"),
         s(.leisure, "music", "Música", "Music"),
-        s(.leisure, "friends", "Amigos", "Friends"),
         s(.leisure, "outdoors", "Ar livre", "Outdoors"),
         s(.leisure, "cooking", "Cozinhar", "Cooking"),
         s(.leisure, "dance", "Dança", "Dance"),
         s(.leisure, "photography", "Fotografia", "Photography"),
+        s(.leisure, "fun", "Shows, festas e diversão", "Shows, parties and fun"),
     ]
 
     private static func s(_ area: LifeArea, _ id: String, _ pt: String, _ en: String) -> ImageSubtheme {
@@ -143,16 +151,24 @@ public struct SubthemeCatalog: Sendable, Equatable {
     public var places: [String: String]
     /// id da foto dela → o subtema que o motor achou: as que combinam com a meta vêm primeiro (rodada 8b).
     public var userPhotoSubthemes: [String: String]
+    /// assunto exato → fotos do pacote dele, na ordem do manifest (`ImagePackItem.assuntos`, rodada 10).
+    public let photosByTopic: [String: [String]]
+    /// id da foto do pacote → os assuntos dela.
+    let topicsByPhoto: [String: Set<String>]
 
     public init(_ photosBySubtheme: [String: [String]], userPhotosByArea: [LifeArea: [String]] = [:],
                 repeatsToFill: Bool = false, faithChoice: Bool? = nil, places: [String: String] = [:],
-                userPhotoSubthemes: [String: String] = [:]) {
+                userPhotoSubthemes: [String: String] = [:], photosByTopic: [String: [String]] = [:]) {
         self.photosBySubtheme = ImageSubthemes.withStandIns(photosBySubtheme)
         self.userPhotosByArea = userPhotosByArea
         self.repeatsToFill = repeatsToFill
         self.faithChoice = faithChoice
         self.places = places
         self.userPhotoSubthemes = userPhotoSubthemes
+        self.photosByTopic = photosByTopic
+        var topics: [String: Set<String>] = [:]
+        for (topic, photos) in photosByTopic { for photo in photos { topics[photo, default: []].insert(topic) } }
+        self.topicsByPhoto = topics
     }
 
     /// Imagens de fé entram? A resposta dela vale mais que o texto das metas (rodada 7b, tela 2b).

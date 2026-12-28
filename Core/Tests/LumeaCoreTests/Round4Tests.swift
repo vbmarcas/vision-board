@@ -204,7 +204,7 @@ final class WidgetDayTests: XCTestCase {
         XCTAssertEqual(day.affirmation, "Cada passo que eu dou me aproxima do Japão.")
         XCTAssertEqual(day.focusArea, .finances)
         XCTAssertEqual(day.focusGoal?.id, DemoContent.japanGoalID)
-        XCTAssertEqual(day.actionsTotal, 3)
+        XCTAssertEqual(day.actionsTotal, 4, "com o passo sem data do dia (decisão 56)")
         XCTAssertEqual(day.actionsDone, 1)
     }
 

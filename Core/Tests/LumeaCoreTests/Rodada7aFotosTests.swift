@@ -26,7 +26,10 @@ final class Rodada7aFotosTests: XCTestCase {
             ("Grateful and blessed every single day", .spirituality),
             ("Estudar todo dia até a aprovação no concurso", .studies), // decisão 52: provas e concursos são de Estudos
             ("Wanderlust: the world is waiting for your next trip", .travel),
-            ("Eu me amo e mereço amor próprio todos os dias", .love),
+            ("Eu me amo e mereço amor próprio todos os dias", .selfCare), // decisão 56
+            ("Domingo de skincare: limpeza de pele e máscara facial", .selfCare),
+            ("Outfit of the day: my style, my rules", .selfCare),
+            ("Girls night: good friends, good times", .family), // decisão 56: amigos são de Família
             ("Morning workout, stay strong and sweat it out", .healthAndBody),
             ("Read more books this year, every night", .studies), // decisão 52: leitura é de Estudos
         ]

@@ -144,9 +144,11 @@ struct HelpView: View {
     private var questions: [Question] {
         var list = [
             Question(title: "Como coloco os murais na tela de bloqueio?",
-                     answer: "Em Você, toque em Tela de bloqueio. O passo a passo cria o álbum \(AppIdentity.name) no Fotos e mostra onde escolher esse álbum no iPhone."),
+                     answer: "Em Você, toque em Álbum \(AppIdentity.name). O passo a passo cria o álbum no Fotos e mostra onde escolher esse álbum no iPhone."),
             Question(title: "Como uso as minhas fotos?",
                      answer: "Em Você, toque em Suas fotos. Dá para trazer um álbum inteiro ou escolher uma a uma, e trocar a área de cada foto."),
+            Question(title: "Como uso só as minhas fotos nos murais?",
+                     answer: "Em Você, toque em Fotos dos murais e escolha Só as minhas fotos. Os murais que já existem também mudam."),
             Question(title: "Como mudo um mural?",
                      answer: "Na aba Murais, abra o mural e toque em Editar. Você troca as fotos, a frase, o título e o formato."),
         ]
@@ -155,7 +157,7 @@ struct HelpView: View {
                                  answer: "Crie sua conta em Você, Sua conta. No iPhone novo, toque em Já tenho conta na primeira tela."))
         }
         list.append(Question(title: "Como cancelo a assinatura?",
-                             answer: "Em Você, toque no cartão da assinatura e em Gerenciar ou cancelar. Quem cobra é a Apple."))
+                             answer: "Em Você, toque em \(AppIdentity.name) completo e em Gerenciar ou cancelar. Quem cobra é a Apple."))
         list.append(model.account.isAvailable
             ? Question(title: "Como apago meus dados?",
                        answer: "Em Você, Sua conta, toque em Apagar conta. Sem conta, basta desinstalar o app.")

@@ -71,7 +71,7 @@ public enum Entitlements {
         plan == .paid || feature.isFree
     }
 
-    /// Pode criar mais um mural? No grátis, só se ainda não existe nenhum (guardados contam).
+    /// Pode criar mais um mural? No grátis, só se ainda não existe nenhum (guardados contam): aí sai 1.
     public static func canCreateBoard(plan: Plan, boards: [Board]) -> Bool {
         plan == .paid || boards.count < freeBoardLimit
     }
@@ -82,7 +82,8 @@ public enum Entitlements {
     }
 
     /// As metas que contam para o limite: só as ativas dela. As de exemplo (ids fixos do `DemoContent`,
-    /// rodada 6b, item 49) e as concluídas (`GoalAgenda.isConcluded`, decisão 47) nunca contam.
+    /// rodada 6b, item 49) e as concluídas (`GoalAgenda.isConcluded`, decisão 47) nunca contam. As pausadas contam: ela pode
+    /// voltar a elas a qualquer hora.
     public static func ownGoals(_ goals: [Goal]) -> [Goal] {
         goals.filter { !DemoContent.isExampleID($0.id) && !GoalAgenda.isConcluded($0) }
     }
@@ -105,8 +106,10 @@ public enum Entitlements {
     /// favoritos trocam; sem nenhum favorito, valem todos (a tela de bloqueio nunca fica sem mural por isso).
     public static func boardsInDailyRotation(plan: Plan, boards: [Board], choice: BoardPhotoChoice = .mixed,
                                              onlyFavorites: Bool = false) -> [Board] {
-        // "Só as minhas fotos" (rodada 6b): mural com foto do pacote ou gradiente fica fora da troca.
-        var boards = boards.filter { AreaBoards.eligible($0, choice: choice) }
+        // "Só as minhas fotos" (rodada 6b): mural com foto do pacote ou gradiente fica fora da troca. Se nenhum é só dela (ela
+        // apagou fotos, por exemplo), valem os que existem: Hoje, o widget e o álbum da tela de bloqueio nunca ficam vazios.
+        let own = boards.filter { AreaBoards.eligible($0, choice: choice) }
+        var boards = own.contains { !$0.isHidden } ? own : boards
         if onlyFavorites, boards.contains(where: { $0.isFavorite && !$0.isHidden }) {
             boards = boards.filter(\.isFavorite)
         }

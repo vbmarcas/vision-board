@@ -7,7 +7,8 @@ Uso (Windows, na raiz do repositório):
     .tmp\\siglip\\Scripts\\python.exe ferramentas\\siglip\\calibrar.py [--modelo ID] [--so-testar]
 
 Separação: em cada subtema, 1 foto em cada 3 (a 3ª, a 6ª...) fica de reserva e só entra na nota final.
-As escolhas (idioma das frases, prefixo, limite e folga) usam só as outras 2/3. A regra é sempre "top3", a
+As escolhas (idioma das frases, prefixo, limite e folga) usam só as outras 2/3. O gabarito é o de cena
+(gabarito_cena.json): em que área cairia uma foto assim, subida pela pessoa. A nota com o gabarito dos murais sai junto. A regra é sempre "top3", a
 única que o app lê (AreaVectors, no Swift); as outras saem na tabela só para comparar.
 
 Cortes: "antigas" são as 252 fotos do piloto (têm numeroNoPiloto no manifest); "novas", as que entraram depois
@@ -26,7 +27,7 @@ import numpy as np
 from pathlib import Path
 
 from comum import (AREAS, MODELO_PADRAO, PASTA, RAIZ, SAIDA_APP, TAMANHO, ModeloSobDemanda, ajustes_do_gabarito, conferir_gabarito,
-                   frases, gabarito as gabarito_de, notas_do_app, notas_por_regra, normalizar, subtemas_do_app,
+                   cena, frases, gabarito as gabarito_de, notas_do_app, notas_por_regra, normalizar, subtemas_do_app,
                    vetores_do_pacote)
 
 META_CERTAS = 0.85
@@ -117,6 +118,12 @@ def imprimir_cortes(c: dict) -> None:
         print(linha_da_nota(texto, c[nome]))
 
 
+def imprimir_murais(pred: np.ndarray, dos_murais: np.ndarray, reserva: np.ndarray) -> None:
+    print("Com o gabarito dos murais (a área que o app usa no pacote):")
+    print(linha_da_nota("todas", medir(pred, dos_murais)))
+    print(linha_da_nota("reserva, todas", medir(pred[reserva], dos_murais[reserva])))
+
+
 def subtemas_previstos(img: np.ndarray, pred: np.ndarray, lista: list[dict], vet: np.ndarray) -> list[str | None]:
     """O subtema que o app daria: o da frase de maior cosseno, entre as frases da área prevista que têm subtema."""
     da_area = {a: [k for k, x in enumerate(lista) if x["area"] == a and x["subtema"]] for a in AREAS}
@@ -168,7 +175,7 @@ def calibrar(notas: np.ndarray, gabarito: np.ndarray) -> tuple[float, float, dic
 def matriz(pred: np.ndarray, gabarito: np.ndarray) -> str:
     curto = {"health_body": "saude", "finances": "finan", "career": "carre", "love": "amor",
              "family": "famil", "spirituality": "espir", "home": "casa", "travel": "viag",
-             "personal_growth": "desen", "leisure": "lazer", "studies": "estud"}
+             "personal_growth": "desen", "leisure": "lazer", "studies": "estud", "self_care": "autoc"}
     cab = "gabarito \\ previsto".ljust(20) + "".join(curto[a].rjust(6) for a in AREAS) + "  sem".rjust(6) + "  acerto"
     linhas = [cab]
     for i, a in enumerate(AREAS):
@@ -204,7 +211,8 @@ def pior_par(pred: np.ndarray, gabarito: np.ndarray) -> str:
 
 def paisagens(itens: list[dict], pred: np.ndarray, sel: np.ndarray) -> str:
     """Paisagens (as de Viagens do pacote + as movidas para Viagens) que caem em Viagens."""
-    movidas = {f for f, a in ajustes_do_gabarito().items() if a == "travel"}
+    fora = {f for f, a in cena().items() if a != "travel"}
+    movidas = ({f for f, a in ajustes_do_gabarito().items() if a == "travel"} | {f for f, a in cena().items() if a == "travel"}) - fora
     t = AREAS.index("travel")
     linhas = []
     for nome, filtro in (("movidas para Viagens", lambda x: x["id"] in movidas),
@@ -231,6 +239,7 @@ def main() -> None:
     conferir_gabarito()
     itens, img = vetores_do_pacote(m, args.modelo)
     gabarito = np.array([AREAS.index(a) for a in gabarito_de(itens)])
+    dos_murais = np.array([AREAS.index(a) for a in gabarito_de(itens, pela_cena=False)])
     reserva = separar(itens)
     cal = ~reserva
     if args.antes:
@@ -238,6 +247,7 @@ def main() -> None:
         pred = decidir(notas_do_app(img, cfg), cfg["limites"]["nota"], cfg["limites"]["folga"])
         print(f"ANTES ({args.antes.name}), gabarito novo:")
         imprimir_cortes(medir_cortes(itens, pred, gabarito, reserva))
+        imprimir_murais(pred, dos_murais, reserva)
         vet = np.array([x["vetor"] for x in cfg["frases"]], dtype=np.float32)
         imprimir_subtemas(por_subtema(itens, pred, gabarito, subtemas_previstos(img, pred, cfg["frases"], vet)))
         print()
@@ -283,6 +293,7 @@ def main() -> None:
     notas_dos_cortes = medir_cortes(itens, pred, gabarito, reserva)
     print(f"\nCalibração (2/3): {rcal}\n")
     imprimir_cortes(notas_dos_cortes)
+    imprimir_murais(pred, dos_murais, reserva)
     print("\nMatriz de confusão, reserva (1/3):")
     print(matriz(pred[reserva], gabarito[reserva]))
     print(f"\nMatriz de confusão, todas as {len(itens)}:")
@@ -329,7 +340,8 @@ def main() -> None:
             "cosseno": "produto escalar: o vetor da foto e o das frases já têm norma 1",
         },
         "limites": {"nota": limite, "folga": folga},
-        "calibracao": {"calibracao": rcal, **notas_dos_cortes,
+        # "cena" vai junto para o ClassificadorTests (Mac) medir com o mesmo gabarito daqui.
+        "calibracao": {"calibracao": rcal, **notas_dos_cortes, "todasPelosMurais": medir(pred, dos_murais), "cena": cena(),
                        "subtemasNovos": {s: {k: v for k, v in r.items() if k != "novo"} for s, r in subtemas.items() if r["novo"]}},
         "frases": [{"area": x["area"], "subtema": x["subtema"], "texto": x["texto"], "vetor": arred(vet[k])}
                    for k, x in enumerate(lista)],

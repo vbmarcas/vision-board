@@ -128,11 +128,14 @@ public enum SnapshotMerge {
             result.priorityRank = pick(base.priorityRank, here.priorityRank, there.priorityRank)
             result.targetDate = pick(base.targetDate, here.targetDate, there.targetDate)
             result.concludedOn = pick(base.concludedOn, here.concludedOn, there.concludedOn)
+            result.pausedOn = pick(base.pausedOn, here.pausedOn, there.pausedOn)
         }
+        result.createdOn = [here.createdOn, there.createdOn].compactMap { $0 }.min()
         let old = base?.plan ?? ActionPlan()
         result.plan.oneTimeActions = items(old.oneTimeActions, here.plan.oneTimeActions, there.plan.oneTimeActions) { base, a, b in
             var both = a
             both.isDone = base.map { pick($0.isDone, a.isDone, b.isDone) } ?? (a.isDone || b.isDone)
+            both.doneOn = both.isDone ? (a.isDone ? a.doneOn ?? b.doneOn : b.doneOn) : nil
             if let base {
                 both.title = pick(base.title, a.title, b.title)
                 both.date = pick(base.date, a.date, b.date)
@@ -167,16 +170,25 @@ public enum SnapshotMerge {
             days += Array(repeating: day, count: total)
         }
         let frequency = base.map { pick($0.frequency, here.frequency, there.frequency) } ?? here.frequency
-        return RecurringAction(
+        let times = base.map { pick($0.timesPerPeriod, here.timesPerPeriod, there.timesPerPeriod) } ?? here.timesPerPeriod
+        var merged = RecurringAction(
             id: here.id,
             title: base.map { pick($0.title, here.title, there.title) } ?? here.title,
             frequency: frequency,
-            timesPerPeriod: base.map { pick($0.timesPerPeriod, here.timesPerPeriod, there.timesPerPeriod) } ?? here.timesPerPeriod,
+            timesPerPeriod: times,
             amountPerOccurrence: base.map { pick($0.amountPerOccurrence, here.amountPerOccurrence, there.amountPerOccurrence) }
                 ?? here.amountPerOccurrence,
             targetTotal: base.map { pick($0.targetTotal, here.targetTotal, there.targetTotal) } ?? here.targetTotal,
-            completions: days.sorted(),
             when: base.map { pick($0.when, here.when, there.when) } ?? here.when)
+        // Os dois aparelhos podem ter marcado a mesma semana: fica o limite dela. A semana que já tinha mais (as vezes diminuíram
+        // depois) continua com o que tinha.
+        func marks(_ action: RecurringAction, in period: Int) -> Int {
+            action.completions.filter { frequency.periodIndex(of: $0) == period }.count
+        }
+        merged.restore(completions: Dictionary(grouping: days) { frequency.periodIndex(of: $0) }.flatMap { period, list in
+            list.sorted().prefix(max(times, marks(here, in: period), marks(there, in: period)))
+        })
+        return merged
     }
 
     private static func board(_ base: Board?, _ here: Board, _ there: Board) -> Board {
@@ -219,6 +231,7 @@ public enum SnapshotMerge {
         result.faithImages = pick(old.faithImages, here.faithImages, there.faithImages)
         result.yearAreas = pick(old.yearAreas, here.yearAreas, there.yearAreas)
         result.accountPhotos = pick(old.accountPhotos, here.accountPhotos, there.accountPhotos)
+        result.reviewReminder = pick(old.reviewReminder, here.reviewReminder, there.reviewReminder)
         return result
     }
 

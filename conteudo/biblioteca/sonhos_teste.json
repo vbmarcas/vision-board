@@ -91,9 +91,9 @@
   },
   {
     "sonho": "melhorar minha autoestima e aprender a dizer nao sem me sentir culpada",
-    "area": "love",
+    "area": "self_care",
     "idioma": "pt-BR",
-    "receitaEsperada": "love.amorproprio"
+    "receitaEsperada": "self_care.amorproprio"
   },
   {
     "sonho": "ter mais tempo com meus filhos, to sempre correndo e chegando tarde",
@@ -145,9 +145,9 @@
   },
   {
     "sonho": "ler 12 livros esse ano",
-    "area": "personal_growth",
+    "area": "studies",
     "idioma": "pt-BR",
-    "receitaEsperada": "personal_growth.leitura"
+    "receitaEsperada": "studies.leitura"
   },
   {
     "sonho": "parar de roer unha, ja tentei mil vezes",
@@ -169,15 +169,33 @@
   },
   {
     "sonho": "reencontrar as amigas e sair mais, to mt sozinha",
-    "area": "leisure",
+    "area": "family",
     "idioma": "pt-BR",
-    "receitaEsperada": "leisure.amigos"
+    "receitaEsperada": "family.amigos"
   },
   {
     "sonho": "ter mais tempo livre pra mim, so descansar e me divertir",
     "area": "leisure",
     "idioma": "pt-BR",
     "receitaEsperada": "leisure.descanso"
+  },
+  {
+    "sonho": "fazer skincare direitinho toda noite, sempre durmo de maquiagem",
+    "area": "self_care",
+    "idioma": "pt-BR",
+    "receitaEsperada": "self_care.pele"
+  },
+  {
+    "sonho": "renovar meu guarda roupa sem gastar mt, uns 800 reais",
+    "area": "self_care",
+    "idioma": "pt-BR",
+    "receitaEsperada": "self_care.estilo"
+  },
+  {
+    "sonho": "queria um tempinho so meu na semana, vivo cuidando de td mundo",
+    "area": "self_care",
+    "idioma": "pt-BR",
+    "receitaEsperada": "self_care.tempo"
   },
   {
     "sonho": "i wanna save 10k for an emergnecy fund by june",
@@ -223,9 +241,9 @@
   },
   {
     "sonho": "read more books, like 20 a year",
-    "area": "personal_growth",
+    "area": "studies",
     "idioma": "en",
-    "receitaEsperada": "personal_growth.leitura"
+    "receitaEsperada": "studies.leitura"
   },
   {
     "sonho": "take a family trip to disney next year",
@@ -238,5 +256,11 @@
     "area": "leisure",
     "idioma": "en",
     "receitaEsperada": "leisure.musica"
+  },
+  {
+    "sonho": "learn to do my own nails, the salon is so expensive rn",
+    "area": "self_care",
+    "idioma": "en",
+    "receitaEsperada": "self_care.unhas"
   }
 ]

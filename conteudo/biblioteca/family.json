@@ -120,6 +120,355 @@
   },
   "receitas": [
     {
+      "id": "family.amigos",
+      "palavras": {
+        "pt-BR": [
+          "amigos",
+          "amigas",
+          "amizade",
+          "um amigo",
+          "uma amiga",
+          "meu amigo",
+          "minha amiga",
+          "melhor amig",
+          "novos amigos",
+          "fazer amigos",
+          "fazer amizade",
+          "reunir os amigos",
+          "reunir as amigas",
+          "juntar os amigos",
+          "juntar as amigas",
+          "saudade dos amigos",
+          "jogos com amigos",
+          "jogos com os amigos",
+          "vida social",
+          "happy hour",
+          "turma",
+          "sair mais de casa"
+        ],
+        "en": [
+          "friends",
+          "friendship",
+          "best friend",
+          "new friends",
+          "make friends",
+          "old friends",
+          "meet people",
+          "meet new people",
+          "hang out",
+          "social life",
+          "girls night",
+          "night with friends",
+          "brunch",
+          "catch up with"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "family.friends",
+          "peso": 3
+        },
+        {
+          "id": "leisure.fun",
+          "peso": 1
+        },
+        {
+          "id": "family.gathering",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Amizades",
+        "en": "Friends"
+      },
+      "meta": {
+        "pt-BR": "Ter mais momentos com amigos até {mes}",
+        "en": "Spend more time with friends by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Ter mais momentos com amigos até {mes}",
+        "en": "Spend more time with friends by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Mandar mensagem para alguém de quem sinto falta",
+            "en": "Text someone I miss"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 2
+        },
+        {
+          "titulo": {
+            "pt-BR": "Marcar um café, um almoço ou um passeio",
+            "en": "Set up a coffee, a lunch or a walk"
+          },
+          "frequencia": "mensal",
+          "vezesPorPeriodo": 2
+        },
+        {
+          "titulo": {
+            "pt-BR": "Deixar o celular de lado quando estou com amigos",
+            "en": "Put my phone away when I'm with friends"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Listar quem eu quero ver mais",
+            "en": "List the people I want to see more"
+          },
+          "prazoDias": 7
+        },
+        {
+          "titulo": {
+            "pt-BR": "Combinar um encontro simples ainda este mês",
+            "en": "Plan one simple get-together this month"
+          },
+          "prazoDias": 14
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Primeiro reencontro",
+            "en": "First catch-up"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Um encontro na agenda todo mês",
+            "en": "A get-together on the calendar every month"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Conversas mais próximas",
+            "en": "Closer conversations"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Amizades presentes na minha rotina",
+            "en": "Friendships that are part of my routine"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu cultivo amizades que me fazem bem.",
+          "en": "I nurture friendships that are good for me."
+        },
+        {
+          "pt-BR": "Eu me permito rir e relaxar com quem eu gosto.",
+          "en": "I allow myself to laugh and relax with the people I like."
+        },
+        {
+          "pt-BR": "Eu reservo tempo para quem importa.",
+          "en": "I make time for the people who matter."
+        },
+        {
+          "pt-BR": "Eu dou o primeiro passo e mando a mensagem.",
+          "en": "I take the first step and send the message."
+        },
+        {
+          "pt-BR": "Eu estou presente nas amizades que importam.",
+          "en": "I show up for the friendships that matter."
+        },
+        {
+          "pt-BR": "Eu gosto de estar com quem me faz rir.",
+          "en": "I love being around people who make me laugh."
+        }
+      ]
+    },
+    {
+      "id": "family.bichos",
+      "palavras": {
+        "pt-BR": [
+          "cachorr",
+          "doguinho",
+          "gato",
+          "gata",
+          "gatinh",
+          "ter um pet",
+          "quero um pet",
+          "meu pet",
+          "pets",
+          "bichinho",
+          "bicho de estimacao",
+          "animal de estimacao",
+          "animalzinho",
+          "filhote",
+          "um filhote",
+          "ter um filhote",
+          "vira lata",
+          "adotar um cachorr",
+          "adotar uma cachorr",
+          "adotar um gato",
+          "adotar uma gata",
+          "adotar um gatinh",
+          "adotar um pet",
+          "adotar um filhote",
+          "adotar um bichinho",
+          "adotar um vira lata",
+          "levar no veterinario",
+          "levar ao veterinario"
+        ],
+        "en": [
+          "dog",
+          "puppy",
+          "puppies",
+          "my cat",
+          "cats",
+          "kitten",
+          "my pet",
+          "pets",
+          "adopt a dog",
+          "adopt a cat",
+          "adopt a pet",
+          "adopt a puppy",
+          "adopt a kitten",
+          "get a dog",
+          "get a cat",
+          "get a pet",
+          "have a cat",
+          "have a pet",
+          "walk the dog",
+          "animal shelter",
+          "furry friend"
+        ]
+      },
+      "subtemas": [
+        {
+          "id": "family.dogs",
+          "peso": 2
+        },
+        {
+          "id": "family.cats",
+          "peso": 2
+        },
+        {
+          "id": "home.decor",
+          "peso": 1
+        }
+      ],
+      "tipoNumero": "nenhum",
+      "apelido": {
+        "pt-BR": "Meu bichinho",
+        "en": "My pet"
+      },
+      "meta": {
+        "pt-BR": "Dar um lar cheio de carinho a um bichinho até {mes}",
+        "en": "Give a pet a loving home by {mes}"
+      },
+      "metaSemNumero": {
+        "pt-BR": "Dar um lar cheio de carinho a um bichinho até {mes}",
+        "en": "Give a pet a loving home by {mes}"
+      },
+      "habitos": [
+        {
+          "titulo": {
+            "pt-BR": "Dar 15 minutos de atenção: brincar, passear ou escovar",
+            "en": "Spend 15 minutes with my pet: play, walk or brush"
+          },
+          "frequencia": "diaria",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Aprender 1 coisa sobre cuidar de cachorro ou gato",
+            "en": "Learn 1 thing about caring for a dog or cat"
+          },
+          "frequencia": "semanal",
+          "vezesPorPeriodo": 1
+        },
+        {
+          "titulo": {
+            "pt-BR": "Separar um valor para comida, vacina e veterinário",
+            "en": "Set aside money for food, shots and the vet"
+          },
+          "frequencia": "mensal",
+          "vezesPorPeriodo": 1
+        }
+      ],
+      "tarefas": [
+        {
+          "titulo": {
+            "pt-BR": "Preparar a casa: um cantinho e os potes de água e comida",
+            "en": "Get the house ready: a cozy corner and bowls for food and water"
+          },
+          "prazoDias": 14
+        },
+        {
+          "titulo": {
+            "pt-BR": "Visitar um abrigo ou uma feira de adoção",
+            "en": "Visit a shelter or an adoption fair"
+          },
+          "prazoDias": 30
+        }
+      ],
+      "marcos": [
+        {
+          "titulo": {
+            "pt-BR": "Casa preparada",
+            "en": "Home ready"
+          },
+          "fracaoDoPrazo": 0.25
+        },
+        {
+          "titulo": {
+            "pt-BR": "Rotina de comida e passeio combinada",
+            "en": "Meals and walks planned"
+          },
+          "fracaoDoPrazo": 0.5
+        },
+        {
+          "titulo": {
+            "pt-BR": "Primeira visita ao veterinário",
+            "en": "First visit to the vet"
+          },
+          "fracaoDoPrazo": 0.75
+        },
+        {
+          "titulo": {
+            "pt-BR": "Um bichinho feliz em casa",
+            "en": "A happy pet at home"
+          },
+          "fracaoDoPrazo": 1.0
+        }
+      ],
+      "afirmacoes": [
+        {
+          "pt-BR": "Eu tenho carinho e tempo para oferecer.",
+          "en": "I have love and time to give."
+        },
+        {
+          "pt-BR": "Minha casa tem lugar para mais um.",
+          "en": "My home has room for one more."
+        },
+        {
+          "pt-BR": "Eu cuido com paciência e alegria.",
+          "en": "I care with patience and joy."
+        },
+        {
+          "pt-BR": "Eu aprendo todo dia com o meu bichinho.",
+          "en": "I learn from my pet every day."
+        },
+        {
+          "pt-BR": "Eu dou e recebo carinho em silêncio.",
+          "en": "I give and receive love without words."
+        }
+      ]
+    },
+    {
       "id": "family.filho",
       "palavras": {
         "pt-BR": [
@@ -166,7 +515,7 @@
           "peso": 1
         },
         {
-          "id": "family.care",
+          "id": "family.play",
           "peso": 1
         }
       ],
@@ -465,7 +814,9 @@
           "programa em familia",
           "cinema em familia",
           "piquenique",
-          "atividades em familia"
+          "atividades em familia",
+          "viajar em familia",
+          "viagem em familia"
         ],
         "en": [
           "play",
@@ -479,7 +830,8 @@
           "weekend with the kids",
           "picnic",
           "family activity",
-          "outing"
+          "outing",
+          "family trip"
         ]
       },
       "subtemas": [
@@ -623,7 +975,9 @@
           "cuidador",
           "saude dos meus pais",
           "familiares doentes",
-          "parente"
+          "parente",
+          "quem amo",
+          "quem eu amo"
         ],
         "en": [
           "my parents",
@@ -639,7 +993,8 @@
           "caregiver",
           "relatives",
           "grandmother",
-          "grandfather"
+          "grandfather",
+          "people i love"
         ]
       },
       "subtemas": [
@@ -780,7 +1135,12 @@
           "tios",
           "primos",
           "tradicao",
-          "ceia"
+          "ceia",
+          "tempo juntos",
+          "juntos em familia",
+          "tempo em familia",
+          "tempo com a familia",
+          "tempo com minha familia"
         ],
         "en": [
           "get the family together",
@@ -796,7 +1156,11 @@
           "barbecue",
           "cousins",
           "tradition",
-          "big family"
+          "big family",
+          "time together",
+          "family time",
+          "time with my family",
+          "time with family"
         ]
       },
       "subtemas": [
@@ -1632,6 +1996,190 @@
             "titulo": {
               "pt-BR": "Perguntar do que alguém da família precisa",
               "en": "Ask what someone in the family needs"
+            }
+          }
+        ]
+      },
+      {
+        "subtema": "family.friends",
+        "chip": {
+          "pt-BR": "Amigos",
+          "en": "Friends"
+        },
+        "passos": [
+          {
+            "tipo": "habito",
+            "frequencia": "diaria",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Responder com calma 1 mensagem de alguém querido",
+              "en": "Reply properly to 1 message from someone I care about"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "semanal",
+            "vezesPorPeriodo": 2,
+            "vezesPorNivel": [
+              1,
+              2,
+              3
+            ],
+            "titulo": {
+              "pt-BR": "Mandar mensagem para alguém da turma",
+              "en": "Message a friend"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "semanal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              2
+            ],
+            "titulo": {
+              "pt-BR": "Conversar 15 minutos com alguém de quem sinto falta",
+              "en": "Catch up for 15 minutes with someone I miss"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "mensal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Marcar um encontro com amigos",
+              "en": "Plan a get-together with friends"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "mensal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Convidar alguém para um programa",
+              "en": "Invite someone to do something"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 7,
+            "titulo": {
+              "pt-BR": "Colocar os aniversários dos amigos na agenda",
+              "en": "Put my friends' birthdays on the calendar"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 14,
+            "titulo": {
+              "pt-BR": "Reencontrar alguém que está distante",
+              "en": "Reconnect with someone I've lost touch with"
+            }
+          }
+        ]
+      },
+      {
+        "subtema": "family.dogs",
+        "chip": {
+          "pt-BR": "Bichos",
+          "en": "Pets"
+        },
+        "passos": [
+          {
+            "tipo": "habito",
+            "frequencia": "diaria",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Brincar 15 minutos com o meu bichinho",
+              "en": "Play with my pet for 15 minutes"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "diaria",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Trocar a água e conferir a comida",
+              "en": "Refresh the water and check the food bowl"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "semanal",
+            "vezesPorPeriodo": 2,
+            "vezesPorNivel": [
+              1,
+              2,
+              3
+            ],
+            "titulo": {
+              "pt-BR": "Fazer um passeio ou uma brincadeira mais longa",
+              "en": "Go for a longer walk or play session"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "semanal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Escovar o pelo por 10 minutos",
+              "en": "Brush my pet for 10 minutes"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "mensal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Conferir se as vacinas estão em dia",
+              "en": "Check that the shots are up to date"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 14,
+            "titulo": {
+              "pt-BR": "Marcar uma visita ao veterinário",
+              "en": "Book a visit to the vet"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 30,
+            "titulo": {
+              "pt-BR": "Visitar um abrigo ou uma feira de adoção",
+              "en": "Visit a shelter or an adoption fair"
             }
           }
         ]

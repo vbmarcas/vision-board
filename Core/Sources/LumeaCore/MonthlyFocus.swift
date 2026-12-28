@@ -35,4 +35,7 @@ public struct FocusSchedule: Codable, Sendable, Equatable {
     }
 
     public func focus(on day: DayKey) -> LifeArea? { focus(for: day.monthKey) }
+
+    /// "Qual o foco deste mês?" em Hoje (rodada 10): do dia 1 ao 3, enquanto ela não escolheu.
+    public func asks(on day: DayKey) -> Bool { day.day <= 3 && focus(on: day) == nil }
 }

@@ -43,7 +43,6 @@ final class MinhasFotosTests: XCTestCase {
         let boards = BoardsMapper.planB(goals: [love], focus: .love, quantity: 3, catalog: source, today: today,
                                         seed: 1, language: .ptBR)
         XCTAssertTrue(boards.isEmpty, "nada de mural vazio nem de gradiente")
-        XCTAssertEqual(AreaBoards.notice(area: .love, layout: .six, choice: .onlyMine, userPhotos: photos), .noPhotos(.love))
     }
 
     func testSemNenhumaFotoDelaNaoHaCatalogo() {
@@ -51,7 +50,7 @@ final class MinhasFotosTests: XCTestCase {
         XCTAssertTrue(ids(catalog).isEmpty, "nem pacote nem gradiente; a Sem área fica de fora")
         XCTAssertFalse(MyPhotosOnly.canTurnOn([photo(1, nil)]))
         XCTAssertFalse(MyPhotosOnly.canTurnOn([]))
-        XCTAssertTrue(MyPhotosOnly.canTurnOn([photo(1, .home)]))
+        XCTAssertFalse(MyPhotosOnly.canTurnOn([photo(1, .home)]), "rodada 10: 1 foto não monta mural nenhum")
     }
 
     /// Item 71 (decisão 51): com poucas fotos o mural não repete; sai menor e, abaixo de 4, não sai.
@@ -125,17 +124,17 @@ final class MinhasFotosTests: XCTestCase {
         XCTAssertEqual(old.boardPhotos, .mixed)
     }
 
-    /// Item 45: "Gerar outros" no mesmo dia dá murais novos, com outros ids.
-    func testGerarOutrosDaOutrosMurais() {
+    /// Item 45: gerar mais no mesmo dia dá murais novos, com outros ids.
+    func testGerarMaisNoMesmoDiaDaOutrosMurais() {
         let goal = Goal(area: .travel, text: "Japão", priorityRank: 1)
-        let catalog = packCatalog.fullCatalog
-        let first = NewGoalBoardsPlanner.apply(.generateThree, newGoal: goal, existingGoals: [], boards: [],
-                                               focusArea: nil, catalog: catalog, today: today)
-        let again = NewGoalBoardsPlanner.apply(.generateThree, newGoal: goal, existingGoals: [], boards: first.boards,
-                                               focusArea: nil, catalog: catalog, today: today, variant: 3)
-        XCTAssertEqual(first.addedBoardIDs.count, 3)
-        XCTAssertEqual(again.addedBoardIDs.count, 3)
-        XCTAssertTrue(Set(first.addedBoardIDs).isDisjoint(with: again.addedBoardIDs))
-        XCTAssertEqual(Set(again.boards.map(\.id)).count, 6)
+        func generate(_ existing: [Board], seed: UInt64) -> [Board] {
+            BoardGeneration.generate(BoardGeneration.Request(areas: [.travel], goals: [goal], source: packCatalog,
+                                                             existingBoards: existing, today: today, seed: seed)).boards
+        }
+        let first = generate([], seed: 1)
+        let again = generate(first, seed: 2)
+        XCTAssertEqual(first.count, 3)
+        XCTAssertEqual(again.count, 3)
+        XCTAssertEqual(Set((first + again).map(\.id)).count, 6)
     }
 }

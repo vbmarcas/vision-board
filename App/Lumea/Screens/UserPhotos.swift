@@ -39,8 +39,8 @@ struct AddPhotosFlow: ViewModifier {
                     }
                     importing = nil
                     if !result.drafts.isEmpty {
-                        batch = PhotoDraftBatch(drafts: result.drafts, repeated: result.repeated)
-                    } else if result.repeated > 0 {
+                        batch = PhotoDraftBatch(drafts: result.drafts, repeated: result.repeated.count)
+                    } else if !result.repeated.isEmpty {
                         allRepeated = true
                     }
                 }
@@ -70,20 +70,21 @@ struct AddPhotosFlow: ViewModifier {
     /// Cópia sem metadados e sugestão de área, uma foto por vez, fora da tela principal.
     /// A mesma foto escolhida de novo (mesmo arquivo) não entra outra vez.
     /// Rodada 7a, item 54: a área vem do motor em camadas (texto, o que ela já ensinou, SigLIP, Vision).
-    /// `progress` recebe (feitas, total) a cada foto, como no álbum (`AlbumImporter.importNew`).
+    /// `progress` recebe (feitas, total) a cada foto, como no álbum (`AlbumImporter.importNew`). `repeated`: a marca de cada foto que já
+    /// estava no app (o editor acha por ela a foto que já existe).
     @MainActor
     static func prepare(_ items: [PhotosPickerItem], known: Set<String>, examples: [LearnedExample] = [],
                         progress: @escaping (Int, Int) -> Void = { _, _ in }) async
-        -> (drafts: [PhotoDraft], repeated: Int)
+        -> (drafts: [PhotoDraft], repeated: [String])
     {
         var drafts: [PhotoDraft] = []
         var seen = known
-        var repeated = 0
+        var repeated: [String] = []
         for (index, item) in items.enumerated() {
             defer { progress(index + 1, items.count) }
             guard let data = try? await item.loadTransferable(type: Data.self) else { continue }
             let hash = UserPhotoFiles.contentHash(data)
-            guard seen.insert(hash).inserted else { repeated += 1; continue }
+            guard seen.insert(hash).inserted else { repeated.append(hash); continue }
             let id = UUID()
             let read = await Task.detached(priority: .userInitiated) { () -> (PhotoClassification, PhotoVector?)? in
                 guard let image = UserPhotoFiles.save(data, id: id) else { return nil }
@@ -105,10 +106,12 @@ extension View {
 // MARK: - Nos seus murais (item 71)
 
 /// "Nos seus murais": só as fotos dela ou as dela e as do Lumea. Aparece quando ela escolhe fotos (tela 9b do
-/// onboarding, "Importar um álbum" e "Adicionar do iPhone"); continua editável em Suas fotos.
+/// onboarding, "Importar um álbum" e "Adicionar do iPhone"); depois, muda em Você → Fotos dos murais.
+/// Com menos de 4 fotos não sai mural só com as dela: a opção fica desligada e diz quantas traz.
 struct BoardPhotosQuestion: View {
     @Binding var choice: BoardPhotoChoice
     let ownPhotos: Int
+    private var enough: Bool { ownPhotos >= MyPhotosOnly.fewPhotosThreshold }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -118,7 +121,13 @@ struct BoardPhotosQuestion: View {
             row(.onlyMine, last: false) { Text("Só as minhas fotos") }
             row(.mixed, last: true) { Text("As minhas e as do \(AppIdentity.name)") }
             if ownPhotos < BoardPhotoChoice.enoughForOnlyMine {
-                Text("Com poucas fotos, os murais ficam com menos quadros.")
+                Group {
+                    if enough {
+                        Text("Com poucas fotos, os murais ficam com menos quadros.")
+                    } else {
+                        Text("Um mural só com as suas precisa de pelo menos \(MyPhotosOnly.fewPhotosThreshold) fotos.")
+                    }
+                }
                     .font(Typo.sans(12.5)).foregroundStyle(Palette.muted)
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.top, 6)
@@ -131,20 +140,24 @@ struct BoardPhotosQuestion: View {
     }
 
     private func row(_ option: BoardPhotoChoice, last: Bool, @ViewBuilder title: () -> Text) -> some View {
-        Button { choice = option } label: {
+        let on = (enough ? choice : .mixed) == option
+        let off = option == .onlyMine && !enough
+        return Button { choice = option } label: {
             HStack(spacing: 12) {
                 title().font(Typo.sans(15)).foregroundStyle(Palette.ink)
                 Spacer(minLength: 0)
-                Image(systemName: choice == option ? "checkmark.circle.fill" : "circle")
+                Image(systemName: on ? "checkmark.circle.fill" : "circle")
                     .font(.system(size: 20, weight: .regular))
-                    .foregroundStyle(choice == option ? Palette.accent : Palette.handle)
+                    .foregroundStyle(on ? Palette.accent : Palette.handle)
             }
             .frame(minHeight: 48)
             .contentShape(Rectangle())
             .overlay(alignment: .bottom) { if !last { Rectangle().fill(Palette.line).frame(height: 1) } }
         }
         .buttonStyle(.plain)
-        .accessibilityAddTraits(choice == option ? .isSelected : [])
+        .disabled(off)
+        .opacity(off ? 0.45 : 1)
+        .accessibilityAddTraits(on ? .isSelected : [])
         .accessibilityIdentifier("murais.origem." + option.rawValue)
     }
 }
@@ -412,9 +425,9 @@ struct UserPhotosView: View {
     @State private var picking = false
     @State private var importing = false
     @State private var showGuide = false
+    /// "Escolher um álbum" no fim do guia: os álbuns abrem quando ele fechar.
+    @State private var wantsAlbum = false
     @State private var confirmingUnlink = false
-    /// "Só as minhas fotos" tocada sem nenhuma foto importada: o aviso com "Importar um álbum".
-    @State private var noPhotosYet = false
     /// Rodada 7a, item 55: o filtro da grade, a seleção em lote e "Organizar fotos".
     @State private var photoFilter: UserPhotoFilter = .all
     @State private var selecting = false
@@ -471,7 +484,6 @@ struct UserPhotosView: View {
             ScrollView(showsIndicators: false) {
                 sortingSection
                 organizeNotice
-                boardPhotosSection.padding(.top, 12)
                 if allPhotos.isEmpty {
                     VStack(alignment: .leading, spacing: 6) {
                         Text("Suas fotos ainda não chegaram").font(Typo.sans(16, .semibold)).foregroundStyle(Palette.ink)
@@ -526,7 +538,11 @@ struct UserPhotosView: View {
         .onChange(of: filters) { _, list in if !list.contains(photoFilter) { photoFilter = .all } }
         .addPhotosFlow(isPresented: $picking)
         .albumImportFlow(isPresented: $importing)
-        .sheet(isPresented: $showGuide) { PhotoStepsView(onImport: { importing = true }).environment(model) }
+        .sheet(isPresented: $showGuide, onDismiss: {
+            guard wantsAlbum else { return }
+            wantsAlbum = false
+            importing = true
+        }) { PhotoStepsView(onImport: { wantsAlbum = true }).environment(model) }
         .confirmationDialog(Text("Desligar"), isPresented: $confirmingUnlink, titleVisibility: .hidden) {
             Button("Desligar", role: .destructive) { model.unlinkAlbum() }
         } message: {
@@ -564,10 +580,6 @@ struct UserPhotosView: View {
             case nil:
                 EmptyView()
             }
-            if model.photoSorting != .failed, !isRunning, model.photosWithoutArea > 0 {
-                Text("\(model.photosWithoutArea) fotos sem área não entram nos murais. Toque em uma para escolher.")
-                    .font(Typo.sans(12.5)).foregroundStyle(Palette.muted)
-            }
         }
         .fixedSize(horizontal: false, vertical: true)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -589,10 +601,13 @@ struct UserPhotosView: View {
             HStack(spacing: 12) {
                 Image(systemName: "square.stack.3d.up").font(.system(size: 16, weight: .regular))
                     .foregroundStyle(Palette.accent).frame(width: 22)
-                Group {
-                    if count == 1 { Text("1 foto sem área") } else { Text("\(count) fotos sem área") }
+                VStack(alignment: .leading, spacing: 1) {
+                    Group {
+                        if count == 1 { Text("1 foto sem área") } else { Text("\(count) fotos sem área") }
+                    }
+                    .font(Typo.sans(14, .semibold)).foregroundStyle(Palette.ink)
+                    Text("Ainda fora dos murais.").font(Typo.sans(12.5)).foregroundStyle(Palette.muted)
                 }
-                .font(Typo.sans(14, .semibold)).foregroundStyle(Palette.ink)
                 Spacer(minLength: 0)
                 Button { organizing = true } label: {
                     Text("Organizar agora").font(Typo.sans(13, .semibold)).foregroundStyle(Palette.accent)
@@ -602,7 +617,7 @@ struct UserPhotosView: View {
                 .accessibilityIdentifier("suas-fotos.organizar")
             }
             .padding(.horizontal, 14)
-            .padding(.vertical, 4)
+            .padding(.vertical, 8)
             .card()
             .padding(.top, 12)
         }
@@ -650,95 +665,6 @@ struct UserPhotosView: View {
         for id in selected { model.setArea(area, ofUserPhoto: id) }
         selected = []
         selecting = false
-    }
-
-    // MARK: Fotos dos murais (rodada 6b, item 44)
-
-    private var choice: BoardPhotoChoice { model.boardPhotos }
-
-    /// "Fotos dos murais": as do Lumea e as da pessoa (padrão) ou só as dela. Textos do Redator
-    /// (docs/copy/AJUSTES_FOTOS_E_MURAIS.md).
-    private var boardPhotosSection: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            Text("Fotos dos murais").capsLabel(11, color: Palette.muted, tracking: 0.12)
-                .padding(.top, 14)
-                .padding(.bottom, 4)
-            choiceRow(.mixed, last: false) { Text("Fotos do \(AppIdentity.name) e as minhas") }
-            choiceRow(.onlyMine, last: true) { Text("Só as minhas fotos") }
-            Group {
-                if choice == .onlyMine {
-                    Text("Os murais usam apenas as fotos que você importou.")
-                } else {
-                    Text("Os murais misturam as fotos do app com as suas.")
-                }
-            }
-            .font(Typo.sans(12.5)).foregroundStyle(Palette.muted)
-            .fixedSize(horizontal: false, vertical: true)
-            .padding(.top, 8)
-            // Item 71 (R21): a escolha fica editável aqui.
-            Text("Vale para os murais novos. Os que já existem se refazem ao mudar.")
-                .font(Typo.sans(12.5)).foregroundStyle(Palette.muted)
-                .fixedSize(horizontal: false, vertical: true)
-                .padding(.top, 4)
-            if choice == .onlyMine && MyPhotosOnly.fewPhotos(model.snapshot.userPhotos) {
-                Text("Poucas fotos por enquanto. Com poucas fotos, os murais ficam com menos quadros.")
-                    .font(Typo.sans(12.5)).foregroundStyle(Palette.muted)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .padding(.top, 4)
-            }
-            if noPhotosYet {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Você ainda não importou fotos. Importe um álbum para usar só as suas.")
-                        .font(Typo.sans(12.5)).foregroundStyle(Palette.ink)
-                        .fixedSize(horizontal: false, vertical: true)
-                    Button { importing = true } label: {
-                        Text("Importar um álbum").font(Typo.sans(13, .semibold)).foregroundStyle(Palette.accent)
-                            .frame(minHeight: 44)
-                    }
-                    .buttonStyle(.plain)
-                }
-                .padding(.top, 8)
-            }
-            if model.showsFaithChoice && !model.isDemo {
-                Rectangle().fill(Palette.line).frame(height: 1).padding(.top, 12)
-                // Rodada 7b, tela 2b: a escolha do onboarding, para mudar depois.
-                Toggle(isOn: Binding(get: { model.faithImagesOn }, set: { model.setFaithImages($0) })) {
-                    Text("Incluir imagens de fé").font(Typo.sans(15)).foregroundStyle(Palette.ink)
-                }
-                .tint(Palette.accent)
-                .frame(minHeight: 48)
-                .accessibilityIdentifier("fotos.fe")
-            }
-            Color.clear.frame(height: 12)
-        }
-        .padding(.horizontal, 14)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .card()
-    }
-
-    private func choiceRow(_ option: BoardPhotoChoice, last: Bool, @ViewBuilder title: () -> Text) -> some View {
-        Button { pick(option) } label: {
-            HStack(spacing: 12) {
-                title().font(Typo.sans(15)).foregroundStyle(Palette.ink)
-                Spacer(minLength: 0)
-                Image(systemName: choice == option ? "checkmark.circle.fill" : "circle")
-                    .font(.system(size: 20, weight: .regular))
-                    .foregroundStyle(choice == option ? Palette.accent : Palette.handle)
-            }
-            .frame(minHeight: 48)
-            .contentShape(Rectangle())
-            .overlay(alignment: .bottom) { if !last { Rectangle().fill(Palette.line).frame(height: 1) } }
-        }
-        .buttonStyle(.plain)
-        .accessibilityAddTraits(choice == option ? .isSelected : [])
-        .accessibilityIdentifier("fotos.origem." + option.rawValue)
-    }
-
-    private func pick(_ option: BoardPhotoChoice) {
-        // Sem foto importada, "Só as minhas fotos" não liga: fica o aviso com o botão.
-        noPhotosYet = option == .onlyMine && !MyPhotosOnly.canTurnOn(model.snapshot.userPhotos)
-        guard !noPhotosYet else { return }
-        withAnimation(.easeOut(duration: 0.2)) { model.setBoardPhotos(option) }
     }
 
     /// "Álbum ligado: Vision Board · 42 fotos", com "Desligar" (R19).

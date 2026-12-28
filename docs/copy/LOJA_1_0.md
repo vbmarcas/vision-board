@@ -28,17 +28,18 @@ Limites da App Store Connect: nome e subtítulo até 30 caracteres; texto promoc
 
 ## 3. Descrição completa
 
-### PT-BR (1995 letras)
+### PT-BR (2125 letras)
 
 ```
 O Lumea ajuda você a transformar um sonho em plano, e a ver esse sonho todo dia.
 
-Escreva a sua meta com as suas palavras. O app monta, no seu iPhone, um plano com hábitos, tarefas e marcos para você ir cumprindo no seu ritmo.
+Escreva a sua meta com as suas palavras. O app sugere, no seu iPhone, passos de todo dia, da semana, do mês e de uma vez só. Você escolhe os que cabem na sua rotina.
 
 O QUE VOCÊ ENCONTRA
 
-• Metas com plano. Dinheiro, corpo, carreira, estudos, amor, família, casa, viagens, crescimento pessoal, lazer e espiritualidade.
-• Murais que mudam todo dia. Cada meta ganha um mural com fotos e uma frase, novo a cada dia.
+• Hoje. O mural do dia e os passos de hoje, na mesma tela.
+• Metas em 12 áreas. Saúde, finanças, carreira, amor, viagens, autocuidado, família e amigos, casa, estudos, espiritualidade, crescimento pessoal e lazer.
+• Murais de uma área só ou misturados. Junte viagem, carreira e casa no mesmo mural, com uma frase. Cada dia mostra um.
 • Suas fotos primeiro. Escolha fotos suas, da família e de viagens, ou importe um álbum inteiro do app Fotos. As fotos novas que você pôr no álbum entram sozinhas quando você abre o app.
 • Fotos do app. Fotos reais e escolhidas com cuidado, para completar o seu mural.
 • Troca na tela de bloqueio. Seus murais podem aparecer na tela de bloqueio do iPhone e trocar sozinhos.
@@ -57,17 +58,18 @@ Termos de uso: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Política de privacidade: [pendente: endereço publicado]
 ```
 
-### EN (1983 letras)
+### EN (2104 letras)
 
 ```
 Lumea helps you turn a dream into a plan, and see that dream every day.
 
-Write your goal in your own words. The app builds, on your iPhone, a plan with habits, tasks and milestones for you to follow at your own pace.
+Write your goal in your own words. The app suggests, on your iPhone, daily, weekly, monthly and one-time steps. You choose the ones that fit your routine.
 
 WHAT YOU GET
 
-• Goals with a plan. Money, body, career, studies, love, family, home, travel, personal growth, leisure and spirituality.
-• Boards that change every day. Each goal gets a board with photos and a phrase, new every day.
+• Today. The board of the day and today's steps, on one screen.
+• Goals in 12 areas. Health, finances, career, love, travel, self-care, family and friends, home, studies, spirituality, personal growth and leisure.
+• Boards for one area or mixed. Put travel, career and home on the same board, with a phrase. Each day shows one.
 • Your photos first. Pick photos of you, your family and your trips, or import a whole album from the Photos app. New photos you add to the album join on their own when you open the app.
 • The app's photos. Real, carefully chosen photos to complete your board.
 • Lock Screen rotation. Your boards can appear on your iPhone's Lock Screen and change on their own.
@@ -95,23 +97,24 @@ Privacy Policy: [pending: published address]
 
 Sem marca de terceiros, sem o nome do app (a loja já o indexa) e sem "meditação", "áudio" ou "visualização" (a 1.0 não tem).
 
-## 5. Textos curtos para as 6 fotos da loja
+## 5. Textos curtos para as 7 fotos da loja
 
 Título até 30 letras, linha até 60.
 
 | # | Título PT-BR | Linha PT-BR | Title EN | Line EN | O que a foto mostra |
 |---|---|---|---|---|---|
-| 1 | Metas com plano | Escreva o sonho e receba hábitos, tarefas e marcos. | Goals with a plan | Write your dream and get habits, tasks and milestones. | Tela de Metas com 2 metas e o plano de uma delas aberto. |
-| 2 | Murais todo dia | Fotos e uma frase nova para cada meta. | Boards every day | Photos and a new phrase for each goal. | Tela de Murais com o mural do dia em tela cheia. |
-| 3 | Suas fotos | Escolha fotos ou importe um álbum inteiro. | Your photos | Pick photos or import a whole album. | Tela de importação de álbum com as fotos e a área de cada uma. |
-| 4 | Na tela de bloqueio | O iPhone troca o mural sozinho. | On your Lock Screen | Your iPhone changes the board for you. | Tela de bloqueio com um mural, a hora e a data. |
-| 5 | Widget no iPhone | O passo de hoje à vista, sem abrir o app. | Widget on your iPhone | Today's step at a glance, without opening the app. | Tela inicial com o widget da meta e o passo de hoje. |
-| 6 | Tudo guardado | No seu iPhone e, se quiser, no seu iCloud. | Everything kept safe | On your iPhone and, if you like, in your iCloud. | Tela Sua conta com "Tudo guardado no seu iCloud". |
+| 1 | Seu dia numa tela | O mural de hoje e os passos de hoje. | Your day on one screen | Today's board and today's steps. | Tela Hoje com o mural do dia e 3 passos. |
+| 2 | Metas com passos | Escreva o sonho e escolha os passos sugeridos. | Goals with steps | Write your dream and choose the suggested steps. | Tela "Seu plano" da meta nova, com os passos por frequência. |
+| 3 | Murais do seu jeito | Uma área só ou várias no mesmo mural. | Boards your way | One area, or several on the same board. | Tela de Murais em grade, com o filtro por área. |
+| 4 | Suas fotos | Escolha fotos ou importe um álbum inteiro. | Your photos | Pick photos or import a whole album. | Tela de importação de álbum com as fotos e a área de cada uma. |
+| 5 | Na tela de bloqueio | O iPhone troca o mural sozinho. | On your Lock Screen | Your iPhone changes the board for you. | Tela de bloqueio com um mural, a hora e a data. |
+| 6 | Widget no iPhone | O passo de hoje à vista, sem abrir o app. | Widget on your iPhone | Today's step at a glance, without opening the app. | Tela inicial com o widget da meta e o passo de hoje. |
+| 7 | Tudo guardado | No seu iPhone e, se quiser, no seu iCloud. | Everything kept safe | On your iPhone and, if you like, in your iCloud. | Tela Sua conta com "Tudo guardado no seu iCloud". |
 
 ## 6. Conferência da diretriz 2.3 e dos pontos de cuidado
 
 - **Nada de promessa de resultado.** Falei em "plano", "ritmo" e "ajuste". Não escrevi "alcance", "realize" nem "garantido". (A frase de essência, `FRASE_ESSENCIA.md`, fica para a vitrine do site, não para a loja: ela fala em "atinja seus objetivos".)
-- **Só o que a 1.0 tem.** Metas com plano, murais diários, fotos próprias e do app, importar álbum, tela de bloqueio, widget, revisão da semana, lembretes e assinatura. Sem visualização, áudio, voz nem "em breve". A conta e o iCloud entraram na rodada 9 (decisão 55).
+- **Só o que a 1.0 tem.** Hoje, metas com passos, murais por área e misturados, fotos próprias e do app, importar álbum, tela de bloqueio, widget, revisão da semana, lembretes e assinatura. Sem visualização, áudio, voz nem "em breve". A conta e o iCloud entraram na rodada 9 (decisão 55).
 - **Fotos do app:** descrevi como "reais e escolhidas com cuidado", sem dizer de onde vêm.
 - **Nada de outro app ou marca:** nem o Pinterest nem o app Fotos pelo nome de marca de rede social. "App Fotos" é o app da própria Apple, citado para a pessoa saber onde importar.
 - **Assinatura:** a descrição traz as frases exigidas pela Apple (cobrança na conta, renovação automática, como cancelar) e o link do contrato padrão (EULA). **[pendente] o endereço público da política de privacidade** (dentro do app ela já abre inteira).
@@ -121,5 +124,5 @@ Título até 30 letras, linha até 60.
 ## Dúvidas
 
 1. A descrição diz "grátis para começar, com até 3 metas, 1 mural, widgets e troca na tela de bloqueio". **Confirmado no código** pelo Gerente: `freeGoalLimit = 3` e `freeBoardLimit = 1`.
-2. Os textos das 6 fotos supõem as telas de hoje. O Programador conferir quando fotografar.
+2. Os textos das 7 fotos seguem as telas da rodada 10 (decisão 56). Conferir quando fotografar.
 3. O nome e o subtítulo dependem do nome definitivo: **[pendente]** (rodada 7).

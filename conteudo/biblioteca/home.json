@@ -156,7 +156,8 @@
           "house of my own",
           "stop renting",
           "dream home",
-          "first home"
+          "first home",
+          "home of my own"
         ]
       },
       "subtemas": [
@@ -622,7 +623,11 @@
           "renovate",
           "renovation",
           "remodel",
-          "build",
+          "build a house",
+          "build my house",
+          "build a home",
+          "build my home",
+          "build our home",
           "construction",
           "repair",
           "fix",
@@ -932,7 +937,8 @@
           "ordem",
           "casa em ordem",
           "rotina de limpeza",
-          "tarefas da casa"
+          "tarefas da casa",
+          "casa organizada"
         ],
         "en": [
           "organize the house",
@@ -1252,7 +1258,10 @@
           "sanctuary",
           "refuge",
           "studio",
-          "retreat at home"
+          "retreat at home",
+          "corner of my own",
+          "my own corner",
+          "cozy corner"
         ]
       },
       "subtemas": [

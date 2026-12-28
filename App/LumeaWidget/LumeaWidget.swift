@@ -47,10 +47,10 @@ struct LumeaHomeView: View {
     var body: some View {
         switch family {
         case .systemMedium:
-            // Meta do foco: abre Metas (decisão 38).
+            // O mural, a meta do foco e o passo de hoje: abre Hoje (decisão 56).
             FocusWidgetView(day: entry.day, language: entry.language)
                 .containerBackground(Palette.background, for: .widget)
-                .widgetURL(AppLink.goals)
+                .widgetURL(AppLink.today)
         default:
             // Mural do dia: abre Murais.
             BoardWidgetView(day: entry.day)
@@ -77,10 +77,10 @@ struct LumeaBoardWidget: Widget {
 struct LumeaAffirmationWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: WidgetKinds.affirmation, provider: LumeaProvider()) { entry in
-            // "Hoje" com as ações do dia: abre Metas.
+            // "Hoje" com os passos do dia: abre Hoje.
             AffirmationWidgetView(day: entry.day)
                 .containerBackground(Palette.background, for: .widget)
-                .widgetURL(AppLink.goals)
+                .widgetURL(AppLink.today)
         }
         .configurationDisplayName(Text("Afirmação de hoje"))
         .description(Text("A afirmação do mural de hoje e as ações do dia."))

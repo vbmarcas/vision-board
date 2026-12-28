@@ -140,7 +140,9 @@
           "pacote",
           "hospedagem",
           "hotel",
-          "sonho de viajar"
+          "sonho de viajar",
+          "outro pais",
+          "outros paises"
         ],
         "en": [
           "travel",
@@ -153,7 +155,9 @@
           "hotel",
           "destination",
           "itinerary",
-          "getaway"
+          "getaway",
+          "another country",
+          "new countries"
         ]
       },
       "subtemas": [
@@ -506,7 +510,7 @@
           "peso": 3
         },
         {
-          "id": "travel.adventure",
+          "id": "travel.abroad",
           "peso": 1
         }
       ],

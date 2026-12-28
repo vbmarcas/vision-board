@@ -125,14 +125,16 @@ Os ids existentes não mudam (regra do `LifeArea.swift`). Só os nomes que a pes
 |---|---|---|
 | Rio, cachoeira, montanha, praia, cidade vista de cima | **Viagens** | Regra da Vanessa (decisão 52) |
 | Pôr do sol sobre o mar, a cidade ou a montanha | Viagens | Tem horizonte e lugar: é paisagem |
-| Pôr do sol só no céu, ou silhueta de braços abertos ou parada contemplando | Espiritualidade (gratidão) | O assunto é a sensação, não o lugar |
+| Pôr do sol só no céu, ou silhueta parada contemplando | Espiritualidade (gratidão) | O assunto é a sensação, não o lugar |
+| Pessoa de braços abertos ao sol ou no campo | Saúde e corpo (energia) | É o assunto "Energia e disposição" do pacote (rodada 10) |
 | Mãos com luz, mãos em concha, mãos no peito | Espiritualidade (gratidão) | Gesto de gratidão; não mostra lugar |
 | Natureza de perto: folha, flor, gota, pés na grama, mão na água | Espiritualidade (natureza) | Natureza sem horizonte é calma, não viagem |
 | Floresta ou trilha com pessoa caminhando de longe | Viagens (aventura) | Lugar + deslocamento |
+| Barraca de acampar na paisagem | Viagens (aventura) | Lugar + horizonte. Só a fogueira com amigos fica em Lazer (ar livre) |
 | Jardim de casa, horta, plantas em vaso | Casa (jardim) | É o espaço dela |
 | Mesa de trabalho com notebook, mesmo com vista | Carreira | O notebook é o assunto; a vista é fundo |
 | Planner ou caderno com números, contas ou calculadora | Finanças (reserva) | Organizar dinheiro (como no piloto: F25 a F30) |
-| Planner ou agenda sem números, lista de hábitos | Desenvolvimento pessoal (rotina) | Organizar a vida, não o dinheiro |
+| Planner ou agenda sem números, lista de hábitos, mão escrevendo num caderno | Desenvolvimento pessoal (rotina) | Organizar a vida, não o dinheiro |
 | Livros, livro aberto com café, biblioteca | Estudos (leitura) | Decisão 51. Exceção: Bíblia ou livro sagrado vai para Espiritualidade (fé) |
 | Comida saudável, prato visto de cima, frutas, salada | Saúde e corpo (alimentação) | A comida é o assunto |
 | Mesa posta com várias pessoas | Família (reunida) | Pessoas vencem a comida (regra 1) |
@@ -147,12 +149,13 @@ Os ids existentes não mudam (regra do `LifeArea.swift`). Só os nomes que a pes
 | Skincare, banheira, máscara facial, unhas | Autocuidado e beleza (ritual) | Área nova |
 | Cama arrumada vazia, sala decorada, cozinha bonita | Casa (decoração) | O espaço é o assunto |
 | Pessoa dormindo, cama com bandeja e chá | Saúde e corpo (descanso) | Ação: descansar |
-| Fachada de casa, chave na porta, "vende-se" | Casa (casa própria) | Conquista da casa |
+| Fachada de casa, chave na porta ou molho de chaves na mão, "vende-se" | Casa (casa própria) | Conquista da casa. Chave de carro vai para Finanças |
 | Casa de praia ou piscina de resort | Viagens | Lugar de férias, não a casa dela. **Dúvida:** se a meta dela for "casa de praia", vira Casa pela regra 5 |
 | Dinheiro, notas, cartão, gráfico subindo | Finanças | Óbvio. No pacote, o estilo evita moeda solta (P2) |
 | Bebê, barriga de grávida, sapatinho | Família (filhos e maternidade) | Subtema ampliado |
 | Cachorro ou gato | Família e amigos (pets) | Subtema novo. Bicho em trilha de viagem vai para Viagens |
 | Palco, microfone, plateia, crachá | Carreira (palco) | Reconhecimento |
+| Jaleco, estetoscópio | Carreira | A profissão é o assunto |
 | Diploma, beca, prova | Estudos | Decisão 51 |
 | Instrumento, pintura, câmera, artesanato | Lazer e hobbies | Hobby |
 | Amigas brindando, festa | Família e amigos | Pessoas (regra 1) |
@@ -161,8 +164,10 @@ Os ids existentes não mudam (regra do `LifeArea.swift`). Só os nomes que a pes
 
 **Dúvidas, cada uma com a minha escolha provisória:**
 1. **Pôr do sol com uma pessoa meditando na praia:** Espiritualidade (a regra 2 vence a 4). Contraria a leitura literal de "paisagem é Viagens", mas a pessoa está fazendo algo. *Escolha provisória: Espiritualidade. Confirmar com a Vanessa.*
-2. **O subtema `spirituality.nature` (natureza e silêncio)** fica só com natureza **de perto**, sem horizonte. As fotos do pacote em que aparece horizonte devem ser conferidas e talvez passadas para Viagens. *Escolha provisória: conferir o pacote na rodada 8.*
-3. **Autocuidado como área nova pede fotos novas** (4 subtemas × 6). Sem elas, a área fica só com as fotos da pessoa. *Escolha provisória: entra na 1.0 só se as fotos forem aprovadas; senão, "Autocuidado" vira subtema de Saúde e corpo, e ficam 11 áreas.*
+2. **O subtema `spirituality.nature` (natureza e silêncio)** fica só com natureza **de perto**, sem horizonte. As fotos do pacote em que aparece horizonte devem ser conferidas e talvez passadas para Viagens. *Escolha provisória: conferir o pacote na rodada 8.* **Feito:** as que têm horizonte foram para Viagens (`gabarito_ajustes.json`).
+3. **Autocuidado como área nova pede fotos novas** (4 subtemas × 6). Sem elas, a área fica só com as fotos da pessoa. *Escolha provisória: entra na 1.0 só se as fotos forem aprovadas; senão, "Autocuidado" vira subtema de Saúde e corpo, e ficam 11 áreas.* **Feito na rodada 10:** a área entrou com fotos próprias; são 12 áreas.
+
+**Rodada 10:** esta tabela virou o gabarito de `ferramentas/siglip/gabarito_cena.json`, que mede se uma foto subida pela pessoa cai na área certa.
 
 ## Fontes
 

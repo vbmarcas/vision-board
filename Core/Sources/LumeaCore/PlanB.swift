@@ -47,6 +47,13 @@ public enum AffirmationLibrary {
             t("Eu cultivo o amor nos pequenos gestos.", "I nurture love in small gestures."),
             t("Eu falo com sinceridade e afeto.", "I speak with honesty and warmth."),
         ],
+        .selfCare: [
+            t("Eu cuido de mim com carinho.", "I take care of myself with kindness."),
+            t("Eu mereço um tempo só meu.", "I deserve time that is just mine."),
+            t("Eu gosto de quem eu vejo no espelho.", "I like who I see in the mirror."),
+            t("Meu jeito de me vestir fala de mim.", "The way I dress speaks of who I am."),
+            t("Pequenos cuidados mudam o meu dia.", "Small acts of care change my day."),
+        ],
         .family: [
             t("Eu estou presente nos momentos com a minha família.", "I am present in my moments with my family."),
             t("Minha casa tem espaço para conversa e riso.", "My home has room for talk and laughter."),
@@ -124,6 +131,9 @@ public enum PlanTemplates {
         .love: Template(habits: [(t("Fazer algo só por mim", "Do something just for me"), .weekly, 1),
                                  (t("Mandar uma mensagem de carinho", "Send a kind message"), .weekly, 2)],
                         task: (t("Planejar um encontro especial", "Plan a special date"), 21)),
+        .selfCare: Template(habits: [(t("Cuidar da pele de manhã e à noite", "Care for my skin morning and night"), .daily, 1),
+                                     (t("Reservar 30 minutos só para mim", "Set aside 30 minutes just for me"), .weekly, 2)],
+                            task: (t("Separar o que uso e gosto de verdade", "Pick out what I use and truly like"), 7)),
         .family: Template(habits: [(t("Refeição em família sem celular", "Phone-free family meal"), .weekly, 2),
                                    (t("Ligar para alguém da família", "Call a family member"), .weekly, 1)],
                           task: (t("Marcar um passeio em família", "Plan a family outing"), 14)),
@@ -190,7 +200,7 @@ public enum PlanMapper {
         return Goal(id: id, dreamID: dreamID, area: area, text: response.goal.text, priorityRank: priorityRank,
                     targetDate: today.adding(days: response.goal.days),
                     plan: ActionPlan(oneTimeActions: tasks, recurringActions: habits, milestones: milestones),
-                    nickname: GoalNickname.clean(response.goal.nickname))
+                    nickname: GoalNickname.clean(response.goal.nickname), createdOn: today)
     }
 }
 

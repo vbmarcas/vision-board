@@ -18,6 +18,10 @@ struct LumeaApp: App {
                 .onOpenURL { model.open($0) }
                 .task {
                     NotificationRouter.shared.onTab = { model.requestedTab = $0 }
+                    // Virou o dia com o app aberto: Hoje, o mural e os passos passam para o dia novo.
+                    NotificationCenter.default.addObserver(forName: .NSCalendarDayChanged, object: nil, queue: .main) { _ in
+                        MainActor.assumeIsolated { _ = Task { await model.becameActive() } }
+                    }
                     await model.start()
                     started = true
                 }

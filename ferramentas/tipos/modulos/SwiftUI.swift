@@ -414,6 +414,7 @@ public struct AccessibilityChildBehavior: Sendable { public static let ignore = 
 public struct AccessibilityActionKind: Sendable { public static let `default` = Self(), escape = Self() }
 public enum AccessibilityAdjustmentDirection { case increment, decrement }
 public struct SubmitLabel { public static let done = Self(), next = Self(), go = Self(), `return` = Self() }
+public struct ScrollBounceBehavior: Sendable { public static let automatic = Self(), always = Self(), basedOnSize = Self() }
 public struct ScrollDismissesKeyboardMode { public static let interactively = Self(), immediately = Self(), never = Self() }
 public struct RedactionReasons: OptionSet, Sendable { public let rawValue: Int; public init(rawValue: Int) { self.rawValue = rawValue }; public static let privacy = Self(rawValue: 1), placeholder = Self(rawValue: 2) }
 public enum ControlSize: Sendable { case mini, small, regular, large, extraLarge }
@@ -489,6 +490,7 @@ extension View {
     public nonisolated func focused<F: Hashable>(_ b: FocusState<F>.Binding, equals: F) -> some View { _V() }
     public nonisolated func scrollDismissesKeyboard(_ m: ScrollDismissesKeyboardMode) -> some View { _V() }
     public nonisolated func scrollClipDisabled(_ d: Bool = true) -> some View { _V() }
+    public nonisolated func scrollBounceBehavior(_ behavior: ScrollBounceBehavior, axes: Axis.Set = [.vertical]) -> some View { _V() }
     public nonisolated func buttonStyle<S: ButtonStyle>(_ s: S) -> some View { _V() }
     public nonisolated func buttonStyle<S: PrimitiveButtonStyle>(_ s: S) -> some View { _V() }
     public nonisolated func tabViewStyle<S: TabViewStyle>(_ s: S) -> some View { _V() }
@@ -545,3 +547,4 @@ extension View {
     public nonisolated func accessibilityAdjustableAction(_ a: @escaping (AccessibilityAdjustmentDirection) -> Void) -> some View { _V() }
 }
 public enum VerticalEdge: Sendable { case top, bottom }
+extension UIColor { public convenience init(_ color: Color) { self.init() } }

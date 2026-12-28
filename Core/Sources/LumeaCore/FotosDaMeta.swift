@@ -8,13 +8,16 @@ import Foundation
 //    também ganha fotos de prova. Sem assunto conhecido, vale a receita da biblioteca.
 // 2. As fotos entram pelo peso e espalhadas (3 de idioma para 1 de leitura), para todo mural ter o assunto principal.
 // 3. O resto da área só entra quando as fotos do assunto não enchem o mural.
-// 4. A foto de um lugar reconhecível (Paris) nunca entra na meta de outro lugar (Japão). Em meta de idioma, entram as
+// 4. Rodada 10: um subtema junta coisas diferentes ("Movimento" tem corrida e piscina). A foto pode ter um assunto exato
+//    (`ImagePackItem.assuntos`), e a meta que cita esse assunto usa primeiro as dele e nenhuma de outro: "correr uma
+//    maratona" sem piscina nem bola de tênis. A tabela está em AssuntosDasMetas.swift.
+// 5. A foto de um lugar reconhecível (Paris) nunca entra na meta de outro lugar (Japão). Em meta de idioma, entram as
 //    de onde ele é falado: "aprender francês" ganha Paris.
 // `FotosDaMetaTests` confere as metas comuns com o pacote de verdade.
 
 /// Um grupo de fotos do pacote para uma meta, com o peso dele no mural.
 public struct GoalPhotoGroup: Sendable, Equatable {
-    /// O subtema, ou `lugar:<id>` nas fotos do lugar da meta.
+    /// O subtema, `assunto:<assunto>` nas fotos de um assunto exato, ou `lugar:<id>` nas do lugar da meta.
     public var key: String
     public var weight: Int
     public var photos: [String]
@@ -23,148 +26,96 @@ public struct GoalPhotoGroup: Sendable, Equatable {
 public enum GoalPhotos {
     /// Um subtema com o peso dele.
     public struct Pick: Sendable, Equatable {
+        /// O subtema: diz também quais fotos dela combinam com a meta.
         public var id: String
+        /// 0: só entra quando as outras não enchem o mural.
         public var weight: Int
+        /// Do pacote, só as fotos com este assunto exato, de qualquer subtema. `nil`: as do subtema.
+        public var topic: String?
 
-        public init(_ id: String, _ weight: Int) {
+        public init(_ id: String, _ weight: Int, _ topic: String? = nil) {
             self.id = id
             self.weight = weight
+            self.topic = topic
         }
     }
 
     /// Palavras que dizem o assunto da meta, e as fotos dele.
     struct Subject: Sendable {
+        /// Uma palavra ou expressão. Vale o começo da última palavra ("corrida" pega "corridas"); com "=" na frente, só a
+        /// palavra inteira ("=casa" não pega "casal").
+        struct Word: Sendable {
+            var parts: [String]
+            var isExact: Bool
+        }
+
         /// As áreas em que o assunto vale (nas outras, a mesma palavra quer dizer outra coisa).
         var areas: Set<LifeArea>
         var picks: [Pick]
-        var words: [[String]]
+        var words: [Word]
+        /// Outros assuntos exatos que combinam com este (a barraca, em "mais natureza").
+        var also: Set<String>
+        /// Assuntos e cenas que não entram, mesmo num subtema da meta (o casal, na viagem de quem vai sozinha; a aurora,
+        /// na trilha).
+        var without: Set<String>
 
-        init(_ areas: Set<LifeArea>, _ picks: [Pick], _ words: [String]) {
+        init(_ areas: Set<LifeArea>, _ picks: [Pick], also: Set<String> = [], without: Set<String> = [], _ words: [String]) {
             self.areas = areas
             self.picks = picks
-            self.words = words.map { TextMatch.tokens($0) }
+            self.also = also
+            self.without = without
+            self.words = words.map { Word(parts: TextMatch.tokens($0), isExact: $0.hasPrefix("=")) }
+        }
+
+        func isMentioned(in words: DreamWords) -> Bool {
+            self.words.contains { $0.isExact ? words.containsExactly($0.parts) : words.contains($0.parts) }
         }
     }
 
-    /// Na ordem: vale o primeiro que a meta citar.
-    static let subjects: [Subject] = [
-        Subject([.travel], [Pick("finances.car", 2), Pick("travel.mountains", 1), Pick("travel.adventure", 1), Pick("travel.abroad", 1)],
-                ["viagem de carro", "viajar de carro", "motorhome", "road trip"]),
-        // A dois ou com as crianças: em Viagens, quem vai junto muda as fotos.
-        Subject([.travel], [Pick("travel.beach", 2), Pick("love.couple", 2), Pick("travel.abroad", 1), Pick("travel.cities", 1)],
-                ["lua de mel", "romantica", "romantico", "a dois", "namorado", "namorada", "marido", "esposa", "honeymoon",
-                 "romantic", "husband", "wife", "boyfriend", "girlfriend"]),
-        Subject([.travel], [Pick("family.play", 2), Pick("travel.beach", 2), Pick("travel.abroad", 1), Pick("travel.adventure", 1)],
-                ["filho", "filha", "filhos", "crianca", "criancas", "familia", "kids", "children", "family"]),
-        // Antes dos idiomas: "culinária japonesa" é cozinha.
-        Subject([.leisure, .healthAndBody, .home, .personalGrowth, .family, .studies],
-                [Pick("leisure.cooking", 3), Pick("health_body.food", 1), Pick("family.gathering", 1)],
-                ["cozinhar", "cozinhando", "confeitaria", "culinaria", "gastronomia", "fazer bolo", "fazer pao", "fazer massa", "cook", "cooking",
-                 "baking", "bake"]),
-        Subject([.studies, .career, .personalGrowth], [Pick("studies.languages", 3), Pick("studies.reading", 1)],
-                ["idioma", "ingles", "espanhol", "frances", "italiano", "alemao", "japones", "mandarim", "coreano", "libras",
-                 "fluente", "lingua", "language", "english", "spanish", "french", "italian", "german", "japanese", "korean",
-                 "fluent", "toefl", "ielts"]),
-        Subject([.studies, .career, .personalGrowth], [Pick("studies.exams", 3), Pick("studies.reading", 1)],
-                ["concurso", "oab", "enem", "vestibular", "prova", "aprovacao", "aprovada", "aprovado", "passar em", "residencia",
-                 "certificacao", "bar exam", "entrance exam", "exam", "test prep"]),
-        // Fora de Carreira ("dirigir uma equipe") e de Viagens ("viagem de carro").
-        Subject(Set(LifeArea.allCases).subtracting([.travel, .career]), [Pick("finances.car", 3)],
-                ["carro", "moto", "motorista", "cnh", "dirigir", "autoescola", "auto escola", "car", "motorcycle",
-                 "driver license", "drivers license", "driver s license", "learn to drive"]),
-        Subject([.family, .home, .leisure, .personalGrowth], [Pick("family.dogs", 3), Pick("home.decor", 1)],
-                ["cachorro", "cachorra", "cachorrinho", "cao", "dog", "puppy"]),
-        Subject([.family, .home, .leisure, .personalGrowth], [Pick("family.cats", 3), Pick("home.decor", 1)],
-                ["gato", "gata", "gatinho", "gatinha", "cat", "kitten"]),
-        Subject([.family, .home, .leisure, .personalGrowth],
-                [Pick("family.dogs", 2), Pick("family.cats", 2), Pick("home.decor", 1)],
-                ["filhote", "pet", "bicho de estimacao", "animal de estimacao"]),
-        Subject([.family, .love, .healthAndBody], [Pick("family.baby", 3), Pick("family.care", 1), Pick("family.children", 1)],
-                ["engravidar", "gravidez", "gravida", "gestacao", "bebe", "ter um filho", "ter uma filha", "ter filhos", "ser mae",
-                 "gemeos", "maternidade", "tentante", "fertilizacao", "baby", "pregnan", "newborn", "twins", "become a mom",
-                 "have a child"]),
-        Subject([.healthAndBody, .personalGrowth, .leisure],
-                [Pick("spirituality.yoga", 3), Pick("spirituality.meditation", 1), Pick("health_body.rest", 1)],
-                ["yoga", "ioga", "pilates", "alongamento", "flexibilidade", "stretch"]),
-        Subject([.healthAndBody, .personalGrowth, .leisure],
-                [Pick("health_body.gym", 3), Pick("health_body.movement", 1), Pick("health_body.food", 1)],
-                ["academia", "musculacao", "treinar", "treino", "malhar", "crossfit", "ganhar massa", "massa muscular", "hipertrofia", "personal trainer",
-                 "gym", "workout", "lift weights", "muscle", "strength"]),
-        Subject([.healthAndBody, .leisure, .personalGrowth],
-                [Pick("health_body.movement", 3), Pick("health_body.gym", 1), Pick("leisure.outdoors", 1)],
-                ["tenis", "futebol", "volei", "basquete", "natacao", "nadar", "pedalar", "bicicleta", "bike", "corrida", "correr",
-                 "maratona", "triathlon", "tennis", "soccer", "swim", "cycling", "running", "marathon"]),
-        Subject([.healthAndBody, .love, .personalGrowth, .leisure],
-                [Pick("health_body.selfcare", 3), Pick("love.selflove", 2), Pick("health_body.rest", 1)],
-                ["pele", "skincare", "skin care", "cabelo", "unha", "beleza", "autocuidado", "cuidar de mim", "cuidar mais de mim",
-                 "me cuidar", "spa", "massagem", "maquiagem", "skin", "hair", "nails", "beauty", "self care", "selfcare"]),
-        Subject([.career, .studies, .personalGrowth, .finances],
-                [Pick("career.tech", 3), Pick("career.workspace", 1), Pick("career.office", 1)],
-                ["programar", "programacao", "programador", "programadora", "desenvolvedor", "desenvolvedora", "software",
-                 "tecnologia", "ciencia de dados", "inteligencia artificial", "code", "coding", "programming", "developer", "tech",
-                 "data science"]),
-        Subject([.career, .personalGrowth, .leisure],
-                [Pick("career.stage", 3), Pick("career.office", 1), Pick("personal_growth.confidence", 1)],
-                ["falar em publico", "palestra", "palestrante", "palco", "public speaking", "speaker", "keynote"]),
-        Subject([.career, .finances], [Pick("leisure.photography", 2), Pick("career.workspace", 2), Pick("career.tech", 1)],
-                ["instagram", "youtube", "tiktok", "podcast", "influenciadora", "influencer", "criar conteudo", "criadora de conteudo",
-                 "content creator"]),
-        Subject([.leisure, .healthAndBody, .personalGrowth, .studies],
-                [Pick("leisure.dance", 3), Pick("leisure.music", 1), Pick("leisure.friends", 1)],
-                ["dancar", "danca", "bale", "ballet", "zumba", "samba", "salsa", "dance", "dancing"]),
-        Subject([.leisure, .studies, .career, .personalGrowth],
-                [Pick("leisure.photography", 3), Pick("leisure.creativity", 1), Pick("leisure.outdoors", 1)],
-                ["fotografar", "fotografia", "camera", "photography", "photographer"]),
-        Subject([.studies, .personalGrowth, .career, .leisure],
-                [Pick("leisure.music", 3), Pick("career.stage", 1)],
-                ["violao", "piano", "guitarra", "violino", "teclado", "tocar bateria", "cantar", "aula de canto", "aulas de canto",
-                 "guitar", "violin", "singing", "play the"]),
-        Subject([.healthAndBody, .personalGrowth],
-                [Pick("spirituality.meditation", 3), Pick("spirituality.nature", 1), Pick("spirituality.yoga", 1)],
-                ["meditar", "meditacao", "ansiedade", "calma", "mindfulness", "meditate", "meditation", "anxiety"]),
-        Subject([.personalGrowth, .career, .leisure, .studies],
-                [Pick("personal_growth.discipline", 2), Pick("career.workspace", 2), Pick("studies.reading", 1)],
-                ["escrever um livro", "escrever meu livro", "publicar um livro", "publicar meu livro", "write a book", "write my book"]),
-        Subject([.healthAndBody], [Pick("health_body.energy", 2), Pick("health_body.food", 2)],
-                ["agua", "hidratar", "water", "hydrat"]),
-        // "fe" só vale como palavra inteira; na receita, que compara pelo começo, ela pegaria "feliz" e "férias".
-        Subject([.spirituality], [Pick("spirituality.faith", 3), Pick("spirituality.gratitude", 1)],
-                ["fe", "faith", "deus", "jesus", "orar", "rezar", "oracao", "igreja", "biblia", "god", "pray", "church", "bible"]),
-        Subject([.love], [Pick("love.couple", 3), Pick("love.romance", 2)],
-                ["melhorar meu casamento", "salvar meu casamento", "fortalecer meu casamento", "cuidar do meu casamento",
-                 "casamento feliz", "improve my marriage", "save my marriage", "happy marriage"]),
-        Subject([.personalGrowth, .love], [Pick("personal_growth.confidence", 3), Pick("love.selflove", 1)],
-                ["dizer nao", "timidez", "vergonha", "say no", "shyness"]),
-        // Guardar dinheiro para outra coisa: o mural é da coisa.
-        Subject([.finances], [Pick("love.wedding", 3), Pick("love.couple", 1), Pick("love.romance", 1)],
-                ["casamento", "casar", "noivar", "wedding", "get married"]),
-        Subject([.finances], [Pick("home.own_home", 3), Pick("home.decor", 2), Pick("finances.savings", 1)],
-                ["casa", "apartamento", "apto", "imovel", "terreno", "aluguel", "house", "apartment", "down payment"]),
-        Subject([.finances], [Pick("home.decor", 3), Pick("home.own_home", 1)],
-                ["sofa", "moveis", "geladeira", "fogao", "couch", "furniture"]),
-        Subject([.finances], [Pick("career.workspace", 3), Pick("finances.savings", 1)],
-                ["celular", "notebook", "computador", "iphone", "laptop", "computer", "phone"]),
-        Subject([.finances], [Pick("travel.abroad", 2), Pick("travel.cities", 1), Pick("travel.beach", 1), Pick("travel.adventure", 1)],
-                ["viajar", "viagem", "intercambio", "travel", "trip", "vacation"]),
-        Subject([.finances], [Pick("studies.course", 3), Pick("studies.reading", 1)],
-                ["faculdade", "estudos", "curso", "pos graduacao", "college", "tuition", "student loan"]),
-    ]
+    /// As fotos que uma meta pede: os subtemas e os assuntos exatos que combinam com ela.
+    struct Choice: Sendable {
+        var picks: [Pick]
+        /// Os assuntos exatos que ela cita. Vazio: não citou nenhum.
+        var topics: Set<String> = []
+        var without: Set<String> = []
+
+        /// A foto deste lugar ou cena fica de fora?
+        func excludes(place: String?) -> Bool { place.map(without.contains) ?? false }
+
+        /// A foto com estes assuntos exatos combina com a meta? Sem assunto exato, sempre.
+        func fits(_ photoTopics: Set<String>) -> Bool {
+            if photoTopics.isEmpty { return true }
+            guard photoTopics.isDisjoint(with: without) else { return false }
+            return topics.isEmpty ? photoTopics.isDisjoint(with: GoalPhotos.narrowTopics) : !photoTopics.isDisjoint(with: topics)
+        }
+    }
+
+    /// Assuntos que só fazem sentido para quem falou deles: a balança da Justiça não serve a toda prova.
+    static let narrowTopics: Set<String> = ["direito", "medicina", "moto", "dentes"]
 
     /// As paisagens sem lugar do pacote.
     static let scenery: Set<String> = ["travel.beach", "travel.mountains", "travel.adventure"]
 
     // MARK: O assunto da meta
 
+    /// O primeiro assunto que o sonho cita nesta área.
+    static func subject(of words: DreamWords, in area: LifeArea) -> Subject? {
+        subjects.first { $0.areas.contains(area) && $0.isMentioned(in: words) }
+    }
+
     /// Os subtemas das fotos da meta, do principal ao complemento.
     public static func picks(for goal: Goal, library: PersonalizationLibrary = .bundled) -> [Pick] {
+        choice(for: goal, library: library).picks
+    }
+
+    static func choice(for goal: Goal, library: PersonalizationLibrary = .bundled) -> Choice {
         let words = DreamWords(goal.text)
-        if let subject = subjects.first(where: { subject in
-            subject.areas.contains(goal.area) && subject.words.contains { words.contains($0) }
-        }) {
-            return subject.picks
+        if let subject = subject(of: words, in: goal.area) {
+            let topics = Set(subject.picks.filter { $0.weight > 0 }.compactMap(\.topic))
+            return Choice(picks: subject.picks, topics: topics.isEmpty ? [] : topics.union(subject.also), without: subject.without)
         }
         let recipe = Personalization.chooseRecipe(tokens: words.tokens, in: library.area(goal.area)).recipe
-        return recipe.subthemes.map { Pick($0.id, $0.weight) }
+        return Choice(picks: recipe.subthemes.map { Pick($0.id, $0.weight) })
     }
 
     /// As fotos do pacote para as metas (as de uma área, na ordem da prioridade), em grupos com peso.
@@ -175,7 +126,8 @@ public enum GoalPhotos {
         var used = Set<String>()
         for goal in GoalRanking.ordered(goals) {
             let places = PhotoPlaces.places(of: goal, library: library)
-            var picks = picks(for: goal, library: library)
+            let choice = choice(for: goal, library: library)
+            var picks = choice.picks
             if !places.isEmpty {
                 let photos = source.photos(of: places).filter { used.insert($0).inserted }
                 // Na viagem, o destino é o assunto; no idioma, ele acompanha.
@@ -188,9 +140,16 @@ public enum GoalPhotos {
             }
             for pick in picks {
                 guard let subtheme = ImageSubthemes.subtheme(id: pick.id), faith || !subtheme.needsFaithMention else { continue }
-                let photos = (source.photosBySubtheme[pick.id] ?? [])
-                    .filter { PhotoPlaces.allows($0, goalPlaces: places, places: source.places) && used.insert($0).inserted }
-                if !photos.isEmpty { groups.append(GoalPhotoGroup(key: pick.id, weight: pick.weight, photos: photos)) }
+                let all = pick.topic.map { source.photosByTopic[$0] ?? [] } ?? source.photosBySubtheme[pick.id] ?? []
+                let photos = all.filter {
+                    let topics = source.topicsByPhoto[$0] ?? []
+                    return !choice.excludes(place: source.places[$0])
+                        && PhotoPlaces.allows($0, goalPlaces: places, places: source.places, area: goal.area)
+                        && (pick.topic == nil ? choice.fits(topics) : topics.isDisjoint(with: choice.without))
+                        && used.insert($0).inserted
+                }
+                let key = pick.topic.map { "assunto:" + $0 } ?? pick.id
+                if !photos.isEmpty { groups.append(GoalPhotoGroup(key: key, weight: pick.weight, photos: photos)) }
             }
         }
         return groups
@@ -199,19 +158,31 @@ public enum GoalPhotos {
     // MARK: A ordem
 
     /// A ordem em que as fotos entram nos murais: cada grupo na proporção do peso, espalhado por igual nos
-    /// primeiros `slots` quadros; o que sobrar vem depois. Assim o 1º mural não gasta todas as do assunto principal.
+    /// primeiros `slots` quadros; o que sobrar vem depois. Assim o 1º mural não gasta todas as do assunto principal
+    /// (o 1º grupo), que abre a ordem e aparece a passos iguais.
+    /// Os grupos de peso 0 são a reserva: só as que faltam para encher os quadros, espalhadas entre as outras.
     public static func sequence(_ groups: [GoalPhotoGroup], slots: Int) -> [String] {
+        let main = groups.filter { $0.weight > 0 }
+        let reserve = groups.filter { $0.weight <= 0 }.flatMap(\.photos)
+        let filling = Array(reserve.prefix(max(0, slots - main.reduce(0) { $0 + $1.photos.count })))
+        let extra = filling.isEmpty ? [] : [GoalPhotoGroup(key: "reserva", weight: 1, photos: filling)]
+        return spread(main + extra, slots: slots) + reserve.dropFirst(filling.count)
+    }
+
+    private static func spread(_ groups: [GoalPhotoGroup], slots: Int) -> [String] {
         let groups = groups.filter { !$0.photos.isEmpty }
         guard !groups.isEmpty else { return [] }
         let counts = shares(groups, slots: slots)
         let total = counts.reduce(0, +)
+        // As do assunto principal têm lugar marcado: com 5 fotos de cozinha em 19 quadros, todo mural ganha a sua.
+        let marked = Set((0..<counts[0]).map { $0 * total / counts[0] })
         var taken = Array(repeating: 0, count: groups.count)
         var result: [String] = []
         for step in 0..<total {
-            // O grupo mais atrasado em relação à parte dele; no empate, o primeiro.
-            var best = -1
+            // Nos outros quadros, o grupo mais atrasado em relação à parte dele; no empate, o primeiro.
+            var best = marked.contains(step) ? 0 : -1
             var bestLag = -Double.infinity
-            for i in groups.indices where taken[i] < counts[i] {
+            for i in groups.indices.dropFirst() where best != 0 && taken[i] < counts[i] {
                 let lag = Double(counts[i]) * Double(step + 1) / Double(total) - Double(taken[i])
                 if lag > bestLag + 0.000_001 { best = i; bestLag = lag }
             }
@@ -252,6 +223,13 @@ public enum PhotoPlaces {
     static let scenes: [String: [[String]]] = [
         "neve": ["neve", "nevar", "esquiar", "esqui", "snow", "ski", "skiing"].map { [$0] },
         "aurora": [["aurora", "boreal"], ["northern", "lights"], ["auroras"]],
+    ]
+
+    /// Os destinos em que se vê neve ou aurora: a foto delas entra mesmo sem a meta falar.
+    static let homes: [String: Set<String>] = [
+        "neve": ["suica", "alpes", "austria", "noruega", "suecia", "finlandia", "islandia", "canada", "alasca", "russia",
+                 "patagonia", "bariloche"],
+        "aurora": ["noruega", "suecia", "finlandia", "islandia", "canada", "alasca"],
     ]
 
     /// Onde fica cada lugar: a cidade no país, e o Nordeste no meio do caminho.
@@ -335,9 +313,14 @@ public enum PhotoPlaces {
     }
 
     /// A foto pode entrar na meta? Sem lugar, sempre. Com lugar, só em meta sem lugar ou no lugar certo.
-    static func allows(_ photoID: String, goalPlaces: [String], places: [String: String]) -> Bool {
-        guard let photoPlace = places[photoID], scenes[photoPlace] == nil else { return true }
+    /// A neve e a aurora: em quem fala delas, no destino que as tem, ou em Viagens sem destino. Na Chapada e no sítio, não.
+    static func allows(_ photoID: String, goalPlaces: [String], places: [String: String], area: LifeArea) -> Bool {
+        guard let photoPlace = places[photoID] else { return true }
         let destinations = goalPlaces.filter { scenes[$0] == nil }
+        if scenes[photoPlace] != nil {
+            return goalPlaces.contains(photoPlace) || (area == .travel && goalPlaces.isEmpty)
+                || destinations.contains { homes[photoPlace]?.contains($0) == true }
+        }
         return destinations.isEmpty || destinations.contains { matches(photo: photoPlace, goal: $0) }
     }
 }

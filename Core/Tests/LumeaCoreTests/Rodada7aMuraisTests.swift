@@ -117,15 +117,19 @@ final class Rodada7aMuraisTests: XCTestCase {
         XCTAssertEqual(none.areasWithoutPhotos, [.travel])
     }
 
-    /// "Meu ano": as áreas das metas ativas; com mais de 3, cada mural fica com 3 em rodízio.
+    /// "Meu ano": as áreas das metas em andamento; com mais de 4 e vários murais, cada um fica com 4 em rodízio.
     func testMeuAno() {
         let goals = [goal(1, .career), goal(2, .travel), goal(3, .love), goal(4, .home), goal(5, .career)]
         XCTAssertEqual(BoardGeneration.myYearAreas(goals), [.career, .travel, .love, .home])
-        let groups = BoardGeneration.areaGroups([.career, .travel, .love, .home], boards: 3)
-        XCTAssertTrue(groups.allSatisfy { $0.count == 3 && Set($0).count == 3 })
-        XCTAssertEqual(Set(groups.flatMap { $0 }), [.career, .travel, .love, .home])
-        let outcome = BoardGeneration.generate(request([.career, .travel, .love, .home], photos: []))
-        XCTAssertTrue(outcome.boards.allSatisfy { $0.areas.count <= Board.maxAreas })
+        let layouts: [BoardLayout] = [.six, .four, .nine]
+        let four: [LifeArea] = [.career, .travel, .love, .home]
+        XCTAssertEqual(BoardGeneration.areaGroups(four, layouts: layouts), [four, four, four], "4 áreas cabem em todos")
+        let six = four + [.studies, .leisure]
+        let groups = BoardGeneration.areaGroups(six, layouts: layouts)
+        XCTAssertTrue(groups.allSatisfy { $0.count == 4 && Set($0).count == 4 })
+        XCTAssertEqual(Set(groups.flatMap { $0 }), Set(six), "toda área aparece")
+        XCTAssertEqual(BoardGeneration.areaGroups(six, layouts: [.nine]), [six], "num mural só, todas")
+        XCTAssertEqual(BoardGeneration.areaGroups(six, layouts: [.four])[0].count, 4, "uma por foto")
     }
 
     /// A 2ª área (casal viajando): a foto também vale nos murais dessa área.
@@ -166,15 +170,17 @@ final class Rodada7aMuraisTests: XCTestCase {
         XCTAssertTrue(boards[0].isFavorite)
         XCTAssertEqual(boards[1].areas, [])
         let mixed = Board(layout: .six, photos: [], goalIDs: [], createdOn: today, areas: [.travel, .career, .travel, .love, .home])
-        XCTAssertEqual(mixed.areas, [.travel, .career, .love], "sem repetir, no máximo 3")
+        XCTAssertEqual(mixed.areas, [.travel, .career, .love, .home], "sem repetir")
+        XCTAssertEqual(Board(layout: .nine, photos: [], goalIDs: [], createdOn: today, areas: LifeArea.allCases).areas.count,
+                       Board.maxAreas, "uma por foto do maior formato")
         let again = try JSONDecoder().decode(Board.self, from: JSONEncoder().encode(mixed))
         XCTAssertEqual(again, mixed)
         // Pôr a área principal que o mural já tem não desfaz o misturado.
         var copy = mixed
         copy.area = .career
-        XCTAssertEqual(copy.areas, [.travel, .career, .love])
-        copy.area = .home
-        XCTAssertEqual(copy.areas, [.home])
+        XCTAssertEqual(copy.areas, [.travel, .career, .love, .home])
+        copy.area = .studies
+        XCTAssertEqual(copy.areas, [.studies])
     }
 
     /// O conserto da 6b não estraga um misturado: as fotos das áreas dele ficam.
@@ -199,33 +205,24 @@ final class Rodada7aMuraisTests: XCTestCase {
               isPinned: favorite, areas: areas)
     }
 
-    /// Favoritos primeiro, depois os mais novos; no mesmo dia, o último que entrou primeiro.
-    func testOrdemFavoritosENovosPrimeiro() {
+    /// Rodada 10: os mais novos primeiro; no mesmo dia, o último que entrou primeiro. Favorito não fura a fila.
+    func testOrdemOsMaisNovosPrimeiro() {
         let boards = [board(1, [.career], day: 10), board(2, [.travel], day: 0), board(3, [.love], day: 5, favorite: true),
                       board(4, [.home], day: 0)]
-        XCTAssertEqual(BoardLibrary.ordered(boards).map(\.id), [fixedID(3), fixedID(4), fixedID(2), fixedID(1)])
-        // Em "Todos", o mural de hoje vem primeiro.
-        XCTAssertEqual(BoardLibrary.boards(boards, filter: .all, todayID: fixedID(1)).first?.id, fixedID(1))
-        XCTAssertEqual(BoardLibrary.boards(boards, filter: .favorites, todayID: fixedID(1)).map(\.id), [fixedID(3)])
+        XCTAssertEqual(BoardLibrary.ordered(boards).map(\.id), [fixedID(4), fixedID(2), fixedID(3), fixedID(1)])
+        XCTAssertEqual(BoardLibrary.boards(boards, filter: .all).map(\.id), [fixedID(4), fixedID(2), fixedID(3), fixedID(1)])
+        XCTAssertEqual(BoardLibrary.boards(boards, filter: .favorites).map(\.id), [fixedID(3)])
     }
 
-    /// Fichas: Todos, Favoritos, Misturados e uma por área com mural (o misturado conta nas duas áreas).
-    func testFichasEContagens() {
+    /// Filtros: o misturado aparece em "Misturados" e em cada área dele; área sem mural fica vazia (a tela oferece gerar).
+    func testFiltros() {
         let boards = [board(1, [.career], day: 1), board(2, [.travel, .career], day: 0), board(3, [.love], day: 2, favorite: true)]
-        let chips = BoardLibrary.chips(boards)
-        XCTAssertEqual(chips.map(\.filter), [.all, .favorites, .mixed, .area(.career), .area(.love), .area(.travel)])
-        XCTAssertEqual(chips.map(\.count), [3, 1, 1, 2, 1, 1])
-        XCTAssertEqual(BoardLibrary.boards(boards, filter: .mixed, todayID: nil).map(\.id), [fixedID(2)])
-        XCTAssertEqual(BoardLibrary.boards(boards, filter: .area(.career), todayID: nil).map(\.id), [fixedID(2), fixedID(1)])
-        XCTAssertEqual(BoardLibrary.valid(.area(.home), in: boards), .all)
+        XCTAssertEqual(BoardLibrary.boards(boards, filter: .mixed).map(\.id), [fixedID(2)])
+        XCTAssertEqual(BoardLibrary.boards(boards, filter: .area(.career)).map(\.id), [fixedID(2), fixedID(1)])
+        XCTAssertTrue(BoardLibrary.boards(boards, filter: .area(.home)).isEmpty)
         XCTAssertEqual(BoardFilter(key: BoardFilter.area(.travel).key), .area(.travel))
         XCTAssertEqual(BoardFilter(key: "misturados"), .mixed)
-    }
-
-    /// Depois de gerar, a aba mostra a área gerada (ou "Misturados").
-    func testFiltroDepoisDeGerar() {
-        XCTAssertEqual(BoardGeneration.filterAfterGenerating([board(1, [.career], day: 0)]), .area(.career))
-        XCTAssertEqual(BoardGeneration.filterAfterGenerating([board(1, [.career, .travel], day: 0)]), .mixed)
+        XCTAssertNil(BoardFilter(key: "area.nenhuma"))
     }
 
     /// Grátis: os murais fora da troca aparecem com cadeado.

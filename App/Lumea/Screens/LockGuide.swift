@@ -100,7 +100,7 @@ struct LockGuideView: View {
                         Text(OnboardingCopy.boardsSaved(boardCount))
                             .font(Typo.sans(13, .semibold)).foregroundStyle(Palette.accent)
                         // GUIA_BLOQUEIO_VISUAL, caminho sem acesso total, telas B e C.
-                        note(Text("Em “Fotos Aleatórias”, toque em “Selecionar Fotos Manualmente” e escolha seus murais.")) // [conferir]
+                        note(Text("Em “Fotos Aleatórias”, toque em “Selecionar Fotos Manualmente” e escolha seus murais. Nos três pontos, escolha “Diariamente”."))
                         note(Text("Murais novos precisam ser escolhidos de novo. Dar acesso a todas as fotos evita esse passo."))
                     } else {
                         if saveRefused {
@@ -143,7 +143,7 @@ struct LockGuideView: View {
     /// GUIA_BLOQUEIO_VISUAL.md (R22.4): o 1º passo agora é criar o álbum. Cada passo usa o desenho que já existia.
     private static let illustration = [2, 0, 1, 2, 3]
 
-    // Os nomes do iOS marcados [conferir] esperam o print da Vanessa (só "Fotos Aleatórias" está confirmado).
+    // Nomes dos botões do iPhone conferidos em 28/12/2026 no site da Apple (support.apple.com/pt-br/102638 e /en-us/102638).
     private func mainTitle(_ index: Int) -> Text {
         switch index {
         case 0: Text("Crie o álbum \(AppIdentity.name)")
@@ -157,10 +157,10 @@ struct LockGuideView: View {
     private func mainLine(_ index: Int) -> Text {
         switch index {
         case 0: Text("Toque em “Criar o álbum \(AppIdentity.name) no Fotos”. Seus murais ficam lá.")
-        case 1: Text("Com o iPhone desbloqueado, toque e segure a tela de bloqueio.") // [conferir]
+        case 1: Text("Com o iPhone desbloqueado, toque e segure a tela de bloqueio.")
         case 2: Text("Toque no “+” e escolha “Fotos Aleatórias”.")
-        case 3: Text("Em álbuns, escolha “\(AppIdentity.name)”. Seus murais entram aqui.") // [conferir]
-        default: Text("Em “Frequência”, escolha “Diariamente” e toque em “Adicionar”.") // [conferir]
+        case 3: Text("Escolha “\(AppIdentity.name)” na lista de álbuns. Seus murais entram aqui.")
+        default: Text("Escolha “Diariamente” e toque em “Usar Álbum”.")
         }
     }
 }

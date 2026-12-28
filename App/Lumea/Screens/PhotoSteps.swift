@@ -7,11 +7,12 @@ import LumeaCore
 /// 22/12/2026 na Central de Ajuda do Pinterest e no manual do iPhone (iOS 27).
 /// Ensina só o "Baixar imagem" do próprio Pinterest; nunca cita site que baixa a pasta inteira (decisão 44).
 ///
-/// Abre em Você e em Suas fotos. No início do app, as mesmas páginas ficam dentro da tela 9b (`PhotoStepsPager`): o app não
+/// Abre em Suas fotos. No início do app, as mesmas páginas ficam dentro da tela 9b (`PhotoStepsPager`): o app não
 /// abre mais este guia sozinho depois do onboarding, porque pedia as fotos duas vezes.
 struct PhotoStepsView: View {
     @Environment(\.dismiss) private var dismiss
-    /// "Escolher um álbum" no fim; `nil` quando o guia abre de dentro da própria importação.
+    /// "Escolher um álbum" no fim: quem abriu mostra os álbuns quando o guia terminar de fechar. `nil`: aberto de dentro da própria
+    /// importação.
     var onImport: (() -> Void)? = nil
     @State private var page: Int
 
@@ -41,8 +42,8 @@ struct PhotoStepsView: View {
                         .padding(.bottom, 4)
                     if let onImport {
                         WideButton(title: "Escolher um álbum", icon: "rectangle.stack") {
+                            onImport()
                             dismiss()
-                            DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { onImport() }
                         }
                     } else {
                         WideButton(title: "Entendi") { dismiss() }

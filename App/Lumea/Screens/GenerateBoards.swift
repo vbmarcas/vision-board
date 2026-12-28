@@ -1,63 +1,55 @@
 import SwiftUI
 import LumeaCore
 
-/// Folha "Gerar murais" (rodada 7a, item 53; decisão 48; textos do Redator na seção 8.2 do
-/// AJUSTES_FOTOS_E_MURAIS.md). Abre do "+" da aba Murais, do vazio de um filtro e de "Gerar murais" numa meta
-/// (com a área da meta já marcada).
-/// 1. Áreas: de 1 a 3, ou "Meu ano" (todas as áreas com meta ativa).
-/// 2. Quantos: "3 murais" (padrão) ou "Usar todas as minhas fotos" (até 12).
-/// 3. Formato: Automático (padrão), 4, 6 ou 9 fotos.
-/// Depois de gerar, a mesma folha mostra os murais criados num carrossel (item 51.1), com "Ver em Murais" e
-/// "Gerar outros".
+/// Folha "Gerar murais" (rodada 10, decisão 56). Duas perguntas: com quais áreas e com quais fotos. Quantos murais e em que
+/// formato ficam dobrados em "Mais opções", já com o padrão escolhido (3, automático). Ao terminar, a folha fecha e os murais
+/// novos abrem em tela cheia.
 struct GenerateBoardsSheet: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
-    /// "Ver em Murais": quem abriu a folha mostra os murais criados (a aba Murais seleciona o 1º).
-    var onSeeBoards: (([UUID]) -> Void)? = nil
+    /// Os murais que saíram (quem abriu a folha mostra).
+    private let onDone: ([UUID]) -> Void
     /// Aberta de uma meta: na área dela, só ela diz o assunto das fotos (rodada 8b).
     private let goal: Goal?
-
-    enum Quantity: Hashable { case three, all }
-    enum Format: Hashable { case automatic, four, six, nine }
-
     @State private var areas: [LifeArea]
-    @State private var myYear = false
-    @State private var quantity: Quantity = .three
-    @State private var format: Format = .automatic
-    /// "Você ainda não tem metas ativas." (decisão 50: sem teto de áreas, o aviso de máximo saiu).
-    @State private var hint: Hint?
-    @State private var creating = false
-    @State private var created: [UUID] = []
-    @State private var withoutPhotos: [LifeArea] = []
-    /// Item 71: "Só as minhas" com menos de 4 fotos para as áreas: quantas faltam.
-    @State private var missing = 0
+    @State private var showsAllAreas = false
+    @State private var showsOptions = false
+    @State private var count = BoardGeneration.Count.three
+    @State private var layout = BoardGeneration.LayoutChoice.automatic
+    /// Com quais fotos sair desta vez: vale para os murais novos e não mexe nos que já existem. Começa na última escolha dela aqui
+    /// ou, na 1ª vez, na de Você.
+    @State private var photos: BoardPhotoChoice?
+    @State private var phase: Phase = .form
     @State private var importing = false
+    @State private var organizing = false
 
-    enum Hint { case noGoals }
-
-    init(areas preset: [LifeArea] = [], goal: Goal? = nil, onSeeBoards: (([UUID]) -> Void)? = nil) {
-        _areas = State(initialValue: goal.map { [$0.area] } ?? preset)
-        self.goal = goal
-        self.onSeeBoards = onSeeBoards
+    enum Phase: Equatable {
+        case form, creating
+        /// Saíram murais, mas não tudo o que ela pediu: faltaram fotos de alguma área, ou os outros sairiam iguais.
+        case partial(AppModel.GenerationResult)
+        /// Não saiu nenhum.
+        case noPhotos(AppModel.GenerationResult)
     }
 
-    private var chosen: [LifeArea] { myYear ? model.myYearAreas : areas }
+    private var photoSource: BoardPhotoChoice { photos ?? model.lastGenerateChoice ?? model.boardPhotos }
+    /// "Só as minhas" sem fotos que deem um mural: o que falta.
+    private var blocker: MyPhotosOnly.Blocker? { photoSource == .onlyMine && !model.isDemo ? model.ownPhotosBlocker : nil }
+    /// No grátis sai 1.
+    private var boardCount: BoardGeneration.Count { model.hasUnlimitedBoards ? count : .boards(1) }
+
+    init(areas preset: [LifeArea] = [], goal: Goal? = nil, onDone: @escaping ([UUID]) -> Void) {
+        _areas = State(initialValue: goal.map { [$0.area] } ?? preset)
+        self.goal = goal
+        self.onDone = onDone
+    }
 
     var body: some View {
         Group {
-            if creating {
-                VStack(spacing: 16) {
-                    ProgressView().controlSize(.large).tint(Palette.accent)
-                    Text("Criando seus murais…").font(Typo.sans(15, .medium)).foregroundStyle(Palette.ink)
-                }
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .accessibilityElement(children: .combine)
-            } else if !created.isEmpty {
-                result
-            } else if !withoutPhotos.isEmpty || missing > 0 {
-                noPhotos
-            } else {
-                form
+            switch phase {
+            case .form: form
+            case .creating: creating
+            case .partial(let result): partial(result)
+            case .noPhotos(let result): noPhotos(result)
             }
         }
         .background(Palette.background)
@@ -66,6 +58,7 @@ struct GenerateBoardsSheet: View {
         .presentationCornerRadius(30)
         .presentationBackground(Palette.background)
         .albumImportFlow(isPresented: $importing)
+        .fullScreenCover(isPresented: $organizing) { OrganizePhotosView().environment(model) }
     }
 
     // MARK: - A escolha
@@ -74,480 +67,387 @@ struct GenerateBoardsSheet: View {
         VStack(alignment: .leading, spacing: 0) {
             ScrollView(showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 0) {
-                    Text("Gerar murais").font(Typo.serif(28)).foregroundStyle(Palette.ink)
-                        .padding(.top, 26)
-
-                    section("Áreas")
-                    Text("Escolha uma ou mais. A primeira é o seu foco agora.").font(Typo.sans(13)).foregroundStyle(Palette.muted)
-                        .padding(.bottom, 10)
-                    myYearRow
-                    LazyVGrid(columns: [GridItem(.flexible(), spacing: 8), GridItem(.flexible(), spacing: 8)], spacing: 8) {
-                        ForEach(LifeArea.allCases, id: \.self) { area in areaChip(area) }
-                    }
-                    .padding(.top, 8)
-                    if chosen.count > Board.maxAreas {
-                        // Decisão 50: cada mural tem até 3 áreas; com mais, o gerador reparte entre os murais.
-                        Text("Com mais de 3 áreas, elas se dividem entre os murais.")
-                            .font(Typo.sans(12.5)).foregroundStyle(Palette.muted)
-                            .fixedSize(horizontal: false, vertical: true)
-                            .padding(.top, 8)
-                    }
-                    if let hint {
-                        Group {
-                            switch hint {
-                            case .noGoals: Text("Você ainda não tem metas ativas.")
-                            }
-                        }
-                        .font(Typo.sans(12.5)).foregroundStyle(Palette.ink)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .padding(.top, 8)
-                        .transition(.opacity)
-                    }
-
-                    section("Quantos")
-                    VStack(spacing: 0) {
-                        optionRow(selected: quantity == .three, last: false) { quantity = .three } label: {
-                            Text("3 murais")
-                        }
-                        optionRow(selected: quantity == .all, last: true) { quantity = .all } label: {
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text("Usar todas as minhas fotos")
-                                Text("Gera quantos murais forem precisos, até 12.")
-                                    .font(Typo.sans(12.5)).foregroundStyle(Palette.muted)
-                                    .fixedSize(horizontal: false, vertical: true)
-                            }
-                        }
-                    }
-                    .padding(.horizontal, 14)
-                    .card()
-
-                    section("Formato")
-                    HStack(spacing: 6) {
-                        formatChip(.automatic) { Text("Automático") }
-                        formatChip(.four) { Text("4 fotos") }
-                        formatChip(.six) { Text("6 fotos") }
-                        formatChip(.nine) { Text("9 fotos") }
-                    }
+                    title("Com quais áreas?")
+                    Text("Pode juntar mais de uma no mesmo mural.").font(Typo.sans(14)).foregroundStyle(Palette.muted)
+                        .padding(.top, 4)
+                    areaChips.padding(.top, 14)
+                    title("Quais fotos?").padding(.top, 28)
+                    photoChoice.padding(.top, 12)
+                    options.padding(.top, 24)
                 }
+                .padding(.top, 30)
                 .padding(.bottom, 20)
             }
-            WideButton(title: "Gerar", icon: "sparkles") { generate() }
-                .disabled(chosen.isEmpty)
-                .opacity(chosen.isEmpty ? 0.45 : 1)
-                .padding(.bottom, 18)
-                .accessibilityIdentifier("gerar.gerar")
+            generateButton.padding(.bottom, 18)
         }
         .padding(.horizontal, 22)
     }
 
-    private func section(_ title: LocalizedStringKey) -> some View {
-        Text(title).capsLabel(11, color: Palette.muted, tracking: 0.12)
-            .padding(.top, 22)
-            .padding(.bottom, 6)
+    private func title(_ text: LocalizedStringKey) -> some View {
+        Text(text).font(Typo.serif(24)).foregroundStyle(Palette.ink)
+            .fixedSize(horizontal: false, vertical: true)
+            .accessibilityAddTraits(.isHeader)
     }
 
-    private var myYearRow: some View {
-        Button {
-            withAnimation(.easeOut(duration: 0.15)) {
-                if model.myYearAreas.isEmpty {
-                    hint = .noGoals
-                } else {
-                    myYear.toggle()
-                    hint = nil
-                }
-            }
-        } label: {
-            HStack(spacing: 10) {
-                Image(systemName: myYear ? "checkmark.circle.fill" : "calendar")
-                    .font(.system(size: 17, weight: .regular))
-                    .foregroundStyle(myYear ? Palette.accent : Palette.muted)
-                VStack(alignment: .leading, spacing: 1) {
-                    Text("Meu ano").font(Typo.sans(14.5, .semibold)).foregroundStyle(Palette.ink)
-                    Text("Todas as áreas com meta ativa.").font(Typo.sans(12)).foregroundStyle(Palette.muted)
-                }
-                Spacer(minLength: 0)
-            }
-            .padding(.horizontal, 14)
-            .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
-            .card()
-            .overlay {
-                if myYear {
-                    RoundedRectangle(cornerRadius: Metrics.cardRadius, style: .continuous).stroke(Palette.accent, lineWidth: 1.5)
-                }
-            }
-        }
-        .buttonStyle(PressStyle())
-        .accessibilityAddTraits(myYear ? .isSelected : [])
-        .accessibilityIdentifier("gerar.meu-ano")
-    }
+    // MARK: Áreas
 
-    private func areaChip(_ area: LifeArea) -> some View {
-        let on = chosen.contains(area)
-        return Button { toggle(area) } label: {
-            HStack(spacing: 8) {
-                Circle().fill(Palette.area(area)).frame(width: 10, height: 10)
-                Text(verbatim: model.areaName(area))
-                    .font(Typo.sans(13.5, on ? .semibold : .regular))
-                    .foregroundStyle(Palette.ink)
-                    .lineLimit(2)
-                    .minimumScaleFactor(0.85)
-                    .multilineTextAlignment(.leading)
-                Spacer(minLength: 0)
-                if on {
-                    Image(systemName: "checkmark").font(.system(size: 12, weight: .semibold)).foregroundStyle(Palette.accent)
+    /// As das metas dela primeiro; as outras aparecem em "+ Outras áreas".
+    private var areaChips: some View {
+        let mine = model.myYearAreas
+        let isYear = !mine.isEmpty && Set(mine) == Set(areas) && mine.count > 1
+        let others = LifeArea.allCases.filter { !mine.contains($0) }
+        let shown = showsAllAreas || mine.isEmpty ? mine + others : mine + others.filter { areas.contains($0) }
+        return FlowLayout(spacing: 8) {
+            if mine.count > 1 {
+                Button { withAnimation(.easeOut(duration: 0.15)) { areas = isYear ? [] : mine } } label: {
+                    chip(Text("Meu ano · todas as metas"), isOn: isYear)
                 }
+                .buttonStyle(PressStyle())
+                .accessibilityAddTraits(isYear ? .isSelected : [])
+                .accessibilityIdentifier("gerar.meu-ano")
             }
-            .padding(.horizontal, 12)
-            .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
-            .background(on ? Palette.area(area).opacity(0.18) : Color.clear,
-                        in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous)
-                .stroke(on ? Palette.area(area) : Palette.line, lineWidth: on ? 1.5 : 1))
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(PressStyle())
-        .accessibilityAddTraits(on ? .isSelected : [])
-    }
-
-    private func optionRow<Label: View>(selected: Bool, last: Bool, action: @escaping () -> Void,
-                                        @ViewBuilder label: () -> Label) -> some View {
-        Button(action: action) {
-            HStack(spacing: 12) {
-                label().font(Typo.sans(15)).foregroundStyle(Palette.ink)
-                Spacer(minLength: 0)
-                Image(systemName: selected ? "checkmark.circle.fill" : "circle")
-                    .font(.system(size: 20, weight: .regular))
-                    .foregroundStyle(selected ? Palette.accent : Palette.handle)
+            ForEach(shown, id: \.self) { area in
+                let on = areas.contains(area)
+                Button { toggle(area) } label: {
+                    chip(Text(verbatim: model.areaName(area)), isOn: on, dot: Palette.area(area))
+                }
+                .buttonStyle(PressStyle())
+                .accessibilityAddTraits(on ? .isSelected : [])
             }
-            .padding(.vertical, 10)
-            .frame(minHeight: 48)
-            .contentShape(Rectangle())
-            .overlay(alignment: .bottom) { if !last { Rectangle().fill(Palette.line).frame(height: 1) } }
+            if shown.count < LifeArea.allCases.count {
+                Button { withAnimation(.easeOut(duration: 0.2)) { showsAllAreas = true } } label: {
+                    Text("+ Outras áreas").font(Typo.sans(14, .medium)).foregroundStyle(Palette.accent)
+                        .padding(.horizontal, 15)
+                        .frame(minHeight: 42)
+                        .overlay(Capsule().stroke(Palette.accent.opacity(0.6), style: StrokeStyle(lineWidth: 1.2, dash: [4, 4])))
+                        .contentShape(Capsule())
+                }
+                .buttonStyle(PressStyle())
+                .accessibilityIdentifier("gerar.outras-areas")
+            }
         }
-        .buttonStyle(.plain)
-        .accessibilityAddTraits(selected ? .isSelected : [])
-    }
-
-    private func formatChip(_ option: Format, @ViewBuilder label: () -> Text) -> some View {
-        let on = format == option
-        return Button { format = option } label: {
-            label()
-                .font(Typo.sans(12.5, on ? .semibold : .regular))
-                .foregroundStyle(on ? Color.white : Palette.ink)
-                .lineLimit(1)
-                .minimumScaleFactor(0.75)
-                .frame(maxWidth: .infinity, minHeight: 44)
-                .background(on ? Palette.accent : Color.clear, in: Capsule())
-                .overlay(Capsule().stroke(on ? Palette.accent : Palette.line, lineWidth: 1))
-                .contentShape(Capsule())
-        }
-        .buttonStyle(PressStyle())
-        .accessibilityAddTraits(on ? .isSelected : [])
     }
 
     private func toggle(_ area: LifeArea) {
         withAnimation(.easeOut(duration: 0.15)) {
-            if myYear {
-                // Sair do "Meu ano" começa a escolha de novo pela área tocada.
-                myYear = false
-                areas = [area]
-                hint = nil
-                return
+            if let i = areas.firstIndex(of: area) { areas.remove(at: i) } else { areas.append(area) }
+        }
+    }
+
+    private func chip(_ title: Text, isOn: Bool, dot: Color? = nil) -> some View {
+        HStack(spacing: 7) {
+            if let dot { Circle().fill(isOn ? Color.white : dot).frame(width: 9, height: 9) }
+            title.font(Typo.sans(14, isOn ? .semibold : .regular)).lineLimit(1)
+        }
+        .foregroundStyle(isOn ? Color.white : Palette.ink)
+        .padding(.horizontal, 15)
+        .frame(minHeight: 42)
+        .background(isOn ? Palette.accent : Palette.card, in: Capsule())
+        .contentShape(Capsule())
+    }
+
+    // MARK: Fotos
+
+    private var photoChoice: some View {
+        let onlyMine = photoSource == .onlyMine
+        return VStack(alignment: .leading, spacing: 10) {
+            HStack(spacing: 4) {
+                segment("Só as minhas", isOn: onlyMine) { photos = .onlyMine }
+                    .accessibilityIdentifier("gerar.so-minhas")
+                segment("Minhas + do \(AppIdentity.name)", isOn: !onlyMine) { photos = .mixed }
+                    .accessibilityIdentifier("gerar.misturadas")
             }
-            if let i = areas.firstIndex(of: area) {
-                areas.remove(at: i)
-                hint = nil
+            .padding(4)
+            .background(Palette.soft, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+            if let blocker {
+                VStack(alignment: .leading, spacing: 0) {
+                    OwnPhotosBlockerText(blocker: blocker).font(Typo.sans(13.5)).foregroundStyle(Palette.ink)
+                    fixPhotosButton
+                }
             } else {
-                areas.append(area)
-                hint = nil
+                Group {
+                    if onlyMine {
+                        Text("Só as fotos que você trouxe, sem repetir foto no mesmo mural.")
+                    } else {
+                        Text("Usa as suas primeiro e completa com imagens do \(AppIdentity.name) quando faltar.")
+                    }
+                }
+                .font(Typo.sans(13)).foregroundStyle(Palette.muted).lineSpacing(2)
+                .fixedSize(horizontal: false, vertical: true)
             }
         }
+    }
+
+    /// Com foto ainda sem área, organizar já resolve; senão, trazer mais.
+    private var fixPhotosButton: some View {
+        let sorts = model.hasPhotosWithoutArea
+        return Button { if sorts { organizing = true } else { importing = true } } label: {
+            Group {
+                if sorts { Text("Organizar fotos") } else { Text("Adicionar fotos") }
+            }
+            .font(Typo.sans(14, .semibold)).foregroundStyle(Palette.accent)
+            .frame(minHeight: 44)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(PressStyle())
+        .accessibilityIdentifier("gerar.resolver-fotos")
+    }
+
+    private func segment(_ title: LocalizedStringKey, isOn: Bool, action: @escaping () -> Void) -> some View {
+        Button { withAnimation(.easeOut(duration: 0.15)) { action() } } label: {
+            Text(title).font(Typo.sans(14, isOn ? .semibold : .regular)).foregroundStyle(Palette.ink)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+                .padding(.horizontal, 6)
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .background(isOn ? Palette.card : Color.clear, in: RoundedRectangle(cornerRadius: 11, style: .continuous))
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(PressStyle())
+        .accessibilityAddTraits(isOn ? .isSelected : [])
+    }
+
+    // MARK: Mais opções
+
+    private var options: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Button { withAnimation(.easeOut(duration: 0.2)) { showsOptions.toggle() } } label: {
+                HStack(spacing: 8) {
+                    Text("Mais opções").font(Typo.sans(14.5, .semibold)).foregroundStyle(Palette.ink)
+                    Spacer(minLength: 8)
+                    if !showsOptions {
+                        (countText + Text(verbatim: " · ") + layoutText(layout)).font(Typo.sans(13)).foregroundStyle(Palette.muted)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.8)
+                    }
+                    Image(systemName: "chevron.down").font(.system(size: 12, weight: .regular)).foregroundStyle(Palette.muted)
+                        .rotationEffect(.degrees(showsOptions ? 180 : 0))
+                }
+                .frame(minHeight: 48)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityValue(showsOptions ? Text("Aberta") : Text("Fechada"))
+            .accessibilityIdentifier("gerar.opcoes")
+            if showsOptions {
+                VStack(alignment: .leading, spacing: 10) {
+                    if model.hasUnlimitedBoards {
+                        Text("Quantos murais").font(Typo.sans(13)).foregroundStyle(Palette.muted)
+                        HStack(spacing: 8) {
+                            ForEach(BoardGeneration.Count.options, id: \.self) { number in
+                                small(Text(verbatim: "\(number)"), isOn: count == .boards(number)) { count = .boards(number) }
+                            }
+                        }
+                        if !model.snapshot.userPhotos.isEmpty {
+                            small(Text("Usar todas as minhas fotos"), isOn: count == .allMyPhotos) { count = .allMyPhotos }
+                            if count == .allMyPhotos {
+                                Text("Gera quantos murais forem precisos, até 12.").font(Typo.sans(12.5)).foregroundStyle(Palette.muted)
+                            }
+                        }
+                    }
+                    Text("Formato").font(Typo.sans(13)).foregroundStyle(Palette.muted).padding(.top, 6)
+                    HStack(spacing: 8) {
+                        ForEach([BoardGeneration.LayoutChoice.automatic, .fixed(.four), .fixed(.six), .fixed(.nine)], id: \.self) { option in
+                            small(layoutText(option), isOn: layout == option) { layout = option }
+                        }
+                    }
+                }
+                .padding(.bottom, 16)
+            }
+        }
+        .padding(.horizontal, 16)
+        .card(16)
+    }
+
+    private var countText: Text {
+        switch boardCount {
+        case .boards(1): Text("1 mural")
+        case .boards(let n): Text("\(n) murais")
+        case .allMyPhotos: Text("Todas as minhas fotos")
+        }
+    }
+
+    private func layoutText(_ option: BoardGeneration.LayoutChoice) -> Text {
+        switch option {
+        case .automatic: Text("Automático")
+        case .fixed(let layout): Text("\(layout.photoCount) fotos")
+        }
+    }
+
+    private func small(_ title: Text, isOn: Bool, action: @escaping () -> Void) -> some View {
+        Button { withAnimation(.easeOut(duration: 0.15)) { action() } } label: {
+            title.font(Typo.sans(13, isOn ? .semibold : .regular)).foregroundStyle(isOn ? Color.white : Palette.ink)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+                .padding(.horizontal, 4)
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .background(isOn ? Palette.accent : Palette.soft, in: Capsule())
+                .contentShape(Capsule())
+        }
+        .buttonStyle(PressStyle())
+        .accessibilityAddTraits(isOn ? .isSelected : [])
+    }
+
+    // MARK: O botão
+
+    private var generateButton: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            if areas.count > 1, !fitsAll {
+                Group {
+                    if boardCount == .boards(1) {
+                        // Um mural só: as últimas não têm quadro.
+                        Text("Num mural cabem até \(roomInOneBoard) áreas. As outras ficam de fora.")
+                    } else {
+                        Text("São muitas áreas para um mural só: elas se dividem entre os murais.")
+                    }
+                }
+                .font(Typo.sans(12.5)).foregroundStyle(Palette.muted)
+                .fixedSize(horizontal: false, vertical: true)
+            }
+            WideButton(title: buttonTitle, icon: areas.isEmpty ? nil : "sparkles") { run() }
+                .disabled(areas.isEmpty)
+                .opacity(areas.isEmpty ? 0.45 : 1)
+                .accessibilityIdentifier("gerar.gerar")
+        }
+    }
+
+    private var buttonTitle: LocalizedStringKey {
+        if areas.isEmpty { return "Escolha pelo menos 1 área" }
+        switch boardCount {
+        case .boards(1): return "Gerar 1 mural"
+        case .boards(let n): return "Gerar \(n) murais"
+        case .allMyPhotos: return "Gerar murais"
+        }
+    }
+
+    private var fitsAll: Bool {
+        guard case .boards(let n) = boardCount else { return true }
+        return BoardGeneration.fitsAllAreas(areas.count, boards: n, layout: layout)
+    }
+
+    private var roomInOneBoard: Int {
+        if case .fixed(let one) = layout { one.photoCount } else { Board.maxAreas }
     }
 
     // MARK: - Gerar
 
-    private var count: BoardGeneration.Count { quantity == .all ? .allMyPhotos : .three }
-
-    private var layout: BoardGeneration.LayoutChoice {
-        switch format {
-        case .automatic: .automatic
-        case .four: .fixed(.four)
-        case .six: .fixed(.six)
-        case .nine: .fixed(.nine)
-        }
-    }
-
     /// A espera curta deixa ver que algo aconteceu (a conta é rápida).
-    private func generate() {
-        guard !model.isDemo, !chosen.isEmpty else { return }
-        let areas = chosen
+    private func run() {
+        guard !model.isDemo, !areas.isEmpty else { return }
         let goals = goal.map { main in model.snapshot.goals.filter { $0.area != main.area || $0.id == main.id } }
-        creating = true
+        let source = photoSource, number = boardCount
+        model.lastGenerateChoice = source
+        phase = .creating
         Task {
             try? await Task.sleep(for: .milliseconds(600))
-            let result = model.generateBoards(areas: areas, count: count, layout: layout, goals: goals)
-            creating = false
-            created = result.ids
-            withoutPhotos = result.areasWithoutPhotos
-            missing = result.ids.isEmpty ? result.missingPhotos : 0
-        }
-    }
-
-    // MARK: - Resultado
-
-    private var result: some View {
-        GeometryReader { geo in
-            ScrollView(showsIndicators: false) {
-                VStack(alignment: .leading, spacing: 12) {
-                    GeneratedBoardsCarousel(ids: created, pageHeight: max(300, geo.size.height * 0.58))
-                        .padding(.top, 24)
-                    ForEach(withoutPhotos, id: \.self) { area in
-                        BoardPhotoNoticeText(notice: .noPhotos(area), size: 12.5)
-                    }
-                    VStack(spacing: 8) {
-                        WideButton(title: "Ver em Murais") { seeBoards() }
-                            .accessibilityIdentifier("murais-criados.ver")
-                        WideButton(title: "Gerar outros", style: .outline) { generate() }
-                            .accessibilityIdentifier("murais-criados.gerar-outros")
-                    }
-                    .padding(.top, 4)
-                    .padding(.bottom, 24)
-                }
-                .padding(.horizontal, 22)
+            let result = model.generateBoards(areas: areas, count: number, layout: layout, goals: goals, photos: source)
+            if result.ids.isEmpty {
+                phase = .noPhotos(result)
+            } else if !result.areasWithoutPhotos.isEmpty || result.repeated > 0 {
+                phase = .partial(result)
+            } else {
+                finish(result.ids)
             }
         }
     }
 
-    private func seeBoards() {
-        let ids = created.filter { id in model.snapshot.boards.contains { $0.id == id } }
-        if let onSeeBoards {
-            onSeeBoards(ids)
-        } else {
-            model.showInBoards(ids)
-        }
+    private func finish(_ ids: [UUID]) {
+        onDone(ids)
         dismiss()
     }
 
-    /// "Só as minhas fotos" sem foto dela das áreas: nenhum mural, o aviso com "Importar um álbum".
-    private var noPhotos: some View {
+    private var creating: some View {
+        VStack(spacing: 16) {
+            ProgressView().controlSize(.large).tint(Palette.accent)
+            Text("Criando seus murais…").font(Typo.sans(15, .medium)).foregroundStyle(Palette.ink)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .accessibilityElement(children: .combine)
+    }
+
+    private func partial(_ result: AppModel.GenerationResult) -> some View {
         VStack(alignment: .leading, spacing: 14) {
-            VStack(alignment: .leading, spacing: 10) {
-                ForEach(withoutPhotos, id: \.self) { area in
-                    BoardPhotoNoticeText(notice: .noPhotos(area), size: 16)
-                }
-                if missing > 0 {
-                    // Item 71 (regra da decisão 47): o mural nunca repete foto; abaixo de 4, diz quantas faltam.
-                    Group {
-                        if missing == 1 {
-                            Text("Falta 1 foto para montar este mural. Importe mais fotos ou inclua as do \(AppIdentity.name).")
-                        } else {
-                            Text("Faltam \(missing) fotos para montar este mural. Importe mais fotos ou inclua as do \(AppIdentity.name).")
-                        }
-                    }
-                        .font(Typo.sans(16)).foregroundStyle(Palette.ink)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
+            Group {
+                if result.ids.count == 1 { Text("1 mural pronto") } else { Text("\(result.ids.count) murais prontos") }
             }
+            .font(Typo.serif(26)).foregroundStyle(Palette.ink)
             .padding(.top, 34)
-            WideButton(title: "Importar um álbum", icon: "rectangle.stack.badge.plus") { importing = true }
-            // R22.5, seção 8: volta às fotos dela e às do Lumea e monta de novo.
-            TextLink(title: "Incluir as do \(AppIdentity.name)") {
-                model.setBoardPhotos(.mixed)
-                generate()
+            if !result.areasWithoutPhotos.isEmpty { MissingPhotosText(areas: result.areasWithoutPhotos, missing: 0) }
+            if result.repeated > 0 {
+                Text("Com as fotos que você tem, os outros sairiam iguais.").font(Typo.sans(16)).foregroundStyle(Palette.ink)
+                    .fixedSize(horizontal: false, vertical: true)
             }
-            TextLink(title: "Agora não") { dismiss() }
+            WideButton(title: "Ver os murais") { finish(result.ids) }
+            TextLink(title: "Adicionar fotos", color: Palette.accent) { importing = true }
         }
         .padding(.horizontal, 22)
         .frame(maxHeight: .infinity, alignment: .top)
     }
-}
 
-/// Os murais recém-criados num carrossel de página inteira (rodada 7a, item 51.1), com "1 de N" e, em cada
-/// mural, Editar, Trocar fotos e Excluir. Fica na folha "Gerar murais" e na folha da meta nova.
-struct GeneratedBoardsCarousel: View {
-    @Environment(AppModel.self) private var model
-    let ids: [UUID]
-    var pageHeight: CGFloat = 360
-    /// "{M} murais prontos" em cima (a folha da meta nova tem o título dela).
-    var showsTitle = true
-    @State private var selection: UUID?
-    @State private var editing: Board?
-    @State private var deleting: UUID?
-    @State private var limit = false
-    @State private var showPaywall = false
-    @State private var toast = false
-
-    var body: some View {
-        let boards = ids.compactMap { id in model.snapshot.boards.first { $0.id == id } }
-        VStack(alignment: .leading, spacing: 10) {
-            if showsTitle {
-                Group {
-                    if boards.count == 1 {
-                        Text("1 mural pronto")
-                    } else {
-                        Text("\(boards.count) murais prontos")
-                    }
-                }
-                .font(Typo.serif(25)).foregroundStyle(Palette.ink)
-                .fixedSize(horizontal: false, vertical: true)
-            }
-            if !boards.isEmpty {
-                TabView(selection: $selection) {
-                    ForEach(boards) { board in
-                        page(board).tag(Optional(board.id))
-                    }
-                }
-                .tabViewStyle(.page(indexDisplayMode: .never))
-                .frame(height: pageHeight + 118)
-                let index = boards.firstIndex { $0.id == selection } ?? 0
-                Text("\(index + 1) de \(boards.count)")
-                    .font(Typo.sans(12)).foregroundStyle(Palette.muted).monospacedDigit()
-                    .frame(maxWidth: .infinity)
-                    .accessibilityIdentifier("murais-criados.contagem")
-            }
-            if model.plan != .paid && boards.count > 1 {
-                Text("Seu plano grátis tem 1 mural. Os outros ficam no plano completo.")
-                    .font(Typo.sans(13)).foregroundStyle(Palette.muted)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-        }
-        .onAppear { if selection == nil { selection = boards.first?.id } }
-        .onChange(of: boards.map(\.id)) { _, list in
-            if let selection, list.contains(selection) { return }
-            selection = list.first
-        }
-        .overlay(alignment: .bottom) {
-            if toast {
-                Text("Mural atualizado.").font(Typo.sans(13, .medium)).foregroundStyle(Palette.ink)
-                    .padding(.vertical, 10).padding(.horizontal, 16).glass(Capsule())
-                    .transition(.opacity)
-            }
-        }
-        .fullScreenCover(item: $editing) { board in BoardEditView(boardID: board.id).environment(model) }
-        .confirmationDialog(Text("Excluir este mural"),
-                            isPresented: Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } }),
-                            titleVisibility: .visible, presenting: deleting) { id in
-            Button("Excluir", role: .destructive) { model.deleteBoard(id) }
-            Button("Cancelar", role: .cancel) {} // botoes.py: o cancelar do sistema só fecha a confirmação
-        } message: { _ in
-            Text("Ele sai da sua lista de murais. Suas fotos continuam salvas.")
-        }
-        .freeLimitFlow(isPresented: $limit, kind: .boards) { showPaywall = true }
-        .fullScreenCover(isPresented: $showPaywall) {
-            PaywallScreen(onClose: { showPaywall = false }, onFree: { showPaywall = false },
-                          onStartTrial: { showPaywall = false })
-                .environment(model)
-        }
-    }
-
-    private func page(_ board: Board) -> some View {
-        let locked = model.isLocked(board)
-        return VStack(alignment: .leading, spacing: 8) {
-            Button { if locked { limit = true } else { editing = board } } label: {
-                Collage(board: board, gap: 3, cornerRadius: 0, padding: 0)
-                    .frame(maxWidth: .infinity)
-                    .frame(height: pageHeight)
-                    .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
-                    .overlay(alignment: .topTrailing) { if locked { LockBadge().padding(10) } }
-            }
-            .buttonStyle(PressStyle())
-            .accessibilityLabel(Text("Editar"))
-            BoardCaption(board: board)
-            HStack(spacing: 8) {
-                smallAction("Editar", icon: "pencil") { if locked { limit = true } else { editing = board } }
-                    .accessibilityIdentifier("murais-criados.editar")
-                smallAction("Trocar fotos", icon: "arrow.triangle.2.circlepath") {
-                    if locked { limit = true } else if model.remountBoard(board.id) { showToast() }
-                }
-                smallAction("Excluir", icon: "trash") { deleting = board.id }
-            }
-        }
-        .frame(maxHeight: .infinity, alignment: .top)
-    }
-
-    private func smallAction(_ title: LocalizedStringKey, icon: String, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            VStack(spacing: 3) {
-                Image(systemName: icon).font(.system(size: 13, weight: .regular))
-                Text(title).font(Typo.sans(12, .semibold)).lineLimit(1).minimumScaleFactor(0.8)
-            }
-            .foregroundStyle(Palette.accent)
-            .frame(maxWidth: .infinity, minHeight: 48)
-            .card(14)
-        }
-        .buttonStyle(PressStyle())
-    }
-
-    private func showToast() {
-        withAnimation(.easeOut(duration: 0.2)) { toast = true }
-        Task {
-            try? await Task.sleep(for: .seconds(1.6))
-            withAnimation(.easeIn(duration: 0.2)) { toast = false }
-        }
-    }
-}
-
-/// "Viagens + Carreira · frase", e o aviso de poucas fotos da área principal.
-struct BoardCaption: View {
-    @Environment(AppModel.self) private var model
-    let board: Board
-    var size: CGFloat = 14
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            if let title = board.title {
-                Text(verbatim: title).font(Typo.sans(size, .semibold)).foregroundStyle(Palette.ink).lineLimit(1)
-            }
+    /// Nenhum mural saiu: diz o que falta e dá os caminhos.
+    private func noPhotos(_ result: AppModel.GenerationResult) -> some View {
+        VStack(alignment: .leading, spacing: 14) {
             Group {
-                if let areas = model.areasLabel(board), let text = board.affirmation {
-                    Text(verbatim: areas + " · " + text)
-                } else if let text = board.affirmation {
-                    Text(verbatim: text)
-                } else if let areas = model.areasLabel(board) {
-                    Text(verbatim: areas)
+                if let blocker {
+                    OwnPhotosBlockerText(blocker: blocker).font(Typo.sans(16)).foregroundStyle(Palette.ink)
+                } else if result.repeated > 0 {
+                    Text("Com as fotos que você tem, sairia um mural igual a outro que já está em Murais.")
+                        .font(Typo.sans(16)).foregroundStyle(Palette.ink)
+                        .fixedSize(horizontal: false, vertical: true)
+                } else {
+                    MissingPhotosText(areas: result.areasWithoutPhotos, missing: result.missingPhotos)
                 }
             }
-            .font(Typo.sans(size)).foregroundStyle(Palette.ink)
-            .lineLimit(2)
-            .fixedSize(horizontal: false, vertical: true)
-            if let area = board.area, let notice = model.photoNotice(area: area, layout: board.layout) {
-                BoardPhotoNoticeText(notice: notice, size: 12)
+            .padding(.top, 34)
+            WideButton(title: "Adicionar fotos", icon: "photo.badge.plus") { importing = true }
+            if model.hasPhotosWithoutArea {
+                TextLink(title: "Organizar fotos", color: Palette.accent) { organizing = true }
+            }
+            if photoSource == .onlyMine {
+                TextLink(title: "Incluir as do \(AppIdentity.name)", color: Palette.accent) {
+                    photos = .mixed
+                    run()
+                }
+            }
+            TextLink(title: "Voltar") { phase = .form }
+        }
+        .padding(.horizontal, 22)
+        .frame(maxHeight: .infinity, alignment: .top)
+        .onChange(of: model.snapshot.userPhotos) { _, _ in phase = .form }
+    }
+}
+
+/// O que falta para "Só as minhas" dar um mural (rodada 10): na folha de gerar e em Você.
+struct OwnPhotosBlockerText: View {
+    let blocker: MyPhotosOnly.Blocker
+
+    var body: some View { Self.text(blocker).fixedSize(horizontal: false, vertical: true) }
+
+    static func text(_ blocker: MyPhotosOnly.Blocker) -> Text {
+        switch blocker {
+        case .noPhotos: Text("Você ainda não trouxe fotos.")
+        case .withoutArea: Text("Suas fotos ainda estão sem área.")
+        case .few(missing: 1): Text("Falta 1 foto para um mural só com as suas.")
+        case .few(let missing): Text("Faltam \(missing) fotos para um mural só com as suas.")
+        }
+    }
+}
+
+/// O que faltou para o mural sair (item 71, decisão 47: o mural nunca repete foto): as áreas sem foto dela ou quantas faltam.
+struct MissingPhotosText: View {
+    let areas: [LifeArea]
+    let missing: Int
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            ForEach(areas, id: \.self) { area in BoardPhotoNoticeText(notice: .noPhotos(area), size: 16) }
+            if missing == 1 {
+                Text("Falta 1 foto para montar este mural. Traga mais fotos ou inclua as do \(AppIdentity.name).")
+            } else if missing > 1 {
+                Text("Faltam \(missing) fotos para montar este mural. Traga mais fotos ou inclua as do \(AppIdentity.name).")
             }
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-    }
-}
-
-/// O cadeado dos murais fora do plano grátis: "Plano completo".
-struct LockBadge: View {
-    var body: some View {
-        HStack(spacing: 5) {
-            Image(systemName: "lock.fill").font(.system(size: 10, weight: .semibold))
-            Text("Plano completo").font(Typo.sans(11, .semibold))
-        }
-        .foregroundStyle(Palette.ink)
-        .padding(.vertical, 6).padding(.horizontal, 10)
-        .glass(Capsule())
-        .accessibilityElement(children: .combine)
-    }
-}
-
-/// O coração de favorito (é o mesmo "fixar" de antes).
-struct FavoriteButton: View {
-    @Environment(AppModel.self) private var model
-    let board: Board
-    var size: CGFloat = 40
-
-    var body: some View {
-        Button { withAnimation(.easeOut(duration: 0.15)) { model.toggleFavorite(board.id) } } label: {
-            Image(systemName: board.isFavorite ? "heart.fill" : "heart")
-                .font(.system(size: size * 0.4, weight: .regular))
-                .foregroundStyle(board.isFavorite ? Color(hex: 0xC5596B) : Palette.ink)
-                .frame(width: size, height: size)
-                .glass(Circle())
-        }
-        .buttonStyle(PressStyle())
-        .accessibilityLabel(board.isFavorite ? Text("Remover dos favoritos") : Text("Favoritar"))
-        .accessibilityIdentifier("mural.favorito")
+        .font(Typo.sans(16)).foregroundStyle(Palette.ink)
+        .fixedSize(horizontal: false, vertical: true)
     }
 }

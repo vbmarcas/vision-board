@@ -603,7 +603,31 @@
           "bicicleta",
           "equipamento",
           "sonho de consumo",
-          "algo grande"
+          "algo grande",
+          "um carro",
+          "carro novo",
+          "trocar de carro",
+          "moto nova",
+          "celular novo",
+          "trocar de celular",
+          "iphone novo",
+          "um iphone",
+          "um relogio",
+          "relogio novo",
+          "uma joia",
+          "comprar joias",
+          "tenis novo",
+          "comprar um tenis",
+          "bolsa nova",
+          "comprar uma bolsa",
+          "bolsa de grife",
+          "uma tv",
+          "tv nova",
+          "televisao nova",
+          "geladeira nova",
+          "maquina de lavar",
+          "eletrodomestico",
+          "imovel"
         ],
         "en": [
           "car",
@@ -615,17 +639,36 @@
           "down payment",
           "vehicle",
           "big purchase",
-          "afford"
+          "afford",
+          "new car",
+          "first car",
+          "dream car",
+          "motorcycle",
+          "new phone",
+          "new iphone",
+          "new laptop",
+          "new tv",
+          "new watch",
+          "buy a watch",
+          "designer bag",
+          "handbag",
+          "buy jewelry",
+          "washing machine",
+          "first home"
         ]
       },
       "subtemas": [
         {
-          "id": "finances.freedom",
-          "peso": 2
+          "id": "finances.purchases",
+          "peso": 3
         },
         {
           "id": "finances.savings",
-          "peso": 2
+          "peso": 1
+        },
+        {
+          "id": "finances.freedom",
+          "peso": 1
         }
       ],
       "tipoNumero": "dinheiro",
@@ -1607,6 +1650,162 @@
             "titulo": {
               "pt-BR": "Escrever em uma página o que meu negócio oferece",
               "en": "Write on one page what my business offers"
+            }
+          }
+        ]
+      },
+      {
+        "subtema": "finances.purchases",
+        "chip": {
+          "pt-BR": "Conquistas",
+          "en": "Milestones"
+        },
+        "passos": [
+          {
+            "tipo": "habito",
+            "frequencia": "diaria",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Guardar o troco do dia num cofrinho",
+              "en": "Drop the day's change in a jar"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "semanal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              2
+            ],
+            "titulo": {
+              "pt-BR": "Separar um valor só para essa conquista",
+              "en": "Set money aside just for this milestone"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "semanal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Comparar o preço em 3 lugares",
+              "en": "Compare the price in 3 places"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "mensal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Ver quanto já juntei e quanto falta",
+              "en": "Check how much I've saved and how much is left"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 7,
+            "titulo": {
+              "pt-BR": "Escrever o que quero comprar e quanto custa",
+              "en": "Write down what I want to buy and what it costs"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 21,
+            "titulo": {
+              "pt-BR": "Vender 3 coisas que não uso mais",
+              "en": "Sell 3 things I no longer use"
+            }
+          }
+        ]
+      },
+      {
+        "subtema": "finances.car",
+        "chip": {
+          "pt-BR": "Carro",
+          "en": "Car"
+        },
+        "passos": [
+          {
+            "tipo": "habito",
+            "frequencia": "diaria",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Anotar o que gastei com transporte",
+              "en": "Write down what I spent on getting around"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "semanal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1,
+              1,
+              2
+            ],
+            "titulo": {
+              "pt-BR": "Pesquisar 2 modelos que cabem no meu bolso",
+              "en": "Look up 2 models that fit my budget"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "mensal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Guardar um valor para a entrada do carro",
+              "en": "Set aside money for the down payment"
+            }
+          },
+          {
+            "tipo": "habito",
+            "frequencia": "mensal",
+            "vezesPorPeriodo": 1,
+            "vezesPorNivel": [
+              1
+            ],
+            "titulo": {
+              "pt-BR": "Conferir o preço do modelo que eu quero",
+              "en": "Check the price of the model I want"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 14,
+            "titulo": {
+              "pt-BR": "Calcular quanto um carro custa por mês",
+              "en": "Work out what a car costs per month"
+            }
+          },
+          {
+            "tipo": "tarefa",
+            "prazoDias": 30,
+            "titulo": {
+              "pt-BR": "Fazer 1 test drive",
+              "en": "Take 1 test drive"
             }
           }
         ]

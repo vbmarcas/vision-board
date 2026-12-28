@@ -29,6 +29,11 @@ public struct Goal: Codable, Sendable, Equatable, Identifiable {
     public var nickname: String?
     /// Rodada 8a: o dia em que ela tocou em "Concluir". `nil` em dado antigo e nas metas em andamento.
     public var concludedOn: DayKey?
+    /// Rodada 10: o dia em que ela tocou em "Pausar". `nil` em andamento e em dado antigo. Pausada, a meta sai de Hoje, da semana,
+    /// do widget, da revisão e de "Meu ano"; as marcações e os murais dela continuam.
+    public var pausedOn: DayKey?
+    /// Rodada 10: o dia em que a meta nasceu, para a conta do caminho (`GoalProgress`). `nil` em dado antigo: vale a 1ª marcação.
+    public var createdOn: DayKey?
 
     public init(
         id: UUID = UUID(),
@@ -39,7 +44,9 @@ public struct Goal: Codable, Sendable, Equatable, Identifiable {
         targetDate: DayKey? = nil,
         plan: ActionPlan = ActionPlan(),
         nickname: String? = nil,
-        concludedOn: DayKey? = nil
+        concludedOn: DayKey? = nil,
+        pausedOn: DayKey? = nil,
+        createdOn: DayKey? = nil
     ) {
         self.id = id
         self.dreamID = dreamID
@@ -50,6 +57,8 @@ public struct Goal: Codable, Sendable, Equatable, Identifiable {
         self.plan = plan
         self.nickname = GoalNickname.clean(nickname)
         self.concludedOn = concludedOn
+        self.pausedOn = pausedOn
+        self.createdOn = createdOn
     }
 
     /// O nome curto que a pessoa lê: o apelido ou, sem ele, o nome curto da área.
@@ -119,12 +128,21 @@ public struct OneTimeAction: Codable, Sendable, Equatable, Identifiable {
     public var title: String
     public var date: DayKey?
     public var isDone: Bool
+    /// Rodada 10: o dia em que ela marcou. O passo feito hoje continua em Hoje, já marcado. `nil` em dado antigo.
+    public var doneOn: DayKey?
 
-    public init(id: UUID = UUID(), title: String, date: DayKey? = nil, isDone: Bool = false) {
+    public init(id: UUID = UUID(), title: String, date: DayKey? = nil, isDone: Bool = false, doneOn: DayKey? = nil) {
         self.id = id
         self.title = title
         self.date = date
         self.isDone = isDone
+        self.doneOn = isDone ? doneOn : nil
+    }
+
+    /// Marca ou desmarca, guardando o dia.
+    public mutating func setDone(_ done: Bool, on day: DayKey) {
+        isDone = done
+        doneOn = done ? day : nil
     }
 }
 
@@ -158,8 +176,8 @@ public struct RecurringAction: Codable, Sendable, Equatable, Identifiable {
     public var amountPerOccurrence: Double?
     /// Total-alvo (ex.: 3.000). Opcional.
     public var targetTotal: Double?
-    /// Uma entrada por marcação (o mesmo dia pode aparecer mais de uma vez);
-    /// no máximo `timesPerPeriod` por período.
+    /// Uma entrada por marcação (o mesmo dia pode aparecer mais de uma vez). Ao marcar, no máximo `timesPerPeriod` por período;
+    /// um período antigo pode ter mais, se as vezes diminuíram depois.
     public private(set) var completions: [DayKey]
     /// Rodada 8a, "Quando?": opcional ("Depois do café"). Os lembretes ainda não usam.
     public var when: StepWhen?
@@ -189,8 +207,8 @@ public struct RecurringAction: Codable, Sendable, Equatable, Identifiable {
         case id, title, frequency, timesPerPeriod, amountPerOccurrence, targetTotal, completions, when
     }
 
-    /// Lê dados salvos. Campo ausente (dado antigo) usa o padrão; marcações além do limite do
-    /// período são descartadas, como na marcação pela tela.
+    /// Lê dados salvos. Campo ausente (dado antigo) usa o padrão. As marcações voltam como foram gravadas: diminuir as vezes por
+    /// semana não apaga o que ela já fez.
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         self.init(
@@ -200,10 +218,13 @@ public struct RecurringAction: Codable, Sendable, Equatable, Identifiable {
             timesPerPeriod: try c.decodeIfPresent(Int.self, forKey: .timesPerPeriod) ?? 1,
             amountPerOccurrence: try c.decodeIfPresent(Double.self, forKey: .amountPerOccurrence),
             targetTotal: try c.decodeIfPresent(Double.self, forKey: .targetTotal),
-            completions: try c.decodeIfPresent([DayKey].self, forKey: .completions) ?? [],
             when: try? c.decodeIfPresent(StepWhen.self, forKey: .when)
         )
+        restore(completions: try c.decodeIfPresent([DayKey].self, forKey: .completions) ?? [])
     }
+
+    /// Põe as marcações de volta como estavam, sem o limite do período.
+    mutating func restore(completions days: [DayKey]) { completions = days.sorted() }
 
     /// Marca uma vez no período do dia. Quando o período já tem as vezes do alvo,
     /// não soma e devolve `false`.
@@ -258,6 +279,20 @@ public enum GoalRanking {
             if a.area != b.area { return a.area < b.area }
             if a.text != b.text { return a.text < b.text }
             return a.id.uuidString < b.id.uuidString
+        }
+    }
+
+    /// "Deixar em foco" (rodada 10): a meta vira a primeira; as outras continuam na mesma ordem. Os murais dela passam a pesar
+    /// mais na escolha do mural do dia (`weights`).
+    public static func puttingFirst(_ id: UUID, in goals: [Goal]) -> [Goal] {
+        guard goals.contains(where: { $0.id == id }) else { return goals }
+        let sorted = ordered(goals)
+        let order = sorted.filter { $0.id == id } + sorted.filter { $0.id != id }
+        let rank = Dictionary(order.enumerated().map { ($1.id, $0 + 1) }, uniquingKeysWith: { a, _ in a })
+        return goals.map { goal in
+            var goal = goal
+            goal.priorityRank = rank[goal.id] ?? goal.priorityRank
+            return goal
         }
     }
 

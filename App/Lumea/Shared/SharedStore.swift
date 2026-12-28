@@ -27,7 +27,9 @@ enum SharedStore {
     static let boardImagePrefix = "mural-"
 
     static func boardImageName(_ board: Board, small: Bool) -> String {
-        let hash = String(StableHash.fnv1a(board.compositionKey), radix: 16)
+        // Na ordem dos quadros: trocar duas fotos de lugar também refaz a imagem.
+        let photos = board.photos.map(\.id).joined(separator: ",")
+        let hash = String(StableHash.fnv1a("\(board.layout.rawValue)|\(photos)"), radix: 16)
         let size = small ? "p" : "m"
         return "\(boardImagePrefix)\(hash)-\(size).jpg"
     }

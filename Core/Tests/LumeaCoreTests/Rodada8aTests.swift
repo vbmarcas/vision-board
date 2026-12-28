@@ -63,7 +63,7 @@ final class Rodada8aTests: XCTestCase {
         }
     }
 
-    func testAs11AreasTemSugestoesNos4GruposEmPTeEN() {
+    func testTodaAreaTemSugestoesNos4GruposEmPTeEN() {
         for area in LifeArea.allCases {
             let content = PlanEngine.content(area)
             XCTAssertNotNil(PersonalizationLibrary.bundled.area(area).plan, "\(area.rawValue): plano da biblioteca")
@@ -431,7 +431,7 @@ final class Rodada8aTests: XCTestCase {
         let onlyTasks = Goal(area: .home, text: "Casa", priorityRank: 3,
                              plan: ActionPlan(oneTimeActions: [OneTimeAction(title: "Medir a sala")]))
         let empty = Goal(area: .love, text: "Amor", priorityRank: 4)
-        XCTAssertEqual(WeeklyReview.goals([active, concluded, onlyTasks, empty]).map(\.id), [active.id])
+        XCTAssertEqual(WeeklyReview.goals([active, concluded, onlyTasks, empty], today: today).map(\.id), [active.id])
     }
 
     /// Item 14: achar a área roda a cada tecla; numa frase de 60 letras, bem abaixo de um quadro de tela.
