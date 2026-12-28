@@ -345,11 +345,36 @@ A numeração nunca reinicia. Decisão que muda é riscada e aponta para a nova.
 - **Fotos novas:** 257, do Pexels, com o pedido dela acima. O pacote foi de 252 para 509 (76 MB). Sem rosto reconhecível, sem marca e sem passaporte de outro país.
 - **Continuam esperando ela olhar o desenho:** as 4 abas, o Hoje, a grade de Murais, Você e as 12 áreas.
 
+## Decisão 55 · Conta opcional com a Apple, assinatura completa e o app pronto para a loja (28/12/2026)
+
+- **Pedido dela (23/12):** "Comece a programar tudo que está faltando em relação à criação de conta, de acordo com os requisitos da Apple, o que ainda falta no próprio aplicativo para funcionar [...] de pagamento, tudo o que está faltando, porque aí depois eu só vou fazer os testes". E: "quando aparece usar as minhas fotos ou da Lumea, eu não vi a opção de incluir as fotos".
+- **Conta (revê a 29, "sem login"):**
+  - entra-se com **Iniciar Sessão com a Apple**; não há senha nossa, e o app não pede nome nem e-mail;
+  - o que ela fez fica no **iCloud dela** (banco privado do CloudKit), sem servidor nosso e sem custo. A 36 continua valendo;
+  - é **opcional**: a Apple não deixa exigir conta de um app que funciona sem ela (5.1.1(v)). Aparece em Você, no fim do início e em "Já tenho conta";
+  - dois aparelhos se juntam sem perder nada: as regras estão no Core (`Conta.swift`), com testes. Conta apagada, iCloud de outra pessoa ou versão mais nova nunca apagam o que está no iPhone;
+  - **Apagar conta** fica dentro do app, apaga o iCloud e, se ela quiser, o iPhone. Avisa que a assinatura é cobrada pela Apple e mostra o último passo nos Ajustes (nota técnica TN3194, para quem não tem servidor).
+- **Assinatura:**
+  - tela "Sua assinatura" em Você: estado, gerenciar e cancelar, restaurar, usar um código, pedir reembolso, termos e privacidade;
+  - a oferta diz o que entra, quanto custa e que renova sozinha. As datas do teste só aparecem para quem vai começar o teste (antes apareciam também no mensal);
+  - pagamento recusado pela Apple tem aviso e caminho.
+- **O que mais faltava para funcionar:**
+  - **Lembretes:** a linha em Você não fazia nada para quem já tinha lembretes. Agora liga, desliga e escolhe até 3 horários. Horário antes das 7h era aceito e nunca chegava: corrigido;
+  - **Tela de bloqueio** em Você dizia "Ativa" sem saber. Agora diz quantos murais o álbum tem, ou "Configurar";
+  - **Privacidade e Ajuda** abrem dentro do app, sem depender de site;
+  - **ícone** (provisório, opção D de `docs/icone/`) e tela de abertura.
+- **Fotos no início:** os botões "Escolher um álbum" e "Escolher fotos uma a uma" ficam na própria tela das fotos, com "Como juntar suas fotos no Pinterest" embaixo. O modo ensaio passou a mostrar as fotos dela de verdade, sem gravar.
+- **Só nas versões de teste:** Você > Ferramentas de teste, com a chave de tudo liberado, a assinatura de mentira, rever o início, começar do zero e o que veio na instalação.
+- **Separação das fotos dela:** ela autorizou baixar o modelo ("pode baixar o modelo"). O modelo aprendeu os 13 assuntos novos.
+- **Continuam esperando ela olhar o desenho da rodada 8:** as 4 abas, o Hoje, a grade de Murais e as 12 áreas.
+
 ## Em aberto
-- Ensinar o modelo que separa as fotos dela (SigLIP) a reconhecer os assuntos novos: precisa baixar o modelo de novo neste PC (1,5 GB) e recalibrar com as 509 fotos.
+- **Para mandar à Apple, só ela ou o namorado podem resolver** (`docs/loja/PASSO_A_PASSO.md`; `App/scripts/pronto_para_loja.py` diz o que falta):
+  - nome de quem responde pelo app (o titular da conta) e e-mail de contato;
+  - onde publicar as páginas de privacidade e suporte;
+  - contrato de apps pagos, impostos e banco;
+  - ícone definitivo e nome definitivo.
 - Verificação em duas etapas no GitHub da Vanessa e na conta da Apple do namorado (ela adiou em 12/12/2026).
-- Ícone do app (hoje vazio): esboços para a Vanessa aprovar antes da loja.
-- Política de privacidade (rodada 5): endereço de verdade (hoje `example.com`), responsável, e-mail de contato e parágrafo da LGPD.
 - Voz e visualizações: ficam para a 1.1 (decisão 46).
 - Imagens de fé só quando a meta pede (leitura da 26; confirmar).
 - Nome definitivo (Lumea é de trabalho; busca no USPTO e em Singapura com a Vanessa).

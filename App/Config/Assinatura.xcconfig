@@ -7,6 +7,9 @@ CODE_SIGN_STYLE = Automatic
 CODE_SIGN_IDENTITY = Apple Development
 DEVELOPMENT_TEAM =
 
+// Conta (rodada 9): login com a Apple e iCloud. O nome segue o identificador do app, mesmo se ele for trocado no arquivo local.
+LUMEA_ICLOUD = iCloud.$(LUMEA_BUNDLE_ID)
+
 // O código da equipe (e, se preciso, outro identificador) vem de um arquivo local, fora do git.
 // Modelo: Equipe.xcconfig.exemplo. O "?" deixa o projeto abrir mesmo sem o arquivo.
 #include? "Equipe.xcconfig.local"

@@ -3,7 +3,8 @@ import SwiftData
 import LumeaCore
 
 /// O pacote salvo do app (AppSnapshot em JSON), guardado no aparelho pelo SwiftData.
-/// A sincronização pelo iCloud fica desligada até a rodada 4 (precisa de assinatura do app).
+/// O banco daqui é só deste iPhone. Quem leva uma cópia ao iCloud da pessoa, quando ela cria a conta, é o `AccountService`
+/// (rodada 9): ele junta dois aparelhos sem perder nada, o que a sincronização automática do SwiftData não faria com um pacote só.
 @Model
 final class StoredSnapshot {
     var payload: Data = Data()
@@ -15,11 +16,6 @@ final class StoredSnapshot {
     }
 }
 
-/// Chave da sincronização pelo iCloud: desligada nesta rodada.
-enum CloudSync {
-    static let isAvailable = false
-}
-
 @MainActor
 final class SnapshotStore {
     let container: ModelContainer
@@ -27,8 +23,8 @@ final class SnapshotStore {
 
     /// `inMemory` para o modo de demonstração (fotos das telas): nada fica gravado.
     init(inMemory: Bool) throws {
-        let config = ModelConfiguration(isStoredInMemoryOnly: inMemory,
-                                        cloudKitDatabase: CloudSync.isAvailable ? .automatic : .none)
+        // `.none` de propósito: com o direito de iCloud no app, o padrão (`.automatic`) sincronizaria o banco sozinho.
+        let config = ModelConfiguration(isStoredInMemoryOnly: inMemory, cloudKitDatabase: .none)
         container = try ModelContainer(for: StoredSnapshot.self, configurations: config)
         if !inMemory { Self.protect(config.url) }
     }

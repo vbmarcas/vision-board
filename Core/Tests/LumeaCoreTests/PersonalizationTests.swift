@@ -200,17 +200,28 @@ final class LibraryFilesTests: XCTestCase {
     }
 }
 
-/// Item 21: uma prova para cada receita, com um sonho em PT-BR e outro em EN.
+/// Item 21: uma prova para cada receita, com um sonho em PT-BR e outro em EN. É a prova mais demorada do Core: uma classe por
+/// idioma, para as duas rodarem ao mesmo tempo (ferramentas/testes_core.sh).
+final class RecipeEnglishTests: XCTestCase {
+    func testCadaReceitaTemUmSonhoQueAEscolhe() throws { try RecipeTests.checkEveryRecipe(in: [.en]) }
+}
+
 final class RecipeTests: XCTestCase {
     let today = DayKey(year: 2026, month: 12, day: 11)!
 
     func testCadaReceitaTemUmSonhoQueAEscolhe() throws {
+        XCTAssertEqual(Set(AILanguage.allCases), [.ptBR, .en], "idioma novo: falta a prova dele")
+        try Self.checkEveryRecipe(in: [.ptBR])
+    }
+
+    static func checkEveryRecipe(in languages: [AILanguage]) throws {
+        let today = DayKey(year: 2026, month: 12, day: 11)!
         let library = try LibraryFolder.library
         var holes: [String] = []
         for area in LifeArea.allCases {
             let file = library.area(area)
             for recipe in file.recipes {
-                for language in AILanguage.allCases {
+                for language in languages {
                     let prefix = language == .ptBR ? "quero muito" : "i really want to"
                     // Um sonho com uma palavra da receita que só ela pega na área.
                     let dream = recipe.words[language, default: []].lazy.map { "\(prefix) \($0)" }.first { dream in

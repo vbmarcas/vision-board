@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "nota": "Frases para o SigLIP 2 comparar com a foto (zero-shot). Áreas e subtemas de Core/Sources/LumeaCore/LifeArea.swift e ImageSubthemes.swift. Cada área tem frases gerais; cada subtema, frases próprias. Os vetores saem de ferramentas/siglip/calcular.py.",
+  "nota": "Frases para o SigLIP 2 comparar com a foto (zero-shot). Áreas e subtemas de Core/Sources/LumeaCore/LifeArea.swift e ImageSubthemes.swift. Cada área tem frases gerais; cada subtema, frases próprias. Descreva o que se VÊ: frase abstrata (\"dona do meu tempo\") atrai foto de tudo. A nota é a média das 3 frases mais parecidas da área, então cada assunto precisa de mais de uma. career.study e personal_growth.reading não têm frases: as fotos deles foram para Estudos (retag_pacote.json). Os vetores saem de ferramentas/siglip/calibrar.py.",
   "areas": {
     "health_body": {
       "pt": [
@@ -10,7 +10,9 @@
         "pessoa correndo ou caminhando ao ar livre",
         "treino na academia e corpo em movimento",
         "copo de água com limão e bem-estar",
-        "quarto tranquilo e uma boa noite de sono"
+        "quarto tranquilo e uma boa noite de sono",
+        "cuidar da pele e do cabelo",
+        "massagem facial e máscara no rosto"
       ],
       "en": [
         "a vision board photo about health and fitness",
@@ -19,7 +21,9 @@
         "a workout at the gym, an active body",
         "a glass of water with lemon, wellness",
         "a calm bedroom and a good night of sleep",
-        "a healthy lifestyle aesthetic photo"
+        "a healthy lifestyle aesthetic photo",
+        "taking care of skin and hair",
+        "a facial massage and a face mask"
       ]
     },
     "finances": {
@@ -31,8 +35,8 @@
         "gráfico de investimentos subindo",
         "planilha de orçamento e contas organizadas",
         "uma planta brotando, símbolo de dinheiro que cresce",
-        "liberdade financeira, viver sem preocupação com dinheiro",
-        "empreender com um pequeno negócio próprio"
+        "carteira com dinheiro e calculadora",
+        "balcão de uma lojinha própria"
       ],
       "en": [
         "a vision board photo about money and financial abundance",
@@ -41,8 +45,8 @@
         "a stock chart going up, investing",
         "a budget planner and organized bills",
         "a small sprout growing, a symbol of growing wealth",
-        "financial freedom, a life without money worries",
-        "running my own small business"
+        "a wallet with money and a calculator",
+        "the counter of my own small shop"
       ]
     },
     "career": {
@@ -131,7 +135,8 @@
         "chaves da casa nova na mão",
         "jardim florido em casa",
         "armário e prateleiras organizados",
-        "decoração minimalista de interiores"
+        "decoração minimalista de interiores",
+        "projeto da reforma com régua e ferramentas"
       ],
       "en": [
         "a vision board photo about a dream home",
@@ -140,7 +145,8 @@
         "a blooming flower garden at home",
         "an organized closet with tidy shelves",
         "minimalist interior design",
-        "a cozy home aesthetic"
+        "a cozy home aesthetic",
+        "home renovation blueprints, a ruler and tools"
       ]
     },
     "travel": {
@@ -182,7 +188,7 @@
         "foto de inspiração de desenvolvimento pessoal",
         "uma foto de vision board sobre crescimento pessoal",
         "caderno, planner e rotina da manhã",
-        "aprender uma nova habilidade, pintar com aquarela",
+        "praticar uma habilidade nova, xadrez ou costura",
         "mulher confiante caminhando pela cidade",
         "escrever metas em um diário",
         "escrever no diário para se conhecer",
@@ -191,7 +197,7 @@
       "en": [
         "a vision board photo about personal growth",
         "a notebook, a planner and a morning routine",
-        "learning a new skill, painting with watercolors",
+        "practicing a new skill, chess or sewing",
         "a confident woman walking through the city",
         "writing goals in a journal",
         "self-improvement aesthetic",
@@ -263,12 +269,14 @@
       "pt": [
         "pessoa correndo ao pôr do sol",
         "caminhada e trilha ao ar livre",
-        "nadar e se exercitar"
+        "nadar e se exercitar",
+        "quadra de esportes e bola"
       ],
       "en": [
         "a person jogging at sunset",
         "walking and hiking outdoors",
-        "swimming and exercising"
+        "swimming and exercising",
+        "a sports court and a ball"
       ]
     },
     "health_body.rest": {
@@ -297,11 +305,45 @@
         "a woman with open arms in a field"
       ]
     },
+    "health_body.gym": {
+      "pt": [
+        "halteres e pesos na academia",
+        "aparelhos de musculação na academia",
+        "pessoa levantando peso",
+        "tênis e roupa de treino",
+        "luvas de boxe e corda de pular"
+      ],
+      "en": [
+        "dumbbells and weights at the gym",
+        "gym machines and equipment",
+        "a person lifting weights",
+        "workout sneakers and sportswear",
+        "boxing gloves and a jump rope"
+      ]
+    },
+    "health_body.selfcare": {
+      "pt": [
+        "rotina de skincare com sérum e creme",
+        "mãos com as unhas feitas",
+        "cabelo comprido, brilhante e bem cuidado",
+        "dia de spa com toalhas brancas enroladas",
+        "passar hidratante na pele",
+        "maquiagem e produtos de beleza"
+      ],
+      "en": [
+        "a skincare routine with serum and cream",
+        "hands with a fresh manicure",
+        "long, shiny, healthy hair",
+        "a spa day with rolled white towels",
+        "applying moisturizer to the skin",
+        "makeup and beauty products"
+      ]
+    },
     "finances.savings": {
       "pt": [
         "guardar dinheiro no cofrinho",
         "orçamento organizado com caneta e papel",
-        "vida simples e minimalista",
+        "pote de vidro cheio de moedas",
         "caderno e caneta para planejar os gastos",
         "uma casa simples e minimalista, viver com menos",
         "uma chave na mão, segurança financeira"
@@ -309,7 +351,7 @@
       "en": [
         "saving money in a piggy bank",
         "an organized budget with pen and paper",
-        "a simple minimalist life",
+        "a glass jar full of coins",
         "a notebook and a pen to plan expenses",
         "a simple minimalist home, living with less",
         "a key in hand, financial security"
@@ -332,13 +374,11 @@
     "finances.freedom": {
       "pt": [
         "mão para fora da janela do carro",
-        "liberdade para viver como quiser",
-        "viver sem pressa, dona do meu tempo"
+        "trabalhar no notebook de frente para o mar"
       ],
       "en": [
         "a hand out of a car window",
-        "the freedom to live my way",
-        "living slowly, owner of my time"
+        "working on a laptop by the sea"
       ]
     },
     "finances.business": {
@@ -348,7 +388,10 @@
         "minha própria loja e meus clientes",
         "florista embrulhando um buquê para vender",
         "ceramista fazendo peças para vender",
-        "trabalhar para mim mesma no notebook"
+        "trabalhar para mim mesma no notebook",
+        "balcão de um café ou padaria",
+        "barraca de feira com produtos à venda",
+        "embalar pedidos em caixas para enviar aos clientes"
       ],
       "en": [
         "a laptop and coffee, being an entrepreneur",
@@ -356,7 +399,28 @@
         "my own shop and my customers",
         "a florist wrapping a bouquet to sell",
         "a potter making ceramics to sell",
-        "working for myself on a laptop"
+        "working for myself on a laptop",
+        "the counter of a small coffee shop",
+        "a market stall selling goods",
+        "packing customer orders into boxes to ship"
+      ]
+    },
+    "finances.car": {
+      "pt": [
+        "um carro novo",
+        "chave do carro na mão",
+        "mãos no volante, dirigindo",
+        "a estrada vista de dentro do carro",
+        "pessoa andando de moto",
+        "carro numa estrada aberta"
+      ],
+      "en": [
+        "a new car",
+        "car keys in hand",
+        "hands on the steering wheel, driving",
+        "the road seen from inside a car",
+        "a person riding a motorcycle",
+        "a car on an open road"
       ]
     },
     "career.workspace": {
@@ -375,12 +439,14 @@
       "pt": [
         "microfone num palco iluminado",
         "plateia aplaudindo",
-        "luzes de palco e reconhecimento"
+        "luzes de palco e reconhecimento",
+        "artista com microfone no palco"
       ],
       "en": [
         "a microphone on a lit stage",
         "an audience applauding",
-        "stage lights and recognition"
+        "stage lights and recognition",
+        "a performer with a microphone on stage"
       ]
     },
     "career.team": {
@@ -393,6 +459,38 @@
         "team hands stacked together",
         "a work meeting around a table",
         "leading a team"
+      ]
+    },
+    "career.office": {
+      "pt": [
+        "sala de reunião de um escritório moderno",
+        "aperto de mãos de negócios",
+        "apresentação de trabalho num quadro branco",
+        "colegas trabalhando juntos na mesa do escritório",
+        "prédio comercial de vidro",
+        "escritório com vista para a cidade"
+      ],
+      "en": [
+        "a meeting room in a modern office",
+        "a business handshake",
+        "a work presentation on a whiteboard",
+        "coworkers working together at an office table",
+        "a glass office building",
+        "an office with a view of the city"
+      ]
+    },
+    "career.tech": {
+      "pt": [
+        "código de programação na tela do computador",
+        "notebook com linhas de código",
+        "programador digitando no teclado",
+        "mesa com vários monitores e teclado"
+      ],
+      "en": [
+        "programming code on a computer screen",
+        "a laptop with lines of code",
+        "a programmer typing on a keyboard",
+        "a desk with several monitors and a keyboard"
       ]
     },
     "love.couple": {
@@ -491,6 +589,54 @@
         "young hands holding old hands"
       ]
     },
+    "family.baby": {
+      "pt": [
+        "pezinhos de um bebê recém-nascido",
+        "barriga de grávida",
+        "berço no quarto do bebê",
+        "roupinhas e sapatinhos de bebê",
+        "mãe segurando o bebê no colo",
+        "quarto do bebê com ursinho e brinquedos"
+      ],
+      "en": [
+        "the tiny feet of a newborn baby",
+        "a pregnant belly",
+        "a crib in a baby nursery",
+        "baby clothes and tiny baby shoes",
+        "a mother holding her baby",
+        "a baby room with a teddy bear and toys"
+      ]
+    },
+    "family.dogs": {
+      "pt": [
+        "um cachorro fofo",
+        "filhote de cachorro dormindo no sofá",
+        "cachorro passeando com guia no parque",
+        "cachorro feliz ao ar livre",
+        "cachorro deitado na cama"
+      ],
+      "en": [
+        "a cute dog",
+        "a puppy sleeping on the couch",
+        "a dog on a leash in the park",
+        "a happy dog outdoors",
+        "a dog lying on a bed"
+      ]
+    },
+    "family.cats": {
+      "pt": [
+        "um gato fofo",
+        "gatinho dormindo na manta",
+        "gato deitado no sofá",
+        "gato na janela"
+      ],
+      "en": [
+        "a cute cat",
+        "a kitten sleeping on a blanket",
+        "a cat lying on the couch",
+        "a cat by the window"
+      ]
+    },
     "spirituality.meditation": {
       "pt": [
         "pessoa meditando sentada",
@@ -563,24 +709,32 @@
       "pt": [
         "chave na fechadura da porta",
         "chaves da casa própria",
-        "casa dos sonhos"
+        "casa dos sonhos",
+        "fachada de uma casa bonita",
+        "porta de entrada de uma casa",
+        "prédio de apartamentos com varandas"
       ],
       "en": [
         "a key in a door lock",
         "the keys to my own house",
-        "my dream house"
+        "my dream house",
+        "the front of a beautiful house",
+        "the front door of a house",
+        "an apartment building with balconies"
       ]
     },
     "home.decor": {
       "pt": [
         "sala de estar decorada",
         "flores num vaso sobre a mesa",
-        "decoração aconchegante"
+        "decoração aconchegante",
+        "cozinha bonita e moderna"
       ],
       "en": [
         "a decorated living room",
         "flowers in a vase on a table",
-        "cozy home decor"
+        "cozy home decor",
+        "a beautiful modern kitchen"
       ]
     },
     "home.garden": {
@@ -607,6 +761,24 @@
         "tidy shelves"
       ]
     },
+    "home.renovation": {
+      "pt": [
+        "rolo de tinta e escada para pintar a parede",
+        "caixas de papelão da mudança",
+        "planta da casa e trena",
+        "amostras de cores de tinta",
+        "cômodo vazio antes da mudança",
+        "piso novo de ladrilho ou azulejo"
+      ],
+      "en": [
+        "a paint roller and a ladder to paint the wall",
+        "cardboard moving boxes",
+        "a house floor plan and a measuring tape",
+        "paint color swatches",
+        "an empty room before moving in",
+        "new floor tiles"
+      ]
+    },
     "travel.beach": {
       "pt": [
         "ondas na areia da praia",
@@ -631,14 +803,18 @@
         "montanhas com neblina",
         "reflexo das montanhas na água",
         "floresta e montanhas com neblina",
-        "lago calmo cercado de árvores"
+        "lago calmo cercado de árvores",
+        "montanhas cobertas de neve e um chalé",
+        "aurora boreal no céu à noite"
       ],
       "en": [
         "a lake between mountains",
         "misty mountains",
         "mountains reflected in the water",
         "a misty forest and mountains landscape",
-        "a calm lake surrounded by trees"
+        "a calm lake surrounded by trees",
+        "snowy mountains and a cabin",
+        "northern lights in the night sky"
       ]
     },
     "travel.cities": {
@@ -647,14 +823,26 @@
         "telhados de uma cidade ao pôr do sol",
         "rua de uma cidade europeia",
         "cidade vista de cima",
-        "horizonte de uma cidade ao longe"
+        "horizonte de uma cidade ao longe",
+        "templo japonês e cerejeiras em flor",
+        "monumento famoso de uma cidade grande",
+        "rua antiga e estreita com prédios históricos",
+        "casas brancas à beira-mar na Grécia",
+        "arranha-céus no horizonte da cidade",
+        "casas coloridas de uma cidade histórica"
       ],
       "en": [
         "the Eiffel Tower in Paris",
         "city rooftops at sunset",
         "a street in a European city",
         "a city seen from above",
-        "a city skyline in the distance"
+        "a city skyline in the distance",
+        "a Japanese temple and cherry blossoms",
+        "a famous landmark in a big city",
+        "an old narrow street with historic buildings",
+        "white houses by the sea in Greece",
+        "skyscrapers on the city skyline",
+        "colorful houses in a historic town"
       ]
     },
     "travel.adventure": {
@@ -675,64 +863,102 @@
         "a trail on a green mountain"
       ]
     },
+    "travel.abroad": {
+      "pt": [
+        "mala pronta para viajar",
+        "passaporte e cartão de embarque",
+        "viajante com mala no aeroporto",
+        "asa do avião vista da janela",
+        "mapa e câmera para planejar a viagem",
+        "viajante de mochila conhecendo outro país"
+      ],
+      "en": [
+        "a suitcase packed for a trip",
+        "a passport and a boarding pass",
+        "a traveler with luggage at the airport",
+        "an airplane wing seen from the window",
+        "a map and a camera to plan a trip",
+        "a traveler with a backpack exploring another country"
+      ]
+    },
     "personal_growth.discipline": {
       "pt": [
         "caderno e café da manhã",
         "escrever no planner",
-        "rotina matinal organizada"
+        "rotina matinal organizada",
+        "despertador para acordar cedo"
       ],
       "en": [
         "a notebook and breakfast",
         "writing in a planner",
-        "an organized morning routine"
+        "an organized morning routine",
+        "an alarm clock to wake up early"
       ]
     },
     "personal_growth.skills": {
       "pt": [
-        "pintar com aquarela",
-        "paleta de tintas",
-        "aprender a pintar uma tela"
+        "tabuleiro de xadrez",
+        "aprender a costurar na máquina",
+        "marcenaria, trabalhar a madeira",
+        "máquina de escrever, escrever um livro"
       ],
       "en": [
-        "painting with watercolors",
-        "a paint palette",
-        "learning to paint a canvas"
+        "a chess board",
+        "learning to sew on a sewing machine",
+        "woodworking, carving wood by hand",
+        "a typewriter, writing a book"
       ]
     },
     "personal_growth.confidence": {
       "pt": [
         "mulher confiante andando na rua",
-        "caminhar pela cidade com estilo",
-        "mulher segura de si"
+        "mulher elegante e bem vestida",
+        "mulher de cabeça erguida, andando com firmeza"
       ],
       "en": [
         "a confident woman walking down the street",
-        "walking through the city in style",
-        "a self-assured woman"
+        "an elegant, well-dressed woman",
+        "a woman walking tall with her head held high"
       ]
     },
     "leisure.creativity": {
       "pt": [
         "mãos moldando argila no torno",
         "fazer cerâmica",
-        "arte feita à mão"
+        "arte feita à mão",
+        "pintar com aquarela",
+        "paleta de tintas e pincéis",
+        "desenhar num caderno",
+        "crochê e tricô com lã",
+        "desenho a lápis no papel",
+        "bordado à mão no bastidor"
       ],
       "en": [
         "hands shaping clay on a pottery wheel",
         "making pottery",
-        "handmade art"
+        "handmade art",
+        "painting with watercolors",
+        "a paint palette and brushes",
+        "drawing in a sketchbook",
+        "crochet and knitting with yarn",
+        "a pencil sketch on paper",
+        "hand embroidery on a hoop"
       ]
     },
     "leisure.music": {
       "pt": [
         "tocar piano",
-        "violino, violão ou violoncelo",
-        "toca-discos e música"
+        "um violão ou ukulele",
+        "toca-discos e música",
+        "partitura de música",
+        "violino ou violoncelo"
       ],
       "en": [
         "playing the piano",
-        "a violin, guitar or cello",
-        "a record player and music"
+        "an acoustic guitar or a ukulele",
+        "a record player and music",
+        "sheet music",
+        "a violin or a cello"
       ]
     },
     "leisure.friends": {
@@ -773,16 +999,70 @@
         "a woman in a field of yellow flowers"
       ]
     },
+    "leisure.cooking": {
+      "pt": [
+        "sovar massa na mesa com farinha",
+        "bolo caseiro saindo do forno",
+        "picar temperos e legumes na tábua",
+        "panelas no fogão",
+        "fazer macarrão fresco em casa",
+        "pão caseiro"
+      ],
+      "en": [
+        "kneading dough on a floured table",
+        "a homemade cake coming out of the oven",
+        "chopping herbs and vegetables on a cutting board",
+        "pots cooking on the stove",
+        "making fresh pasta at home",
+        "homemade bread"
+      ]
+    },
+    "leisure.dance": {
+      "pt": [
+        "sapatilhas de ponta de balé",
+        "bailarina dançando",
+        "casal em dança de salão",
+        "silhueta de uma pessoa dançando",
+        "aula de dança no estúdio"
+      ],
+      "en": [
+        "ballet pointe shoes",
+        "a ballerina dancing",
+        "a couple ballroom dancing",
+        "the silhouette of a person dancing",
+        "a dance class in a studio"
+      ]
+    },
+    "leisure.photography": {
+      "pt": [
+        "pessoa segurando uma câmera fotográfica",
+        "fotógrafo tirando fotos",
+        "câmera analógica antiga",
+        "fotografar a natureza por hobby"
+      ],
+      "en": [
+        "a person holding a camera",
+        "a photographer taking pictures",
+        "a vintage film camera",
+        "photographing nature as a hobby"
+      ]
+    },
     "studies.languages": {
       "pt": [
         "cartões de vocabulário",
         "livro de inglês aberto",
-        "dicionário e anotações de idioma"
+        "dicionário e anotações de idioma",
+        "globo terrestre na mesa",
+        "fones de ouvido e caderno para a aula de idioma",
+        "letras formando palavras"
       ],
       "en": [
         "vocabulary flashcards",
         "an open English textbook",
-        "a dictionary and language notes"
+        "a dictionary and language notes",
+        "a world globe on a desk",
+        "headphones and a notebook for a language class",
+        "letter tiles forming words"
       ]
     },
     "studies.reading": {
@@ -790,13 +1070,15 @@
         "livro aberto com café",
         "momento de leitura",
         "pilha de livros",
-        "leitor digital na cama"
+        "leitor digital na cama",
+        "ler um livro ao ar livre"
       ],
       "en": [
         "an open book with coffee",
         "a cozy reading moment",
         "a stack of books",
-        "an e-reader on the bed"
+        "an e-reader on the bed",
+        "reading a book outdoors"
       ]
     },
     "studies.course": {
@@ -806,7 +1088,9 @@
         "fazer um curso pelo computador",
         "capelo de formatura e diploma",
         "formanda com beca",
-        "estudar para um curso"
+        "estudar para um curso",
+        "sala de aula com carteiras e lousa",
+        "estudante fazendo anotações do livro"
       ],
       "en": [
         "colorful study notes",
@@ -814,21 +1098,29 @@
         "taking a course on the computer",
         "a graduation cap and diploma",
         "a graduate in an academic gown",
-        "studying for a degree"
+        "studying for a degree",
+        "a classroom with desks and a blackboard",
+        "a student taking notes from a book"
       ]
     },
     "studies.exams": {
       "pt": [
         "mesa de estudo com apostilas para o concurso",
-        "fazer um simulado de prova",
+        "preencher a folha de respostas da prova a lápis",
         "cronômetro na mesa de estudo",
-        "lápis, borracha e folha de prova"
+        "lápis, borracha e folha de prova",
+        "livro de Direito e balança da justiça",
+        "ampulheta ou relógio ao lado dos livros",
+        "grifar o livro com marca-texto"
       ],
       "en": [
         "a study desk with exam prep books",
-        "taking a practice test",
+        "filling in an exam answer sheet with a pencil",
         "a timer on a study desk",
-        "pencils, an eraser and an exam sheet"
+        "pencils, an eraser and an exam sheet",
+        "law books and the scales of justice",
+        "an hourglass or a clock next to books",
+        "highlighting a textbook"
       ]
     }
   }

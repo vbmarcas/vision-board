@@ -158,7 +158,8 @@ struct PriceTexts {
         monthly = store.price(store.monthly)
         #if LUMEA_DEMO
         var percent = store.savingsPercent
-        if model.isDemo && annual == nil {
+        // Na versão de teste aberta pelo ícone, os preços previstos (StoreService.usesTestStore).
+        if annual == nil && (model.isDemo || store.usesTestStore) {
             annual = DemoPrices.annual(model.language)
             annualPerMonth = DemoPrices.annualPerMonth(model.language)
             monthly = DemoPrices.monthly(model.language)
@@ -257,14 +258,11 @@ struct PaywallScreen: View {
     /// Rodada 6b, item 49: os preços da loja ainda carregando, e quantas vezes não vieram.
     @State private var loadingPrices = false
     @State private var priceFailures = 0
+    @State private var showPrivacy = false
 
     private var trial: Bool { model.isDemo || model.subscriptions.isEligibleForTrial }
 
     var body: some View {
-        let prices = PriceTexts(model: model)
-        // Sem preço, nunca um traço: o aviso com "Tentar de novo" e o botão de assinar desligado.
-        let missing = prices.annual == nil || prices.monthly == nil
-        let dash = ""
         ZStack(alignment: .top) {
             Palette.background.ignoresSafeArea()
             if boards.isEmpty {
@@ -275,45 +273,65 @@ struct PaywallScreen: View {
                                             startPoint: .top, endPoint: .bottom))
                     .ignoresSafeArea(edges: .top)
             }
-            VStack(alignment: .leading, spacing: 0) {
-                HStack {
-                    Spacer()
-                    GlassCircleButton(systemImage: "xmark", label: "Fechar", size: 40, action: onClose)
-                }
-                .padding(.top, 6)
-                if !boards.isEmpty {
-                    // Encolhe primeiro quando falta altura (iPhone SE): os preços e os links de baixo não saem da tela.
-                    HStack(spacing: 8) {
-                        ForEach(boards.prefix(3)) { board in
-                            Collage(board: board, gap: 2, cornerRadius: 10)
-                                .aspectRatio(0.62, contentMode: .fit)
-                        }
+            // Cabe inteira na maioria dos iPhones; na tela baixa ou com o texto grande, rola (nada fica cortado).
+            ViewThatFits(in: .vertical) {
+                offer
+                ScrollView(showsIndicators: false) { offer }
+            }
+        }
+        .task {
+            if !model.isDemo && model.subscriptions.products.isEmpty { await loadPrices() }
+        }
+        .sheet(isPresented: $showPrivacy) { PrivacyPolicyView() }
+    }
+
+    /// A oferta, na ordem que a Apple pede: o que entra, por quanto tempo, quanto custa (o valor cobrado é o maior), como renova,
+    /// restaurar, termos e privacidade (3.1.2 e a página de assinaturas da Apple).
+    private var offer: some View {
+        let prices = PriceTexts(model: model)
+        // Sem preço, nunca um traço: o aviso com "Tentar de novo" e o botão de assinar desligado.
+        let missing = prices.annual == nil || prices.monthly == nil
+        let dash = ""
+        return VStack(alignment: .leading, spacing: 0) {
+            HStack {
+                Spacer()
+                GlassCircleButton(systemImage: "xmark", label: "Fechar", size: 40, action: onClose)
+            }
+            .padding(.top, 6)
+            if !boards.isEmpty {
+                // Encolhe primeiro quando falta altura (iPhone SE): os preços e os links de baixo não saem da tela.
+                HStack(spacing: 8) {
+                    ForEach(boards.prefix(3)) { board in
+                        Collage(board: board, gap: 2, cornerRadius: 10)
+                            .aspectRatio(0.62, contentMode: .fit)
                     }
-                    .frame(maxWidth: .infinity)
-                    .frame(minHeight: 64, maxHeight: 130)
-                    .accessibilityElement(children: .ignore)
-                    .accessibilityLabel(Text("Seus murais prontos"))
                 }
-                // Os espaços entre os blocos encolhem na tela baixa (iPhone SE em EN), para os três links de
-                // baixo caberem inteiros com a tela parada (rodada 4f). O texto e o preço não diminuem.
-                Spacer(minLength: 12).frame(maxHeight: 26)
-                // No onboarding (rodada 7b, tela 14), com os murais dela no topo.
-                VStack(alignment: .leading, spacing: 6) {
-                    if boards.isEmpty {
-                        Text("Murais novos todo dia, para todas as suas metas")
-                    } else {
-                        Text("Seus murais já estão prontos")
-                    }
+                .frame(maxWidth: .infinity)
+                .frame(minHeight: 64, maxHeight: 130)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(Text("Seus murais prontos"))
+            }
+            // Os espaços entre os blocos encolhem na tela baixa (iPhone SE em EN), para os três links de
+            // baixo caberem inteiros com a tela parada (rodada 4f). O texto e o preço não diminuem.
+            Spacer(minLength: 12).frame(maxHeight: 26)
+            // No onboarding (rodada 7b, tela 14), com os murais dela no topo.
+            VStack(alignment: .leading, spacing: 6) {
+                if boards.isEmpty {
+                    Text("Murais novos todo dia, para todas as suas metas")
+                } else {
+                    Text("Seus murais já estão prontos")
                 }
-                .font(Typo.serif(29))
-                .foregroundStyle(Palette.ink)
+            }
+            .font(Typo.serif(29))
+            .foregroundStyle(Palette.ink)
+            .fixedSize(horizontal: false, vertical: true)
+            Text("Metas e murais sem limite, áreas misturadas no mesmo mural e a revisão guiada da semana.")
+                .font(Typo.sans(14)).foregroundStyle(Palette.muted).lineSpacing(2)
                 .fixedSize(horizontal: false, vertical: true)
-                if !boards.isEmpty && trial {
-                    Text("Teste grátis por 7 dias.")
-                        .font(Typo.sans(15)).foregroundStyle(Palette.muted)
-                        .padding(.top, 6)
-                }
-                Spacer(minLength: 16).frame(maxHeight: 48)
+                .padding(.top, 8)
+            Spacer(minLength: 14).frame(maxHeight: 34)
+            // As datas do teste só valem para quem vai começar o teste agora: o anual, na primeira vez.
+            if annual && trial {
                 VStack(alignment: .leading, spacing: 12) {
                     timelineRow("sparkle", "Hoje", "Tudo liberado")
                     // A promessa do aviso só aparece quando ele vai ser agendado (TrialReminder, rodada 4e).
@@ -326,58 +344,78 @@ struct PaywallScreen: View {
                         timelineRow("star", "Dia 7", "Cobrança de \(annualPrice). Cancele antes, se quiser")
                     }
                 }
-                Spacer(minLength: 18) // o selo de economia sobe uns 10 pontos acima do cartão
-                if missing {
-                    pricesUnavailable
-                } else {
-                    VStack(spacing: 12) {
-                        planOption(title: "Anual", price: prices.annual ?? dash,
-                                   detail: trial ? "7 dias grátis · \(prices.annualPerMonth ?? dash) por mês"
-                                                 : "\(prices.annualPerMonth ?? dash) por mês",
-                                   selected: annual, tag: savingsTag(prices)) { annual = true }
-                        planOption(title: "Mensal", price: prices.monthly ?? dash, detail: "sem teste grátis",
-                                   selected: !annual, tag: nil) { annual = false }
-                    }
-                }
-                Spacer(minLength: 12)
-                VStack(spacing: 6) {
-                    if let message {
-                        Text(message).font(Typo.sans(12)).foregroundStyle(Palette.muted)
-                            .multilineTextAlignment(.center).frame(maxWidth: .infinity)
-                    }
-                    WideButton(title: !annual ? "Assinar o mensal" : trial ? "Começar 7 dias grátis" : "Assinar o anual",
-                               action: buy)
-                        .disabled(busy || missing)
-                        .opacity(busy || missing ? 0.5 : 1)
-                    if boards.isEmpty {
-                        TextLink(title: "Continuar com o grátis", action: onFree)
-                    } else {
-                        TextLink(title: "Continuar grátis", action: onFree)
-                        Text("O plano grátis tem até 3 metas e 1 mural.")
-                            .font(Typo.sans(11.5)).foregroundStyle(Palette.muted)
-                            .frame(maxWidth: .infinity)
-                            .padding(.top, -8)
-                    }
-                    HStack(spacing: 4) {
-                        Button("Restaurar compras", action: restore)
-                        Text(verbatim: "·")
-                        Link("Termos", destination: StoreConfig.termsURL)
-                        Text(verbatim: "·")
-                        Link("Privacidade", destination: StoreConfig.privacyURL)
-                    }
-                    .font(Typo.sans(11))
-                    .foregroundStyle(Palette.muted)
-                    .tint(Palette.muted)
-                    .frame(maxWidth: .infinity)
-                    .fixedSize(horizontal: false, vertical: true)
-                }
-                .padding(.bottom, 8)
             }
-            .padding(.horizontal, 22)
+            Spacer(minLength: 18) // o selo de economia sobe uns 10 pontos acima do cartão
+            if missing {
+                pricesUnavailable
+            } else {
+                VStack(spacing: 12) {
+                    planOption(title: "Anual", price: prices.annual ?? dash,
+                               detail: trial ? "7 dias grátis · \(prices.annualPerMonth ?? dash) por mês"
+                                             : "\(prices.annualPerMonth ?? dash) por mês",
+                               selected: annual, tag: savingsTag(prices)) { annual = true }
+                    planOption(title: "Mensal", price: prices.monthly ?? dash, detail: "sem teste grátis",
+                               selected: !annual, tag: nil) { annual = false }
+                }
+            }
+            Spacer(minLength: 12)
+            VStack(spacing: 6) {
+                if let message {
+                    Text(message).font(Typo.sans(12)).foregroundStyle(Palette.muted)
+                        .multilineTextAlignment(.center).frame(maxWidth: .infinity)
+                }
+                #if DEBUG || PERSONAL
+                if model.subscriptions.usesTestStore && !model.isDemo {
+                    Text("Versão de teste: a compra é de mentira e nada é cobrado.")
+                        .font(Typo.sans(12, .medium)).foregroundStyle(Palette.accent)
+                        .multilineTextAlignment(.center).frame(maxWidth: .infinity)
+                }
+                #endif
+                WideButton(title: !annual ? "Assinar o mensal" : trial ? "Começar 7 dias grátis" : "Assinar o anual",
+                           action: buy)
+                    .disabled(busy || missing)
+                    .opacity(busy || missing ? 0.5 : 1)
+                    .accessibilityIdentifier("assinatura.assinar")
+                if !missing {
+                    renewal(prices)
+                        .font(Typo.sans(11.5)).foregroundStyle(Palette.muted)
+                        .multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .frame(maxWidth: .infinity)
+                }
+                if boards.isEmpty {
+                    TextLink(title: "Continuar com o grátis", action: onFree)
+                } else {
+                    TextLink(title: "Continuar grátis", action: onFree)
+                    Text("O plano grátis tem até 3 metas e 1 mural.")
+                        .font(Typo.sans(11.5)).foregroundStyle(Palette.muted)
+                        .frame(maxWidth: .infinity)
+                        .padding(.top, -8)
+                }
+                HStack(spacing: 4) {
+                    Button("Restaurar compras", action: restore)
+                    Text(verbatim: "·")
+                    Link("Termos", destination: StoreConfig.termsURL)
+                    Text(verbatim: "·")
+                    Button("Privacidade") { showPrivacy = true }
+                }
+                .font(Typo.sans(11))
+                .foregroundStyle(Palette.muted)
+                .tint(Palette.muted)
+                .frame(maxWidth: .infinity)
+                .fixedSize(horizontal: false, vertical: true)
+            }
+            .padding(.bottom, 8)
         }
-        .task {
-            if !model.isDemo && model.subscriptions.products.isEmpty { await loadPrices() }
-        }
+        .padding(.horizontal, 22)
+    }
+
+    /// O que vai ser cobrado, de quanto em quanto tempo e até quando, logo embaixo do botão.
+    private func renewal(_ prices: PriceTexts) -> Text {
+        let yearly = prices.annual ?? "", monthly = prices.monthly ?? ""
+        if !annual { return Text("\(monthly) por mês. Renova sozinha até você cancelar.") }
+        if trial { return Text("7 dias grátis; depois, \(yearly) por ano. Renova sozinha até você cancelar.") }
+        return Text("\(yearly) por ano. Renova sozinha até você cancelar.")
     }
 
     /// Os preços que não vieram da loja: o aviso, "Tentar de novo" e, se continuar falhando, o apoio.
@@ -418,6 +456,17 @@ struct PaywallScreen: View {
     private func buy() {
         if model.isDemo || rehearsal { onStartTrial(); return }
         guard !busy else { return }
+        #if DEBUG || PERSONAL
+        if model.subscriptions.usesTestStore {
+            busy = true
+            Task {
+                await model.subscriptions.buyForTesting(annual: annual)
+                busy = false
+                onStartTrial()
+            }
+            return
+        }
+        #endif
         guard let product = annual ? model.subscriptions.annual : model.subscriptions.monthly else {
             message = "Não deu para falar com a App Store agora. Tente de novo em instantes."
             return

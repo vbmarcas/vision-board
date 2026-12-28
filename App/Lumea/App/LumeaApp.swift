@@ -14,7 +14,7 @@ struct LumeaApp: App {
             RootView()
                 .environment(model)
                 // Miniaturas das fotos do pacote e da pessoa nos murais (rodada 5a).
-                .environment(\.photoImage, { PhotoLibrary.image($0, maxPixel: $1) })
+                .environment(\.photoImage, Self.photoReader(model.photosTick))
                 .onOpenURL { model.open($0) }
                 .task {
                     NotificationRouter.shared.onTab = { model.requestedTab = $0 }
@@ -29,6 +29,7 @@ struct LumeaApp: App {
                         task.begin()
                         Task {
                             await model.mirrorLockAlbum()
+                            await model.account.flush() // o que mudou agora vai para a conta, se houver uma
                             task.end()
                         }
                         return
@@ -36,6 +37,15 @@ struct LumeaApp: App {
                     guard phase == .active else { return }
                     Task { await model.becameActive() }
                 }
+        }
+    }
+
+    /// Quem lê as fotos dos murais. `tick` sobe quando chegam fotos pela conta: guardado no leitor, faz dele outro leitor, e
+    /// as telas desenham de novo as que estavam sem imagem.
+    private static func photoReader(_ tick: Int) -> PhotoImageProvider {
+        return { id, maxPixel in
+            _ = tick
+            return PhotoLibrary.image(id, maxPixel: maxPixel)
         }
     }
 }

@@ -64,6 +64,11 @@ enum Formats {
         formatter("dMMMM", language).string(from: date(day))
     }
 
+    /// "23 de dezembro de 2026" / "December 23, 2026".
+    static func fullDate(_ day: DayKey, _ language: AILanguage) -> String {
+        formatter("dMMMMyyyy", language).string(from: date(day))
+    }
+
     /// "02/12" / "12/02".
     static func dayMonth(_ day: DayKey, _ language: AILanguage) -> String {
         formatter("ddMM", language).string(from: date(day))
@@ -92,6 +97,16 @@ enum Formats {
         let f = DateFormatter()
         f.locale = locale(language)
         f.dateFormat = language == .ptBR ? "H:mm" : "h:mm a"
+        return f.string(from: date)
+    }
+
+    /// "hoje 14:32" / "23 de dez. de 2026 14:32", no idioma do app (a última vez que a conta foi guardada).
+    static func moment(_ date: Date, _ language: AILanguage) -> String {
+        let f = DateFormatter()
+        f.locale = locale(language)
+        f.dateStyle = .medium
+        f.timeStyle = .short
+        f.doesRelativeDateFormatting = true
         return f.string(from: date)
     }
 

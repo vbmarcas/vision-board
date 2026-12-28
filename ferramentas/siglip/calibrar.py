@@ -1,4 +1,4 @@
-"""Calcula os vetores das frases, calibra os limites nas 252 fotos do pacote e grava:
+"""Calcula os vetores das frases, calibra os limites nas fotos do pacote e grava:
 
 - App/Lumea/Resources/Classificador/areas_siglip.json (vetores das frases + regra + limites, para o app);
 - ferramentas/siglip/referencia.json (5 fotos, vetores de PyTorch, para conferir o Core ML no Mac).
@@ -7,7 +7,11 @@ Uso (Windows, na raiz do repositório):
     .tmp\\siglip\\Scripts\\python.exe ferramentas\\siglip\\calibrar.py [--modelo ID] [--so-testar]
 
 Separação: em cada subtema, 1 foto em cada 3 (a 3ª, a 6ª...) fica de reserva e só entra na nota final.
-As escolhas (idioma das frases, prefixo, regra de nota, limite e folga) usam só as outras 2/3.
+As escolhas (idioma das frases, prefixo, limite e folga) usam só as outras 2/3. A regra é sempre "top3", a
+única que o app lê (AreaVectors, no Swift); as outras saem na tabela só para comparar.
+
+Cortes: "antigas" são as 252 fotos do piloto (têm numeroNoPiloto no manifest); "novas", as que entraram depois
+(rodada 8b). Um quarto das novas é foto de cidade, que é fácil: olhe também a tabela por subtema.
 """
 from __future__ import annotations
 
@@ -21,12 +25,15 @@ import numpy as np
 
 from pathlib import Path
 
-from comum import (AREAS, MODELO_PADRAO, PASTA, RAIZ, SAIDA_APP, TAMANHO, ajustes_do_gabarito, carregar,
-                   frases, gabarito as gabarito_de, manifesto, notas_por_regra, normalizar, vetores_de_textos, vetores_do_pacote)
+from comum import (AREAS, MODELO_PADRAO, PASTA, RAIZ, SAIDA_APP, TAMANHO, ModeloSobDemanda, ajustes_do_gabarito, conferir_gabarito,
+                   frases, gabarito as gabarito_de, notas_do_app, notas_por_regra, normalizar, subtemas_do_app,
+                   vetores_do_pacote)
 
 META_CERTAS = 0.85
 META_SEM_AREA = 0.10
 PREFIXO = {"pt": "uma foto de ", "en": "a photo of "}
+# O que o app sabe ler. Gravar outra regra faria o AreaVectors recusar o arquivo e o motor seguir sem o SigLIP.
+REGRAS_DO_APP = ("top3",)
 REGRAS = {
     "media": "maior cosseno entre a foto e a média das frases de cada grupo (geral da área e cada subtema)",
     "frase": "maior cosseno entre a foto e uma frase da área",
@@ -80,6 +87,66 @@ def medir(pred: np.ndarray, gabarito: np.ndarray) -> dict:
         "semArea": round(float(1 - com_area.mean()), 4),
         "certasDasComArea": round(float(certas / max(1, com_area.sum())), 4),
     }
+
+
+def cortes(itens: list[dict]) -> dict[str, np.ndarray]:
+    """Todas as fotos, as 252 antigas (do piloto) e as novas."""
+    velha = np.array([x.get("numeroNoPiloto") is not None for x in itens])
+    return {"todas": np.ones(len(itens), dtype=bool), "antigas": velha, "novas": ~velha}
+
+
+def medir_cortes(itens: list[dict], pred: np.ndarray, gabarito: np.ndarray, reserva: np.ndarray) -> dict:
+    """A nota de cada corte, com todas as fotos dele e só com as da reserva."""
+    saida = {}
+    for nome, sel in cortes(itens).items():
+        saida[nome] = medir(pred[sel], gabarito[sel])
+        saida["reserva" + ("" if nome == "todas" else nome.capitalize())] = medir(pred[sel & reserva], gabarito[sel & reserva])
+    return saida
+
+
+def linha_da_nota(nome: str, r: dict) -> str:
+    sem = round(r["semArea"] * r["fotos"])
+    return (f'  {nome:22} {r["certas"]:3}/{r["fotos"]:<3} certas ({r["certasDoTotal"]:.1%}) · '
+            f'{r["fotos"] - r["certas"] - sem:2} em área errada · {sem:2} sem área ({r["semArea"]:.1%})')
+
+
+def imprimir_cortes(c: dict) -> None:
+    print("Nota por corte:")
+    for nome, texto in (("todas", "todas"), ("antigas", "antigas (piloto)"), ("novas", "novas"), ("reserva", "reserva, todas"),
+                        ("reservaAntigas", "reserva, antigas"), ("reservaNovas", "reserva, novas")):
+        print(linha_da_nota(texto, c[nome]))
+
+
+def subtemas_previstos(img: np.ndarray, pred: np.ndarray, lista: list[dict], vet: np.ndarray) -> list[str | None]:
+    """O subtema que o app daria: o da frase de maior cosseno, entre as frases da área prevista que têm subtema."""
+    da_area = {a: [k for k, x in enumerate(lista) if x["area"] == a and x["subtema"]] for a in AREAS}
+    saida = []
+    for i, p in enumerate(pred):
+        ks = da_area[AREAS[p]] if p >= 0 else []
+        saida.append(lista[ks[int(np.argmax(vet[ks] @ img[i]))]]["subtema"] if ks else None)
+    return saida
+
+
+def por_subtema(itens: list[dict], pred: np.ndarray, gabarito: np.ndarray, previstos: list[str | None]) -> dict[str, dict]:
+    """Por subtema (o que o app usa): fotos, quantas na área certa, sem área e no subtema certo. "novo" = só tem fotos da 8b."""
+    velha = cortes(itens)["antigas"]
+    grupos = defaultdict(list)
+    for i, s in enumerate(subtemas_do_app(itens)):
+        grupos[s].append(i)
+    return {s: {"fotos": len(ks), "areaCerta": sum(bool(pred[i] == gabarito[i]) for i in ks),
+                "semArea": sum(bool(pred[i] < 0) for i in ks), "subtemaCerto": sum(previstos[i] == s for i in ks),
+                "novo": not any(velha[i] for i in ks)}
+            for s, ks in sorted(grupos.items())}
+
+
+def imprimir_subtemas(tabela: dict[str, dict]) -> None:
+    for titulo, novo in (("Subtemas novos", True), ("Subtemas antigos", False)):
+        print(f"\n{titulo}: área certa · sem área · subtema certo")
+        for s, r in tabela.items():
+            if r["novo"] == novo:
+                print(f'  {s:28} {r["areaCerta"]:2}/{r["fotos"]:<3} ({r["areaCerta"] / r["fotos"]:4.0%}) · {r["semArea"]:2} · {r["subtemaCerto"]:2}/{r["fotos"]}')
+    media = np.mean([r["areaCerta"] / r["fotos"] for r in tabela.values()])
+    print(f"  média por subtema (cada um pesa igual): {media:.1%}")
 
 
 def calibrar(notas: np.ndarray, gabarito: np.ndarray) -> tuple[float, float, dict]:
@@ -160,17 +227,20 @@ def main() -> None:
     ap.add_argument("--antes", type=Path, help="só mede um areas_siglip.json já gravado, com o gabarito novo")
     args = ap.parse_args()
 
-    m, p = carregar(args.modelo)
+    m = ModeloSobDemanda(args.modelo)
+    conferir_gabarito()
     itens, img = vetores_do_pacote(m, args.modelo)
     gabarito = np.array([AREAS.index(a) for a in gabarito_de(itens)])
     reserva = separar(itens)
     cal = ~reserva
     if args.antes:
-        from comum import notas_do_app
         cfg = json.loads(args.antes.read_text(encoding="utf-8"))
         pred = decidir(notas_do_app(img, cfg), cfg["limites"]["nota"], cfg["limites"]["folga"])
         print(f"ANTES ({args.antes.name}), gabarito novo:")
-        print(f"  calibração {medir(pred[cal], gabarito[cal])}\n  reserva {medir(pred[reserva], gabarito[reserva])}")
+        imprimir_cortes(medir_cortes(itens, pred, gabarito, reserva))
+        vet = np.array([x["vetor"] for x in cfg["frases"]], dtype=np.float32)
+        imprimir_subtemas(por_subtema(itens, pred, gabarito, subtemas_previstos(img, pred, cfg["frases"], vet)))
+        print()
         print(f"  paisagens da calibração em Viagens: {paisagens(itens, pred, cal)}")
         print(f"  paisagens da reserva em Viagens: {paisagens(itens, pred, reserva)}")
         print(f"  pior par (todas): {pior_par(pred, gabarito)}")
@@ -179,12 +249,12 @@ def main() -> None:
     f = frases()
     print(f"Modelo {args.modelo}: {len(itens)} fotos, {cal.sum()} para calibrar e {reserva.sum()} de reserva.\n")
 
-    # 1. Escolha do idioma das frases, do prefixo e da regra, só na calibração.
+    # 1. Escolha do idioma das frases e do prefixo, só na calibração (e só entre as regras que o app lê).
     resultados = []
     candidatos = {}
     for idiomas, prefixo in product((("pt",), ("en",), ("pt", "en")), (False, True)):
         lista = lista_de_frases(f, idiomas, prefixo)
-        vet = vetores_de_textos(m, p, [x["texto"] for x in lista])
+        vet = m.textos([x["texto"] for x in lista])
         candidatos[(idiomas, prefixo)] = (lista, vet)
         for regra in REGRAS:
             if regra == "media":
@@ -193,8 +263,9 @@ def main() -> None:
                 notas = notas_por_regra(img, vet, [x["area"] for x in lista], regra)
             limite, folga, r = calibrar(notas[cal], gabarito[cal])
             topo1 = float((notas[cal].argmax(1) == gabarito[cal]).mean())
-            resultados.append((r["certasDoTotal"], r["certasDasComArea"], len(idiomas), prefixo,
-                               idiomas, regra, limite, folga, r))
+            if regra in REGRAS_DO_APP:
+                resultados.append((r["certasDoTotal"], r["certasDasComArea"], len(idiomas), prefixo,
+                                   idiomas, regra, limite, folga, r))
             print(f"frases {'+'.join(idiomas):6} prefixo {'sim' if prefixo else 'não'} regra {regra:5} "
                   f"1ª área certa {topo1:.1%} · limite {limite:.4f} folga {folga:.4f} → certas {r['certasDoTotal']:.1%}, "
                   f"sem área {r['semArea']:.1%}")
@@ -209,27 +280,23 @@ def main() -> None:
     notas = (notas_media(img, lista, vet) if regra == "media"
              else notas_por_regra(img, vet, [x["area"] for x in lista], regra))
     pred = decidir(notas, limite, folga)
-    rres = medir(pred[reserva], gabarito[reserva])
-    rtudo = medir(pred, gabarito)
-    print(f"\nCalibração (2/3): {rcal}\nReserva (1/3, nota final): {rres}\nTodas as 252: {rtudo}\n")
-    print("Matriz de confusão, reserva (1/3):")
+    notas_dos_cortes = medir_cortes(itens, pred, gabarito, reserva)
+    print(f"\nCalibração (2/3): {rcal}\n")
+    imprimir_cortes(notas_dos_cortes)
+    print("\nMatriz de confusão, reserva (1/3):")
     print(matriz(pred[reserva], gabarito[reserva]))
-    print("\nMatriz de confusão, todas as 252:")
+    print(f"\nMatriz de confusão, todas as {len(itens)}:")
     print(matriz(pred, gabarito))
     print(f"\nPior par, reserva: {pior_par(pred[reserva], gabarito[reserva])} · todas: {pior_par(pred, gabarito)}")
     print(f"Paisagens da calibração em Viagens: {paisagens(itens, pred, cal)}")
     print(f"Paisagens da reserva em Viagens: {paisagens(itens, pred, reserva)}")
 
-    # Subtema: o subtema da frase de maior cosseno, entre as frases de subtema da área prevista.
-    acertos_sub, total_sub = 0, 0
-    for i, x in enumerate(itens):
-        if pred[i] != gabarito[i] or gabarito[i] != AREAS.index(x["area"]):
-            continue  # subtema só conta onde a área do manifest vale
-        ks = [k for k, fr in enumerate(lista) if fr["area"] == AREAS[pred[i]] and fr["subtema"]]
-        melhor = lista[ks[int(np.argmax(vet[ks] @ img[i]))]]["subtema"]
-        total_sub += 1
-        acertos_sub += melhor == f'{x["area"]}.{x["subtema"]}'
-    print(f"\nSubtema certo nas fotos com área certa: {acertos_sub}/{total_sub} ({acertos_sub / max(1, total_sub):.1%})")
+    previstos = subtemas_previstos(img, pred, lista, vet)
+    subtemas = por_subtema(itens, pred, gabarito, previstos)
+    imprimir_subtemas(subtemas)
+    certos = sum(s == p for i, (s, p) in enumerate(zip(subtemas_do_app(itens), previstos)) if pred[i] == gabarito[i])
+    print(f"\nSubtema certo nas fotos com área certa: {certos}/{notas_dos_cortes['todas']['certas']} "
+          f"({certos / max(1, notas_dos_cortes['todas']['certas']):.1%})")
 
     erradas = [(x["id"], "→", AREAS[pred[i]] if pred[i] >= 0 else "sem área", f"(certo: {AREAS[gabarito[i]]})",
                 "reserva" if reserva[i] else "")
@@ -262,7 +329,8 @@ def main() -> None:
             "cosseno": "produto escalar: o vetor da foto e o das frases já têm norma 1",
         },
         "limites": {"nota": limite, "folga": folga},
-        "calibracao": {"calibracao": rcal, "reserva": rres, "todas": rtudo},
+        "calibracao": {"calibracao": rcal, **notas_dos_cortes,
+                       "subtemasNovos": {s: {k: v for k, v in r.items() if k != "novo"} for s, r in subtemas.items() if r["novo"]}},
         "frases": [{"area": x["area"], "subtema": x["subtema"], "texto": x["texto"], "vetor": arred(vet[k])}
                    for k, x in enumerate(lista)],
     }

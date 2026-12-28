@@ -24,6 +24,12 @@ final class StoreService {
     private(set) var willAutoRenew: Bool?
     private(set) var isEligibleForTrial = true
     private(set) var loadFailed = false
+    /// O plano que ela tem agora (`StoreConfig.annualID` ou `monthlyID`).
+    private(set) var activeProductID: String?
+    /// A Apple tentou cobrar e não conseguiu: a tela da assinatura mostra o caminho para arrumar o pagamento.
+    private(set) var paymentProblem = false
+    /// A compra atual, para "Pedir reembolso".
+    private(set) var transactionID: StoreKit.Transaction.ID?
 
     /// Avisado sempre que o status muda (o AppModel guarda o último conhecido).
     var onChange: ((LumeaCore.SubscriptionStatus) -> Void)?
@@ -61,6 +67,12 @@ final class StoreService {
 
     /// Lê o direito atual. Só transações verificadas pela Apple, dos produtos do Lumea, sem reembolso.
     func refresh() async {
+        #if DEBUG || PERSONAL
+        if let test = testSubscription {
+            apply(test)
+            return
+        }
+        #endif
         var best: (status: LumeaCore.SubscriptionStatus, transaction: Transaction)?
         for await result in Transaction.currentEntitlements {
             guard case .verified(let transaction) = result,
@@ -76,11 +88,16 @@ final class StoreService {
         status = newStatus
         expiration = best?.transaction.expirationDate
         trialStart = newStatus == .trial ? best?.transaction.purchaseDate : nil
+        activeProductID = best?.transaction.productID
+        transactionID = best?.transaction.id
         willAutoRenew = nil
         if let transaction = best?.transaction, let subscription = await transaction.subscriptionStatus,
            case .verified(let renewal) = subscription.renewalInfo {
             willAutoRenew = renewal.willAutoRenew
         }
+        // Tolerância (o acesso continua) ou nova tentativa (o acesso parou): nos dois, a cobrança falhou.
+        let states = ((try? await annual?.subscription?.status) ?? []).map(\.state)
+        paymentProblem = states.contains(.inGracePeriod) || states.contains(.inBillingRetryPeriod)
         if let annual {
             isEligibleForTrial = await annual.subscription?.isEligibleForIntroOffer ?? false
         }
@@ -116,9 +133,61 @@ final class StoreService {
 
     /// "Restaurar compras": pede à Apple as compras desta conta e lê o direito de novo.
     func restore() async {
+        #if DEBUG || PERSONAL
+        if usesTestStore { return await refresh() } // sem produtos na loja, a Apple só pediria a senha à toa
+        #endif
         try? await AppStore.sync()
         await refresh()
     }
+
+    #if DEBUG || PERSONAL
+    // MARK: - Loja de teste (só nas versões de teste; no envio à Apple este código nem existe)
+
+    /// Aberto pelo ícone, sem o Xcode, o iPhone não acha os produtos (eles ainda não existem na App Store). Para dar para testar
+    /// tudo mesmo assim, a versão de teste mostra os preços previstos e faz uma compra de mentira.
+    var usesTestStore: Bool { testSubscription != nil || (loadFailed && products.isEmpty) }
+
+    private static let testKey = "lumea.teste.assinatura"
+    private static let testDateKey = "lumea.teste.assinatura.dia"
+
+    /// O estado escolhido em Você → Ferramentas de teste. `nil`: vale a loja.
+    var testSubscription: TestSubscription? {
+        UserDefaults.standard.string(forKey: Self.testKey).flatMap(TestSubscription.init(rawValue:))
+    }
+
+    /// O botão de assinar, na loja de teste: o anual começa pelo teste grátis, como na loja de verdade.
+    func buyForTesting(annual: Bool) async {
+        await setTestSubscription(!annual ? .month : isEligibleForTrial ? .trial : .year)
+    }
+
+    func setTestSubscription(_ test: TestSubscription?) async {
+        let defaults = UserDefaults.standard
+        defaults.set(test?.rawValue, forKey: Self.testKey)
+        defaults.set(Date(), forKey: Self.testDateKey)
+        if test == nil { await loadProducts() }
+        await refresh()
+    }
+
+    private func apply(_ test: TestSubscription) {
+        let chosen = UserDefaults.standard.object(forKey: Self.testDateKey) as? Date ?? Date()
+        func days(_ n: Int, from date: Date) -> Date { Calendar.current.date(byAdding: .day, value: n, to: date) ?? date }
+        let start = days(-test.daysAgo, from: chosen)
+        status = test.status
+        activeProductID = test.status == .free ? nil : test == .month ? StoreConfig.monthlyID : StoreConfig.annualID
+        trialStart = test.status == .trial ? start : nil
+        expiration = switch test {
+        case .free: nil
+        case .trial, .trialDay5: days(TrialReminder.trialDays, from: start)
+        case .month: days(30, from: start)
+        default: days(365, from: start)
+        }
+        willAutoRenew = test.status == .free ? nil : test != .ending
+        paymentProblem = test == .paymentProblem
+        transactionID = nil
+        isEligibleForTrial = test.status == .free
+        onChange?(test.status)
+    }
+    #endif
 
     // MARK: - Textos de preço (sempre da loja)
 
@@ -139,3 +208,29 @@ final class StoreService {
         return SubscriptionSavings.percent(annual: annual.price, monthly: monthly.price)
     }
 }
+
+#if DEBUG || PERSONAL
+/// As situações de assinatura que dá para experimentar sem pagar (Você → Ferramentas de teste).
+enum TestSubscription: String, CaseIterable, Identifiable {
+    case free, trial, trialDay5, year, month, ending, paymentProblem
+
+    var id: String { rawValue }
+
+    var status: LumeaCore.SubscriptionStatus {
+        switch self {
+        case .free: .free
+        case .trial, .trialDay5: .trial
+        default: .paid
+        }
+    }
+
+    /// Há quantos dias a assinatura de mentira começou.
+    var daysAgo: Int {
+        switch self {
+        case .trialDay5: 4
+        case .year, .month, .ending, .paymentProblem: 10
+        default: 0
+        }
+    }
+}
+#endif

@@ -2,7 +2,9 @@
 
 Redator, 12/12/2026. **PROVISÓRIA até a Vanessa aprovar.** Onde entra: linha "Privacidade" em `App/Lumea/Screens/You.swift` (fonte 12, ao lado do ícone, no iPhone SE cabem uns 70 caracteres em 2 linhas).
 
-## O que o código faz hoje (conferido em 12/12/2026)
+> **28/12/2026 (rodada 9):** as duas versões estão no app. A aba Você mostra a A sem conta e a B com a conta ligada.
+
+## O que o código fazia em 12/12/2026
 
 | Fato | Onde está no código |
 |---|---|

@@ -2,6 +2,19 @@
 
 Redator, 12/12/2026. **Para o Auditor conferir.** Cada resposta tem o motivo tirado do código lido hoje. Se o código mudar, a tabela muda.
 
+## O que mudou na rodada 9 (28/12/2026, decisão 55): a conta opcional
+
+A resposta continua **"Dados não coletados"**. O motivo, com a conta ligada:
+
+| Dado | Para onde vai | Por que não é "coletado" |
+|---|---|---|
+| Metas, planos, marcações, murais e escolhas | iCloud da própria pessoa (`CloudKitAccount.swift`, `privateCloudDatabase`, zona `Lumea`) | O banco privado do CloudKit só abre com a conta dela. Nós não temos acesso, e não há servidor nosso |
+| Cópias das fotos (até 1600 px, sem localização) | O mesmo lugar, e só com "Guardar também as minhas fotos" ligado | Idem |
+| Código da pessoa no "Iniciar Sessão com a Apple" | Só o iPhone dela (`Application Support/Conta/conta.json`) | O app não pede nome nem e-mail (`requestedScopes = []`) e não manda esse código a ninguém |
+
+- **Se um dia houver servidor nosso** (por exemplo, para revogar o login da Apple), esta tabela muda antes.
+- Os pontos 2 e 4 da seção 4 abaixo são de antes da conta: o banco do app segue só no iPhone, e quem usa o iCloud é o `CloudKitAccount`.
+
 ## Resposta de fato: **"Dados não coletados" (Data Not Collected)**
 
 Pela definição da Apple, "coletar" é enviar dados para fora do aparelho de um jeito que o desenvolvedor ou parceiros possam acessar. Nada do app faz isso.
@@ -19,7 +32,7 @@ Respondendo "Não", o resto da seção de tipos de dados fica fechado. Mesmo ass
 
 | Tipo da Apple | Coletado? | Motivo |
 |---|---|---|
-| Informações de contato (nome, e-mail, telefone, endereço) | Não | O app não tem cadastro nem campo para isso. |
+| Informações de contato (nome, e-mail, telefone, endereço) | Não | A conta é opcional, usa o login da Apple e não pede nome nem e-mail. |
 | Informações de saúde e condicionamento | Não | Existem metas de saúde, mas o texto delas fica no aparelho. Sem HealthKit. |
 | Informações financeiras (compra, cartão) | Não | A compra é da Apple (StoreKit). O app só lê se há assinatura ativa (`Transaction.currentEntitlements`). |
 | Localização | Não | Sem Core Location. Lugares das metas são só texto. |
@@ -28,7 +41,7 @@ Respondendo "Não", o resto da seção de tipos de dados fica fechado. Mesmo ass
 | Conteúdo do usuário: fotos ou vídeos | Não | O app grava os murais num álbum "Lumea" **dentro do aparelho**. Também guarda, dentro do app e no aparelho, uma **cópia reduzida (até 1600 px, sem localização nem outros metadados)** das fotos que a pessoa escolhe no seletor do iPhone (`PhotosPicker`), ou das fotos de um **álbum que a pessoa escolhe** para importar (lido com o acesso às fotos que ela autoriza; o app só lê esse álbum), com a proteção de arquivo do iPhone. Nada é enviado: o app não tem rede para isso e o tipo de dado só é "coletado" se sair do aparelho. A pessoa apaga em Você → Suas fotos, ou apagando o app. |
 | Conteúdo do usuário: áudio, mensagens, outro | Não | A 1.0 não grava nem reproduz áudio, e o Info.plist não pede microfone (decisão 46). |
 | Histórico de navegação e de pesquisa | Não | Sem navegador nem busca. |
-| Identificadores (ID de usuário, ID do aparelho) | Não | Sem conta, sem IDFA, sem ID próprio enviado. |
+| Identificadores (ID de usuário, ID do aparelho) | Não | O código do login da Apple fica só no iPhone. Sem IDFA, sem ID próprio enviado. |
 | Dados de compra | Não | A Apple guarda; o app não recebe o histórico para si. |
 | Dados de uso (interações, anúncios) | Não | Sem medição, sem anúncios, sem SDK de terceiros (só Apple e o próprio Core). |
 | Dados de diagnóstico (falhas, desempenho) | Não | Sem relatório de falhas próprio. Os relatórios da Apple (TestFlight/Xcode) são dela e só chegam se a pessoa os compartilha. |

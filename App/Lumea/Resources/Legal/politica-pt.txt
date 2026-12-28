@@ -1,0 +1,70 @@
+# Política de privacidade do {{app}}
+
+Última atualização: {{data}}
+
+## Em resumo
+
+O {{app}} funciona sem cadastro. O que você escreve e as fotos que você escolhe ficam no seu iPhone. Se você criar uma conta, uma cópia fica também no seu iCloud, e só você acessa. Nós não temos servidor e não recebemos nada disso.
+
+## Quem somos
+
+O {{app}} é oferecido por {{responsavel}}, responsável por esta política (o controlador, nos termos da Lei Geral de Proteção de Dados, a LGPD). Para falar sobre privacidade: {{email}}.
+
+## O que fica no seu iPhone
+
+- Suas metas, os passos, o que você marca a cada dia, seus murais e suas escolhas no app. Uma cópia fica numa pasta do próprio aparelho, para os widgets conseguirem mostrar.
+- Uma cópia menor de cada foto que você escolhe, sem a localização nem os outros dados do arquivo original. O app descobre o assunto de cada foto no próprio aparelho, sem internet.
+- Se você usa o backup do iPhone, ele pode incluir esses dados. Quem controla o backup é você, nos Ajustes.
+
+## A conta, que é opcional
+
+- Você entra com a sua conta da Apple. O app não pede nome, e-mail nem senha. A Apple entrega ao app só um código que identifica você nele, e esse código fica no seu iPhone.
+- Com a conta, suas metas, seus murais, suas escolhas e as cópias das fotos vão para a área particular do seu iCloud. Nós não temos como abrir essa área. Os dados usam o espaço do seu iCloud e seguem a política de privacidade da Apple.
+- Em Você, Sua conta, dá para guardar só as metas e os murais, sem as fotos.
+- No mesmo lugar, você pode sair da conta ou apagar a conta quando quiser. Apagar a conta apaga do seu iCloud tudo o que o app guardou.
+
+## Fotos
+
+- O app só usa as fotos e o álbum que você escolhe. Para mostrar a lista dos seus álbuns e para criar o álbum {{app}}, que troca os murais na tela de bloqueio, ele pede acesso às fotos. Você pode negar ou retirar o acesso nos Ajustes, e o app continua funcionando.
+- Quando você importa um álbum, ele fica ligado: as fotos novas que você puser nele entram quando você abre o app, até você desligar.
+- O app nunca muda nem apaga as fotos originais da sua galeria.
+
+## Compras
+
+A assinatura é vendida e cobrada pela Apple. O app não vê seu cartão, seu e-mail nem seus dados de pagamento. Ele só pergunta à Apple se a sua assinatura está ativa.
+
+## Lembretes
+
+Os lembretes são agendados no próprio iPhone e não passam por nenhum servidor. Você pode desligar quando quiser.
+
+## O que não fazemos
+
+- Não coletamos, não vendemos e não compartilhamos seus dados.
+- Não usamos anúncios, rastreamento nem ferramentas de medição de outras empresas.
+- Não enviamos o que você escreve, nem suas fotos, para inteligência artificial na internet.
+
+## O que a Apple pode nos mostrar
+
+A Apple nos dá números gerais do app, como downloads e falhas, de quem aceitou compartilhar isso nos Ajustes do iPhone. Esses números não dizem quem é você.
+
+## Se você escrever para nós
+
+Usamos seu e-mail e sua mensagem só para responder, e guardamos a conversa pelo tempo necessário para resolver o assunto.
+
+## Por quanto tempo, e como apagar
+
+- No iPhone, os dados ficam enquanto o app estiver instalado. Para apagar tudo, desinstale o app.
+- No iCloud, ficam até você apagar a conta, em Você, Sua conta, Apagar conta.
+- O álbum {{app}}, no app Fotos, não sai junto: apague o álbum no Fotos. Backups antigos do iPhone seguem as regras da Apple.
+
+## Seus direitos
+
+A LGPD garante a você confirmar se há tratamento dos seus dados, acessar, corrigir, levar para outro serviço e apagar, entre outros direitos. Como nós não temos os seus dados, não há cópia deles conosco: tudo está no seu iPhone e, se você criou uma conta, no seu iCloud. Se ficar qualquer dúvida, escreva para {{email}}. Você também pode procurar a Autoridade Nacional de Proteção de Dados (ANPD).
+
+## Crianças e adolescentes
+
+O {{app}} foi feito para adultos e não coleta dados de ninguém, de nenhuma idade.
+
+## Mudanças
+
+Se o modo como o app trata os dados mudar, esta política muda antes, com a data nova no topo.

@@ -72,6 +72,21 @@ enum AlbumLibrary {
     static func cover(albumID: String, side: CGFloat) async -> UIImage? {
         guard let collection = collection(albumID),
               let asset = PHAsset.fetchAssets(in: collection, options: imagesOnly).lastObject else { return nil }
+        return await thumbnail(asset, side: side)
+    }
+
+    /// As fotos mais novas do álbum, pequenas, sem copiar nada para o app (o modo ensaio do início).
+    static func previews(albumID: String, limit: Int, side: CGFloat) async -> [UIImage] {
+        guard let collection = collection(albumID) else { return [] }
+        let all = PHAsset.fetchAssets(in: collection, options: imagesOnly)
+        var result: [UIImage] = []
+        for index in stride(from: all.count - 1, through: max(0, all.count - limit), by: -1) {
+            if let image = await thumbnail(all.object(at: index), side: side) { result.append(image) }
+        }
+        return result
+    }
+
+    private static func thumbnail(_ asset: PHAsset, side: CGFloat) async -> UIImage? {
         let options = PHImageRequestOptions()
         options.deliveryMode = .highQualityFormat // a resposta vem uma vez só
         options.resizeMode = .fast

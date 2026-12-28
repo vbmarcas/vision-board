@@ -161,13 +161,10 @@ TRADUCOES = {
     # Você, widgets e tela de bloqueio
     'Lembretes': 'Reminders',
     'Tela de bloqueio': 'Lock Screen',
-    'Ativa': 'On',
     'Widgets': 'Widgets',
     'Minha voz': 'My voice',
     '3 gravações': '3 recordings',
     'Revisões': 'Reviews',
-    'iCloud': 'iCloud',
-    'Sincronizado': 'Synced',
     'Desligados': 'Off',
     '%lld por dia · %@': '%lld a day · %@',
     '%@ completo': '%@ Complete',
@@ -191,7 +188,6 @@ TRADUCOES = {
     'Compra aguardando aprovação. O app libera assim que a Apple confirmar.': 'Purchase awaiting approval. The app unlocks as soon as Apple confirms.',
     'Não deu certo agora. Tente de novo em instantes.': "That didn't work right now. Try again in a moment.",
     'Não encontramos uma assinatura nesta conta da Apple.': "We couldn't find a subscription on this Apple account.",
-    'Sem lembretes, tudo bem: seu mural do dia continua te esperando na aba Murais. Se quiser avisos depois, ligue em Você.': "No reminders, no problem: today's board is always waiting for you in Boards. If you want reminders later, turn them on in You.",
     'Abrir os Ajustes': 'Open Settings',
     'Teste grátis ativo': 'Free trial active',
     'Assinatura ativa': 'Subscription active',
@@ -376,7 +372,6 @@ TRADUCOES = {
     'Não foi possível criar o álbum agora.': 'Couldn’t create the album right now.',  # R21/R22.5
     'Sem acesso a todas as fotos, não dá para criar o álbum %@. Você pode salvar os murais no Fotos e escolhê-los à mão.': 'Without access to all photos, the %@ album can’t be created. You can save the boards to Photos and pick them by hand.',  # R21/R22.5
     '1 mural salvo no Fotos.': '1 board saved to Photos.',  # R21/R22.5
-    'Exemplo': 'Example',  # R21/R22.5
     'Trazendo as fotos… %lld de %lld': 'Bringing your photos… %lld of %lld',  # R21/R22.5
     'Vale para os murais novos. Os que já existem se refazem ao mudar.': 'Applies to new boards. Existing ones are rebuilt when you change it.',  # R21/R22.5
     'Em “Fotos Aleatórias”, toque em “Selecionar Fotos Manualmente” e escolha seus murais.': 'In “Photo Shuffle”, tap “Select Photos Manually” and choose your boards.',  # R22.4
@@ -539,7 +534,6 @@ TRADUCOES = {
     'Licenças': 'Licenses',
     'A separação das fotos por área usa o modelo SigLIP 2, do Google, com licença Apache 2.0. Ele roda no seu iPhone.': 'Sorting photos by area uses the SigLIP 2 model by Google, under the Apache 2.0 license. It runs on your iPhone.',
     'Tudo liberado (teste)': 'Everything unlocked (test)',
-    'Só aparece na versão de teste. Desligue para ver o app como no plano grátis.': 'Only shown in test builds. Turn it off to see the app as on the free plan.',
     # Rodada 7b: onboarding novo, textos do Redator (docs/copy/ONBOARDING_NOVO.md).
     'Já tenho conta': 'I already have an account',
     'Verificando sua assinatura…': 'Checking your subscription…',
@@ -599,7 +593,6 @@ TRADUCOES = {
     'Murais prontos: %lld': 'Boards ready: %lld',
     'Tudo isso fica salvo, e dá para mudar quando quiser.': 'All of this is saved, and you can change it anytime.',
     'Seus murais já estão prontos': 'Your boards are ready',
-    'Teste grátis por 7 dias.': 'Free for 7 days.',
     'Economize %@': 'Save %@',
     'Continuar grátis': 'Continue free',
     'O plano grátis tem até 3 metas e 1 mural.': 'The free plan has up to 3 goals and 1 board.',
@@ -607,7 +600,6 @@ TRADUCOES = {
     'Obrigado por estar aqui.': 'Thank you for being here.',
     'Seu teste grátis de 7 dias começou.': 'Your 7-day free trial has started.',
     'O que vem a seguir': "What's next",
-    'Dois passos rápidos. Dá para fazer depois.': 'Two quick steps. You can do them later.',
     'Um aviso por dia com o passo de hoje.': "One note a day with today's step.",
     'Seus murais trocando sozinhos.': 'Your boards changing by themselves.',
     'Fazer depois': 'Do it later',
@@ -621,7 +613,6 @@ TRADUCOES = {
     'Desenho do aviso do iPhone': 'Drawing of the iPhone alert',
     'Seus murais prontos': 'Your boards, ready',
     'Ver o onboarding de novo (teste)': 'See the onboarding again (test)',
-    'Só para olhar: nada é gravado, pedido ou comprado.': 'Just to look: nothing is saved, requested or bought.',
     'Começar do zero (teste)': 'Start from scratch (test)',
     'Apaga as metas, os murais e as fotos que estão no app. As fotos do iPhone não mudam.':
         "Erases the goals, boards and photos stored in the app. The photos on your iPhone don't change.",
@@ -634,7 +625,6 @@ TRADUCOES = {
     'As fotos dos seus murais': 'The photos on your boards',
     'Os murais aparecem na tela de bloqueio e mudam todo dia. Escolha de onde vêm as fotos.': 'Your boards show on your Lock Screen and change every day. Choose where the photos come from.',
     'Usar as minhas fotos': 'Use my photos',
-    'Você escolhe um álbum, e ele entra inteiro. As fotos ficam só no seu iPhone.': 'You pick an album, and it comes in whole. The photos stay on your iPhone.',
     'Usar as fotos do %@': 'Use %@’s photos',
     'Já prontas, escolhidas pelo assunto do seu sonho.': 'Ready to use, chosen to match your dream.',
     'Dá para mudar depois em Você, em Suas fotos.': 'You can change this later in You, under Your photos.',
@@ -792,3 +782,199 @@ INTEIROS |= {'photoCount', 'tipNumber', 'tipTotal', 'boardCount', 'stepNumber'}
 
 # Rodada 8a: símbolo do sistema do botão "Escolher passos".
 IGNORAR['checklist'] = 'nome interno'
+
+# Rodada 9 (decisão 55): conta, assinatura, lembretes, privacidade, ajuda e as fotos do início.
+IGNORAR['rodada 9'] = 'marca da versão de teste (AppVersion.round): só aparece fora da loja'
+TRADUCOES.update({
+    # As fotos do início, com os botões à vista
+    'Um álbum inteiro ou uma a uma. Nós não recebemos as suas fotos.': "A whole album or one by one. We don't receive your photos.",
+    'Como juntar suas fotos no Pinterest': 'How to gather your photos on Pinterest',
+    'Ver as fotos escolhidas': 'See the chosen photos',
+    'Usar estas': 'Use these',
+    'Passos rápidos. Dá para fazer depois, em Você.': 'Quick steps. You can do them later, in You.',
+    'Tudo guardado no seu iCloud, para quando trocar de iPhone.': 'Everything kept in your iCloud, for when you change iPhones.',
+    'Conta criada. Suas coisas ficam no seu iCloud.': 'Account created. Your things are kept in your iCloud.',
+
+    # Sua conta
+    'Sua conta': 'Your account',
+    'Criar': 'Create',
+    'Tudo guardado': 'All saved',
+    'Conferir': 'Check',
+    'Trocou de iPhone, tudo volta': 'New iPhone, everything comes back',
+    'Suas metas, seus murais e suas fotos ficam guardados no seu iCloud.': 'Your goals, boards and photos are kept in your iCloud.',
+    'Sem senha nova': 'No new password',
+    'Você entra com a sua conta da Apple.': 'You sign in with your Apple Account.',
+    'Nós não recebemos nada': 'We receive nothing',
+    'Nem nome, nem e-mail, nem metas, nem fotos. Só você acessa o que está no seu iCloud.':
+        'No name, email, goals or photos. Only you can access what is in your iCloud.',
+    'É opcional. O app funciona igual sem conta.': "It's optional. The app works the same without an account.",
+    'Política de privacidade': 'Privacy Policy',
+    'O que esta conta tinha no iCloud foi apagado. O que está neste iPhone continua aqui.':
+        'What this account had in iCloud was deleted. What is on this iPhone stays here.',
+    'Guardar também as minhas fotos': 'Keep my photos too',
+    'São cópias menores e usam o espaço do seu iCloud. Sem elas, vão só as metas e os murais.':
+        'They are smaller copies and use your iCloud storage. Without them, only goals and boards are kept.',
+    'Sair da conta': 'Sign out',
+    'Sair da conta?': 'Sign out?',
+    'Tudo continua neste iPhone. O que já foi guardado continua no seu iCloud e volta quando você entrar de novo.':
+        'Everything stays on this iPhone. What was already saved stays in your iCloud and comes back when you sign in again.',
+    'Guardar agora': 'Save now',
+    'Guardando no seu iCloud': 'Saving to your iCloud',
+    'Ainda não está tudo guardado': 'Not everything is saved yet',
+    'Suas coisas estão de volta': 'Your things are back',
+    'Tudo guardado no seu iCloud': 'Everything saved in your iCloud',
+    'Faltam %lld fotos. Pode usar o app normalmente.': '%lld photos to go. You can keep using the app.',
+    'Leva só um instante.': 'It only takes a moment.',
+    'O app guarda sozinho quando algo muda.': 'The app saves on its own when something changes.',
+    'Última vez: %@': 'Last time: %@',
+    'Este iPhone está sem iCloud. Entre nele em Ajustes, no seu nome, para guardar suas coisas.':
+        'This iPhone is not signed in to iCloud. Sign in under your name in Settings to save your things.',
+    'Seu iCloud está sem espaço. Faltam %lld fotos: libere espaço ou desligue as fotos aqui embaixo.':
+        'Your iCloud is full. %lld photos are missing: free up space or turn photos off below.',
+    'Seu iCloud está sem espaço. Libere espaço para guardar o que falta.': 'Your iCloud is full. Free up space to save the rest.',
+    'Sem conexão com o iCloud agora. O app tenta de novo sozinho.': "Can't reach iCloud right now. The app will try again on its own.",
+    'Outro aparelho seu usa uma versão mais nova do %@. Atualize o app aqui.': 'Another device of yours uses a newer version of %@. Update the app here.',
+    'Não conseguimos abrir o que está na conta. Nada foi apagado nem trocado: fale com a gente em Ajuda.':
+        "We couldn't open what is in the account. Nothing was deleted or replaced: contact us in Help.",
+    'Não deu para guardar agora. O app tenta de novo sozinho.': "Couldn't save right now. The app will try again on its own.",
+
+    # Apagar a conta
+    'Apagar conta': 'Delete account',
+    'Apagar a conta?': 'Delete the account?',
+    'Manter minha conta': 'Keep my account',
+    'Isto apaga do seu iCloud tudo o que o %@ guardou: metas, murais, escolhas e as cópias das fotos. Não dá para desfazer.':
+        'This deletes everything %@ stored in your iCloud: goals, boards, choices and photo copies. It cannot be undone.',
+    'Apagar também o que está neste iPhone': 'Also delete what is on this iPhone',
+    'O app volta ao começo. As fotos da sua galeria não mudam.': 'The app starts over. The photos in your library do not change.',
+    'Sua assinatura não acaba junto': 'Your subscription does not end with it',
+    'Quem cobra é a Apple. Para parar a cobrança, cancele antes de apagar a conta.':
+        'Apple handles the billing. To stop being charged, cancel before deleting the account.',
+    'Gerenciar assinatura': 'Manage subscription',
+    'Este iPhone está sem iCloud. Entre nele em Ajustes, no seu nome, para apagar o que está guardado lá.':
+        'This iPhone is not signed in to iCloud. Sign in under your name in Settings to delete what is stored there.',
+    'O iCloud não respondeu, e nada foi apagado. Tente de novo em instantes.':
+        'iCloud did not respond, and nothing was deleted. Try again in a moment.',
+    'Sai do seu iCloud e deste iPhone. Não dá para desfazer.': 'It leaves your iCloud and this iPhone. It cannot be undone.',
+    'Sai do seu iCloud. O que está neste iPhone continua aqui. Não dá para desfazer.':
+        'It leaves your iCloud. What is on this iPhone stays here. It cannot be undone.',
+    'Conta apagada': 'Account deleted',
+    'O que o %@ tinha guardado no seu iCloud foi apagado.': 'What %@ had stored in your iCloud was deleted.',
+    'O último passo é nos Ajustes do iPhone': 'The last step is in iPhone Settings',
+    'Para tirar o %@ dos apps com login da Apple, abra Ajustes, toque no seu nome, em “Iniciar Sessão com a Apple”, no %@ e em Apagar.':
+        'To remove %@ from the apps that use Sign in with Apple, open Settings, tap your name, “Sign in with Apple”, %@ and Delete.',
+    'Ver como, no site da Apple': "See how, on Apple's website",
+
+    # Já tenho conta
+    'Que bom ter você de volta': 'Good to have you back',
+    'Entre com a mesma conta da Apple para trazer suas metas, seus murais e suas fotos.':
+        'Sign in with the same Apple Account to bring back your goals, boards and photos.',
+    'Restaurar só a assinatura': 'Restore the subscription only',
+    'Ainda não há nada guardado nesta conta. A partir de agora, tudo o que você criar fica nela.':
+        'Nothing is saved in this account yet. From now on, everything you create is kept in it.',
+    'Crie sua conta': 'Create your account',
+
+    # Assinatura
+    'Sua assinatura': 'Your subscription',
+    'Pagamento pendente': 'Payment pending',
+    'Toque para arrumar': 'Tap to fix it',
+    'Metas e murais sem limite, áreas misturadas no mesmo mural e a revisão guiada da semana.':
+        'Unlimited goals and boards, mixed areas on the same board and the guided weekly review.',
+    '%@ por mês. Renova sozinha até você cancelar.': '%@ per month. Renews automatically until you cancel.',
+    '7 dias grátis; depois, %@ por ano. Renova sozinha até você cancelar.':
+        '7 days free, then %@ per year. Renews automatically until you cancel.',
+    '%@ por ano. Renova sozinha até você cancelar.': '%@ per year. Renews automatically until you cancel.',
+    'Quem cobra é a Apple, na sua conta. A assinatura renova sozinha até você cancelar. Ao cancelar, ela vale até o fim do período já pago.':
+        'Apple charges your account. The subscription renews automatically until you cancel. After cancelling, it lasts until the end of the period already paid.',
+    'Pedido enviado. A Apple responde por e-mail.': 'Request sent. Apple will reply by email.',
+    'A Apple não conseguiu cobrar': "Apple couldn't charge you",
+    'Confira a forma de pagamento para o completo continuar ligado. Nada do que você criou se perde.':
+        'Check your payment method to keep the full version on. Nothing you created is lost.',
+    'Conferir o pagamento': 'Check payment',
+    'O que entra no completo': "What's in the full version",
+    'Metas sem limite': 'Unlimited goals',
+    'No grátis, até 3.': 'Up to 3 on the free plan.',
+    'Murais sem limite': 'Unlimited boards',
+    'Novos todo dia, com uma área ou várias juntas. No grátis, 1.': 'New every day, with one area or several together. 1 on the free plan.',
+    'Revisão guiada da semana': 'Guided weekly review',
+    'O que funcionou, o que pesou e o que mudar.': 'What worked, what felt heavy and what to change.',
+    'Ver os planos': 'See the plans',
+    'Plano anual': 'Yearly plan',
+    'Plano mensal': 'Monthly plan',
+    'No teste grátis': 'On the free trial',
+    '%@ por ano': '%@ per year',
+    'Gerenciar ou cancelar': 'Manage or cancel',
+    'Usar um código': 'Use a code',
+    'Pedir reembolso': 'Request a refund',
+    'Termos de uso': 'Terms of Use',
+    'Sua assinatura está ativa neste iPhone.': 'Your subscription is active on this iPhone.',
+
+    # Lembretes
+    'Um aviso com o mural e o passo do dia, na hora que você escolher.': "A notification with the day's board and step, at the time you choose.",
+    'Receber lembretes': 'Get reminders',
+    'Tirar este horário': 'Remove this time',
+    'Adicionar horário': 'Add a time',
+    'Sem lembretes, tudo bem: seu mural do dia continua te esperando na aba Murais. Se quiser avisos depois, ligue nos Ajustes do iPhone.':
+        "No reminders, no problem: today's board is always waiting for you in Boards. If you want them later, turn them on in iPhone Settings.",
+
+    # Você
+    'Configurar': 'Set up',
+    '1 mural no álbum': '1 board in the album',
+    '%lld murais no álbum': '%lld boards in the album',
+    'Suas metas ficam no seu iPhone e no seu iCloud. Nós não as recebemos.': "Your goals live on your iPhone and your iCloud. We don't receive them.",
+    'Versão %@': 'Version %@',
+
+    # Ajuda
+    'Ajuda': 'Help',
+    'Como coloco os murais na tela de bloqueio?': 'How do I put my boards on the Lock Screen?',
+    'Em Você, toque em Tela de bloqueio. O passo a passo cria o álbum %@ no Fotos e mostra onde escolher esse álbum no iPhone.':
+        'In You, tap Lock Screen. The step-by-step creates the %@ album in Photos and shows where to pick it on your iPhone.',
+    'Como uso as minhas fotos?': 'How do I use my own photos?',
+    'Em Você, toque em Suas fotos. Dá para trazer um álbum inteiro ou escolher uma a uma, e trocar a área de cada foto.':
+        "In You, tap Your photos. You can bring a whole album or pick them one by one, and change each photo's area.",
+    'Como mudo um mural?': 'How do I change a board?',
+    'Na aba Murais, abra o mural e toque em Editar. Você troca as fotos, a frase, o título e o formato.':
+        'In Boards, open the board and tap Edit. You can change the photos, the phrase, the title and the layout.',
+    'Como troco de iPhone sem perder nada?': 'How do I change iPhones without losing anything?',
+    'Crie sua conta em Você, Sua conta. No iPhone novo, toque em Já tenho conta na primeira tela.':
+        'Create your account in You, Your account. On the new iPhone, tap I already have an account on the first screen.',
+    'Como cancelo a assinatura?': 'How do I cancel the subscription?',
+    'Em Você, toque no cartão da assinatura e em Gerenciar ou cancelar. Quem cobra é a Apple.':
+        'In You, tap the subscription card and then Manage or cancel. Apple handles the billing.',
+    'Como apago meus dados?': 'How do I delete my data?',
+    'Em Você, Sua conta, toque em Apagar conta. Sem conta, basta desinstalar o app.':
+        'In You, Your account, tap Delete account. Without an account, just delete the app.',
+    'Desinstale o app: os dados dele saem do iPhone.': 'Delete the app: its data leaves your iPhone.',
+    'Fecha a resposta': 'Closes the answer',
+    'Mostra a resposta': 'Shows the answer',
+    'Falar com a gente': 'Contact us',
+
+    # Só nas versões de teste
+    'Versão de teste: a compra é de mentira e nada é cobrado.': 'Test version: the purchase is fake and nothing is charged.',
+    'Assinatura de mentira: mude o estado em Ferramentas de teste.': 'Fake subscription: change its state in Test tools.',
+    'Aqui entra o botão Falar com a gente, com o e-mail de contato (teste).': 'The Contact us button goes here, with the contact email (test).',
+    'Ferramentas de teste': 'Test tools',
+    'Só aparecem na versão de teste.': 'Only in the test version.',
+    'Dá para escolher suas fotos de verdade. Nada é gravado nem comprado.': 'You can pick your real photos. Nothing is saved or bought.',
+    'Desligue para testar o plano grátis e a assinatura.': 'Turn off to test the free plan and the subscription.',
+    'Assinatura de mentira': 'Fake subscription',
+    'A da loja': "The store's",
+    'Grátis': 'Free',
+    'Teste grátis, 1º dia': 'Free trial, day 1',
+    'Teste grátis, 5º dia': 'Free trial, day 5',
+    'Anual ativa': 'Yearly, active',
+    'Mensal ativa': 'Monthly, active',
+    'Cancelada, ainda vale': 'Cancelled, still valid',
+    'Pagamento com problema': 'Payment problem',
+    'Mostra como o app fica em cada situação. Nada é cobrado.': 'Shows how the app looks in each case. Nothing is charged.',
+    'Nesta instalação': 'In this install',
+    'Conta com a Apple e iCloud': 'Apple account and iCloud',
+    'Modelo que separa as fotos por assunto': 'Model that sorts photos by subject',
+    'Preços vindos da loja': 'Prices from the store',
+    'Tem': 'Yes',
+    'Não tem': 'No',
+})
+for _nome in ('LumeaICloud', 'iCloud.', 'Conta', 'lumea.conta.apagarAqui', 'conta', 'dados', 'fotos', 'gravadoEm', 'imagem', 'Pacote', 'Foto',
+              'Lumea', 'pacote', 'conta-%@.json', 'dMMMMyyyy', 'key', 'contato', 'mailto', 'subject', 'Legal', '[a preencher]', '[to be filled in]',
+              '{{app}}', '{{responsavel}}', '{{email}}', '{{data}}', 'creditcard', 'ticket', 'hammer', 'CFBundleShortVersionString', 'CFBundleVersion',
+              '%@ (%@) · %@', '%@ (%@)'):
+    IGNORAR[_nome] = 'nome interno'

@@ -82,6 +82,16 @@ O código fica num repositório privado do GitHub. Escolha um dos dois jeitos.
 2. Faça o mesmo no alvo **LumeaWidget**.
 3. Se continuar vermelho: no site developer.apple.com, em **Certificates, Identifiers & Profiles > Identifiers**, escolha **App Groups** no menu da direita, clique no **+** e crie o grupo com o nome que aparece no Xcode (`group.com.vbmarcas.lumea`, ou o seu, se você trocou). Volte ao Xcode e aperte ▶.
 
+**"iCloud" ou "Sign in with Apple" em vermelho, ou "Provisioning profile doesn't include the iCloud / applesignin…"** (a conta do app, desde a rodada 9)
+1. Na aba **Signing & Capabilities** do alvo **Lumea**, confira se **Sign in with Apple** e **iCloud** aparecem, com **CloudKit** marcado.
+2. Em iCloud, se o espaço `iCloud.com.vbmarcas.lumea` estiver em vermelho, clique em ↻. Se não resolver, clique no **+** e crie com esse nome (ou o seu, se você trocou o identificador). Aperte ▶.
+3. O Xcode só registra isso se a sua conta for a titular ou de administrador na equipe.
+4. **Não deu mesmo? Instale sem a parte da conta:** abra `App/Config/Equipe.xcconfig.local` e, no fim, cole as duas linhas abaixo. Salve e rode o script de novo. A linha "Sua conta" some em Você, e o resto funciona igual.
+   ```
+   LUMEA_ENTITLEMENTS = Lumea/LumeaSemConta.entitlements
+   LUMEA_ICLOUD =
+   ```
+
 **"Untrusted Developer" / "Desenvolvedor não confiável"** (no iPhone, ao abrir o app)
 1. No iPhone, abra **Ajustes > Geral > VPN e Gerenciamento de Dispositivos**.
 2. Toque no seu nome (em "App de Desenvolvedor") e em **Confiar**.
@@ -109,7 +119,7 @@ O código fica num repositório privado do GitHub. Escolha um dos dois jeitos.
 2. Rode o script de novo: `bash App/scripts/preparar_mac.sh`
 3. No Xcode, escolha **Lumea no iPhone** e o iPhone da Vanessa e aperte ▶.
 4. O app novo entra por cima do antigo. As metas e os murais que a Vanessa já criou continuam lá.
-5. Para testar o início de novo, não apague o app: ele só voltaria pelo Mac. No Lumea, abra **Você > Começar do zero (teste)**. Ele apaga as metas, os murais e as fotos que estão no app e abre como no primeiro dia. As fotos do iPhone não mudam.
+5. Para testar o início de novo, não apague o app: ele só voltaria pelo Mac. No Lumea, abra **Você > Ferramentas de teste > Começar do zero (teste)**. Ele apaga as metas, os murais e as fotos que estão no app e abre como no primeiro dia. As fotos do iPhone não mudam.
 
 ## 9. Quanto tempo o app dura no iPhone
 
@@ -119,6 +129,8 @@ O código fica num repositório privado do GitHub. Escolha um dos dois jeitos.
 
 ## Para quem programa (detalhes)
 
+- **Conta (rodada 9):** login com a Apple e iCloud ficam em `App/Lumea/Lumea.entitlements`; o nome do espaço vem de `LUMEA_ICLOUD` (`Assinatura.xcconfig`). No simulador (Debug, sem assinatura) ele é vazio e a conta não aparece. Na loja, o esquema do CloudKit precisa ir para a produção: `docs/loja/PASSO_A_PASSO.md`, passo 3.
+- **Assinatura:** aberto pelo Xcode, vale a loja de teste local. Aberto pelo ícone, a versão de teste mostra os preços previstos e faz uma compra de mentira. As situações (teste grátis, cancelada, pagamento com problema) ficam em Você > Ferramentas de teste.
 - O esquema **Lumea no iPhone** roda na configuração **Personal** (otimizada), com a loja de teste `Lumea.storekit` e sem os dados de demonstração. A demonstração liga marcando o argumento `-demo` em Product > Scheme > Edit Scheme > Run > Arguments.
 - A assinatura automática fica em `App/Config/Assinatura.xcconfig` (Personal e Release). O Debug continua sem assinatura, para o simulador e o Mac do GitHub.
 - A equipe e, se preciso, o identificador vêm de `App/Config/Equipe.xcconfig.local`. O modelo é `App/Config/Equipe.xcconfig.exemplo`. O `.local` fica fora do git (`**/*.xcconfig.local`).

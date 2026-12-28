@@ -1,0 +1,70 @@
+# {{app}} Privacy Policy
+
+Last updated: {{data}}
+
+## In short
+
+{{app}} works without signing up. What you write and the photos you choose stay on your iPhone. If you create an account, a copy is also kept in your iCloud, and only you can access it. We have no server and receive none of it.
+
+## Who we are
+
+{{app}} is offered by {{responsavel}}, who is responsible for this policy (the controller, under Brazil's data protection law, the LGPD). Privacy contact: {{email}}.
+
+## What stays on your iPhone
+
+- Your goals, the steps, what you check off each day, your boards and your choices in the app. A copy sits in a folder on the same device so the widgets can show it.
+- A smaller copy of each photo you choose, without the location or the other data of the original file. The app works out what each photo is about on the device, without internet.
+- If you use iPhone backup, it may include this data. You control backups in Settings.
+
+## The account, which is optional
+
+- You sign in with your Apple Account. The app does not ask for a name, email or password. Apple gives the app only a code that identifies you in it, and that code stays on your iPhone.
+- With an account, your goals, boards, choices and photo copies go to the private area of your iCloud. We have no way to open that area. The data uses your iCloud storage and follows Apple's privacy policy.
+- In You, Your account, you can keep only goals and boards, without photos.
+- In the same place, you can sign out or delete the account whenever you like. Deleting the account removes everything the app stored in your iCloud.
+
+## Photos
+
+- The app only uses the photos and the album you choose. To list your albums and to create the {{app}} album, which rotates your boards on the Lock Screen, it asks for access to your photos. You can refuse or withdraw access in Settings, and the app keeps working.
+- When you import an album, it stays linked: new photos you add to it come in when you open the app, until you turn it off.
+- The app never changes or deletes the original photos in your library.
+
+## Purchases
+
+The subscription is sold and charged by Apple. The app does not see your card, your email or your payment details. It only asks Apple whether your subscription is active.
+
+## Reminders
+
+Reminders are scheduled on the iPhone itself and do not go through any server. You can turn them off whenever you like.
+
+## What we do not do
+
+- We do not collect, sell or share your data.
+- We do not use ads, tracking or other companies' analytics tools.
+- We do not send what you write, or your photos, to artificial intelligence on the internet.
+
+## What Apple may show us
+
+Apple gives us general figures about the app, such as downloads and crashes, from people who agreed to share them in iPhone Settings. Those figures do not say who you are.
+
+## If you write to us
+
+We use your email and your message only to reply, and keep the conversation for as long as needed to solve the matter.
+
+## How long, and how to delete
+
+- On the iPhone, the data stays while the app is installed. To delete everything, delete the app.
+- In iCloud, it stays until you delete the account, in You, Your account, Delete account.
+- The {{app}} album in the Photos app does not go with it: delete the album in Photos. Older iPhone backups follow Apple's rules.
+
+## Your rights
+
+Depending on where you live, the law gives you the right to know whether your data is processed and to access, correct, move and delete it, among others. Since we do not have your data, there is no copy with us: everything is on your iPhone and, if you created an account, in your iCloud. If you have any questions, write to {{email}}. In Brazil, you can also contact the data protection authority (ANPD).
+
+## Children and teenagers
+
+{{app}} is made for adults and does not collect data from anyone, of any age.
+
+## Changes
+
+If the way the app handles data changes, this policy changes first, with the new date at the top.

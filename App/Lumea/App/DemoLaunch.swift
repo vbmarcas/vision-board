@@ -72,6 +72,17 @@ enum DemoScreen: String, CaseIterable {
     case albumImporting = "32-importando"
     case albumLinked = "33-album-ligado"
     case batchReview = "34-conferencia-lote"
+    // Rodada 9: a conta, a assinatura, os lembretes, a privacidade e a ajuda.
+    case account = "36-conta"
+    case accountOn = "36-conta-ligada"
+    case accountDelete = "37-apagar-conta"
+    case accountDeleted = "37-conta-apagada"
+    case haveAccount = "38-ja-tenho-conta"
+    case subscription = "39-assinatura-em-voce"
+    case reminders = "40-lembretes"
+    case privacy = "41-privacidade"
+    case help = "42-ajuda"
+    case testTools = "43-ferramentas-de-teste"
     case step1 = "35-passo-1"
     case step2 = "35-passo-2"
     case step3 = "35-passo-3"
@@ -121,6 +132,18 @@ enum DemoLaunch {
         return ProcessInfo.processInfo.arguments.contains("-demo")
         #else
         return false
+        #endif
+    }
+
+    /// A conta das fotos das telas: nada é lido nem gravado.
+    @MainActor static var account: AccountService? {
+        #if LUMEA_DEMO
+        let on: [DemoScreen] = [.accountOn, .accountDelete, .you, .nextSteps]
+        // 14:32 de hoje: a linha "Última vez" sai igual em todas as fotos.
+        let last = Calendar.current.date(bySettingHour: 14, minute: 32, second: 0, of: Date()) ?? Date()
+        return AccountService.demo(signedIn: screen.map { on.contains($0) } ?? false, at: last)
+        #else
+        return nil
         #endif
     }
 

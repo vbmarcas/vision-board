@@ -142,7 +142,8 @@ final class Rodada7aFotosTests: XCTestCase {
         XCTAssertNil(AreaVectors(data: Data("{}".utf8)))
     }
 
-    /// O arquivo de verdade da sessão lumea-servidor-ia (commit 703823b), se estiver no repositório.
+    /// O arquivo de verdade (ferramentas/siglip/calibrar.py), se estiver no repositório. Confere o que não pode faltar, sem
+    /// prender números que mudam a cada calibração. Rodada 9: até aqui ele não tinha nenhuma frase de Estudos, e ninguém viu.
     func testLeOArquivoDeVerdade() throws {
         let url = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
             .deletingLastPathComponent().deletingLastPathComponent()
@@ -150,12 +151,13 @@ final class Rodada7aFotosTests: XCTestCase {
         guard let data = try? Data(contentsOf: url) else { throw XCTSkip("areas_siglip.json não está no repositório") }
         let parsed = try XCTUnwrap(AreaVectors(data: data))
         XCTAssertEqual(parsed.dimension, 768)
-        XCTAssertEqual(parsed.phrases.count, 225)
-        XCTAssertEqual(Set(parsed.phrases.map(\.area)).count, 10)
-        XCTAssertEqual(parsed.limit, 0.0625)
-        XCTAssertEqual(parsed.margin, 0.0025)
+        XCTAssertEqual(Set(parsed.phrases.map(\.area)), Set(LifeArea.allCases), "toda área tem frases, inclusive Estudos")
+        let covered = Set(parsed.phrases.compactMap(\.subthemeID))
+        // Os dois nomes antigos não têm frases: as fotos deles foram para Estudos (PackRetag).
+        XCTAssertEqual(Set(ImageSubthemes.all.map(\.id)).subtracting(covered), ["career.study", "personal_growth.reading"])
+        XCTAssertTrue((0.04...0.1).contains(parsed.limit), "limite \(parsed.limit)")
+        XCTAssertTrue((0...0.02).contains(parsed.margin), "folga \(parsed.margin)")
         XCTAssertEqual(parsed.topCount, 3)
-        XCTAssertGreaterThan(parsed.phrases.filter { $0.subthemeID != nil }.count, 100, "os subtemas existem no Core")
         // Uma foto igual a uma frase de Viagens tem a nota mais alta em Viagens.
         let travel = try XCTUnwrap(parsed.phrases.first { $0.area == .travel })
         XCTAssertEqual(parsed.verdict(for: travel.vector)?.ranked.first?.area, .travel)

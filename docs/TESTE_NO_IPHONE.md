@@ -1,5 +1,16 @@
 # Roteiro do 1º teste no seu iPhone
 
+> **28/12/2026, rodada 9.** O que testar agora: conta, assinatura, fotos no início e lembretes. Tudo fica em **Você**.
+>
+> 1. **Ferramentas de teste > Nesta instalação:** confira se diz "rodada 9" e se "Conta com a Apple e iCloud" e "Modelo que separa as fotos" estão marcados.
+> 2. **Ferramentas de teste > Começar do zero (teste)** e refaça o início. Na tela das fotos, os botões "Escolher um álbum" e "Escolher fotos uma a uma" estão à vista.
+> 3. **Sua conta > Continuar com a Apple.** Espere "Tudo guardado no seu iCloud". Depois use "Começar do zero" e, na primeira tela, "Já tenho conta": tudo tem de voltar.
+> 4. **Assinatura:** desligue "Tudo liberado (teste)". Tente criar a 4ª meta, escolha um plano e assine (é de mentira). Em "Assinatura de mentira", passe pelas situações e olhe o cartão em Você.
+> 5. **Lembretes:** ligue, ponha um horário para daqui a 5 minutos e bloqueie o iPhone.
+> 6. **Por último, Sua conta > Apagar conta.**
+>
+> O roteiro abaixo é o do primeiro teste, de 12/12.
+
 Para a Vanessa, depois que o app estiver instalado (guia do namorado: `App/INSTALAR_NO_IPHONE.md`). Leva uns 20 minutos no 1º dia e 2 minutos nos dias seguintes.
 
 **Como anotar:** a cada coisa estranha, tire um print e escreva numa linha o que você esperava ver. Depois mande tudo de uma vez para o Gerente.
@@ -33,7 +44,7 @@ Para a Vanessa, depois que o app estiver instalado (guia do namorado: `App/INSTA
 
 ## O que ainda não está pronto (não precisa anotar)
 
-- **Ouvir:** ainda sem som. Depende da voz que você escolher.
-- **Imagens:** os murais usam fundos de demonstração até o pacote de imagens.
-- **Ícone:** vazio por enquanto.
-- **Assinatura:** só funciona quando o app é aberto pelo Mac do seu namorado, porque usa a loja de teste. Aberto pelo ícone, a tela da assinatura mostra "—". Isso é normal até a rodada 5, quando os produtos forem criados na Apple. Nenhuma cobrança de verdade acontece.
+- **Visualizações e áudio:** ficaram para a versão 1.1 (decisão 46).
+- **Ícone e nome:** os de agora são provisórios.
+- **Assinatura:** a compra é de mentira nas versões de teste, e nenhuma cobrança acontece. A de verdade só existe depois que os planos forem criados na conta da Apple (`docs/loja/PASSO_A_PASSO.md`).
+- **O resto do desenho novo** (4 abas, a tela Hoje, os murais em grade): espera o seu OK.

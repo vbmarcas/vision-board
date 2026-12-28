@@ -18,8 +18,9 @@ import Foundation
 /// O Core decide; o app só lê a imagem (Vision, Core ML) e entrega o texto, os vetores e as etiquetas.
 public enum PhotoAreaEngine {
     /// Sobe quando o motor muda: as fotos já importadas passam de novo pelo motor (`AppSettings.photoEngineVersion`).
-    /// 1 = só as etiquetas da Vision (rodada 6b); 2 = as camadas da rodada 7a.
-    public static let version = 2
+    /// 1 = só as etiquetas da Vision (rodada 6b); 2 = as camadas da rodada 7a; 3 = os assuntos da rodada 8b
+    /// (academia, carro, bebê, cachorro...) e a área Estudos nas frases do SigLIP.
+    public static let version = 3
 
     /// A ordem das camadas: a primeira com certeza decide.
     public static let order: [PhotoAreaLayer] = [.text, .learned, .siglip, .vision]

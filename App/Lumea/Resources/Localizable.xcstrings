@@ -41,12 +41,42 @@
         }
       }
     },
+    "%@ por ano": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ per year"
+          }
+        }
+      }
+    },
+    "%@ por ano. Renova sozinha até você cancelar.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ per year. Renews automatically until you cancel."
+          }
+        }
+      }
+    },
     "%@ por mês": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "%@ per month"
+          }
+        }
+      }
+    },
+    "%@ por mês. Renova sozinha até você cancelar.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ per month. Renews automatically until you cancel."
           }
         }
       }
@@ -241,6 +271,16 @@
         }
       }
     },
+    "%lld murais no álbum": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld boards in the album"
+          }
+        }
+      }
+    },
     "%lld murais prontos": {
       "localizations": {
         "en": {
@@ -401,6 +441,16 @@
         }
       }
     },
+    "1 mural no álbum": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 board in the album"
+          }
+        }
+      }
+    },
     "1 mural pronto": {
       "localizations": {
         "en": {
@@ -511,6 +561,16 @@
         }
       }
     },
+    "7 dias grátis; depois, %@ por ano. Renova sozinha até você cancelar.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7 days free, then %@ per year. Renews automatically until you cancel."
+          }
+        }
+      }
+    },
     "9 fotos": {
       "localizations": {
         "en": {
@@ -531,12 +591,32 @@
         }
       }
     },
+    "A Apple não conseguiu cobrar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple couldn't charge you"
+          }
+        }
+      }
+    },
     "A afirmação do mural de hoje e as ações do dia.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "The affirmation from today's board and today's actions."
+          }
+        }
+      }
+    },
+    "A da loja": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The store's"
           }
         }
       }
@@ -761,6 +841,16 @@
         }
       }
     },
+    "Adicionar horário": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add a time"
+          }
+        }
+      }
+    },
     "Adicionar suas fotos": {
       "localizations": {
         "en": {
@@ -817,6 +907,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Not now"
+          }
+        }
+      }
+    },
+    "Ainda não está tudo guardado": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not everything is saved yet"
+          }
+        }
+      }
+    },
+    "Ainda não há nada guardado nesta conta. A partir de agora, tudo o que você criar fica nela.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing is saved in this account yet. From now on, everything you create is kept in it."
+          }
+        }
+      }
+    },
+    "Ajuda": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Help"
           }
         }
       }
@@ -891,6 +1011,16 @@
         }
       }
     },
+    "Anual ativa": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yearly, active"
+          }
+        }
+      }
+    },
     "Apaga as metas, os murais e as fotos que estão no app. As fotos do iPhone não mudam.": {
       "localizations": {
         "en": {
@@ -911,12 +1041,42 @@
         }
       }
     },
+    "Apagar a conta?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete the account?"
+          }
+        }
+      }
+    },
     "Apagar a meta": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Delete the goal"
+          }
+        }
+      }
+    },
+    "Apagar conta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete account"
+          }
+        }
+      }
+    },
+    "Apagar também o que está neste iPhone": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Also delete what is on this iPhone"
           }
         }
       }
@@ -977,6 +1137,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Here every goal has your photos and phrases, changing every day to remind you of your why."
+          }
+        }
+      }
+    },
+    "Aqui entra o botão Falar com a gente, com o e-mail de contato (teste).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Contact us button goes here, with the contact email (test)."
           }
         }
       }
@@ -1071,22 +1241,32 @@
         }
       }
     },
+    "Assinatura de mentira": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fake subscription"
+          }
+        }
+      }
+    },
+    "Assinatura de mentira: mude o estado em Ferramentas de teste.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fake subscription: change its state in Test tools."
+          }
+        }
+      }
+    },
     "Atinja seus objetivos e seus sonhos": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Reach your goals and your dreams"
-          }
-        }
-      }
-    },
-    "Ativa": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "On"
           }
         }
       }
@@ -1147,6 +1327,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Notebook or journal"
+          }
+        }
+      }
+    },
+    "Cancelada, ainda vale": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelled, still valid"
           }
         }
       }
@@ -1291,6 +1481,36 @@
         }
       }
     },
+    "Como apago meus dados?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How do I delete my data?"
+          }
+        }
+      }
+    },
+    "Como cancelo a assinatura?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How do I cancel the subscription?"
+          }
+        }
+      }
+    },
+    "Como coloco os murais na tela de bloqueio?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How do I put my boards on the Lock Screen?"
+          }
+        }
+      }
+    },
     "Como escolher suas imagens": {
       "localizations": {
         "en": {
@@ -1307,6 +1527,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "How your week went"
+          }
+        }
+      }
+    },
+    "Como juntar suas fotos no Pinterest": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How to gather your photos on Pinterest"
+          }
+        }
+      }
+    },
+    "Como mudo um mural?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How do I change a board?"
+          }
+        }
+      }
+    },
+    "Como troco de iPhone sem perder nada?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How do I change iPhones without losing anything?"
+          }
+        }
+      }
+    },
+    "Como uso as minhas fotos?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How do I use my own photos?"
           }
         }
       }
@@ -1371,6 +1631,46 @@
         }
       }
     },
+    "Conferir": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check"
+          }
+        }
+      }
+    },
+    "Conferir o pagamento": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check payment"
+          }
+        }
+      }
+    },
+    "Configurar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set up"
+          }
+        }
+      }
+    },
+    "Confira a forma de pagamento para o completo continuar ligado. Nada do que você criou se perde.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check your payment method to keep the full version on. Nothing you created is lost."
+          }
+        }
+      }
+    },
     "Confira sua conexão. Você pode continuar no plano grátis.": {
       "localizations": {
         "en": {
@@ -1397,6 +1697,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "See another country"
+          }
+        }
+      }
+    },
+    "Conta apagada": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Account deleted"
+          }
+        }
+      }
+    },
+    "Conta com a Apple e iCloud": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple account and iCloud"
+          }
+        }
+      }
+    },
+    "Conta criada. Suas coisas ficam no seu iCloud.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Account created. Your things are kept in your iCloud."
           }
         }
       }
@@ -1481,6 +1811,16 @@
         }
       }
     },
+    "Criar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create"
+          }
+        }
+      }
+    },
     "Criar o álbum %@ no Fotos": {
       "localizations": {
         "en": {
@@ -1507,6 +1847,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Create the %@ album"
+          }
+        }
+      }
+    },
+    "Crie sua conta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create your account"
+          }
+        }
+      }
+    },
+    "Crie sua conta em Você, Sua conta. No iPhone novo, toque em Já tenho conta na primeira tela.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create your account in You, Your account. On the new iPhone, tap I already have an account on the first screen."
           }
         }
       }
@@ -1631,6 +1991,16 @@
         }
       }
     },
+    "Desinstale o app: os dados dele saem do iPhone.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete the app: its data leaves your iPhone."
+          }
+        }
+      }
+    },
     "Desligados": {
       "localizations": {
         "en": {
@@ -1647,6 +2017,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Turn off"
+          }
+        }
+      }
+    },
+    "Desligue para testar o plano grátis e a assinatura.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn off to test the free plan and the subscription."
           }
         }
       }
@@ -1701,16 +2081,6 @@
         }
       }
     },
-    "Dois passos rápidos. Dá para fazer depois.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Two quick steps. You can do them later."
-          }
-        }
-      }
-    },
     "Domínio público": {
       "localizations": {
         "en": {
@@ -1737,6 +2107,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Two actions"
+          }
+        }
+      }
+    },
+    "Dá para escolher suas fotos de verdade. Nada é gravado nem comprado.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can pick your real photos. Nothing is saved or bought."
           }
         }
       }
@@ -1821,6 +2201,46 @@
         }
       }
     },
+    "Em Você, Sua conta, toque em Apagar conta. Sem conta, basta desinstalar o app.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In You, Your account, tap Delete account. Without an account, just delete the app."
+          }
+        }
+      }
+    },
+    "Em Você, toque em Suas fotos. Dá para trazer um álbum inteiro ou escolher uma a uma, e trocar a área de cada foto.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In You, tap Your photos. You can bring a whole album or pick them one by one, and change each photo's area."
+          }
+        }
+      }
+    },
+    "Em Você, toque em Tela de bloqueio. O passo a passo cria o álbum %@ no Fotos e mostra onde escolher esse álbum no iPhone.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In You, tap Lock Screen. The step-by-step creates the %@ album in Photos and shows where to pick it on your iPhone."
+          }
+        }
+      }
+    },
+    "Em Você, toque no cartão da assinatura e em Gerenciar ou cancelar. Quem cobra é a Apple.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In You, tap the subscription card and then Manage or cancel. Apple handles the billing."
+          }
+        }
+      }
+    },
     "Em quanto tempo?": {
       "localizations": {
         "en": {
@@ -1877,6 +2297,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Got it"
+          }
+        }
+      }
+    },
+    "Entre com a mesma conta da Apple para trazer suas metas, seus murais e suas fotos.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign in with the same Apple Account to bring back your goals, boards and photos."
           }
         }
       }
@@ -2211,6 +2641,26 @@
         }
       }
     },
+    "Este iPhone está sem iCloud. Entre nele em Ajustes, no seu nome, para apagar o que está guardado lá.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This iPhone is not signed in to iCloud. Sign in under your name in Settings to delete what is stored there."
+          }
+        }
+      }
+    },
+    "Este iPhone está sem iCloud. Entre nele em Ajustes, no seu nome, para guardar suas coisas.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This iPhone is not signed in to iCloud. Sign in under your name in Settings to save your things."
+          }
+        }
+      }
+    },
     "Este é o seu mural, com as suas fotos.": {
       "localizations": {
         "en": {
@@ -2261,12 +2711,12 @@
         }
       }
     },
-    "Exemplo": {
+    "Falar com a gente": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Example"
+            "value": "Contact us"
           }
         }
       }
@@ -2297,6 +2747,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld more photos are needed for this board. Import more, or include %@’s."
+          }
+        }
+      }
+    },
+    "Faltam %lld fotos. Pode usar o app normalmente.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld photos to go. You can keep using the app."
           }
         }
       }
@@ -2341,6 +2801,16 @@
         }
       }
     },
+    "Fecha a resposta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Closes the answer"
+          }
+        }
+      }
+    },
     "Fechada": {
       "localizations": {
         "en": {
@@ -2367,6 +2837,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Done"
+          }
+        }
+      }
+    },
+    "Ferramentas de teste": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test tools"
           }
         }
       }
@@ -2591,12 +3071,72 @@
         }
       }
     },
+    "Gerenciar assinatura": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manage subscription"
+          }
+        }
+      }
+    },
+    "Gerenciar ou cancelar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manage or cancel"
+          }
+        }
+      }
+    },
     "Gratidão diária": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Daily gratitude"
+          }
+        }
+      }
+    },
+    "Grátis": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Free"
+          }
+        }
+      }
+    },
+    "Guardando no seu iCloud": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saving to your iCloud"
+          }
+        }
+      }
+    },
+    "Guardar agora": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save now"
+          }
+        }
+      }
+    },
+    "Guardar também as minhas fotos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep my photos too"
           }
         }
       }
@@ -2721,6 +3261,16 @@
         }
       }
     },
+    "Isto apaga do seu iCloud tudo o que o %@ guardou: metas, murais, escolhas e as cópias das fotos. Não dá para desfazer.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This deletes everything %@ stored in your iCloud: goals, boards, choices and photo copies. It cannot be undone."
+          }
+        }
+      }
+    },
     "Juntando as fotos e uma frase para você.": {
       "localizations": {
         "en": {
@@ -2827,6 +3377,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Read more books"
+          }
+        }
+      }
+    },
+    "Leva só um instante.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It only takes a moment."
           }
         }
       }
@@ -2971,6 +3531,16 @@
         }
       }
     },
+    "Manter minha conta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep my account"
+          }
+        }
+      }
+    },
     "Marcado": {
       "localizations": {
         "en": {
@@ -3041,6 +3611,16 @@
         }
       }
     },
+    "Mensal ativa": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monthly, active"
+          }
+        }
+      }
+    },
     "Meta": {
       "localizations": {
         "en": {
@@ -3087,6 +3667,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Goals with images and words"
+          }
+        }
+      }
+    },
+    "Metas e murais sem limite, áreas misturadas no mesmo mural e a revisão guiada da semana.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlimited goals and boards, mixed areas on the same board and the guided weekly review."
+          }
+        }
+      }
+    },
+    "Metas sem limite": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlimited goals"
           }
         }
       }
@@ -3141,6 +3741,16 @@
         }
       }
     },
+    "Modelo que separa as fotos por assunto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model that sorts photos by subject"
+          }
+        }
+      }
+    },
     "Montadas com as suas áreas": {
       "localizations": {
         "en": {
@@ -3157,6 +3767,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Building your first board"
+          }
+        }
+      }
+    },
+    "Mostra a resposta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shows the answer"
+          }
+        }
+      }
+    },
+    "Mostra como o app fica em cada situação. Nada é cobrado.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shows how the app looks in each case. Nothing is charged."
           }
         }
       }
@@ -3271,6 +3901,16 @@
         }
       }
     },
+    "Murais sem limite": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlimited boards"
+          }
+        }
+      }
+    },
     "Mural": {
       "localizations": {
         "en": {
@@ -3371,6 +4011,16 @@
         }
       }
     },
+    "Na aba Murais, abra o mural e toque em Editar. Você troca as fotos, a frase, o título e o formato.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Boards, open the board and tap Edit. You can change the photos, the phrase, the title and the layout."
+          }
+        }
+      }
+    },
     "Nada ainda": {
       "localizations": {
         "en": {
@@ -3407,6 +4057,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nothing for today. Enjoy your day."
+          }
+        }
+      }
+    },
+    "Nem nome, nem e-mail, nem metas, nem fotos. Só você acessa o que está no seu iCloud.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No name, email, goals or photos. Only you can access what is in your iCloud."
           }
         }
       }
@@ -3491,6 +4151,16 @@
         }
       }
     },
+    "Nesta instalação": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In this install"
+          }
+        }
+      }
+    },
     "No %@, cada meta vira passos pequenos, e o de hoje aparece primeiro.": {
       "localizations": {
         "en": {
@@ -3551,6 +4221,26 @@
         }
       }
     },
+    "No grátis, até 3.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Up to 3 on the free plan."
+          }
+        }
+      }
+    },
+    "No teste grátis": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On the free trial"
+          }
+        }
+      }
+    },
     "Nome do mural": {
       "localizations": {
         "en": {
@@ -3601,12 +4291,32 @@
         }
       }
     },
+    "Novos todo dia, com uma área ou várias juntas. No grátis, 1.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New every day, with one area or several together. 1 on the free plan."
+          }
+        }
+      }
+    },
     "Não achou o seu? Escreva do seu jeito.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Can't find yours? Write it your way."
+          }
+        }
+      }
+    },
+    "Não conseguimos abrir o que está na conta. Nada foi apagado nem trocado: fale com a gente em Ajuda.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We couldn't open what is in the account. Nothing was deleted or replaced: contact us in Help."
           }
         }
       }
@@ -3627,6 +4337,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "We couldn't reach the App Store right now. Try again in a moment."
+          }
+        }
+      }
+    },
+    "Não deu para guardar agora. O app tenta de novo sozinho.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't save right now. The app will try again on its own."
           }
         }
       }
@@ -3701,6 +4421,26 @@
         }
       }
     },
+    "Não tem": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No"
+          }
+        }
+      }
+    },
+    "Nós não recebemos nada": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We receive nothing"
+          }
+        }
+      }
+    },
     "O apelido e o progresso da meta do foco do mês.": {
       "localizations": {
         "en": {
@@ -3721,12 +4461,42 @@
         }
       }
     },
+    "O app guarda sozinho quando algo muda.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The app saves on its own when something changes."
+          }
+        }
+      }
+    },
+    "O app volta ao começo. As fotos da sua galeria não mudam.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The app starts over. The photos in your library do not change."
+          }
+        }
+      }
+    },
     "O dia da conquista": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "The day it comes true"
+          }
+        }
+      }
+    },
+    "O iCloud não respondeu, e nada foi apagado. Tente de novo em instantes.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud did not respond, and nothing was deleted. Try again in a moment."
           }
         }
       }
@@ -3771,6 +4541,36 @@
         }
       }
     },
+    "O que entra no completo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What's in the full version"
+          }
+        }
+      }
+    },
+    "O que esta conta tinha no iCloud foi apagado. O que está neste iPhone continua aqui.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What this account had in iCloud was deleted. What is on this iPhone stays here."
+          }
+        }
+      }
+    },
+    "O que funcionou, o que pesou e o que mudar.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What worked, what felt heavy and what to change."
+          }
+        }
+      }
+    },
     "O que mais pesa hoje": {
       "localizations": {
         "en": {
@@ -3787,6 +4587,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "What weighed on your week most"
+          }
+        }
+      }
+    },
+    "O que o %@ tinha guardado no seu iCloud foi apagado.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What %@ had stored in your iCloud was deleted."
           }
         }
       }
@@ -3827,6 +4637,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "The %@ album keeps your boards in Photos, so your Lock Screen can change them on its own."
+          }
+        }
+      }
+    },
+    "O último passo é nos Ajustes do iPhone": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The last step is in iPhone Settings"
           }
         }
       }
@@ -3971,6 +4791,16 @@
         }
       }
     },
+    "Outro aparelho seu usa uma versão mais nova do %@. Atualize o app aqui.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Another device of yours uses a newer version of %@. Update the app here."
+          }
+        }
+      }
+    },
     "Ouvir": {
       "localizations": {
         "en": {
@@ -3987,6 +4817,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Listen 7 min"
+          }
+        }
+      }
+    },
+    "Pagamento com problema": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Payment problem"
+          }
+        }
+      }
+    },
+    "Pagamento pendente": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Payment pending"
           }
         }
       }
@@ -4037,6 +4887,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "To save, allow access to Photos in Settings."
+          }
+        }
+      }
+    },
+    "Para tirar o %@ dos apps com login da Apple, abra Ajustes, toque no seu nome, em “Iniciar Sessão com a Apple”, no %@ e em Apagar.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To remove %@ from the apps that use Sign in with Apple, open Settings, tap your name, “Sign in with Apple”, %@ and Delete."
           }
         }
       }
@@ -4111,12 +4971,42 @@
         }
       }
     },
+    "Passos rápidos. Dá para fazer depois, em Você.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quick steps. You can do them later, in You."
+          }
+        }
+      }
+    },
     "Pausar": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Pause"
+          }
+        }
+      }
+    },
+    "Pedido enviado. A Apple responde por e-mail.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Request sent. Apple will reply by email."
+          }
+        }
+      }
+    },
+    "Pedir reembolso": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Request a refund"
           }
         }
       }
@@ -4161,12 +5051,32 @@
         }
       }
     },
+    "Plano anual": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yearly plan"
+          }
+        }
+      }
+    },
     "Plano completo": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Full plan"
+          }
+        }
+      }
+    },
+    "Plano mensal": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monthly plan"
           }
         }
       }
@@ -4187,6 +5097,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "You can leave this screen. We keep going in the background."
+          }
+        }
+      }
+    },
+    "Política de privacidade": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy Policy"
           }
         }
       }
@@ -4237,6 +5157,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Short on time"
+          }
+        }
+      }
+    },
+    "Preços vindos da loja": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prices from the store"
           }
         }
       }
@@ -4321,6 +5251,36 @@
         }
       }
     },
+    "Que bom ter você de volta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Good to have you back"
+          }
+        }
+      }
+    },
+    "Quem cobra é a Apple, na sua conta. A assinatura renova sozinha até você cancelar. Ao cancelar, ela vale até o fim do período já pago.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple charges your account. The subscription renews automatically until you cancel. After cancelling, it lasts until the end of the period already paid."
+          }
+        }
+      }
+    },
+    "Quem cobra é a Apple. Para parar a cobrança, cancele antes de apagar a conta.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple handles the billing. To stop being charged, cancel before deleting the account."
+          }
+        }
+      }
+    },
     "Quem estou me tornando": {
       "localizations": {
         "en": {
@@ -4357,6 +5317,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Get today's step at the time you choose."
+          }
+        }
+      }
+    },
+    "Receber lembretes": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Get reminders"
           }
         }
       }
@@ -4401,12 +5371,32 @@
         }
       }
     },
+    "Restaurar só a assinatura": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore the subscription only"
+          }
+        }
+      }
+    },
     "Revisar a semana": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Review your week"
+          }
+        }
+      }
+    },
+    "Revisão guiada da semana": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guided weekly review"
           }
         }
       }
@@ -4427,6 +5417,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Morning ritual"
+          }
+        }
+      }
+    },
+    "Sai do seu iCloud e deste iPhone. Não dá para desfazer.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It leaves your iCloud and this iPhone. It cannot be undone."
+          }
+        }
+      }
+    },
+    "Sai do seu iCloud. O que está neste iPhone continua aqui. Não dá para desfazer.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It leaves your iCloud. What is on this iPhone stays here. It cannot be undone."
+          }
+        }
+      }
+    },
+    "Sair da conta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign out"
+          }
+        }
+      }
+    },
+    "Sair da conta?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign out?"
           }
         }
       }
@@ -4551,6 +5581,16 @@
         }
       }
     },
+    "Sem conexão com o iCloud agora. O app tenta de novo sozinho.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Can't reach iCloud right now. The app will try again on its own."
+          }
+        }
+      }
+    },
     "Sem horário": {
       "localizations": {
         "en": {
@@ -4561,12 +5601,12 @@
         }
       }
     },
-    "Sem lembretes, tudo bem: seu mural do dia continua te esperando na aba Murais. Se quiser avisos depois, ligue em Você.": {
+    "Sem lembretes, tudo bem: seu mural do dia continua te esperando na aba Murais. Se quiser avisos depois, ligue nos Ajustes do iPhone.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No reminders, no problem: today's board is always waiting for you in Boards. If you want reminders later, turn them on in You."
+            "value": "No reminders, no problem: today's board is always waiting for you in Boards. If you want them later, turn them on in iPhone Settings."
           }
         }
       }
@@ -4597,6 +5637,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "No preview"
+          }
+        }
+      }
+    },
+    "Sem senha nova": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No new password"
           }
         }
       }
@@ -4677,6 +5727,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Your main focus"
+          }
+        }
+      }
+    },
+    "Seu iCloud está sem espaço. Faltam %lld fotos: libere espaço ou desligue as fotos aqui embaixo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your iCloud is full. %lld photos are missing: free up space or turn photos off below."
+          }
+        }
+      }
+    },
+    "Seu iCloud está sem espaço. Libere espaço para guardar o que falta.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your iCloud is full. Free up space to save the rest."
           }
         }
       }
@@ -4881,12 +5951,42 @@
         }
       }
     },
-    "Sincronizado": {
+    "Sua assinatura": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Synced"
+            "value": "Your subscription"
+          }
+        }
+      }
+    },
+    "Sua assinatura está ativa neste iPhone.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your subscription is active on this iPhone."
+          }
+        }
+      }
+    },
+    "Sua assinatura não acaba junto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your subscription does not end with it"
+          }
+        }
+      }
+    },
+    "Sua conta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your account"
           }
         }
       }
@@ -4907,6 +6007,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Your goal is saved without steps. You choose whenever you like."
+          }
+        }
+      }
+    },
+    "Suas coisas estão de volta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your things are back"
           }
         }
       }
@@ -4951,6 +6061,16 @@
         }
       }
     },
+    "Suas metas ficam no seu iPhone e no seu iCloud. Nós não as recebemos.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your goals live on your iPhone and your iCloud. We don't receive them."
+          }
+        }
+      }
+    },
     "Suas metas ficam no seu iPhone. O app não as envia para lugar nenhum.": {
       "localizations": {
         "en": {
@@ -4981,6 +6101,16 @@
         }
       }
     },
+    "Suas metas, seus murais e suas fotos ficam guardados no seu iCloud.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your goals, boards and photos are kept in your iCloud."
+          }
+        }
+      }
+    },
     "Sugestão: %@": {
       "localizations": {
         "en": {
@@ -5001,12 +6131,22 @@
         }
       }
     },
-    "Só aparece na versão de teste. Desligue para ver o app como no plano grátis.": {
+    "São cópias menores e usam o espaço do seu iCloud. Sem elas, vão só as metas e os murais.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Only shown in test builds. Turn it off to see the app as on the free plan."
+            "value": "They are smaller copies and use your iCloud storage. Without them, only goals and boards are kept."
+          }
+        }
+      }
+    },
+    "Só aparecem na versão de teste.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only in the test version."
           }
         }
       }
@@ -5017,16 +6157,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Only my photos"
-          }
-        }
-      }
-    },
-    "Só para olhar: nada é gravado, pedido ou comprado.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Just to look: nothing is saved, requested or bought."
           }
         }
       }
@@ -5077,6 +6207,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lock Screen: no boards yet"
+          }
+        }
+      }
+    },
+    "Tem": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yes"
           }
         }
       }
@@ -5151,6 +6291,16 @@
         }
       }
     },
+    "Termos de uso": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terms of Use"
+          }
+        }
+      }
+    },
     "Teste grátis ativo": {
       "localizations": {
         "en": {
@@ -5171,12 +6321,22 @@
         }
       }
     },
-    "Teste grátis por 7 dias.": {
+    "Teste grátis, 1º dia": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Free for 7 days."
+            "value": "Free trial, day 1"
+          }
+        }
+      }
+    },
+    "Teste grátis, 5º dia": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Free trial, day 5"
           }
         }
       }
@@ -5197,6 +6357,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Remove from the app"
+          }
+        }
+      }
+    },
+    "Tirar este horário": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove this time"
           }
         }
       }
@@ -5411,6 +6581,16 @@
         }
       }
     },
+    "Toque para arrumar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap to fix it"
+          }
+        }
+      }
+    },
     "Trabalho com propósito": {
       "localizations": {
         "en": {
@@ -5551,6 +6731,16 @@
         }
       }
     },
+    "Trocou de iPhone, tudo volta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New iPhone, everything comes back"
+          }
+        }
+      }
+    },
     "Tudo bem. Você ainda pode baixar ou compartilhar cada mural e usar como fundo de tela quando quiser. Se mudar de ideia, é só ligar em Ajustes.": {
       "localizations": {
         "en": {
@@ -5561,12 +6751,52 @@
         }
       }
     },
+    "Tudo continua neste iPhone. O que já foi guardado continua no seu iCloud e volta quando você entrar de novo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Everything stays on this iPhone. What was already saved stays in your iCloud and comes back when you sign in again."
+          }
+        }
+      }
+    },
     "Tudo feito por hoje.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "All done for today."
+          }
+        }
+      }
+    },
+    "Tudo guardado": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All saved"
+          }
+        }
+      }
+    },
+    "Tudo guardado no seu iCloud": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Everything saved in your iCloud"
+          }
+        }
+      }
+    },
+    "Tudo guardado no seu iCloud, para quando trocar de iPhone.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Everything kept in your iCloud, for when you change iPhones."
           }
         }
       }
@@ -5617,6 +6847,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "A peaceful love"
+          }
+        }
+      }
+    },
+    "Um aviso com o mural e o passo do dia, na hora que você escolher.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A notification with the day's board and step, at the time you choose."
           }
         }
       }
@@ -5691,6 +6931,16 @@
         }
       }
     },
+    "Um álbum inteiro ou uma a uma. Nós não recebemos as suas fotos.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A whole album or one by one. We don't receive your photos."
+          }
+        }
+      }
+    },
     "Uma nova função": {
       "localizations": {
         "en": {
@@ -5761,6 +7011,16 @@
         }
       }
     },
+    "Usar estas": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use these"
+          }
+        }
+      }
+    },
     "Usar nos murais": {
       "localizations": {
         "en": {
@@ -5781,6 +7041,16 @@
         }
       }
     },
+    "Usar um código": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use a code"
+          }
+        }
+      }
+    },
     "Vale até %@": {
       "localizations": {
         "en": {
@@ -5797,6 +7067,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Applies to new boards. Existing ones are rebuilt when you change it."
+          }
+        }
+      }
+    },
+    "Ver as fotos escolhidas": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See the chosen photos"
+          }
+        }
+      }
+    },
+    "Ver como, no site da Apple": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See how, on Apple's website"
           }
         }
       }
@@ -5891,6 +7181,16 @@
         }
       }
     },
+    "Ver os planos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See the plans"
+          }
+        }
+      }
+    },
     "Ver planos": {
       "localizations": {
         "en": {
@@ -5917,6 +7217,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Checking your subscription…"
+          }
+        }
+      }
+    },
+    "Versão %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version %@"
+          }
+        }
+      }
+    },
+    "Versão de teste: a compra é de mentira e nada é cobrado.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test version: the purchase is fake and nothing is charged."
           }
         }
       }
@@ -6011,12 +7331,12 @@
         }
       }
     },
-    "Você escolhe um álbum, e ele entra inteiro. As fotos ficam só no seu iPhone.": {
+    "Você entra com a sua conta da Apple.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "You pick an album, and it comes in whole. The photos stay on your iPhone."
+            "value": "You sign in with your Apple Account."
           }
         }
       }
@@ -6107,16 +7427,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "done on %@"
-          }
-        }
-      }
-    },
-    "iCloud": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iCloud"
           }
         }
       }
@@ -6317,6 +7627,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Temporary audio"
+          }
+        }
+      }
+    },
+    "É opcional. O app funciona igual sem conta.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It's optional. The app works the same without an account."
+          }
+        }
+      }
+    },
+    "Última vez: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last time: %@"
           }
         }
       }

@@ -18,6 +18,7 @@ IMAGENS = RAIZ / "App/Lumea/Resources/Imagens"
 MANIFESTO = IMAGENS / "manifest.json"
 SAIDA_APP = RAIZ / "App/Lumea/Resources/Classificador/areas_siglip.json"
 CACHE = RAIZ / ".tmp/siglip/cache"
+RETAG = PASTA / "retag_pacote.json"
 
 MODELO_PADRAO = "google/siglip2-base-patch16-256"
 TAMANHO = 256
@@ -31,15 +32,31 @@ def manifesto() -> list[dict]:
 
 
 def ajustes_do_gabarito() -> dict[str, str]:
-    """id da foto → área nova (gabarito_ajustes.json: Estudos e paisagens em Viagens)."""
+    """id da foto → área nova (gabarito_ajustes.json: Estudos, paisagens em Viagens e aquarelas em Lazer)."""
     aj = json.loads((PASTA / "gabarito_ajustes.json").read_text(encoding="utf-8"))
     return {foto: area for area, d in aj.items() if isinstance(d, dict) for foto in d["fotos"]}
 
 
 def gabarito(itens: list[dict], ajustar: bool = True) -> list[str]:
-    """Área certa de cada foto: a do manifest, com os ajustes da rodada 2."""
+    """Área certa de cada foto: a do manifest, com os ajustes das rodadas 2 e 8b (a mesma que o app usa)."""
     aj = ajustes_do_gabarito() if ajustar else {}
     return [aj.get(x["id"], x["area"]) for x in itens]
+
+
+def subtemas_do_app(itens: list[dict]) -> list[str]:
+    """Subtema completo de cada foto como o app usa: o do manifest, com as trocas de retag_pacote.json."""
+    novo = {f["id"]: f["subtema"] for f in json.loads(RETAG.read_text(encoding="utf-8"))["fotos"]}
+    return [novo.get(x["id"], f'{x["area"]}.{x["subtema"]}') for x in itens]
+
+
+def conferir_gabarito() -> None:
+    """A área certa da calibração tem de ser a que o app usa (retag_pacote.json, igual ao PackRetag do Swift)."""
+    app = {f["id"]: f["area"] for f in json.loads(RETAG.read_text(encoding="utf-8"))["fotos"]}
+    aqui = ajustes_do_gabarito()
+    if app != aqui:
+        dif = sorted(f for f in set(app) | set(aqui) if app.get(f) != aqui.get(f))
+        raise SystemExit(f"gabarito_ajustes.json e retag_pacote.json não batem em {len(dif)} fotos: {', '.join(dif)}. "
+                         "Acerte gabarito_ajustes.json, rode retag.py e copie a lista para RetagDoPacote.swift.")
 
 
 def frases() -> dict:
@@ -52,6 +69,39 @@ def carregar(modelo: str = MODELO_PADRAO):
     m = AutoModel.from_pretrained(modelo).eval()
     p = AutoProcessor.from_pretrained(modelo)
     return m, p
+
+
+class ModeloSobDemanda:
+    """Carrega o modelo (1,5 GB na memória) só quando um vetor falta no cache. Com tudo no cache, calibrar leva segundos."""
+
+    def __init__(self, modelo: str = MODELO_PADRAO):
+        self.modelo = modelo
+        self._par = None
+
+    @property
+    def par(self):
+        if self._par is None:
+            self._par = carregar(self.modelo)
+        return self._par
+
+    def get_image_features(self, **k):
+        return self.par[0].get_image_features(**k)
+
+    def textos(self, textos: list[str]) -> np.ndarray:
+        """Um vetor por frase, guardado em .tmp/siglip/cache: mudou uma frase, só ela é calculada de novo."""
+        CACHE.mkdir(parents=True, exist_ok=True)
+        arquivo = CACHE / f"textos-{hashlib.sha1(self.modelo.encode()).hexdigest()[:12]}.npz"
+        guardados: dict[str, np.ndarray] = {}
+        if arquivo.exists():
+            z = np.load(arquivo, allow_pickle=False)
+            guardados = dict(zip(z["t"].tolist(), z["v"]))
+        faltam = sorted(set(textos) - set(guardados))
+        for i in range(0, len(faltam), 160):  # grava aos poucos: se parar no meio, não perde o que já fez
+            parte = faltam[i:i + 160]
+            guardados.update(zip(parte, vetores_de_textos(*self.par, parte)))
+            np.savez(arquivo, t=np.array(list(guardados)), v=np.stack(list(guardados.values())))
+            print(f"  {min(i + 160, len(faltam))} de {len(faltam)} frases novas", flush=True)
+        return np.stack([guardados[t] for t in textos])
 
 
 def _tensor(saida) -> torch.Tensor:
@@ -93,7 +143,7 @@ def vetores_de_textos(m, p, textos: list[str], lote: int = 32) -> np.ndarray:
 
 
 def vetores_do_pacote(m, modelo: str) -> tuple[list[dict], np.ndarray]:
-    """Vetores das 252 fotos, guardados em .tmp/siglip/cache."""
+    """Vetores de todas as fotos do pacote, guardados em .tmp/siglip/cache."""
     itens = manifesto()
     CACHE.mkdir(parents=True, exist_ok=True)
     chave = hashlib.sha1((modelo + "|" + "|".join(x["arquivo"] for x in itens)).encode()).hexdigest()[:12]
@@ -111,7 +161,7 @@ def normalizar(v: np.ndarray) -> np.ndarray:
 
 
 def notas_por_regra(img: np.ndarray, vet_frases: np.ndarray, area_da_frase: list[str], regra: str) -> np.ndarray:
-    """(fotos × 10) com a nota de cada área, na ordem de AREAS. É a regra que o app usa.
+    """(fotos × 11) com a nota de cada área, na ordem de AREAS. É a regra que o app usa.
     frase: maior cosseno com uma frase da área; top3: média dos 3 maiores."""
     cos = img @ vet_frases.T
     colunas = []

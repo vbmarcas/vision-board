@@ -54,8 +54,8 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: $(LUMEA_BUNDLE_ID)
         PRODUCT_NAME: Lumea
-        CODE_SIGN_ENTITLEMENTS: Lumea/Lumea.entitlements
-        ASSETCATALOG_COMPILER_APPICON_NAME: ""
+        CODE_SIGN_ENTITLEMENTS: $(LUMEA_ENTITLEMENTS)
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         LOCALIZATION_PREFERS_STRING_CATALOGS: YES
         SWIFT_EMIT_LOC_STRINGS: YES
     info:
@@ -66,7 +66,8 @@ targets:
         CFBundleLocalizations: [pt-BR, en]
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
-        UILaunchScreen: {}
+        # A tela de abertura no fundo claro do app (Assets.xcassets), sem o clarão branco.
+        UILaunchScreen: {UIColorName: LaunchBackground}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         UIAppFonts:
           - Montserrat-Light.ttf
@@ -76,14 +77,16 @@ targets:
           - PlayfairDisplay-Regular.ttf
           - PlayfairDisplay-Italic.ttf
         LumeaAppGroup: $(LUMEA_APP_GROUP)
+        # Conta (rodada 9): o espaço no iCloud da pessoa; vazio nos builds sem assinatura.
+        LumeaICloud: $(LUMEA_ICLOUD)
         ITSAppUsesNonExemptEncryption: false
         # Links dos widgets e das notificações (decisão 38): lumea://metas e lumea://murais.
         CFBundleURLTypes:
           - CFBundleURLName: $(PRODUCT_BUNDLE_IDENTIFIER)
             CFBundleURLSchemes: [lumea]
         # Textos dos avisos do sistema (docs/copy/TEXTOS_1_0_SEM_AUDIO.md, R19; o inglês fica em InfoPlist.xcstrings).
-        NSPhotoLibraryUsageDescription: "O Lumea lê o álbum que você escolher, para usar essas fotos nos seus murais, e cria o álbum “Lumea” com os murais para a tela de bloqueio. O app não envia nada para fora do iPhone."
-        NSPhotoLibraryAddUsageDescription: "O Lumea lê o álbum que você escolher, para usar essas fotos nos seus murais, e cria o álbum “Lumea” com os murais para a tela de bloqueio. O app não envia nada para fora do iPhone."
+        NSPhotoLibraryUsageDescription: "O Lumea lê o álbum que você escolher, para usar essas fotos nos seus murais, e cria o álbum “Lumea” com os murais para a tela de bloqueio. Nós não recebemos as suas fotos."
+        NSPhotoLibraryAddUsageDescription: "O Lumea lê o álbum que você escolher, para usar essas fotos nos seus murais, e cria o álbum “Lumea” com os murais para a tela de bloqueio. Nós não recebemos as suas fotos."
 
   LumeaWidget:
     type: app-extension

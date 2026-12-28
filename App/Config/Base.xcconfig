@@ -5,6 +5,11 @@
 LUMEA_BUNDLE_ID = com.vbmarcas.lumea
 LUMEA_APP_GROUP = group.com.vbmarcas.lumea
 
+// Conta (rodada 9, decisão 55): o espaço do app no iCloud da pessoa. Vazio aqui: sem assinatura (simulador), o app não tem o direito
+// de iCloud e a conta nem aparece. Quem liga é o Assinatura.xcconfig (Personal e Release).
+LUMEA_ICLOUD =
+LUMEA_ENTITLEMENTS = Lumea/Lumea.entitlements
+
 // A 1.0 não chama IA nem a internet (decisão 36; auditor-1, achado 11): o endereço do servidor saiu daqui
 // e o cliente de rede está guardado em App/ForaDoApp/AIRuntime.swift.
 

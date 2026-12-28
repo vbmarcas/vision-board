@@ -1,5 +1,5 @@
 {
-  "nota": "Ajustes do gabarito da calibração (rodada 2, decisões 51 e 52). A área do manifest.json vale para as outras fotos. Escolhidos a olho, por folha de contato.",
+  "nota": "Ajustes do gabarito da calibração (rodada 2, decisões 51 e 52; rodada 8b, decisão 54). A área do manifest.json vale para as outras fotos. Escolhidos a olho, por folha de contato. Tem de bater com retag_pacote.json, que é o que o app usa: calibrar.py confere.",
   "studies": {
     "motivo": "Mostram livro, leitura ou estudo (decisão 51: Estudos fica com leitura, cursos, faculdade, provas). reading-01 e reading-03 entram porque o subtema leitura passou inteiro para Estudos, mesmo com o livro pouco visível. Ficam fora: spirituality.faith-09 (bíblia: fé), personal_growth.discipline-* (diário e planner: disciplina), home.decor-01 (livros como decoração), health_body.rest-05 (o livro é detalhe).",
     "fotos": [
@@ -38,6 +38,17 @@
       "finances.freedom-01",
       "finances.freedom-02",
       "finances.freedom-03"
+    ]
+  },
+  "leisure": {
+    "motivo": "As aquarelas saíram de Novas habilidades (rodada 8b, decisão 54): um mural de inglês vinha com elas. Agora são Arte e criatividade.",
+    "fotos": [
+      "personal_growth.skills-01",
+      "personal_growth.skills-02",
+      "personal_growth.skills-03",
+      "personal_growth.skills-04",
+      "personal_growth.skills-05",
+      "personal_growth.skills-06"
     ]
   }
 }

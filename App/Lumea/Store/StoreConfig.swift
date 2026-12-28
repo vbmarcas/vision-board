@@ -11,8 +11,9 @@ enum StoreConfig {
     static let monthlyID = "com.vbmarcas.lumea.mensal"
     static let productIDs = [annualID, monthlyID]
 
-    /// Termos de uso: o contrato padrão da Apple (EULA) até termos próprios existirem. PROVISÓRIO.
+    /// Termos de uso: o contrato padrão da Apple (EULA), que a loja aceita sem outro no lugar.
+    /// A política de privacidade abre dentro do app (`PrivacyPolicyView`); o endereço público dela vai na ficha da loja.
     static let termsURL = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!
-    /// Política de privacidade. PROVISÓRIO: endereço reservado de exemplo até o site existir (rodada 5).
-    static let privacyURL = URL(string: "https://example.com/lumea/privacidade")!
+    /// "Gerenciar seus apps com Iniciar Sessão com a Apple": a página da Apple, no idioma de quem abre.
+    static let appleSignInHelpURL = URL(string: "https://support.apple.com/102571")!
 }

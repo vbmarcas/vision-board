@@ -63,6 +63,13 @@ enum PhotoLibrary {
         return thumbnail(source: source, maxPixel: maxPixel)
     }
 
+    /// Uma foto que ainda não está no app (o modo ensaio do início), pequena e sem gravar nada.
+    static func preview(_ data: Data, maxPixel: CGFloat) -> UIImage? {
+        CGImageSourceCreateWithData(data as CFData, [kCGImageSourceShouldCache: false] as CFDictionary)
+            .flatMap { thumbnail(source: $0, maxPixel: maxPixel) }
+            .map { UIImage(cgImage: $0) }
+    }
+
     static func thumbnail(source: CGImageSource, maxPixel: CGFloat) -> CGImage? {
         let options: [CFString: Any] = [
             kCGImageSourceCreateThumbnailFromImageAlways: true,
@@ -122,6 +129,26 @@ enum UserPhotoFiles {
     static func delete(_ id: UUID) {
         try? FileManager.default.removeItem(at: url(id))
         PhotoLibrary.forget(PhotoSource.userPhotoID(id))
+    }
+
+    /// As fotos com arquivo neste iPhone (a conta sobe as que faltam lá e traz as que faltam aqui).
+    static var saved: Set<UUID> {
+        let names = (try? FileManager.default.contentsOfDirectory(atPath: folder.path)) ?? []
+        return Set(names.compactMap { name in
+            name.hasSuffix(".jpg") ? UUID(uuidString: String(name.dropLast(4))) : nil
+        })
+    }
+
+    /// A cópia que veio da conta (rodada 9): o arquivo que o iCloud entrega é provisório e vai na hora para a pasta do app,
+    /// com a mesma proteção das outras.
+    static func keepCopy(of source: URL, id: UUID) -> Bool {
+        let protection: [FileAttributeKey: Any] = [.protectionKey: FileProtectionType.completeUntilFirstUserAuthentication]
+        try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true, attributes: protection)
+        let target = url(id)
+        if FileManager.default.fileExists(atPath: target.path) { return true }
+        guard (try? FileManager.default.copyItem(at: source, to: target)) != nil else { return false }
+        try? FileManager.default.setAttributes(protection, ofItemAtPath: target.path)
+        return true
     }
 
     /// Todas as cópias de uma vez ("Começar do zero"). A pasta nasce de novo no próximo `save`.
@@ -363,6 +390,16 @@ struct PhotoDraftBatch: Identifiable {
 /// As imagens pequenas dos murais para o widget (rodada 5a): o mural montado, nunca uma foto solta.
 @MainActor
 enum WidgetBoardImages {
+    /// As fotos destes murais chegaram agora (pela conta): a próxima gravação refaz as imagens deles.
+    static func forget(_ boards: [Board]) {
+        guard let folder = SharedStore.containerURL else { return }
+        for board in boards {
+            for small in [true, false] {
+                try? FileManager.default.removeItem(at: folder.appendingPathComponent(SharedStore.boardImageName(board, small: small)))
+            }
+        }
+    }
+
     /// Grava as que faltam (uma pequena e uma média por mural) e apaga as de murais que não existem mais.
     static func write(_ boards: [Board]) {
         guard let folder = SharedStore.containerURL else { return }

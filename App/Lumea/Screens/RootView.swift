@@ -122,6 +122,15 @@ struct DemoScreenView: View {
             let drafts = model.demoUserPhotos
             PhotoReviewView(drafts: drafts, album: model.demoAlbums.first, selecting: true,
                             selected: Set([drafts[0].id, drafts[2].id]))
+        case .account, .accountOn: AccountView()
+        case .accountDelete: DeleteAccountView()
+        case .accountDeleted: DeleteAccountView(done: true)
+        case .haveAccount: HaveAccountSheet(onStart: {}, onRestoredSubscription: {})  // botoes.py: só a foto 38
+        case .subscription: SubscriptionView()
+        case .reminders: RemindersView()
+        case .privacy: PrivacyPolicyView()
+        case .help: HelpView()
+        case .testTools: testTools
         case .step1, .step2, .step3:
             PhotoStepsView(onImport: {}, start: screen.stepIndex ?? 0)  // botoes.py: só as fotos 35
         case .boardOpenNoAccess:
@@ -133,5 +142,13 @@ struct DemoScreenView: View {
                 BoardFullView(board: board)
             }
         }
+    }
+
+    @ViewBuilder private var testTools: some View {
+        #if DEBUG || PERSONAL
+        TestToolsView()
+        #else
+        EmptyView()
+        #endif
     }
 }

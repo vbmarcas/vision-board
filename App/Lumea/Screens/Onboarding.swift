@@ -26,6 +26,8 @@ struct OnboardingFlow: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var progress: OnboardingProgress
     @State private var forward = true
+    /// O que ela tocou na tela das fotos: a 9b já abre nisso.
+    @State private var photoEntry: PhotoEntry?
     /// Modo ensaio: fecha e volta para Você (no fim ou no X).
     private let onExit: (() -> Void)?
 
@@ -100,8 +102,8 @@ struct OnboardingFlow: View {
         case .whyNot: WhyNotScreen(answers: progress.answers, onContinue: advance)
         case .firstStep: PlanStepScreen(answers: $progress.answers, onContinue: advance)
         case .commitment: CommitmentScreen(answers: $progress.answers, onContinue: advance)
-        case .photos: PhotoSourceScreen(answers: $progress.answers, onContinue: advance)
-        case .myPhotos: MyPhotosScreen(answers: $progress.answers, onContinue: advance)
+        case .photos: PhotoSourceScreen(answers: $progress.answers, onMine: useMyPhotos, onContinue: advance)
+        case .myPhotos: MyPhotosScreen(answers: $progress.answers, entry: $photoEntry, onContinue: advance)
         case .building: BuildingScreen(answers: $progress.answers, onDone: advance)
         case .demo: LockDemoScreen(answers: progress.answers, onContinue: advance)
         case .result: ResultScreen(answers: progress.answers, onContinue: advance)
@@ -128,6 +130,13 @@ struct OnboardingFlow: View {
     private func restored() {
         forward = true
         progress.restoredSubscription()
+    }
+
+    /// 9 · Um dos botões de "Usar as minhas fotos": a tela seguinte abre já no que ela tocou.
+    private func useMyPhotos(_ entry: PhotoEntry) {
+        photoEntry = entry
+        progress.answers.ownPhotos = true
+        advance()
     }
 
     private func purchased() {
@@ -247,7 +256,11 @@ enum OnboardingCopy {
     static let sourceSubtitle: LocalizedStringKey =
         "Os murais aparecem na tela de bloqueio e mudam todo dia. Escolha de onde vêm as fotos."
     static let sourceMine: LocalizedStringKey = "Usar as minhas fotos"
-    static let sourceMineLine: LocalizedStringKey = "Você escolhe um álbum, e ele entra inteiro. As fotos ficam só no seu iPhone."
+    static let sourceMineLine: LocalizedStringKey = "Um álbum inteiro ou uma a uma. Nós não recebemos as suas fotos."
+    /// O caminho de quem ainda não juntou as fotos: o passo a passo do Pinterest até o álbum.
+    static let sourceHow: LocalizedStringKey = "Como juntar suas fotos no Pinterest"
+    static let sourceSeeChosen: LocalizedStringKey = "Ver as fotos escolhidas"
+    static let sourceUsePack: LocalizedStringKey = "Usar estas"
     static var sourcePack: LocalizedStringKey { "Usar as fotos do \(AppIdentity.name)" }
     static let sourcePackLine: LocalizedStringKey = "Já prontas, escolhidas pelo assunto do seu sonho."
     static let sourceNote: LocalizedStringKey = "Dá para mudar depois em Você, em Suas fotos."
@@ -317,11 +330,14 @@ enum OnboardingCopy {
 
     // 15 · O que vem a seguir
     static let nextTitle: LocalizedStringKey = "O que vem a seguir"
-    static let nextSubtitle: LocalizedStringKey = "Dois passos rápidos. Dá para fazer depois."
+    static let nextSubtitle: LocalizedStringKey = "Passos rápidos. Dá para fazer depois, em Você."
     static let reminderStep: LocalizedStringKey = "Lembrete"
     static let reminderDetail: LocalizedStringKey = "Um aviso por dia com o passo de hoje."
     static let lockStep: LocalizedStringKey = "Tela de bloqueio"
     static let lockDetail: LocalizedStringKey = "Seus murais trocando sozinhos."
+    static let accountStep: LocalizedStringKey = "Sua conta"
+    static let accountDetail: LocalizedStringKey = "Tudo guardado no seu iCloud, para quando trocar de iPhone."
+    static let accountDone: LocalizedStringKey = "Conta criada. Suas coisas ficam no seu iCloud."
     static let doLater: LocalizedStringKey = "Fazer depois"
     static let reminderDone: LocalizedStringKey = "Lembrete pronto."
     // Item 70 (R22.5, seção 7): o álbum Lumea. Nenhum texto diz o que tocar no aviso do iPhone.
@@ -356,8 +372,16 @@ struct WelcomeScreen: View {
     let onRestored: () -> Void
     @State private var restoring = false
     @State private var notFound = false
+    @State private var showAccount = false
 
-    /// "Já tenho conta": a Apple devolve as compras desta conta. Com a assinatura, pula para o fim.
+    /// "Já tenho conta" (rodada 9): entrar com a Apple e trazer tudo do iCloud. Nas versões sem a conta e no ensaio, fica o
+    /// caminho de antes, que só procura a assinatura.
+    private func haveAccount() {
+        guard !restoring, !model.isDemo else { return }
+        if model.account.isAvailable && !rehearsal { showAccount = true } else { restore() }
+    }
+
+    /// A Apple devolve as compras desta conta. Com a assinatura, pula para o fim.
     private func restore() {
         guard !restoring, !model.isDemo else { return }
         restoring = true
@@ -412,7 +436,7 @@ struct WelcomeScreen: View {
                         .font(Typo.sans(12)).foregroundStyle(Palette.muted)
                         .multilineTextAlignment(.center).frame(maxWidth: .infinity)
                     }
-                    TextLink(title: OnboardingCopy.haveAccount, action: restore)
+                    TextLink(title: OnboardingCopy.haveAccount, action: haveAccount)
                         .disabled(restoring)
                         .opacity(restoring ? 0.6 : 1)
                         .accessibilityIdentifier("boasvindas.restaurar")
@@ -420,6 +444,9 @@ struct WelcomeScreen: View {
                 .padding(.horizontal, Metrics.screenPadding)
                 .padding(.bottom, Metrics.bottomExtra)
             }
+        }
+        .sheet(isPresented: $showAccount) {
+            HaveAccountSheet(onStart: onStart, onRestoredSubscription: onRestored).environment(model)
         }
     }
 }
@@ -752,33 +779,29 @@ struct WhyNotScreen: View {
 
 // MARK: - 9 · De onde vêm as fotos
 
+/// O que ela tocou em "Usar as minhas fotos": a tela seguinte abre já nisso.
+enum PhotoEntry { case album, singles, guide }
+
 /// Rodada 8b (decisão 54): o único momento em que o início fala de fotos, depois de todas as perguntas e logo antes de
-/// montar os murais. Dois caminhos: as fotos dela (a tela 9b ensina a montar o álbum e traz ele inteiro) ou as do Lumea,
-/// já escolhidas pelo assunto do sonho. Tocar num cartão segue em frente.
+/// montar os murais. Dois caminhos: as fotos dela ou as do Lumea, já escolhidas pelo assunto do sonho.
+///
+/// Rodada 9: os botões de incluir as fotos ficam aqui, à vista. Antes o cartão só levava para a tela seguinte, onde eles
+/// estavam, e ela não achou como pôr as fotos.
 struct PhotoSourceScreen: View {
     @Environment(AppModel.self) private var model
     @Environment(\.onboardingRehearsal) private var rehearsal
     @Binding var answers: OnboardingAnswers
+    let onMine: (PhotoEntry) -> Void
     let onContinue: () -> Void
 
     var body: some View {
         OnboardingPage(scrolls: true) {
             ScreenHeading(title: OnboardingCopy.sourceTitle, subtitle: OnboardingCopy.sourceSubtitle)
             VStack(spacing: 14) {
-                Button(action: useMine) {
-                    card(icon: "photo.on.rectangle.angled", title: OnboardingCopy.sourceMine,
-                         line: OnboardingCopy.sourceMineLine, photos: [], main: true)
-                }
-                .buttonStyle(PressStyle())
-                .accessibilityIdentifier("fotos-onboarding.minhas")
-                Button(action: usePack) {
-                    card(icon: "sparkles", title: OnboardingCopy.sourcePack,
-                         line: OnboardingCopy.sourcePackLine, photos: model.packPreview(answers), main: false)
-                }
-                .buttonStyle(PressStyle())
-                .accessibilityIdentifier("fotos-onboarding.lumea")
+                mine
+                pack
             }
-            .padding(.top, 26)
+            .padding(.top, 22)
         } bottom: {
             Text(OnboardingCopy.sourceNote)
                 .font(Typo.sans(12.5)).foregroundStyle(Palette.muted)
@@ -789,9 +812,57 @@ struct PhotoSourceScreen: View {
         }
     }
 
-    private func useMine() {
-        answers.ownPhotos = true
-        onContinue()
+    private var mine: some View {
+        card(main: true) {
+            heading("photo.on.rectangle.angled", OnboardingCopy.sourceMine, OnboardingCopy.sourceMineLine)
+            if answers.photoIDs.isEmpty {
+                WideButton(title: OnboardingCopy.chooseAlbum, icon: "rectangle.stack", height: 50) { onMine(.album) }
+                    .accessibilityIdentifier("fotos-onboarding.album")
+                WideButton(title: OnboardingCopy.chooseOneByOne, icon: "photo", style: .outline, height: 50, fontSize: 13) {
+                    onMine(.singles)
+                }
+                .accessibilityIdentifier("fotos-onboarding.uma-a-uma")
+                howTo
+            } else {
+                // Voltou para cá depois de escolher.
+                WideButton(title: OnboardingCopy.sourceSeeChosen, icon: "photo.on.rectangle", height: 50) { onMine(.guide) }
+                    .accessibilityIdentifier("fotos-onboarding.escolhidas")
+            }
+        }
+    }
+
+    /// Para quem ainda não juntou as fotos: o passo a passo, do Pinterest até o álbum no iPhone.
+    private var howTo: some View {
+        Button { onMine(.guide) } label: {
+            HStack(spacing: 8) {
+                Image(systemName: "book").font(.system(size: 14, weight: .regular))
+                Text(OnboardingCopy.sourceHow).font(Typo.sans(14, .semibold)).multilineTextAlignment(.leading)
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.right").font(.system(size: 12, weight: .light))
+            }
+            .foregroundStyle(Palette.accent)
+            .frame(minHeight: 44)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("fotos-onboarding.como")
+    }
+
+    private var pack: some View {
+        card(main: false) {
+            heading("sparkles", OnboardingCopy.sourcePack, OnboardingCopy.sourcePackLine)
+            HStack(spacing: 6) {
+                ForEach(model.packPreview(answers), id: \.self) { id in
+                    Color.clear
+                        .aspectRatio(0.8, contentMode: .fit)
+                        .overlay { PhotoTile(photoID: id, size: CGSize(width: 90, height: 112)) }
+                        .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+                }
+            }
+            .accessibilityHidden(true)
+            WideButton(title: OnboardingCopy.sourceUsePack, style: .outline, height: 50, action: usePack)
+                .accessibilityIdentifier("fotos-onboarding.lumea")
+        }
     }
 
     private func usePack() {
@@ -807,39 +878,27 @@ struct PhotoSourceScreen: View {
         onContinue()
     }
 
-    private func card(icon: String, title: LocalizedStringKey, line: LocalizedStringKey, photos: [String],
-                      main: Bool) -> some View {
-        VStack(alignment: .leading, spacing: 14) {
-            HStack(spacing: 14) {
-                Image(systemName: icon).font(.system(size: 24)).foregroundStyle(Palette.accent)
-                    .frame(width: 34)
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(title).font(Typo.sans(16.5, .semibold)).foregroundStyle(Palette.ink)
-                    Text(line).font(Typo.sans(13.5)).foregroundStyle(Palette.muted)
-                }
-                .multilineTextAlignment(.leading)
-                .fixedSize(horizontal: false, vertical: true)
-                Spacer(minLength: 0)
-                Image(systemName: "chevron.right").font(.system(size: 13, weight: .light)).foregroundStyle(Palette.handle)
+    private func heading(_ icon: String, _ title: LocalizedStringKey, _ line: LocalizedStringKey) -> some View {
+        HStack(alignment: .top, spacing: 14) {
+            Image(systemName: icon).font(.system(size: 22)).foregroundStyle(Palette.accent).frame(width: 32)
+            VStack(alignment: .leading, spacing: 4) {
+                Text(title).font(Typo.sans(16.5, .semibold)).foregroundStyle(Palette.ink)
+                Text(line).font(Typo.sans(13.5)).foregroundStyle(Palette.muted)
             }
-            if !photos.isEmpty {
-                HStack(spacing: 6) {
-                    ForEach(photos, id: \.self) { id in
-                        Color.clear
-                            .aspectRatio(0.8, contentMode: .fit)
-                            .overlay { PhotoTile(photoID: id, size: CGSize(width: 90, height: 112)) }
-                            .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
-                    }
-                }
-                .accessibilityHidden(true)
-            }
+            .multilineTextAlignment(.leading)
+            .fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 0)
         }
-        .padding(16)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Palette.card, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous)
-            .stroke(main ? Palette.accent : Palette.line, lineWidth: main ? 2 : 1.5))
-        .contentShape(Rectangle())
+        .accessibilityElement(children: .combine)
+    }
+
+    private func card<Content: View>(main: Bool, @ViewBuilder _ content: () -> Content) -> some View {
+        VStack(alignment: .leading, spacing: 12) { content() }
+            .padding(16)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Palette.card, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous)
+                .stroke(main ? Palette.accent : Palette.line, lineWidth: main ? 2 : 1.5))
     }
 }
 
@@ -850,12 +909,15 @@ struct PhotoSourceScreen: View {
 /// - "Escolher um álbum" pede o acesso às fotos na hora do toque, mostra os álbuns e traz o álbum inteiro para Suas fotos,
 ///   separado por área, com o progresso.
 /// - "Escolher fotos uma a uma": o seletor do iPhone, sem limite (antes, até 9) e sem pedir acesso à galeria.
-/// Escolher de novo troca as da vez anterior (`replaceOnboardingPhotos`). No ensaio nada é pedido nem copiado.
+/// Escolher de novo troca as da vez anterior (`replaceOnboardingPhotos`). No ensaio, a escolha é de verdade e as fotos são as
+/// dela, mas nada é copiado para o app.
 struct MyPhotosScreen: View {
     @Environment(AppModel.self) private var model
     @Environment(\.onboardingRehearsal) private var rehearsal
     @Environment(\.openURL) private var openURL
     @Binding var answers: OnboardingAnswers
+    /// O que ela tocou na tela 9: a lista de álbuns ou o seletor de fotos abre sozinho aqui.
+    @Binding var entry: PhotoEntry?
     let onContinue: () -> Void
     @State private var step = 0
     @State private var picked: [PhotosPickerItem] = []
@@ -866,9 +928,8 @@ struct MyPhotosScreen: View {
     @State private var importing: (done: Int, total: Int)?
     /// O álbum escolhido não trouxe nenhuma foto (sem conexão com o iCloud, ou todas já estavam no app).
     @State private var nothingNew = false
-
-    /// O nome do álbum de exemplo do ensaio (R21: "Exemplo").
-    private static var rehearsalAlbum: String { String(localized: "Exemplo") }
+    /// Ensaio: as fotos dela de verdade, só para mostrar. Nada é copiado para o app.
+    @State private var rehearsalImages: [UIImage] = []
 
     var body: some View {
         Group {
@@ -893,6 +954,17 @@ struct MyPhotosScreen: View {
                 Task { await importAlbum(album) }
             }
         }
+        .task { await openEntry() }
+    }
+
+    /// Abre o que ela já escolheu na tela 9, depois que esta terminou de entrar.
+    private func openEntry() async {
+        guard let wanted = entry else { return }
+        entry = nil
+        guard wanted != .guide, !model.isDemo else { return }
+        try? await Task.sleep(nanoseconds: 450_000_000)
+        guard !Task.isCancelled else { return }
+        if wanted == .album { await chooseAlbum() } else { pickingSingles = true }
     }
 
     // MARK: Partes
@@ -943,7 +1015,7 @@ struct MyPhotosScreen: View {
                     .font(Typo.sans(14.5, .medium)).foregroundStyle(Palette.ink)
                     .fixedSize(horizontal: false, vertical: true)
                 LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: 3), spacing: 6) {
-                    ForEach(shown(chosen), id: \.self) { id in thumbnail(id) }
+                    ForEach(Array(shown(chosen).enumerated()), id: \.element) { index, id in thumbnail(id, at: index) }
                 }
                 HStack(spacing: 18) {
                     textButton(OnboardingCopy.otherAlbum) { Task { await chooseAlbum() } }
@@ -977,14 +1049,18 @@ struct MyPhotosScreen: View {
         }
     }
 
-    private func thumbnail(_ id: UUID) -> some View {
+    private func thumbnail(_ id: UUID, at index: Int) -> some View {
         Color.clear
             .aspectRatio(1, contentMode: .fit)
             .overlay {
                 if rehearsal {
-                    // Ensaio: as fotos não são copiadas para o app; fica o lugar delas.
-                    Palette.card.overlay {
-                        Image(systemName: "photo").font(.system(size: 20)).foregroundStyle(Palette.muted)
+                    // Ensaio: a foto dela só para mostrar; nada é copiado para o app.
+                    if rehearsalImages.indices.contains(index) {
+                        Image(uiImage: rehearsalImages[index]).resizable().scaledToFill()
+                    } else {
+                        Palette.card.overlay {
+                            Image(systemName: "photo").font(.system(size: 20)).foregroundStyle(Palette.muted)
+                        }
                     }
                 } else {
                     PhotoTile(photoID: PhotoSource.userPhotoID(id), size: CGSize(width: 110, height: 110))
@@ -1044,12 +1120,7 @@ struct MyPhotosScreen: View {
     /// O acesso é pedido aqui, na hora do toque (uma permissão por tela).
     private func chooseAlbum() async {
         nothingNew = false
-        if rehearsal {
-            // Ensaio: sem pedir acesso e sem copiar; simula um álbum de 120 fotos.
-            answers.photoIDs = (0..<120).map { _ in UUID() }
-            answers.albumTitle = Self.rehearsalAlbum
-            return
-        }
+        guard !model.isDemo else { return }
         var current = AlbumLibrary.access
         if current == .notDetermined { current = await AlbumLibrary.requestAccess() }
         access = current
@@ -1061,6 +1132,15 @@ struct MyPhotosScreen: View {
 
     private func importAlbum(_ album: DeviceAlbum) async {
         guard importing == nil else { return }
+        if rehearsal {
+            // Ensaio: o álbum de verdade, só para ver como fica. Nada entra no app.
+            importing = (0, album.count)
+            rehearsalImages = await AlbumLibrary.previews(albumID: album.id, limit: 9, side: 330)
+            importing = nil
+            answers.photoIDs = (0..<album.count).map { _ in UUID() }
+            answers.albumTitle = album.title
+            return
+        }
         importing = (0, album.count)
         let previous = answers.photoIDs
         // As que já estavam no app (fora as da vez anterior, que saem) não entram de novo.
@@ -1091,12 +1171,24 @@ struct MyPhotosScreen: View {
     /// Uma a uma: o seletor do iPhone. Cada foto passa pelo motor do item 54, com o mesmo progresso do álbum.
     private func chooseSingles(_ items: [PhotosPickerItem]) {
         nothingNew = false
+        guard importing == nil else { return }
         if rehearsal {
-            answers.photoIDs = items.map { _ in UUID() }
-            answers.albumTitle = nil
+            importing = (0, items.count)
+            Task {
+                var images: [UIImage] = []
+                for item in items.prefix(9) {
+                    guard let data = try? await item.loadTransferable(type: Data.self),
+                          let image = PhotoLibrary.preview(data, maxPixel: 330) else { continue }
+                    images.append(image)
+                    importing = (images.count, items.count)
+                }
+                rehearsalImages = images
+                importing = nil
+                answers.photoIDs = items.map { _ in UUID() }
+                answers.albumTitle = nil
+            }
             return
         }
-        guard importing == nil else { return }
         importing = (0, items.count)
         let previous = answers.photoIDs
         let fromAlbum = answers.albumTitle != nil
@@ -1730,32 +1822,48 @@ struct NextStepsScreen: View {
     let onFinish: () -> Void
     @State private var asking: PermissionPrimer.Kind?
     @State private var showGuide = false
+    @State private var showAccount = false
     /// Passos deixados para depois nesta visita (voltam a aparecer se o app reabrir aqui).
-    @State private var later: Set<PermissionPrimer.Kind> = []
+    @State private var later: Set<Step> = []
     /// Item 70: sem acesso total, o app não cria o álbum; fica "Salvar os murais no Fotos".
     @State private var noFullAccess = false
     @State private var savedBoards: Int?
 
-    private var current: PermissionPrimer.Kind? {
-        if !answers.reminderStepDone && !later.contains(.notifications) { return .notifications }
-        if !answers.lockStepDone && !later.contains(.photos) { return .photos }
-        return nil
+    private enum Step: Hashable { case reminder, lock, account }
+
+    /// A conta entra só quando esta versão tem onde guardar (rodada 9). É o último passo e, como os outros, opcional.
+    private var showsAccount: Bool { model.account.isAvailable }
+
+    private func isDone(_ step: Step) -> Bool {
+        switch step {
+        case .reminder: answers.reminderStepDone
+        case .lock: answers.lockStepDone
+        case .account: model.account.isSignedIn
+        }
+    }
+
+    private var current: Step? {
+        let steps: [Step] = showsAccount ? [.reminder, .lock, .account] : [.reminder, .lock]
+        return steps.first { !isDone($0) && !later.contains($0) }
     }
 
     var body: some View {
         OnboardingPage(scrolls: true) {
             ScreenHeading(title: OnboardingCopy.nextTitle, subtitle: OnboardingCopy.nextSubtitle)
             VStack(spacing: 12) {
-                stepRow(.notifications, number: 1, title: OnboardingCopy.reminderStep, detail: OnboardingCopy.reminderDetail,
-                        done: answers.reminderStepDone, granted: rehearsal || model.remindersAllowed,
-                        doneText: OnboardingCopy.reminderDone)
+                stepRow(.reminder, number: 1, title: OnboardingCopy.reminderStep, detail: OnboardingCopy.reminderDetail,
+                        granted: rehearsal || model.remindersAllowed, doneText: OnboardingCopy.reminderDone)
                 if answers.reminderStepDone && model.remindersAllowed && !model.isDemo && !rehearsal {
                     reminderTime
                 }
-                stepRow(.photos, number: 2, title: OnboardingCopy.lockStep, detail: OnboardingCopy.lockDetail,
-                        done: answers.lockStepDone, granted: lockGranted,
+                stepRow(.lock, number: 2, title: OnboardingCopy.lockStep, detail: OnboardingCopy.lockDetail,
+                        granted: lockGranted,
                         doneText: OnboardingCopy.lockAlbumDone(rehearsal ? model.rotationPool.count : (model.lockAlbumCount ?? 0)))
                 if answers.lockStepDone && noFullAccess && !rehearsal { saveBoardsRow }
+                if showsAccount {
+                    stepRow(.account, number: 3, title: OnboardingCopy.accountStep, detail: OnboardingCopy.accountDetail,
+                            granted: true, doneText: OnboardingCopy.accountDone)
+                }
             }
             .padding(.top, 26)
             .animation(reduceMotion ? .easeInOut(duration: 0.2) : .spring(response: 0.4, dampingFraction: 0.75),
@@ -1770,6 +1878,20 @@ struct NextStepsScreen: View {
         }
         .fullScreenCover(isPresented: $showGuide, onDismiss: { complete(.photos) }) {
             LockGuideView().environment(model)
+        }
+        .sheet(isPresented: $showAccount) {
+            CreateAccountSheet(rehearsal: rehearsal) {
+                UINotificationFeedbackGenerator().notificationOccurred(.success)
+            }
+            .environment(model)
+        }
+    }
+
+    private func start(_ step: Step) {
+        switch step {
+        case .reminder: asking = .notifications
+        case .lock: asking = .photos
+        case .account: showAccount = true
         }
     }
 
@@ -1855,9 +1977,10 @@ struct NextStepsScreen: View {
         .card()
     }
 
-    private func stepRow(_ kind: PermissionPrimer.Kind, number: Int, title: LocalizedStringKey,
-                         detail: LocalizedStringKey, done: Bool, granted: Bool, doneText: LocalizedStringKey) -> some View {
-        let isCurrent = current == kind
+    private func stepRow(_ step: Step, number: Int, title: LocalizedStringKey,
+                         detail: LocalizedStringKey, granted: Bool, doneText: LocalizedStringKey) -> some View {
+        let isCurrent = current == step
+        let done = isDone(step)
         return HStack(alignment: .top, spacing: 14) {
             ZStack {
                 Circle().fill(done || isCurrent ? Palette.accent : Palette.stepOff)
@@ -1885,19 +2008,19 @@ struct NextStepsScreen: View {
                         .fixedSize(horizontal: false, vertical: true)
                     if isCurrent {
                         HStack(spacing: 18) {
-                            Button { asking = kind } label: {
+                            Button { start(step) } label: {
                                 Text("Continuar").font(Typo.sans(14, .semibold)).foregroundStyle(Palette.accent)
                                     .frame(minHeight: 44)
                             }
                             .buttonStyle(.plain)
-                            Button { later.insert(kind) } label: {
+                            Button { later.insert(step) } label: {
                                 Text(OnboardingCopy.doLater).font(Typo.sans(14, .medium)).foregroundStyle(Palette.muted)
                                     .frame(minHeight: 44)
                             }
                             .buttonStyle(.plain)
                         }
-                    } else if later.contains(kind) {
-                        Button { later.remove(kind) } label: {
+                    } else if later.contains(step) {
+                        Button { later.remove(step) } label: {
                             Text("Continuar").font(Typo.sans(14, .semibold)).foregroundStyle(Palette.accent)
                                 .frame(minHeight: 44)
                         }

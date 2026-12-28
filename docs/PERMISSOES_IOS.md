@@ -2,6 +2,11 @@
 
 Data: 10/12/2026. Feito por Claude (Gerente).
 
+> **28/12/2026, rodada 9 (decisão 55).** O que mudou:
+> - **Conta:** "Iniciar Sessão com a Apple" mostra a folha da própria Apple, sem pedir nome nem e-mail. O iCloud não pede permissão. As duas coisas são opcionais.
+> - **Fotos:** o texto do aviso agora diz "Nós não recebemos as suas fotos". O de antes dizia que nada saía do iPhone, e com a conta uma cópia vai para o iCloud da pessoa.
+> - **Microfone:** fora da 1.0 (decisão 46).
+
 **Regra da Apple aprendida na skill:** antes de cada pedido de acesso, o app mostra uma tela própria explicando o ganho. O botão dessa tela diz só **"Continuar"** (nunca "Permitir"). Depois vem o aviso do iPhone.
 
 **Regra nossa:** pedir cada acesso **na hora em que ele é usado**, e não tudo no primeiro minuto. A recusa nunca trava o app.

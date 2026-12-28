@@ -10,3 +10,8 @@ DEVELOPMENT_TEAM =
 // duas linhas e troque "vbmarcas" pelo mesmo nome seu nas duas (só letras minúsculas e números).
 // LUMEA_BUNDLE_ID = com.vbmarcas.lumea
 // LUMEA_APP_GROUP = group.com.vbmarcas.lumea
+
+// Só se o Xcode não conseguir registrar o login com a Apple ou o iCloud nesta conta: tire as duas barras do começo das duas linhas.
+// O app instala sem a parte da conta (a linha "Sua conta" some em Você), e o resto funciona igual.
+// LUMEA_ENTITLEMENTS = Lumea/LumeaSemConta.entitlements
+// LUMEA_ICLOUD =

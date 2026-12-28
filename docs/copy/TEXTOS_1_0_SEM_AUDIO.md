@@ -1,3 +1,5 @@
+> **28/12/2026, rodada 9:** a última frase do aviso das Fotos mudou no app para "Nós não recebemos as suas fotos." / "We don't receive your photos." (`InfoPlist.xcstrings`), porque a conta opcional guarda uma cópia no iCloud da pessoa.
+
 # A 1.0 sem áudio e a importação de álbum (R19)
 
 Redator, 19/12/2026. **Tudo PROVISÓRIO até a Vanessa aprovar.** Base: decisão 46. A 1.0 sai **sem visualizações**: ficam metas, vision board, fotos dela trocando na tela, lembretes e widget. Busquei no `Localizable.xcstrings`, no código das telas (`Screens/`, `Shared/`), no Core (`Notifications.swift`) e nos documentos de `docs/copy/`.

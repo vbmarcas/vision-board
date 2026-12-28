@@ -19,6 +19,7 @@ final class StoreTests: XCTestCase {
 
     override func tearDown() async throws {
         session?.clearTransactions()
+        await StoreService().setTestSubscription(nil)
     }
 
     private func loadedStore() async throws -> StoreService {
@@ -95,12 +96,40 @@ final class StoreTests: XCTestCase {
         XCTAssertEqual(store.status, .free, "reembolso tira o direito")
     }
 
+    /// Rodada 9: a tela "Sua assinatura" mostra o plano certo e dá para pedir reembolso de uma compra de verdade.
+    func testPlanoAtivoECompraParaReembolso() async throws {
+        let store = try await loadedStore()
+        XCTAssertNil(store.activeProductID)
+        _ = await store.purchase(try XCTUnwrap(store.monthly))
+        XCTAssertEqual(store.activeProductID, StoreConfig.monthlyID)
+        XCTAssertNotNil(store.transactionID)
+        XCTAssertFalse(store.paymentProblem)
+    }
+
+    /// Rodada 9: as situações de "Ferramentas de teste", sem loja e sem cobrança.
+    func testAssinaturaDeMentira() async throws {
+        let store = StoreService()
+        for test in TestSubscription.allCases {
+            await store.setTestSubscription(test)
+            XCTAssertEqual(store.status, test.status, test.rawValue)
+            XCTAssertEqual(store.paymentProblem, test == .paymentProblem)
+            XCTAssertEqual(store.willAutoRenew, test == .free ? nil : test != .ending)
+        }
+        await store.setTestSubscription(nil)
+        XCTAssertEqual(store.status, .free, "volta a valer a loja")
+        await store.buyForTesting(annual: true)
+        XCTAssertEqual(store.status, .trial, "o anual começa pelo teste grátis")
+    }
+
     /// O direito chega ao app: plano pago e metas sem limite.
     func testDireitoChegaAoApp() async throws {
         var snapshot = AppSnapshot()
         snapshot.goals = (1...3).map { Goal(area: .finances, text: "Meta \($0)", priorityRank: $0) }
         let model = AppModel(snapshot: snapshot, today: DayKey(year: 2026, month: 12, day: 11)!, language: .ptBR,
                              isDemo: false, store: nil)
+        // A chave "Tudo liberado (teste)" começa ligada nas versões de teste: aqui vale a loja.
+        model.fullPlanForTesting = false
+        defer { UserDefaults.standard.removeObject(forKey: AppModel.testPlanKey) }
         XCTAssertEqual(model.plan, .free)
         XCTAssertFalse(model.canCreateGoal, "no grátis cabem 3 metas")
         await model.subscriptions.loadProducts()

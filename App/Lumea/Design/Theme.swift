@@ -15,6 +15,8 @@ enum Palette {
     static let stepOff = Color(hex: 0xD3D9CF)
     static let circleOff = Color(hex: 0xB9C2B6)
     static let handle = Color(hex: 0xA9B2A6)
+    /// Só para o que apaga de vez ("Apagar conta").
+    static let danger = Color(hex: 0xA4473D)
 
     /// A cor de cada área, suave como o resto (rodada 6b, item 50: a faixa à esquerda dos passos e das metas).
     static func area(_ area: LifeArea) -> Color {

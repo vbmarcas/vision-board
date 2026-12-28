@@ -243,3 +243,12 @@ Fotos de verdade nos murais, fotos da própria pessoa (seletor sem permissão, �
 - **Decisão 54:** 257 fotos novas do Pexels, o motor novo e o início com um pedido de fotos só.
 - Conferido com o pacote de verdade: 37 metas comuns em 8 sorteios cada, sem nenhuma foto fora do assunto; e os 266 sonhos do teste da área têm pelo menos 9 fotos do assunto cada.
 - 372 testes do Core passam. O código das telas só passou pela checagem de sintaxe: falta o Mac compilar.
+
+## 28/12/2026 · Conta, assinatura e o app pronto para a loja (rodada 9, feita pelo Gerente)
+
+- Ela pediu para programar tudo o que faltava de conta, de pagamento e de exigência da Apple, para depois só testar. E não achou, no início, como pôr as fotos dela.
+- **Decisão 55:** conta opcional com a Apple e o iCloud da própria pessoa, apagar conta no app, tela da assinatura, lembretes, ajuda, privacidade, ícone e os botões das fotos à vista.
+- **O modelo das fotos estava velho no app:** o arquivo não tinha nenhuma frase de Estudos nem dos 13 assuntos da rodada 8b. Recalibrado, ele acerta 90,4% das 509 fotos do pacote (antes, 57,8%), e 87,6% das que ficaram de fora da calibração.
+- **Conferência de tipos no Windows (`ferramentas/tipos/conferir.py`):** lê o app inteiro em 30 segundos contra módulos de mentira com as assinaturas da Apple. App, widget, versão da loja e testes do Mac passam sem erro. Não substitui o Mac, mas pega nome trocado, argumento que falta e opcional sem abrir.
+- **Para a loja:** `docs/loja/PASSO_A_PASSO.md` (o que só o titular da conta faz), `docs/loja/NOTAS_DO_REVISOR.md` e `App/scripts/pronto_para_loja.py`, que diz o que ainda falta. Hoje faltam 3 coisas: o nome de quem responde, o e-mail e o endereço das páginas.
+- **Falta o Mac:** compilar, registrar o login com a Apple e o iCloud, rodar `ContaTests`, `StoreTests`, `ComecarDoZeroTests` e `ClassificadorTests` no simulador, e instalar.

@@ -8,7 +8,7 @@ public struct AppSettings: Codable, Sendable, Equatable {
     public var installationID: UUID
     public var onboardingDone: Bool
     public var notifications: NotificationSettings
-    /// Sincronização pelo iCloud: desligada até a rodada 4 (precisa de assinatura do app).
+    /// Nome antigo, sem uso: quem diz se há conta é o app (`AccountService`, rodada 9).
     public var iCloudSync: Bool
     /// Última situação da assinatura que a loja confirmou.
     public var lastKnownSubscription: SubscriptionStatus?
@@ -32,13 +32,17 @@ public struct AppSettings: Codable, Sendable, Equatable {
     public var faithImages: Bool?
     /// Áreas do "Meu ano" que ainda não têm meta (as outras do foco e as da tela 11 do onboarding).
     public var yearAreas: [LifeArea]
+    /// "Guardar também as minhas fotos" (rodada 9): com a conta, as cópias das fotos dela vão para o iCloud dela. Desligar
+    /// deixa só as metas e os murais (para quem está com o iCloud cheio). Sem conta, não faz nada.
+    public var accountPhotos: Bool
 
     public init(aiConsent: Bool = false, installationID: UUID = UUID(), onboardingDone: Bool = false,
                 notifications: NotificationSettings = .default, iCloudSync: Bool = false,
                 lastKnownSubscription: SubscriptionStatus? = nil, reviewWeekday: Int? = nil,
                 lastReviewWeek: Int? = nil, boardPhotos: BoardPhotoChoice = .mixed,
                 areaFixVersion: Int = 0, rotateOnlyFavorites: Bool = false, photoEngineVersion: Int = 0,
-                onboarding: OnboardingProgress? = nil, faithImages: Bool? = nil, yearAreas: [LifeArea] = []) {
+                onboarding: OnboardingProgress? = nil, faithImages: Bool? = nil, yearAreas: [LifeArea] = [],
+                accountPhotos: Bool = true) {
         self.aiConsent = aiConsent
         self.installationID = installationID
         self.onboardingDone = onboardingDone
@@ -54,12 +58,13 @@ public struct AppSettings: Codable, Sendable, Equatable {
         self.onboarding = onboarding
         self.faithImages = faithImages
         self.yearAreas = yearAreas
+        self.accountPhotos = accountPhotos
     }
 
     private enum CodingKeys: String, CodingKey {
         case aiConsent, installationID, onboardingDone, notifications, iCloudSync, lastKnownSubscription
         case reviewWeekday, lastReviewWeek, boardPhotos, areaFixVersion, rotateOnlyFavorites, photoEngineVersion
-        case onboarding, faithImages, yearAreas
+        case onboarding, faithImages, yearAreas, accountPhotos
     }
 
     /// Campo ausente (dado antigo) usa o padrão. Sem id salvo, cria um novo.
@@ -80,7 +85,8 @@ public struct AppSettings: Codable, Sendable, Equatable {
             photoEngineVersion: (try? c.decodeIfPresent(Int.self, forKey: .photoEngineVersion)) ?? 0,
             onboarding: try? c.decodeIfPresent(OnboardingProgress.self, forKey: .onboarding),
             faithImages: try? c.decodeIfPresent(Bool.self, forKey: .faithImages),
-            yearAreas: (try? c.decodeIfPresent([LifeArea].self, forKey: .yearAreas)) ?? []
+            yearAreas: (try? c.decodeIfPresent([LifeArea].self, forKey: .yearAreas)) ?? [],
+            accountPhotos: (try? c.decodeIfPresent(Bool.self, forKey: .accountPhotos)) ?? true
         )
     }
 }

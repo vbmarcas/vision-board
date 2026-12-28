@@ -2,15 +2,15 @@ import XCTest
 import LumeaCore
 @testable import Lumea
 
-/// Rodada 7a, item 54 (antes 6b, item 47): quantas das 252 fotos do pacote o motor acerta (as da calibração, que têm
-/// `numeroNoPiloto`; as da rodada 8b ainda não entraram nela), com a área do
-/// manifest como gabarito, no total e por camada (texto, o que ela ensinou, SigLIP, Vision). A Vision e o
-/// Core ML só rodam no iPhone ou no simulador: este teste roda no Mac.
+/// Rodada 7a, item 54 (antes 6b, item 47): quantas das fotos do pacote o motor acerta, com a área que o app usa como gabarito
+/// (a do manifest, já com as trocas do `PackRetag`), no total e por camada (texto, o que ela ensinou, SigLIP, Vision).
+/// Rodada 9: voltou a medir as 509. As da rodada 8b entraram na calibração, com os 13 assuntos novos.
+/// A Vision e o Core ML só rodam no iPhone ou no simulador: este teste roda no Mac.
 /// O resultado sai no log ("CLASSIFICADOR: …") e como anexo do teste.
 /// Meta da rodada 7a: 85% certas e no máximo 10% sem área (com o `SigLIPImagem.mlpackage` no app).
 final class ClassificadorTests: XCTestCase {
     func testAcertosNasFotosDoPacote() throws {
-        let items = PhotoLibrary.pack.items.filter { $0.numeroNoPiloto != nil }
+        let items = PhotoLibrary.pack.items
         try XCTSkipIf(items.isEmpty, "o pacote de imagens não está no app")
         var right = 0, noArea = 0, failed = 0
         /// Por camada que decidiu: (certas, decididas).

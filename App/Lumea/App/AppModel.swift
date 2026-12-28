@@ -41,6 +41,8 @@ final class AppModel {
     var requestedTab: AppTab?
     /// Compra e direito de uso (StoreKit 2).
     let subscriptions = StoreService()
+    /// A conta opcional: login com a Apple e o iCloud da própria pessoa (rodada 9, decisão 55).
+    let account: AccountService
     /// Permissões de verdade (rodada 4). `nil` = ainda não perguntou ao sistema.
     private(set) var remindersStatus: UNAuthorizationStatus?
     private(set) var photosStatus: PHAuthorizationStatus?
@@ -73,7 +75,8 @@ final class AppModel {
     }
     #endif
 
-    init(snapshot: AppSnapshot, today: DayKey, language: AILanguage, isDemo: Bool, store: SnapshotStore?) {
+    init(snapshot: AppSnapshot, today: DayKey, language: AILanguage, isDemo: Bool, store: SnapshotStore?,
+         account: AccountService? = nil) {
         // Murais guardados com gradientes ganham as fotos do pacote (mesmo subtema; sempre a mesma troca).
         var snapshot = snapshot
         // Com "Só as minhas fotos" (rodada 6b), o pacote nunca entra.
@@ -85,8 +88,10 @@ final class AppModel {
         self.language = language
         self.isDemo = isDemo
         self.store = store
+        self.account = account ?? AccountService(cloud: nil)
         self.baseCatalog = PhotoLibrary.pack.catalog(fallback: DemoContent.subthemeCatalog)
         self.blockCatalog = DemoContent.blockCatalog
+        self.account.model = self
     }
 
     /// Monta o app: demonstração (argumento `-demo`) ou o pacote salvo no aparelho.
@@ -102,21 +107,24 @@ final class AppModel {
                 }
             }
             return AppModel(snapshot: snapshot, today: DemoContent.today, language: language, isDemo: true,
-                            store: nil)
+                            store: nil, account: DemoLaunch.account)
         }
         let store = try? SnapshotStore(inMemory: false)
         var snapshot = AppSnapshot()
         if let store, case .loaded(let saved) = store.load() { snapshot = saved }
         let today = DayKey(date: Date(), calendar: Calendar.current)
         return AppModel(snapshot: snapshot, today: today, language: language, isDemo: false,
-                        store: store)
+                        store: store, account: AccountService.make())
     }
 
     func save() {
         store?.save(snapshot)
         // Durante o onboarding, só o snapshot: os widgets recebem tudo de uma vez no `finishOnboarding()`
         // (cada ficha e cada toque grava as respostas).
-        if snapshot.settings.onboardingDone { publishForWidgets() }
+        if snapshot.settings.onboardingDone {
+            publishForWidgets()
+            account.snapshotChanged()
+        }
     }
 
     // MARK: - Abrir o app (rodada 4)
@@ -125,13 +133,15 @@ final class AppModel {
     func start() async {
         guard !isDemo else { return }
         subscriptions.onChange = { [weak self] status in self?.remember(status) }
-        await becameActive()
+        if erasePending { await eraseEverythingHere() } else { await becameActive() }
         await subscriptions.start()
     }
 
     /// Voltou para o app (ou abriu): o dia pode ter mudado, e a pessoa pode ter mexido nos Ajustes.
     func becameActive() async {
         guard !isDemo else { return }
+        // Fora da fila: a internet pode demorar, e nada do que vem a seguir depende da conta.
+        Task { await account.becameActive() }
         today = DayKey(date: Date(), calendar: Calendar.current)
         if remountForMyPhotos() { save() }
         recordTodayBoard()
@@ -158,8 +168,23 @@ final class AppModel {
     ///   só o iPhone muda.
     /// - O álbum Lumea do Fotos fica como está. Ao tocar de novo em "Criar o álbum", o app o reaproveita e tira
     ///   dele as imagens antigas (`LockAlbumMirror`).
-    func startOver() async {
+    func startOver() async { await eraseEverythingHere() }
+    #endif
+
+    /// "Apagar também o que está neste iPhone", com a conta já apagada do iCloud. Fica marcado até acontecer: se o app fechar
+    /// na tela que explica o último passo, ele termina ao abrir (`start`).
+    private static let erasePendingKey = "lumea.conta.apagarAqui"
+    var erasePending: Bool {
+        get { !isDemo && UserDefaults.standard.bool(forKey: Self.erasePendingKey) }
+        set { if !isDemo { UserDefaults.standard.set(newValue, forKey: Self.erasePendingKey) } }
+    }
+
+    /// Deixa o app como recém-instalado. Usado por "Começar do zero (teste)" e por "Apagar conta", com "Apagar também o que
+    /// está neste iPhone". Se houver conta, sai dela antes: apagar aqui não apaga o que está no iCloud (isso é o
+    /// `AccountService.deleteAccount`).
+    func eraseEverythingHere() async {
         guard !isDemo else { return }
+        await account.signOut()
         store?.eraseAll()
         UserPhotoFiles.deleteAll()
         PhotoVectorStore.deleteAll()
@@ -167,7 +192,8 @@ final class AppModel {
         for key in Array(defaults.dictionaryRepresentation().keys) {
             // Só as chaves do app: o idioma escolhido nos Ajustes do iPhone também mora aqui.
             let isOurs = ["lumea.", "metas.", "murais."].contains(where: { key.hasPrefix($0) })
-            if isOurs && key != AppModel.testPlanKey { defaults.removeObject(forKey: key) }
+            // As chaves das versões de teste ficam como ela deixou.
+            if isOurs && !key.hasPrefix("lumea.teste.") { defaults.removeObject(forKey: key) }
         }
         photoVectorsCache = nil
         photoSorting = nil
@@ -181,7 +207,44 @@ final class AppModel {
         // o app organizaria de novo todas as fotos que ela trouxer no início).
         await becameActive()
     }
-    #endif
+
+    // MARK: - Conta (rodada 9)
+
+    /// Sobe quando chegam cópias de fotos pela conta: as telas desenham de novo as que estavam sem imagem.
+    private(set) var photosTick = 0
+
+    func photosMoved() { photosTick += 1 }
+
+    /// Os murais com estas fotos ganham a imagem certa também no widget.
+    func photosArrived(_ ids: Set<UUID>) {
+        photosTick += 1
+        let names = Set(ids.map { PhotoSource.userPhotoID($0) })
+        WidgetBoardImages.forget(snapshot.boards.filter { board in board.photos.contains { names.contains($0.id) } })
+        publishForWidgets()
+    }
+
+    /// "Guardar também as minhas fotos" (Sua conta). Desligar tira as cópias do iCloud; as deste iPhone ficam.
+    func setAccountPhotos(_ on: Bool) {
+        guard !isDemo, snapshot.settings.accountPhotos != on else { return }
+        snapshot.settings.accountPhotos = on
+        save()
+        Task { await account.sync() }
+    }
+
+    /// "Já tenho conta" trouxe metas ou murais: o início não precisa aparecer.
+    func skipOnboardingAfterRestore() {
+        if !snapshot.settings.onboardingDone { finishOnboarding() }
+    }
+
+    /// O pacote da conta, já junto com o deste iPhone (`SnapshotMerge`): vale na hora.
+    func adopt(_ merged: AppSnapshot) {
+        guard !isDemo else { return }
+        snapshot = merged
+        store?.save(snapshot)
+        recordTodayBoard()
+        publishForWidgets()
+        Task { await refreshReminders() }
+    }
 
     /// Retrato do dia no App Group para o widget, e o pedido para ele se redesenhar.
     private func publishForWidgets() {
@@ -274,7 +337,16 @@ final class AppModel {
     func setMorningReminder(_ time: TimeOfDay) {
         var times = snapshot.settings.notifications.times
         if times.isEmpty { times = [time] } else { times[0] = time }
-        snapshot.settings.notifications.times = times
+        setReminderTimes(times)
+    }
+
+    /// Os horários dos lembretes (Você → Lembretes): de 0 a 3 por dia. Horário escolhido por ela sempre vale, inclusive entre
+    /// 22h e 7h (antes, 6h30 era aceito na tela e o lembrete nunca chegava).
+    func setReminderTimes(_ times: [TimeOfDay]) {
+        guard !isDemo else { return }
+        let chosen = Array(times.prefix(NotificationSettings.maxPerDay))
+        snapshot.settings.notifications = NotificationSettings(times: chosen,
+                                                               allowQuietHours: chosen.contains(where: \.isInQuietHours))
         save()
         Task { await refreshReminders() }
     }

@@ -1,3 +1,5 @@
+> **Substituído em 28/12/2026 (rodada 9, decisão 55).** O texto que vale está em `App/Lumea/Resources/Legal/politica-pt.txt` e `politica-en.txt`: é o que o app mostra e o que o site usa (`site/gerar_site.py`). O nome e o e-mail ficam em `contato.json`, na mesma pasta. O rascunho abaixo é de antes da conta e fica só como histórico.
+
 # Política de privacidade (rascunho para revisão da Vanessa)
 
 Redator, 12/12/2026. **RASCUNHO PROVISÓRIO.** Escrito só com o que o app faz hoje (código lido em 12/12/2026). Tudo que só a Vanessa sabe está como `[PREENCHER]`. Antes de publicar, ela revisa e a gente confere de novo contra o código da versão enviada.

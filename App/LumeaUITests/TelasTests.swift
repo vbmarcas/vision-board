@@ -45,6 +45,13 @@ final class TelasTests: XCTestCase {
     static let muraisDasAreas = ["health_body", "finances", "career", "love", "family", "spirituality", "home",
                                  "travel", "personal_growth", "leisure"].map { "30-mural-\($0)" }
 
+    /// Rodada 9 (decisão 55): a conta, a assinatura, os lembretes, a privacidade, a ajuda e as fotos do início.
+    static let rodada9 = [
+        "onb-09-fotos", "onb-15-a-seguir", "09-assinatura", "19-voce", "36-conta", "36-conta-ligada", "37-apagar-conta",
+        "37-conta-apagada", "38-ja-tenho-conta", "39-assinatura-em-voce", "40-lembretes", "41-privacidade", "42-ajuda",
+        "43-ferramentas-de-teste",
+    ]
+
     override func setUp() {
         continueAfterFailure = true
     }
@@ -52,10 +59,10 @@ final class TelasTests: XCTestCase {
     func testFotosDasTelas() {
         var naoAbriram: [String] = []
         let grande = !Fotos.aparelho.contains("-se")
-        // Rodada 7b: a fila curta é o onboarding novo, em PT-BR nos dois aparelhos e em EN só no grande.
-        // A lista inteira (`telas`, `telasTambemEmIngles`, `muraisDasAreas`) fica para quando houver minutos de Mac.
-        var fila: [(String, Idioma)] = Self.rodada7b.map { ($0, Idioma.ptBR) }
-        if grande { fila += Self.rodada7b.map { ($0, Idioma.en) } }
+        // Rodada 9: a fila curta são as telas novas, em PT-BR nos dois aparelhos e em EN só no grande.
+        // A lista inteira (`telas`, `rodada7b`, `telasTambemEmIngles`, `muraisDasAreas`) fica para quando houver minutos de Mac.
+        var fila: [(String, Idioma)] = Self.rodada9.map { ($0, Idioma.ptBR) }
+        if grande { fila += Self.rodada9.map { ($0, Idioma.en) } }
         for (tela, idioma) in fila {
             do {
                 let app = XCUIApplication()
